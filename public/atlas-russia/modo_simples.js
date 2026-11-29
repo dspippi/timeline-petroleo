@@ -164,3 +164,150 @@
   }).observe(svg,{childList:true,subtree:true,attributes:true,attributeFilter:["x1","x2","style"]});
  })();
 })();
+
+/* ===================================================================================
+   Modo Estudar / Explorar e cabeçalho em uma barra (só telas ≥ 701 px de largura).
+   - Cabeçalho: título, ano, navegação, linha do tempo (com eras, anos e marcos), modo, filtros, busca e Fontes
+     numa só faixa; filtros viram um botão; os botões do mapa vão para uma coluna no canto do mapa.
+   - Estudar: lista de capítulos (as 10 eras e as 5 trilhas, ver capitulos.js), tocados pelo motor das trilhas,
+     com "Ideia central" no primeiro passo e botão para o próximo capítulo no último. Progresso guardado no navegador.
+   - Explorar: o atlas completo, como antes.
+   =================================================================================== */
+(function(){
+ "use strict";
+ var $=function(s){return document.querySelector(s);};
+ if(!window.matchMedia("(min-width:701px)").matches)return; // celular: layout original
+ var top=$("header.top"),bar=$("#bar"),mapbox=$("#mapbox");
+ if(!top||!bar||!mapbox||typeof trStart!=="function")return;
+ var LS={get:function(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}},
+         set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+ function md(s){return esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");}
+
+ // ---------- 1. cabeçalho numa faixa ----------
+ var hdr=document.createElement("div");hdr.className="mhdr";hdr.id="mhdr";
+ top.parentNode.insertBefore(hdr,top);hdr.appendChild(top);hdr.appendChild(bar);
+ document.body.classList.add("mh");
+ var h1=top.querySelector("h1");
+ if(h1&&/:/.test(h1.textContent)){var i=h1.textContent.indexOf(":");h1.innerHTML=esc(h1.textContent.slice(0,i))+'<span class="h1s">'+esc(h1.textContent.slice(i))+"</span>";h1.title=h1.textContent;}
+ // crédito do autor vai para o topo da janela Fontes
+ var cred=top.querySelector(".cred"),src=$("#popSrc");
+ if(cred&&src){var p=document.createElement("p");p.className="mcred";p.appendChild(cred);src.insertBefore(p,src.firstChild);}
+ // botões do mapa: coluna no canto do mapa
+ var zoom=$(".zoom");if(zoom){zoom.classList.add("mzoom");mapbox.appendChild(zoom);}
+ // eventos do ano: legenda discreta no alto do mapa
+ var ev=$("#evTxt");if(ev){ev.classList.add("mev");mapbox.appendChild(ev);}
+ var evN=$("#evNext");if(evN){evN.textContent="▶";evN.setAttribute("aria-label","Próximo evento");}
+ var play=$("#play");if(play){play.title="Narrar: a linha do tempo avança sozinha até hoje";}
+ // filtros num botão com janela
+ var anaBtn=$("#anaBtn"),ana=$("#ana");
+ if(anaBtn&&ana){hdr.appendChild(ana);
+  document.addEventListener("click",function(e){if(ana.classList.contains("open")&&!e.target.closest("#ana,#anaBtn")){anaBtn.click();}});}
+
+ // ---------- 2. modo Estudar / Explorar ----------
+ var seg=document.createElement("div");seg.className="mseg";seg.id="msMode";seg.setAttribute("role","group");seg.setAttribute("aria-label","Modo");
+ seg.innerHTML='<button type="button" data-m="estudar" title="Capítulos guiados, passo a passo">Estudar</button><button type="button" data-m="explorar" title="O atlas completo: todas as camadas, gráficos e eventos">Explorar</button>';
+ bar.appendChild(seg);
+ var nav=document.createElement("div");nav.className="mcnav";nav.id="mcNav";nav.hidden=true;
+ bar.appendChild(nav);
+ var panel=document.createElement("div");panel.className="panel mcap";panel.id="mcap";panel.hidden=true;
+ mapbox.appendChild(panel);
+
+ var LIST=TRAILS.filter(function(t){return t.cap;}).concat(TRAILS.filter(function(t){return !t.cap;}));
+ var modo=LS.get("atlasModo","estudar");
+ function prog(){return LS.get("atlasCap",{});}           // {id:{i:passo máximo visto, n:total, ok:concluído}}
+ function salva(id,i,ok){var P=prog(),o=P[id]||{};o.i=Math.max(o.i||0,i);o.n=(TRAILS.find(function(t){return t.id===id;})||{s:[]}).s.length;if(ok)o.ok=1;o.u=Date.now();P[id]=o;LS.set("atlasCap",P);}
+ function rotulo(t){var k=CAPITULOS.indexOf(t);return k>=0?"Cap. "+(k+1):"Tema";}
+ function irmaos(t){return LIST.filter(function(x){return !!x.cap===!!t.cap;});}
+
+ function setModo(m,silencioso){
+  modo=m;LS.set("atlasModo",m);
+  document.body.classList.toggle("estudar",m==="estudar");document.body.classList.toggle("explorar",m==="explorar");
+  seg.querySelectorAll("button").forEach(function(b){var on=b.dataset.m===m;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));});
+  if(m==="explorar"){
+   if(TRL){var st=TRL.T.s[Math.max(0,TRL.i)];trEnd();if(st)setYear(st.y);}
+   panel.hidden=true;
+  }else if(!TRL){desenha();panel.hidden=false;if(!silencioso&&typeof applyChartMode==="function"&&$("#chartMode").value!=="off")applyChartMode("off");}
+ }
+ seg.addEventListener("click",function(e){var b=e.target.closest("button[data-m]");if(b)setModo(b.dataset.m);});
+
+ function item(t){
+  var P=prog()[t.id]||{},n=t.s.length,st=P.ok?'<span class="mok" title="Concluído">✓</span>':(P.i!=null?'<span class="mpr">'+(P.i+1)+"/"+n+"</span>":'<span class="mpr">'+n+" passos</span>");
+  return '<button type="button" class="mci'+(P.ok?" ok":"")+'" data-cap="'+t.id+'"><span class="mct"><b>'+(t.cap?(CAPITULOS.indexOf(t)+1)+" · ":"")+esc(t.t)+"</b><small>"+esc(t.sub)+"</small></span>"+st+"</button>";
+ }
+ function desenha(){
+  var P=prog(),ult=null;
+  Object.keys(P).forEach(function(k){var o=P[k];if(!o.ok&&(!ult||o.u>P[ult].u))ult=k;});
+  var tu=ult&&TRAILS.find(function(t){return t.id===ult;});
+  var feitos=CAPITULOS.filter(function(c){return (P[c.id]||{}).ok;}).length;
+  panel.innerHTML='<div class="mch"><h3>Estudar</h3><span class="small">'+feitos+" de "+CAPITULOS.length+" capítulos concluídos</span></div>"+
+   '<p class="mcl">Cada capítulo tem de 3 a 5 passos: o mapa vai ao ano e ao lugar certos e mostra só o que importa.</p>'+
+   (tu?'<button type="button" class="mcont" data-cap="'+tu.id+'" data-go="'+Math.min(P[ult].i,tu.s.length-1)+'">Continuar: <b>'+esc(rotulo(tu))+" · "+esc(tu.t)+"</b> <small>passo "+(Math.min(P[ult].i,tu.s.length-1)+1)+" de "+tu.s.length+"</small></button>":"")+
+   '<h4>A história, em ordem</h4><div class="mcg">'+CAPITULOS.map(item).join("")+"</div>"+
+   '<h4>Temas que atravessam as eras</h4><div class="mcg">'+TRAILS.filter(function(t){return !t.cap;}).map(item).join("")+"</div>"+
+   '<p class="mcl small">Para ver todas as camadas, gráficos e eventos de cada ano, use <button type="button" class="mlink" data-m="explorar">Explorar</button>.</p>';
+ }
+ panel.addEventListener("click",function(e){
+  var b=e.target.closest("[data-cap]");
+  if(b){abre(b.dataset.cap,b.dataset.go?+b.dataset.go:0);return;}
+  var m=e.target.closest("[data-m]");if(m)setModo(m.dataset.m);
+ });
+ function abre(id,i){
+  var T=TRAILS.find(function(t){return t.id===id;});if(!T)return;
+  if(modo!=="estudar")setModo("estudar",true);
+  panel.hidden=true;trStart(id);
+  var L=T.L||{};if(L.exp){var x=$("#lExp");if(x){x.value=L.exp;x.dispatchEvent(new Event("change",{bubbles:true}));}}
+  if(i)trGo(i);
+ }
+
+ // navegação entre capítulos no cabeçalho, durante um capítulo
+ function navega(){
+  if(!TRL){nav.hidden=true;return;}
+  var T=TRL.T,L=irmaos(T),k=L.indexOf(T);
+  nav.hidden=false;
+  nav.innerHTML='<button type="button" data-d="-1" '+(k>0?"":"disabled")+' title="Capítulo anterior">‹</button>'+
+   '<button type="button" class="mcn" data-d="0" title="Voltar à lista de capítulos"><span>'+esc(rotulo(T))+" · </span><b>"+esc(T.t)+"</b></button>"+
+   '<button type="button" data-d="1" '+(k<L.length-1?"":"disabled")+' title="Próximo capítulo">›</button>';
+ }
+ nav.addEventListener("click",function(e){
+  var b=e.target.closest("button[data-d]");if(!b||!TRL)return;var d=+b.dataset.d;
+  if(!d){trEnd();return;}
+  var L=irmaos(TRL.T),k=L.indexOf(TRL.T)+d;if(L[k])abre(L[k].id,0);
+ });
+
+ // ---------- 3. ganchos no motor das trilhas ----------
+ // O motor das trilhas chama trGo/trPanel/trEnd por dentro (não dá para embrulhar as funções),
+ // então o painel é ajustado observando o #trail e a classe "trailon" do body.
+ var trail=$("#trail"),visto=null; // visto = {id, i, n} do último passo mostrado
+ function aposPasso(){
+  if(!TRL||TRL.i<0)return;var T=TRL.T,i=TRL.i,n=T.s.length,st=T.s[i];
+  if(trail.querySelector(".mideia,.mqnext")&&visto&&visto.id===T.id&&visto.i===i)return; // já ajustado
+  visto={id:T.id,i:i,n:n};salva(T.id,i,false);
+  var h3=trail.querySelector("h3");
+  if(i===0&&T.ideia&&h3&&!trail.querySelector(".mideia")){var d=document.createElement("div");d.className="mideia";d.innerHTML="<b>Ideia central</b>"+md(T.ideia);h3.parentNode.insertBefore(d,h3);}
+  if(i===n-1&&!trail.querySelector(".mqnext")){ // último passo: botão para o próximo capítulo
+   var trn=trail.querySelector(".trn"),L=irmaos(T),k=L.indexOf(T);
+   if(trn&&L[k+1]){var nx=document.createElement("button");nx.type="button";nx.className="mqnext";nx.dataset.next=L[k+1].id;nx.textContent=(T.cap?"Próximo capítulo: ":"Próximo tema: ")+L[k+1].t+" ▶";trn.appendChild(nx);}
+  }
+  var sx=trail.querySelector("[data-tx]");if(sx){sx.textContent="Capítulos";sx.title="Voltar à lista de capítulos (Esc)";}
+  if(T.cap&&typeof applyChartMode==="function"){ // capítulo: o gráfico só aparece nos passos que o usam
+   var off=$("#chartMode").value==="off";
+   if(st.ch&&off)applyChartMode("below");else if(!st.ch&&!off)applyChartMode("off");
+  }
+  navega();
+ }
+ new MutationObserver(function(){aposPasso();}).observe(trail,{childList:true});
+ new MutationObserver(function(){
+  var em=document.body.classList.contains("trailon");
+  if(em){aposPasso();return;}
+  if(visto&&visto.i===visto.n-1)salva(visto.id,visto.i,true); // saiu no último passo: capítulo concluído
+  visto=null;nav.hidden=true;
+  if(modo==="estudar"){desenha();panel.hidden=false;}
+ }).observe(document.body,{attributes:true,attributeFilter:["class"]});
+ $("#trail").addEventListener("click",function(e){
+  var nx=e.target.closest(".mqnext");
+  if(nx&&TRL){salva(TRL.T.id,TRL.i,true);abre(nx.dataset.next,0);}
+ });
+
+ setModo(modo,true);
+})();
