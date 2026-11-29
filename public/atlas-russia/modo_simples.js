@@ -311,3 +311,83 @@
 
  setModo(modo,true);
 })();
+
+/* ===================================================================================
+   Todas as janelas suspensas: arrastar pela barra de cima, redimensionar pelo canto inferior direito.
+   Posição e tamanho ficam no navegador (localStorage "atlasWin:<id>"); duplo clique na barra de cima restaura.
+   A janela de eventos (#era) já tem esse comportamento no bloco acima. Só telas ≥ 701 px.
+   =================================================================================== */
+(function(){
+ "use strict";
+ if(!window.matchMedia("(min-width:701px)").matches)return;
+ var IDS=["trade","rcol","info","mapPanel","lineLeg","trail","mcap","ana","popHelp","popSrc"];
+ var BARRA=28; // altura da faixa de cima que serve de alça
+ var INTER="button,a,input,select,textarea,label,summary,[contenteditable],.srcb,[data-c],[data-cap]";
+ function chave(el){return "atlasWin:"+el.id;}
+ function ler(el){try{return JSON.parse(localStorage.getItem(chave(el))||"null");}catch(e){return null;}}
+ function gravar(el){
+  var o={};["left","top","width","height"].forEach(function(k){if(el.style[k])o[k[0]]=parseFloat(el.style[k]);});
+  try{if(Object.keys(o).length)localStorage.setItem(chave(el),JSON.stringify(o));}catch(e){}
+ }
+ function solto(el){el.style.right="auto";el.style.bottom="auto";el.style.transform="none";}
+ function limitar(el){ // mantém a janela dentro da tela
+  if(!el.style.left||el.hidden||!el.offsetWidth)return;
+  // dentro do mapa, fica no mapa (não cobre o cabeçalho); nos menus do cabeçalho, fica na tela
+  var r=el.getBoundingClientRect(),dx=0,dy=0,X0=0,Y0=0,W=innerWidth,H=innerHeight,pa=el.offsetParent;
+  if(pa&&pa!==document.body&&pa.offsetHeight>200){var q=pa.getBoundingClientRect();X0=Math.max(0,q.left);Y0=Math.max(0,q.top);W=Math.min(W,q.right);H=Math.min(H,q.bottom);}
+  if(r.right>W)dx=W-r.right;if(r.left+dx<X0)dx=X0-r.left;
+  if(r.bottom>H)dy=H-r.bottom;if(r.top+dy<Y0)dy=Y0-r.top;
+  if(dx||dy){el.style.left=(parseFloat(el.style.left)+dx)+"px";el.style.top=(parseFloat(el.style.top)+dy)+"px";}
+ }
+ function padrao(el){try{localStorage.removeItem(chave(el));}catch(e){}["left","top","right","bottom","width","height","transform","maxHeight","maxWidth"].forEach(function(k){el.style[k]="";});if(el.id==="trade"&&typeof placeTrade==="function")requestAnimationFrame(placeTrade);}
+ function naBarra(el,e){
+  if(e.target.closest(INTER))return false;
+  var r=el.getBoundingClientRect();return e.clientY-r.top<=BARRA;
+ }
+ function prepara(el){
+  if(!el||el.dataset.mwin)return;el.dataset.mwin="1";el.classList.add("mwin");
+  var o=ler(el);
+  if(o){if(o.w){el.style.width=o.w+"px";el.style.maxWidth="none";}if(o.h){el.style.height=o.h+"px";el.style.maxHeight="none";}
+   if(o.l!=null){el.style.left=o.l+"px";el.style.top=o.t+"px";solto(el);}}
+  var dr=null;
+  el.addEventListener("pointermove",function(e){if(!dr)el.classList.toggle("mwin-alca",naBarra(el,e));});
+  el.addEventListener("pointerleave",function(){if(!dr)el.classList.remove("mwin-alca");});
+  el.addEventListener("pointerdown",function(e){
+   // canto de redimensionar: libera os limites de tamanho do CSS para a janela poder crescer
+   var rr=el.getBoundingClientRect();
+   if(e.button===0&&rr.right-e.clientX<20&&rr.bottom-e.clientY<20){
+    el.style.width=rr.width+"px";el.style.height=rr.height+"px";el.style.maxWidth=el.style.maxHeight="none";return;}
+   if(e.button!==0||!naBarra(el,e))return;
+   var r=el.getBoundingClientRect(),pa=el.offsetParent||document.body,pr=pa.getBoundingClientRect();
+   // posição atual em coordenadas do pai, para trocar right/bottom por left/top sem pular
+   var l=r.left-pr.left+pa.scrollLeft-(parseFloat(getComputedStyle(el).marginLeft)||0),t=r.top-pr.top+pa.scrollTop-(parseFloat(getComputedStyle(el).marginTop)||0);
+   el.style.left=l+"px";el.style.top=t+"px";solto(el);
+   dr={x:e.clientX,y:e.clientY,l:l,t:t};
+   el.setPointerCapture(e.pointerId);el.classList.add("arrastando");e.preventDefault();
+  });
+  el.addEventListener("pointermove",function(e){
+   if(!dr)return;
+   el.style.left=(dr.l+e.clientX-dr.x)+"px";el.style.top=(dr.t+e.clientY-dr.y)+"px";limitar(el);
+  });
+  function solta(){if(!dr)return;dr=null;el.classList.remove("arrastando");gravar(el);}
+  el.addEventListener("pointerup",solta);el.addEventListener("pointercancel",solta);
+  el.addEventListener("dblclick",function(e){if(naBarra(el,e)){padrao(el);e.preventDefault();}});
+  // outro código do atlas (ex.: placeTrade do comércio exterior) reposiciona alguns quadros sozinho;
+  // se o usuário já escolheu lugar ou tamanho, a escolha dele prevalece
+  var reap=false;new MutationObserver(function(){
+   if(reap||dr)return;var o=ler(el);if(!o)return;reap=true;
+   if(o.l!=null&&(el.style.left!==o.l+"px"||el.style.top!==o.t+"px"||el.style.right!=="auto"||el.style.bottom!=="auto")){el.style.left=o.l+"px";el.style.top=o.t+"px";solto(el);}
+   if(o.w&&el.style.width!==o.w+"px")el.style.width=o.w+"px";
+   if(o.h&&el.style.height!==o.h+"px")el.style.height=o.h+"px";
+   if((o.h||o.l!=null)&&el.style.maxHeight&&el.style.maxHeight!=="none")el.style.maxHeight="none";
+   reap=false;}).observe(el,{attributes:true,attributeFilter:["style"]});
+  if(window.ResizeObserver){var t0,w0=null;new ResizeObserver(function(){
+   // só grava quando o tamanho veio do usuário (a alça de redimensionar escreve width/height inline)
+   clearTimeout(t0);t0=setTimeout(function(){if(!dr&&el.style.width){limitar(el);gravar(el);}},300);}).observe(el);}
+ }
+ IDS.forEach(function(id){prepara(document.getElementById(id));});
+ // janelas criadas depois (lista de capítulos, painel da trilha) entram quando aparecem
+ new MutationObserver(function(){IDS.forEach(function(id){var el=document.getElementById(id);if(el&&!el.dataset.mwin)prepara(el);});})
+  .observe(document.body,{childList:true,subtree:true});
+ addEventListener("resize",function(){IDS.forEach(function(id){var el=document.getElementById(id);if(el)limitar(el);});});
+})();
