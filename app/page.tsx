@@ -32,6 +32,7 @@ export default function HomePage() {
           >
             Fontes
           </Link>
+          <Link href="/russia" className="text-xs text-content-tertiary hover:underline">Atlas Rússia</Link>
 
         </div>
       </header>
