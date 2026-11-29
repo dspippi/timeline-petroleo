@@ -220,7 +220,10 @@ function trSets(){const T=C.TRL;if(!T||T.i<0||!T.T.s[T.i])return null;const st=T
   return {P:S("p"),F:S("f"),Lg:S("l"),Cc:S("c"),Sr:S("s"),Bs:S("b"),Hs:S("h"),names:!!(T.T.L&&T.T.L.names),st,h};}
 function pins(TR){const o=[];if(!TR)return o;const{st,h}=TR;
   (h.m||[]).forEach(z=>o.push(feat(pt([z[0],z[1]]),{t:z[2],k:"m"})));(h.n||[]).forEach(z=>o.push(feat(pt([z[0],z[1]]),{t:z[2],k:"c"})));
-  (h.f||[]).forEach(n=>{const f=C.FIELDS.find(x=>x.n===n);if(!f)return;const v=C.fprodAt(f,Math.min(st.y,2026));if(v>=1)o.push(feat(pt(f.c),{t:"≈ "+C.fmtN(Math.round(v))+(f.t==="gas"?" milhões m³/d":" kbpd"),k:"p"}));});
+  {const fl=(h.f||[]).map(n=>{const f=C.FIELDS.find(x=>x.n===n);return f?{f,v:C.fprodAt(f,Math.min(st.y,2026))}:null;}).filter(Boolean),nome=new Set(fl.filter(z=>!fl.some(w=>w!==z&&(w.v>z.v||(w.v===z.v&&fl.indexOf(w)<fl.indexOf(z)))&&Math.hypot((w.f.c[0]-z.f.c[0])*Math.cos(z.f.c[1]*Math.PI/180),w.f.c[1]-z.f.c[1])<5)).map(z=>z.f));
+   // campos da trilha: nome + produção; num grupo de campos próximos (< 5°) só o maior leva rótulo (nome e produção), para não sobrepor
+   fl.forEach(({f,v})=>{const nm=f.n.replace(/ \(.*\)$/,""),pr=v>=1?"≈ "+C.fmtN(Math.round(v))+(f.t==="gas"?" milhões m³/d":" kbpd"):"";
+    o.push(feat(pt(f.c),{t:nome.has(f)?(pr?nm+" · "+pr:nm):(fl.some(w=>nome.has(w.f)&&w.f!==f&&Math.hypot((w.f.c[0]-f.c[0])*Math.cos(f.c[1]*Math.PI/180),w.f.c[1]-f.c[1])<5)?"":pr),k:"p"}));});}
   (h.h||[]).forEach(n=>{const b=C.HUBS.find(x=>x.n===n);if(b)o.push(feat(pt(b.c),{t:b.n,k:"h"}));});return o;}
 // rótulos: comércio (peso do parceiro), alianças e guerras, destaque da trilha
 function labCtx(Yp,TR){
