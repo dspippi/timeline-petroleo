@@ -160,3 +160,13 @@ body.mh #trail .trh span{min-width:0}
 
 /* comércio exterior: à esquerda da coluna de botões do mapa (não sobrepõe) */
 body.mh #trade{right:92px!important}
+
+/* ---------- todas as janelas suspensas: mover pela barra de cima e redimensionar pelo canto ---------- */
+@media (min-width:701px){
+ body .mwin{resize:both;overflow:auto;min-width:200px;min-height:60px}
+ body .mwin.mwin-alca{cursor:move}
+ body .mwin.arrastando{opacity:.94;box-shadow:0 6px 22px rgba(0,0,0,.28);user-select:none;cursor:grabbing}
+ body #rcol.mwin{max-height:calc(100% - 24px)}
+ body #ana.mwin{min-height:0}
+ body #ana.mwin:not(.open){resize:none}
+}
