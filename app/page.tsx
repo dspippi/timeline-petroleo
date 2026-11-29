@@ -32,6 +32,12 @@ export default function HomePage() {
           >
             Fontes
           </Link>
+          <Link
+            href="/russia"
+            className="text-xs font-medium text-content-tertiary hover:text-gray-900 dark:hover:text-[#f2f7f4] transition-colors bg-black/5 dark:bg-white/5 px-2.5 py-1.5 rounded-md"
+          >
+            Atlas Rússia
+          </Link>
 
         </div>
       </header>
