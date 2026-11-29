@@ -47,3 +47,113 @@
 /* botão de escala completa do gráfico: só durante as trilhas */
 #cFull{display:none}
 body.trailon #cFull{display:inline-block}
+
+/* =====================================================================
+   Cabeçalho em uma faixa + modo Estudar/Explorar (classe body.mh, posta pelo modo_simples.js; só ≥ 701 px)
+   ===================================================================== */
+body.mh .mhdr{display:flex;align-items:center;gap:6px 12px;flex:none;position:relative;z-index:30;
+ padding:5px max(1.5vw,12px) 3px;background:var(--bg);border-bottom:2px solid var(--verde)}
+body.mh .mhdr header.top,body.mh .mhdr #bar,body.mh .mhdr .yrbox,body.mh .mhdr .row2{display:contents}
+body.mh .mhdr .tl{order:1;display:block;flex:none;padding:0}
+body.mh .mhdr .tl .rot{display:none}
+body.mh .mhdr h1{margin:0;font-size:calc(17px*var(--fz));line-height:1.1;white-space:nowrap}
+body.mh .mhdr h1::after{display:none}
+body.mh .mhdr .h1s{display:none}
+@media (min-width:1750px){body.mh .mhdr .h1s{display:inline;font-weight:400;color:var(--mute)}}
+body.mh .mhdr .yrbox>.small{display:none}
+body.mh .mhdr #yLab{order:2;font-size:calc(22px*var(--fz));min-width:2.3em;text-align:center;flex:none}
+body.mh .mhdr .evb{order:3;flex:none}
+body.mh .mhdr .evb button{min-height:28px;min-width:30px;padding:0 6px}
+body.mh .mhdr #play{order:4;flex:none;min-height:28px;padding:0 9px;margin:0}
+body.mh .mhdr #trBtn{display:none!important}
+body.mh .mhdr .mcnav{order:3;flex:0 1 auto;min-width:0}
+body.mh .mhdr .yrtrack{order:5;flex:1 1 300px;min-width:240px;margin:0 4px}
+body.mh .mhdr .mseg{order:6;flex:none}
+body.mh .mhdr #anaBtn{order:7;display:inline-flex;align-items:center;flex:none;min-height:28px;padding:0 10px;border:1px solid var(--verde);color:var(--verde);background:var(--bg);border-radius:14px;font-weight:700;font-size:calc(12.5px*var(--fz))}
+body.mh .mhdr #compChip{order:8}
+body.mh .mhdr .by{order:9;flex:none;display:flex;align-items:center;gap:6px}
+body.mh .mhdr .by>.small{display:none}
+/* busca: ícone que abre por cima ao clicar (ou tecla /) */
+body.mh .mhdr .srch{position:relative;width:32px;height:30px;display:inline-block}
+body.mh .mhdr #q{position:absolute;right:0;top:0;width:32px;height:30px;padding:0 0 0 28px;cursor:pointer;color:transparent;transition:width .18s ease}
+body.mh .mhdr #q::placeholder{color:transparent}
+body.mh .mhdr #q:focus{width:min(340px,70vw);padding-right:8px;cursor:text;color:var(--ink);z-index:70;background-color:var(--bg)}
+body.mh .mhdr #q:focus::placeholder{color:var(--mute)}
+body.mh .mhdr #qres{left:auto;right:0}
+body.mh .mhdr .pop{top:100%}
+body.mh .pop .mcred{margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+/* filtros: janela sob o botão */
+body.mh .mhdr #ana{display:none;position:absolute;top:calc(100% + 4px);right:max(1.5vw,12px);z-index:45;width:min(560px,92vw);flex-wrap:wrap;gap:6px;
+ padding:10px 12px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--verde);box-shadow:0 6px 18px #0002}
+body.mh .mhdr #ana.open{display:flex}
+/* linha do tempo: um pouco mais justa, mas com nomes, anos e marcos */
+body.mh .mhdr .yrtrack{padding-bottom:calc(37px*var(--fz))}
+body.mh .mhdr .eraband{height:calc(37px*var(--fz))}
+/* modo */
+body.mh .mseg{display:inline-flex;border:1px solid var(--verde);border-radius:6px;overflow:hidden}
+body.mh .mseg button{border:0;border-radius:0;min-height:28px;padding:0 11px;background:var(--bg);color:var(--verde);font-weight:700}
+body.mh .mseg button+button{border-left:1px solid var(--verde)}
+body.mh .mseg button.on{background:var(--verde);color:#fff}
+/* navegação entre capítulos (durante um capítulo) */
+body.mh .mcnav{display:flex;align-items:center;border:1px solid var(--verde);border-radius:6px;overflow:hidden;max-width:360px}
+body.mh .mcnav[hidden]{display:none}
+body.mh .mcnav button{border:0;border-radius:0;min-height:28px;background:var(--bg);color:var(--verde);font-weight:700;padding:0 9px}
+body.mh .mcnav button:disabled{opacity:.35}
+body.mh .mcnav .mcn{color:var(--ink);font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+body.mh .mcnav .mcn span{color:var(--mute)}
+/* durante um capítulo: o cabeçalho continua (o original o escondia), sem a navegação por evento */
+body.mh.trailon .mhdr header.top{display:contents!important}
+body.mh.trailon .mhdr .evb,body.mh.trailon .mhdr #play,body.mh.trailon .mhdr #anaBtn{display:none!important}
+/* modo Estudar: menos coisa de uma vez */
+body.mh.estudar .mhdr .evb,body.mh.estudar .mhdr #play,body.mh.estudar .mhdr #anaBtn,body.mh.estudar .mhdr #compChip{display:none!important}
+body.mh.estudar #era,body.mh.estudar #rcol,body.mh.estudar #trade,body.mh.estudar .mev{display:none!important}
+/* botões do mapa: coluna no canto direito, embaixo */
+body.mh .mzoom{position:absolute;right:10px;bottom:34px;left:auto;top:auto;z-index:6;display:flex;flex-direction:column;align-items:stretch;gap:4px;margin:0}
+body.mh .mzoom>*{box-shadow:0 1px 4px #0002}
+body.mh .mzoom button{min-width:34px;min-height:30px;padding:0 8px;font-size:calc(12.5px*var(--fz))}
+body.mh .mzoom .seg{display:flex;flex-direction:column}
+body.mh .mzoom .seg button+button{border-left:1px solid var(--line);border-top:0}
+/* eventos do ano: legenda no alto do mapa */
+body.mh .mev{position:absolute;left:50%;top:8px;transform:translateX(-50%);z-index:5;max-width:min(52%,640px);margin:0;padding:3px 10px;
+ background:var(--card);border:1px solid var(--line);box-shadow:0 1px 4px #0002;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:auto!important}
+body.mh .mev:empty{display:none}
+/* lista de capítulos */
+body.mh .mcap{position:absolute;left:12px;top:12px;z-index:7;width:min(430px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;
+ padding:12px 14px;box-shadow:0 8px 24px #0003;font-size:calc(14px*var(--fz));line-height:1.4}
+body.mh .mcap[hidden]{display:none}
+body.mh .mcap .mch{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+body.mh .mcap h3{margin:0;font-size:calc(19px*var(--fz));color:var(--verde)}
+body.mh .mcap h4{margin:12px 0 4px;font-size:calc(11.5px*var(--fz));letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+body.mh .mcap .mcl{margin:6px 0 4px;color:var(--mute)}
+body.mh .mcap .mcg{display:flex;flex-direction:column;gap:2px}
+body.mh .mcap .mci{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-left:3px solid transparent;background:none;padding:5px 8px;min-height:0;cursor:pointer;border-radius:0}
+body.mh .mcap .mci:hover,body.mh .mcap .mci:focus-visible{background:light-dark(#00854212,#00854226);border-left-color:var(--verde)}
+body.mh .mcap .mct{flex:1;min-width:0;display:flex;flex-direction:column}
+body.mh .mcap .mct b{font-weight:700;color:var(--ink)}
+body.mh .mcap .mct small{color:var(--mute);font-size:.86em}
+body.mh .mcap .mci.ok .mct b{color:var(--mute)}
+body.mh .mcap .mok{color:var(--verde);font-weight:700}
+body.mh .mcap .mpr{color:var(--mute);font-size:.82em;white-space:nowrap}
+body.mh .mcap .mcont{display:block;width:100%;text-align:left;margin:8px 0 2px;padding:8px 10px;background:var(--verde);color:#fff;border:0;border-radius:4px;cursor:pointer}
+body.mh .mcap .mcont small{opacity:.85}
+body.mh .mcap .mlink{border:0;background:none;padding:0;min-height:0;color:var(--verde);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+/* dentro do capítulo: ideia central e botão do próximo capítulo */
+body.mh #trail .mideia{margin:8px 0 4px;padding:7px 10px;background:light-dark(#00854214,#0085422e);border-radius:4px}
+body.mh #trail .mideia b{display:block;font-size:.78em;letter-spacing:.05em;text-transform:uppercase;color:var(--verde)}
+body.mh #trail .mqnext{flex-basis:100%;background:var(--verde);color:#fff;border-color:var(--verde);font-weight:700}
+body.mh #trail .trn{flex-wrap:wrap}
+/* a janela de valores do gráfico não aparece com o gráfico oculto (antes ficava solta no alto da tela) */
+body:has(#chartSec[hidden])>.ctip{display:none!important}
+body.mh #trail .trh button{white-space:nowrap}
+body.mh #trail .trh span{min-width:0}
+/* telas médias no modo Explorar: a linha do tempo desce para uma segunda linha, inteira, para não espremer nomes e anos */
+@media (max-width:1499px){
+ body.mh.explorar:not(.trailon) .mhdr{flex-wrap:wrap}
+ body.mh.explorar:not(.trailon) .mhdr .yrtrack{order:20;flex:1 1 100%;margin:0}
+ body.mh.explorar:not(.trailon) .mhdr .by{margin-left:auto}
+}
+@media (max-width:1379px){
+ body.mh .mhdr{flex-wrap:wrap}
+ body.mh .mhdr .yrtrack{order:20;flex:1 1 100%;margin:0}
+ body.mh .mhdr .by{margin-left:auto}
+}
