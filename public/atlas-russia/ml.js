@@ -144,13 +144,15 @@ function addLayers(){
   A({id:"h-emp",type:"fill",source:"emp",layout:{visibility:"none"},paint:{}},{"fill-color":()=>col(sov?"--ussr":"--emp")});
   // costa moderna (Natural Earth) em todos os mapas históricos: as bases base_*.json só trazem fronteiras internas
   A({id:"h-coast",type:"line",source:"hcoast",layout:{visibility:"none","line-join":"round"},paint:{"line-width":.95}},{"line-color":()=>col("--cbord")});
-  A({id:"h-base",type:"line",source:"hbase",layout:{visibility:"none","line-join":"round"},paint:{"line-width":.95}},{"line-color":()=>col("--cbord")});
+  A({id:"h-base",type:"line",source:"hbase",layout:{visibility:"none","line-join":"round"},paint:{"line-width":.95}},{"line-color":()=>col("--cbord")},"h-emp");
   A({id:"h-empl",type:"line",source:"empl",layout:{visibility:"none","line-join":"round"},paint:{"line-width":.8,"line-opacity":.85,"line-dasharray":[6.25,3.75]}},{"line-color":()=>col(sov?"--suRed":"--empInk")});
   A({id:"h-inner",type:"line",source:"hinner",layout:{visibility:"none","line-join":"round"},paint:{"line-width":.7,"line-dasharray":[2.9,4.3]}},{"line-color":()=>col("--mute")});
   A({id:"ru-l",type:"line",source:"ru-l",layout:{"line-join":"round"},paint:{"line-width":.8,"line-opacity":.85}},{"line-color":()=>col("--ruRed")});
   // aliados e inimigos
-  A({id:"rel-a",type:"fill",source:"rel",filter:["==",["get","tp"],"a"],paint:{"fill-opacity":.45}},{"fill-color":()=>col("light-dark(#8fcaff,#3d6f99)")});
-  A({id:"rel-e",type:"fill",source:"rel",filter:["!=",["get","tp"],"a"],paint:{"fill-pattern":"relh"}});
+  A({id:"rel-a",type:"fill",source:"rel",filter:["==",["get","tp"],"a"],paint:{"fill-opacity":.45}},{"fill-color":()=>col("light-dark(#8fcaff,#3d6f99)")},"h-emp");
+  A({id:"rel-e",type:"fill",source:"rel",filter:["!=",["get","tp"],"a"],paint:{"fill-pattern":"relh"}},null,"h-emp");
+  // máscara opaca sob o Estado russo histórico: esconde as linhas do mapa-base e a hachura de aliados/inimigos que caem dentro dele
+  A({id:"h-mask",type:"fill",source:"emp",layout:{visibility:"none"},paint:{}},{"fill-color":()=>col("--land")},"h-emp");
   // bacias
   A({id:"bas-f",type:"fill",source:"bas",paint:{"fill-color":["get","col"],"fill-opacity":["get","op"]}});
   A({id:"bas-l",type:"line",source:"bas",layout:{"line-join":"round"},paint:{"line-color":["get","col"],"line-width":["get","lw"]}});
@@ -446,7 +448,7 @@ function applyBase(){
   vis(["osm-bg","osm-water","osm-bord","osm-bru"],osm);
   const ramp=(a,b)=>["interpolate",["linear"],["zoom"],4.8,a,5.6,b];
   const set=(l,p,v)=>map.getLayer(l)&&map.setPaintProperty(l,p,v);
-  set("ctry-f","fill-opacity",osm?ramp(1,0):1);set("seamask","fill-opacity",osm?ramp(1,0):1);set("ctry-l","line-opacity",osm?ramp(1,0):1);
+  set("ctry-f","fill-opacity",osm?ramp(1,0):1);set("h-mask","fill-opacity",baseMode==="relief"?0:osm?ramp(1,0):1);set("seamask","fill-opacity",osm?ramp(1,0):1);set("ctry-l","line-opacity",osm?ramp(1,0):1);
   set("ru-l","line-opacity",osm?ramp(.85,0):.85);set("osm-bg","background-opacity",ramp(0,1));
   set("relief","hillshade-exaggeration",relAmt);
   const n=$("#mlBaseNote");if(n)n.textContent=osmFail&&osmOn?"OSM indisponível (rede ou bloqueio): usando o Natural Earth.":"";
@@ -500,7 +502,7 @@ async function go(y){
     if(hist){map.setPaintProperty("h-empl","line-dasharray",sov?undefined:[6.25,3.75]);restyle();}
   }
   const Yp=Math.min(y,2026);
-  vis(["ctry-l"],!hist||!P.base);vis(["ru-f","ru-l"],!hist);vis(["crimea"],!hist&&Yp>=2014);vis(["h-emp","h-empl"],hist);vis(["h-base","h-coast"],hist&&!!P.base);vis(["h-inner"],hist&&P.m==="ussr");
+  vis(["ctry-l"],!hist||!P.base);vis(["ru-f","ru-l"],!hist);vis(["crimea"],!hist&&Yp>=2014);vis(["h-emp","h-empl","h-mask"],hist);vis(["h-base","h-coast"],hist&&!!P.base);vis(["h-inner"],hist&&P.m==="ussr");
   applyBase();
   refresh();
 }
