@@ -391,3 +391,59 @@
   .observe(document.body,{childList:true,subtree:true});
  addEventListener("resize",function(){IDS.forEach(function(id){var el=document.getElementById(id);if(el)limitar(el);});});
 })();
+
+/* ===================================================================================
+   Gráfico flutuante (#chartSec com body.chart-float): mesmo comportamento das outras janelas.
+   Arrastar pela faixa de cima (a barra de botões, fora dos controles), redimensionar pelo canto
+   inferior direito, posição e tamanho em localStorage "atlasWin:chartSec", duplo clique na faixa restaura.
+   Só vale enquanto flutua: ao encaixar abaixo do mapa, o estilo inline é limpo. Só telas ≥ 701 px.
+   =================================================================================== */
+(function(){
+ "use strict";
+ if(!window.matchMedia("(min-width:701px)").matches)return;
+ var el=document.getElementById("chartSec");if(!el)return;
+ var K="atlasWin:chartSec",PROPS=["left","top","right","bottom","width","height"];
+ var INTER="button,a,input,select,textarea,label,summary,[contenteditable],.srcb,.gl,.seg";
+ function flutua(){return document.body.classList.contains("chart-float")&&!el.hidden;}
+ function ler(){try{return JSON.parse(localStorage.getItem(K)||"null");}catch(e){return null;}}
+ function gravar(){var o={};["left","top","width","height"].forEach(function(k){if(el.style[k])o[k[0]]=parseFloat(el.style[k]);});
+  try{if(Object.keys(o).length)localStorage.setItem(K,JSON.stringify(o));}catch(e){}}
+ function limpa(){PROPS.forEach(function(k){el.style[k]="";});}
+ function limitar(){ // não deixa o gráfico sair da tela
+  if(!flutua()||!el.style.left)return;var r=el.getBoundingClientRect(),dx=0,dy=0;
+  if(r.right>innerWidth)dx=innerWidth-r.right;if(r.left+dx<0)dx=-r.left;
+  if(r.bottom>innerHeight)dy=innerHeight-r.bottom;if(r.top+dy<0)dy=-r.top;
+  if(dx||dy){el.style.left=(parseFloat(el.style.left)+dx)+"px";el.style.top=(parseFloat(el.style.top)+dy)+"px";}}
+ function aplica(){
+  if(!flutua()){limpa();return;}
+  var o=ler();if(!o)return;
+  if(o.w)el.style.width=o.w+"px";if(o.h)el.style.height=o.h+"px";
+  if(o.l!=null){el.style.left=o.l+"px";el.style.top=o.t+"px";el.style.right="auto";el.style.bottom="auto";}
+  requestAnimationFrame(limitar);}
+ function naBarra(e){
+  if(!flutua()||e.target.closest(INTER))return false;
+  var h=el.querySelector(".chead"),r=el.getBoundingClientRect(),hb=h?h.getBoundingClientRect().bottom:r.top+28;
+  return e.clientY<=Math.max(hb,r.top+14);}
+ var dr=null;
+ el.addEventListener("pointermove",function(e){if(!dr)el.classList.toggle("cf-alca",naBarra(e));});
+ el.addEventListener("pointerleave",function(){if(!dr)el.classList.remove("cf-alca");});
+ el.addEventListener("pointerdown",function(e){
+  if(e.button!==0||!naBarra(e))return;
+  var r=el.getBoundingClientRect();
+  el.style.left=r.left+"px";el.style.top=r.top+"px";el.style.right="auto";el.style.bottom="auto";
+  dr={x:e.clientX,y:e.clientY,l:r.left,t:r.top};
+  el.setPointerCapture(e.pointerId);el.classList.add("arrastando");e.preventDefault();});
+ el.addEventListener("pointermove",function(e){if(!dr)return;
+  el.style.left=(dr.l+e.clientX-dr.x)+"px";el.style.top=(dr.t+e.clientY-dr.y)+"px";limitar();});
+ function solta(){if(!dr)return;dr=null;el.classList.remove("arrastando");gravar();}
+ el.addEventListener("pointerup",solta);el.addEventListener("pointercancel",solta);
+ el.addEventListener("dblclick",function(e){if(naBarra(e)){try{localStorage.removeItem(K);}catch(x){}limpa();e.preventDefault();}});
+ // o canto nativo (resize:both) escreve width/height inline; grava quando o usuário redimensiona
+ if(window.ResizeObserver){var t0;new ResizeObserver(function(){clearTimeout(t0);
+  t0=setTimeout(function(){if(!dr&&flutua()&&el.style.width){limitar();gravar();}},300);}).observe(el);}
+ var ant=null;new MutationObserver(function(){var f=flutua();if(f!==ant){ant=f;aplica();}})
+  .observe(document.body,{attributes:true,attributeFilter:["class"]});
+ new MutationObserver(function(){var f=flutua();if(f!==ant){ant=f;aplica();}}).observe(el,{attributes:true,attributeFilter:["hidden"]});
+ ant=flutua();aplica();
+ addEventListener("resize",limitar);
+})();

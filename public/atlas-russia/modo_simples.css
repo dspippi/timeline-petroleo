@@ -170,3 +170,11 @@ body.mh #trade{right:92px!important}
  body #ana.mwin{min-height:0}
  body #ana.mwin:not(.open){resize:none}
 }
+
+/* ---------- gráfico flutuante: faixa de cima para arrastar ---------- */
+@media (min-width:701px){
+ body.chart-float #chartSec{padding-top:14px}
+ body.chart-float #chartSec::before{content:"";position:absolute;top:4px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:var(--line);pointer-events:none}
+ body.chart-float #chartSec.cf-alca{cursor:move}
+ body.chart-float #chartSec.arrastando{opacity:.94;user-select:none;cursor:grabbing}
+}
