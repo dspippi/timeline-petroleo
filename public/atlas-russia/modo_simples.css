@@ -157,3 +157,6 @@ body.mh #trail .trh span{min-width:0}
  body.mh .mhdr .yrtrack{order:20;flex:1 1 100%;margin:0}
  body.mh .mhdr .by{margin-left:auto}
 }
+
+/* comércio exterior: à esquerda da coluna de botões do mapa (não sobrepõe) */
+body.mh #trade{right:92px!important}

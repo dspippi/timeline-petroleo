@@ -272,7 +272,7 @@ function cols(Yp,TR){
   D.forEach(d=>{const n=d.b.n;let m=colM.get(n);
     if(!m){const el=document.createElement("div");el.style.cssText="cursor:pointer;width:0;height:0";
       el.addEventListener("click",e=>{e.stopPropagation();C.select({k:"b",d:d.b});});
-      el.addEventListener("mousemove",e=>{const q=C.bprod(d.b,Math.min(curY,2026));C.tip(e,`${d.b.n} · ${Math.min(curY,2026)}: ≈ ${C.fmtN(q.o)} mil b/d de petróleo · ≈ ${C.fmtN(q.g)} milhões m³/d de gás`);});
+      el.addEventListener("mousemove",e=>{const q=C.bprod(d.b,Math.min(curY,2026));C.tip(e,`${d.b.n} · ${Math.min(curY,2026)}: ≈ ${C.fmtN(q.o)} kbpd de petróleo · ≈ ${C.fmtN(q.g)} milhões m³/d de gás`);});
       el.addEventListener("mouseleave",()=>C.untip());
       m=new maplibregl.Marker({element:el,anchor:"center",offset:[0,-11*sc]}).setLngLat(d.b.l).addTo(map);colM.set(n,m);}
     m.setOffset([0,-11*sc]);m.getElement().style.opacity=TR?.1:1;
