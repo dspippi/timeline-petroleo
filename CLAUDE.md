@@ -84,3 +84,7 @@ function parseLocalDate(s: string): Date {
 // ❌ wrong — UTC timezone shift
 new Date("2023-05-15");
 ```
+
+## Atlas da Rússia (independente)
+
+`public/atlas-russia/` é um painel estático separado, sem relação com o código da timeline. Ele é gerado a partir da pasta local "Geopolítica da Rússia" (via `scripts/sync-russia.sh`). Não leia nem edite essa pasta ao trabalhar na timeline. Pontos de contato: `app/russia/page.tsx` e um link em `app/page.tsx`.
