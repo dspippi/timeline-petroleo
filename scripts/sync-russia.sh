@@ -6,5 +6,8 @@ SRC="${1:?informe a pasta do painel}"
 DEST="$(cd "$(dirname "$0")/.." && pwd)/public/atlas-russia"
 rm -rf "$DEST" && mkdir -p "$DEST"
 cd "$SRC"
-cp -r index.html data.js ml.js ml_fonts.js portraits.js rel.json hist_hi.json world_hi.json world_prod.json vendor base_*.json "$DEST/"
+for f in *; do
+  case "$f" in iniciar.bat|iniciar.sh|LEIA-ME.txt) continue;; esac
+  cp -r "$f" "$DEST/"
+done
 echo "Painel copiado para $DEST"
