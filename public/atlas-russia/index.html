@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atlas do óleo e gás russo</title>
 <link rel="stylesheet" href="modo_simples.css">
+<link rel="stylesheet" href="fluxos.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <style>
@@ -568,7 +569,7 @@ body.chart-float .chead{flex-wrap:wrap;row-gap:2px}body.chart-float .chartbar{fl
     <label class="opt gp" hidden title="Platts JKM: GNL à vista entregue no Japão, Coreia, Taiwan e China, desde 2009"><input type="checkbox" id="cJkm" checked><span class="sw" style="color:var(--gJkm);border-top-style:dashed"></span> <span class="lt"><span class="gl" data-g="jkm">JKM</span>, GNL Ásia (US$/MMBtu)</span><span class="ls">JKM</span></label>
    </div>
    <button type="button" class="srcb" id="chartSrc" aria-label="Fontes e notas do gráfico" title="Fontes e notas">ⓘ</button>
-   <div class="seg" id="cmode" role="group" aria-label="O que o gráfico mostra"><button data-m="" class="on">Séries</button><button data-m="b" title="Produção empilhada por bacia (toda a bacia, inclusive fora da Rússia depois de 1991)">Bacias</button><button data-m="t" title="Exportações por país de destino (acima do zero) e importações por país de origem (abaixo do zero)">Comércio</button><button data-m="e" title="Produção por empresa operadora (petróleo: produção total de cada empresa desde 1993; gás: campos do atlas; o restante do total nacional em “outras”). Passe o mouse para ver os ativos no mapa; clique para abrir a ficha">Empresas</button><button data-m="w" title="Produção de cada país no mundo, com a participação da Rússia; EUA, Rússia, Arábia Saudita e Brasil em destaque">Mundo</button></div>
+   <div class="seg" id="cmode" role="group" aria-label="O que o gráfico mostra"><button data-m="" class="on">Séries</button><button data-m="b" title="Produção empilhada por bacia (toda a bacia, inclusive fora da Rússia depois de 1991)">Bacias</button><button data-m="t" title="Exportações por país de destino (acima do zero) e importações por país de origem (abaixo do zero)">Comércio</button><button data-m="e" title="Produção por empresa operadora (petróleo: produção total de cada empresa desde 1993; gás: campos do atlas; o restante do total nacional em “outras”). Passe o mouse para ver os ativos no mapa; clique para abrir a ficha">Empresas</button><button data-m="s" title="Fluxos: bacias, rotas e países de destino, no ano selecionado (petróleo em kbpd, gás em Mm³/d)">Fluxos</button><button data-m="w" title="Produção de cada país no mundo, com a participação da Rússia; EUA, Rússia, Arábia Saudita e Brasil em destaque">Mundo</button></div>
    <div class="seg" id="cfuel" role="group" aria-label="Combustível" hidden><button data-f="o" class="on">Petróleo</button><button data-f="g">Gás</button></div><div class="seg" id="cwv" role="group" aria-label="Países ou blocos" hidden><button data-v="p" class="on" title="Produção dos quatro países em destaque">Países</button><button data-v="b" title="Participação de OPEP, OPEP+, Oriente Médio e Rússia na produção mundial (%)">Blocos</button></div>
    <button id="chartFloatBtn" class="tb" title="Alternar entre gráfico flutuante e abaixo do mapa">Flutuar</button><button id="chartHideBtn" class="tb" title="Ocultar o gráfico (volta pelo botão Gráfico no mapa)">Ocultar</button>
   </div>
@@ -1313,6 +1314,7 @@ function tsrc(y){return TSRC.find(r=>y<=r[0])||TSRC[TSRC.length-1];}
 // fontes e notas ficam numa janela que abre por um ícone discreto (ⓘ)
 function srcBtn(html){return `<button type="button" class="srcb" data-src="${esc(html)}" aria-label="Fonte e notas" title="Fonte e notas">ⓘ</button>`;}
 function chartSrcText(){const y=Math.min(COMMIT??YEAR,2025),F=CF==="g"?"gás":"petróleo";
+ if(CMODE==="s"&&window.fluxosFonte)return window.fluxosFonte();
  if(CMODE==="t"){const sr=tsrc(y);return `<b>Comércio de ${F} em ${y}.</b> Fonte: ${esc(CF==="g"?sr[2]:sr[1])}.`;}
  if(CMODE==="b")return "<b>Produção por bacia.</b> Toda a bacia, inclusive fora da Rússia depois de 1991. Estimativas (≈) interpoladas entre anos de referência, a partir de Energy Institute, Rosstat e da literatura (Gustafson, Yergin); Império 1895–1913: <i>Народное хозяйство в 1913 году</i>.";
  if(CMODE==="w")return "<b>Produção mundial por país.</b> Energy Institute, <i>Statistical Review of World Energy</i>, via Our World in Data (dados até 2024; antes de 1965, The Shift Data Portal). Petróleo em kbpd, convertido de milhões de toneladas equivalentes de petróleo (1 Mtep por ano ≈ 20,08 kbpd); gás em Mm³/d, com o fator do próprio Energy Institute (1 Mtep por ano ≈ 3,19 Mm³/d). O gás bate com a série da Rússia nos outros modos; o petróleo pode diferir um pouco, porque vem de energia (TWh; 1 Mtep = 11,63 TWh). A Rússia aparece desde 1985; até 1991 a linha tracejada é a URSS inteira. Países: só EUA, Rússia (URSS até 1991), Arábia Saudita e Brasil no gráfico; a dica do ano traz o ranking. Blocos: OPEP somada com os membros de cada ano (entradas e saídas, desde 1960); OPEP+ = OPEP do ano mais os 10 sócios do acordo de dezembro de 2016 (Rússia, Cazaquistão, México, Omã, Azerbaijão, Malásia, Bahrein, Brunei, Sudão e Sudão do Sul), com o trecho anterior a 2017 só como referência e a URSS no lugar de Rússia, Cazaquistão e Azerbaijão antes de 1985; Oriente Médio conforme o Energy Institute.";
@@ -1334,7 +1336,7 @@ function tradeSeries(k,years){const cv=k==="g"?BCMD:1;
 // zoom horizontal do gráfico: roda do mouse aproxima; Shift+roda desloca; duplo clique volta ao período inteiro
 function setRange(a,b){const sp=Math.max(8,Math.min(125,b-a));if(a<1900){a=1900;}if(a+sp>2025)a=2025-sp;FROM=Math.max(1900,a);TO=Math.min(2025,FROM+sp);
  chartDraw();}
-function chartDraw(){const s=ch.node();const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;ch.selectAll("*").remove();
+function chartDraw(){const s=ch.node();const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;ch.selectAll("*").remove();if(CMODE==="s")return;
  const small=W<620;const F=FZ,fs=12*F;const cw=fs*0.6,oW=6*cw,gW=Math.max(5*cw,0);const RB=12*F+2;const m={t:24+20*F+RB+3,r:(small?32:44)*F,b:16+14*F,l:6+gW+10+oW+2};const oX=m.l-6-gW-10;
  const x=d3.scaleLinear([FROM,TO],[m.l,W-m.r]);
  // escalas ajustadas ao período visível (zoom): 5 divisões "redondas" para petróleo e gás; preço/câmbio com d3.nice
@@ -1546,5 +1548,6 @@ readout(null);eraPanel();
 <script src="capitulos.js"></script>
 <script src="fotos.js"></script>
 <script src="modo_simples.js"></script>
+<script src="fluxos.js"></script>
 </body>
 </html>
