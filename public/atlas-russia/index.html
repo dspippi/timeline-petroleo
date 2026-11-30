@@ -680,9 +680,9 @@ const KEEPIN=new Set(["Grão-Ducado da Finlândia","Emirado de Bukhara (protetor
 // rótulos da base válidos só em parte do período coberto por ela (ano inicial, ano final, nome alternativo fora do período)
 const LBLY={"Grande Horda":[0,1502],"Pskov":[0,1509],"Ryazan":[0,1520],"Tver":[0,1484],"Vyatka":[0,1488],"Canato de Cazã":[0,1551],"Canato de Astracã":[0,1555],"Canato da Sibéria":[0,1581],"Rep. do Extremo Oriente":[1920,1922],"Tuva":[1921,1944],"Manchúria":[0,1931,null],"Manchukuo (Japão)":[1932,1945]};
 // Nome conforme o ano dentro do período coberto por cada mapa-base: [ano inicial, ano final, nome] (nome null = some do mapa)
-const LR={"1900":{"Coreia":[[1905,1909,"Coreia (protetorado japonês)"],[1910,9999,"Coreia (Japão)"]],"Império Qing":[[1912,9999,"China"]]},
+const LR={"1900":{"Índia":[[0,9999,null]],"Coreia":[[1905,1909,"Coreia (protetorado japonês)"],[1910,9999,"Coreia (Japão)"]],"Império Qing":[[1912,9999,"China"]]},
  "1914":{"Grão-Ducado da Finlândia":[[1918,9999,"Finlândia"]],"Império Qing":[[1912,9999,"China"]]},
- "1920":{"Império Otomano":[[1923,9999,"Turquia"]],"Irã":[[0,1934,"Pérsia"]],"China (senhores da guerra)":[[1928,9999,"China"]]},
+ "1920":{"Emirado de Jabal Shammar":[[0,9999,"Négede (Ibn Saud)"]],"Hejaz":[[0,9999,null]],"Império Otomano":[[1923,9999,"Turquia"]],"Irã":[[0,1934,"Pérsia"]],"China (senhores da guerra)":[[1928,9999,"China"]]},
  "1930":{"Irã":[[0,1934,"Pérsia"]],"China (senhores da guerra)":[[0,9999,"China"]],"Mesopotâmia (Reino Unido)":[[1932,9999,"Iraque"]],"Jabal Shammar":[[0,9999,null]],"Emirado de Jabal Shammar":[[0,9999,null]],"Hejaz":[[0,1931,"Hejaz e Négede"],[1932,9999,"Arábia Saudita"]]},
  "1938":{"China (senhores da guerra)":[[0,9999,"China"]],"Mesopotâmia (Reino Unido)":[[0,9999,"Iraque"]],"Jabal Shammar":[[0,9999,null]],"Emirado de Jabal Shammar":[[0,9999,null]],"Hejaz":[[0,9999,null]]},
  "1960":{"Argélia":[[0,1961,"Argélia (França)"]],"Congo Belga":[[1960,1970,"Congo (Léopoldville)"],[1971,9999,"Zaire"]],"Líbia":[[0,1950,"Líbia (Reino Unido e França)"]],
@@ -706,7 +706,7 @@ const LR={"1900":{"Coreia":[[1905,1909,"Coreia (protetorado japonês)"],[1910,99
  "Sérvia":[[0,2002,"Iugoslávia (Sérvia e Montenegro)"],[2003,2005,"Sérvia e Montenegro"]],"Kosovo":[[0,2007,null]],"Tchéquia":[[0,1992,"Tchecoslováquia"]],"Eslováquia":[[0,1992,null]],
  "Macedônia do Norte":[[0,2018,"Macedônia"]],"Essuatíni":[[0,2017,"Suazilândia"]],"Hong Kong":[[0,1996,"Hong Kong (Reino Unido)"]],"RD do Congo":[[0,1996,"Zaire"]]}};
 // rótulos extras de cada mapa-base (partes de um país que ficam sem nome)
-const LX={"1500":[["Tver",[35.6,56.95],4],["Vyatka",[49.5,58.4],6]],"1960":[["Paquistão Oriental",[90.3,23.8],5],["Iêmen do Sul",[48.5,15.2],4]]};
+const LX={"1920":[["Reino do Hejaz",[39.2,21.8],6]],"1500":[["Tver",[35.6,56.95],4],["Vyatka",[49.5,58.4],6]],"1960":[["Paquistão Oriental",[90.3,23.8],5],["Iêmen do Sul",[48.5,15.2],4]]};
 // mapa-base do mundo para o ano: o retrato histórico mais recente; de 1948 a 1991, o de 1960 (com nomes ajustados ano a ano); de 1992 em diante, o mapa atual
 function baseKey(m,hk,Y){if(m==="emp"){const by=$("#bd").value==="emp"?hk:Math.min(Y,1945);return String(BASEY.filter(b=>b<=by).pop()||BASEY[0]);}
  if(m==="ussr"&&Y<1992)return Y<1948?"1945":"1960";return null;}
