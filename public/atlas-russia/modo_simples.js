@@ -4,10 +4,10 @@
 (function(){
  "use strict";
  var $=function(s){return document.querySelector(s);};
- // O que fica ligado na visão Simples: dutos, bacias, rotas marítimas e GNL e fluxo dos dutos.
+ // O que fica ligado na visão Simples (também a abertura do primeiro acesso): só dutos e países, com os nomes dos países ao passar o mouse.
  // Campos, colunas de produção e gráfico de séries ficam desligados (voltam pelo painel Mapa e pelo botão do gráfico).
- var ON=["lPip","lPlan","lSea","lBas","lCtry","lFlow","lMove","lCtryHov"];
- var OFF=["lFld","lBcol","lReg","lHub","lTrade","lTv","lRel","lNames","lOps","lFsz","lPname","bLine"];
+ var ON=["lPip","lCtry","lFlow","lMove","lCtryHov"];
+ var OFF=["lFld","lBcol","lReg","lHub","lTrade","lTv","lRel","lNames","lOps","lFsz","lPname","bLine","lPlan","lSea","lBas"];
  var SEL={bd:"auto",lExp:"off",lCity:"off"};
  function setBox(id,v){var e=$("#"+id);if(e&&e.checked!==v){e.checked=v;e.dispatchEvent(new Event("change",{bubbles:true}));}}
  function setSel(id,v){var e=$("#"+id);if(e&&e.value!==v&&[].some.call(e.options||[],function(o){return o.value===v;})){e.value=v;e.dispatchEvent(new Event("change",{bubbles:true}));}}
@@ -45,7 +45,7 @@
 
  var views=$("#views");if(!views)return;
  var btn=document.createElement("button");btn.type="button";btn.dataset.v="simples";btn.textContent="Simples";
- btn.title="Só dutos, bacias, rotas marítimas e campos";
+ btn.title="Só dutos e países: a abertura enxuta";
  views.insertBefore(btn,views.firstChild);
  btn.addEventListener("click",apply);
  // a visão Simples é a abertura padrão; quem já escolheu camadas antes mantém as suas
