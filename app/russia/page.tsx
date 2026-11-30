@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import RussiaFrame from "@/components/RussiaFrame";
 
-const titulo = "Atlas do óleo e gás russo: do Império ao Ártico";
+const titulo = "Atlas Geopolítico da Rússia";
 const descricao =
   "Atlas interativo da geopolítica do petróleo e do gás da Rússia, de 1480 a hoje: mapa, dutos, campos, empresas, mercados e capítulos guiados.";
 
