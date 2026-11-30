@@ -46,7 +46,7 @@ $("#ticks").innerHTML=[1500,1700,1871,1960,2026].map(y=>`<i style="left:${y2p(y)
 const BASEY=[1500,1530,1600,1650,1700,1715,1783,1800,1815,1880,1900,1914,1920,1930,1938,1945,1960];
 const USSR_IDS=new Set(["643","804","112","498","440","428","233","268","051","031","398","860","795","417","762"]);
 let G=null,HIST={},HK=[];const BASE={};
-const proj=d3.geoAlbers().rotate([-96,0]).center([0,62]).parallels([50,72]);
+const proj=d3.geoMercator().rotate([-100,0]);
 const path=d3.geoPath(proj);
 const svg=d3.select("#map"),gz=svg.append("g");
 const gLand=gz.append("path").attr("fill","var(--land)").attr("stroke","none");
@@ -59,7 +59,7 @@ let TR=d3.zoomIdentity,W=0,H=0;
 const zoom=d3.zoom().scaleExtent([1,14]).on("zoom",e=>{TR=e.transform;gz.attr("transform",TR);placeMarkers();labels();});
 svg.call(zoom).on("dblclick.zoom",null);
 function fit(){const r=$("#mapv").getBoundingClientRect();W=r.width;H=r.height;if(!W||!G)return;
-proj.fitExtent([[6,60],[W-6,H-60]],G.ru);zoom.extent([[0,0],[W,H]]).translateExtent([[-W*.6,-H*.6],[W*1.6,H*1.6]]);draw(true);}
+proj.fitExtent([[6,56],[W-6,H-56]],G.ru);zoom.extent([[0,0],[W,H]]).translateExtent([[-W*.6,-H*.6],[W*1.6,H*1.6]]);draw(true);}
 $("#reset").onclick=()=>svg.transition().duration(350).call(zoom.transform,d3.zoomIdentity);
 
 function baseKey(Y){if(Y<1946)return BASEY.filter(b=>b<=Math.min(Y,1945)).pop()||1500;return Y<1992?(Y<1948?1945:1960):null;}
