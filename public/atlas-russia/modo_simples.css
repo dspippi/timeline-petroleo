@@ -1,10 +1,10 @@
 /* modo_simples.css — ajustes de layout só para telas grandes.
+   Escala tipográfica: --fz (1 a 1.3 conforme a largura, ajustável em A+/A−) multiplica fontes E larguras dos painéis,
+   para que o número de linhas de cada texto não mude com o tamanho da fonte.
+   Passos: legenda 11.5 · detalhe 12 · corpo 14 · item/botão 14 · título de painel 19 · título do atlas 17 (× --fz).
    Arquivo separado do index.html de propósito: a timeline original fica intacta.
    --big cresce com a largura da tela; os blocos de texto ganham largura e altura (a fonte não muda). */
-:root{--big:1}
-@media (min-width:1400px){:root{--big:1.08}}
-@media (min-width:1800px){:root{--big:1.18}}
-@media (min-width:2200px){:root{--big:1.3}}
+:root{--big:var(--fz,1)}
 @media (min-width:1400px){
  /* eventos da era (esquerda) */
  body #era{width:min(calc(320px*var(--big)),36%);max-height:calc(100% - 24px)}
@@ -63,19 +63,19 @@ body.mh .mhdr .h1s{display:none}
 body.mh .mhdr .yrbox>.small{display:none}
 body.mh .mhdr #yLab{order:2;font-size:calc(22px*var(--fz));min-width:2.3em;text-align:center;flex:none}
 body.mh .mhdr .evb{order:3;flex:none}
-body.mh .mhdr .evb button{min-height:28px;min-width:30px;padding:0 6px}
-body.mh .mhdr #play{order:4;flex:none;min-height:28px;padding:0 9px;margin:0}
+body.mh .mhdr .evb button{min-height:calc(28px*var(--fz));min-width:30px;padding:0 6px}
+body.mh .mhdr #play{order:4;flex:none;min-height:calc(28px*var(--fz));padding:0 9px;margin:0}
 body.mh .mhdr #trBtn{display:none!important}
 body.mh .mhdr .mcnav{order:3;flex:0 1 auto;min-width:0}
 body.mh .mhdr .yrtrack{order:5;flex:1 1 300px;min-width:240px;margin:0 4px}
 body.mh .mhdr .mseg{order:6;flex:none}
-body.mh .mhdr #anaBtn{order:7;display:inline-flex;align-items:center;flex:none;min-height:28px;padding:0 10px;border:1px solid var(--verde);color:var(--verde);background:var(--bg);border-radius:14px;font-weight:700;font-size:calc(12.5px*var(--fz))}
+body.mh .mhdr #anaBtn{order:7;display:inline-flex;align-items:center;flex:none;min-height:calc(28px*var(--fz));padding:0 10px;border:1px solid var(--verde);color:var(--verde);background:var(--bg);border-radius:14px;font-weight:700;font-size:calc(12.5px*var(--fz))}
 body.mh .mhdr #compChip{order:8}
 body.mh .mhdr .by{order:9;flex:none;display:flex;align-items:center;gap:6px}
 body.mh .mhdr .by>.small{display:none}
 /* busca: ícone que abre por cima ao clicar (ou tecla /) */
-body.mh .mhdr .srch{position:relative;width:32px;height:30px;display:inline-block}
-body.mh .mhdr #q{position:absolute;right:0;top:0;width:32px;height:30px;padding:0 0 0 28px;cursor:pointer;color:transparent;transition:width .18s ease}
+body.mh .mhdr .srch{position:relative;width:calc(32px*var(--fz));height:calc(30px*var(--fz));display:inline-block}
+body.mh .mhdr #q{position:absolute;right:0;top:0;width:calc(32px*var(--fz));height:calc(30px*var(--fz));padding:0 0 0 calc(28px*var(--fz));cursor:pointer;color:transparent;transition:width .18s ease}
 body.mh .mhdr #q::placeholder{color:transparent}
 body.mh .mhdr #q:focus{width:min(340px,70vw);padding-right:8px;cursor:text;color:var(--ink);z-index:70;background-color:var(--bg)}
 body.mh .mhdr #q:focus::placeholder{color:var(--mute)}
@@ -91,13 +91,13 @@ body.mh .mhdr .yrtrack{padding-bottom:calc(37px*var(--fz))}
 body.mh .mhdr .eraband{height:calc(37px*var(--fz))}
 /* modo */
 body.mh .mseg{display:inline-flex;border:1px solid var(--verde);border-radius:6px;overflow:hidden}
-body.mh .mseg button{border:0;border-radius:0;min-height:28px;padding:0 11px;background:var(--bg);color:var(--verde);font-weight:700}
+body.mh .mseg button{border:0;border-radius:0;min-height:calc(28px*var(--fz));padding:0 11px;background:var(--bg);color:var(--verde);font-weight:700}
 body.mh .mseg button+button{border-left:1px solid var(--verde)}
 body.mh .mseg button.on{background:var(--verde);color:#fff}
 /* navegação entre capítulos (durante um capítulo) */
 body.mh .mcnav{display:flex;align-items:center;border:1px solid var(--verde);border-radius:6px;overflow:hidden;max-width:360px}
 body.mh .mcnav[hidden]{display:none}
-body.mh .mcnav button{border:0;border-radius:0;min-height:28px;background:var(--bg);color:var(--verde);font-weight:700;padding:0 9px}
+body.mh .mcnav button{border:0;border-radius:0;min-height:calc(28px*var(--fz));background:var(--bg);color:var(--verde);font-weight:700;padding:0 9px}
 body.mh .mcnav button:disabled{opacity:.35}
 body.mh .mcnav .mcn{color:var(--ink);font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1;border-left:1px solid var(--line);border-right:1px solid var(--line)}
 body.mh .mcnav .mcn span{color:var(--mute)}
@@ -110,7 +110,7 @@ body.mh.estudar #era,body.mh.estudar #rcol,body.mh.estudar #trade,body.mh.estuda
 /* botões do mapa: coluna no canto direito, embaixo */
 body.mh .mzoom{position:absolute;right:10px;bottom:34px;left:auto;top:auto;z-index:6;display:flex;flex-direction:column;align-items:stretch;gap:4px;margin:0}
 body.mh .mzoom>*{box-shadow:0 1px 4px #0002}
-body.mh .mzoom button{min-width:34px;min-height:30px;padding:0 8px;font-size:calc(12.5px*var(--fz))}
+body.mh .mzoom button{min-width:calc(34px*var(--fz));min-height:calc(30px*var(--fz));padding:0 8px;font-size:calc(13px*var(--fz))}
 body.mh .mzoom .seg{display:flex;flex-direction:column}
 body.mh .mzoom .seg button+button{border-left:1px solid var(--line);border-top:0}
 /* eventos do ano: legenda no alto do mapa */
@@ -118,22 +118,23 @@ body.mh .mev{position:absolute;left:50%;top:8px;transform:translateX(-50%);z-ind
  background:var(--card);border:1px solid var(--line);box-shadow:0 1px 4px #0002;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:auto!important}
 body.mh .mev:empty{display:none}
 /* lista de capítulos */
-body.mh .mcap{position:absolute;left:12px;top:12px;z-index:7;width:min(430px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;
+body.mh .mcap{position:absolute;left:12px;top:12px;z-index:7;width:min(calc(430px*var(--fz)),calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;
  padding:12px 14px;box-shadow:0 8px 24px #0003;font-size:calc(14px*var(--fz));line-height:1.4}
 body.mh .mcap[hidden]{display:none}
-body.mh .mcap .mch{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+body.mh .mcap .mch{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 14px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+body.mh .mcap .mch .small{white-space:nowrap}
 body.mh .mcap h3{margin:0;font-size:calc(19px*var(--fz));color:var(--verde)}
 body.mh .mcap h4{margin:12px 0 4px;font-size:calc(11.5px*var(--fz));letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
-body.mh .mcap .mcl{margin:6px 0 4px;color:var(--mute)}
+body.mh .mcap .mcl{margin:8px 0 4px;color:var(--mute);font-size:calc(13px*var(--fz));line-height:1.4}
 body.mh .mcap .mcg{display:flex;flex-direction:column;gap:2px}
 body.mh .mcap .mci{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-left:3px solid transparent;background:none;padding:5px 8px;min-height:0;cursor:pointer;border-radius:0}
 body.mh .mcap .mci:hover,body.mh .mcap .mci:focus-visible{background:light-dark(#9b1b3012,#d4404d26);border-left-color:var(--verde)}
 body.mh .mcap .mct{flex:1;min-width:0;display:flex;flex-direction:column}
-body.mh .mcap .mct b{font-weight:700;color:var(--ink)}
-body.mh .mcap .mct small{color:var(--mute);font-size:.86em}
+body.mh .mcap .mct b{font-weight:700;color:var(--ink);font-size:calc(14px*var(--fz));line-height:1.25}
+body.mh .mcap .mct small{color:var(--mute);font-size:calc(12px*var(--fz));line-height:1.3;margin-top:1px}
 body.mh .mcap .mci.ok .mct b{color:var(--mute)}
 body.mh .mcap .mok{color:var(--verde);font-weight:700}
-body.mh .mcap .mpr{color:var(--mute);font-size:.82em;white-space:nowrap}
+body.mh .mcap .mpr{color:var(--mute);font-size:calc(11.5px*var(--fz));white-space:nowrap;align-self:center}
 body.mh .mcap .mcont{display:block;width:100%;text-align:left;margin:8px 0 2px;padding:8px 10px;background:var(--verde);color:#fff;border:0;border-radius:4px;cursor:pointer}
 body.mh .mcap .mcont small{opacity:.85}
 body.mh .mcap .mlink{border:0;background:none;padding:0;min-height:0;color:var(--verde);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
@@ -194,3 +195,31 @@ body.mh #trade{right:92px!important}
 #chartTab th,#chartTab td{padding:2px 8px;text-align:right;border-bottom:1px solid var(--line);font-size:13px}
 #chartTab thead th{position:sticky;top:0;background:var(--bg)}
 #chartTab tbody th{text-align:left}
+
+/* ---------- larguras de janelas acompanham a escala da fonte (≥ 701 px) ---------- */
+@media (min-width:701px){
+ body .trailp{width:min(calc(390px*var(--fz)),calc(100% - 24px))}
+ body #lineLeg{width:min(calc(330px*var(--fz)),calc(100% - 24px))}
+ body #glpop{max-width:calc(340px*var(--fz))}
+}
+@media (min-width:701px){
+ body #rcol{width:min(calc(250px*var(--fz)),34%)}
+ body #rcol #ruler{font-size:calc(13px*var(--fz))}
+ body #rcol #cpanel{font-size:calc(13px*var(--fz))}
+}
+
+/* ---------- menu Mapa: colunas que quebram em vez de espremer; seletores ao lado do rótulo sem cortar ---------- */
+@media (min-width:701px){
+ body #mapPanel{width:min(calc(1180px*var(--fz)),calc(100% - 24px))}
+ body #mapPanel .mcols{grid-template-columns:repeat(auto-fit,minmax(calc(215px*var(--fz)),1fr));gap:4px calc(20px*var(--fz))}
+ body #mapPanel .mtop{gap:4px calc(24px*var(--fz));align-items:center}
+ body #mapPanel .mrow{flex-wrap:wrap}
+ body #mapPanel .mrow .gl{white-space:nowrap}
+ body #mapPanel .mrow>select{flex:0 1 auto;width:auto;min-width:0}
+ body #mapPanel .mrow .seg{flex-wrap:wrap}
+ body #mapPanel label.opt{line-height:1.25;align-items:center}
+ body #mapPanel label.opt.sel{flex-wrap:wrap;gap:2px 8px}
+ body #mapPanel label.opt.sel select{flex:1 1 auto;width:auto;min-width:min(100%,8.5em);max-width:100%}
+ body #mapPanel label.opt input[type=checkbox]{flex:none;width:calc(14px*var(--fz));height:calc(14px*var(--fz));margin:0}
+ body #mapPanel label.opt>.small{font-size:.85em}
+}
