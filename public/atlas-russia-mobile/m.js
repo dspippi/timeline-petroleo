@@ -50,8 +50,8 @@ const proj=d3.geoMercator().rotate([-100,0]);
 const path=d3.geoPath(proj);
 const svg=d3.select("#map"),gz=svg.append("g");
 const gLand=gz.append("path").attr("fill","var(--land)").attr("stroke","none");
-const gRu=gz.append("path").attr("fill","var(--ru)").attr("fill-opacity",.85).attr("stroke","#d98a8a").attr("stroke-width",1).attr("vector-effect","non-scaling-stroke");
-const gBord=gz.append("path").attr("fill","none").attr("stroke","#5b6671").attr("stroke-width",.7).attr("vector-effect","non-scaling-stroke");
+const gRu=gz.append("path").attr("stroke-width",1.2).attr("vector-effect","non-scaling-stroke");
+const gBord=gz.append("path").attr("fill","none").attr("stroke","var(--cbord)").attr("stroke-width",.7).attr("vector-effect","non-scaling-stroke");
 const gPipe=gz.append("g");
 const gLbl=svg.append("g");
 const gMk=svg.append("g");
@@ -80,7 +80,7 @@ async function draw(force){
  else ruShape=Y<1992?G.ussr:G.ru;
  if(bk){const b=await loadBase(bk);if(tok!==drawTok)return;lines={type:"MultiLineString",coordinates:b.m};labs=b.l;}
  else{lines=G.mesh;labs=COUNTRIES;}
- gRu.attr("d",path(ruShape));gBord.attr("d",path(lines));
+ gRu.attr("d",path(ruShape)).attr("fill",Y<1918?"var(--emp)":Y<1992?"var(--ussr)":"var(--ru)").attr("stroke",Y<1918?"var(--empInk)":Y<1992?"var(--suLine)":"var(--ruLine)");gBord.attr("d",path(lines));
  LABS=labs.filter(l=>l[2]>2).map(l=>({n:l[0],p:l[1],a:l[2]}));
  RLBL=Y<1547?"GRÃO-PRINCIPADO DE MOSCOU":Y<1721?"CZARADO DA RÚSSIA":Y<1918?"IMPÉRIO RUSSO":Y<1922?"RÚSSIA SOVIÉTICA":Y<1992?"URSS":"RÚSSIA";
  layers();labels();}
@@ -106,7 +106,7 @@ function layers(){
   const v=fprodAt(d,YY);const r=v>0?Math.min(17,3.5+Math.sqrt(v)*.62):3;MK.push({d,r,v,xy:proj(d.c)});}
  MK.sort((a,b)=>b.r-a.r);
  const m=gMk.selectAll("g.mk").data(MK,x=>x.d.n).join(e=>{const g=e.append("g").attr("class","mk");g.append("circle").attr("class","hit").attr("fill","transparent");g.append("circle").attr("class","dot");g.on("click",(ev,x)=>{ev.stopPropagation();showField(x.d);});return g;});
- m.select(".dot").attr("r",x=>x.r).attr("fill",x=>x.d.t==="oil"?"var(--oil)":"var(--gas)").attr("fill-opacity",x=>x.v>0?.8:.35).attr("stroke","#10151a").attr("stroke-width",1);
+ m.select(".dot").attr("r",x=>x.r).attr("fill",x=>x.d.t==="oil"?"var(--oil)":"var(--gas)").attr("fill-opacity",x=>x.v>0?.85:.4).attr("stroke",x=>x.d.t==="oil"?"var(--bg)":"var(--gasEdge)").attr("stroke-width",1);
  m.select(".hit").attr("r",x=>Math.max(15,x.r+6));
  m.order();placeMarkers();
  const nO=MK.filter(x=>x.d.t==="oil").length,nG=MK.length-nO;
@@ -147,7 +147,7 @@ function chart(){if(VIEW!=="chart")return;const sv=d3.select(cs);sv.selectAll("*
  const rng=d3.range(FROM,TO+1),g=sv.append("g");
  const ax=g.append("g").attr("transform",`translate(0,${H-m.b})`).call(d3.axisBottom(x).tickValues([1900,1920,1940,1960,1980,2000,2020]).tickFormat(d3.format("d")).tickSizeOuter(0));
  // governantes (faixas)
- LEADERS.forEach((L,i)=>{const a=Math.max(FROM,L[1]),b=Math.min(TO+1,L[2]);if(b<=a)return;g.append("rect").attr("x",x(a)).attr("y",m.t).attr("width",x(b)-x(a)).attr("height",H-m.t-m.b).attr("fill","#fff").attr("opacity",i%2?.04:0);});
+ LEADERS.forEach((L,i)=>{const a=Math.max(FROM,L[1]),b=Math.min(TO+1,L[2]);if(b<=a)return;g.append("rect").attr("x",x(a)).attr("y",m.t).attr("width",x(b)-x(a)).attr("height",H-m.t-m.b).attr("fill","var(--ink)").attr("opacity",i%2?.04:0);});
  let yO,yG,yP,note="";
  const fo=y=>{const a=interp(OIL,y),b=interp(OILT,y);return a!=null?a*KO:b!=null?b*KO:null;};
  const line=(f,sc)=>d3.line().defined(y=>f(y)!=null).x(y=>x(y)).y(y=>sc(f(y)))(rng);
@@ -156,15 +156,15 @@ function chart(){if(VIEW!=="chart")return;const sv=d3.select(cs);sv.selectAll("*
   const oM=d3.max(rng,y=>Math.max(fo(y)||0,(interp(OILT,y)||0)*KO))||1,gM=d3.max(rng,y=>(interp(GAS,y)||0)*KG)||1;
   yO=d3.scaleLinear([0,oM*1.08],[H-m.b,m.t]).nice(4);yG=d3.scaleLinear([0,gM*1.08],[H-m.b,m.t]).nice(4);
   g.append("g").attr("transform",`translate(${m.l},0)`).call(d3.axisLeft(yO).ticks(4).tickSize(-(W-m.l-m.r)).tickFormat(d=>nf(d))).select(".domain").remove();
-  if(SERIES.p){const pM=d3.max(rng,y=>interp(PRICE,y)||0);yP=d3.scaleLinear([0,pM*1.08],[H-m.b,m.t]).nice(4);g.append("g").attr("transform",`translate(${W-m.r},0)`).call(d3.axisRight(yP).ticks(4).tickFormat(d=>"$"+d)).selectAll("text").attr("fill","#c9a0ff");}
-  else g.append("g").attr("transform",`translate(${W-m.r},0)`).call(d3.axisRight(yG).ticks(4).tickFormat(d=>nf(d))).selectAll("text").attr("fill","var(--gas)");
-  g.selectAll(".tick text").filter(function(){return this.parentNode.parentNode.getAttribute("transform")===`translate(${m.l},0)`}).attr("fill","var(--oil)");
-  if(SERIES.o){g.append("path").attr("d",line(y=>{const v=interp(OILT,y);return v!=null?v*KO:null},yO)).attr("fill","none").attr("stroke","var(--oil)").attr("stroke-width",1.8).attr("stroke-dasharray","5 3");
-   g.append("path").attr("d",line(y=>{const v=interp(OIL,y);return v!=null?v*KO:null},yO)).attr("fill","none").attr("stroke","var(--oil)").attr("stroke-width",2.6);}
-  if(SERIES.g)g.append("path").attr("d",line(y=>{const v=interp(GAS,y);return v!=null?v*KG:null},yG)).attr("fill","none").attr("stroke","var(--gas)").attr("stroke-width",2.6);
-  if(SERIES.p)g.append("path").attr("d",line(y=>interp(PRICE,y),yP)).attr("fill","none").attr("stroke","#c9a0ff").attr("stroke-width",2).attr("stroke-dasharray","2 3");
-  g.append("text").attr("x",2).attr("y",m.t-8).attr("font-size",11).attr("font-weight",700).attr("fill","var(--oil)").text("kbpd");
-  g.append("text").attr("x",W-m.r).attr("y",m.t-8).attr("text-anchor","end").attr("font-size",11).attr("font-weight",700).attr("fill",SERIES.p?"#c9a0ff":"var(--gas)").text(SERIES.p?"Brent US$/bbl":"Mm³/d");
+  if(SERIES.p){const pM=d3.max(rng,y=>interp(PRICE,y)||0);yP=d3.scaleLinear([0,pM*1.08],[H-m.b,m.t]).nice(4);g.append("g").attr("transform",`translate(${W-m.r},0)`).call(d3.axisRight(yP).ticks(4).tickFormat(d=>"$"+d)).selectAll("text").attr("fill","var(--chBrent)");}
+  else g.append("g").attr("transform",`translate(${W-m.r},0)`).call(d3.axisRight(yG).ticks(4).tickFormat(d=>nf(d))).selectAll("text").attr("fill","var(--gasTx)");
+  g.selectAll(".tick text").filter(function(){return this.parentNode.parentNode.getAttribute("transform")===`translate(${m.l},0)`}).attr("fill","var(--chOil)");
+  if(SERIES.o){g.append("path").attr("d",line(y=>{const v=interp(OILT,y);return v!=null?v*KO:null},yO)).attr("fill","none").attr("stroke","var(--chOil)").attr("stroke-width",1.8).attr("stroke-dasharray","5 3");
+   g.append("path").attr("d",line(y=>{const v=interp(OIL,y);return v!=null?v*KO:null},yO)).attr("fill","none").attr("stroke","var(--chOil)").attr("stroke-width",2.6);}
+  if(SERIES.g)g.append("path").attr("d",line(y=>{const v=interp(GAS,y);return v!=null?v*KG:null},yG)).attr("fill","none").attr("stroke","var(--chGas)").attr("stroke-width",2.6);
+  if(SERIES.p)g.append("path").attr("d",line(y=>interp(PRICE,y),yP)).attr("fill","none").attr("stroke","var(--chBrent)").attr("stroke-width",2).attr("stroke-dasharray","2 3");
+  g.append("text").attr("x",2).attr("y",m.t-8).attr("font-size",11).attr("font-weight",700).attr("fill","var(--chOil)").text("kbpd");
+  g.append("text").attr("x",W-m.r).attr("y",m.t-8).attr("text-anchor","end").attr("font-size",11).attr("font-weight",700).attr("fill",SERIES.p?"var(--chBrent)":"var(--gasTx)").text(SERIES.p?"Brent US$/bbl":"Mm³/d");
  }else{
   const k=CFUEL,BS=BASINS.filter(b=>BPROD[b.n]&&BPROD[b.n][k].length);
   const ord=[...BS].sort((a,b)=>(BPROD[a.n][k][0]||[9999])[0]-(BPROD[b.n][k][0]||[9999])[0]);
@@ -172,15 +172,15 @@ function chart(){if(VIEW!=="chart")return;const sv=d3.select(cs);sv.selectAll("*
   const mx=d3.max(st[st.length-1],d=>d[1])||1;const sc=d3.scaleLinear([0,mx*1.05],[H-m.b,m.t]).nice(4);yO=sc;
   g.append("g").attr("transform",`translate(${m.l},0)`).call(d3.axisLeft(sc).ticks(4).tickSize(-(W-m.l-m.r)).tickFormat(d=>nf(d))).select(".domain").remove();
   const ar=d3.area().x(d=>x(d.data)).y0(d=>sc(d[0])).y1(d=>sc(d[1])).curve(d3.curveMonotoneX);
-  g.append("g").selectAll("path").data(st).join("path").attr("d",ar).attr("fill",d=>BC(d.key)).attr("fill-opacity",.9).attr("stroke","#14181d").attr("stroke-width",.5);
-  g.append("text").attr("x",2).attr("y",m.t-8).attr("font-size",11).attr("font-weight",700).attr("fill",k==="o"?"var(--oil)":"var(--gas)").text(k==="o"?"kbpd":"Mm³/d");
+  g.append("g").selectAll("path").data(st).join("path").attr("d",ar).attr("fill",d=>BC(d.key)).attr("fill-opacity",.9).attr("stroke","var(--bg)").attr("stroke-width",.5);
+  g.append("text").attr("x",2).attr("y",m.t-8).attr("font-size",11).attr("font-weight",700).attr("fill",k==="o"?"var(--chOil)":"var(--gasTx)").text(k==="o"?"kbpd":"Mm³/d");
   CH_ST={st,ord};
   $("#lg").innerHTML=ord.filter(b=>st.find(s=>s.key===b.n).some(v=>v[1]-v[0]>0.5)).map(b=>`<span class="lg"><i style="background:${BC(b.n)}"></i>${esc(b.n.replace(/ \(.*\)$/,""))}</span>`).join("");}
- g.selectAll(".tick text").attr("font-size",10.5);g.selectAll(".tick line,.domain").attr("stroke","#2d353d");g.selectAll(".tick text").filter(function(){return !this.getAttribute("fill")}).attr("fill","#98a2ac");
+ g.selectAll(".tick text").attr("font-size",10.5);g.selectAll(".tick line,.domain").attr("stroke","var(--line)");g.selectAll(".tick text").filter(function(){return !this.getAttribute("fill")}).attr("fill","var(--mute)");
  // marcos do ano e cursor
- Object.keys(EVENTS).map(Number).filter(v=>v>=FROM&&v<=TO).forEach(yv=>g.append("line").attr("x1",x(yv)).attr("x2",x(yv)).attr("y1",H-m.b).attr("y2",H-m.b-7).attr("stroke","#98a2ac").attr("stroke-width",2));
+ Object.keys(EVENTS).map(Number).filter(v=>v>=FROM&&v<=TO).forEach(yv=>g.append("line").attr("x1",x(yv)).attr("x2",x(yv)).attr("y1",H-m.b).attr("y2",H-m.b-7).attr("stroke","var(--mute)").attr("stroke-width",2));
  const cy=Math.max(FROM,Math.min(TO,YEAR));
- g.append("line").attr("x1",x(cy)).attr("x2",x(cy)).attr("y1",m.t-2).attr("y2",H-m.b).attr("stroke","var(--acc)").attr("stroke-width",1.8);
+ g.append("line").attr("x1",x(cy)).attr("x2",x(cy)).attr("y1",m.t-2).attr("y2",H-m.b).attr("stroke","var(--verde)").attr("stroke-width",1.8);
  g.append("rect").attr("x",0).attr("y",0).attr("width",W).attr("height",H).attr("fill","transparent").style("cursor","ew-resize");
  CHX=x;CHW=[FROM,TO];readout();}
 let CH_ST=null,CHX=null,CHW=[1895,2025];
@@ -207,7 +207,14 @@ function chips2(){const el=$("#chips2");
 $("#chips1").onclick=e=>{const b=e.target.closest("button");if(!b)return;CM=b.dataset.m;document.querySelectorAll("#chips1 button").forEach(x=>x.classList.toggle("on",x===b));chips2();chart();};
 $("#chips2").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.s)SERIES[b.dataset.s]=!SERIES[b.dataset.s];if(b.dataset.f)CFUEL=b.dataset.f;chips2();chart();};
 // legenda das bacias fica abaixo dos botões
-const lgStyle=document.createElement("style");lgStyle.textContent=".lg{font-size:11px;color:#98a2ac;display:inline-flex;align-items:center;gap:4px;margin-right:6px}.lg i{width:9px;height:9px;border-radius:2px;display:inline-block}";document.head.appendChild(lgStyle);
+const lgStyle=document.createElement("style");lgStyle.textContent=".lg{font-size:11px;color:var(--mute);display:inline-flex;align-items:center;gap:4px;margin-right:6px}.lg i{width:9px;height:9px;border-radius:2px;display:inline-block}";document.head.appendChild(lgStyle);
+
+// ---------- tema (dia/noite, mesmas cores do desktop; padrão = sistema) ----------
+const mq=matchMedia("(prefers-color-scheme: dark)");
+const isDark=()=>{const t=document.documentElement.getAttribute("data-theme");return t?t==="dark":mq.matches;};
+function themeIcon(){$("#theme").textContent=isDark()?"☀":"☾";$("#theme").setAttribute("aria-label",isDark()?"Mudar para o modo dia":"Mudar para o modo noturno");}
+$("#theme").onclick=()=>{const t=isDark()?"light":"dark";document.documentElement.setAttribute("data-theme",t);store.set("mTheme",t);themeIcon();};
+mq.addEventListener&&mq.addEventListener("change",themeIcon);themeIcon();
 
 // ---------- controles ----------
 let raf=0;
