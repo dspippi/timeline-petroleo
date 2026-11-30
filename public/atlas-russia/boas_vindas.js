@@ -8,7 +8,7 @@
  function lsGet(){try{return localStorage.getItem(KEY);}catch(e){return null;}}
  function lsSet(v){try{localStorage.setItem(KEY,v);}catch(e){}}
  var root=null,prevFocus=null;
- var TXT_D=[["Estudar","Dez capítulos e três temas, em ordem. O mapa vai ao ano e ao lugar certos e mostra só o que importa."],
+ var TXT_D=[["Estudar","Dez capítulos e seis temas, em ordem. O mapa vai ao ano e ao lugar certos e mostra só o que importa."],
   ["Explorar","O atlas abre limpo, só com países, bacias, dutos e rotas marítimas. No botão Mapa você liga o resto, troca a projeção (plana ou globo) e vê cada ano com campos e fronteiras."],
   ["Linha do tempo","No alto: de Moscóvia à Rússia de hoje, com eras, anos e marcos. As setas ← e → pulam de marco em marco."],
   ["Gráfico","Botão Gráfico, no mapa: produção (petróleo em kbpd, gás em Mm³/d), preços, bacias, comércio e empresas."],
@@ -59,12 +59,12 @@
     '<p class="bv-sub">'+(MOB?"A história do óleo e gás russo, de 1480 a hoje.":"A história do óleo e gás russo no mapa, de 1480 a hoje.")+'</p>'+
     '<div class="bv-g">'+T.map(function(x){return "<div><b>"+esc(x[0])+"</b><span>"+esc(x[1])+"</span></div>";}).join("")+"</div>"+
     '<div class="bv-b"><button type="button" class="bv-go">Entrar no atlas</button>'+
-    '<button type="button" class="bv-tour" aria-disabled="true" title="O tour guiado ainda está em preparação">Tour pelo site <em>EM BREVE</em></button></div>'+
+    '</div>'+
     '<label class="bv-nv"><input type="checkbox" checked> Não mostrar ao abrir</label>'+
     '<p class="bv-cr">Mapa: Natural Earth. Dutos e dados: atlas próprio, com fontes na página de dados.</p></div>';
    document.body.appendChild(root);globe(root);
    root.querySelector(".bv-go").addEventListener("click",fechar);
-   root.querySelector(".bv-tour").addEventListener("click",function(e){e.preventDefault();});
+   
   }
   root.hidden=false;document.addEventListener("keydown",tecla,true);
   requestAnimationFrame(function(){root.classList.add("on");var b=root.querySelector(".bv-go");if(b)b.focus();});

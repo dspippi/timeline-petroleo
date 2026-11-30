@@ -238,8 +238,31 @@
 
  var LIST=TRAILS.filter(function(t){return t.cap;}).concat(TRAILS.filter(function(t){return !t.cap;}));
  var modo=LS.get("atlasModo","estudar");
- function prog(){return LS.get("atlasCap",{});}           // {id:{i:passo máximo visto, n:total, ok:concluído}}
- function salva(id,i,ok){var P=prog(),o=P[id]||{};o.i=Math.max(o.i||0,i);o.n=(TRAILS.find(function(t){return t.id===id;})||{s:[]}).s.length;if(ok)o.ok=1;o.u=Date.now();P[id]=o;LS.set("atlasCap",P);}
+ /* Progresso por passo, com chave estável (ano|título): reordenar passos não perde o que o leitor já viu.
+    {id:{i:passo máximo visto, k:chave desse passo, n:total, ok:concluído}} */
+ var ORDEM_ANTIGA={ // ordem dos passos antes de 30/11/2026, para migrar o progresso salvo só com o índice
+  c5:["Hitler mira o Cáucaso","Começa o gás encanado","Reparações e Comecon","O Volga-Urais assume","O mundo se enche de óleo barato"],
+  c6:["A maior bacia do país","Druzhba","O gás da Ásia Central","Gás por tubos","Petrodólares","O gás da Sibéria chega à Europa","O preço desaba"],
+  c8:["A regra do Kremlin","A recuperação","Rotas novas, sem trânsito","O caso Yukos","O gás como arma","Campeões nacionais e a Geórgia"],
+  c9:["O ESPO e a China","Sacalina: o primeiro GNL","Nord Stream: sem passar pela Ucrânia","Crimeia e sanções","OPEP+","Ártico e Power of Siberia"]};
+ function trilha(id){return TRAILS.find(function(t){return t.id===id;});}
+ function chavePasso(t,i){var s=t&&t.s[i];return s?s.y+"|"+s.t:null;}
+ function achaIdx(t,k,titulo){
+  for(var j=0;j<t.s.length;j++){if(k?chavePasso(t,j)===k:t.s[j].t===titulo)return j;}
+  return -1;
+ }
+ function prog(){
+  var P=LS.get("atlasCap",{});
+  Object.keys(P).forEach(function(id){
+   var o=P[id],t=trilha(id);if(!o||!t)return;
+   var j=-1;
+   if(o.k)j=achaIdx(t,o.k);
+   else if(o.i!=null&&ORDEM_ANTIGA[id])j=achaIdx(t,null,ORDEM_ANTIGA[id][o.i]);
+   if(j>=0)o.i=j;
+  });
+  return P;
+ }
+ function salva(id,i,ok){var P=prog(),o=P[id]||{},t=trilha(id);o.i=Math.max(o.i||0,i);o.k=chavePasso(t,o.i);o.n=(t||{s:[]}).s.length;if(ok)o.ok=1;o.u=Date.now();P[id]=o;LS.set("atlasCap",P);}
  function rotulo(t){var k=CAPITULOS.indexOf(t);return k>=0?"Cap. "+(k+1):"Tema";}
  function irmaos(t){return LIST.filter(function(x){return !!x.cap===!!t.cap;});}
 
@@ -264,7 +287,7 @@
   var tu=ult&&TRAILS.find(function(t){return t.id===ult;});
   var feitos=CAPITULOS.filter(function(c){return (P[c.id]||{}).ok;}).length;
   panel.innerHTML='<div class="mch"><h3>Estudar</h3><span class="small">'+feitos+" de "+CAPITULOS.length+" capítulos concluídos</span></div>"+
-   '<p class="mcl">Cada capítulo tem de 3 a 5 passos: o mapa vai ao ano e ao lugar certos e mostra só o que importa.</p>'+
+   '<p class="mcl">Cada capítulo tem de 5 a 7 passos: o mapa vai ao ano e ao lugar certos e mostra só o que importa.</p>'+
    (tu?'<button type="button" class="mcont" data-cap="'+tu.id+'" data-go="'+Math.min(P[ult].i,tu.s.length-1)+'">Continuar: <b>'+esc(rotulo(tu))+" · "+esc(tu.t)+"</b> <small>passo "+(Math.min(P[ult].i,tu.s.length-1)+1)+" de "+tu.s.length+"</small></button>":"")+
    '<h4>A história, em ordem</h4><div class="mcg">'+CAPITULOS.map(item).join("")+"</div>"+
    '<h4>Temas que atravessam as eras</h4><div class="mcg">'+TRAILS.filter(function(t){return !t.cap;}).map(item).join("")+"</div>"+
@@ -317,20 +340,43 @@
    var off=$("#chartMode").value==="off";
    if(st.ch&&off)applyChartMode("below");else if(!st.ch&&!off)applyChartMode("off");
   }
-  navega();
+  navega();emiteHash("#"+T.id+"-"+(i+1));
  }
  new MutationObserver(function(){aposPasso();}).observe(trail,{childList:true});
  new MutationObserver(function(){
   var em=document.body.classList.contains("trailon");
   if(em){aposPasso();return;}
   if(visto&&visto.i===visto.n-1)salva(visto.id,visto.i,true); // saiu no último passo: capítulo concluído
-  visto=null;nav.hidden=true;
+  var estava=!!visto;visto=null;nav.hidden=true;if(estava)emiteHash("");
   if(modo==="estudar"){desenha();panel.hidden=false;}
  }).observe(document.body,{attributes:true,attributeFilter:["class"]});
  $("#trail").addEventListener("click",function(e){
   var nx=e.target.closest(".mqnext");
   if(nx&&TRL){salva(TRL.T.id,TRL.i,true);abre(nx.dataset.next,0);}
  });
+
+ /* Links diretos (#c3-2 = capítulo 3, passo 2; temas: #id-passo). O atlas atualiza o próprio endereço e avisa a página
+    que o contém (postMessage); a página repassa o endereço de volta ao abrir e ao usar o botão Voltar. */
+ function emiteHash(h){
+  if(ignoraHash)return;
+  try{var u=h||(location.pathname+location.search);if(h!==location.hash)history.replaceState(null,"",u);}catch(e){}
+  try{if(window.parent!==window)window.parent.postMessage({atlas:"hash",h:h},location.origin);}catch(e){}
+ }
+ var ignoraHash=false;
+ function irHash(h){
+  var m=/^#([\w-]+)-(\d+)$/.exec(h||"");
+  var T=m&&TRAILS.find(function(t){return t.id===m[1];});
+  if(T){var i=Math.max(0,Math.min(T.s.length-1,+m[2]-1));if(TRL&&TRL.T===T&&TRL.i===i)return;ignoraHash=true;try{abre(T.id,i);}finally{ignoraHash=false;}}
+  else if(TRL&&!h){ignoraHash=true;try{trEnd();}finally{ignoraHash=false;}}
+ }
+ window.addEventListener("message",function(e){
+  if(e.origin!==location.origin||!e.data||e.data.atlas!=="goto")return;
+  irHash(e.data.h||"");
+ });
+ if(/^#[\w-]+-\d+$/.test(location.hash)){
+  var h0=location.hash,tent=0;
+  (function tenta(){if(typeof trStart==="function"&&typeof TRL!=="undefined"){irHash(h0);}else if(tent++<40)setTimeout(tenta,250);})();
+ }
 
  setModo(modo,true);
 })();
@@ -476,3 +522,36 @@
  var d=document.createElement("p");d.className="lnkDados";
  d.innerHTML='<b>Todos os números, ano a ano:</b> <a href="dados.html" target="_blank" rel="noopener">abrir a tabela de dados com as fontes</a> (mesmos dados do atlas, com o que é valor lançado, interpolado ou estimado).';
  var h=p.firstElementChild;if(h&&/^H\d$/.test(h.tagName))h.insertAdjacentElement("afterend",d);else p.insertBefore(d,p.firstChild);})();
+
+/* Gráfico em tabela (acessibilidade): botão "Tabela" na barra do gráfico; mostra os valores do modo Séries
+   (petróleo em kbpd, gás em Mm³/d, Brent e câmbio) do período visível. Nos outros modos, remete aos dados completos. */
+(function(){
+ var bar=document.getElementById("chartFloatBtn");if(!bar||document.getElementById("chartTabBtn"))return;
+ var btn=document.createElement("button");btn.id="chartTabBtn";btn.className="tb";btn.type="button";btn.textContent="Tabela";
+ btn.title="Ver os dados do gráfico em tabela";btn.setAttribute("aria-haspopup","dialog");
+ bar.parentNode.insertBefore(btn,bar);
+ var box=document.createElement("div");box.id="chartTab";box.hidden=true;box.setAttribute("role","dialog");box.setAttribute("aria-label","Dados do gráfico em tabela");
+ document.body.appendChild(box);
+ function fmt(v,d){return v==null?"–":v.toLocaleString("pt-BR",{maximumFractionDigits:d});}
+ function monta(){
+  var h='<div class="ctb"><b>Dados do gráfico</b><button type="button" class="ctx" aria-label="Fechar a tabela">✕</button></div>';
+  var A=window.ATLAS_CH;
+  if(!A){return;}
+  if(A.modo()!==""){
+   h+='<p class="small">A tabela cobre o modo Séries. Para os outros modos, veja <a href="dados.html" target="_blank" rel="noopener">todos os números, ano a ano</a>.</p>';
+  }else{
+   var ft=A.fromTo(),a=Math.round(ft[0]),b=Math.round(ft[1]),passo=(b-a)>40?5:(b-a)>15?2:1,anos=[];
+   for(var y=a;y<=b;y+=passo)anos.push(y);if(anos[anos.length-1]!==b)anos.push(b);
+   var cols=[["Petróleo (kbpd)",OIL,A.KO,0],["Gás (Mm³/d)",GAS,A.KG,0],["Brent (US$/barril)",PRICE,1,1],["Câmbio (₽/US$)",FX,1,2]];
+   h+='<table><caption class="sr-only">Valores a cada '+passo+(passo>1?" anos":" ano")+', de '+a+' a '+b+'</caption><thead><tr><th scope="col">Ano</th>'+cols.map(function(c){return '<th scope="col">'+c[0]+"</th>";}).join("")+"</tr></thead><tbody>";
+   anos.forEach(function(y){h+='<tr><th scope="row">'+y+"</th>"+cols.map(function(c){var r=null;try{r=A.interp(c[1],y);}catch(e){}return "<td>"+fmt(r?r.v*c[2]:null,c[3])+"</td>";}).join("")+"</tr>";});
+   h+="</tbody></table>";
+  }
+  box.innerHTML=h;
+ }
+ function abre(){monta();box.hidden=false;btn.setAttribute("aria-expanded","true");var x=box.querySelector(".ctx");if(x)x.focus();}
+ function fecha(){box.hidden=true;btn.setAttribute("aria-expanded","false");btn.focus();}
+ btn.addEventListener("click",function(){box.hidden?abre():fecha();});
+ box.addEventListener("click",function(e){if(e.target.closest(".ctx"))fecha();});
+ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!box.hidden)fecha();});
+})();

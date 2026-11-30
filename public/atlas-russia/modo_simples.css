@@ -133,7 +133,7 @@ body.mh .mcap .mct b{font-weight:700;color:var(--ink)}
 body.mh .mcap .mct small{color:var(--mute);font-size:.86em}
 body.mh .mcap .mci.ok .mct b{color:var(--mute)}
 body.mh .mcap .mok{color:var(--verde);font-weight:700}
-body.mh .mcap .mpr{color:var(--mute);font-size:.82em;white-space:nowrap}
+body.mh .mcap .mpr{color:var(--mute);font-size:max(12px,.82em);white-space:nowrap}
 body.mh .mcap .mcont{display:block;width:100%;text-align:left;margin:8px 0 2px;padding:8px 10px;background:var(--verde);color:#fff;border:0;border-radius:4px;cursor:pointer}
 body.mh .mcap .mcont small{opacity:.85}
 body.mh .mcap .mlink{border:0;background:none;padding:0;min-height:0;color:var(--verde);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
@@ -178,3 +178,19 @@ body.mh #trade{right:92px!important}
  body.chart-float #chartSec.cf-alca{cursor:move}
  body.chart-float #chartSec.arrastando{opacity:.94;user-select:none;cursor:grabbing}
 }
+
+/* foco visível nos botões do mapa */
+.maplibregl-ctrl-group button:focus-visible{outline:2px solid #C9A227!important;outline-offset:-2px}
+
+/* texto só para leitores de tela */
+.sr-only{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* tabela de dados do gráfico */
+#chartTab{position:fixed;right:12px;bottom:12px;z-index:60;max-height:60vh;max-width:min(94vw,520px);overflow:auto;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;box-shadow:0 4px 18px #0004;padding:8px 10px;font-size:13px}
+#chartTab[hidden]{display:none}
+#chartTab .ctb{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+#chartTab .ctx{background:none;border:1px solid var(--line);color:var(--ink);cursor:pointer;border-radius:4px;padding:2px 8px;font-size:13px}
+#chartTab table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+#chartTab th,#chartTab td{padding:2px 8px;text-align:right;border-bottom:1px solid var(--line);font-size:13px}
+#chartTab thead th{position:sticky;top:0;background:var(--bg)}
+#chartTab tbody th{text-align:left}
