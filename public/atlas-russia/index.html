@@ -50,6 +50,8 @@ text.ct.in,text.ct.yoff{display:none!important}
 .trailp{position:absolute;left:12px;top:12px;z-index:7;width:min(390px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;padding:10px 14px 12px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--verde);box-shadow:0 8px 24px #0003;font-size:calc(14px*var(--fz));line-height:1.45}
 .trailp .trh{display:flex;align-items:center;gap:8px;font-size:calc(12px*var(--fz));color:var(--mute)}.trailp .trh b{color:var(--verde)}.trailp .trh button{margin-left:auto}
 .trailp h3{margin:6px 0 6px;font-size:calc(17px*var(--fz));color:var(--ink)}
+.trailp .trf{margin:4px 0 8px}.trailp .trf img{display:block;width:100%;max-height:180px;object-fit:cover;border-radius:4px;background:var(--line)}
+.trailp .trf figcaption{font-size:calc(11.5px*var(--fz));color:var(--mute);line-height:1.35;margin-top:3px}.trailp .trf figcaption span{opacity:.85}.trailp .trf figcaption a{color:inherit}
 .trailp .trd{display:flex;gap:4px;margin:6px 0 2px}.trailp .trd button{flex:1;height:6px;min-height:0;padding:0;border:0;background:var(--line);cursor:pointer}.trailp .trd button.on{background:var(--verde)}.trailp .trd button.done{background:light-dark(#8cc9a8,#2f6b4c)}
 .trailp .tro{margin:8px 0;padding:6px 9px;border-left:3px solid #f5a300;background:light-dark(#fff6e0,#3a2f12)}
 .trailp .trn{display:flex;gap:8px;margin-top:10px}.trailp .trn button{flex:1}
@@ -1218,10 +1220,13 @@ function trDeco(g,x,m,W,H,fs,st,inD){const c=st.ch||{},top=m.t,bot=H-m.b,rm=matc
   g.append("circle").attr("cx",xx).attr("cy",yy+4).attr("r",3.5).attr("fill","#c77700");
   g.append("text").attr("x",xx+(end?-6:6)).attr("y",yy+fs*0.35).attr("text-anchor",end?"end":"start").attr("font-size",fs).attr("font-weight",700).attr("fill","#a85f00").attr("paint-order","stroke").attr("stroke",C("--bg")).attr("stroke-width",4).text(t);});
 }
+// foto livre da parada (fotos.js: chave "capítulo:título"), sempre com autor e licença
+function trFoto(T,st){const F=window.FOTOS&&FOTOS[T.id+":"+st.t];if(!F)return"";
+ return `<figure class="trf"><a href="${esc(F.u)}" target="_blank" rel="noopener" title="Abrir no Wikimedia Commons"><img src="${esc(F.f)}" alt="${esc(F.c)}" loading="lazy"></a><figcaption>${esc(F.c)} <span>· ${esc(F.a)}, <a href="${esc(F.u)}" target="_blank" rel="noopener">${esc(F.l)}</a>, via Wikimedia Commons</span></figcaption></figure>`;}
 function trPanel(){const el=$("#trail");if(!TRL){el.hidden=true;return;}const T=TRL.T,i=TRL.i,st=T.s[i],n=T.s.length;el.hidden=false;
  el.innerHTML=`<div class="trh">🧭 <span><b>${esc(T.t)}</b> · parada ${i+1} de ${n}</span><button type="button" data-tx="1" title="Sair da trilha (Esc)">Sair ✕</button></div>
  <div class="trd">${T.s.map((z,j)=>`<button type="button" data-ti="${j}" class="${j===i?"on":j<i?"done":""}" aria-label="Parada ${j+1}: ${esc(z.t)}" title="${z.y} · ${esc(z.t)}"></button>`).join("")}</div>
- <h3>${esc(st.t)}</h3>${paras(st.x)}${st.o?`<div class="tro">👁 <b>Observe:</b> ${glossify(esc(st.o))}</div>`:""}
+ <h3>${esc(st.t)}</h3>${trFoto(T,st)}${paras(st.x)}${st.o?`<div class="tro">👁 <b>Observe:</b> ${glossify(esc(st.o))}</div>`:""}
  <div class="trn"><button type="button" data-tp="1" ${i?"":"disabled"}>◀ Anterior</button>${isMob()&&st.ch?`<button type="button" data-tg="1" title="Ver o gráfico desta parada">📈</button>`:""}<button type="button" data-tn="1" class="on">${i<n-1?"Próxima ▶":"Concluir ✓"}</button></div>`;el.scrollTop=0;}
 function trGo(i){if(!TRL)return;const T=TRL.T;i=Math.max(0,Math.min(T.s.length-1,i));const prev=TRL.i>=0?T.s[TRL.i].y:null;TRL.i=i;const st=T.s[i];{const pp=st.p||(T.L||{}).p||"a";if(pp!==PROD){PROD=pp;syncProd();markView&&markView();}}
  stopPlay();lockYear=null;state.hl=st.hc?COMP.find(c=>c.k===st.hc)||null:null;TRL.va=prev!=null&&prev<st.y?prev:null;
@@ -1539,6 +1544,7 @@ readout(null);eraPanel();
 }
 </script>
 <script src="capitulos.js"></script>
+<script src="fotos.js"></script>
 <script src="modo_simples.js"></script>
 </body>
 </html>
