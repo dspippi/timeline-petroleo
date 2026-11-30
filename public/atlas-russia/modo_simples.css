@@ -133,7 +133,7 @@ body.mh .mcap .mct b{font-weight:700;color:var(--ink)}
 body.mh .mcap .mct small{color:var(--mute);font-size:.86em}
 body.mh .mcap .mci.ok .mct b{color:var(--mute)}
 body.mh .mcap .mok{color:var(--verde);font-weight:700}
-body.mh .mcap .mpr{color:var(--mute);font-size:max(12px,.82em);white-space:nowrap}
+body.mh .mcap .mpr{color:var(--mute);font-size:.82em;white-space:nowrap}
 body.mh .mcap .mcont{display:block;width:100%;text-align:left;margin:8px 0 2px;padding:8px 10px;background:var(--verde);color:#fff;border:0;border-radius:4px;cursor:pointer}
 body.mh .mcap .mcont small{opacity:.85}
 body.mh .mcap .mlink{border:0;background:none;padding:0;min-height:0;color:var(--verde);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
