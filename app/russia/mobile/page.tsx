@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "Atlas do óleo e gás russo (celular)",
+  title: "Atlas Geopolítico da Rússia (celular)",
 };
 
 export default function RussiaMobilePage() {

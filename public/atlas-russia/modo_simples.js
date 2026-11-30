@@ -5,9 +5,9 @@
  "use strict";
  var $=function(s){return document.querySelector(s);};
  // O que fica ligado na visão Simples (também a abertura do primeiro acesso): países, bacias, dutos (gás e petróleo) e rotas marítimas, com os nomes dos países ao passar o mouse.
- // Campos, colunas de produção e gráfico de séries ficam desligados (voltam pelo painel Mapa e pelo botão do gráfico).
+ // Campos e gráfico de séries ficam desligados (voltam pelo painel Mapa e pelo botão do gráfico).
  var ON=["lPip","lCtry","lFlow","lMove","lCtryHov","lBas","lSea"];
- var OFF=["lFld","lBcol","lReg","lHub","lTrade","lTv","lRel","lNames","lOps","lFsz","lPname","bLine","lPlan"];
+ var OFF=["lFld","lReg","lHub","lTrade","lTv","lRel","lNames","lOps","lFsz","lPname","bLine","lPlan"];
  var SEL={bd:"auto",lExp:"off",lCity:"off"};
  function setBox(id,v){var e=$("#"+id);if(e&&e.checked!==v){e.checked=v;e.dispatchEvent(new Event("change",{bubbles:true}));}}
  function setSel(id,v){var e=$("#"+id);if(e&&e.value!==v&&[].some.call(e.options||[],function(o){return o.value===v;})){e.value=v;e.dispatchEvent(new Event("change",{bubbles:true}));}}
@@ -48,9 +48,8 @@
  btn.title="Países, bacias, dutos e rotas marítimas: a abertura enxuta";
  views.insertBefore(btn,views.firstChild);
  btn.addEventListener("click",apply);
- // a visão Simples é a abertura padrão; quem já escolheu camadas antes mantém as suas
- var seen=null;try{seen=localStorage.getItem("atlasUI");}catch(e){}
- if(seen===null)apply();
+ // a visão Simples é sempre a abertura: as camadas salvas na visita anterior são ignoradas
+ apply();
 
  // ---------- painel de eventos como janela: arrasta pelo título, redimensiona pelo canto ----------
  var era=$("#era"),KEY="atlasEraBox",desk=function(){return window.matchMedia("(min-width:701px)").matches;};

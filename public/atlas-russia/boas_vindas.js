@@ -55,7 +55,7 @@
    root=document.createElement("div");root.id="bv";if(MOB)root.classList.add("mob");
    root.setAttribute("role","dialog");root.setAttribute("aria-modal","true");root.setAttribute("aria-labelledby","bvT");
    var T=MOB?TXT_M:TXT_D;
-   root.innerHTML='<div class="bv-card"><p class="bv-eye">GEOPOLÍTICA DA ENERGIA · RÚSSIA</p><h2 id="bvT">Do Império ao Ártico</h2>'+
+   root.innerHTML='<div class="bv-card"><p class="bv-eye">GEOPOLÍTICA DA ENERGIA · RÚSSIA</p><h2 id="bvT">Atlas Geopolítico da Rússia</h2>'+
     '<p class="bv-sub">'+(MOB?"A história do óleo e gás russo, de 1480 a hoje.":"A história do óleo e gás russo no mapa, de 1480 a hoje.")+'</p>'+
     '<div class="bv-g">'+T.map(function(x){return "<div><b>"+esc(x[0])+"</b><span>"+esc(x[1])+"</span></div>";}).join("")+"</div>"+
     '<div class="bv-b"><button type="button" class="bv-go">Entrar no atlas</button>'+

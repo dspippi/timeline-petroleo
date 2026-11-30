@@ -128,7 +128,7 @@ body.mh .mcap h4{margin:12px 0 4px;font-size:calc(11.5px*var(--fz));letter-spaci
 body.mh .mcap .mcl{margin:8px 0 4px;color:var(--mute);font-size:calc(13px*var(--fz));line-height:1.4}
 body.mh .mcap .mcg{display:flex;flex-direction:column;gap:2px}
 body.mh .mcap .mci{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-left:3px solid transparent;background:none;padding:5px 8px;min-height:0;cursor:pointer;border-radius:0}
-body.mh .mcap .mci:hover,body.mh .mcap .mci:focus-visible{background:light-dark(#9b1b3012,#d4404d26);border-left-color:var(--verde)}
+body.mh .mcap .mci:hover,body.mh .mcap .mci:focus-visible{background:light-dark(#d52b1e12,#d52b1e26);border-left-color:var(--verde)}
 body.mh .mcap .mct{flex:1;min-width:0;display:flex;flex-direction:column}
 body.mh .mcap .mct b{font-weight:700;color:var(--ink);font-size:calc(14px*var(--fz));line-height:1.25}
 body.mh .mcap .mct small{color:var(--mute);font-size:calc(12px*var(--fz));line-height:1.3;margin-top:1px}
@@ -139,7 +139,7 @@ body.mh .mcap .mcont{display:block;width:100%;text-align:left;margin:8px 0 2px;p
 body.mh .mcap .mcont small{opacity:.85}
 body.mh .mcap .mlink{border:0;background:none;padding:0;min-height:0;color:var(--verde);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
 /* dentro do capítulo: ideia central e botão do próximo capítulo */
-body.mh #trail .mideia{margin:8px 0 4px;padding:7px 10px;background:light-dark(#9b1b3014,#9b1b302e);border-radius:4px}
+body.mh #trail .mideia{margin:8px 0 4px;padding:7px 10px;background:light-dark(#d52b1e14,#d52b1e2e);border-radius:4px}
 body.mh #trail .mideia b{display:block;font-size:.78em;letter-spacing:.05em;text-transform:uppercase;color:var(--verde)}
 body.mh #trail .mqnext{flex-basis:100%;background:var(--verde);color:#fff;border-color:var(--verde);font-weight:700}
 body.mh #trail .trn{flex-wrap:wrap}
@@ -222,4 +222,29 @@ body.mh #trade{right:92px!important}
  body #mapPanel label.opt.sel select{flex:1 1 auto;width:auto;min-width:min(100%,8.5em);max-width:100%}
  body #mapPanel label.opt input[type=checkbox]{flex:none;width:calc(14px*var(--fz));height:calc(14px*var(--fz));margin:0}
  body #mapPanel label.opt>.small{font-size:.85em}
+}
+
+/* ---------- alinhamento do cabeçalho e dos painéis ---------- */
+@media (min-width:701px){
+ /* todos os controles do cabeçalho com a mesma altura e o mesmo canto */
+ body.mh .mhdr .mseg button,body.mh .mhdr .mcnav button,body.mh .mhdr .evb button,body.mh .mhdr #play,body.mh .mhdr #anaBtn,body.mh .mhdr .by .tb,body.mh .mhdr #q{min-height:calc(30px*var(--fz));height:calc(30px*var(--fz));box-sizing:border-box;line-height:1}
+ body.mh .mhdr .mseg,body.mh .mhdr .mcnav,body.mh .mhdr .by .tb,body.mh .mhdr #q,body.mh .mhdr #anaBtn,body.mh .mhdr #play{border-radius:6px}
+ body.mh .mhdr .by .tb{display:inline-flex;align-items:center;justify-content:center;padding:0 11px}
+ body.mh .mhdr .by .qhelp{width:calc(30px*var(--fz));padding:0}
+ body.mh .mhdr .srch{width:calc(30px*var(--fz));height:calc(30px*var(--fz))}
+ body.mh .mhdr #q{width:calc(30px*var(--fz));padding-left:calc(26px*var(--fz))}
+ body.mh .mhdr .by{gap:8px}
+ body.mh .mhdr .mseg button{display:inline-flex;align-items:center}
+ /* título e ano na mesma linha de base visual */
+ body.mh .mhdr h1{font-size:calc(18px*var(--fz));line-height:1.2}
+ body.mh .mhdr #yLab{line-height:1.2}
+ /* botões do mapa: mesma largura, texto centralizado */
+ body.mh .mzoom{width:calc(84px*var(--fz));gap:6px}
+ body.mh .mzoom button{width:100%;box-sizing:border-box;text-align:center;justify-content:center}
+ body.mh .mzoom .seg{width:100%}
+ body.mh .mzoom .seg button{border-radius:0}
+ /* lista de capítulos: itens alinhados com o título e os subtítulos */
+ body.mh .mcap .mcg{margin:0 -8px 0 -11px}
+ body.mh .mcap .mch{align-items:baseline}
+ body.mh .mcap .mpr{min-width:4.2em;text-align:right}
 }

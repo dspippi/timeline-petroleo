@@ -3,28 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Atlas do óleo e gás russo</title>
+<title>Atlas Geopolítico da Rússia</title>
 <link rel="stylesheet" href="modo_simples.css">
 <link rel="stylesheet" href="fluxos.css">
 <link rel="stylesheet" href="boas_vindas.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: institucional e direto, no padrão visual da Petrobras.
    IDEA: um painel de estudo da companhia: mapa como peça principal, linha do tempo que move o mapa.
    PICTURE: o mapa com campos, dutos, bacias e fronteiras históricas; o gráfico embaixo comanda o ano.
-   COLOUR and TYPE: branco predominante, verde Petrobras como cor principal, azul-escuro e amarelo de apoio, cinza; PT Sans (substituta da Petrobras Sans).
+   COLOUR and TYPE: branco predominante, verde Petrobras como cor principal, azul-escuro e amarelo de apoio, cinza; Trebuchet MS.
    LAYOUT: rótulo, título com traço amarelo, barra de controles fixa, mapa e gráfico redimensionáveis, cantos retos. */
 :root{color-scheme:light dark;--fz:1;
- --verde:light-dark(#9b1b30,#d4404d);--amarelo:#fdc82f;--azul:#006298;--cinza:#75787b;--cinza-claro:#e8e8e8;
+ --verde:light-dark(#d52b1e,#d52b1e);--amarelo:#fdc82f;--azul:#006298;--cinza:#75787b;--cinza-claro:#e8e8e8;
  --bg:light-dark(#ffffff,#0e1320);--ink:light-dark(#000000,#f2f2f2);--mute:light-dark(#5f6265,#a7aaad);
  --line:light-dark(#e8e8e8,#2d3546);--sea:light-dark(#ffffff,#0e1320);--land:light-dark(#e8e8e8,#222a3a);
  --cbord:light-dark(#8f9593,#6f7a8f);--ru:light-dark(#0039a629,#0039a64d);--ussr:light-dark(#cc000022,#cc000040);--emp:light-dark(#ffd70047,#ffd70033);
  --ruBlue:#0039a6;--ruRed:#d52b1e;--suRed:#cc0000;--suGold:#ffd700;--empInk:light-dark(#000000,#ffd700);--card:light-dark(#fffffff2,#141a28f2);
- --oil:light-dark(#2b2b2b,#dedede);--gasEdge:light-dark(#6b4c00,#1a1a1a);--gas:light-dark(#ffbf00,#ffd23f);--price:light-dark(#fdc82f,#fdc82f);--fx:light-dark(#8a3ffc,#be95ff);--chOil:light-dark(#000000,#f2f2f2);--chGas:light-dark(#f7b500,#ffd23f);--chGasTx:light-dark(#8a6500,#ffd23f);--chBrent:light-dark(#2a6f97,#6fb1d6);--gEu:light-dark(#c2185b,#f06292);--gJkm:light-dark(#1565c0,#64b5f6);--plan:light-dark(#75787b,#8d9093);--hist:#fdc82f;--histInk:light-dark(#000000,#fdc82f);--border:light-dark(#9b1b30,#d4404d)}
+ --oil:light-dark(#2b2b2b,#dedede);--gasEdge:light-dark(#6b4c00,#1a1a1a);--gas:light-dark(#ffbf00,#ffd23f);--price:light-dark(#fdc82f,#fdc82f);--fx:light-dark(#8a3ffc,#be95ff);--chOil:light-dark(#000000,#f2f2f2);--chGas:light-dark(#f7b500,#ffd23f);--chGasTx:light-dark(#8a6500,#ffd23f);--chBrent:light-dark(#2a6f97,#6fb1d6);--gEu:light-dark(#c2185b,#f06292);--gJkm:light-dark(#1565c0,#64b5f6);--plan:light-dark(#75787b,#8d9093);--hist:#fdc82f;--histInk:light-dark(#000000,#fdc82f);--border:light-dark(#d52b1e,#d52b1e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:calc(16px*var(--fz))/1.45 "Petrobras Sans","PT Sans",Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:calc(16px*var(--fz))/1.45 "Trebuchet MS",sans-serif;overflow-x:clip}
 .band{padding:clamp(18px,3vw,36px) max(3vw,14px)}
 .wrap{max-width:1720px;margin:0 auto}
 h1{font-size:calc(clamp(28px,3.4vw,42px)*var(--fz));line-height:1.15;margin:0 0 8px;font-weight:700;text-wrap:balance}
@@ -44,7 +42,7 @@ text.ct.in,text.ct.yoff{display:none!important}
 .evb{display:inline-flex}
 .ana{display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex:1 1 100%;font-size:calc(13px*var(--fz))}
 .ana label{display:inline-flex;align-items:center;gap:4px;padding:1px 9px 1px 5px;border:1px solid var(--line);border-radius:12px;cursor:pointer;user-select:none;color:var(--mute)}
-.ana label:has(input:checked){border-color:var(--verde);color:var(--ink);background:light-dark(#9b1b3012,#d4404d26)}
+.ana label:has(input:checked){border-color:var(--verde);color:var(--ink);background:light-dark(#d52b1e12,#d52b1e26)}
 .ana input{accent-color:var(--verde);margin:0}
 #regLeg{display:flex;flex-wrap:wrap;gap:3px 8px;margin:2px 0 6px 22px}#regLeg button,.rgb{display:inline-flex;align-items:center;gap:4px;min-height:0;padding:1px 6px;border:1px solid var(--line);border-radius:10px;background:none;font-size:calc(11.5px*var(--fz));cursor:pointer;color:var(--ink)}#regLeg i,.rgb i{width:9px;height:9px;border-radius:50%;display:inline-block}
 .rgt{width:100%;border-collapse:collapse;margin:6px 0}.rgt th{text-align:left;vertical-align:top;width:34%;padding:4px 6px 4px 0;color:var(--mute);font-weight:700}.rgt td{padding:4px 0;border-bottom:1px solid var(--line)}
@@ -58,7 +56,7 @@ text.ct.in,text.ct.yoff{display:none!important}
 .trailp .tro{margin:8px 0;padding:6px 9px;border-left:3px solid #f5a300;background:light-dark(#fff6e0,#3a2f12)}
 .trailp .trn{display:flex;gap:8px;margin-top:10px}.trailp .trn button{flex:1}
 #trMenu{position:fixed;z-index:60;min-width:300px;padding:6px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--verde);box-shadow:0 6px 18px #0003}
-#trMenu button{display:block;width:100%;text-align:left;padding:8px 10px;min-height:0;border:0;background:none;cursor:pointer}#trMenu button:hover{background:light-dark(#9b1b3012,#d4404d26)}#trMenu small{display:block;color:var(--mute)}
+#trMenu button{display:block;width:100%;text-align:left;padding:8px 10px;min-height:0;border:0;background:none;cursor:pointer}#trMenu button:hover{background:light-dark(#d52b1e12,#d52b1e26)}#trMenu small{display:block;color:var(--mute)}
 #map.trailing g.fld:not(.tron),#map.trailing g.pipe:not(.tron),#map.trailing g.lng:not(.tron),#map.trailing g.hub:not(.tron),#map.trailing g.seag:not(.tron),#map.trailing g.cols,#map.trailing g.exp,#map.trailing text.fn:not(.tron){opacity:.1!important;transition:opacity .6s}
 #map.trailing g.fld.tron,#map.trailing g.pipe.tron,#map.trailing g.lng.tron{opacity:1;transition:opacity .6s}
 #map.trailing text.ct:not(.tron):not(.big){opacity:.3}
@@ -130,7 +128,7 @@ ol.ops .now{font-weight:600}
 details.est{margin:6px 0 8px;border:1px solid var(--line);border-left:3px solid var(--gas);border-radius:6px;padding:4px 8px;font-size:12.5px;line-height:1.4;background:color-mix(in srgb,var(--gas) 7%,transparent)}
 details.est summary{cursor:pointer;display:flex;align-items:center;gap:6px;font-weight:700;list-style:none}details.est summary::-webkit-details-marker{display:none}
 details.est summary svg{flex:none}details.est summary::after{content:"▸";margin-left:auto;color:var(--mute)}details.est[open] summary::after{content:"▾"}details.est p{margin:6px 0 2px}.subb details{border-top:1px solid var(--line);padding:4px 0}.subb summary{cursor:pointer;font-weight:700;color:var(--verde)}.subb summary .small{font-weight:400;color:var(--mute)}.subb p{margin:4px 0 2px;font-size:calc(13px*var(--fz))}
-#mlmap{position:absolute;inset:0;z-index:2}#mlmap[hidden]{display:none}#mlnote{position:absolute;left:50%;top:8px;transform:translateX(-50%);z-index:4;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--verde);padding:3px 10px;font-size:calc(12px*var(--fz))}#mlnote[hidden]{display:none}#mlnote button.on{font-weight:700;text-decoration:none;color:var(--ink)}#mlnote button{border:0;background:none;color:var(--verde);text-decoration:underline;cursor:pointer;font:inherit;padding:0 2px}.mlpop .maplibregl-popup-content{padding:5px 9px;font:12px system-ui,sans-serif;color:#111}@media(max-width:700px){#engSeg{display:none!important}}
+#mlmap{position:absolute;inset:0;z-index:2}#mlmap[hidden]{display:none}#mlnote{position:absolute;left:50%;top:8px;transform:translateX(-50%);z-index:4;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--verde);padding:3px 10px;font-size:calc(12px*var(--fz))}#mlnote[hidden]{display:none}#mlnote button.on{font-weight:700;text-decoration:none;color:var(--ink)}#mlnote button{border:0;background:none;color:var(--verde);text-decoration:underline;cursor:pointer;font:inherit;padding:0 2px}.mlpop .maplibregl-popup-content{padding:5px 9px;font:12px "Trebuchet MS",sans-serif;color:#111}@media(max-width:700px){#engSeg{display:none!important}}
 #tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:calc(13px*var(--fz));padding:3px 8px;white-space:nowrap;transform:translate(-50%,-140%);display:none;z-index:6}
 #chartSec{margin-top:18px}
 #chartSec[hidden]{display:none}
@@ -143,7 +141,7 @@ details.est summary svg{flex:none}details.est summary::after{content:"▸";margi
 .small{font-size:calc(13px*var(--fz));color:var(--mute)}
 details{margin-top:14px;font-size:calc(14px*var(--fz))}details summary{cursor:pointer;min-height:32px}
 details li{margin:3px 0}
-svg text{font-family:"Petrobras Sans","PT Sans",Arial,sans-serif}
+svg text{font-family:"Trebuchet MS",sans-serif}
 @media(max-width:700px){
  .yrbox{flex-wrap:wrap}.yrbox input[type=range]{flex-basis:100%}
  .mapbox{height:min(92vw,540px)}
@@ -328,7 +326,7 @@ text.pn{font-style:italic;font-weight:700;paint-order:stroke;stroke:var(--sea);s
 #era ul.eit li{display:flex;gap:6px;align-items:flex-start;padding:3px 4px;margin:0 -4px;line-height:1.34;border-radius:3px;font-size:.93em}
 #era ul.eit li+li{border-top:1px dashed var(--line)}
 #era ul.eit li.k-g,#era ul.eit li.k-m{color:var(--mute)}#era ul.eit li.k-g strong,#era ul.eit li.k-m strong{color:var(--mute);font-weight:600}#era ul.eit li.k-g .ei,#era ul.eit li.k-m .ei{opacity:.7}
-#era ul.eit li.go{cursor:pointer}#era ul.eit li.go:hover,#era ul.eit li.go:focus-visible{background:light-dark(#9b1b3012,#d4404d22);outline:none}#era ul.eit li.go:hover>span:last-child{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+#era ul.eit li.go{cursor:pointer}#era ul.eit li.go:hover,#era ul.eit li.go:focus-visible{background:light-dark(#d52b1e12,#d52b1e22);outline:none}#era ul.eit li.go:hover>span:last-child{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 #era .eic{flex:none;display:inline-flex;align-items:center;gap:3px;min-width:2.6em;padding-top:.18em}#era .eic .fl{display:block;border-radius:1px}#era .eic .ef{width:18px;text-align:center;line-height:1}#era .ei{line-height:1}
 #era strong{font-weight:700;color:var(--ink)}
 #era .eleg{display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:6px;padding-top:4px;border-top:1px solid var(--line);font-size:.78em;color:var(--mute)}
@@ -368,7 +366,7 @@ body.chart-float .chead{flex-wrap:wrap;row-gap:2px}body.chart-float .chartbar{fl
 .lngk{display:inline-block;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:11px solid var(--gas);margin:0 2px;filter:drop-shadow(0 0 .6px var(--gasEdge)) drop-shadow(0 0 .6px var(--gasEdge))}
 /* duto ou rota selecionado: brilho verde, distinto do ciano das empresas */
 #map g.pipe.selon .pl,#map g.seag.selon path.sea{filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 4px #2bff88) drop-shadow(0 0 9px #00c853cc)}
-.srcb{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;color:var(--mute);font-size:13px;line-height:1;flex:none}.srcb:hover,.srcb:focus-visible{color:var(--verde);background:light-dark(#00854214,#d4404d22)}
+.srcb{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;color:var(--mute);font-size:13px;line-height:1;flex:none}.srcb:hover,.srcb:focus-visible{color:var(--verde);background:light-dark(#00854214,#d52b1e22)}
 #srcpop{position:fixed;z-index:80;max-width:340px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--verde);box-shadow:0 6px 18px #0003;padding:8px 10px;font-size:calc(12.5px*var(--fz));line-height:1.45}#srcpop[hidden]{display:none}
 #map.cthov text.ct:not(.hov){display:none!important}#map.cthov text.ct.hov{display:inline!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -425,7 +423,7 @@ body.chart-float .chead{flex-wrap:wrap;row-gap:2px}body.chart-float .chartbar{fl
 </head>
 <body>
 <header class="top">
- <div class="tl"><p class="rot">GEOPOLÍTICA DA ENERGIA · RÚSSIA</p><h1>Do Império ao Ártico: a história do óleo e gás russo</h1><span class="small cred">Criado e revisado por <a href="https://www.linkedin.com/in/calegaribr/" target="_blank" rel="noopener" style="color:var(--verde);font-weight:700">Diogo S. P. Calegari</a></span></div>
+ <div class="tl"><p class="rot">GEOPOLÍTICA DA ENERGIA · RÚSSIA</p><h1>Atlas Geopolítico da Rússia</h1><span class="small cred">Criado e revisado por <a href="https://www.linkedin.com/in/calegaribr/" target="_blank" rel="noopener" style="color:var(--verde);font-weight:700">Diogo S. P. Calegari</a></span></div>
  <div class="by">
   <span class="srch" id="srch"><input id="q" type="search" placeholder="Buscar campo, duto, empresa, ano…" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="qres" aria-label="Buscar no atlas (tecla /)" title="Buscar (tecla /)"><ul id="qres" role="listbox" hidden></ul></span>  <button class="tb qhelp" data-pop="popHelp" aria-expanded="false" aria-label="Como usar" title="Como usar">?</button><button class="tb" data-pop="popSrc" aria-expanded="false">Fontes</button></div>
  <div class="pop" id="popHelp" hidden>
@@ -482,7 +480,7 @@ body.chart-float .chead{flex-wrap:wrap;row-gap:2px}body.chart-float .chartbar{fl
   <label><input type="checkbox" value="G"> 🔥 Gás</label>
   <label><input type="checkbox" value="M"> 📈 Preços e mercado</label>
  </div>
-<div class="zoom" role="toolbar" aria-label="Controles do mapa"><button id="zLeg" aria-expanded="false" aria-controls="mapPanel" title="Camadas, visões e legenda do mapa">Mapa ▾</button><button id="zChart" hidden title="Mostrar o gráfico">Gráfico</button></div>
+<div class="zoom" role="toolbar" aria-label="Controles do mapa"><div class="seg" id="projQ" role="group" aria-label="Projeção do mapa" hidden><button type="button" data-pj="mercator" title="Mapa plano (Mercator)">Mercator</button><button type="button" data-pj="ortho" title="Globo 3D">Globo</button></div><button id="zLeg" aria-expanded="false" aria-controls="mapPanel" title="Camadas, visões e legenda do mapa">Mapa ▾</button><button id="zChart" hidden title="Mostrar o gráfico">Gráfico</button></div>
  </div>
  <div id="compChip" class="cchip" hidden></div>
  <div id="evTxt" class="small"></div>
@@ -532,11 +530,9 @@ body.chart-float .chead{flex-wrap:wrap;row-gap:2px}body.chart-float .chartbar{fl
    <label class="opt"><input type="checkbox" id="lBas" checked> Bacias (províncias do USGS)</label>
    <span class="small lnote" id="basLeg"></span>
    <div class="opt" style="display:flex;align-items:center;gap:6px;padding-left:24px;min-height:25px"><label title="Opacidade do preenchimento das bacias" style="display:flex;align-items:center;gap:6px;flex:1">Cor <input type="range" id="bOp" aria-label="Opacidade das bacias" min="10" max="70" step="5" value="30" style="flex:1;height:18px;accent-color:var(--verde)"><span id="bOpV" class="small mut" style="width:2.6em">30%</span></label><label style="display:flex;align-items:center;gap:4px;cursor:pointer"><input type="checkbox" id="bLine" style="width:16px;height:16px;margin:0;accent-color:var(--verde)"> Contorno</label></div>
-   <label class="opt" title="Coluna sobre cada bacia com altura proporcional à produção média aproximada no ano: petróleo embaixo (preto), gás em cima (amarelo, em óleo equivalente)"><input type="checkbox" id="lBcol" checked> Colunas de produção por bacia</label>
    <div id="mlBase" hidden><h4>Base do mapa</h4>
    <label class="opt sel"><span>Fundo</span><select id="mlBaseSel" aria-label="Fundo do mapa"><option value="flat" selected>Plano</option><option value="relief">Relevo</option><option value="night">Noturno</option></select></label>
    <div class="opt" id="mlRelRow" style="display:flex;align-items:center;gap:6px;padding-left:24px;min-height:25px"><label title="Intensidade do sombreado do relevo" style="display:flex;align-items:center;gap:6px;flex:1">Relevo <input type="range" id="mlRelAmt" aria-label="Intensidade do relevo" min="0" max="100" value="45" style="flex:1"><span class="small mut" id="mlRelV">45%</span></label></div>
-   <label class="opt" title="No zoom alto, usa a costa e as fronteiras do OpenStreetMap (só nos anos com fronteiras iguais às de hoje)"><input type="checkbox" id="mlOsm"> Costa e fronteiras em alto detalhe (OSM)</label>
    <span class="small lnote mut" id="mlBaseNote"></span></div>
    </div><div>
    <h4>Detalhes dos campos e dutos</h4>
@@ -1147,10 +1143,10 @@ function syncProd(){const f=$("#lFld").checked,p=$("#lPip").checked||$("#lPlan")
  $("#lOil").checked=f&&o;$("#lGas").checked=f&&g;$("#lPo").checked=p&&o;$("#lPg").checked=p&&g;
  document.querySelectorAll("#prod button").forEach(b=>b.classList.toggle("on",b.dataset.p===PROD));}
 // visões prontas: um clique ajusta todas as camadas
-const UIK=["lFld","lReg","lPip","lPlan","lHub","lSea","lBas","lBcol","lCtry","lTrade","lTv","lRel","lNames","lOps","lFsz","lFlow","lPname","bLine","lCtryHov","lMove"],UIS=["bd","lExp","lCity","bOp"];
-const VIEWS={geral:{p:"a",on:["lFld","lPip","lPlan","lHub","lSea","lBas","lBcol","lCtry","lTrade","lRel","lNames","lFlow"],bd:"auto",lExp:"imp",lCity:"off"},
- oil:{p:"o",on:["lFld","lPip","lPlan","lHub","lSea","lBas","lBcol","lCtry","lNames","lFlow"],bd:"auto",lExp:"off",lCity:"off"},
- gas:{p:"g",on:["lFld","lPip","lPlan","lHub","lSea","lBas","lBcol","lCtry","lNames","lFlow"],bd:"auto",lExp:"off",lCity:"off"},
+const UIK=["lFld","lReg","lPip","lPlan","lHub","lSea","lBas","lCtry","lTrade","lTv","lRel","lNames","lOps","lFsz","lFlow","lPname","bLine","lCtryHov","lMove"],UIS=["bd","lExp","lCity","bOp"];
+const VIEWS={geral:{p:"a",on:["lFld","lPip","lPlan","lHub","lSea","lBas","lCtry","lTrade","lRel","lNames","lFlow"],bd:"auto",lExp:"imp",lCity:"off"},
+ oil:{p:"o",on:["lFld","lPip","lPlan","lHub","lSea","lBas","lCtry","lNames","lFlow"],bd:"auto",lExp:"off",lCity:"off"},
+ gas:{p:"g",on:["lFld","lPip","lPlan","lHub","lSea","lBas","lCtry","lNames","lFlow"],bd:"auto",lExp:"off",lCity:"off"},
  geo:{p:"a",on:["lPip","lPlan","lHub","lSea","lCtry","lTrade","lRel","lFlow"],bd:"auto",lExp:"all",lCity:"main"},
  limpo:{p:"a",on:["lCtry"],bd:"auto",lExp:"off",lCity:"off"}};
 let VIEW=store.get("atlasView")||"geral";
@@ -1159,9 +1155,9 @@ function saveUI(){const o={p:PROD,v:VIEW};UIK.forEach(k=>o[k]=$("#"+k).checked);
 function applyView(v){const s=VIEWS[v];if(!s)return;VIEW=v;PROD=s.p;UIK.forEach(k=>$("#"+k).checked=s.on.includes(k));UIS.forEach(k=>{if(s[k]!=null)$("#"+k).value=s[k];});syncProd();markView();saveUI();update();}
 document.querySelectorAll("#views button").forEach(b=>b.addEventListener("click",()=>applyView(b.dataset.v)));
 // filtro de análise → camadas do mapa (só as camadas ligadas a cada tipo; nomes, volumes e contornos ficam como o usuário deixou)
-const ANA_LAY=["lFld","lPip","lPlan","lHub","lSea","lBas","lBcol","lTrade","lRel"];
+const ANA_LAY=["lFld","lPip","lPlan","lHub","lSea","lBas","lTrade","lRel"];
 function anaLayers(){const O=ANA.has("O"),G=ANA.has("G"),M=ANA.has("M"),H=ANA.has("P"),on=new Set();
- if(O||G)["lFld","lPip","lPlan","lHub","lBas","lBcol"].forEach(k=>on.add(k));
+ if(O||G)["lFld","lPip","lPlan","lHub","lBas"].forEach(k=>on.add(k));
  if(M)["lSea","lTrade"].forEach(k=>on.add(k));
  if(H)on.add("lRel");
  ANA_LAY.forEach(k=>{const el=$("#"+k);if(el)el.checked=on.has(k);});
