@@ -466,8 +466,8 @@ let maskDone=false;
 function applyBase(){
   if(!map||!map.getLayer("relief"))return;
   const osm=osmOn&&!osmFail&&mode!=="h";
-  if(baseMode==="relief"&&!maskDone){const land=topojson.merge(wtopo,wtopo.objects.countries.geometries),P=land.type==="Polygon"?[land.coordinates]:land.coordinates;
-    map.getSource("seamask").setData(feat({type:"Polygon",coordinates:[[[-180,-89.9],[180,-89.9],[180,89.9],[-180,89.9],[-180,-89.9]],...P.map(p=>p[0])]},{}));maskDone=true;}
+  // máscara do mar pré-calculada em sea_mask.json (oceano em blocos de 20°): uma máscara única com 1.400 buracos gerava faixas e trapézios ao fatiar em tiles
+  if(baseMode==="relief"&&!maskDone){maskDone=true;fetch("sea_mask.json").then(r=>r.json()).then(g=>{map.getSource("seamask").setData(feat(g,{}));}).catch(()=>{maskDone=false;});}
   vis(["relief","seamask"],baseMode==="relief");vis(["pipe-nl","fld-nl"],night());
   vis(["osm-bg","osm-water","osm-bord","osm-bru"],osm);
   const ramp=(a,b)=>["interpolate",["linear"],["zoom"],4.8,a,5.6,b];
