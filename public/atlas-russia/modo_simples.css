@@ -127,7 +127,7 @@ body.mh .mcap h4{margin:12px 0 4px;font-size:calc(11.5px*var(--fz));letter-spaci
 body.mh .mcap .mcl{margin:6px 0 4px;color:var(--mute)}
 body.mh .mcap .mcg{display:flex;flex-direction:column;gap:2px}
 body.mh .mcap .mci{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-left:3px solid transparent;background:none;padding:5px 8px;min-height:0;cursor:pointer;border-radius:0}
-body.mh .mcap .mci:hover,body.mh .mcap .mci:focus-visible{background:light-dark(#00854212,#00854226);border-left-color:var(--verde)}
+body.mh .mcap .mci:hover,body.mh .mcap .mci:focus-visible{background:light-dark(#9b1b3012,#d4404d26);border-left-color:var(--verde)}
 body.mh .mcap .mct{flex:1;min-width:0;display:flex;flex-direction:column}
 body.mh .mcap .mct b{font-weight:700;color:var(--ink)}
 body.mh .mcap .mct small{color:var(--mute);font-size:.86em}
@@ -138,7 +138,7 @@ body.mh .mcap .mcont{display:block;width:100%;text-align:left;margin:8px 0 2px;p
 body.mh .mcap .mcont small{opacity:.85}
 body.mh .mcap .mlink{border:0;background:none;padding:0;min-height:0;color:var(--verde);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
 /* dentro do capítulo: ideia central e botão do próximo capítulo */
-body.mh #trail .mideia{margin:8px 0 4px;padding:7px 10px;background:light-dark(#00854214,#0085422e);border-radius:4px}
+body.mh #trail .mideia{margin:8px 0 4px;padding:7px 10px;background:light-dark(#9b1b3014,#9b1b302e);border-radius:4px}
 body.mh #trail .mideia b{display:block;font-size:.78em;letter-spacing:.05em;text-transform:uppercase;color:var(--verde)}
 body.mh #trail .mqnext{flex-basis:100%;background:var(--verde);color:#fff;border-color:var(--verde);font-weight:700}
 body.mh #trail .trn{flex-wrap:wrap}
