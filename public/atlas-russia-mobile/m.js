@@ -309,19 +309,26 @@ $("#csrc").onclick=()=>openSheet(`<h3>Fonte e notas</h3><p>${SRC[CM]}</p>`);
 function setRange(a,b){const sp=Math.max(8,Math.min(DMAX-DMIN,b-a));a=Math.max(DMIN,Math.min(a,DMAX-sp));if(Math.round(a)===FROM&&Math.round(a+sp)===TO)return;FROM=Math.round(a);TO=Math.round(a+sp);chart();}
 function zoomBy(f){const c=Math.max(FROM,Math.min(TO,YEAR)),sp=TO-FROM,ns=Math.max(8,Math.min(DMAX-DMIN,sp*f)),t=(c-FROM)/sp;setRange(c-t*ns,c-t*ns+ns);}
 $("#zc").onclick=e=>{const b=e.target.closest("button");if(!b)return;const z=b.dataset.z;if(z==="in")zoomBy(.6);else if(z==="out")zoomBy(1.6);else{FROM=1900;TO=2025;chart();}};
-const PT=new Map();let PIN=null,PINNED=false,LASTTAP=0;
+const PT=new Map();let PIN=null,PINNED=false,LASTTAP=0,DOWN=null;
+const zoomed=()=>!(FROM<=1900&&TO>=2025);
 const yAtX=cx=>{if(!CHX)return null;const r=cs.getBoundingClientRect();return CHX.invert(cx-r.left);};
 function pickAt(e){const y=yAtX(e.clientX);if(y==null)return;stopPlay();setYear(Math.max(CHW[0],Math.min(CHW[1],Math.round(y))));}
+// um dedo: com zoom, arrastar desloca o período e tocar escolhe o ano; sem zoom, arrastar escolhe o ano. Dois dedos: pinça.
 cs.addEventListener("pointerdown",e=>{cs.setPointerCapture(e.pointerId);PT.set(e.pointerId,[e.clientX,e.clientY]);
- if(PT.size===2){const[a,b]=[...PT.values()];PINNED=true;PIN={d:Math.hypot(a[0]-b[0],a[1]-b[1])||1,c:yAtX((a[0]+b[0])/2),sp:TO-FROM};}
- else if(PT.size===1){PINNED=false;pickAt(e);}});
+ if(PT.size===2){const[a,b]=[...PT.values()];PINNED=true;DOWN=null;PIN={d:Math.hypot(a[0]-b[0],a[1]-b[1])||1,c:yAtX((a[0]+b[0])/2),sp:TO-FROM};}
+ else if(PT.size===1){PINNED=false;DOWN={x:e.clientX,f:FROM,t:TO,moved:false};if(!zoomed())pickAt(e);}});
 cs.addEventListener("pointermove",e=>{if(!PT.has(e.pointerId))return;PT.set(e.pointerId,[e.clientX,e.clientY]);
  if(PT.size===2&&PIN){const[a,b]=[...PT.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1])||1;const mx=(a[0]+b[0])/2,r=cs.getBoundingClientRect();
   const sp=Math.max(8,Math.min(DMAX-DMIN,PIN.sp*PIN.d/d)),f=(mx-r.left-CHL)/Math.max(1,r.width-CHL-CHR);setRange(PIN.c-f*sp,PIN.c-f*sp+sp);}
- else if(PT.size===1&&!PINNED)pickAt(e);});
-const pend=e=>{const was=PT.size;PT.delete(e.pointerId);if(PT.size<2)PIN=null;
- if(was===1&&!PINNED&&e.type==="pointerup"){const t=Date.now();if(t-LASTTAP<320){FROM=1900;TO=2025;chart();LASTTAP=0;}else LASTTAP=t;}
- if(PT.size===0)PINNED=false;};
+ else if(PT.size===1&&!PINNED&&DOWN){
+  if(zoomed()){const dx=e.clientX-DOWN.x;if(Math.abs(dx)>6)DOWN.moved=true;
+   if(DOWN.moved){const ppy=(cs.getBoundingClientRect().width-CHL-CHR)/Math.max(1,DOWN.t-DOWN.f),dy=-dx/ppy;setRange(DOWN.f+dy,DOWN.t+dy);}}
+  else pickAt(e);}});
+const pend=e=>{const was=PT.size,d=DOWN;PT.delete(e.pointerId);if(PT.size<2)PIN=null;
+ if(was===1&&!PINNED&&e.type==="pointerup"){
+  if(d&&zoomed()&&!d.moved)pickAt(e);
+  const t=Date.now();if(!(d&&d.moved)){if(t-LASTTAP<320){FROM=1900;TO=2025;chart();LASTTAP=0;}else LASTTAP=t;}}
+ if(PT.size===0){PINNED=false;DOWN=null;}};
 cs.addEventListener("pointerup",pend);cs.addEventListener("pointercancel",pend);
 // botões de modo e séries
 function buildChips(){const el=$("#chips2");let h="";
