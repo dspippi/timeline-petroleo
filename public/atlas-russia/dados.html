@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dados do atlas</title>
+<style>
+:root{--bg:#fbfaf7;--card:#fff;--ink:#1f2328;--mute:#6b7280;--line:#e5e2da;--head:#f3f1ec;--acc:#1f6f8b;--oil:#8a4b0f;--gas:#1f6f8b;--bad:#b42318;--badbg:#fdecea;--est:#9a6700;--conf:#6b7280}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171a;--card:#1d2024;--ink:#e6e6e3;--mute:#9aa0a6;--line:#2e3238;--head:#24282d;--acc:#6cb6d1;--oil:#e0a060;--gas:#6cb6d1;--bad:#ff8a80;--badbg:#3a1f1d;--est:#e3b341;--conf:#9aa0a6}}
+:root[data-theme="dark"]{--bg:#15171a;--card:#1d2024;--ink:#e6e6e3;--mute:#9aa0a6;--line:#2e3238;--head:#24282d;--acc:#6cb6d1;--oil:#e0a060;--gas:#6cb6d1;--bad:#ff8a80;--badbg:#3a1f1d;--est:#e3b341;--conf:#9aa0a6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:16px 16px 8px;max-width:1400px;margin:0 auto}
+h1{font-size:20px;margin:0 0 4px}
+.lead{color:var(--mute);margin:0 0 10px;max-width:900px}
+a{color:var(--acc)}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 12px;font:inherit;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:8px 0;color:var(--mute);font-size:13px}
+.bar input[type=number]{width:72px;font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:3px 6px}
+.bar button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:4px 10px;cursor:pointer}
+main{padding:0 16px 32px;max-width:1400px;margin:0 auto}
+.note{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0;font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--mute);margin:6px 0}
+.wrap{overflow:auto;max-height:72vh;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+table{border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums;font-size:12.5px}
+th,td{padding:3px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+thead th{position:sticky;top:0;background:var(--head);z-index:2;vertical-align:bottom;font-weight:600;text-align:center;white-space:normal;min-width:84px;max-width:140px;line-height:1.25}
+thead th small{display:block;font-weight:400;color:var(--mute);font-size:11px}
+tbody th,thead th:first-child{position:sticky;left:0;background:var(--head);z-index:1;text-align:left}
+thead th:first-child{z-index:3}
+td.i{color:var(--mute);font-style:italic}
+td.a{font-weight:600}
+td.sum{background:var(--head)}
+td.neg{color:var(--bad);background:var(--badbg);font-weight:600}
+td.over{color:var(--bad);font-weight:600}
+sup{font-size:9.5px;color:var(--mute);margin-left:2px;font-style:normal;font-weight:400}
+sup.est{color:var(--est)}sup.conf{color:var(--conf)}
+.k{display:inline-block;min-width:38px;font-weight:600}
+.srcl{list-style:none;padding:0;margin:0}.srcl li{padding:6px 0;border-bottom:1px solid var(--line)}
+.tag{font-size:11px;border:1px solid var(--line);border-radius:4px;padding:0 4px;margin-left:4px;color:var(--mute)}
+@media (max-width:700px){header,main{padding-left:16px;padding-right:16px}.wrap{max-height:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>Dados do atlas, ano a ano</h1>
+<p class="lead">Esta página lê os mesmos arquivos do atlas (<code>data.js</code>) e calcula cada valor com as mesmas regras de interpolação dos gráficos e do mapa. Se um número mudar no atlas, muda aqui também. A fonte de cada valor está no cabeçalho da coluna ou na marca ao lado do número; a lista completa fica na aba Fontes.</p>
+<nav id="tabs" role="tablist"></nav>
+<div class="bar">
+ <label>De <input type="number" id="y0"></label><label>até <input type="number" id="y1"></label>
+ <label><input type="checkbox" id="onlyA"> Só anos com valor lançado</label>
+ <button id="csv">Baixar CSV desta tabela</button>
+ <a href="index.html">← Voltar ao atlas</a>
+</div>
+<div class="legend"><span><b>123</b> valor lançado em data.js</span><span><i style="color:var(--mute)">123</i> interpolado pelo atlas entre dois valores lançados</span><span><sup>EI</sup> código da fonte</span><span><sup class="est">≈</sup> estimativa</span><span><sup class="conf">?</sup> fonte a registrar</span><span style="color:var(--bad)">vermelho: parte maior que o total</span></div>
+</header>
+<main>
+<div id="desc" class="note"></div>
+<div id="out"></div>
+</main>
+<script src="data.js"></script>
+<script src="fontes.js"></script>
+<script>
+"use strict";
+/* ---------- mesmas funções do index.html ---------- */
+const KO=20.08,KG=1000/365;
+const interp=(T,y)=>{if(T[y]!=null)return{v:T[y],i:false};const ks=Object.keys(T).map(Number);const lo=ks.filter(k=>k<y),hi=ks.filter(k=>k>y);if(!lo.length||!hi.length)return null;const a=Math.max(...lo),b=Math.min(...hi);return{v:T[a]+(T[b]-T[a])*(y-a)/(b-a),i:true}};
+const arrAt=(A,y)=>{if(!A||!A.length||y<A[0][0])return 0;y=Math.min(y,2026);for(let i=1;i<A.length;i++)if(y<=A[i][0]){const [a,va]=A[i-1],[b,vb]=A[i];return va+(vb-va)*(y-a)/(b-a);}return A[A.length-1][1];};// fprodAt e bAt
+const cpAt=(A,y)=>{if(!A||y<A[0][0])return 0;for(let i=1;i<A.length;i++)if(y<=A[i][0]){const[a,va]=A[i-1],[b,vb]=A[i];return va+(vb-va)*(y-a)/(b-a);}return A[A.length-1][1];};
+function flowAt(n,Y){const F=FLOW[n];if(!F)return null;const ks=Object.keys(F.p).map(Number).sort((a,b)=>a-b);if(Y<ks[0])return null;let v;if(Y>=ks[ks.length-1])v=F.p[ks[ks.length-1]];else{const a=ks.filter(k=>k<=Y).pop(),b=ks.find(k=>k>Y);v=F.p[a]+(F.p[b]-F.p[a])*(Y-a)/(b-a);}return F.u==="bcm"?v*KG:v*KO;}
+function tradeAt(y){const T=TRADE;y=Math.min(y,2025);let i=-1;T.forEach((b,j)=>{if(b.y<=y)i=j;});if(i<0)return null;
+ let s0=0;for(let j=i;j>=0;j--)if(T[j].brk){s0=j;break;}
+ const out={y,ref:T[i].y,ref2:null};
+ ["oe","ge","oi","gi"].forEach(k=>{let p=-1;for(let j=i;j>=s0;j--)if(T[j][k]){p=j;break;}if(p<0){out[k]=[];return;}
+  let q=-1;for(let j=i+1;j<T.length;j++){if(T[j].brk)break;if(T[j][k]){q=j;break;}}
+  const A=T[p][k],B=q>=0?T[q][k]:null,t=B?(y-T[p].y)/(T[q].y-T[p].y):0;if(B&&t>0)out.ref2=T[q].y;
+  const names=new Set([...Object.keys(A),...Object.keys(B||{})]);
+  out[k]=[...names].map(n=>{const v0=A[n]||0,v1=B?(B[n]||0):v0;return [n,v0+(v1-v0)*t];}).filter(r=>r[1]>0.05).sort((a,b)=>b[1]-a[1]);});
+ return out;}
+const ttot=(k,y)=>{const v=interp(TTOT[k],y);return v?v.v:null;};
+/* ---------- utilidades ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=v=>v==null||!isFinite(v)?"":(Math.abs(v)>=100?Math.round(v):Math.abs(v)>=10?Math.round(v*10)/10:Math.round(v*100)/100).toLocaleString("pt-BR");
+const FORA=/Azerbaij|Ucr|Uzbeq|Turcomen|Cazaq/;
+const RU_BAS=["Sibéria Ocidental","Volga-Urais","Timan-Pechora","Lena-Tunguska (Sibéria Oriental)","Sacalina Norte","Yenisei-Khatanga"];
+const supOf=s=>s?`<sup class="${s.t==="est"?"est":s.t==="conf"?"conf":""}" title="${esc((FONTES[s.k]||{}).n||s.k)}">${s.k}${s.t==="est"?" ≈":s.t==="conf"?" ?":""}</sup>`:"";
+const anchors=A=>new Set((A||[]).map(r=>r[0]));
+const dictCol=(id,label,unit,T,k,src,opt={})=>({id,label,unit,src:y=>srcAt(src,y),get:y=>{const r=interp(T,y);return r?{v:r.v*k,a:!r.i,raw:`${fmt(r.v)} ${opt.raw||""}`}:null;},cls:opt.cls});
+/* ---------- abas ---------- */
+const TABS=[];
+TABS.push({id:"nac",t:"Séries nacionais",y0:1895,y1:2025,showSup:true,
+ d:"Totais usados nos gráficos de linha (modo Rússia) e no comércio. Petróleo guardado em Mt/ano e mostrado em kbpd (× 20,08); gás guardado em bcm/ano e mostrado em Mm³/d (× 1000/365). O gás nacional ainda está na base Rosstat; a troca para o Energy Institute depende da planilha oficial.",
+ cols:()=>[
+  dictCol("oil","Petróleo, Rússia","kbpd",OIL,KO,"OIL",{raw:"Mt/ano"}),
+  dictCol("oilt","Petróleo, Império/URSS","kbpd",OILT,KO,"OILT",{raw:"Mt/ano"}),
+  dictCol("gas","Gás, Rússia","Mm³/d",GAS,KG,"GAS",{raw:"bcm/ano"}),
+  dictCol("gast","Gás, URSS","Mm³/d",GAST,KG,"GAST",{raw:"bcm/ano"}),
+  dictCol("eo","Exportação de petróleo e derivados","kbpd",TTOT.o,1,"TTOTO",{raw:"kbpd"}),
+  dictCol("eg","Exportação de gás (duto + GNL)","Mm³/d",TTOT.g,KG,"TTOTG",{raw:"bcm/ano"}),
+  {id:"br",label:"Petróleo, preço (Brent emendado)",unit:"US$/barril",src:y=>srcAt("PRICE",y),get:y=>PRICE[y]!=null?{v:PRICE[y],a:true,raw:PRICE[y]+" US$/bbl"}:null},
+  {id:"eu",label:"Gás Europa (fronteira alemã até 2015; TTF depois)",unit:"US$/MMBtu",src:y=>srcAt("GASEU",y),get:y=>GASP.eu[y]!=null?{v:GASP.eu[y],a:true,raw:GASP.eu[y]+" US$/MMBtu"}:null},
+  {id:"jkm",label:"JKM, GNL Ásia",unit:"US$/MMBtu",src:y=>srcAt("JKM",y),get:y=>GASP.jkm[y]!=null?{v:GASP.jkm[y],a:true,raw:GASP.jkm[y]+" US$/MMBtu"}:null},
+  {id:"fx",label:"Câmbio",unit:"rublos/US$",src:y=>srcAt("FX",y),get:y=>FX[y]!=null?{v:FX[y],a:true,raw:FX[y]+" rublos/US$"}:null}
+ ]});
+function fieldTab(id,t,kind,unit){TABS.push({id,t,y0:1871,y1:2025,
+ d:`Produção de cada campo como o atlas mostra no mapa e nas fichas (${unit}). Todos são estimativas (≈) interpoladas entre anos de referência, de relatórios das empresas, Rosstat e literatura; os marcados com ≈ no cabeçalho são estimativas mais grosseiras. Campos fora da Rússia atual levam “fora”. As colunas cinza comparam a soma dos campos com o total do país.`,
+ cols:()=>{const F=FIELDS.filter(f=>f.t===kind&&FPROD[f.n]).sort((a,b)=>FPROD[a.n][0][0]-FPROD[b.n][0][0]);
+  const cs=F.map(f=>{const A=anchors(FPROD[f.n]);return {id:f.n,label:f.n+(FORA.test(f.b)?" (fora)":""),unit:(f.e?"≈ ":"")+unit,head:f.b,get:y=>{const v=arrAt(FPROD[f.n],y);return v>0?{v,a:A.has(y),raw:fmt(v)+" "+unit}:null;},src:()=>({k:"REL",t:"est"}),fora:FORA.test(f.b)};});
+  const k=kind==="oil"?KO:KG,N=kind==="oil"?OIL:GAS,T=kind==="oil"?OILT:GAST;
+  const sumR=y=>cs.filter(c=>!c.fora).reduce((s,c)=>s+((c.get(y)||{}).v||0),0),sumA=y=>cs.reduce((s,c)=>s+((c.get(y)||{}).v||0),0);
+  const nat=y=>{const r=interp(N,y);return r?r.v*k:null;},tot=y=>{const r=interp(T,y);return r?r.v*k:null;};
+  return [{id:"sr",label:"Soma dos campos na Rússia",unit,sum:1,get:y=>({v:sumR(y),a:false,over:nat(y)!=null&&sumR(y)>nat(y)})},
+   {id:"nat",label:"Total da Rússia (série nacional)",unit,sum:1,get:y=>{const v=nat(y);return v==null?null:{v,a:false};}},
+   {id:"pc",label:"Campos / Rússia",unit:"%",sum:1,get:y=>{const n=nat(y);return n?{v:100*sumR(y)/n,a:false,over:sumR(y)>n}:null;}},
+   {id:"sa",label:"Soma de todos os campos",unit,sum:1,get:y=>({v:sumA(y),a:false,over:tot(y)!=null&&sumA(y)>tot(y)})},
+   {id:"tot",label:"Total do Império/URSS",unit,sum:1,get:y=>{const v=tot(y);return v==null?null:{v,a:false};}},...cs];}});}
+fieldTab("fo","Campos de petróleo","oil","kbpd");fieldTab("fg","Campos de gás","gas","Mm³/d");
+function basTab(id,t,f,unit){TABS.push({id,t,y0:1871,y1:2025,
+ d:`Produção de cada bacia geológica (${unit}), em toda a bacia, inclusive a parte fora da Rússia depois de 1991. Estimativas (≈) a partir de dados regionais (Rosstat, CIA, Energy Institute) e literatura. Exceções: de 1895 a 1913 o Cáspio e Cáucaso recebe o total do Império (NK13); a Sibéria Ocidental de 1965 a 1985 vem dos dados regionais de Tiumen (TIU).`,
+ cols:()=>{const B=Object.keys(BPROD);const k=f==="o"?KO:KG,N=f==="o"?OIL:GAS,T=f==="o"?OILT:GAST;
+  const cs=B.map(b=>{const A=anchors(BPROD[b][f]);return {id:b,label:b+(RU_BAS.includes(b)?"":" *"),unit,src:y=>f==="o"&&b==="Cáspio e Cáucaso"&&y>=1895&&y<=1913?{k:"NK13",t:"of"}:f==="o"&&b==="Sibéria Ocidental"&&y>=1965&&y<=1985?{k:"TIU",t:"of"}:{k:"REL",t:"est"},get:y=>{const v=arrAt(BPROD[b][f],y);return v>0?{v,a:A.has(y),raw:fmt(v)+" "+unit}:null;},ru:RU_BAS.includes(b)};});
+  const sR=y=>cs.filter(c=>c.ru).reduce((s,c)=>s+((c.get(y)||{}).v||0),0),sA=y=>cs.reduce((s,c)=>s+((c.get(y)||{}).v||0),0);
+  const nat=y=>{const r=interp(N,y);return r?r.v*k:null;},tot=y=>{const r=interp(T,y);return r?r.v*k:null;};
+  return [{id:"sr",label:"Soma das bacias só russas",unit,sum:1,get:y=>({v:sR(y),a:false,over:nat(y)!=null&&sR(y)>nat(y)})},
+   {id:"nat",label:"Total da Rússia",unit,sum:1,get:y=>{const v=nat(y);return v==null?null:{v,a:false};}},
+   {id:"sa",label:"Soma de todas as bacias",unit,sum:1,get:y=>({v:sA(y),a:false,over:tot(y)!=null&&y<=1991&&sA(y)>tot(y)*1.005})},
+   {id:"tot",label:"Total do Império/URSS",unit,sum:1,get:y=>{const v=tot(y);return v==null?null:{v,a:false};}},...cs];}});}
+basTab("bo","Bacias, petróleo","o","kbpd");basTab("bg","Bacias, gás","g","Mm³/d");
+TABS.push({id:"emp",t:"Empresas",y0:1879,y1:2025,
+ d:"Petróleo e condensado por empresa na Rússia, como no gráfico de empresas: guardado em Mt/ano e mostrado em kbpd (× 20,08). De 1920 a 1992 todo o petróleo é do Estado soviético. “Outras” é a diferença entre o total nacional e a soma das empresas; o gráfico não deixa esse valor ficar negativo.",
+ cols:()=>{const CS={2016:"CDU",2021:"CDU",1997:"GS",1999:"GS",2000:"GS",2002:"GS",2003:"GS"};
+  const K=Object.keys(COMPPROD);const nm=k=>{const c=(typeof COMP!=="undefined"?COMP:[]).find(c=>c.k===k);return c?c.n:k;};
+  const cs=K.map(k=>{const A=anchors(COMPPROD[k]);return {id:k,label:nm(k),unit:"kbpd",src:y=>k==="branobel"?{k:"LIT",t:"est"}:A.has(y)&&CS[y]?{k:CS[y],t:"of"}:{k:"REL",t:"est"},get:y=>{const v=cpAt(COMPPROD[k],y)*KO;return v>0.5?{v,a:A.has(y),raw:fmt(v/KO)+" Mt/ano"}:null;}};});
+  const s=y=>cs.reduce((t,c)=>t+((c.get(y)||{}).v||0),0),nat=y=>{const r=interp(y<=1991?OILT:OIL,y);return r?r.v*KO:null;};
+  return [{id:"s",label:"Soma das empresas",unit:"kbpd",sum:1,get:y=>({v:s(y),a:false})},{id:"n",label:"Total nacional (até 1991 Império/URSS)",unit:"kbpd",sum:1,get:y=>{const v=nat(y);return v==null?null:{v,a:false};}},
+   {id:"o",label:"Outras (total − soma)",unit:"kbpd",sum:1,get:y=>{const v=nat(y);if(v==null||y<1993)return null;const d=v-s(y);return {v:d,a:false,neg:d<0};}},...cs];}});
+function tradeTab(id,t,k,unit){TABS.push({id,t,y0:1900,y1:2025,showSrcCol:true,
+ d:`Exportação por país como no quadro e no gráfico de comércio (${unit}). Anos sem referência própria são interpolados entre os anos lançados; a coluna “Fonte do ano” repete o quadro TSRC de data.js. “Outros” é o total da exportação menos a soma dos países: quando fica negativo, os países somam mais que o total.`,
+ cols:()=>{const cv=k==="g"?KG:1;const names=new Set();TRADE.forEach(r=>Object.keys(r[k+"e"]||{}).forEach(n=>names.add(n)));
+  const tot={};[...names].forEach(n=>tot[n]=0);TRADE.forEach(r=>Object.entries(r[k+"e"]||{}).forEach(([n,v])=>tot[n]+=v));
+  const ord=[...names].sort((a,b)=>tot[b]-tot[a]);const ref=new Set(TRADE.map(r=>r.y));
+  const cache=new Map(),at=y=>{if(!cache.has(y))cache.set(y,tradeAt(y));return cache.get(y);};
+  const val=(y,n)=>{const t=at(y);if(!t)return null;const r=(t[k+"e"]||[]).find(r=>r[0]===n);return r?r[1]*cv:null;};
+  const s=y=>{const t=at(y);return t?(t[k+"e"]||[]).reduce((a,r)=>a+r[1]*cv,0):0;},T=y=>{const v=ttot(k,y);return v==null?null:v*cv;};
+  const srcY=y=>{const r=TSRC.find(r=>y<=r[0]);return r?(k==="o"?r[1]:r[2]):"";};
+  return [{id:"f",label:"Fonte do ano",unit:"",text:1,get:y=>({t:srcY(y)})},
+   {id:"s",label:"Soma dos países",unit,sum:1,get:y=>({v:s(y),a:false})},{id:"tt",label:"Total exportado",unit,sum:1,perCell:1,src:y=>srcAt(k==="o"?"TTOTO":"TTOTG",y),get:y=>{const v=T(y);return v==null?null:{v,a:false};}},
+   {id:"ou",label:"Outros (total − soma)",unit,sum:1,get:y=>{const v=T(y);if(v==null)return null;const d=v-s(y);return {v:d,a:false,neg:d<-0.05};}},
+   ...ord.map(n=>({id:n,label:n,unit,get:y=>{const v=val(y,n);return v?{v,a:ref.has(y),raw:fmt(v/cv)+(k==="g"?" bcm/ano":" kbpd")}:null;}}))];}});}
+tradeTab("co","Comércio, petróleo","o","kbpd");tradeTab("cg","Comércio, gás","g","Mm³/d");
+TABS.push({id:"dut",t:"Dutos",y0:1906,y1:2025,
+ d:"Fluxo médio anual de cada duto, como a espessura no mapa e a ficha do duto: gás em Mm³/d, petróleo em kbpd. “dado” = série publicada pela operadora; “≈” = estimativa pela capacidade e pelas exportações totais. Depois do último ano lançado, o atlas repete o último valor.",
+ cols:()=>Object.keys(FLOW).map(n=>{const F=FLOW[n];return {id:n,label:n,unit:(F.u==="bcm"?"Mm³/d":"kbpd")+(F.m==="d"?" · dado":" · ≈"),src:()=>F.m==="d"?{k:"OPD",t:"of"}:{k:"CAP",t:"est"},get:y=>{const v=flowAt(n,y);return v!=null&&v>0?{v,a:F.p[y]!=null,raw:fmt(F.p[y]!=null?F.p[y]:null)+(F.u==="bcm"?" bcm/ano":" Mt/ano")}:null;}};})});
+TABS.push({id:"src",t:"Fontes",src:1});
+/* ---------- desenho ---------- */
+let CUR=TABS[0],ROWS=[],COLS=[];
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+function tabs(){$("#tabs").innerHTML=TABS.map(t=>`<button role="tab" data-t="${t.id}" aria-selected="${t===CUR}">${esc(t.t)}</button>`).join("");}
+function srcPage(){const used=Object.entries(SERIES_SRC).map(([s,a])=>a.map(r=>`${r[0]}–${r[1]} ${r[2]}`).join(", "));
+ $("#desc").innerHTML="Cada código aparece nas tabelas ao lado do número ou no cabeçalho. “?” marca valores oficiais cuja edição ou página ainda não foi anotada; “≈” marca estimativas.";
+ $("#out").innerHTML=`<div class="note"><ul class="srcl">${Object.entries(FONTES).map(([k,f])=>`<li><span class="k">${k}</span> ${esc(f.n)}<br><span style="color:var(--mute)">${esc(f.d)}</span></li>`).join("")}</ul></div>
+ <div class="note"><b>Comércio por país, fonte de cada período</b><ul class="srcl">${TSRC.map((r,i)=>`<li>${i?TSRC[i-1][0]+1:"…"}–${r[0]}: <b>petróleo</b> ${esc(r[1])}; <b>gás</b> ${esc(r[2])}</li>`).join("")}</ul></div>`;}
+function render(){tabs();store.set("atlasDadosTab",CUR.id);if(CUR.src){srcPage();return;}
+ $("#desc").textContent=CUR.d;COLS=CUR.cols();const y0=+$("#y0").value||CUR.y0,y1=+$("#y1").value||CUR.y1,only=$("#onlyA").checked;
+ ROWS=[];for(let y=y0;y<=y1;y++){const cells=COLS.map(c=>c.get(y));if(cells.every((c,i)=>!c||COLS[i].sum||COLS[i].text||c.v===0))continue;if(only&&!cells.some((c,i)=>c&&c.a&&!COLS[i].sum))continue;ROWS.push([y,cells]);}
+ const head=`<tr><th>Ano</th>${COLS.map(c=>{const s=c.src&&c.src(y1);const fixed=c.src&&!CUR.showSup&&!c.perCell?supOf(c.src(y1)):"";return `<th title="${esc(c.head||"")}">${esc(c.label)}${fixed}<small>${esc(c.unit)}</small></th>`;}).join("")}</tr>`;
+ const body=ROWS.map(([y,cells])=>`<tr><th>${y}</th>${cells.map((c,i)=>{const col=COLS[i];if(!c)return `<td${col.sum?' class="sum"':""}></td>`;if(col.text)return `<td style="text-align:left;white-space:normal;min-width:260px;font-size:11.5px;color:var(--mute)">${esc(c.t)}</td>`;
+  const cl=[c.a?"a":col.sum?"":"i",col.sum?"sum":"",c.neg?"neg":"",c.over?"over":""].filter(Boolean).join(" ");const s=(CUR.showSup||col.perCell)&&col.src?col.src(y):null;
+  const tip=(c.raw?"Guardado em data.js: "+c.raw+". ":"")+(c.a?"Valor lançado.":col.sum?"Calculado.":"Interpolado pelo atlas.")+(s?" Fonte: "+((FONTES[s.k]||{}).n||s.k):"");
+  return `<td class="${cl}" title="${esc(tip)}">${fmt(c.v)}${s?supOf(s):""}</td>`;}).join("")}</tr>`).join("");
+ $("#out").innerHTML=ROWS.length?`<div class="wrap"><table><thead>${head}</thead><tbody>${body}</tbody></table></div><p class="legend">${ROWS.length} anos · ${COLS.length} colunas</p>`:`<p class="note">Nenhum ano com dados neste intervalo.</p>`;}
+function setTab(id){CUR=TABS.find(t=>t.id===id)||TABS[0];$("#y0").value=CUR.y0||"";$("#y1").value=CUR.y1||"";render();}
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(b)setTab(b.dataset.t);});
+["#y0","#y1","#onlyA"].forEach(s=>$(s).addEventListener("change",render));
+$("#csv").addEventListener("click",()=>{if(CUR.src)return;const q=v=>`"${String(v).replace(/"/g,'""')}"`;
+ const lines=[["Ano",...COLS.map(c=>`${c.label} (${c.unit})`)].map(q).join(";")];
+ ROWS.forEach(([y,cells])=>lines.push([y,...cells.map((c,i)=>!c?"":COLS[i].text?c.t:(Math.round(c.v*100)/100).toString().replace(".",",")+(c.a||COLS[i].sum?"":" (interp.)"))].map(q).join(";")));
+ const b=new Blob(["﻿"+lines.join("\n")],{type:"text/csv"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`atlas_${CUR.id}.csv`;a.click();});
+setTab(store.get("atlasDadosTab")||"nac");
+</script>
+</body>
+</html>
