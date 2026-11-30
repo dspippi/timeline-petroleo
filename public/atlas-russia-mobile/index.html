@@ -3,14 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
-<meta name="theme-color" content="#14181d">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700;800&display=swap" rel="stylesheet">
 <title>Atlas do óleo e gás russo — celular</title>
 <link rel="stylesheet" href="m.css">
+<script>try{var t=localStorage.getItem("mTheme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 </head>
 <body>
 <header>
   <div class="ttl"><b>Óleo e gás russo</b><small id="era"></small></div>
   <div class="yr" id="yr">2026</div>
+  <button class="th" id="theme" aria-label="Alternar modo dia/noite">☾</button>
   <div class="seg" id="view" role="tablist"><button data-v="map" class="on">Mapa</button><button data-v="chart">Gráfico</button></div>
 </header>
 <main>
@@ -24,10 +28,11 @@
   </section>
   <section id="chartv" hidden>
     <div class="chips" id="chips1">
-      <button data-m="s" class="on">Séries</button><button data-m="b">Bacias</button>
+      <button data-m="s" class="on">Séries</button><button data-m="b">Bacias</button><button data-m="t">Comércio</button><button data-m="e">Empresas</button><button data-m="w">Mundo</button><button id="csrc" class="info" aria-label="Fonte e notas">ⓘ</button>
     </div>
     <div class="chips" id="chips2"></div>
     <div id="lg"></div>
+    <div id="zc"><span id="zr"></span><button data-z="in" aria-label="Aproximar">＋</button><button data-z="out" aria-label="Afastar">－</button><button data-z="reset" aria-label="Período inteiro">⟲</button></div>
     <svg id="chart"></svg>
     <div id="readout"></div>
   </section>
