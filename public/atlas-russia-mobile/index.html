@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="theme-color" content="#14181d">
+<title>Atlas do óleo e gás russo — celular</title>
+<link rel="stylesheet" href="m.css">
+</head>
+<body>
+<header>
+  <div class="ttl"><b>Óleo e gás russo</b><small id="era"></small></div>
+  <div class="yr" id="yr">2026</div>
+  <div class="seg" id="view" role="tablist"><button data-v="map" class="on">Mapa</button><button data-v="chart">Gráfico</button></div>
+</header>
+<main>
+  <section id="mapv">
+    <svg id="map"></svg>
+    <div class="chips" id="mapchips">
+      <button data-k="oil" class="on oil">Petróleo</button><button data-k="gas" class="on gas">Gás</button><button data-k="pipe" class="on">Dutos</button>
+    </div>
+    <button id="reset" class="fab" aria-label="Centralizar">⌖</button>
+    <div id="mapnote" class="note"></div>
+  </section>
+  <section id="chartv" hidden>
+    <div class="chips" id="chips1">
+      <button data-m="s" class="on">Séries</button><button data-m="b">Bacias</button>
+    </div>
+    <div class="chips" id="chips2"></div>
+    <div id="lg"></div>
+    <svg id="chart"></svg>
+    <div id="readout"></div>
+  </section>
+</main>
+<div id="sheet" hidden><button id="sx" aria-label="Fechar">×</button><div id="sbody"></div></div>
+<footer>
+  <div id="cap"></div>
+  <div class="bar">
+    <button id="prev" aria-label="Marco anterior">‹</button>
+    <div class="sl"><input type="range" id="slider" min="0" max="1000" step="1" value="1000" aria-label="Ano"><div id="ticks"></div></div>
+    <button id="next" aria-label="Próximo marco">›</button>
+    <button id="play" aria-label="Reproduzir">▶</button>
+  </div>
+</footer>
+<script>window.D="/atlas-russia/";</script>
+<script src="/atlas-russia/vendor/d3.min.js"></script>
+<script src="/atlas-russia/vendor/topojson-client.min.js"></script>
+<script src="/atlas-russia/data.js"></script>
+<script src="m.js"></script>
+</body>
+</html>
