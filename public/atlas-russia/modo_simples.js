@@ -470,3 +470,9 @@
  ant=flutua();aplica();
  addEventListener("resize",limitar);
 })();
+
+/* Link para a página de auditoria dos dados (dados.html), no topo do painel Fontes */
+(function(){var p=document.getElementById("popSrc");if(!p||p.querySelector(".lnkDados"))return;
+ var d=document.createElement("p");d.className="lnkDados";
+ d.innerHTML='<b>Todos os números, ano a ano:</b> <a href="dados.html" target="_blank" rel="noopener">abrir a tabela de dados com as fontes</a> (mesmos dados do atlas, com o que é valor lançado, interpolado ou estimado).';
+ var h=p.firstElementChild;if(h&&/^H\d$/.test(h.tagName))h.insertAdjacentElement("afterend",d);else p.insertBefore(d,p.firstChild);})();

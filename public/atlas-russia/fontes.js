@@ -1,0 +1,43 @@
+/* fontes.js — de onde vem cada número do atlas. Lido por dados.html (página de auditoria).
+   Cada fonte tem um código curto (k), usado nas células da tabela. Cada série diz, por intervalo de anos, qual fonte vale.
+   tipo: "of" = dado oficial publicado; "est" = estimativa (≈); "conf" = valor oficial, mas a fonte exata ainda não foi registrada.
+   Ao mudar um número em data.js, atualize aqui o intervalo e a fonte. */
+var FONTES={
+ NK13:{n:"Народное хозяйство в 1913 году (Petrogrado, 1914), p. 337–338",d:"Produção anual do Império em milhões de puds, convertida em toneladas."},
+ NKS:{n:"Narodnoe khozyaistvo SSSR (anuários estatísticos da URSS)",d:"Produção de petróleo e gás da URSS e da RSFSR."},
+ SOV:{n:"Anuários estatísticos soviéticos (fonte exata não registrada)",d:"Valores compatíveis com os anuários; falta registrar edição e página."},
+ RS:{n:"Rosstat / Ministério da Energia da Rússia (fonte exata não registrada)",d:"Valores no padrão russo (gás medido a 20 °C). Pela decisão de 30/11/2026, o gás passa à base do Energy Institute."},
+ EI:{n:"Energy Institute, Statistical Review of World Energy 2026",d:"Planilha oficial. Produção, comércio (abas Oil trade movements e Gas - Trade movements) e preços (Brent emendado: EUA até 1944, Arabian Light 1945–1983, Brent desde 1984)."},
+ OWID:{n:"Energy Institute via Our World in Data (antes de 1965, The Shift Data Portal)",d:"Usado no gráfico Mundo; vem em TWh e é convertido para Mtep."},
+ FMI:{n:"FMI, série “Natural gas, EU” (via FRED)",d:"Preço de importação na fronteira alemã, 1992–2015."},
+ OECD:{n:"OECD, câmbio médio anual rublo/dólar (FRED CCUSMA02RUA618N)",d:"Rublos novos (1 novo = 1.000 antigos, 1998). Conferido em 30/11/2026: 1993–2025 iguais aos do FRED."},
+ VT:{n:"Vneshnyaya torgovlya SSSR (anuários do comércio exterior da URSS)",d:"Totais de exportação de 1955 a 1991."},
+ RS92:{n:"Rosstat ≈ (1992)",d:"Ano de transição, aproximado."},
+ TIU:{n:"“История тюменской нефти: добыча” (dados regionais de Tiumen) e Vestnik SurGPU",d:"Sibéria Ocidental, 1965–1985."},
+ CDU:{n:"CDU TEK (central estatística do setor de energia) via TASS e Interfax",d:"Produção por empresa na Rússia; anos 2016 e 2021."},
+ GS:{n:"GlobalSecurity (1997, 1999); Oil & Gas Journal (2000); Vahtra (2004) para 2002–2003",d:"Produção por empresa nos anos 1990 e início dos 2000."},
+ REL:{n:"Relatórios anuais das empresas e imprensa especializada",d:"Âncoras por empresa, campo ou duto; anos intermediários interpolados."},
+ LIT:{n:"Literatura sobre os Nobel em Baku",d:"Branobel ≈ 15–20% do petróleo do Império."},
+ OPD:{n:"Operadoras dos dutos (Nord Stream AG, Gazprom, GTSOU, ENTSOG, Transneft, CPC)",d:"Fluxo publicado."},
+ CAP:{n:"Estimativa do atlas pela capacidade do duto e pelas exportações totais",d:"Sem série pública."},
+ NR:{n:"Fonte não registrada no código",d:"Valor em uso no atlas sem a origem anotada; a conferir."},
+ TRD:{n:"Comércio por país: fonte do ano no quadro TSRC de data.js",d:"Veja a coluna “Fonte do ano”."}
+};
+/* série → [[desde, até, código da fonte, tipo], ...] */
+var SERIES_SRC={
+ OIL:[[1960,1991,"SOV","conf"],[1992,2025,"RS","conf"]],
+ OILT:[[1895,1913,"NK13","of"],[1914,1991,"SOV","conf"]],
+ GAS:[[1960,1991,"SOV","conf"],[1992,2025,"RS","conf"]],
+ GAST:[[1960,1991,"NKS","of"]],
+ PRICE:[[1900,2024,"EI","of"],[2025,2025,"EI","conf"]],
+ FX:[[1993,2025,"OECD","of"]],
+ GASEU:[[1992,2015,"FMI","of"],[2016,2025,"EI","of"]],
+ JKM:[[2009,2025,"EI","of"]],
+ TTOTO:[[1955,1991,"VT","of"],[1992,1992,"RS92","est"],[1993,2025,"EI","of"]],
+ TTOTG:[[1970,1991,"VT","of"],[1992,1992,"RS92","est"],[1993,1999,"NR","conf"],[2000,2025,"EI","of"]],
+ COMP:[[1879,1920,"LIT","est"],[1993,2025,"REL","est"]],
+ BAS:[[1871,2025,"REL","est"]],
+ FLD:[[1806,2026,"REL","est"]],
+ WORLD:[[1900,2024,"OWID","of"]]
+};
+function srcAt(key,y){var a=SERIES_SRC[key]||[];for(var i=0;i<a.length;i++)if(y>=a[i][0]&&y<=a[i][1])return {k:a[i][2],t:a[i][3]};return null;}
