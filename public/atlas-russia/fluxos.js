@@ -83,10 +83,10 @@ const ROUTES={
   {id:"dr",lab:"Druzhba",F:y=>flowOf("Druzhba",y),min:8,
    dst:{"Belarus":6,"Polônia":4,"Alemanha":4,"Alemanha Ocidental":2,"Alemanha Oriental":5,"Hungria":4,"Eslováquia":4,"Tchéquia":4,"Tchecoslováquia":5,"Ucrânia":3,"Lituânia":2,"Romênia":1,"Iugoslávia":1,"Áustria":1,"Bulgária":0.5},
    src:{[B.sw]:3,[B.vu]:4,[B.tp]:1}},
-  {id:"bl",lab:"Báltico (BPS e portos)",desc:"Primorsk e Ust-Luga desde 2001; portos soviéticos do Báltico antes",F:y=>y>=2001?flowOf("Baltic Pipeline System (BPS-1 e BPS-2)",y):null,y0:1946,min:8,
+  {id:"bl",sea:1,lab:"Báltico (BPS e portos)",desc:"Primorsk e Ust-Luga desde 2001; portos soviéticos do Báltico antes",F:y=>y>=2001?flowOf("Baltic Pipeline System (BPS-1 e BPS-2)",y):null,y0:1946,min:8,
    dst:Object.assign({"Países Baixos":4,"Reino Unido":3,"Alemanha":2,"Suécia":3,"Finlândia":4,"França":2,"Bélgica":2,"Polônia":1,"Estados Unidos":2,"Índia":1.5,"China":1,"Turquia":1,"Coreia do Sul":1,"Singapura":2,"Brasil":2,"Lituânia":1,"Espanha":1,"Cuba":2,"Japão":0.5,"Itália":1,"Egito":0.2,"Emirados Árabes":1,"Malásia":1,"Marrocos":1,"Tunísia":1,"Arábia Saudita":1,"Suíça":2,"Hungria":0.2,"Eslováquia":0.2,"Tchéquia":0.2,"Bulgária":0.5,"Grécia":0.5,"Iugoslávia":1}),
    src:{[B.sw]:3,[B.tp]:3,[B.vu]:2,[B.cc]:0.3}},
-  {id:"bk",lab:"Mar Negro",desc:"Batumi, Novorossiysk e Tuapse",F:null,y0:1900,min:8,
+  {id:"bk",sea:1,lab:"Mar Negro",desc:"Batumi, Novorossiysk e Tuapse",F:null,y0:1900,min:8,
    dst:{"Reino Unido":4,"Império Otomano":6,"Índia":3,"Alemanha":3,"França":4,"Bélgica":3,"Império Qing":2,"Itália":5,"Japão":2,"Países Baixos":2,"Egito":4,"Pérsia":1,"Turquia":4,"Espanha":3,"Grécia":4,"Bulgária":3,"Romênia":1,"Iugoslávia":2,"Cuba":0.5,"China":1,"Marrocos":2,"Tunísia":2,"Brasil":1,"Emirados Árabes":1,"Singapura":1,"Malásia":1,"Arábia Saudita":1,"Áustria":0.5,"Suécia":0.3},
    src:{[B.cc]:6,[B.vu]:2,[B.sw]:1.5,[B.dd]:1,[B.ca]:1}},
   {id:"fe",lab:"Extremo Oriente (ESPO)",desc:"ESPO, Kozmino, De-Kastri e Sacalina",d:1,F:y=>flowOf("ESPO (Eastern Siberia–Pacific Ocean)",y),y0:1946,min:8,
@@ -95,7 +95,7 @@ const ROUTES={
   {id:"rl",lab:"Ferrovia e Cáspio",desc:"Transiberiana, ferrovias do oeste e navegação no Cáspio",F:null,y0:1900,min:8,
    dst:{"Pérsia":5,"Irã":4,"Afeganistão":4,"Mongólia":6,"China":2,"Turquia":1,"Polônia":3,"Tchecoslováquia":2,"Alemanha Oriental":1.5,"Hungria":2,"Cuba":0.2,"Bulgária":1,"Romênia":2,"Finlândia":3,"Iugoslávia":1,"Cazaquistão":2,"Uzbequistão":2,"Egito":0.3,"Bélgica":0.3,"França":0.3,"Itália":0.3,"Reino Unido":0.5,"Alemanha":0.3,"Índia":0.5,"Japão":0.3,"Países Baixos":0.3},
    src:{[B.vu]:3,[B.sw]:2,[B.cc]:2,[B.tp]:2,[B.dd]:1}},
-  {id:"ar",lab:"Ártico",desc:"Murmansk, Varandey e Prirazlomnoye",F:null,y0:1995,min:8,
+  {id:"ar",sea:1,lab:"Ártico",desc:"Murmansk, Varandey e Prirazlomnoye",F:null,y0:1995,min:8,
    dst:{"Países Baixos":3,"Reino Unido":2,"Estados Unidos":3,"Índia":3,"China":2,"Turquia":1,"Suécia":0.5,"Alemanha":0.5,"Singapura":1,"Brasil":1},
    src:{[B.tp]:6,[B.sw]:2}}
  ],
@@ -120,9 +120,9 @@ const ROUTES={
   {id:"ca",lab:"Ásia Central e Cáucaso",desc:"Dutos de Orenburg, Mozdok e da rede Bukhara–Urais",F:null,y0:1992,min:1.5,
    dst:{"Cazaquistão":4,"Uzbequistão":3,"Quirguistão":2,"Armênia":3,"Geórgia":3,"Tajiquistão":1,"Azerbaijão":2,"Turcomenistão":1,"Mongólia":0.1},
    src:{[B.vu]:3,[B.sw]:2,[B.cc]:1,[B.ad]:0.5}},
-  {id:"ls",lab:"Sakhalin-2 (GNL)",F:null,y0:2009,min:1.5,
+  {id:"ls",sea:1,lab:"Sakhalin-2 (GNL)",F:null,y0:2009,min:1.5,
    dst:{"Japão":6,"Coreia do Sul":5,"Taiwan":4,"China":2,"Índia":1},src:{[B.sk]:10}},
-  {id:"ly",lab:"Yamal LNG e outros (GNL)",desc:"Yamal LNG, Portovaya e Vysotsk",F:null,y0:2017,min:1.5,
+  {id:"ly",sea:1,lab:"Yamal LNG e outros (GNL)",desc:"Yamal LNG, Portovaya e Vysotsk",F:null,y0:2017,min:1.5,
    dst:{"Espanha":4,"França":4,"Bélgica":4,"Países Baixos":3,"Reino Unido":2,"Itália":1,"China":3,"Japão":1.5,"Índia":1,"Coreia do Sul":0.7,"Taiwan":0.4,"Grécia":0.5,"Turquia":0.5},
    src:{[B.sw]:10}}
  ]};
@@ -130,7 +130,7 @@ const ROUTE_ORDER={o:["int","dr","bl","bk","ar","rl","fe"],g:["int","ua","ye","n
 const ROUTE_LAB={int:{o:"Rede interna (refino e consumo)",g:"Rede interna (consumo)"}};
 
 /* ---------- modelo por ano ---------- */
-function build(f,y,dom){
+function build(f,y,dom,sea){
  const unit=f==="o"?"kbpd":"Mm³/d",P=production(f,y);
  const first=f==="o"?1900:1960;
  if(P==null||y<first)return {empty:true,f,y,unit,msg:f==="o"?"Antes de 1900 o atlas não tem produção nem exportação por país.":"Antes de 1960 o atlas não tem produção de gás."};
@@ -209,13 +209,18 @@ function build(f,y,dom){
  if(D>0.05)links.push({s:"r:int",t:"d:Rússia",v:D,k:"md"});
  mids.forEach(m=>{if(m.routeIdx<0)return;dest.forEach(d=>{let v=0;d.items.forEach(it=>{if(it[2]>=0)v+=X[m.routeIdx][it[2]];});if(v>0.01)links.push({s:"r:"+m.id,t:d.id,v,k:"md",cls:d.cls});});});
  links.forEach(l=>{if(l.k==="md"&&!l.cls)l.cls="ru";});
- if(!dom){const drop=new Set(["r:int","d:Rússia"]);
-  const L2=links.filter(l=>!drop.has(l.s)&&!drop.has(l.t));const N2=nodes.filter(n=>!drop.has(n.id));
-  N2.forEach(n=>{if(n.col===0)n.v=L2.filter(l=>l.s===n.id).reduce((a,l)=>a+l.v,0);});
-  const N3=N2.filter(n=>n.col!==0||n.v>0.01);
-  return {f,y,unit,P:E,Pall:P,E,D,Dreal,dom,nodes:N3,links:L2,ndest:dest.length,est:{}};}
- return {f,y,unit,P,Pall:P,E,D,Dreal,dom,nodes,links,ndest:dest.length,
-  est:{routes:mids.filter(m=>m.routeIdx>=0).map(m=>({lab:m.lab,F:m.F,known:m.known}))}};}
+ const drop=new Set();if(!dom){drop.add("r:int");drop.add("d:Rússia");}
+ if(!sea)routes.forEach(r=>{if(r.sea)drop.add("r:"+r.id);});
+ if(drop.size){
+  const L2=links.filter(l=>!drop.has(l.s)&&!drop.has(l.t));
+  const N2=nodes.filter(n=>!drop.has(n.id));
+  N2.forEach(n=>{n.v=n.col===2?L2.filter(l=>l.t===n.id).reduce((x,l)=>x+l.v,0):L2.filter(l=>l.s===n.id).reduce((x,l)=>x+l.v,0);});
+  const keep=new Set(N2.filter(n=>n.v>0.01).map(n=>n.id));
+  const N3=N2.filter(n=>keep.has(n.id)),L3=L2.filter(l=>keep.has(l.s)&&keep.has(l.t));
+  const Ex=N3.filter(n=>n.col===2&&n.id!=="d:Rússia").reduce((x,n)=>x+n.v,0),Pn=N3.filter(n=>n.col===2).reduce((x,n)=>x+n.v,0);
+  if(Pn<0.5)return {empty:true,f,y,unit,msg:"Sem exportação registrada neste ano.",P,E,D:Dreal};
+  return {f,y,unit,P:Pn,Pall:P,E,Ex,D,Dreal,dom,sea,nodes:N3,links:L3,ndest:dest.length,est:{}};}
+ return {f,y,unit,P,Pall:P,E,Ex:E,D,Dreal,dom,sea,nodes,links,ndest:dest.length,est:{}};}
 
 /* ---------- layout ---------- */
 function layout(M,W,H,fixedMax){
@@ -251,11 +256,11 @@ function layout(M,W,H,fixedMax){
 
 /* ---------- interface ---------- */
 const box=document.createElement("div");box.id="skBox";box.hidden=true;
-box.innerHTML='<div class="sk-head"><div class="sk-t"><b id="skTitle"></b><span id="skSub"></span></div><div class="sk-row"><div class="sk-leg" id="skLeg"></div><div class="sk-btns"><button type="button" class="sk-sc" id="skDom" title="Inclui ou tira o consumo interno da Rússia. Sem ele, o desenho mostra só o que sai do país">Consumo interno: oculto</button><button type="button" class="sk-sc" id="skScale" title="Escala por ano: o gráfico enche a altura. Escala fixa: a mesma largura por unidade em todos os anos, para ver o fluxo crescer e encolher">Escala: por ano</button></div></div></div><svg id="skSvg" role="img" aria-label="Fluxos de bacias, rotas e destinos"></svg><div class="sk-foot" id="skFoot"></div><div class="sk-msg" id="skMsg" hidden></div>';
+box.innerHTML='<div class="sk-head"><div class="sk-t"><b id="skTitle"></b><span id="skSub"></span></div><div class="sk-row"><div class="sk-leg" id="skLeg"></div><div class="sk-btns"><button type="button" class="sk-sc" id="skSea" title="Rotas marítimas: portos do Báltico, do Mar Negro e do Ártico (petróleo) e GNL (gás). Dutos e ferrovias não entram aqui">Rotas marítimas: incluídas</button><button type="button" class="sk-sc" id="skDom" title="Inclui ou tira o consumo interno da Rússia. Sem ele, o desenho mostra só o que sai do país">Consumo interno: oculto</button><button type="button" class="sk-sc" id="skScale" title="Escala por ano: o gráfico enche a altura. Escala fixa: a mesma largura por unidade em todos os anos, para ver o fluxo crescer e encolher">Escala: por ano</button></div></div></div><svg id="skSvg" role="img" aria-label="Fluxos de bacias, rotas e destinos"></svg><div class="sk-foot" id="skFoot"></div><div class="sk-msg" id="skMsg" hidden></div>';
 let svg,gl,gn,gt,gf;
 function attach(){const fig=$("#fig");if(!fig)return;fig.appendChild(box);svg=box.querySelector("#skSvg");
  svg.innerHTML='<g id="skL"></g><g id="skN"></g><g id="skT"></g>';gl=svg.querySelector("#skL");gn=svg.querySelector("#skN");gt=svg.querySelector("#skT");}
-let ON=false,DOM=false,FUEL="o",YR=2025,FIXED=false,cur=null,anim=null,TARGET=null,MODEL=null,SIZE={w:0,h:0};
+let ON=false,DOM=false,SEA=true,FUEL="o",YR=2025,FIXED=false,cur=null,anim=null,TARGET=null,MODEL=null,SIZE={w:0,h:0};
 const nodeEls=new Map(),linkEls=new Map();
 const el=(tag,attrs,parent)=>{const e=document.createElementNS(SVGNS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;};
 const fmt=v=>{const r=v>=10?Math.round(v):Math.round(v*10)/10;return r.toLocaleString("pt-BR");};
@@ -343,14 +348,14 @@ function render(instant){
  const r=svg.getBoundingClientRect();if(r.width<50||r.height<50)return;
  const W=Math.round(r.width),H=Math.round(r.height);SIZE={w:W,h:H};
  svg.setAttribute("viewBox","0 0 "+W+" "+H);
- const M=build(FUEL,YR,DOM);MODEL=M;
+ const M=build(FUEL,YR,DOM,SEA);MODEL=M;
  $("#skTitle").textContent=titleOf(M)+" · "+(YR>=2026?2025:YR);
  const leg=$("#skLeg");
  if(M.empty){if(anim)cancelAnimationFrame(anim);anim=0;$("#skMsg").hidden=false;$("#skMsg").textContent=M.msg;gl.innerHTML=gn.innerHTML=gt.innerHTML="";nodeEls.clear();linkEls.clear();cur=null;leg.innerHTML="";$("#skSub").textContent="";$("#skFoot").innerHTML=foot(M);return;}
  $("#skMsg").hidden=true;
  const L=legend(M.y,FUEL),present=new Set(M.nodes.filter(n=>n.col===2).map(n=>n.cls));
  leg.innerHTML=CORDER.filter(c=>present.has(c)).map(c=>'<span class="sk-chip" data-c="'+c+'"><i style="background:'+CL[c]+'"></i>'+esc(L[c])+'</span>').join("");
- $("#skSub").textContent="Largura proporcional à vazão, em "+(FUEL==="g"?"milhões de m³ por dia (Mm³/d, GNL incluído)":"milhares de barris por dia (kbpd)")+". Cor do destino = alinhamento geopolítico. Produção ≈ "+fmt(M.Pall)+" "+M.unit+(M.dom?"":"; exportação ≈ "+fmt(M.E)+", consumo interno ≈ "+fmt(M.Dreal)+" (fora do desenho)")+".";
+ $("#skSub").textContent="Largura proporcional à vazão, em "+(FUEL==="g"?"milhões de m³ por dia (Mm³/d, GNL incluído)":"milhares de barris por dia (kbpd)")+". Cor do destino = alinhamento geopolítico. Produção ≈ "+fmt(M.Pall)+" "+M.unit+(M.dom?"":"; exportação ≈ "+fmt(M.E)+", consumo interno ≈ "+fmt(M.Dreal)+" (fora do desenho)")+(M.sea?"":"; rotas marítimas retiradas, exportação restante ≈ "+fmt(M.Ex))+".";
  $("#skFoot").innerHTML=foot(M);
  const geo=layout(M,W,H-0,fixedMax());
  tweenTo(geo,instant||!cur);}
@@ -387,6 +392,7 @@ function init(){
  // o ano também muda por clique/arraste na linha do tempo: confere em cada quadro enquanto o modo estiver ativo
  const poll=()=>{if(ON){const y=readYear();if(y!==YR){YR=y;render(false);}}setTimeout(poll,120);};setTimeout(poll,600);
  new ResizeObserver(()=>{if(ON)render(true);}).observe($("#fig"));
+ $("#skSea").addEventListener("click",e=>{SEA=!SEA;e.target.textContent="Rotas marítimas: "+(SEA?"incluídas":"retiradas");render(false);});
  $("#skDom").addEventListener("click",e=>{DOM=!DOM;e.target.textContent="Consumo interno: "+(DOM?"visível":"oculto");render(false);});
  $("#skScale").addEventListener("click",e=>{FIXED=!FIXED;e.target.textContent="Escala: "+(FIXED?"fixa":"por ano");render(false);});
  $("#skLeg").addEventListener("mouseover",e=>{const c=e.target.closest(".sk-chip");if(!c)return;const k=c.dataset.c;
