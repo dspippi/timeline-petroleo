@@ -506,7 +506,7 @@ body.chart-float .chead{flex-wrap:wrap;row-gap:2px}body.chart-float .chartbar{fl
    <div id="hint3d" class="small" hidden style="position:absolute;left:12px;bottom:12px;background:var(--card);border:1px solid var(--line);padding:3px 8px;z-index:3">Arraste para girar · roda do mouse para zoom</div>
    <div id="rcol"><div id="ruler" aria-live="polite"></div><div id="cpanel"></div><button type="button" id="cshow" hidden title="Mostrar empresas">+ Empresas</button></div>
   <div class="panel" id="mapPanel" hidden>
-   <h3><span>Mapa</span><button type="button" class="pmin" data-close-map aria-label="Fechar">–</button></h3>
+   <h3 aria-level="2"><span>Mapa</span><button type="button" class="pmin" data-close-map aria-label="Fechar">–</button></h3>
    <div class="mtop"><div class="mrow"><span class="gl">Visão</span><div class="seg" id="views" role="group" aria-label="Visões prontas"><button data-v="geral" title="Tudo o que importa ligado">Geral</button><button data-v="oil" title="Só petróleo: campos, oleodutos e bacias">Petróleo</button><button data-v="gas" title="Só gás: campos, gasodutos e bacias">Gás</button><button data-v="geo" title="Fronteiras, expansão, comércio e dutos; sem campos nem bacias">Geopolítica</button><button data-v="limpo" title="Só o território e os vizinhos">Limpo</button></div></div>
    <div class="mrow"><span class="gl">Produto</span><div class="seg" id="prod" role="group" aria-label="Petróleo, gás ou ambos"><button data-p="o"><span class="dot" style="background:var(--oil)"></span> Petróleo</button><button data-p="g"><span class="dot" style="background:var(--gas)"></span> Gás</button><button data-p="a">Ambos</button></div></div></div>
    <div class="mcols"><div>
@@ -1228,7 +1228,7 @@ function trFoto(T,st){const F=window.FOTOS&&FOTOS[T.id+":"+st.t];if(!F)return"";
 function trPanel(){const el=$("#trail");if(!TRL){el.hidden=true;return;}const T=TRL.T,i=TRL.i,st=T.s[i],n=T.s.length;el.hidden=false;
  el.innerHTML=`<div class="trh">🧭 <span><b>${esc(T.t)}</b> · parada ${i+1} de ${n}</span><button type="button" data-tx="1" title="Sair da trilha (Esc)">Sair ✕</button></div>
  <div class="trd">${T.s.map((z,j)=>`<button type="button" data-ti="${j}" class="${j===i?"on":j<i?"done":""}" aria-label="Parada ${j+1}: ${esc(z.t)}" title="${z.y} · ${esc(z.t)}"></button>`).join("")}</div>
- <h3>${esc(st.t)}</h3>${trFoto(T,st)}${paras(st.x)}${st.o?`<div class="tro">👁 <b>Observe:</b> ${glossify(esc(st.o))}</div>`:""}
+ <h3 aria-level="2">${esc(st.t)}</h3>${trFoto(T,st)}${paras(st.x)}${st.o?`<div class="tro">👁 <b>Observe:</b> ${glossify(esc(st.o))}</div>`:""}
  <div class="trn"><button type="button" data-tp="1" ${i?"":"disabled"}>◀ Anterior</button>${isMob()&&st.ch?`<button type="button" data-tg="1" title="Ver o gráfico desta parada">📈</button>`:""}<button type="button" data-tn="1" class="on">${i<n-1?"Próxima ▶":"Concluir ✓"}</button></div>`;el.scrollTop=0;}
 function trGo(i){if(!TRL)return;const T=TRL.T;i=Math.max(0,Math.min(T.s.length-1,i));const prev=TRL.i>=0?T.s[TRL.i].y:null;TRL.i=i;const st=T.s[i];{const pp=st.p||(T.L||{}).p||"a";if(pp!==PROD){PROD=pp;syncProd();markView&&markView();}}
  stopPlay();lockYear=null;state.hl=st.hc?COMP.find(c=>c.k===st.hc)||null:null;TRL.va=prev!=null&&prev<st.y?prev:null;
