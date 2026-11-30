@@ -84,6 +84,8 @@ function mkLabs(P,dh,y){const R=P.base?(C.LR[P.base]||{}):{},out=[];
     if(!off)out.push(feat({type:"Point",coordinates:d[1]},{n:d[0],t,s:d[2]||1}));});
   return out;}
 
+// as fontes locais (ml_fonts.js) só têm os glifos 0–255: travessão, seta e ≈ somem dos rótulos do mapa
+const glyph=t=>String(t).replace(/[\u2013\u2014]/g,"-").replace(/\u2192/g,">").replace(/\u2248\s?/g,"~");
 /* ---------- ícones (quadrado dos nós, triângulo do GNL, hachura da Crimeia) ---------- */
 function canvas(w,h,fn){const c=document.createElement("canvas");c.width=w*2;c.height=h*2;const x=c.getContext("2d");x.scale(2,2);fn(x);return x.getImageData(0,0,w*2,h*2);}
 function setImg(id,img){if(map.hasImage(id))map.updateImage(id,img);else map.addImage(id,img,{pixelRatio:2});}
@@ -126,7 +128,7 @@ function restyle(){
 const SZ=()=>12*Math.sqrt(C.FZ());
 function addLayers(){
   const lay=(extra)=>({"text-font":FONT,"text-optional":true,...extra});
-  ["grat","seamask","ctry","ctryl","hcoast","ru","crimea","emp","empl","hbase","bas","basl","sea","pipes","hubs","lng","fields","cities","clab","ctrlab","seal","ru-l","h-lab","flow","hinner","rel","exp","tv","trp","fxp","fxl","fxc","pdr"].forEach(n=>map.addSource(n,{type:"geojson",data:EMPTY}));
+  ["grat","seamask","ctry","ctryl","hcoast","ru","crimea","emp","empl","hbase","bas","basl","sea","pipes","hubs","lng","fields","cities","clab","ctrlab","seal","ru-l","h-lab","flow","hinner","rel","exp","tv","trp","fxp","fxl","fxc","pdr","ptl"].forEach(n=>map.addSource(n,{type:"geojson",data:EMPTY}));
   A({id:"grat",type:"line",source:"grat",paint:{"line-width":.6}},{"line-color":()=>col("--line")});
   map.addSource("dem",{type:"raster-dem",tiles:["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],encoding:"terrarium",tileSize:256,maxzoom:10,attribution:"Relevo: Mapzen / NASA SRTM"});
   map.addSource("osm",{type:"vector",url:"https://tiles.openfreemap.org/planet",attribution:"© OpenStreetMap contributors · OpenFreeMap"});
@@ -170,7 +172,9 @@ function addLayers(){
   const pl=(id,st,dash)=>A({id,type:"line",source:"pipes",filter:["==",["get","s"],st],layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":["get","c"],"line-width":["get","w"],"line-opacity":["get","op"],...(dash?{"line-dasharray":dash}:{})}});
   pl("pipe-dead","dead",[0,1.8]);pl("pipe-plan","plan",[2.7,1.8]);pl("pipe-on","on",null);
   A({id:"pipe-dr",type:"line",source:"pdr",layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":["get","c"],"line-width":["get","w"],"line-opacity":["get","op"]}});
-  A({id:"pipe-t",type:"symbol",source:"pipes",filter:["!=",["get","nm"],""],layout:lay({"symbol-placement":"line","text-field":["get","nm"],"text-size":11,"symbol-spacing":380,"text-max-angle":35}),paint:{"text-halo-width":1.5}},{"text-color":()=>col("--mute"),"text-halo-color":()=>col("--sea")});
+  A({id:"pipe-t",type:"symbol",source:"pipes",filter:["!=",["get","nm"],""],layout:lay({"symbol-placement":"line","text-field":["get","nm"],"text-size":11.5,"symbol-spacing":380,"text-max-angle":60}),paint:{"text-halo-width":1.5}},{"text-color":()=>col("--mute"),"text-halo-color":()=>col("--sea")});
+  // no modo Estudar o nome do duto vai num ponto do traçado: o rótulo ao longo da linha some quando o duto cruza a borda de um tile
+  A({id:"pipe-tp",type:"symbol",source:"ptl",layout:lay({"text-field":["get","nm"],"text-size":12.5,"text-anchor":"bottom","text-offset":[0,-.45],"text-optional":false}),paint:{"text-halo-width":2}},{"text-color":()=>col("--ink"),"text-halo-color":()=>col("--sea")});
   // nós, GNL, campos
   A({id:"flow-i",type:"symbol",source:"flow",layout:{"icon-image":["get","ic"],"icon-rotate":["get","rot"],"icon-rotation-alignment":"map","icon-allow-overlap":true,"icon-ignore-placement":true,"icon-size":["get","sz"]},paint:{"icon-opacity":["get","op"]}});
   A({id:"hub-i",type:"symbol",source:"hubs",layout:{"icon-image":["concat","hub-",["get","k"]],"icon-allow-overlap":true},paint:{"icon-opacity":["coalesce",["get","op"],1]}});
@@ -222,10 +226,10 @@ function trSets(){const T=C.TRL;if(!T||T.i<0||!T.T.s[T.i])return null;const st=T
   return {P:S("p"),F:S("f"),Lg:S("l"),Cc:S("c"),Sr:S("s"),Bs:S("b"),Hs:S("h"),names:!!(T.T.L&&T.T.L.names),st,h};}
 function pins(TR){const o=[];if(!TR)return o;const{st,h}=TR;
   (h.m||[]).forEach(z=>o.push(feat(pt([z[0],z[1]]),{t:z[2],k:"m"})));(h.n||[]).forEach(z=>o.push(feat(pt([z[0],z[1]]),{t:z[2],k:"c"})));
-  {const fl=(h.f||[]).map(n=>{const f=C.FIELDS.find(x=>x.n===n);return f?{f,v:C.fprodAt(f,Math.min(st.y,2026))}:null;}).filter(Boolean),nome=new Set(fl.filter(z=>!fl.some(w=>w!==z&&(w.v>z.v||(w.v===z.v&&fl.indexOf(w)<fl.indexOf(z)))&&Math.hypot((w.f.c[0]-z.f.c[0])*Math.cos(z.f.c[1]*Math.PI/180),w.f.c[1]-z.f.c[1])<5)).map(z=>z.f));
-   // campos da trilha: nome + produção; num grupo de campos próximos (< 5°) só o maior leva rótulo (nome e produção), para não sobrepor
-   fl.forEach(({f,v})=>{const nm=f.n.replace(/ \(.*\)$/,""),pr=v>=1?"≈ "+C.fmtN(Math.round(v))+(f.t==="gas"?" milhões m³/d":" kbpd"):"";
-    o.push(feat(pt(f.c),{t:nome.has(f)?(pr?nm+" · "+pr:nm):(fl.some(w=>nome.has(w.f)&&w.f!==f&&Math.hypot((w.f.c[0]-f.c[0])*Math.cos(f.c[1]*Math.PI/180),w.f.c[1]-f.c[1])<5)?"":pr),k:"p"}));});}
+  {const fl=(h.f||[]).map(n=>{const f=C.FIELDS.find(x=>x.n===n);return f?{f,v:C.fprodAt(f,Math.min(st.y,2026))}:null;}).filter(Boolean),nome=new Set(fl.filter(z=>!fl.some(w=>w!==z&&(w.v>z.v||(w.v===z.v&&fl.indexOf(w)<fl.indexOf(z)))&&Math.hypot((w.f.c[0]-z.f.c[0])*Math.cos(z.f.c[1]*Math.PI/180),w.f.c[1]-z.f.c[1])<1.2)).map(z=>z.f));
+   // campos da trilha: nome + produção; num grupo de campos muito próximos (< 1,2°) só o maior leva rótulo (nome e produção), para não sobrepor
+   fl.forEach(({f,v})=>{const nm=f.n.replace(/ \(.*\)$/,""),pr=v>=1?"≈ "+C.fmtN(Math.round(v))+(f.t==="gas"?" Mm³/d":" kbpd"):"";
+    o.push(feat(pt(f.c),{t:nome.has(f)?(pr?nm+" · "+pr:nm):(fl.some(w=>nome.has(w.f)&&w.f!==f&&Math.hypot((w.f.c[0]-f.c[0])*Math.cos(f.c[1]*Math.PI/180),w.f.c[1]-f.c[1])<1.2)?"":pr),k:"p"}));});}
   (h.h||[]).forEach(n=>{const b=C.HUBS.find(x=>x.n===n);if(b)o.push(feat(pt(b.c),{t:b.n,k:"h"}));});return o;}
 // rótulos: comércio (peso do parceiro), alianças e guerras, destaque da trilha
 function labCtx(Yp,TR){
@@ -242,7 +246,7 @@ function decor(src,LC){
   return fc(src.features.map(f=>{const p=f.properties;if(p.emp)return f;const k=nn(p.n),o=LC.W.get(k),sh=o?o.s/LC.tot:0,r=LC.rel.get(k);
     const tc=LC.O.has(k)?1:LC.G.has(k)?2:LC.I.has(k)?3:0,tz=!o?1:sh>=.2?1.5:sh>=.05?1.25:1,td=LC.t&&LC.W.size&&!o,tr=TR&&TR.Cc.has(p.t||p.n)?1:0;
     let to=td?.55:1;if(r)to=1;if(TR)to=tr?1:(TR.names?.9:.3);
-    if(LC.showTv&&!LC.hv&&o&&LC.top.has(k)&&!LC.seen.has(k)){LC.seen.add(k);const txt=[o.o>=1?LC.fmt(o.o)+" kbpd":"",o.g>=1?LC.fmt(o.g)+" mi m³/d":""].filter(Boolean).join(" · ");if(txt)LC.tv.push(feat(f.geometry,{txt,tz}));}
+    if(LC.showTv&&!LC.hv&&o&&LC.top.has(k)&&!LC.seen.has(k)){LC.seen.add(k);const txt=[o.o>=1?LC.fmt(o.o)+" kbpd":"",o.g>=1?LC.fmt(o.g)+" Mm³/d":""].filter(Boolean).join(" · ");if(txt)LC.tv.push(feat(f.geometry,{txt,tz}));}
     return {type:"Feature",geometry:f.geometry,properties:{...p,tc,tz,to,tr,rl:r?(r.tp==="a"?1:2):0,rt:r?(r.tp==="a"?"🤝 ":"⚔️ ")+r.n+" · clique para ler":""}};}));
 }
 function relPolys(Y,Yp){
@@ -274,7 +278,7 @@ function cols(Yp,TR){
   D.forEach(d=>{const n=d.b.n;let m=colM.get(n);
     if(!m){const el=document.createElement("div");el.style.cssText="cursor:pointer;width:0;height:0";
       el.addEventListener("click",e=>{e.stopPropagation();C.select({k:"b",d:d.b});});
-      el.addEventListener("mousemove",e=>{const q=C.bprod(d.b,Math.min(curY,2026));C.tip(e,`${d.b.n} · ${Math.min(curY,2026)}: ≈ ${C.fmtN(q.o)} kbpd de petróleo · ≈ ${C.fmtN(q.g)} milhões m³/d de gás`);});
+      el.addEventListener("mousemove",e=>{const q=C.bprod(d.b,Math.min(curY,2026));C.tip(e,`${d.b.n} · ${Math.min(curY,2026)}: ≈ ${C.fmtN(q.o)} kbpd de petróleo · ≈ ${C.fmtN(q.g)} Mm³/d de gás`);});
       el.addEventListener("mouseleave",()=>C.untip());
       m=new maplibregl.Marker({element:el,anchor:"center",offset:[0,-11*sc]}).setLngLat(d.b.l).addTo(map);colM.set(n,m);}
     m.setOffset([0,-11*sc]);m.getElement().style.opacity=TR?.1:1;
@@ -329,7 +333,7 @@ function pulse(TR){
   pulseRaf=requestAnimationFrame(step);
 }
 function fzApply(){
-  if(!map)return;const q=Math.sqrt(C.FZ()),T={"fld-t":12,"lng-t":10.5,"cit-t":11,"pipe-t":11,"exp-t":11.5,"c-tv":10.5,"bas-t":13.5,"c-ru":22,"h-emp-t":22,"sea-n0":15,"sea-n1":12,"sea-n2":11};
+  if(!map)return;const q=Math.sqrt(C.FZ()),T={"fld-t":12,"lng-t":10.5,"cit-t":11,"pipe-t":11,"pipe-tp":12.5,"exp-t":11.5,"c-tv":10.5,"bas-t":13.5,"c-ru":22,"h-emp-t":22,"sea-n0":15,"sea-n1":12,"sea-n2":11};
   for(const id in T)if(map.getLayer(id))map.setLayoutProperty(id,"text-size",T[id]*q);
   ["c-lab","c-hov","h-lab","h-hov"].forEach(id=>map.getLayer(id)&&map.setLayoutProperty(id,"text-size",["*",["coalesce",["get","tz"],1],12*q]));
 }
@@ -338,12 +342,28 @@ E.cam=()=>map?{c:map.getCenter().toArray(),z:map.getZoom(),b:map.getBearing(),p:
 E.setCam=c=>map&&c&&map.easeTo({center:c.c,zoom:c.z,bearing:c.b,pitch:c.p,duration:900});
 E.flyKz=function(ll,kz){const z0=map.cameraForBounds(HOME,{padding:14}).zoom,w=$("#mapbox").clientWidth;
   map.easeTo({center:ll,zoom:Math.max(.6,Math.min(14,z0+Math.log2(kz))),padding:{left:Math.round(w*.24),right:0,top:0,bottom:0},duration:750});};
-E.test={fxStart,refresh,get V(){return fxPrev;}};
+E.test={fxStart,refresh,get V(){return fxPrev;},get map(){return map;}};
 E.trail=()=>{if(map&&E.on)refresh();};
-E.flyTrail=function(v){
+E.flyTrail=function(v,h){
   if(!map)return;const z0=map.cameraForBounds(HOME,{padding:14}).zoom,mob=matchMedia("(max-width:700px)").matches,w=$("#mapbox").clientWidth,ox=mob?0:Math.min(200,w*.14);
-  map.easeTo({center:[v[0],v[1]],zoom:Math.max(.6,Math.min(14,z0+Math.log2(mob?v[2]*.8:v[2]))),padding:{left:Math.max(0,2*ox),right:Math.max(0,-2*ox),top:0,bottom:0},duration:C.FXRM?0:1500,easing:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2});
+  const pad={left:Math.max(0,2*ox),right:Math.max(0,-2*ox),top:0,bottom:0};
+  let center=[v[0],v[1]],zoom=Math.max(.6,Math.min(14,z0+Math.log2(mob?v[2]*.8:v[2])));
+  // enquadramento: se dutos, campos, terminais ou marcadores da parada ficariam fora da tela, abre o zoom até caber tudo
+  const P=trPts(h);if(P.length){let b=new maplibregl.LngLatBounds([center,center]);P.forEach(q=>b.extend(q));
+    const cam=map.cameraForBounds(b,{padding:{left:pad.left+40,right:40,top:40,bottom:40}});
+    // o centro de cameraForBounds já desconta o painel: sem zerar o padding, o deslocamento seria aplicado duas vezes
+    if(cam&&cam.zoom<zoom){zoom=Math.max(.6,cam.zoom);const c=cam.center;center=[c.lng!=null?c.lng:c[0],c.lat!=null?c.lat:c[1]];pad.left=pad.right=0;}}
+  map.easeTo({center,zoom,padding:pad,duration:C.FXRM?0:1500,easing:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2});
 };
+// pontos que a parada precisa mostrar: traçado dos dutos, campos, terminais, GNL e marcadores
+function trPts(h){const o=[];if(!h)return o;
+  (h.p||[]).forEach(n=>{const p=C.PIPES.find(x=>x.n===n);if(!p)return;const L=p.L||p.c;const walk=a=>{if(!Array.isArray(a))return;if(typeof a[0]==="number"&&a.length>=2)o.push([a[0],a[1]]);else a.forEach(walk);};walk(L);});
+  (h.f||[]).forEach(n=>{const f=C.FIELDS.find(x=>x.n===n);if(f)o.push(f.c);});
+  (h.h||[]).forEach(n=>{const b=C.HUBS.find(x=>x.n===n);if(b)o.push(b.c);});
+  (h.l||[]).forEach(n=>{const b=(C.LNG||[]).find(x=>x.n===n);if(b&&b.c)o.push(b.c);});
+  (h.s||[]).forEach(n=>{const r=(C.SEA||[]).find(x=>x.n===n);if(!r)return;const walk=a=>{if(!Array.isArray(a))return;if(typeof a[0]==="number"&&a.length>=2)o.push([a[0],a[1]]);else a.forEach(walk);};walk(r.L);});
+  (h.m||[]).forEach(z=>o.push([z[0],z[1]]));
+  return o.filter(q=>isFinite(q[0])&&isFinite(q[1]));}
 // sombra do globo
 function shade(){
   let el=$("#mlshade");if(!el){el=document.createElement("div");el.id="mlshade";el.style.cssText="position:absolute;pointer-events:none;border-radius:50%;z-index:3";$("#mapbox").appendChild(el);}
@@ -386,12 +406,15 @@ function flowFrame(now){
   map.getSource("flow").setData({type:"FeatureCollection",features:out});
 }
 
+// ponto do meio (por comprimento) do traçado mais longo de um duto
+function midPt(co){let best=co[0],bl=-1;co.forEach(l=>{let t=0;for(let k=1;k<l.length;k++)t+=Math.hypot(l[k][0]-l[k-1][0],l[k][1]-l[k-1][1]);if(t>bl){bl=t;best=l;}});
+  let h=bl/2;for(let k=1;k<best.length;k++){const a=best[k-1],b=best[k],d=Math.hypot(b[0]-a[0],b[1]-a[1]);if(d>=h&&d>0)return [a[0]+(b[0]-a[0])*h/d,a[1]+(b[1]-a[1])*h/d];h-=d;}return best[0];}
 /* ---------- dados do ano: usa as mesmas regras do modo Atual ---------- */
 function refresh(){
   if(!map||!E.on||curY==null||!curP||(mode==="h"&&!HD[curP.key]))return;const Y=curY,Yp=Math.min(Y,2026),sel=C.getSel(),sD=sel&&sel.d,sq=Math.sqrt(C.FZ());
   const oil=oilC(),gas=gasC(),sea=col("--sea"),ge=col("--gasEdge");
   const po=g("lPo",true),pg=g("lPg",true),pl=g("lPlan",true);
-  const F=[],Pp=[],S=[],L=[],H=[],B=[],BL=[],CT=[],EX=[],V=[],PD=[],TR=trSets();
+  const F=[],Pp=[],PT=[],S=[],L=[],H=[],B=[],BL=[],CT=[],EX=[],V=[],PD=[],TR=trSets();
   const fsz=g("lFsz",false),showOps=g("lOps",true),lreg=g("lReg",false),names=g("lNames",true);
   C.FIELDS.forEach((d,i)=>{if(!d.c||!C.fieldVisible(d,Y))return;
     const ac=C.fieldActive(d),hl=ac&&C.hlOn(),s=sD===d,pr=C.producing(d,Y),b=C.fBoe(d,Yp),o=d.ops&&C.opAt(d.ops,Yp);
@@ -403,20 +426,21 @@ function refresh(){
       tp:d.n+(d.st==="und"?" · não desenvolvido":d.st==="dev"?` · previsto ≈${d.y}`:` · produção desde ${d.e?"≈":""}${d.y}`)+(pr&&C.fprodTxt(d,Y)?` · ${Yp}: ${C.fprodTxt(d,Y)}`:"")}));});
   C.PIPES.forEach((d,i)=>{if(!d.L)return;const s=C.pipeStatus(d,Y);if(s==="hide"||!(d.t==="oil"?po:pg)||!(s==="on"?g("lPip",true):pl))return;
     const ac=C.activeBy(d.ops),hl=ac&&C.hlOn(),se=sD===d,fw=C.flowWidth(d,Y),tn=!TR||TR.P.has(d.n)||hl,w0=(s==="dead"?Math.max(fw??0,3.4):(fw??2.2))+(se?2.3:0),w=TR&&tn?Math.max(w0,3.5):w0,t=C.flowText(d,Y),co=C.pL(d).map(unw);
-    const ft=feat({type:"MultiLineString",coordinates:co},{i,n:d.n,nm:g("lPname",false)&&tn?d.n.replace(/ \(.*\)$/,""):"",s,w,c:d.t==="oil"?oil:gas,op:(s==="on"?.9:s==="plan"?.85:.7)*(ac?1:.12)*(tn?1:.1),sel:se?1:0,hl:hl?1:0,tg:TR&&tn?1:0,
+    const nm=g("lPname",false)&&tn?glyph(d.n.replace(/ \(.*\)$/,"")):"";if(nm&&TR)PT.push(feat({type:"Point",coordinates:midPt(co)},{nm}));
+    const ft=feat({type:"MultiLineString",coordinates:co},{i,n:d.n,nm:TR?"":nm,s,w,c:d.t==="oil"?oil:gas,op:(s==="on"?.9:s==="plan"?.85:.7)*(ac?1:.12)*(tn?1:.1),sel:se?1:0,hl:hl?1:0,tg:TR&&tn?1:0,
       tp:d.n+(t?` · ${Math.min(Y,2025)}: ${t}`:"")});
     V.push({d,k:"ln",co,col:d.t==="oil"?oil:gas});
     (drawSet.has(d)?PD:Pp).push(ft);});
   const on=g("lSea",true),po2=g("lPo",true)||g("lOil",true),pg2=g("lPg",true)||g("lGas",true);
   C.SEA.forEach((d,i)=>{if(!d.L||!on||!(d.t==="oil"?po2:pg2)||!(Y>=d.y&&(d.y1==null||Y<=d.y1)))return;const se=sD===d;
-    const tn=!TR||TR.Sr.has(d.n);S.push(feat({type:"LineString",coordinates:unw(d.L)},{i,n:d.n,w:se?3.4:1.8,op:(se?1:.8)*(tn?1:.1),tg:TR&&tn?1:0,c:d.t==="oil"?oil:gas,sel:se?1:0,tp:d.n+" · clique para detalhes"}));});
+    const tn=!TR||TR.Sr.has(d.n);if(TR&&tn&&TR.Sr.has(d.n))PT.push(feat({type:"Point",coordinates:midPt([unw(d.L)])},{nm:glyph(d.n.replace(/ \(.*\)$/,""))}));S.push(feat({type:"LineString",coordinates:unw(d.L)},{i,n:d.n,w:se?3.4:1.8,op:(se?1:.8)*(tn?1:.1),tg:TR&&tn?1:0,c:d.t==="oil"?oil:gas,sel:se?1:0,tp:d.n+" · clique para detalhes"}));});
   C.LNG.forEach((d,i)=>{if(!d.c||!on||!pg2||!(d.st==="plan"?Y>=2026&&g("lPlan",true):Y>=d.y))return;
     const tn=!TR||TR.Lg.has(d.n);L.push(feat({type:"Point",coordinates:d.c},{i,n:d.n,pl:d.st==="plan"?1:0,nm:names?d.n.replace(/ \(.*\)$/,""):"",op:tn?1:.1,tg:TR&&tn?1:0,tp:d.n+" · "+d.k+(d.y?" · desde "+d.y:" · previsto")}));});
   if(g("lHub",true))C.HUBS.forEach((d,i)=>{if(!d.c||!(d.y<=Y))return;const tn=!TR||TR.Hs.has(d.n);V.push({d,k:"pt",c:d.c,col:d.t==="oil"?oil:d.t==="gas"?gas:col("--verde"),t:d.t});H.push(feat({type:"Point",coordinates:d.c},{i,n:d.n,op:tn?1:.1,k:d.t==="oil"?"oil":d.t==="gas"?"gas":"ink",tp:d.n+" · "+d.k}));});
   if(g("lBas",true)){const o=(+($("#bOp")||{}).value||30)/100,bl=g("bLine",false);
     C.BASINS.forEach((d,i)=>{if(!d.g||!C.basOn(d,Y))return;const s=sD===d,cl=col(C.GRPC[d.grp]);
       const tn=!TR||TR.Bs.has(d.n);V.push({d,k:"pg",g:d.g,col:cl,grp:d.grp});
-      B.push(feat(d.g,{i,n:d.n,col:cl,op:TR?(tn?.34:.07):s?Math.min(.9,o+.15):o,lw:s?2.4:bl?1.5:0,tp:d.n}));
+      B.push(feat(d.g,{i,n:d.n,col:cl,op:TR?(tn?Math.max(.5,o):.07):s?Math.min(.9,o+.15):o,lw:s?2.4:bl?1.5:0,tp:d.n}));
       if(d.l&&tn)BL.push(feat({type:"Point",coordinates:d.l},{n:d.n,col:cl}));});}
   const cm=($("#lCity")||{}).value||"off";
   if(cm!=="off")C.CITIES.forEach(d=>{if(!(d.f<=Y&&(cm==="all"||d.t===1)))return;let n=d.n;for(const [y,nm] of d.h)if(y<=Y)n=nm;else break;if(d.h.length&&Y<d.h[0][0])n=d.h[0][0]===d.f?d.h[0][1]:n;
@@ -429,7 +453,7 @@ function refresh(){
   else{LABS=CL.features;map.getSource("clab").setData(decor(CL,LC));}
   set("tv",fc(LC.tv));set("rel",fc(relPolys(Y,Yp)));set("exp",fc(EX));set("trp",fc(pins(TR)));
   PDl=PD;drawFrame();
-  set("fields",fc(F));set("pipes",fc(Pp));set("sea",fc(S));set("lng",fc(L));set("hubs",fc(H));set("bas",fc(B));set("basl",fc(BL));set("cities",fc(CT));
+  set("fields",fc(F));set("pipes",fc(Pp));set("ptl",fc(PT));set("sea",fc(S));set("lng",fc(L));set("hubs",fc(H));set("bas",fc(B));set("basl",fc(BL));set("cities",fc(CT));
   mkFlow(Pp,S,TR);
   E.apply();cols(Yp,TR);
   if(fxPrev&&fxY!=null&&fxY!==Y&&!C.FXRM){const neu=V.filter(x=>!fxPrev.has(x.d));if(neu.length)fxStart(neu);}
