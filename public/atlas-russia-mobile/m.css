@@ -1,0 +1,84 @@
+:root{--bg:#14181d;--pn:#1d232a;--ink:#e8ebee;--mute:#98a2ac;--line:#2d353d;--land:#2a323a;--ru:#7a3b3b;--oil:#f0a030;--gas:#4fa8e8;--acc:#e0554f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.35 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none}
+body{display:flex;flex-direction:column;height:100dvh;padding:env(safe-area-inset-top) 0 0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+header{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);flex:none}
+.ttl{display:flex;flex-direction:column;min-width:0;flex:1}
+.ttl b{font-size:14px;white-space:nowrap}
+.ttl small{color:var(--mute);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yr{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--oil);letter-spacing:-.5px}
+.seg{display:flex;background:var(--pn);border-radius:10px;padding:2px;flex:none}
+.seg button{padding:7px 11px;border-radius:8px;font-weight:600;font-size:13px;color:var(--mute)}
+.seg button.on{background:var(--ink);color:var(--bg)}
+main{flex:1;position:relative;min-height:0}
+main>section{position:absolute;inset:0}
+main>section[hidden]{display:none}
+#map{width:100%;height:100%;display:block;touch-action:none;background:#10151a}
+#chart{width:100%;display:block;touch-action:pan-y}
+#chartv{display:flex;flex-direction:column;padding:8px 8px 0}
+#chartv svg{flex:1;min-height:0}
+.chips{position:absolute;top:8px;left:8px;display:flex;gap:6px;z-index:2;flex-wrap:wrap;right:56px}
+#chartv .chips{position:static;margin:0 0 6px;right:auto}
+.chips button{padding:6px 11px;border-radius:999px;background:var(--pn);border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--mute)}
+.chips button.on{color:var(--ink);border-color:var(--ink)}
+.chips button.oil.on{border-color:var(--oil);color:var(--oil)}
+.chips button.gas.on{border-color:var(--gas);color:var(--gas)}
+.fab{position:absolute;right:10px;top:8px;width:38px;height:38px;border-radius:50%;background:var(--pn);border:1px solid var(--line);font-size:20px;z-index:2}
+.note{position:absolute;left:8px;bottom:8px;font-size:11px;color:var(--mute);background:#14181dcc;padding:3px 7px;border-radius:6px;pointer-events:none;max-width:70%}
+#readout{padding:6px 4px 8px;font-size:13px;min-height:44px}
+#readout b{font-variant-numeric:tabular-nums}
+.o{color:var(--oil)}.g{color:var(--gas)}.p{color:#c9a0ff}
+footer{flex:none;background:var(--pn);border-top:1px solid var(--line);padding:6px 10px calc(8px + env(safe-area-inset-bottom))}
+#cap{font-size:12.5px;min-height:34px;max-height:34px;overflow:hidden;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;cursor:pointer}
+#cap.dim{color:var(--mute)}
+.bar{display:flex;align-items:center;gap:4px;margin-top:4px}
+.bar>button{width:40px;height:40px;border-radius:50%;background:var(--bg);border:1px solid var(--line);font-size:20px;flex:none}
+.sl{flex:1;position:relative;height:40px;min-width:0}
+#slider{width:100%;height:40px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;position:relative;z-index:1}
+#slider::-webkit-slider-runnable-track{height:4px;background:var(--line);border-radius:2px}
+#slider::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--oil);margin-top:-11px;border:3px solid var(--bg)}
+#slider::-moz-range-track{height:4px;background:var(--line)}
+#slider::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--oil);border:3px solid var(--bg)}
+#ticks{position:absolute;left:13px;right:13px;top:0;bottom:0;pointer-events:none}
+#ticks i{position:absolute;top:30px;transform:translateX(-50%);font-style:normal;font-size:9.5px;color:var(--mute)}
+#sheet{position:fixed;left:0;right:0;bottom:0;max-height:62dvh;overflow:auto;background:var(--pn);border-top:2px solid var(--oil);border-radius:16px 16px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom));z-index:10;box-shadow:0 -8px 30px #0008}
+#sheet[hidden]{display:none}
+#sx{position:absolute;right:8px;top:4px;font-size:28px;width:40px;height:40px;color:var(--mute)}
+#sbody h3{margin:0 40px 2px 0;font-size:17px}
+#sbody .sub{color:var(--mute);font-size:12.5px;margin-bottom:8px}
+#sbody p{margin:8px 0;font-size:14px}
+#sbody .big{font-size:20px;font-weight:700}
+#sbody ol{padding-left:18px;margin:6px 0;font-size:13px;color:var(--mute)}
+#sbody li.cur{color:var(--ink);font-weight:600}
+#sbody ul{padding-left:18px}
+#sbody li{margin:4px 0}
+.lbl{font-size:9.5px;fill:#9aa5af;paint-order:stroke;stroke:#10151a;stroke-width:2.5px;pointer-events:none;text-anchor:middle}
+.rlbl{font-size:11px;font-weight:700;fill:#e8b4b4;letter-spacing:.5px;paint-order:stroke;stroke:#10151a;stroke-width:3px;pointer-events:none;text-anchor:middle}
+
+main>section[hidden]{display:none!important}
+#lg{margin:0 0 6px;line-height:1.5}
+
+body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+/* celular deitado: pouca altura, então tudo fica numa faixa mais baixa */
+@media (orientation:landscape) and (max-height:520px){
+ header{padding:4px 12px;gap:8px}
+ .ttl small{display:none}
+ .yr{font-size:20px}
+ .seg button{padding:5px 10px;font-size:12.5px}
+ footer{padding:2px 10px calc(3px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px}
+ #cap{flex:0 1 34%;min-height:0;max-height:none;-webkit-line-clamp:2;font-size:11.5px;order:2}
+ .bar{flex:1;margin-top:0;order:1}
+ .bar>button{width:34px;height:34px;font-size:17px}
+ .sl,#slider{height:34px}
+ #ticks i{top:23px;font-size:9px}
+ .chips{top:6px}.chips button{padding:4px 10px;font-size:12px}
+ .fab{width:32px;height:32px;top:6px;font-size:17px}
+ .note{display:none}
+ #chartv{flex-direction:row;flex-wrap:wrap;align-content:flex-start;gap:0 6px;padding:4px 8px 0}
+ #chartv .chips{margin:0 0 4px}
+ #chartv #lg{display:none}
+ #chartv svg{flex:1 1 100%;height:calc(100% - 56px)}
+ #readout{position:absolute;left:8px;right:8px;bottom:0;padding:2px 4px;min-height:0;font-size:12px;background:#14181dd0}
+ #sheet{max-height:86dvh;left:auto;width:min(60vw,520px);right:0;border-radius:16px 0 0 0}
+}
