@@ -1,6 +1,6 @@
 /* boas_vindas.css — tela de boas-vindas do atlas (desktop e celular).
    Cores: bordô, azul-marinho e dourado, em modo claro e escuro (light-dark acompanha o tema da página). */
-#bv{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:clamp(12px,3vw,40px);overflow:auto;
+#bv{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:clamp(12px,3vw,40px);overflow:hidden;
  color-scheme:inherit;
  --bv-bg1:light-dark(#fbf8f3,#0a0f1c);--bv-bg2:light-dark(#e9edf4,#16203a);
  --bv-ink:light-dark(#151515,#f2f2f2);--bv-mute:light-dark(#555a60,#aab0bd);
@@ -20,7 +20,7 @@
 #bv .bv-globe .pg{fill:none;stroke:var(--bv-gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:6 5;animation:bvflow 3.5s linear infinite}
 @keyframes bvflow{to{stroke-dashoffset:-22}}
 @media (prefers-reduced-motion:reduce){#bv .bv-globe .pg{animation:none}#bv{transition:none}}
-#bv .bv-card{position:relative;width:min(560px,100%);margin:auto auto auto max(0px,5vw);background:var(--bv-card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+#bv .bv-card{position:relative;width:min(560px,100%);max-height:calc(100dvh - 24px);overflow:auto;margin:auto auto auto max(0px,5vw);background:var(--bv-card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
  border:1px solid var(--bv-line);border-top:5px solid var(--bv-bord);padding:clamp(20px,3vw,34px);box-shadow:0 18px 50px #0000002e}
 #bv .bv-eye{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--bv-bord)}
 #bv h2{margin:0;font-size:clamp(30px,4.4vw,46px);line-height:1.08;font-weight:700;text-wrap:balance}
@@ -33,9 +33,10 @@
 #bv .bv-b{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 #bv button{font:inherit;cursor:pointer;min-height:42px;padding:6px 18px;border:2px solid var(--bv-bord)}
 #bv .bv-go{background:var(--bv-bord);color:#fff;font-weight:700}
+#bv .bv-go small{font-weight:400;opacity:.85;margin-left:6px;font-size:12px}
 #bv .bv-go:hover{filter:brightness(1.1)}
-#bv .bv-tour{background:none;color:var(--bv-ink);border-color:var(--bv-line);cursor:not-allowed;display:inline-flex;align-items:center;gap:8px}
-#bv .bv-tour em{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.04em;background:var(--bv-gold);color:#1a1a1a;padding:1px 6px}
+#bv .bv-alt{background:none;color:var(--bv-ink);font-weight:700;border-color:var(--bv-navy)}
+#bv .bv-alt:hover{background:light-dark(#10265a12,#7fb0d822)}
 #bv button:focus-visible,#bv input:focus-visible{outline:3px solid var(--bv-gold);outline-offset:2px}
 #bv .bv-nv{display:flex;align-items:center;gap:8px;margin:14px 0 0;font-size:13.5px;color:var(--bv-mute);cursor:pointer}
 #bv .bv-nv input{width:17px;height:17px;accent-color:var(--bv-bord)}
@@ -44,7 +45,6 @@
 #bv.mob .bv-card{margin:auto;padding:18px}
 #bv.mob h2{font-size:30px}#bv.mob .bv-sub{font-size:15px}
 #bv.mob .bv-g{grid-template-columns:1fr;gap:8px}
-#bv.mob .bv-tour{display:none}
 #bv.mob .bv-go{flex:1}
 @media (max-width:700px){#bv:not(.mob) .bv-g{grid-template-columns:1fr}#bv:not(.mob) .bv-globe{right:50%;transform:translate(50%,-50%);opacity:.4}}
 /* botão discreto que reabre a tela */

@@ -2,12 +2,12 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>Atlas Geopolítico da Rússia — celular</title>
 <link rel="stylesheet" href="m.css">
 <link rel="stylesheet" href="/atlas-russia/boas_vindas.css">
-<script>try{var t=localStorage.getItem("mTheme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script>try{var t=localStorage.getItem("mTheme")||localStorage.getItem("atlasTheme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 </head>
 <body>
 <header>
@@ -20,9 +20,16 @@
   <section id="mapv">
     <svg id="map"></svg>
     <div class="chips" id="mapchips">
-      <button data-k="oil" class="on oil">Petróleo</button><button data-k="gas" class="on gas">Gás</button><button data-k="pipe" class="on">Dutos</button>
+      <button data-k="oil" class="on oil">Petróleo</button><button data-k="gas" class="on gas">Gás</button><button data-k="pipe" class="on">Dutos</button><button type="button" id="capBtn" class="capb">📖 Capítulos</button>
     </div>
     <button id="reset" class="fab" aria-label="Centralizar">⌖</button>
+    <div id="mleg" class="mleg" aria-label="Legenda do mapa">
+      <span><i class="mdot" style="background:var(--oil)"></i>Petróleo</span>
+      <span><i class="mdot" style="background:var(--gas);border-color:var(--gasEdge)"></i>Gás</span>
+      <span><i class="mln"></i>Duto</span>
+      <span><i class="mln dash"></i>Parado/mar</span>
+      <span><i class="mtri"></i>GNL</span>
+    </div>
     <div id="mapnote" class="note"></div>
   </section>
   <section id="chartv" hidden>
@@ -50,6 +57,7 @@
 <script src="/atlas-russia/vendor/d3.min.js"></script>
 <script src="/atlas-russia/vendor/topojson-client.min.js"></script>
 <script src="/atlas-russia/data.js"></script>
+<script src="/atlas-russia/capitulos.js"></script>
 <script src="m.js"></script>
 <script src="/atlas-russia/boas_vindas.js" data-variant="mobile"></script>
 </body>

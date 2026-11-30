@@ -12,8 +12,9 @@
 .sk-leg{flex:1 1 auto;display:flex;flex-wrap:wrap;gap:2px 14px;font-size:calc(12px*var(--fz));color:var(--mute)}
 .sk-chip{display:inline-flex;align-items:center;gap:5px;cursor:default;white-space:nowrap}
 .sk-chip i{display:inline-block;width:11px;height:11px;border-radius:2px}
-.sk-sc{font:inherit;font-size:calc(11px*var(--fz));padding:2px 8px;border:1px solid var(--line);background:var(--bg);color:var(--mute);cursor:pointer}
+.sk-sc{font:inherit;font-size:calc(11px*var(--fz));padding:2px 9px;border:1px solid var(--bdr,var(--line));border-radius:6px;background:var(--surf,var(--bg));color:var(--mute);cursor:pointer}
 .sk-row{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}.sk-btns{display:flex;gap:6px;margin-left:auto}.sk-sc:hover{color:var(--ink);border-color:var(--cbord)}
+.sk-body{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
 #skSvg{flex:1;min-height:0;width:100%;display:block}
 .sk-lk{transition:stroke-opacity .15s}
 .sk-lk.lo{stroke-opacity:.08!important}
@@ -26,8 +27,9 @@
 .sk-foot{flex:none;padding:2px 6px 4px;font-size:calc(10.5px*var(--fz));line-height:1.3;color:var(--mute)}
 .sk-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:calc(14px*var(--fz));padding:20px;text-align:center}
 .sk-msg[hidden]{display:none}
-/* painel maior neste modo: abaixo do mapa ocupa ~64% da altura; flutuante, uma janela larga (o tamanho do usuário vale quando existir) */
-body:not(.chart-float) #chartSec.sk{height:max(var(--chartH,28vh),64vh)!important;max-height:80vh!important}
+/* painel equilibrado neste modo: abaixo do mapa ocupa ~44% da altura (mantendo o mapa visível acima), ou ~68% quando expandido; flutuante, uma janela larga */
+body:not(.chart-float) #chartSec.sk{height:clamp(285px,44vh,440px)!important;max-height:80vh!important}
+body:not(.chart-float) #chartSec.sk.sk-tall{height:68vh!important;max-height:82vh!important}
 body.chart-float #chartSec.sk{width:min(1080px,94vw);height:min(700px,86vh);max-width:96vw;max-height:90vh}
 @media (max-width:700px){#chartSec.sk .fig{min-height:420px}}
 @media (prefers-reduced-motion:reduce){.sk-lk,#skSvg rect{transition:none}}

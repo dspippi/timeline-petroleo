@@ -3,29 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dados do atlas</title>
+<meta name="color-scheme" content="light dark">
+<title>Dados do atlas — Atlas Geopolítico da Rússia</title>
+<script>try{var _t=localStorage.getItem("atlasTheme")||localStorage.getItem("mTheme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <style>
-:root{--bg:#fbfaf7;--card:#fff;--ink:#1f2328;--mute:#6b7280;--line:#e5e2da;--head:#f3f1ec;--acc:#d52b1e;--oil:#8a4b0f;--gas:#1f6f8b;--bad:#b42318;--badbg:#fdecea;--est:#9a6700;--conf:#6b7280}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171a;--card:#1d2024;--ink:#e6e6e3;--mute:#9aa0a6;--line:#2e3238;--head:#24282d;--acc:#d52b1e;--oil:#e0a060;--gas:#6cb6d1;--bad:#ff8a80;--badbg:#3a1f1d;--est:#e3b341;--conf:#9aa0a6}}
-:root[data-theme="dark"]{--bg:#15171a;--card:#1d2024;--ink:#e6e6e3;--mute:#9aa0a6;--line:#2e3238;--head:#24282d;--acc:#d52b1e;--oil:#e0a060;--gas:#6cb6d1;--bad:#ff8a80;--badbg:#3a1f1d;--est:#e3b341;--conf:#9aa0a6}
+:root{color-scheme:light dark;--bg:#f6f7f9;--card:#ffffff;--ink:#14181f;--mute:#5a6270;--line:#e2e6ed;--head:#eef1f5;--acc:#d52b1e;--oil:#8a4b0f;--gas:#1f6f8b;--bad:#b42318;--badbg:#fdecea;--est:#9a6700;--conf:#6b7280}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1320;--card:#141a28;--ink:#f1f3f7;--mute:#9fa7b4;--line:#2a3346;--head:#1c2436;--acc:#d52b1e;--oil:#e0a060;--gas:#6cb6d1;--bad:#ff8a80;--badbg:#3a1f1d;--est:#e3b341;--conf:#9fa7b4}}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1320;--card:#141a28;--ink:#f1f3f7;--mute:#9fa7b4;--line:#2a3346;--head:#1c2436;--acc:#d52b1e;--oil:#e0a060;--gas:#6cb6d1;--bad:#ff8a80;--badbg:#3a1f1d;--est:#e3b341;--conf:#9fa7b4}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Trebuchet MS",sans-serif}
-header{padding:16px 16px 8px;max-width:1400px;margin:0 auto}
-h1{font-size:20px;margin:0 0 4px}
-.lead{color:var(--mute);margin:0 0 10px;max-width:900px}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 "Trebuchet MS",sans-serif;display:flex;flex-direction:column;overflow:hidden}
+header{flex:none;padding:10px 16px 6px;background:var(--card);border-bottom:1px solid var(--line)}
+.htop{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;max-width:1440px;margin:0 auto}
+.htop h1{font-size:18px;margin:0;padding-left:10px;border-left:3px solid var(--acc);white-space:nowrap}
+.htop .back{margin-left:auto;font-weight:700;text-decoration:none;padding:4px 10px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:var(--bg)}
+.htop .back:hover{border-color:var(--acc);color:var(--acc)}
+.htop .thb{width:32px;height:30px;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer;font-size:15px;line-height:1}
+.htop .thb:hover{border-color:var(--acc);color:var(--acc)}
+.hrow{max-width:1440px;margin:6px auto 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
 a{color:var(--acc)}
-nav{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 12px;font:inherit;cursor:pointer}
-nav button[aria-selected="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
-.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:8px 0;color:var(--mute);font-size:13px}
-.bar input[type=number]{width:72px;font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:3px 6px}
-.bar button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:4px 10px;cursor:pointer}
-main{padding:0 16px 32px;max-width:1400px;margin:0 auto}
-.note{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0;font-size:13px}
-.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--mute);margin:6px 0}
-.wrap{overflow:auto;max-height:72vh;border:1px solid var(--line);border-radius:8px;background:var(--card)}
-table{border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums;font-size:12.5px}
-th,td{padding:3px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+nav{display:flex;flex-wrap:wrap;gap:5px}
+nav button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:4px 11px;font:inherit;font-size:13px;cursor:pointer}
+nav button:hover{border-color:var(--acc)}
+nav button[aria-selected="true"]{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-left:auto;color:var(--mute);font-size:12.5px}
+.bar input[type=number]{width:66px;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:2px 6px}
+.bar button{font:inherit;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:7px;padding:3px 10px;cursor:pointer;font-weight:600}
+.bar button:hover{border-color:var(--acc);color:var(--acc)}
+main{flex:1;min-height:0;display:flex;flex-direction:column;padding:8px 16px 10px;max-width:1440px;width:100%;margin:0 auto}
+.dmeta{flex:none;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 14px;margin-bottom:6px;font-size:12px;color:var(--mute)}
+.dmeta details{flex:1 1 320px;min-width:0}
+.dmeta summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.dmeta .note{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0 2px;font-size:12.5px;color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;color:var(--mute)}
+#out{flex:1;min-height:0;display:flex;flex-direction:column}
+.wrap{flex:1;min-height:0;overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.srcwrap{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px;padding-right:4px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px}
+table{border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums;font-size:12.5px;width:max-content;min-width:100%}
+th,td{padding:4px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 thead th{position:sticky;top:0;background:var(--head);z-index:2;vertical-align:bottom;font-weight:600;text-align:center;white-space:normal;min-width:84px;max-width:140px;line-height:1.25}
 thead th small{display:block;font-weight:400;color:var(--mute);font-size:11px}
 tbody th,thead th:first-child{position:sticky;left:0;background:var(--head);z-index:1;text-align:left}
@@ -40,25 +57,38 @@ sup.est{color:var(--est)}sup.conf{color:var(--conf)}
 .k{display:inline-block;min-width:38px;font-weight:600}
 .srcl{list-style:none;padding:0;margin:0}.srcl li{padding:6px 0;border-bottom:1px solid var(--line)}
 .tag{font-size:11px;border:1px solid var(--line);border-radius:4px;padding:0 4px;margin-left:4px;color:var(--mute)}
-@media (max-width:700px){header,main{padding-left:16px;padding-right:16px}.wrap{max-height:none}}
+.footstat{flex:none;margin:5px 2px 0;font-size:11.5px;color:var(--mute)}
+@media (max-width:760px){
+ html,body{height:auto;overflow:auto}
+ body{display:block}
+ header,main{padding-left:10px;padding-right:10px}
+ .bar{margin-left:0}
+ .wrap{max-height:76dvh}
+}
 </style>
 </head>
 <body>
 <header>
-<h1>Dados do atlas, ano a ano</h1>
-<p class="lead">Esta página lê os mesmos arquivos do atlas (<code>data.js</code>) e calcula cada valor com as mesmas regras de interpolação dos gráficos e do mapa. Se um número mudar no atlas, muda aqui também. A fonte de cada valor está no cabeçalho da coluna ou na marca ao lado do número; a lista completa fica na aba Fontes.</p>
-<nav id="tabs" role="tablist"></nav>
-<div class="bar">
- <label>De <input type="number" id="y0"></label><label>até <input type="number" id="y1"></label>
- <label><input type="checkbox" id="onlyA"> Só anos com valor lançado</label>
- <button id="csv">Baixar CSV desta tabela</button>
- <a href="index.html">← Voltar ao atlas</a>
-</div>
-<div class="legend"><span><b>123</b> valor lançado em data.js</span><span><i style="color:var(--mute)">123</i> interpolado pelo atlas entre dois valores lançados</span><span><sup>EI</sup> código da fonte</span><span><sup class="est">≈</sup> estimativa</span><span><sup class="conf">?</sup> fonte a registrar</span><span style="color:var(--bad)">vermelho: parte maior que o total</span></div>
+ <div class="htop">
+  <h1>Dados do atlas, ano a ano</h1>
+  <a id="backAtlas" class="back" href="index.html">← Voltar ao atlas</a>
+  <button type="button" id="thBtn" class="thb" aria-label="Alternar tema claro/escuro" title="Alternar tema claro/escuro">☾</button>
+ </div>
+ <div class="hrow">
+  <nav id="tabs" role="tablist"></nav>
+  <div class="bar">
+   <label>De <input type="number" id="y0"></label><label>até <input type="number" id="y1"></label>
+   <label><input type="checkbox" id="onlyA"> Só lançados</label>
+   <button id="csv">Baixar CSV</button>
+  </div>
+ </div>
 </header>
 <main>
-<div id="desc" class="note"></div>
-<div id="out"></div>
+ <div class="dmeta">
+  <details id="descDet"><summary>Sobre esta tabela e fontes</summary><div id="desc" class="note"></div></details>
+  <div class="legend"><span><b>123</b> lançado</span><span><i>123</i> interpolado</span><span><sup>EI</sup> fonte</span><span><sup class="est">≈</sup> estimativa</span><span><sup class="conf">?</sup> a registrar</span><span style="color:var(--bad)">vermelho: parte &gt; total</span></div>
+ </div>
+ <div id="out"></div>
 </main>
 <script src="data.js"></script>
 <script src="fontes.js"></script>
@@ -161,8 +191,8 @@ const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s
 function tabs(){$("#tabs").innerHTML=TABS.map(t=>`<button role="tab" data-t="${t.id}" aria-selected="${t===CUR}">${esc(t.t)}</button>`).join("");}
 function srcPage(){const used=Object.entries(SERIES_SRC).map(([s,a])=>a.map(r=>`${r[0]}–${r[1]} ${r[2]}`).join(", "));
  $("#desc").innerHTML="Cada código aparece nas tabelas ao lado do número ou no cabeçalho. “?” marca valores oficiais cuja edição ou página ainda não foi anotada; “≈” marca estimativas.";
- $("#out").innerHTML=`<div class="note"><ul class="srcl">${Object.entries(FONTES).map(([k,f])=>`<li><span class="k">${k}</span> ${esc(f.n)}<br><span style="color:var(--mute)">${esc(f.d)}</span></li>`).join("")}</ul></div>
- <div class="note"><b>Comércio por país, fonte de cada período</b><ul class="srcl">${TSRC.map((r,i)=>`<li>${i?TSRC[i-1][0]+1:"…"}–${r[0]}: <b>petróleo</b> ${esc(r[1])}; <b>gás</b> ${esc(r[2])}</li>`).join("")}</ul></div>`;}
+ $("#out").innerHTML=`<div class="srcwrap"><div class="note"><ul class="srcl">${Object.entries(FONTES).map(([k,f])=>`<li><span class="k">${k}</span> ${esc(f.n)}<br><span style="color:var(--mute)">${esc(f.d)}</span></li>`).join("")}</ul></div>
+ <div class="note"><b>Comércio por país, fonte de cada período</b><ul class="srcl">${TSRC.map((r,i)=>`<li>${i?TSRC[i-1][0]+1:"…"}–${r[0]}: <b>petróleo</b> ${esc(r[1])}; <b>gás</b> ${esc(r[2])}</li>`).join("")}</ul></div></div>`;}
 function render(){tabs();store.set("atlasDadosTab",CUR.id);if(CUR.src){srcPage();return;}
  $("#desc").textContent=CUR.d;COLS=CUR.cols();const y0=+$("#y0").value||CUR.y0,y1=+$("#y1").value||CUR.y1,only=$("#onlyA").checked;
  ROWS=[];for(let y=y0;y<=y1;y++){const cells=COLS.map(c=>c.get(y));if(cells.every((c,i)=>!c||COLS[i].sum||COLS[i].text||c.v===0))continue;if(only&&!cells.some((c,i)=>c&&c.a&&!COLS[i].sum))continue;ROWS.push([y,cells]);}
@@ -171,7 +201,7 @@ function render(){tabs();store.set("atlasDadosTab",CUR.id);if(CUR.src){srcPage()
   const cl=[c.a?"a":col.sum?"":"i",col.sum?"sum":"",c.neg?"neg":"",c.over?"over":""].filter(Boolean).join(" ");const s=(CUR.showSup||col.perCell)&&col.src?col.src(y):null;
   const tip=(c.raw?"Guardado em data.js: "+c.raw+". ":"")+(c.a?"Valor lançado.":col.sum?"Calculado.":"Interpolado pelo atlas.")+(s?" Fonte: "+((FONTES[s.k]||{}).n||s.k):"");
   return `<td class="${cl}" title="${esc(tip)}">${fmt(c.v)}${s?supOf(s):""}</td>`;}).join("")}</tr>`).join("");
- $("#out").innerHTML=ROWS.length?`<div class="wrap"><table><thead>${head}</thead><tbody>${body}</tbody></table></div><p class="legend">${ROWS.length} anos · ${COLS.length} colunas</p>`:`<p class="note">Nenhum ano com dados neste intervalo.</p>`;}
+ $("#out").innerHTML=ROWS.length?`<div class="wrap"><table><thead>${head}</thead><tbody>${body}</tbody></table></div><p class="footstat">${ROWS.length} anos · ${COLS.length} colunas · lê diretamente <code>data.js</code> com as mesmas regras do mapa e dos gráficos.</p>`:`<p class="note">Nenhum ano com dados neste intervalo.</p>`;}
 function setTab(id){CUR=TABS.find(t=>t.id===id)||TABS[0];$("#y0").value=CUR.y0||"";$("#y1").value=CUR.y1||"";render();}
 $("#tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(b)setTab(b.dataset.t);});
 ["#y0","#y1","#onlyA"].forEach(s=>$(s).addEventListener("change",render));
@@ -179,6 +209,13 @@ $("#csv").addEventListener("click",()=>{if(CUR.src)return;const q=v=>`"${String(
  const lines=[["Ano",...COLS.map(c=>`${c.label} (${c.unit})`)].map(q).join(";")];
  ROWS.forEach(([y,cells])=>lines.push([y,...cells.map((c,i)=>!c?"":COLS[i].text?c.t:(Math.round(c.v*100)/100).toString().replace(".",",")+(c.a||COLS[i].sum?"":" (interp.)"))].map(q).join(";")));
  const b=new Blob(["﻿"+lines.join("\n")],{type:"text/csv"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`atlas_${CUR.id}.csv`;a.click();});
+{const back=$("#backAtlas"),fromMob=/[?&]from=mobile/.test(location.search)||/atlas-russia-mobile/.test(document.referrer||"")||matchMedia("(max-width:700px)").matches;
+ if(back&&fromMob)back.href="../atlas-russia-mobile/index.html";
+ const th=$("#thBtn"),mq=matchMedia("(prefers-color-scheme:dark)");
+ const isD=()=>{const t=document.documentElement.getAttribute("data-theme");return t?t==="dark":mq.matches;};
+ const sync=()=>{if(!th)return;const d=isD();th.textContent=d?"☀":"☾";th.title=d?"Tema claro":"Tema escuro";};
+ if(th)th.addEventListener("click",()=>{const t=isD()?"light":"dark";document.documentElement.setAttribute("data-theme",t);store.set("atlasTheme",t);store.set("mTheme",t);sync();});
+ mq.addEventListener("change",sync);sync();}
 setTab(store.get("atlasDadosTab")||"nac");
 </script>
 </body>

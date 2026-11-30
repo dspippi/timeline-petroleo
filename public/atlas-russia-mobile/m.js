@@ -52,9 +52,11 @@ const svg=d3.select("#map"),gz=svg.append("g");
 const gLand=gz.append("path").attr("fill","var(--land)").attr("stroke","none");
 const gRu=gz.append("path").attr("stroke-width",1.2).attr("vector-effect","non-scaling-stroke");
 const gBord=gz.append("path").attr("fill","none").attr("stroke","var(--cbord)").attr("stroke-width",.7).attr("vector-effect","non-scaling-stroke");
+const gSea=gz.append("g");
 const gPipe=gz.append("g");
 const gLbl=svg.append("g");
 const gMk=svg.append("g");
+const gLng=svg.append("g");
 let TR=d3.zoomIdentity,W=0,H=0;
 const zoom=d3.zoom().scaleExtent([1,14]).on("zoom",e=>{TR=e.transform;gz.attr("transform",TR);placeMarkers();labels();});
 svg.call(zoom).on("dblclick.zoom",null);
@@ -63,9 +65,10 @@ proj.fitExtent([[6,56],[W-6,H-56]],G.ru);zoom.extent([[0,0],[W,H]]).translateExt
 $("#reset").onclick=()=>svg.transition().duration(350).call(zoom.transform,d3.zoomIdentity);
 
 function baseKey(Y){if(Y<1946)return BASEY.filter(b=>b<=Math.min(Y,1945)).pop()||1500;return Y<1992?(Y<1948?1945:1960):null;}
-async function loadBase(k){if(BASE[k])return BASE[k];return BASE[k]=fetch(D+"base_"+k+".json").then(r=>r.json());}
+async function loadBase(k){if(BASE[k])return BASE[k];const p=fetch(D+"base_"+k+".json").then(r=>{if(!r.ok)throw new Error("base_"+k+" HTTP "+r.status);return r.json();}).catch(e=>{delete BASE[k];throw e;});return BASE[k]=p;}
 async function initGeo(){
- const [t,h]=await Promise.all([fetch(D+"world_hi.json").then(r=>r.json()),fetch(D+"hist_hi.json").then(r=>r.json())]);
+ const fj=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+" HTTP "+r.status);return r.json();});
+ const [t,h]=await Promise.all([fj(D+"world_hi.json"),fj(D+"hist_hi.json")]);
  const gs=t.objects.countries.geometries;
  G={t,land:topojson.merge(t,gs),ussr:topojson.merge(t,gs.filter(g=>USSR_IDS.has(g.id))),ru:topojson.merge(t,gs.filter(g=>g.id==="643")),
   mesh:topojson.mesh(t,t.objects.countries,(a,b)=>a!==b),countries:topojson.feature(t,t.objects.countries).features};
@@ -78,7 +81,7 @@ async function draw(force){
  const bk=baseKey(Y);let ruShape,lines=null,labs;
  if(Y<1946){let k=HK[0];for(const h of HK)if(h<=Y)k=h;ruShape=HIST[k];}
  else ruShape=Y<1992?G.ussr:G.ru;
- if(bk){const b=await loadBase(bk);if(tok!==drawTok)return;lines={type:"MultiLineString",coordinates:b.m};labs=b.l;}
+ if(bk){let b;try{b=await loadBase(bk);}catch(e){console.warn(e);return;}if(tok!==drawTok)return;lines={type:"MultiLineString",coordinates:b.m};labs=b.l;}
  else{lines=G.mesh;labs=COUNTRIES;}
  gRu.attr("d",path(ruShape)).attr("fill",Y<1918?"var(--emp)":Y<1992?"var(--ussr)":"var(--ru)").attr("stroke",Y<1918?"var(--empInk)":Y<1992?"var(--suLine)":"var(--ruLine)");gBord.attr("d",path(lines));
  LABS=labs.filter(l=>l[2]>2).map(l=>({n:l[0],p:l[1],a:l[2]}));
@@ -92,9 +95,15 @@ function labels(){if(!G)return;const k=TR.k,out=[];
 const Y_LBL=[75,63];
 
 // ---------- campos e dutos ----------
-let MK=[];
+let MK=[],LMK=[];
 function layers(){
  const Y=YEAR,YY=Math.min(Y,YMAX);
+ // rotas marítimas (SEA)
+ const ss=[];if(ON.pipe&&typeof SEA!=="undefined")for(const d of SEA){if(!d.L||Y<d.y||(d.y1!=null&&Y>d.y1))continue;if(d.t==="oil"?!ON.oil:!ON.gas)continue;ss.push(d);}
+ const ssel=gSea.selectAll("g.sr").data(ss,d=>d.n).join(e=>{const g=e.append("g").attr("class","sr");g.append("path").attr("class","v").attr("fill","none").attr("stroke-linecap","round").attr("vector-effect","non-scaling-stroke");g.append("path").attr("class","hit").attr("fill","none").attr("stroke","transparent").attr("stroke-width",14).attr("vector-effect","non-scaling-stroke").on("click",(ev,d)=>{ev.stopPropagation();showSea(d);});return g;});
+ ssel.each(function(d){const geo={type:"LineString",coordinates:d.L};
+  d3.select(this).select(".v").attr("d",path(geo)).attr("stroke",d.t==="oil"?"var(--oil)":"var(--gas)").attr("stroke-width",1.5).attr("stroke-dasharray","6 3 1.5 3").attr("opacity",.75).attr("vector-effect","non-scaling-stroke");
+  d3.select(this).select(".hit").attr("d",path(geo));});
  // dutos
  const ps=[];if(ON.pipe)for(const d of PIPES){const s=pipeStatus(d,YY);if(s==="hide")continue;if(d.t==="oil"?!ON.oil:!ON.gas)continue;ps.push({d,s});}
  const sel=gPipe.selectAll("g.pp").data(ps,x=>x.d.n).join(e=>{const g=e.append("g").attr("class","pp");g.append("path").attr("class","v").attr("fill","none").attr("stroke-linecap","round").attr("vector-effect","non-scaling-stroke");g.append("path").attr("class","hit").attr("fill","none").attr("stroke","transparent").attr("stroke-width",16).attr("vector-effect","non-scaling-stroke").on("click",(ev,x)=>{ev.stopPropagation();showPipe(x.d);});return g;});
@@ -108,14 +117,22 @@ function layers(){
  const m=gMk.selectAll("g.mk").data(MK,x=>x.d.n).join(e=>{const g=e.append("g").attr("class","mk");g.append("circle").attr("class","hit").attr("fill","transparent");g.append("circle").attr("class","dot");g.on("click",(ev,x)=>{ev.stopPropagation();showField(x.d);});return g;});
  m.select(".dot").attr("r",x=>x.r).attr("fill",x=>x.d.t==="oil"?"var(--oil)":"var(--gas)").attr("fill-opacity",x=>x.v>0?.85:.4).attr("stroke",x=>x.d.t==="oil"?"var(--bg)":"var(--gasEdge)").attr("stroke-width",1);
  m.select(".hit").attr("r",x=>Math.max(15,x.r+6));
- m.order();placeMarkers();
+ m.order();
+ // terminais de GNL (LNG)
+ LMK=[];if(ON.gas&&ON.pipe&&typeof LNG!=="undefined")for(const d of LNG){if(!d.c||d.st==="plan"||d.y==null||d.y>Y)continue;LMK.push({d,xy:proj(d.c)});}
+ const lm=gLng.selectAll("g.lmk").data(LMK,x=>x.d.n).join(e=>{const g=e.append("g").attr("class","lmk");g.append("circle").attr("r",15).attr("fill","transparent");g.append("path").attr("d","M0,-6.5L6,5L-6,5Z").attr("fill","var(--gas)").attr("stroke","var(--gasEdge)").attr("stroke-width",1.2);g.on("click",(ev,x)=>{ev.stopPropagation();showLng(x.d);});return g;});
+ lm.order();
+ placeMarkers();
  const nO=MK.filter(x=>x.d.t==="oil").length,nG=MK.length-nO;
- $("#mapnote").textContent=`${nO} ${nO===1?"campo":"campos"} de petróleo · ${nG} de gás${MK.some(x=>x.v>0)?" · círculo = produção":""}`;}
-function placeMarkers(){gMk.selectAll("g.mk").attr("transform",x=>{const p=x.xy&&TR.apply(x.xy);return p?`translate(${p[0]},${p[1]})`:"translate(-99,-99)";});}
+ $("#mapnote").textContent=`${nO} ${nO===1?"campo":"campos"} de petróleo · ${nG} de gás${LMK.length?" · "+LMK.length+" GNL":""}${MK.some(x=>x.v>0)?" · círculo = produção":""}`;}
+function placeMarkers(){
+ gMk.selectAll("g.mk").attr("transform",x=>{const p=x.xy&&TR.apply(x.xy);return p?`translate(${p[0]},${p[1]})`:"translate(-99,-99)";});
+ gLng.selectAll("g.lmk").attr("transform",x=>{const p=x.xy&&TR.apply(x.xy);return p?`translate(${p[0]},${p[1]})`:"translate(-99,-99)";});
+}
 svg.on("click",()=>closeSheet());
 
 // ---------- ficha ----------
-function opList(ops,Y){const cur=opAt(ops,Math.min(Y,YMAX));return '<ol>'+ops.map(o=>`<li${o===cur?' class="cur"':""}>${o[0]}–${o[1]??"hoje"}: ${esc(o[2])}</li>`).join("")+"</ol>";}
+function opList(ops,Y){const cur=opAt(ops,Math.min(Y,YMAX));return '<ol>'+ops.map(o=>`<li${o===cur?' class="cur"':""}>${o[0]??""}–${o[1]??"hoje"}: ${esc(o[2])}</li>`).join("")+"</ol>";}
 function showField(d){const Y=Math.min(YEAR,YMAX),v=fprodAt(d,Y),u=d.t==="oil"?"kbpd":"Mm³/d",cur=opAt(d.ops,Y);
  const notes=(Array.isArray(d.note)?d.note:[d.note]).filter(Boolean).slice(0,2);
  openSheet(`<h3>${esc(d.n)}</h3><div class="sub">${d.t==="oil"?"Petróleo":"Gás"} · ${esc(d.b||"")}${d.dy?` · descoberto em ${d.dy}`:""}${d.y?` · produz desde ${d.y}`:""}</div>
@@ -127,6 +144,25 @@ function showPipe(d){const Y=Math.min(YEAR,YMAX),f=flowAt(d,Math.min(Y,2025)),s=
  openSheet(`<h3>${esc(d.n)}</h3><div class="sub">${d.t==="oil"?"Oleoduto":"Gasoduto"} · desde ${d.y} · ${st}</div>
  ${f?`<div class="big ${d.t==="oil"?"o":"g"}">${f.v<0.5?"sem fluxo":(f.est?"≈ ":"")+nf(f.v)+" "+f.u}</div><div class="sub">fluxo médio em ${Math.min(YEAR,2025)}${f.est?" (estimado)":""}</div>`:""}
  ${ds.slice(0,2).map(p=>`<p>${md(p)}</p>`).join("")}${d.ops?`<b style="font-size:13px">Operadores</b>${opList(d.ops,YEAR)}`:""}`);}
+function showSea(d){
+ openSheet(`<h3>${esc(d.n)}</h3><div class="sub">${d.t==="oil"?"Rota marítima · petróleo":"Rota marítima · GNL"} · ${d.y}${d.y1?"–"+d.y1:"–hoje"}</div><p>${md(d.d||"")}</p>`);}
+function showLng(d){const o=d.op&&opAt(d.op,Math.min(YEAR,YMAX));
+ openSheet(`<h3>${esc(d.n)}</h3><div class="sub">Terminal de GNL · ${esc(d.k||"")} · desde ${d.y}${d.cap?" · "+esc(d.cap):""}</div>${o?`<div class="sub">${esc(o[2])}</div>`:""}<p>${md(d.d||"")}</p>`);}
+function showChapters(){
+ if(typeof TRAILS==="undefined"){openSheet("<h3>Capítulos</h3><p>Lista de capítulos indisponível.</p>");return;}
+ const caps=TRAILS.filter(t=>t.cap),thems=TRAILS.filter(t=>!t.cap);
+ const item=(t,idx)=>`<button type="button" class="capitem" data-tid="${esc(t.id)}"><span><b>${t.cap?(idx+1)+" · ":""}${esc(t.t)}</b><small>${esc(t.sub||"")}</small></span><span class="cnum">${t.s.length} passos</span></button>`;
+ openSheet(`<h3>Capítulos guiados</h3><div class="sub">Toque em um capítulo para ler passo a passo e acompanhar no mapa.</div><b style="font-size:12px;color:var(--mute);text-transform:uppercase">A história, em ordem</b><div class="caplist">${caps.map(item).join("")}</div><b style="font-size:12px;color:var(--mute);text-transform:uppercase">Temas</b><div class="caplist">${thems.map(item).join("")}</div>`);}
+function showChapterStep(id,idx){
+ const T=typeof TRAILS!=="undefined"&&TRAILS.find(t=>t.id===id);if(!T)return;
+ const i=Math.max(0,Math.min(T.s.length-1,idx)),st=T.s[i];
+ setYear(st.y);
+ openSheet(`<div class="caphead"><button type="button" data-caplist="1">← Capítulos</button><span>${esc(T.t)} · passo ${i+1} de ${T.s.length}</span></div><h3>${esc(st.t)}</h3><div class="sub">Ano ${st.y}</div>${i===0&&T.ideia?`<div class="capobs"><b>Ideia central:</b> ${md(T.ideia)}</div>`:""}<p>${md(st.b||"")}</p>${st.o?`<div class="capobs"><b>Observe no mapa:</b> ${md(st.o)}</div>`:""}<div class="capnav"><button type="button" data-step="${esc(T.id)}:${i-1}"${i<=0?" disabled":""}>‹ Anterior</button><button type="button" class="pri" data-step="${esc(T.id)}:${i+1}"${i>=T.s.length-1?" disabled":""}>Próximo ›</button></div>`);}
+$("#sbody").addEventListener("click",e=>{
+ const it=e.target.closest("[data-tid]");if(it){showChapterStep(it.dataset.tid,0);return;}
+ if(e.target.closest("[data-caplist]")){showChapters();return;}
+ const st=e.target.closest("[data-step]");if(st&&!st.disabled){const[id,n]=st.dataset.step.split(":");showChapterStep(id,+n);}
+});
 function openSheet(h){$("#sbody").innerHTML=h;$("#sheet").hidden=false;$("#sheet").scrollTop=0;}
 function closeSheet(){$("#sheet").hidden=true;}
 $("#sx").onclick=closeSheet;
@@ -141,13 +177,13 @@ $("#cap").onclick=()=>{const e=eraOf(YEAR),it=eraItems();openSheet(`<h3>${esc(e[
 
 // ---------- gráfico ----------
 const cs=$("#chart");
-const DMIN=1895,DMAX=2025,GKM=3.04;// 1 Mtep de gás ≈ 1,11 bcm/ano ≈ 3,04 Mm³/d
+const DMIN=1895,DMAX=2025,GKM=3.1863;// 1 Mtep/ano ≈ 11,63 TWh ÷ 36 TWh/bcm × 1000/365 ≈ 3,186 Mm³/d (fator do Energy Institute)
 let FROM=1900,TO=2025;
 const TG={o:true,g:true,p:false,fx:false,eu:true,jkm:false};
 let WV="p";
 const BCMD=1000/365;
 // produção mundial por país (Energy Institute via Our World in Data): baixa só ao abrir o modo Mundo
-let WPD=null,WPL=null;const wpLoad=()=>WPL||(WPL=fetch(D+"world_prod.json").then(r=>r.json()).then(d=>{WPD=d;if(VIEW==="chart"&&CM==="w")chart();}).catch(()=>{WPL=null;}));
+let WPD=null,WPL=null;const wpLoad=()=>WPL||(WPL=fetch(D+"world_prod.json").then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(d=>{WPD=d;if(VIEW==="chart"&&CM==="w")chart();}).catch(()=>{WPL=null;}));
 const wget=(root,c,k,y)=>{const d=WPD&&WPD[root]&&WPD[root][c]&&WPD[root][c][k];if(!d)return null;const i=y-d[0];const v=i>=0&&i<d[1].length?d[1][i]:null;return v==null?null:(k==="o"?v*KO:v*GKM);};
 const wv=(c,k,y)=>wget("c",c,k,y),bv=(n,k,y)=>wget("b",n,k,y);
 const bsh=(n,k,y)=>{const v=bv(n,k,y),w=wv("Mundo",k,y);return v!=null&&w?v/w*100:null;};
@@ -241,7 +277,7 @@ function chart(){if(VIEW!=="chart")return;const sv=d3.select(cs);sv.selectAll("*
   g.selectAll("path.ti").data(sI).join("path").attr("class","ti").attr("d",aI).attr("fill",d=>col(d.key.trim()==="Outros"?"":d.key)).attr("fill-opacity",.55).attr("stroke","var(--bg)").attr("stroke-width",.5);
   g.append("line").attr("x1",m.l).attr("x2",W-m.r).attr("y1",yL(0)).attr("y2",yL(0)).attr("stroke","var(--ink)").attr("stroke-width",1.2);
   g.append("text").attr("x",m.l+4).attr("y",yL(0)-5).attr("font-size",10.5).attr("font-weight",700).attr("fill","var(--mute)").attr("paint-order","stroke").attr("stroke","var(--bg)").attr("stroke-width",3).text("▲ exporta para");
-  if(TR.iMax>0)g.append("text").attr("x",m.l+4).attr("y",yL(0)+13).attr("font-size",10.5).attr("font-weight",700).attr("fill","var(--mute)").attr("paint-order","stroke").attr("stroke","var(--bg)").attr("stroke-width",3).text("▼ importa de");
+  if(TR.iMax>0&&yb-yL(0)>16)g.append("text").attr("x",m.l+4).attr("y",yL(0)+13).attr("font-size",10.5).attr("font-weight",700).attr("fill","var(--mute)").attr("paint-order","stroke").attr("stroke","var(--bg)").attr("stroke-width",3).text("▼ importa de");
   legend=[...TR.topE,...TR.topI.filter(c=>!TR.topE.includes(c))].map(c=>[col(c),tNorm(c)]);
  }else if(CM==="w"){
   if(!WPD){wpLoad();g.append("text").attr("x",(m.l+W-m.r)/2).attr("y",(m.t+yb)/2).attr("text-anchor","middle").attr("font-size",12).attr("fill","var(--mute)").text("Carregando a produção mundial…");CHX=x;CHW=[FROM,TO];CHL=m.l;CHR=m.r;readout();return;}
@@ -264,10 +300,12 @@ function chart(){if(VIEW!=="chart")return;const sv=d3.select(cs);sv.selectAll("*
    g.append("text").attr("x",x(y)+(x(y)>W-m.r-30?-2:2)).attr("text-anchor",x(y)>W-m.r-30?"end":"start").attr("y",m.t+10+(i%3)*11).attr("font-size",9.5).attr("fill","#7b3fa0").attr("paint-order","stroke").attr("stroke","var(--bg)").attr("stroke-width",3).text(y);});
  }
  // preço / câmbio / gás na Europa (eixo da direita)
- if(hasPx){const mx=d3.max(px,s=>d3.max(vis,y=>s[1](y)||0))||1,y$=d3.scaleLinear(nice(0,mx*1.06),[yb,m.t]);const off=CM==="s"?38:0;
-  const lab=CM==="s"||!PG?"US$/bbl · ₽":"US$/MMBtu";
-  axisR(y$,"var(--mute)",lab,off,d=>nf(d));
-  px.forEach(([n,f,cv,da])=>{const d=line(f,y$);if(!d)return;g.append("path").attr("d",d).attr("fill","none").attr("stroke","var(--bg)").attr("stroke-width",5).attr("stroke-opacity",.8).attr("pointer-events","none");g.append("path").attr("d",d).attr("fill","none").attr("stroke",`var(${cv})`).attr("stroke-width",2.2).attr("stroke-dasharray",da).attr("stroke-linecap","round");});}
+ if(hasPx){const dual=!PG&&px.length===2,s0=px[0],mx0=d3.max(vis,y=>s0[1](y)||0)||1,y$=d3.scaleLinear(nice(0,mx0*1.06),[yb,m.t]);const off=CM==="s"?38:0;
+  const col0=PG?"var(--gEu)":`var(${s0[2]})`,lab0=PG?"US$/MMBtu":s0[0]==="fx"?"₽/US$":"US$/bbl";
+  axisR(y$,col0,dual?"US$ · ₽":lab0,off,d=>nf(d));
+  const drawPx=(s,sc)=>{const d=line(s[1],sc);if(!d)return;g.append("path").attr("d",d).attr("fill","none").attr("stroke","var(--bg)").attr("stroke-width",5).attr("stroke-opacity",.8).attr("pointer-events","none");g.append("path").attr("d",d).attr("fill","none").attr("stroke",`var(${s[2]})`).attr("stroke-width",2.2).attr("stroke-dasharray",s[3]).attr("stroke-linecap","round");};
+  if(dual){const mx1=d3.max(vis,y=>px[1][1](y)||0)||1,yFx=d3.scaleLinear(nice(0,mx1*1.06),[yb,m.t]);drawPx(px[0],y$);drawPx(px[1],yFx);}
+  else px.forEach(s=>drawPx(s,y$));}
  // eixo x e marcos
  g.append("g").attr("transform",`translate(0,${yb})`).call(d3.axisBottom(x).ticks(Math.min(7,TO-FROM)).tickFormat(d3.format("d")).tickSizeOuter(0)).selectAll("text").attr("fill","var(--mute)");
  g.selectAll(".tick line,.domain").attr("stroke","var(--line)");g.selectAll(".tick text").attr("font-size",10.5);
@@ -292,7 +330,7 @@ function readout(){const y=Math.min(DMAX,YEAR);let h=`<b>${YEAR}</b> · `;const 
    P.push(rows.length?`total <b>${nf(d3.sum(rows,r=>r[1]))}</b> ${u} · ${rows.slice(0,2).map(r=>esc(r[0].replace(/ \(.*\)$/,""))+" "+nf(r[1])).join(", ")}`:"sem dado neste ano");}
   else if(CM==="e"){const e=eprod(y,k),rows=[...e.M].filter(r=>r[1]>0.5).sort((a,b)=>b[1]-a[1]);
    P.push(rows.length?`total <b>${nf(e.tot)}</b> ${u} · ${rows.slice(0,3).map(r=>cname(r[0])+" "+nf(r[1])).join(", ")}`:"sem dado neste ano");}
-  else if(CM==="t"){const t=y>=1900?tradeAt(y):null;if(t){const E=t[k+"e"],I=t[k+"i"],cv=k==="g"?BCMD:1;const se=d3.sum(E,r=>r[1])*cv,si=d3.sum(I,r=>r[1])*cv;
+  else if(CM==="t"){const t=y>=1900?tradeAt(y):null;if(t){const E=t[k+"e"],I=t[k+"i"],cv=k==="g"?BCMD:1;const se0=d3.sum(E,r=>r[1]),tt=se0>0?interp(TTOT[k],y):null,se=tt!=null?Math.max(se0*cv,tt*cv):se0*cv,si=d3.sum(I,r=>r[1])*cv;
     P.push(se||si?`exporta <b>${nf(se)}</b> ${u}${E.length?" · "+E.slice(0,3).map(r=>tNorm(r[0])+" "+nf(r[1]*cv)).join(", "):""}${si?` · importa <b>${nf(si)}</b>`:""}`:"sem dado neste ano");}else P.push("sem dado neste ano");}
   else if(CM==="w"){const y=Math.min(YEAR,2024);if(!WPD)P.push("carregando…");else if(WV==="b"){const parts=[...WBL.map(([n])=>[n,bsh(n,k,y)]),["Rússia",wRu(k,y).r],["URSS",y<=1991?wRu(k,y).u:null]].filter(r=>r[1]!=null);P.push(parts.length?parts.map(r=>`${r[0]} <b>${fmtN(r[1])}%</b>`).join(" · "):"sem dado neste ano");}
    else{const parts=WHL.map(([c])=>[c==="Rússia"&&y<=1991?"URSS":c,wv(c==="Rússia"&&y<=1991?"URSS":c,k,y)]).filter(r=>r[1]!=null);P.push(parts.length?parts.map(r=>`${r[0]} <b>${nf(r[1])}</b>`).join(" · ")+" "+u:"sem dado neste ano");}}
@@ -303,8 +341,8 @@ const SRC={s:"<b>Séries.</b> Produção: Energy Institute (Statistical Review 2
  b:"<b>Produção por bacia.</b> Toda a bacia, inclusive fora da Rússia depois de 1991. Estimativas (≈) interpoladas entre anos de referência, a partir de Energy Institute, Rosstat e da literatura (Gustafson, Yergin).",
  e:"<b>Produção por empresa.</b> Soma dos campos do atlas pela operadora do ano no gás; no petróleo, produção total de cada empresa na Rússia desde 1993 (≈), todo o total para o Estado de 1920 a 1992 e a Branobel estimada antes de 1918. “Outras” completa o total nacional.",
  t:"<b>Comércio por país.</b> Exportações (acima do zero) e importações (abaixo), séries anuais interpoladas entre anos de referência; “Outros” = total da fonte oficial menos os países listados. Gás em Mm³/d.",
- w:"<b>Produção mundial.</b> Energy Institute, <i>Statistical Review of World Energy</i>, via Our World in Data (até 2024; antes de 1965, The Shift Data Portal). Petróleo em kbpd (1 Mtep/ano ≈ 20,08 kbpd); gás convertido de Mtep para Mm³/d (1 Mtep ≈ 3,04 Mm³/d). A Rússia aparece desde 1985; até 1991 a linha tracejada é a URSS. Blocos: OPEP com os membros de cada ano; OPEP+ = OPEP mais 10 sócios do acordo de dez/2016."};
-$("#csrc").onclick=()=>openSheet(`<h3>Fonte e notas</h3><p>${SRC[CM]}</p>`);
+ w:"<b>Produção mundial.</b> Energy Institute, <i>Statistical Review of World Energy</i>, via Our World in Data (até 2024; antes de 1965, The Shift Data Portal). Petróleo em kbpd (1 Mtep/ano ≈ 20,08 kbpd); gás convertido de Mtep para Mm³/d (1 Mtep/ano ≈ 3,19 Mm³/d, fator do Energy Institute). A Rússia aparece desde 1985; até 1991 a linha tracejada é a URSS. Blocos: OPEP com os membros de cada ano; OPEP+ = OPEP mais 10 sócios do acordo de dez/2016."};
+$("#csrc").onclick=()=>openSheet(`<h3>Fonte e notas</h3><p>${SRC[CM]}</p><p><a href="/atlas-russia/dados.html?from=mobile" style="color:var(--verde);font-weight:700">Abrir tabela completa de dados e fontes →</a></p>`);
 // ---------- zoom (pinça, botões e duplo toque) ----------
 function setRange(a,b){const sp=Math.max(8,Math.min(DMAX-DMIN,b-a));a=Math.max(DMIN,Math.min(a,DMAX-sp));if(Math.round(a)===FROM&&Math.round(a+sp)===TO)return;FROM=Math.round(a);TO=Math.round(a+sp);chart();}
 function zoomBy(f){const c=Math.max(FROM,Math.min(TO,YEAR)),sp=TO-FROM,ns=Math.max(8,Math.min(DMAX-DMIN,sp*f)),t=(c-FROM)/sp;setRange(c-t*ns,c-t*ns+ns);}
@@ -349,7 +387,7 @@ const lgStyle=document.createElement("style");lgStyle.textContent=".lg{font-size
 const mq=matchMedia("(prefers-color-scheme: dark)");
 const isDark=()=>{const t=document.documentElement.getAttribute("data-theme");return t?t==="dark":mq.matches;};
 function themeIcon(){$("#theme").textContent=isDark()?"☀":"☾";$("#theme").setAttribute("aria-label",isDark()?"Mudar para o modo dia":"Mudar para o modo noturno");}
-$("#theme").onclick=()=>{const t=isDark()?"light":"dark";document.documentElement.setAttribute("data-theme",t);store.set("mTheme",t);themeIcon();};
+$("#theme").onclick=()=>{const t=isDark()?"light":"dark";document.documentElement.setAttribute("data-theme",t);store.set("mTheme",t);store.set("atlasTheme",t);themeIcon();};
 mq.addEventListener&&mq.addEventListener("change",themeIcon);themeIcon();
 
 // ---------- controles ----------
@@ -365,12 +403,12 @@ $("#play").onclick=()=>{if(PL)return stop();if(YEAR>=YMAX)setYear(1480);$("#play
 $("#view").onclick=e=>{const b=e.target.closest("button");if(!b)return;VIEW=b.dataset.v;store.set("mView",VIEW);applyView();};
 function applyView(){document.querySelectorAll("#view button").forEach(x=>x.classList.toggle("on",x.dataset.v===VIEW));$("#mapv").hidden=VIEW!=="map";$("#chartv").hidden=VIEW!=="chart";closeSheet();
  if(VIEW==="map"){requestAnimationFrame(()=>{fit();});}else{buildChips();requestAnimationFrame(chart);}}
-$("#mapchips").onclick=e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.k;ON[k]=!ON[k];b.classList.toggle("on",ON[k]);layers();};
+$("#mapchips").onclick=e=>{if(e.target.closest("#capBtn")){showChapters();return;}const b=e.target.closest("button[data-k]");if(!b)return;const k=b.dataset.k;ON[k]=!ON[k];b.classList.toggle("on",ON[k]);layers();};
 addEventListener("resize",()=>{if(VIEW==="map")fit();else chart();});
 addEventListener("orientationchange",()=>setTimeout(()=>VIEW==="map"?fit():chart(),250));
 
 VIEW=store.get("mView")==="chart"?"chart":"map";
 $("#slider").value=Math.round(y2p(YEAR)*1000);$("#yr").textContent=YEAR;caption();
-initGeo().then(()=>applyView()).catch(e=>{$("#mapnote").textContent="Não foi possível carregar o mapa.";console.error(e);});
+initGeo().then(()=>{if(VIEW==="map")fit();}).catch(e=>{$("#mapnote").textContent="Não foi possível carregar o mapa.";console.error(e);});
 applyView();
 })();

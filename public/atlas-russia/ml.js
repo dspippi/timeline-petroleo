@@ -10,13 +10,15 @@ const feat=(geo,p)=>({type:"Feature",geometry:geo,properties:p||{}});
 const fc=a=>({type:"FeatureCollection",features:a});
 const EMPTY=fc([]),NONE=["==",["get","n"],""];
 const HOME=[[6,38],[150,80]],WORLD=[[-170,-50],[180,78]];
-let sov=false,fxPrev=null,fxY=null,fxItems=[],fxRaf=0,drawSet=new Set(),drawT=null,PDl=[],pulseRaf=0,RELG=null,relLoad=false,baseMode="flat",relAmt=.45,map=null,busy=false,wtopo=null,CL=null,curY=null,mode="now",HD={},hovN="",hovRaf=0,STY=[],pickL=[];
+let sov=false,fxPrev=null,fxY=null,fxItems=[],fxRaf=0,drawSet=new Set(),drawT=null,PDl=[],pulseRaf=0,RELG=null,relLoad=false,baseMode="flat",relAmt=.45,map=null,busy=false,wtopo=null,CL=null,curY=null,reqY=null,mode="now",HD={},HD_IN={},hovN="",hovRaf=0,STY=[],pickL=[];
+const fetchJson=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+" HTTP "+r.status);return r.json();});
 
 /* ---------- cores: resolve as variáveis do tema (inclusive light-dark) ---------- */
 const probe=document.createElement("span");probe.style.display="none";
 const cc=new Map();
-const night=()=>baseMode==="night";
-const col=v=>{if(!probe.isConnected)document.body.appendChild(probe);let c=cc.get(v);if(c===undefined){probe.style.colorScheme=night()?"dark":"";probe.style.color="";probe.style.color=v.startsWith("--")?`var(${v})`:v;c=getComputedStyle(probe).color;cc.set(v,c);}return c;};
+const isDarkPage=()=>{const t=document.documentElement.getAttribute("data-theme");return t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);};
+const night=()=>baseMode==="night"||isDarkPage();
+const col=v=>{if(!probe.isConnected)document.body.appendChild(probe);let c=cc.get(v);if(c===undefined){probe.style.colorScheme=night()?"dark":"light";probe.style.color="";probe.style.color=v.startsWith("--")?`var(${v})`:v;c=getComputedStyle(probe).color;cc.set(v,c);}return c;};
 const oilC=()=>col("--oil"),gasC=()=>col("--gas");
 
 /* ---------- carga: biblioteca, fontes locais, protocolo de glifos ---------- */
@@ -67,15 +69,19 @@ function period(Y){const m=C.borderMode(),hk=C.histKey(),base=C.baseKey(m,hk,Mat
 const bigName=P=>P.m==="emp"?BIGN[(P.hk===1920&&C.getYear()>=1922)?"URSS":C.HNAME[P.hk]]:"URSS";
 async function histData(P){
   if(HD[P.key])return HD[P.key];
-  let shape,inner=null;
-  if(P.m==="emp"){shape=C.HIST[String(P.hk)];}
-  else{const gs=wtopo.objects.countries.geometries;shape=topojson.merge(wtopo,gs.filter(x=>C.USSR_IDS.has(x.id)));
-    inner=lines(topojson.mesh(wtopo,wtopo.objects.countries,(a,b)=>a!==b&&C.USSR_IDS.has(a.id)&&C.USSR_IDS.has(b.id)));}
-  const b=P.base?await fetch("base_"+P.base+".json").then(r=>r.json()):null;
-  let L=b?b.l.map(x=>[x[0],x[1],x[2]]).concat(C.LX[P.base]||[]):C.COUNTRIES.map(x=>[x[0],x[1],x[2]]);
-  if(P.m==="emp")L=L.filter(d=>C.KEEPIN.has(d[0])||!d3.geoContains(shape,d[1]));
-  const bc=P.m==="emp"&&P.hk<=1600?d3.geoCentroid(shape):[88,61];
-  return HD[P.key]={emp:feat(splitAM(shape),{}),empl:feat(lines(rings(shape)),{}),inner:inner?feat(inner,{}):EMPTY,base:b?feat({type:"MultiLineString",coordinates:b.m},{}):null,raw:L,bc};
+  if(HD_IN[P.key])return HD_IN[P.key];
+  HD_IN[P.key]=(async()=>{
+    let shape,inner=null;
+    if(P.m==="emp"){shape=C.HIST[String(P.hk)];}
+    else{const gs=wtopo.objects.countries.geometries;shape=topojson.merge(wtopo,gs.filter(x=>C.USSR_IDS.has(x.id)));
+      inner=lines(topojson.mesh(wtopo,wtopo.objects.countries,(a,b)=>a!==b&&C.USSR_IDS.has(a.id)&&C.USSR_IDS.has(b.id)));}
+    const b=P.base?await fetchJson("base_"+P.base+".json"):null;
+    let L=b?b.l.map(x=>[x[0],x[1],x[2]]).concat(C.LX[P.base]||[]):C.COUNTRIES.map(x=>[x[0],x[1],x[2]]);
+    if(P.m==="emp")L=L.filter(d=>C.KEEPIN.has(d[0])||!d3.geoContains(shape,d[1]));
+    const bc=P.m==="emp"&&P.hk<=1600?d3.geoCentroid(shape):[88,61];
+    return HD[P.key]={emp:feat(splitAM(shape),{}),empl:feat(lines(rings(shape)),{}),inner:inner?feat(inner,{}):EMPTY,base:b?feat({type:"MultiLineString",coordinates:b.m},{}):null,raw:L,bc};
+  })();
+  try{return await HD_IN[P.key];}finally{delete HD_IN[P.key];}
 }
 function mkLabs(P,dh,y){const R=P.base?(C.LR[P.base]||{}):{},out=[];
   dh.raw.forEach(d=>{const r=P.base&&C.LBLY[d[0]];let off=!!r&&(y<r[0]||y>r[1]),t=d[0];const Pn=R[d[0]];
@@ -160,11 +166,15 @@ function addLayers(){
     if(p==="pipe"){glow("pipe-h3",src,HLF,10,"#00f0ff",.55,6);glow("pipe-h1",src,HLF,4,"#00f0ff",.9,1.5);}});
   A({id:"pipe-nl",type:"line",source:"pipes",layout:{visibility:"none","line-cap":"round","line-join":"round"},paint:{"line-color":["get","c"],"line-width":["+",["get","w"],5],"line-opacity":["*",.3,["get","op"]],"line-blur":3}});
   A({id:"sea-tg3",type:"line",source:"sea",filter:TG,layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":"#ffc233","line-width":["+",["get","w"],9],"line-opacity":.4,"line-blur":5}});
-  A({id:"pipe-tg3",type:"line",source:"pipes",filter:TG,layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":"#ffc233","line-width":["+",["get","w"],9],"line-opacity":.4,"line-blur":5}});
-  A({id:"pipe-tg1",type:"line",source:"pipes",filter:TG,layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":"#ffc233","line-width":["+",["get","w"],3],"line-opacity":.55,"line-blur":1.5}});
+  const TG_ON=["all",TG,["==",["get","s"],"on"]],TG_DEAD=["all",TG,["==",["get","s"],"dead"]],TG_PLAN=["all",TG,["==",["get","s"],"plan"]];
+  A({id:"pipe-tg3",type:"line",source:"pipes",filter:TG_ON,layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":"#ffc233","line-width":["+",["get","w"],9],"line-opacity":.4,"line-blur":5}});
+  A({id:"pipe-tg1",type:"line",source:"pipes",filter:TG_ON,layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":"#ffc233","line-width":["+",["get","w"],3],"line-opacity":.55,"line-blur":1.5}});
+  A({id:"pipe-tgd",type:"line",source:"pipes",filter:TG_DEAD,layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":"#d93829","line-width":["+",["get","w"],8],"line-opacity":.3,"line-blur":5}});
+  A({id:"pipe-tgp",type:"line",source:"pipes",filter:TG_PLAN,layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":"#2a6f97","line-width":["+",["get","w"],7],"line-opacity":.26,"line-blur":4.5}});
   A({id:"sea-l",type:"line",source:"sea",layout:{"line-cap":"round","line-join":"round"},paint:{"line-width":["get","w"],"line-opacity":["get","op"],"line-dasharray":[5.5,1.7,1.1,1.7],"line-color":["get","c"]}});
   const pl=(id,st,dash)=>A({id,type:"line",source:"pipes",filter:["==",["get","s"],st],layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":["get","c"],"line-width":["get","w"],"line-opacity":["get","op"],...(dash?{"line-dasharray":dash}:{})}});
-  pl("pipe-dead","dead",[0,1.8]);pl("pipe-plan","plan",[2.7,1.8]);pl("pipe-on","on",null);
+  A({id:"pipe-dead-bg",type:"line",source:"pipes",filter:["==",["get","s"],"dead"],layout:{"line-cap":"round","line-join":"round"},paint:{"line-width":["+",["get","w"],1.6],"line-opacity":["*",.32,["get","op"]],"line-dasharray":[0,2.5]}},{"line-color":()=>col("light-dark(#7a1c1c,#ff6b6b)")});
+  pl("pipe-dead","dead",[0,2.5]);pl("pipe-plan","plan",[2.8,2.1]);pl("pipe-on","on",null);
   A({id:"pipe-dr",type:"line",source:"pdr",layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":["get","c"],"line-width":["get","w"],"line-opacity":["get","op"]}});
   A({id:"pipe-t",type:"symbol",source:"pipes",filter:["!=",["get","nm"],""],layout:lay({"symbol-placement":"line","text-field":["get","nm"],"text-size":11.5,"symbol-spacing":380,"text-max-angle":60}),paint:{"text-halo-width":1.5}},{"text-color":()=>col("--mute"),"text-halo-color":()=>col("--sea")});
   // no modo Estudar o nome do duto vai num ponto do traçado: o rótulo ao longo da linha some quando o duto cruza a borda de um tile
@@ -204,7 +214,7 @@ function addLayers(){
   A({id:"c-tv",type:"symbol",source:"tv",layout:lay({"text-field":["get","txt"],"text-size":10.5,"text-allow-overlap":true,"text-ignore-placement":true,"text-offset":["case",["==",["get","tz"],1.5],["literal",[0,1.7]],["==",["get","tz"],1.25],["literal",[0,1.45]],["literal",[0,1.15]]]}),paint:{"text-halo-width":1.5}},{"text-color":()=>col("--mute"),"text-halo-color":()=>col("--sea")});
   A({id:"trp-c",type:"circle",source:"trp",filter:["==",["get","k"],"m"],paint:{"circle-radius":4.5,"circle-color":"#c77700","circle-stroke-color":"#fff","circle-stroke-width":1.5}});
   const K_=["get","k"];
-  A({id:"trp-t",type:"symbol",source:"trp",layout:{"text-field":["get","t"],"text-font":FBOLD,"text-allow-overlap":true,"text-size":["case",["==",K_,"c"],16,["==",K_,"m"],12.5,11],"text-anchor":["case",["==",K_,"c"],"center",["==",K_,"p"],"top-left","left"],"text-offset":["case",["==",K_,"m"],["literal",[.65,0]],["==",K_,"p"],["literal",[.6,.35]],["==",K_,"h"],["literal",[.6,-.5]],["literal",[0,0]]],"text-letter-spacing":["case",["==",K_,"c"],.1,0]},paint:{"text-halo-width":1.8,"text-color":["case",["==",K_,"c"],"#d52b1e",["==",K_,"m"],"#a85f00",["==",K_,"p"],"#2a6f97","#333333"]}},{"text-halo-color":()=>col("--sea")});
+  A({id:"trp-t",type:"symbol",source:"trp",layout:{"text-field":["get","t"],"text-font":FBOLD,"text-allow-overlap":true,"text-size":["case",["==",K_,"c"],16,["==",K_,"m"],12.5,11],"text-anchor":["case",["==",K_,"c"],"center",["==",K_,"p"],"top-left","left"],"text-offset":["case",["==",K_,"m"],["literal",[.65,0]],["==",K_,"p"],["literal",[.6,.35]],["==",K_,"h"],["literal",[.6,-.5]],["literal",[0,0]]],"text-letter-spacing":["case",["==",K_,"c"],.1,0]},paint:{"text-halo-width":1.8}},{"text-color":()=>["case",["==",K_,"c"],col("light-dark(#d52b1e,#ff6b5e)"),["==",K_,"m"],col("light-dark(#a85f00,#fdc82f)"),["==",K_,"p"],col("light-dark(#2a6f97,#6fb1d6)"),col("--ink")],"text-halo-color":()=>col("--sea")});
   A({id:"fx-p",type:"fill",source:"fxp",paint:{"fill-color":["get","c"],"fill-opacity":["get","fo"]}});
   A({id:"fx-pl",type:"line",source:"fxp",paint:{"line-color":["get","c"],"line-width":["get","w"],"line-opacity":["get","op"]}});
   A({id:"fx-l",type:"line",source:"fxl",layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":["get","c"],"line-width":["get","w"],"line-opacity":["get","op"]}});
@@ -219,12 +229,13 @@ const pt=c=>({type:"Point",coordinates:c});
 function trSets(){const T=C.TRL;if(!T||T.i<0||!T.T.s[T.i])return null;const st=T.T.s[T.i],h=st.hl||{},S=k=>new Set(h[k]||[]);
   return {P:S("p"),F:S("f"),Lg:S("l"),Cc:S("c"),Sr:S("s"),Bs:S("b"),Hs:S("h"),names:!!(T.T.L&&T.T.L.names),st,h};}
 function pins(TR){const o=[];if(!TR)return o;const{st,h}=TR;
-  (h.m||[]).forEach(z=>o.push(feat(pt([z[0],z[1]]),{t:z[2],k:"m"})));(h.n||[]).forEach(z=>o.push(feat(pt([z[0],z[1]]),{t:z[2],k:"c"})));
+  (h.m||[]).forEach(z=>o.push(feat(pt([z[0],z[1]]),{t:glyph(z[2]),k:"m"})));(h.n||[]).forEach(z=>o.push(feat(pt([z[0],z[1]]),{t:glyph(z[2]),k:"c"})));
   {const fl=(h.f||[]).map(n=>{const f=C.FIELDS.find(x=>x.n===n);return f?{f,v:C.fprodAt(f,Math.min(st.y,2026))}:null;}).filter(Boolean),nome=new Set(fl.filter(z=>!fl.some(w=>w!==z&&(w.v>z.v||(w.v===z.v&&fl.indexOf(w)<fl.indexOf(z)))&&Math.hypot((w.f.c[0]-z.f.c[0])*Math.cos(z.f.c[1]*Math.PI/180),w.f.c[1]-z.f.c[1])<1.2)).map(z=>z.f));
    // campos da trilha: nome + produção; num grupo de campos muito próximos (< 1,2°) só o maior leva rótulo (nome e produção), para não sobrepor
    fl.forEach(({f,v})=>{const nm=f.n.replace(/ \(.*\)$/,""),pr=v>=1?"≈ "+C.fmtN(Math.round(v))+(f.t==="gas"?" Mm³/d":" kbpd"):"";
-    o.push(feat(pt(f.c),{t:nome.has(f)?(pr?nm+" · "+pr:nm):(fl.some(w=>nome.has(w.f)&&w.f!==f&&Math.hypot((w.f.c[0]-f.c[0])*Math.cos(f.c[1]*Math.PI/180),w.f.c[1]-f.c[1])<1.2)?"":pr),k:"p"}));});}
-  (h.h||[]).forEach(n=>{const b=C.HUBS.find(x=>x.n===n);if(b)o.push(feat(pt(b.c),{t:b.n,k:"h"}));});return o;}
+    const txt=nome.has(f)?(pr?nm+" · "+pr:nm):(fl.some(w=>nome.has(w.f)&&w.f!==f&&Math.hypot((w.f.c[0]-f.c[0])*Math.cos(f.c[1]*Math.PI/180),w.f.c[1]-f.c[1])<1.2)?"":pr);
+    o.push(feat(pt(f.c),{t:glyph(txt),k:"p"}));});}
+  (h.h||[]).forEach(n=>{const b=C.HUBS.find(x=>x.n===n);if(b)o.push(feat(pt(b.c),{t:glyph(b.n),k:"h"}));});return o;}
 // rótulos: comércio (peso do parceiro), alianças e guerras, destaque da trilha
 function labCtx(Yp,TR){
   const nn=C.tNorm,t=g("lTrade",true)&&!C.infoOpen()?C.tradeAt(Yp):null,S=k=>new Set((t&&t[k]||[]).map(r=>nn(r[0])));
@@ -245,7 +256,7 @@ function decor(src,LC){
 }
 function relPolys(Y,Yp){
   if(!g("lRel",true))return[];
-  if(!RELG&&!relLoad){relLoad=true;fetch("rel.json").then(r=>r.json()).then(j=>{RELG=j;if(E.on)refresh();}).catch(()=>{});}
+  if(!RELG&&!relLoad){relLoad=true;fetchJson("rel.json").then(j=>{RELG=j;if(E.on)refresh();}).catch(()=>{relLoad=false;});}
   const k=curP&&curP.base||"",G=RELG&&RELG[k]||{},seen=new Set(),o=[];
   C.REL.forEach(r=>{if(Yp>=r[2]&&Yp<=r[3])r[0].forEach(n=>{if(G[n]&&!seen.has(n)){seen.add(n);o.push(feat(G[n],{tp:r[1],n}));}});});return o;
 }
@@ -300,19 +311,26 @@ function fzApply(){
 E.fz=()=>{fzApply();refresh();};
 E.cam=()=>map?{c:map.getCenter().toArray(),z:map.getZoom(),b:map.getBearing(),p:map.getPitch()}:null;
 E.setCam=c=>map&&c&&map.easeTo({center:c.c,zoom:c.z,bearing:c.b,pitch:c.p,duration:900});
-E.flyKz=function(ll,kz){const z0=map.cameraForBounds(HOME,{padding:14}).zoom,w=$("#mapbox").clientWidth;
+E.flyKz=function(ll,kz){if(!map)return;const z0=map.cameraForBounds(HOME,{padding:14}).zoom,w=$("#mapbox").clientWidth;
   map.easeTo({center:ll,zoom:Math.max(.6,Math.min(14,z0+Math.log2(kz))),padding:{left:Math.round(w*.24),right:0,top:0,bottom:0},duration:750});};
 E.test={fxStart,refresh,get V(){return fxPrev;},get map(){return map;}};
 E.trail=()=>{if(map&&E.on)refresh();};
 E.flyTrail=function(v,h){
-  if(!map)return;const z0=map.cameraForBounds(HOME,{padding:14}).zoom,mob=matchMedia("(max-width:700px)").matches,w=$("#mapbox").clientWidth,ox=mob?0:Math.min(200,w*.14);
-  const pad={left:Math.max(0,2*ox),right:Math.max(0,-2*ox),top:0,bottom:0};
+  if(!map)return;const z0=map.cameraForBounds(HOME,{padding:14}).zoom,mob=matchMedia("(max-width:700px)").matches,w=$("#mapbox").clientWidth;
+  let padL=0,padR=0,padT=16,padB=32;
+  if(!mob){
+    const sc=document.body.classList.contains("sidecol"),tr=$("#trail");
+    padL=sc?24:Math.min(Math.round(w*.36),(tr&&!tr.hidden&&tr.offsetWidth?tr.offsetWidth+32:412));
+    const st=C.TRL&&C.TRL.T&&C.TRL.T.s[C.TRL.i],hasCtx=!!(st&&st.o);
+    padR=hasCtx?Math.min(Math.round(w*.26),316):20;
+  }
+  const pad={left:padL,right:padR,top:padT,bottom:padB};
   let center=[v[0],v[1]],zoom=Math.max(.6,Math.min(14,z0+Math.log2(mob?v[2]*.8:v[2])));
-  // enquadramento: se dutos, campos, terminais ou marcadores da parada ficariam fora da tela, abre o zoom até caber tudo
+  // enquadramento: se dutos, campos, terminais ou marcadores da parada ficariam fora da área livre entre painéis, abre o zoom até caber tudo
   const P=trPts(h);if(P.length){let b=new maplibregl.LngLatBounds([center,center]);P.forEach(q=>b.extend(q));
-    const cam=map.cameraForBounds(b,{padding:{left:pad.left+40,right:40,top:40,bottom:40}});
-    // o centro de cameraForBounds já desconta o painel: sem zerar o padding, o deslocamento seria aplicado duas vezes
-    if(cam&&cam.zoom<zoom){zoom=Math.max(.6,cam.zoom);const c=cam.center;center=[c.lng!=null?c.lng:c[0],c.lat!=null?c.lat:c[1]];pad.left=pad.right=0;}}
+    const cam=map.cameraForBounds(b,{padding:{left:padL+36,right:padR+36,top:padT+28,bottom:padB+24}});
+    // o centro de cameraForBounds já desconta o padding assimétrico: zera pad para não deslocar duas vezes
+    if(cam&&cam.zoom<zoom){zoom=Math.max(.6,cam.zoom);const c=cam.center;center=[c.lng!=null?c.lng:c[0],c.lat!=null?c.lat:c[1]];pad.left=pad.right=pad.top=pad.bottom=0;}}
   map.easeTo({center,zoom,padding:pad,duration:C.FXRM?0:1500,easing:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2});
 };
 // pontos que a parada precisa mostrar: traçado dos dutos, campos, terminais, GNL e marcadores
@@ -391,7 +409,7 @@ function refresh(){
       tp:d.n+(t?` · ${Math.min(Y,2025)}: ${t}`:"")});
     V.push({d,k:"ln",co,col:d.t==="oil"?oil:gas});
     (drawSet.has(d)?PD:Pp).push(ft);});
-  const on=g("lSea",true),po2=g("lPo",true)||g("lOil",true),pg2=g("lPg",true)||g("lGas",true);
+  const on=g("lSea",true),pb=document.querySelector("#prod button.on"),pv=pb?pb.dataset.p:"a",po2=pv!=="g",pg2=pv!=="o";
   C.SEA.forEach((d,i)=>{if(!d.L||!on||!(d.t==="oil"?po2:pg2)||!(Y>=d.y&&(d.y1==null||Y<=d.y1)))return;const se=sD===d;
     const tn=!TR||TR.Sr.has(d.n);if(TR&&tn&&TR.Sr.has(d.n))PT.push(feat({type:"Point",coordinates:midPt([unw(d.L)])},{nm:glyph(d.n.replace(/ \(.*\)$/,""))}));S.push(feat({type:"LineString",coordinates:unw(d.L)},{i,n:d.n,w:se?3.4:1.8,op:(se?1:.8)*(tn?1:.1),tg:TR&&tn?1:0,c:d.t==="oil"?oil:gas,sel:se?1:0,tp:d.n+" · clique para detalhes"}));});
   C.LNG.forEach((d,i)=>{if(!d.c||!on||!pg2||!(d.st==="plan"?Y>=2026&&g("lPlan",true):Y>=d.y))return;
@@ -426,7 +444,7 @@ let maskDone=false;
 function applyBase(){
   if(!map||!map.getLayer("relief"))return;
   // máscara do mar pré-calculada em sea_mask.json (oceano em blocos de 20°): uma máscara única com 1.400 buracos gerava faixas e trapézios ao fatiar em tiles
-  if(baseMode==="relief"&&!maskDone){maskDone=true;fetch("sea_mask.json").then(r=>r.json()).then(g=>{map.getSource("seamask").setData(feat(g,{}));}).catch(()=>{maskDone=false;});}
+  if(baseMode==="relief"&&!maskDone){maskDone=true;fetchJson("sea_mask.json").then(g=>{if(map&&map.getSource("seamask"))map.getSource("seamask").setData(feat(g,{}));}).catch(()=>{maskDone=false;});}
   vis(["relief","seamask"],baseMode==="relief");vis(["pipe-nl","fld-nl"],night());
   const set=(l,p,v)=>map.getLayer(l)&&map.setPaintProperty(l,p,v);
   set("ctry-f","fill-opacity",1);set("h-mask","fill-opacity",baseMode==="relief"?0:1);set("seamask","fill-opacity",1);set("ctry-l","line-opacity",1);
@@ -434,7 +452,8 @@ function applyBase(){
   set("relief","hillshade-exaggeration",relAmt);
 }
 function relRow(){const r=$("#mlRelRow");if(r)r.hidden=baseMode!=="relief";}
-function setBase(m){baseMode=m;store.set("atlasMLBase",m);relRow();cc.clear();if(map){restyle();refresh();applyBase();}const s=$("#mlBaseSel");if(s)s.value=m;}
+function setBase(m){baseMode=m;store.set("atlasMLBase",m);relRow();if(m==="night"&&typeof window.__setAtlasTheme==="function")window.__setAtlasTheme("dark",true);cc.clear();if(map){restyle();refresh();applyBase();}const s=$("#mlBaseSel");if(s)s.value=m;}
+E.clearNight=function(){if(baseMode==="night"){baseMode="flat";store.set("atlasMLBase","flat");const s=$("#mlBaseSel");if(s)s.value="flat";relRow();cc.clear();if(map){restyle();refresh();applyBase();}}};
 /* ---------- opções do menu "Mapa" (nomes) ---------- */
 const ALW=["Rússia","URSS","Império Russo"];
 const vis=(ids,on)=>ids.forEach(i=>map.getLayer(i)&&map.setLayoutProperty(i,"visibility",on?"visible":"none"));
@@ -473,18 +492,22 @@ function wire(){
 
 /* ---------- modos: atual (2026) e histórico (1914) ---------- */
 async function go(y){
-  curY=y;const P=period(y),hist=P.hist,chg=!curP||curP.key!==P.key;
-  if(chg){
-    if(hist){const d=await histData(P);if(curY!==y)return;
-      map.getSource("emp").setData(d.emp);map.getSource("empl").setData(d.empl);map.getSource("hinner").setData(d.inner);map.getSource("hbase").setData(d.base||EMPTY);}
-    curP=P;mode=hist?"h":"now";fxY=null;
-    sov=hist&&(P.m==="ussr"||P.hk>=1918);
-    if(hist){map.setPaintProperty("h-empl","line-dasharray",sov?undefined:[6.25,3.75]);restyle();}
-  }
-  const Yp=Math.min(y,2026);
-  vis(["ctry-l"],!hist||!P.base);vis(["ru-f","ru-l"],!hist);vis(["crimea"],!hist&&Yp>=2014);vis(["h-emp","h-empl","h-mask"],hist);vis(["h-base","h-coast"],hist&&!!P.base);vis(["h-inner"],hist&&P.m==="ussr");
-  applyBase();
-  refresh();
+  reqY=y;const P=period(y),hist=P.hist,chg=!curP||curP.key!==P.key;
+  try{
+    if(chg){
+      if(hist){const d=await histData(P);if(reqY!==y||!map)return;
+        map.getSource("emp").setData(d.emp);map.getSource("empl").setData(d.empl);map.getSource("hinner").setData(d.inner);map.getSource("hbase").setData(d.base||EMPTY);}
+      curP=P;mode=hist?"h":"now";fxY=null;
+      sov=hist&&(P.m==="ussr"||P.hk>=1918);
+      if(hist){map.setPaintProperty("h-empl","line-dasharray",sov?undefined:[6.25,3.75]);restyle();}
+    }
+    if(reqY!==y||!map)return;
+    curY=y;
+    const Yp=Math.min(y,2026);
+    vis(["ctry-l"],!hist||!P.base);vis(["ru-f","ru-l"],!hist);vis(["crimea"],!hist&&Yp>=2014);vis(["h-emp","h-empl","h-mask"],hist);vis(["h-base","h-coast"],hist&&!!P.base);vis(["h-inner"],hist&&P.m==="ussr");
+    applyBase();
+    refresh();
+  }catch(err){console.warn("[ml] go("+y+"):",err);}
 }
 E.year=function(y){if(!map||!E.on)return;go(y);};
 E.sync=()=>refresh();
@@ -502,50 +525,62 @@ E.start=async function(){
   const box=$("#mapbox");let el=$("#mlmap");
   if(!el){el=document.createElement("div");el.id="mlmap";el.hidden=true;box.insertBefore(el,$("#tip"));
   }
+  const errEl=$("#mlErr");if(errEl)errEl.remove();
   $("#lod").hidden=false;$("#lod").textContent="Carregando o MapLibre…";
   try{
     await loadLib();await loadFonts();if(!glyphProto.done){glyphProto();glyphProto.done=1;}
     if(!map){
-      if(!wtopo)wtopo=C.WT||await fetch("world_hi.json").then(r=>r.json());
-      map=window.__mlMap=new maplibregl.Map({container:"mlmap",style:{version:8,glyphs:GLYPHS,sources:{},layers:[{id:"sea",type:"background",paint:{"background-color":col("--sea")}}]},bounds:HOME,fitBoundsOptions:{padding:14},minZoom:.6,maxZoom:14,attributionControl:false,renderWorldCopies:true});
-      map.addControl(new maplibregl.AttributionControl({compact:true,customAttribution:"Atlas: dados próprios · Natural Earth"}),"bottom-right");
-      map.on("error",e=>{console.warn("[ml]",(e&&e.error&&e.error.message||String(e)).slice(0,220));});
-      await new Promise(ok=>map.once("load",ok));
-      STY.push(["sea",{"background-color":()=>col("--sea")}]);
-      icons();addLayers();fzApply();
-      map.getSource("ctry").setData(topojson.feature(wtopo,wtopo.objects.countries));map.getSource("ctryl").setData(lines(topojson.mesh(wtopo,wtopo.objects.countries)));map.getSource("hcoast").setData(lines(topojson.mesh(wtopo,wtopo.objects.countries,(x,y)=>x===y&&!C.USSR_IDS.has(x.id))));
-      map.getSource("grat").setData(d3.geoGraticule().step([10,10])());
-      {const rg=topojson.feature(wtopo,{type:"GeometryCollection",geometries:wtopo.objects.countries.geometries.filter(x=>String(x.id)==="643")}).features;
-       const ru=fc(rg);map.getSource("ru").setData(ru);map.getSource("ru-l").setData(fc(rg.map(f=>feat(lines(rings(f.geometry)),{}))));}
-      if(C.crimea&&C.crimea.coordinates.length)map.getSource("crimea").setData(feat(C.crimea,{}));
-      CL=fc(C.COUNTRIES.map(d=>feat({type:"Point",coordinates:d[1]},{n:d[0],s:d[2]||1})));map.getSource("clab").setData(CL);
-      map.getSource("ctrlab").setData(feat({type:"Point",coordinates:[126,65]},{n:"Rússia"}));
-      map.getSource("seal").setData(fc(SEAN.map(d=>feat({type:"Point",coordinates:[d[1],d[2]]},{n:d[0],t:d[3]}))));
-      wire();map.on("render",shade);map.keyboard.disable();midDrag();
-      if(store.get("atlasProj")==="ortho"){E.globe=true;try{map.setProjection({type:"globe"});}catch(_){}}
-      {const sv=store.get("atlasMLBase");if(["flat","relief","night"].includes(sv))baseMode=sv;const ra=+store.get("atlasMLRel");if(ra>=0&&ra<=100&&store.get("atlasMLRel")!=null)relAmt=ra/100;
-       const bs=$("#mlBaseSel"),rr=$("#mlRelAmt");bs.value=baseMode;relRow();rr.value=Math.round(relAmt*100);$("#mlRelV").textContent=Math.round(relAmt*100)+"%";
-       bs.addEventListener("change",()=>setBase(bs.value));
-       rr.addEventListener("input",()=>{relAmt=rr.value/100;$("#mlRelV").textContent=rr.value+"%";store.set("atlasMLRel",rr.value);applyBase();});
+      if(!wtopo)wtopo=C.WT||await fetchJson("world_hi.json");
+      const m=new maplibregl.Map({container:"mlmap",style:{version:8,glyphs:GLYPHS,sources:{},layers:[{id:"sea",type:"background",paint:{"background-color":col("--sea")}}]},bounds:HOME,fitBoundsOptions:{padding:14},minZoom:.6,maxZoom:14,attributionControl:false,renderWorldCopies:true});
+      try{
+        m.addControl(new maplibregl.AttributionControl({compact:true,customAttribution:"Atlas: dados próprios · Natural Earth"}),"bottom-right");
+        m.on("error",e=>{console.warn("[ml]",(e&&e.error&&e.error.message||String(e)).slice(0,220));});
+        await new Promise((ok,no)=>{let done=false;const t=setTimeout(()=>{if(!done){done=true;no(new Error("Tempo esgotado ao iniciar o mapa WebGL."));}},12000);
+          m.once("load",()=>{if(!done){done=true;clearTimeout(t);ok();}});
+          m.once("webglcontextlost",()=>{if(!done){done=true;clearTimeout(t);no(new Error("Contexto WebGL perdido."));}});
+        });
+        map=window.__mlMap=m;
+        STY.push(["sea",{"background-color":()=>col("--sea")}]);
+        icons();addLayers();fzApply();
+        map.getSource("ctry").setData(topojson.feature(wtopo,wtopo.objects.countries));map.getSource("ctryl").setData(lines(topojson.mesh(wtopo,wtopo.objects.countries)));map.getSource("hcoast").setData(lines(topojson.mesh(wtopo,wtopo.objects.countries,(x,y)=>x===y&&!C.USSR_IDS.has(x.id))));
+        map.getSource("grat").setData(d3.geoGraticule().step([10,10])());
+        {const rg=topojson.feature(wtopo,{type:"GeometryCollection",geometries:wtopo.objects.countries.geometries.filter(x=>String(x.id)==="643")}).features;
+         const ru=fc(rg);map.getSource("ru").setData(ru);map.getSource("ru-l").setData(fc(rg.map(f=>feat(lines(rings(f.geometry)),{}))));}
+        if(C.crimea&&C.crimea.coordinates.length)map.getSource("crimea").setData(feat(C.crimea,{}));
+        CL=fc(C.COUNTRIES.map(d=>feat({type:"Point",coordinates:d[1]},{n:d[0],s:d[2]||1})));map.getSource("clab").setData(CL);
+        map.getSource("ctrlab").setData(feat({type:"Point",coordinates:[140,65.5]},{n:"Rússia"}));
+        map.getSource("seal").setData(fc(SEAN.map(d=>feat({type:"Point",coordinates:[d[1],d[2]]},{n:d[0],t:d[3]}))));
+        wire();map.on("render",shade);map.keyboard.disable();midDrag();
+        if(store.get("atlasProj")==="ortho"){try{map.setProjection({type:"globe"});E.globe=true;}catch(_){E.globe=false;}}
+        {const sv=store.get("atlasMLBase");if(["flat","relief","night"].includes(sv))baseMode=sv;const ra=+store.get("atlasMLRel");if(ra>=0&&ra<=100&&store.get("atlasMLRel")!=null)relAmt=ra/100;
+         const bs=$("#mlBaseSel"),rr=$("#mlRelAmt"),rv=$("#mlRelV");
+         if(bs){bs.value=baseMode;bs.addEventListener("change",()=>setBase(bs.value));}
+         relRow();
+         if(rr){rr.value=Math.round(relAmt*100);if(rv)rv.textContent=Math.round(relAmt*100)+"%";
+          rr.addEventListener("input",()=>{relAmt=rr.value/100;if(rv)rv.textContent=rr.value+"%";store.set("atlasMLRel",rr.value);applyBase();});}
 }
-      new MutationObserver(()=>{if(E.on){restyle();refresh();}}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme","class"]});
-      matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(E.on){restyle();refresh();}});
+        new MutationObserver(()=>{if(E.on){cc.clear();restyle();refresh();applyBase();}}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme","class"]});
+        matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(E.on){cc.clear();restyle();refresh();applyBase();}});
+      }catch(initErr){try{m.remove();}catch(_){}map=window.__mlMap=null;STY=[];throw initErr;}
     }
-    E.on=true;curY=null;curP=null;mode="now";ui(true);map.resize();cc.clear();restyle();E.year(C.getYear());applyBase();
-  }catch(err){console.error(err);E.on=false;$("#mlmap")&&($("#mlmap").hidden=true);ui(false);alert("Não foi possível iniciar o MapLibre (precisa de WebGL).");}
+    E.on=true;curY=null;reqY=null;curP=null;mode="now";ui(true);map.resize();cc.clear();restyle();E.year(C.getYear());applyBase();
+  }catch(err){console.error(err);E.on=false;$("#mlmap")&&($("#mlmap").hidden=true);ui(false);
+    const p=document.createElement("div");p.id="mlErr";p.className="panel";p.style.cssText="left:50%;top:50%;transform:translate(-50%,-50%);max-width:420px;z-index:10";
+    p.innerHTML='<b>Mapa interativo indisponível</b><p style="margin:6px 0 0">Não foi possível iniciar o MapLibre (este navegador ou ambiente está sem suporte a WebGL).</p>';
+    box.appendChild(p);}
   $("#lod").hidden=true;busy=false;
 };
 E.stop=function(){if(!E.on)return;E.on=false;C.untip();ui(false);const m=$("#map");if(m)m.style.visibility="";};
-E.fly=function(b){map.fitBounds(b,{padding:14,duration:1200,essential:false});};
+E.fly=function(b){if(!map)return;map.fitBounds(b,{padding:14,duration:1200,essential:false});};
 
 /* ---------- controles: mesma resposta do modo Atual (zoom ×1,6 em 220 ms) ---------- */
 const ease=t=>1-Math.pow(1-t,3),STEP=Math.log2(1.6);
 const zb=d=>map.easeTo({zoom:map.getZoom()+d,duration:220,easing:ease});
 function setProj(v){E.globe=v==="ortho";store.set("atlasProj",v);try{map.setProjection({type:E.globe?"globe":"mercator"});}catch(_){}if(!E.globe)map.easeTo({pitch:0,bearing:0,duration:400});ui(true);}
 document.addEventListener("click",e=>{
-  if(!E.on)return;const b=e.target.closest("#zReset,#zWorld");if(!b)return;
+  if(!E.on||!map)return;const b=e.target.closest("#zReset,#zWorld,#zIn,#zOut");if(!b)return;
   e.stopImmediatePropagation();
-  if(b.id==="zReset")E.fly(HOME);else E.fly(WORLD);
+  if(b.id==="zReset")E.fly(HOME);else if(b.id==="zWorld")E.fly(WORLD);else if(b.id==="zIn")zb(STEP);else if(b.id==="zOut")zb(-STEP);
 },true);
 {const ps=document.getElementById("proj");if(ps)ps.addEventListener("change",()=>{if(E.on&&map)setProj(ps.value);});}
 {const pq=document.getElementById("projQ");if(pq)pq.addEventListener("click",e=>{const b=e.target.closest("[data-pj]");if(b&&E.on&&map)setProj(b.dataset.pj);});}

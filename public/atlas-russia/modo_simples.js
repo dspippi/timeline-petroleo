@@ -124,67 +124,72 @@
    });
   });
  }
- // o gráfico precisa estar visível durante a trilha (a visão Simples o esconde); ao sair, volta como estava
- (function(){
-  var ligou=false,corpo=document.body,sel=$("#chartMode");
-  // botão para voltar à escala completa (o duplo clique do gráfico faz o mesmo)
-  var bar=$("#chartFloatBtn"),full=document.createElement("button");
-  full.type="button";full.id="cFull";full.textContent="Escala completa";full.title="Mostrar todo o período no gráfico (duplo clique no gráfico faz o mesmo)";
-  if(bar&&bar.parentNode)bar.parentNode.insertBefore(full,bar);
-  full.addEventListener("click",function(){var c=$("#chart");if(c)c.dispatchEvent(new MouseEvent("dblclick",{bubbles:true}));});
-  new MutationObserver(function(){
-   var em=corpo.classList.contains("trailon");
-   if(em&&!ligou&&sel&&sel.value==="off"){ligou=true;var z=$("#zChart");if(z)z.click();}
-   else if(!em&&ligou){ligou=false;if(sel&&sel.value!=="off"){sel.value="off";sel.dispatchEvent(new Event("change",{bubbles:true}));}}
-  }).observe(corpo,{attributes:true,attributeFilter:["class"]});
- })();
+  // o gráfico precisa estar visível durante a trilha (a visão Simples o esconde); ao sair, volta como estava
+  (function(){
+   var ligou=false,sel=$("#chartMode");
+   // botão para voltar à escala completa (o duplo clique do gráfico faz o mesmo)
+   var bar=$("#chartFloatBtn"),full=document.createElement("button");
+   full.type="button";full.id="cFull";full.textContent="Escala completa";full.title="Mostrar todo o período no gráfico (duplo clique no gráfico faz o mesmo)";
+   if(bar&&bar.parentNode)bar.parentNode.insertBefore(full,bar);
+   full.addEventListener("click",function(){if(window.ATLAS_CH&&window.ATLAS_CH.setRange)window.ATLAS_CH.setRange(1900,2025);else{var c=$("#chart");if(c)c.dispatchEvent(new MouseEvent("dblclick",{bubbles:true}));}});
+   document.addEventListener("atlas:trail-step",function(e){
+    var T=e.detail&&e.detail.T;if(!T||T.cap)return;
+    if(!ligou&&sel&&sel.value==="off"){ligou=true;var z=$("#zChart");if(z)z.click();}
+   });
+   document.addEventListener("atlas:trail-end",function(){
+    if(!ligou)return;ligou=false;
+    if(sel&&sel.value!=="off"){sel.value="off";sel.dispatchEvent(new Event("change",{bubbles:true}));}
+   });
+  })();
 
- // ---------- gráfico de Comércio: rótulos dos países junto ao ano atual ----------
- // O original escreve os nomes na ponta direita do eixo, que fica esmaecida quando o gráfico é cortado no ano de interesse.
- // Aqui os nomes são redesenhados ao lado do cursor, na parte visível, e acompanham o ano.
- (function(){
-  var svg=document.getElementById("chart");if(!svg)return;
-  var raf=0,NS="http://www.w3.org/2000/svg";
-  function agenda(){if(!raf)raf=requestAnimationFrame(function(){raf=0;rotular();});}
-  function rotular(){
-   svg.querySelectorAll("text.rotcur").forEach(function(n){n.remove();});
-   var orig=svg.querySelectorAll('text[stroke="#0007"]:not(.rotcur)');
-   var S=svg.__s,cur=svg.querySelector("line.cur");
-   orig.forEach(function(n){n.style.display="";});
-   if(!S||!S.TR||!S.TM||!cur||cur.style.display==="none"||!orig.length)return;
-   var cx=parseFloat(cur.getAttribute("x1"));if(!isFinite(cx))return;
-   var yv=Math.round(S.x.invert(cx)),R=S.TR.rows,row=null,best=1e9;
-   R.forEach(function(r){var d=Math.abs(r.y-yv);if(d<best){best=d;row=r;}});
-   if(!row)return;
-   var sc=S.TM==="o"?S.yO:S.yG,fs=parseFloat(orig[0].getAttribute("font-size"))/0.92,host=orig[0].parentNode;
-   var kE=S.TR.topE.concat(["Outros"]),kI=S.TR.topI.concat(["Outros "]);
-   function vE(c){return c==="Outros"?Math.max(0,row.eTot-S.TR.topE.reduce(function(a,z){return a+(row.E.get(z)||0);},0)):(row.E.get(c)||0);}
-   function vI(c){return c==="Outros "?Math.max(0,row.iTot-S.TR.topI.reduce(function(a,z){return a+(row.I.get(z)||0);},0)):(row.I.get(c)||0);}
-   var esq=S.x(S.x.domain()[0]),feitos=0;
-   function pinta(keys,val,neg){
-    var acc=0;
-    keys.forEach(function(k){
-     var v=val(k),a=sc(neg?-acc:acc),b=sc(neg?-(acc+v):acc+v);acc+=v;
-     if(Math.abs(a-b)<=fs+2)return;
-     var t=document.createElementNS(NS,"text");t.setAttribute("class","rotcur");
-     t.setAttribute("y",(a+b)/2+fs*0.35);t.setAttribute("font-size",fs*0.92);t.setAttribute("font-weight",700);t.setAttribute("fill","#fff");
-     t.setAttribute("paint-order","stroke");t.setAttribute("stroke","#0007");t.setAttribute("stroke-width",2);t.setAttribute("pointer-events","none");
-     t.setAttribute("text-anchor","end");t.setAttribute("x",cx-4);t.textContent=k.trim().replace(/ \(.*\)$/,"");
-     host.appendChild(t);
-     if(cx-4-t.getComputedTextLength()<esq+2){t.setAttribute("text-anchor","start");t.setAttribute("x",cx+4);} // sem espaço à esquerda: escreve à direita do cursor
-     feitos++;
-    });
+  // ---------- gráfico de Comércio: rótulos dos países junto ao ano atual ----------
+  // O original escreve os nomes na ponta direita do eixo, que fica esmaecida quando o gráfico é cortado no ano de interesse.
+  // Aqui os nomes são redesenhados ao lado do cursor, na parte visível, e acompanham o ano.
+  (function(){
+   var svg=document.getElementById("chart");if(!svg)return;
+   var raf=0,NS="http://www.w3.org/2000/svg";
+   var obsCfg={childList:true,subtree:true,attributes:true,attributeFilter:["x1","x2","style"]};
+   var obs=new MutationObserver(function(ms){
+    for(var i=0;i<ms.length;i++){var m=ms[i];
+     if(m.type==="childList"){var ns=[].slice.call(m.addedNodes).concat([].slice.call(m.removedNodes));if(ns.length&&ns.every(function(n){return n.classList&&n.classList.contains("rotcur");}))continue;}
+     if(m.target.classList&&m.target.classList.contains("rotcur"))continue;
+     agenda();return;}
+   });
+   function agenda(){if(!raf)raf=requestAnimationFrame(function(){raf=0;obs.disconnect();try{rotular();}finally{obs.observe(svg,obsCfg);}});}
+   function rotular(){
+    svg.querySelectorAll("text.rotcur").forEach(function(n){n.remove();});
+    var orig=svg.querySelectorAll('text[stroke="#0007"]:not(.rotcur)');
+    var S=svg.__s,cur=svg.querySelector("line.cur");
+    orig.forEach(function(n){n.style.display="";});
+    if(!S||!S.TR||!S.TM||!cur||cur.style.display==="none"||!orig.length)return;
+    var cx=parseFloat(cur.getAttribute("x1"));if(!isFinite(cx))return;
+    var yv=Math.round(S.x.invert(cx)),R=S.TR.rows,row=null,best=1e9;
+    R.forEach(function(r){var d=Math.abs(r.y-yv);if(d<best){best=d;row=r;}});
+    if(!row)return;
+    var sc=S.TM==="o"?S.yO:S.yG,fs=parseFloat(orig[0].getAttribute("font-size"))/0.92,host=orig[0].parentNode;
+    var kE=S.TR.topE.concat(["Outros"]),kI=S.TR.topI.concat(["Outros "]);
+    function vE(c){return c==="Outros"?Math.max(0,row.eTot-S.TR.topE.reduce(function(a,z){return a+(row.E.get(z)||0);},0)):(row.E.get(c)||0);}
+    function vI(c){return c==="Outros "?Math.max(0,row.iTot-S.TR.topI.reduce(function(a,z){return a+(row.I.get(z)||0);},0)):(row.I.get(c)||0);}
+    var esq=S.x(S.x.domain()[0]),feitos=0;
+    function pinta(keys,val,neg){
+     var acc=0;
+     keys.forEach(function(k){
+      var v=val(k),a=sc(neg?-acc:acc),b=sc(neg?-(acc+v):acc+v);acc+=v;
+      if(Math.abs(a-b)<=fs+2)return;
+      var t=document.createElementNS(NS,"text");t.setAttribute("class","rotcur");
+      t.setAttribute("y",(a+b)/2+fs*0.35);t.setAttribute("font-size",fs*0.92);t.setAttribute("font-weight",700);t.setAttribute("fill","#fff");
+      t.setAttribute("paint-order","stroke");t.setAttribute("stroke","#0007");t.setAttribute("stroke-width",2);t.setAttribute("pointer-events","none");
+      t.setAttribute("text-anchor","end");t.setAttribute("x",cx-4);t.textContent=k.trim().replace(/ \(.*\)$/,"");
+      host.appendChild(t);
+      if(cx-4-t.getComputedTextLength()<esq+2){t.setAttribute("text-anchor","start");t.setAttribute("x",cx+4);} // sem espaço à esquerda: escreve à direita do cursor
+      feitos++;
+     });
+    }
+    pinta(kE,vE,false);pinta(kI,vI,true);
+    if(feitos)orig.forEach(function(n){n.style.display="none";});
    }
-   pinta(kE,vE,false);pinta(kI,vI,true);
-   if(feitos)orig.forEach(function(n){n.style.display="none";});
-  }
-  new MutationObserver(function(ms){
-   for(var i=0;i<ms.length;i++){var m=ms[i];
-    if(m.type==="childList"){var ns=[].slice.call(m.addedNodes).concat([].slice.call(m.removedNodes));if(ns.length&&ns.every(function(n){return n.classList&&n.classList.contains("rotcur");}))continue;}
-    if(m.target.classList&&m.target.classList.contains("rotcur"))continue;
-    agenda();return;}
-  }).observe(svg,{childList:true,subtree:true,attributes:true,attributeFilter:["x1","x2","style"]});
- })();
+   obs.observe(svg,obsCfg);
+  })();
 })();
 
 /* ===================================================================================
@@ -271,7 +276,10 @@
   seg.querySelectorAll("button").forEach(function(b){var on=b.dataset.m===m;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));});
   if(m==="explorar"){
    if(TRL){var st=TRL.T.s[Math.max(0,TRL.i)];trEnd();if(st)setYear(st.y);}
-   panel.hidden=true;
+    panel.hidden=true;
+    var sb=$('#views button[data-v="simples"]'),gb=$('#views button[data-v="geral"]');
+    if(sb&&gb&&sb.classList.contains("on"))gb.click();
+    if(typeof applyChartMode==="function"&&$("#chartMode").value==="off")applyChartMode("below");
   }else if(!TRL){desenha();panel.hidden=false;if(!silencioso&&typeof applyChartMode==="function"&&$("#chartMode").value!=="off")applyChartMode("off");}
  }
  seg.addEventListener("click",function(e){var b=e.target.closest("button[data-m]");if(b)setModo(b.dataset.m);});
@@ -300,9 +308,7 @@
  function abre(id,i){
   var T=TRAILS.find(function(t){return t.id===id;});if(!T)return;
   if(modo!=="estudar")setModo("estudar",true);
-  panel.hidden=true;trStart(id);
-  var L=T.L||{};if(L.exp){var x=$("#lExp");if(x){x.value=L.exp;x.dispatchEvent(new Event("change",{bubbles:true}));}}
-  if(i)trGo(i);
+  panel.hidden=true;trStart(id,i||0);
  }
 
  // navegação entre capítulos no cabeçalho, durante um capítulo
@@ -310,9 +316,9 @@
   if(!TRL){nav.hidden=true;return;}
   var T=TRL.T,L=irmaos(T),k=L.indexOf(T);
   nav.hidden=false;
-  nav.innerHTML='<button type="button" data-d="-1" '+(k>0?"":"disabled")+' title="Capítulo anterior">‹</button>'+
+  nav.innerHTML='<button type="button" data-d="-1" '+(k>0?"":"disabled")+' aria-label="Capítulo anterior" title="Capítulo anterior">‹</button>'+
    '<button type="button" class="mcn" data-d="0" title="Voltar à lista de capítulos"><span>'+esc(rotulo(T))+" · </span><b>"+esc(T.t)+"</b></button>"+
-   '<button type="button" data-d="1" '+(k<L.length-1?"":"disabled")+' title="Próximo capítulo">›</button>';
+   '<button type="button" data-d="1" '+(k<L.length-1?"":"disabled")+' aria-label="Próximo capítulo" title="Próximo capítulo">›</button>';
  }
  nav.addEventListener("click",function(e){
   var b=e.target.closest("button[data-d]");if(!b||!TRL)return;var d=+b.dataset.d;
@@ -321,12 +327,11 @@
  });
 
  // ---------- 3. ganchos no motor das trilhas ----------
- // O motor das trilhas chama trGo/trPanel/trEnd por dentro (não dá para embrulhar as funções),
- // então o painel é ajustado observando o #trail e a classe "trailon" do body.
  var trail=$("#trail"),visto=null; // visto = {id, i, n} do último passo mostrado
  function aposPasso(){
-  if(!TRL||TRL.i<0)return;var T=TRL.T,i=TRL.i,n=T.s.length,st=T.s[i];
-  if(trail.querySelector(".mideia,.mqnext")&&visto&&visto.id===T.id&&visto.i===i)return; // já ajustado
+  if(!TRL||TRL.i<0)return;var T=TRL.T,i=TRL.i,n=T.s.length,st=T.s[i],key=T.id+":"+i;
+  if(trail.dataset.stepKey===key&&visto&&visto.id===T.id&&visto.i===i)return; // já ajustado
+  trail.dataset.stepKey=key;
   visto={id:T.id,i:i,n:n};salva(T.id,i,false);
   var h3=trail.querySelector("h3");
   if(i===0&&T.ideia&&h3&&!trail.querySelector(".mideia")){var d=document.createElement("div");d.className="mideia";d.innerHTML="<b>Ideia central</b>"+md(T.ideia);h3.parentNode.insertBefore(d,h3);}
@@ -341,14 +346,13 @@
   }
   navega();emiteHash("#"+T.id+"-"+(i+1));
  }
- new MutationObserver(function(){aposPasso();}).observe(trail,{childList:true});
- new MutationObserver(function(){
-  var em=document.body.classList.contains("trailon");
-  if(em){aposPasso();return;}
+ document.addEventListener("atlas:trail-step",aposPasso);
+ document.addEventListener("atlas:trail-end",function(){
+  trail.dataset.stepKey="";
   if(visto&&visto.i===visto.n-1)salva(visto.id,visto.i,true); // saiu no último passo: capítulo concluído
   var estava=!!visto;visto=null;nav.hidden=true;if(estava)emiteHash("");
   if(modo==="estudar"){desenha();panel.hidden=false;}
- }).observe(document.body,{attributes:true,attributeFilter:["class"]});
+ });
  $("#trail").addEventListener("click",function(e){
   var nx=e.target.closest(".mqnext");
   if(nx&&TRL){salva(TRL.T.id,TRL.i,true);abre(nx.dataset.next,0);}
@@ -372,6 +376,7 @@
   if(e.origin!==location.origin||!e.data||e.data.atlas!=="goto")return;
   irHash(e.data.h||"");
  });
+ window.addEventListener("hashchange",function(){irHash(location.hash||"");});
  if(/^#[\w-]+-\d+$/.test(location.hash)){
   var h0=location.hash,tent=0;
   (function tenta(){if(typeof trStart==="function"&&typeof TRL!=="undefined"){irHash(h0);}else if(tent++<40)setTimeout(tenta,250);})();
