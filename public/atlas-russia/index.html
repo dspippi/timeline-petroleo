@@ -884,7 +884,7 @@ function renderInfo(){const s=state.sel;if(!s)return;const d=s.d;const el=$("#in
   ${off.length?`<b style="font-size:13px">Campos que produzem depois de ${Y} ou não desenvolvidos</b><div class="chips">${off.map(f=>`<button data-f="${FIELDS.indexOf(f)}">${esc(f.n)}</button>`).join("")}</div>`:""}
   ${cs.length?`<b style="font-size:13px">Operadoras em ${Y}</b><div class="chips">${cs.map(c=>`<button data-c="${c.k}">${esc(c.n)}</button>`).join("")}</div>`:""}
   ${sib.length?`<b style="font-size:13px">Outras bacias do grupo</b><div class="chips">${sib.map(b=>`<button data-b="${BASINS.indexOf(b)}">${esc(b.n)}</button>`).join("")}</div>`:""}`;}
- else if(s.k==="g"){const o=opAt(d.op,Math.min(YEAR,2026));el.innerHTML=head("Terminal de GNL · "+d.k,"var(--gas)",d.n)+`<p class="meta">${d.y?"Desde "+d.y:"Previsto"} · capacidade ${esc(d.cap)} milhões t/ano${o?"<br>"+esc(o[2]):""}</p><div class="note"><p>${esc(d.d).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")}</p></div>`;}
+ else if(s.k==="g"){const o=opAt(d.op,Math.min(YEAR,2026));el.innerHTML=head("Terminal de GNL · "+d.k,"var(--gas)",d.n)+`<p class="meta">${d.y?"Desde "+d.y:"Previsto"} · capacidade ${esc(d.cap)}${o?"<br>"+esc(o[2]):""}</p><div class="note"><p>${esc(d.d).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")}</p></div>`;}
  else if(s.k==="rg"){const R0=REG[d];if(!R0)return;const Y=Math.min(YEAR,2026),law=(REGL.find(l=>l[2]===d&&l[0]<=Y&&Y<=l[1])||REGL.find(l=>l[2]===d)||[])[3];
   const fs=FIELDS.filter(f=>{const o=f.ops&&opAt(f.ops,Y);return o&&o[3]===d;});
   const row=(t,v)=>v&&v!=="—"?`<tr><th>${t}</th><td>${glossify(esc(v))}</td></tr>`:"";
