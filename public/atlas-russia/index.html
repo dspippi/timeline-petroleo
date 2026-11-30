@@ -46,7 +46,7 @@ text.ct.in,text.ct.yoff{display:none!important}
 .ana label{display:inline-flex;align-items:center;gap:4px;padding:1px 9px 1px 5px;border:1px solid var(--line);border-radius:12px;cursor:pointer;user-select:none;color:var(--mute)}
 .ana label:has(input:checked){border-color:var(--verde);color:var(--ink);background:light-dark(#9b1b3012,#d4404d26)}
 .ana input{accent-color:var(--verde);margin:0}
-#regLeg{display:flex;flex-wrap:wrap;gap:3px 8px;margin:2px 0 6px 22px}#regLeg button,.rgb{display:inline-flex;align-items:center;gap:4px;min-height:0;padding:1px 6px;border:1px solid var(--line);border-radius:10px;background:none;font-size:calc(12px*var(--fz));cursor:pointer;color:var(--ink)}#regLeg i,.rgb i{width:9px;height:9px;border-radius:50%;display:inline-block}
+#regLeg{display:flex;flex-wrap:wrap;gap:3px 8px;margin:2px 0 6px 22px}#regLeg button,.rgb{display:inline-flex;align-items:center;gap:4px;min-height:0;padding:1px 6px;border:1px solid var(--line);border-radius:10px;background:none;font-size:calc(11.5px*var(--fz));cursor:pointer;color:var(--ink)}#regLeg i,.rgb i{width:9px;height:9px;border-radius:50%;display:inline-block}
 .rgt{width:100%;border-collapse:collapse;margin:6px 0}.rgt th{text-align:left;vertical-align:top;width:34%;padding:4px 6px 4px 0;color:var(--mute);font-weight:700}.rgt td{padding:4px 0;border-bottom:1px solid var(--line)}
 /* trilhas guiadas */
 .trailp{position:absolute;left:12px;top:12px;z-index:7;width:min(390px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;padding:10px 14px 12px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--verde);box-shadow:0 8px 24px #0003;font-size:calc(14px*var(--fz));line-height:1.45}
@@ -163,10 +163,10 @@ svg text{font-family:"Petrobras Sans","PT Sans",Arial,sans-serif}
 .yrtrack input[type=range]{width:100%;margin:0;display:block}
 .eraband{position:absolute;left:9px;right:9px;bottom:0;height:calc(36px*var(--fz))}
 .eraband .eseg{position:absolute;top:0;height:calc(17px*var(--fz));overflow:hidden;border-right:1px solid var(--bg);display:flex;align-items:center}
-.eraband .eseg i{font-style:normal;font-size:calc(12px*var(--fz));line-height:1;padding-left:5px;color:var(--ink);white-space:nowrap;font-weight:700}
+.eraband .eseg i{font-style:normal;font-size:calc(11px*var(--fz));line-height:1;padding-left:5px;color:var(--ink);white-space:nowrap;font-weight:700}
 .eraband .st{position:absolute;top:calc(17px*var(--fz));height:4px;border-left:1px solid var(--mute);opacity:.45;pointer-events:none}.eraband .st.cst{top:0;height:calc(21px*var(--fz));border-left:2px solid var(--azul);opacity:.9}
 .eraband .tk{position:absolute;top:0;height:calc(21px*var(--fz));border-left:1px solid var(--mute)}
-.eraband .tk i{position:absolute;top:calc(21px*var(--fz));left:-2px;line-height:1.2;font-style:normal;font-size:calc(12px*var(--fz));color:var(--mute);white-space:nowrap}
+.eraband .tk i{position:absolute;top:calc(21px*var(--fz));left:-2px;line-height:1.2;font-style:normal;font-size:calc(10.5px*var(--fz));color:var(--mute);white-space:nowrap}
 /* leitura do gráfico com altura fixa */
 #readout{height:calc(3 * 1.35em);min-height:0;line-height:1.35;overflow:hidden;flex:none}
 #readout .rl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:1.35em}
@@ -1371,8 +1371,8 @@ function chartDraw(){const s=ch.node();const W=s.clientWidth,H=s.clientHeight;if
   REGL.forEach(([a0,b0,k,t])=>{const a=Math.max(FROM,a0),b=Math.min(TO+0.99,b0+1);if(b<=FROM||a>=TO+0.99)return;const x0=x(a),x1=x(b),w=x1-x0,R0=REG[k]||{c:"#999"};
    const r=g.append("rect").attr("x",x0).attr("y",yb).attr("width",Math.max(0,w-1)).attr("height",RB).attr("fill",R0.c).attr("opacity",.85).style("cursor","pointer").attr("data-rg",k);r.append("title").text(`${a0}–${b0>=2026?"hoje":b0} · ${t}`);
    r.on("click",e=>{e.stopPropagation();select({k:"rg",d:k});});
-   const lab=RS[k]||"";if(w>lab.length*6.7*F+6)g.append("text").attr("x",(x0+x1)/2).attr("y",yb+RB/2+fs*0.32).attr("text-anchor","middle").attr("font-size",fs).attr("fill","#fff").attr("font-weight",700).attr("pointer-events","none").text(lab);});
-  g.append("text").attr("x",x(FROM)-4).attr("y",yb+RB/2+fs*0.32).attr("text-anchor","end").attr("font-size",fs).attr("fill",C("--mute")).text("Regime");}
+   const lab=RS[k]||"";if(w>lab.length*5.6*F+6)g.append("text").attr("x",(x0+x1)/2).attr("y",yb+RB/2+fs*0.32).attr("text-anchor","middle").attr("font-size",fs*0.82).attr("fill","#fff").attr("font-weight",700).attr("pointer-events","none").text(lab);});
+  g.append("text").attr("x",x(FROM)-4).attr("y",yb+RB/2+fs*0.32).attr("text-anchor","end").attr("font-size",fs*0.8).attr("fill",C("--mute")).text("Regime");}
  if(state.comp){const t=compTraj(state.comp);const cz=C("--azul");
   t.seg.forEach(([a,b])=>{const x0=x(Math.max(FROM,a)),x1=x(Math.min(TO,b+1));if(x1<=x0)return;g.append("rect").attr("x",x0).attr("y",m.t).attr("width",x1-x0).attr("height",H-m.t-m.b).attr("fill",cz).attr("opacity",.09);
    g.append("rect").attr("x",x0).attr("y",m.t).attr("width",x1-x0).attr("height",3).attr("fill",cz);});

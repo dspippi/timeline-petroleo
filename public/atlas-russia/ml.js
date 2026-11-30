@@ -364,9 +364,14 @@ function trPts(h){const o=[];if(!h)return o;
   (h.s||[]).forEach(n=>{const r=(C.SEA||[]).find(x=>x.n===n);if(!r)return;const walk=a=>{if(!Array.isArray(a))return;if(typeof a[0]==="number"&&a.length>=2)o.push([a[0],a[1]]);else a.forEach(walk);};walk(r.L);});
   (h.m||[]).forEach(z=>o.push([z[0],z[1]]));
   return o.filter(q=>isFinite(q[0])&&isFinite(q[1]));}
-// globo limpo: sem véu branco nem atmosfera ao redor
-function shade(){const el=$("#mlshade");if(el)el.hidden=true;}
-function noSky(){try{map.setSky({"atmosphere-blend":0,"sky-horizon-blend":0,"horizon-fog-blend":0,"fog-ground-blend":0,"sky-color":"rgba(0,0,0,0)","horizon-color":"rgba(0,0,0,0)","fog-color":"rgba(0,0,0,0)"});}catch(_){}}
+// sombra do globo
+function shade(){
+  let el=$("#mlshade");if(!el){el=document.createElement("div");el.id="mlshade";el.style.cssText="position:absolute;pointer-events:none;border-radius:50%;z-index:3";$("#mapbox").appendChild(el);}
+  const on=E.on&&E.globe&&map;el.hidden=!on;if(!on)return;
+  const c=map.getCenter(),p0=map.project(c),p1=map.project([c.lng,c.lat>0?c.lat-30:c.lat+30]),R=Math.hypot(p1.x-p0.x,p1.y-p0.y)/Math.sin(Math.PI/6)*(window.ML_SHK||1),r=map.getContainer().getBoundingClientRect(),m=$("#mapbox").getBoundingClientRect();
+  el.style.left=(p0.x+r.left-m.left-R)+"px";el.style.top=(p0.y+r.top-m.top-R)+"px";el.style.width=el.style.height=2*R+"px";
+  el.style.background=`radial-gradient(circle ${1.44*R}px at 38% 32%,rgba(255,255,255,.32) 0px,rgba(255,255,255,0) ${.792*R}px,rgba(0,0,0,.10) ${1.224*R}px,rgba(0,0,0,.28) ${1.44*R}px)`;
+}
 
 
 /* ---------- movimento nos dutos e rotas: barris, chamas e navios ---------- */
@@ -559,8 +564,8 @@ E.start=async function(){
       CL=fc(C.COUNTRIES.map(d=>feat({type:"Point",coordinates:d[1]},{n:d[0],s:d[2]||1})));map.getSource("clab").setData(CL);
       map.getSource("ctrlab").setData(feat({type:"Point",coordinates:[126,65]},{n:"Rússia"}));
       map.getSource("seal").setData(fc(SEAN.map(d=>feat({type:"Point",coordinates:[d[1],d[2]]},{n:d[0],t:d[3]}))));
-      wire();map.on("render",shade);map.keyboard.disable();midDrag();noSky();map.on("style.load",noSky);
-      if(store.get("atlasProj")==="ortho"){E.globe=true;try{map.setProjection({type:"globe"});}catch(_){}noSky();}
+      wire();map.on("render",shade);map.keyboard.disable();midDrag();
+      if(store.get("atlasProj")==="ortho"){E.globe=true;try{map.setProjection({type:"globe"});}catch(_){}}
       {const sv=store.get("atlasMLBase");if(["flat","relief","night"].includes(sv))baseMode=sv;const ra=+store.get("atlasMLRel");if(ra>=0&&ra<=100&&store.get("atlasMLRel")!=null)relAmt=ra/100;osmOn=store.get("atlasMLOsm")==="1";
        const bs=$("#mlBaseSel"),rr=$("#mlRelAmt"),oo=$("#mlOsm");bs.value=baseMode;relRow();rr.value=Math.round(relAmt*100);$("#mlRelV").textContent=Math.round(relAmt*100)+"%";oo.checked=osmOn;
        bs.addEventListener("change",()=>setBase(bs.value));
@@ -579,7 +584,7 @@ E.fly=function(b){map.fitBounds(b,{padding:14,duration:1200,essential:false});};
 /* ---------- controles: mesma resposta do modo Atual (zoom ×1,6 em 220 ms) ---------- */
 const ease=t=>1-Math.pow(1-t,3),STEP=Math.log2(1.6);
 const zb=d=>map.easeTo({zoom:map.getZoom()+d,duration:220,easing:ease});
-function setProj(v){E.globe=v==="ortho";store.set("atlasProj",v);try{map.setProjection({type:E.globe?"globe":"mercator"});}catch(_){}if(!E.globe)map.easeTo({pitch:0,bearing:0,duration:400});noSky();ui(true);}
+function setProj(v){E.globe=v==="ortho";store.set("atlasProj",v);try{map.setProjection({type:E.globe?"globe":"mercator"});}catch(_){}if(!E.globe)map.easeTo({pitch:0,bearing:0,duration:400});ui(true);}
 document.addEventListener("click",e=>{
   if(!E.on)return;const b=e.target.closest("#zReset,#zWorld");if(!b)return;
   e.stopImmediatePropagation();
