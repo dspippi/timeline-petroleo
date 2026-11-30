@@ -373,3 +373,17 @@ window.FOTOS={
 "u": "https://commons.wikimedia.org/wiki/File:Vladimir_Putin_and_Xi_Jinping_(2019-06-05)_02.jpg"
 }
 };
+
+// Tema "Destino da produção russa": reaproveita fotos livres já usadas nos capítulos (mesmo autor e licença).
+(function(F){if(!F)return;[
+ ["Quanto fica e quanto sai","c7:Pico e queda"],
+ ["Druzhba: o petróleo dos aliados","c6:Druzhba"],
+ ["Gás: o cliente preso ao tubo","c8:O gás como arma"],
+ ["Alemanha: a dependência construída","c9:Nord Stream: sem passar pela Ucrânia"],
+ ["Para o leste: ESPO e Kozmino","c9:O ESPO e a China"],
+ ["GNL: gás sem duto","c8:A recuperação"],
+ ["Dependência de mão dupla","c6:Gás por tubos"],
+ ["2022: o petróleo troca de cliente","c10:O petróleo muda de rota"],
+ ["O gás que sobrou para o oeste","c10:Fim do trânsito pela Ucrânia"],
+ ["Quem tem o poder agora","c9:Ártico e Power of Siberia"]
+].forEach(function(p){if(F[p[1]])F["destino:"+p[0]]=F[p[1]];});})(window.FOTOS);
