@@ -17,9 +17,32 @@
   for(var k in SEL)setSel(k,SEL[k]);
   var p=document.querySelector('#prod button[data-p="a"]');if(p)p.click();
   setSel("chartMode","off");
+  setFimp(true);
   mark(true);
  }
  function mark(on){var b=$('#views button[data-v="simples"]');if(b)b.classList.toggle("on",on);}
+
+ // ---------- filtro de importância dos campos ----------
+ // Campos com imp 2 (média) ou 3 (baixa) em data.js somem do MAPA quando o filtro está ligado.
+ // A produção deles continua somada em todos os gráficos e totais (o filtro só mexe no desenho).
+ var KFI="atlasCamposPrinc",fimp=null;
+ function setFimp(on){if(!fimp)return;fimp.checked=on;try{localStorage.setItem(KFI,on?"1":"0");}catch(e){}
+  var f=$("#lFld");if(f)f.dispatchEvent(new Event("change",{bubbles:true}));}
+ (function(){
+  var fld=$("#lFld"),row=fld&&fld.closest("label");if(!row)return;
+  var lab=document.createElement("label");lab.className="opt";
+  lab.title="Esconde do mapa os campos de importância média e baixa. A produção deles continua nos gráficos e totais.";
+  lab.innerHTML='<input type="checkbox" id="lFimp"> <span>Só campos principais <span class="small mut">· os demais seguem somados na produção</span></span>';
+  row.insertAdjacentElement("afterend",lab);fimp=lab.querySelector("input");
+  var v=null;try{v=localStorage.getItem(KFI);}catch(e){}
+  fimp.checked=v!=="0";// ligado por padrão
+  fimp.addEventListener("change",function(){setFimp(fimp.checked);});
+  function hook(){var C=window.__mlCtx;if(!C||!C.fieldVisible)return false;if(C.__fimp)return true;var orig=C.fieldVisible;
+   C.fieldVisible=function(d,Y){if(fimp.checked&&d.imp>=2){var s=C.getSel&&C.getSel();if(!(s&&s.k==="f"&&s.d===d))return false;}return orig(d,Y);};
+   C.__fimp=1;return true;}
+  if(!hook()){var n=0,t=setInterval(function(){if(hook()){clearInterval(t);var C=window.__mlCtx;if(C.setYear&&C.getYear)C.setYear(C.getYear());}else if(++n>100)clearInterval(t);},100);}
+ })();
+
  var views=$("#views");if(!views)return;
  var btn=document.createElement("button");btn.type="button";btn.dataset.v="simples";btn.textContent="Simples";
  btn.title="Só dutos, bacias, rotas marítimas e campos";
