@@ -6,7 +6,7 @@ var FONTES={
  NK13:{n:"Народное хозяйство в 1913 году (Petrogrado, 1914), p. 337–338",d:"Produção anual do Império em milhões de puds, convertida em toneladas."},
  NKS:{n:"Narodnoe khozyaistvo SSSR (anuários estatísticos da URSS)",d:"Produção de petróleo e gás da URSS e da RSFSR."},
  SOV:{n:"Anuários estatísticos soviéticos (fonte exata não registrada)",d:"Valores compatíveis com os anuários; falta registrar edição e página."},
- RS:{n:"Rosstat / Ministério da Energia da Rússia (fonte exata não registrada)",d:"Valores no padrão russo (gás medido a 20 °C). Pela decisão de 30/11/2026, o gás passa à base do Energy Institute."},
+ RS:{n:"Rosstat / Ministério da Energia da Rússia (fonte exata não registrada)",d:"Valores no padrão russo (gás medido a 20 °C). Desde 30/11/2026 petróleo e gás usam o Energy Institute; Rosstat não é mais usado nas séries nacionais."},
  EI:{n:"Energy Institute, Statistical Review of World Energy 2026",d:"Planilha oficial. Produção, comércio (abas Oil trade movements e Gas - Trade movements) e preços (Brent emendado: EUA até 1944, Arabian Light 1945–1983, Brent desde 1984)."},
  OWID:{n:"Energy Institute via Our World in Data (antes de 1965, The Shift Data Portal)",d:"Usado no gráfico Mundo; vem em TWh e é convertido para Mtep."},
  FMI:{n:"FMI, série “Natural gas, EU” (via FRED)",d:"Preço de importação na fronteira alemã, 1992–2015."},
@@ -25,10 +25,10 @@ var FONTES={
 };
 /* série → [[desde, até, código da fonte, tipo], ...] */
 var SERIES_SRC={
- OIL:[[1960,1991,"SOV","conf"],[1992,2025,"RS","conf"]],
- OILT:[[1895,1913,"NK13","of"],[1914,1991,"SOV","conf"]],
- GAS:[[1960,1991,"SOV","conf"],[1992,2025,"RS","conf"]],
- GAST:[[1960,1991,"NKS","of"]],
+ OIL:[[1960,1984,"SOV","conf"],[1985,2025,"EI","of"]],
+ OILT:[[1895,1913,"NK13","of"],[1914,1964,"SOV","conf"],[1965,1991,"EI","of"]],
+ GAS:[[1960,1984,"SOV","conf"],[1985,2025,"EI","of"]],
+ GAST:[[1960,1969,"NKS","of"],[1970,1991,"EI","of"]],
  PRICE:[[1900,2024,"EI","of"],[2025,2025,"EI","conf"]],
  FX:[[1993,2025,"OECD","of"]],
  GASEU:[[1992,2015,"FMI","of"],[2016,2025,"EI","of"]],
