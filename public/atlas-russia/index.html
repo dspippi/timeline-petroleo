@@ -356,7 +356,7 @@ body.chart-float .chead{flex-wrap:wrap;row-gap:2px}body.chart-float .chartbar{fl
 #mapPanel .lnote{display:flex;flex-wrap:wrap;gap:2px 10px;margin:0 0 2px 24px;font-size:.92em}
 #mapPanel details{margin-top:8px;border-top:1px solid var(--line);padding-top:4px}#mapPanel summary{cursor:pointer;font-weight:700;color:var(--mute);font-size:.95em;padding:3px 0}
 #mapPanel #lineLeg{position:static;width:auto;padding:0;border:0;background:none;font-size:.95em}
-#projSeg button{min-width:0;padding:0 9px}
+#projSeg button,#frameSeg button{min-width:0;padding:0 9px}#proj{min-height:30px}
 .tl .cred{display:block;margin-top:2px}
 .by{flex:1;justify-content:flex-end}#q{width:min(340px,32vw)}
 .qhelp{min-width:32px;font-size:calc(15px*var(--fz))}
@@ -390,7 +390,6 @@ body.chart-float .chead{flex-wrap:wrap;row-gap:2px}body.chart-float .chartbar{fl
  #ana{display:none;flex:1 1 100%;gap:6px}#ana.open{display:flex}
  #ana label{min-height:34px}
  .row2 .zoom{margin-left:auto;gap:4px}
- .row2 .zoom #zIn,.row2 .zoom #zOut{display:none}
  .row2 .zoom button{min-width:0;min-height:36px;padding:2px 8px;font-size:calc(12.5px*var(--fz))}
  #evTxt{font-size:calc(12px*var(--fz));max-height:3.2em;overflow:hidden}
  .mapbox{height:max(320px,56vh)!important}
@@ -444,7 +443,7 @@ body.chart-float .chead{flex-wrap:wrap;row-gap:2px}body.chart-float .chartbar{fl
   <li><b>Câmbio:</b> média anual de rublos por dólar, OECD (via FRED), em rublos novos.</li>
   <li><b>Retratos dos governantes:</b> de Lenin a Putin, imagens escolhidas pelo autor do atlas; de Ivan III a Nicolau II e Kerensky, pinturas, gravuras e fotos em domínio público do Wikimedia Commons (o link de cada uma aparece ao passar o mouse no retrato).</li>
   <li><b>Mapas:</b> Natural Earth (fronteiras e nomes atuais, de 1992 em diante) e historical-basemaps, de André Ourednik (fronteiras e nomes do mundo inteiro em 17 retratos: 1500, 1530, 1600, 1650, 1700, 1715, 1783, 1800, 1815, 1880, 1900, 1914, 1920, 1930, 1938, 1945 e 1960). As linhas históricas foram encaixadas nas fronteiras modernas quando coincidem; de 1948 a 1991 vale o retrato de 1960, com os nomes atualizados ano a ano (independências e mudanças de nome). Em Mapa, “O que significa cada linha” explica cada tipo de traço. Entre os retratos da base, o contorno de cada conquista ou perda é aproximado com regiões atuais, e alguns erros da base foram corrigidos pelas datas dos tratados.</li>
-  <li><b>Campos, dutos e empresas:</b> relatórios das empresas e imprensa especializada. A produção de cada campo é uma estimativa aproximada (≈), interpolada entre anos de referência.</li>
+  <li><b>Campos, dutos e empresas:</b> relatórios das empresas e imprensa especializada. A produção de cada campo é uma estimativa aproximada (≈), interpolada entre anos de referência. Os campos da Gazprom de 2022 a 2025 seguem a queda e a retomada da produção do grupo (relatórios anuais da Gazprom), para que a soma dos campos não passe do total do país.</li>
   <li><b>Comércio exterior:</b> os totais vêm da fonte mais confiável de cada época: anuários <i>Vneshnyaya torgovlya SSSR</i> (1955–1991) e Energy Institute, Statistical Review 2026 (petróleo desde 1993, gás desde 2000). A divisão por país depois de 2022, quando a Rússia suspendeu suas estatísticas, vem das alfândegas dos importadores (China GACC, Índia, Turquia TÜİK) e do rastreamento de navios (Kpler, CREA). O gás por país vem dos relatórios da Gazprom e dos fluxos físicos da ENTSOG; o GNL, de Kpler e GIIGNL. A divisão por país antes de 1992 é aproximada (≈), com base nos anuários e nas estatísticas dos parceiros. A diferença entre o total e os países listados aparece como “outros”. Petróleo inclui bruto e derivados. A fonte de cada ano aparece no quadro e no gráfico de comércio.</li>
   <li><b>Preço do gás:</b> Europa, série “Natural gas, EU” do FMI (via FRED): preço de importação na fronteira alemã de 1992 a 2015 e TTF desde 2016. TTF (desde 2016) e JKM (Platts, GNL à vista no Nordeste Asiático, desde 2009): Energy Institute, Statistical Review 2026. O EI deixou de publicar o preço médio de importação da Alemanha, por isso a parte de 1992 a 2015 vem do FMI. Henry Hub, dos EUA, não entra porque o gás russo nunca foi vendido nesse mercado.</li>
   </ul>
@@ -483,12 +482,11 @@ body.chart-float .chead{flex-wrap:wrap;row-gap:2px}body.chart-float .chartbar{fl
   <label><input type="checkbox" value="G"> 🔥 Gás</label>
   <label><input type="checkbox" value="M"> 📈 Preços e mercado</label>
  </div>
-<div class="zoom" role="toolbar" aria-label="Controles do mapa"><button id="zIn" aria-label="Aproximar" title="Aproximar (tecla +)">+</button><button id="zOut" aria-label="Afastar" title="Afastar (tecla −)">−</button><button id="zReset" title="Voltar à Rússia (tecla R)">Rússia</button><button id="zWorld" title="Mundo inteiro (tecla M)">Mundo</button><span class="seg" id="projSeg" role="group" aria-label="Projeção"><button data-pj="mercator">Mercator</button><button data-pj="ortho">Globo</button></span><button id="zLeg" aria-expanded="false" aria-controls="mapPanel" title="Camadas, visões e legenda do mapa">Mapa ▾</button><button id="zChart" hidden title="Mostrar o gráfico">Gráfico</button></div>
+<div class="zoom" role="toolbar" aria-label="Controles do mapa"><button id="zLeg" aria-expanded="false" aria-controls="mapPanel" title="Camadas, visões e legenda do mapa">Mapa ▾</button><button id="zChart" hidden title="Mostrar o gráfico">Gráfico</button></div>
  </div>
  <div id="compChip" class="cchip" hidden></div>
  <div id="evTxt" class="small"></div>
  <div id="ctlHidden" hidden aria-hidden="true">
-  <select id="proj"><option value="mercator" selected>Mercator</option><option value="ortho">Globo 3D</option></select>
   <select id="comp"><option value="">Nenhuma</option></select>
   <select id="chartMode"><option value="below" selected>Abaixo do mapa</option><option value="float">Flutuante</option><option value="off">Oculto</option></select>
   <input type="checkbox" id="pEra" aria-label="Mostrar o painel de eras" checked><input type="checkbox" id="pRuler" aria-label="Mostrar a régua de regimes" checked><input type="checkbox" id="pComp" aria-label="Mostrar a composição por empresa" checked>
@@ -508,7 +506,8 @@ body.chart-float .chead{flex-wrap:wrap;row-gap:2px}body.chart-float .chartbar{fl
   <div class="panel" id="mapPanel" hidden>
    <h3 aria-level="2"><span>Mapa</span><button type="button" class="pmin" data-close-map aria-label="Fechar">–</button></h3>
    <div class="mtop"><div class="mrow"><span class="gl">Visão</span><div class="seg" id="views" role="group" aria-label="Visões prontas"><button data-v="geral" title="Tudo o que importa ligado">Geral</button><button data-v="oil" title="Só petróleo: campos, oleodutos e bacias">Petróleo</button><button data-v="gas" title="Só gás: campos, gasodutos e bacias">Gás</button><button data-v="geo" title="Fronteiras, expansão, comércio e dutos; sem campos nem bacias">Geopolítica</button><button data-v="limpo" title="Só o território e os vizinhos">Limpo</button></div></div>
-   <div class="mrow"><span class="gl">Produto</span><div class="seg" id="prod" role="group" aria-label="Petróleo, gás ou ambos"><button data-p="o"><span class="dot" style="background:var(--oil)"></span> Petróleo</button><button data-p="g"><span class="dot" style="background:var(--gas)"></span> Gás</button><button data-p="a">Ambos</button></div></div></div>
+   <div class="mrow"><span class="gl">Produto</span><div class="seg" id="prod" role="group" aria-label="Petróleo, gás ou ambos"><button data-p="o"><span class="dot" style="background:var(--oil)"></span> Petróleo</button><button data-p="g"><span class="dot" style="background:var(--gas)"></span> Gás</button><button data-p="a">Ambos</button></div></div>
+    <div class="mrow"><span class="gl">Projeção</span><select id="proj" aria-label="Tipo de projeção do mapa"><option value="mercator" selected>Mercator (plana)</option><option value="ortho">Globo 3D</option></select><span class="gl" style="margin-left:14px">Enquadrar</span><div class="seg" id="frameSeg" role="group" aria-label="Enquadramento"><button id="zReset" type="button" title="Voltar à Rússia (tecla R)">Rússia</button><button id="zWorld" type="button" title="Mundo inteiro (tecla M)">Mundo</button></div><span class="small mut" style="margin-left:14px">Globo: botão do meio do mouse inclina e gira · zoom pela roda ou pinça</span></div></div>
    <div class="mcols"><div>
    <h4>Petróleo e gás</h4>
    <label class="opt"><input type="checkbox" id="lFld" checked><span class="dot" style="background:var(--oil)"></span><span class="dot" style="background:var(--gas);margin-left:-4px"></span> Campos <span class="small mut">· vazado: não desenvolvido</span></label>

@@ -9,7 +9,7 @@
  function lsSet(v){try{localStorage.setItem(KEY,v);}catch(e){}}
  var root=null,prevFocus=null;
  var TXT_D=[["Estudar","Dez capítulos e seis temas, em ordem. O mapa vai ao ano e ao lugar certos e mostra só o que importa."],
-  ["Explorar","O atlas inteiro. Ligue camadas no botão Mapa e veja cada ano com campos, dutos, bacias e fronteiras."],
+  ["Explorar","O atlas abre limpo, só com países, bacias, dutos e rotas marítimas. No botão Mapa você liga o resto, troca a projeção (plana ou globo) e vê cada ano com campos e fronteiras."],
   ["Linha do tempo","No alto: de Moscóvia à Rússia de hoje, com eras, anos e marcos. As setas ← e → pulam de marco em marco."],
   ["Gráfico","Botão Gráfico, no mapa: produção (petróleo em kbpd, gás em Mm³/d), preços, bacias, comércio e empresas."],
   ["Janelas","Os painéis se arrastam pela barra de cima e se redimensionam pelo canto. Duplo clique no título restaura."],

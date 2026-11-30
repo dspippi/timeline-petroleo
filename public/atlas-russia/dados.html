@@ -106,9 +106,9 @@ TABS.push({id:"nac",t:"Séries nacionais",y0:1895,y1:2025,showSup:true,
   {id:"fx",label:"Câmbio",unit:"rublos/US$",src:y=>srcAt("FX",y),get:y=>FX[y]!=null?{v:FX[y],a:true,raw:FX[y]+" rublos/US$"}:null}
  ]});
 function fieldTab(id,t,kind,unit){TABS.push({id,t,y0:1871,y1:2025,
- d:`Produção de cada campo como o atlas mostra no mapa e nas fichas (${unit}). Todos são estimativas (≈) interpoladas entre anos de referência, de relatórios das empresas, Rosstat e literatura; os marcados com ≈ no cabeçalho são estimativas mais grosseiras. Campos fora da Rússia atual levam “fora”. As colunas cinza comparam a soma dos campos com o total do país.`,
+ d:`Produção de cada campo como o atlas mostra no mapa e nas fichas (${unit}). Todos são estimativas (≈) interpoladas entre anos de referência, de relatórios das empresas, Rosstat e literatura; os marcados com ≈ no cabeçalho são estimativas mais grosseiras. Campos fora da Rússia atual levam “fora”. As colunas cinza comparam a soma dos campos com o total do país. Os campos da Gazprom de 2022 a 2025 foram ajustados à produção anual do grupo (código GZA, veja a aba Fontes).`,
  cols:()=>{const F=FIELDS.filter(f=>f.t===kind&&FPROD[f.n]).sort((a,b)=>FPROD[a.n][0][0]-FPROD[b.n][0][0]);
-  const cs=F.map(f=>{const A=anchors(FPROD[f.n]);return {id:f.n,label:f.n+(FORA.test(f.b)?" (fora)":""),unit:(f.e?"≈ ":"")+unit,head:f.b,get:y=>{const v=arrAt(FPROD[f.n],y);return v>0?{v,a:A.has(y),raw:fmt(v)+" "+unit}:null;},src:()=>({k:"REL",t:"est"}),fora:FORA.test(f.b)};});
+  const cs=F.map(f=>{const A=anchors(FPROD[f.n]);return {id:f.n,label:f.n+(FORA.test(f.b)?" (fora)":""),unit:(f.e?"≈ ":"")+unit,head:f.b,get:y=>{const v=arrAt(FPROD[f.n],y);return v>0?{v,a:A.has(y),raw:fmt(v)+" "+unit}:null;},src:y=>(typeof FADJ_GZ!=="undefined"&&FADJ_GZ.has(f.n)&&y>=2022&&y<=2025)?{k:"GZA",t:"est"}:{k:"REL",t:"est"},fora:FORA.test(f.b)};});
   const k=kind==="oil"?KO:KG,N=kind==="oil"?OIL:GAS,T=kind==="oil"?OILT:GAST;
   const sumR=y=>cs.filter(c=>!c.fora).reduce((s,c)=>s+((c.get(y)||{}).v||0),0),sumA=y=>cs.reduce((s,c)=>s+((c.get(y)||{}).v||0),0);
   const nat=y=>{const r=interp(N,y);return r?r.v*k:null;},tot=y=>{const r=interp(T,y);return r?r.v*k:null;};
