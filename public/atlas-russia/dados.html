@@ -92,7 +92,7 @@ const dictCol=(id,label,unit,T,k,src,opt={})=>({id,label,unit,src:y=>srcAt(src,y
 /* ---------- abas ---------- */
 const TABS=[];
 TABS.push({id:"nac",t:"Séries nacionais",y0:1895,y1:2025,showSup:true,
- d:"Totais usados nos gráficos de linha (modo Rússia) e no comércio. Petróleo guardado em Mt/ano e mostrado em kbpd (× 20,08); gás guardado em bcm/ano e mostrado em Mm³/d (× 1000/365). Gás nacional na base do Energy Institute desde 1985 (Rússia) e 1970 (URSS), por decisão de 30/11/2026; fica cerca de 8% abaixo do Rosstat.",
+ d:"Totais usados nos gráficos de linha (modo Rússia) e no comércio. Petróleo guardado em Mt/ano e mostrado em kbpd (× 20,08); gás guardado em bcm/ano e mostrado em Mm³/d (× 1000/365). Petróleo e gás nacionais na base do Energy Institute desde 1985 (Rússia) e 1965–1970 (URSS), por decisão de 30/11/2026. O gás fica cerca de 8% abaixo do Rosstat; o petróleo, cerca de 3% acima, porque o Energy Institute inclui o LGN. Na URSS de 1985 a 1991 soma-se a Ucrânia, que o Energy Institute não separa no petróleo.",
  cols:()=>[
   dictCol("oil","Petróleo, Rússia","kbpd",OIL,KO,"OIL",{raw:"Mt/ano"}),
   dictCol("oilt","Petróleo, Império/URSS","kbpd",OILT,KO,"OILT",{raw:"Mt/ano"}),
