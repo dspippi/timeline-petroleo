@@ -178,3 +178,6 @@ body.mh #trade{right:92px!important}
  body.chart-float #chartSec.cf-alca{cursor:move}
  body.chart-float #chartSec.arrastando{opacity:.94;user-select:none;cursor:grabbing}
 }
+
+/* foco visível nos botões do mapa */
+.maplibregl-ctrl-group button:focus-visible{outline:2px solid #C9A227!important;outline-offset:-2px}

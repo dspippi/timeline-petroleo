@@ -491,9 +491,9 @@ body.chart-float .chead{flex-wrap:wrap;row-gap:2px}body.chart-float .chartbar{fl
   <select id="proj"><option value="mercator" selected>Mercator</option><option value="ortho">Globo 3D</option></select>
   <select id="comp"><option value="">Nenhuma</option></select>
   <select id="chartMode"><option value="below" selected>Abaixo do mapa</option><option value="float">Flutuante</option><option value="off">Oculto</option></select>
-  <input type="checkbox" id="pEra" checked><input type="checkbox" id="pRuler" checked><input type="checkbox" id="pComp" checked>
+  <input type="checkbox" id="pEra" aria-label="Mostrar o painel de eras" checked><input type="checkbox" id="pRuler" aria-label="Mostrar a régua de regimes" checked><input type="checkbox" id="pComp" aria-label="Mostrar a composição por empresa" checked>
   <button id="fzMinus">A−</button><button id="fzPlus">A+</button>
-  <input type="checkbox" id="lOil" checked><input type="checkbox" id="lGas" checked><input type="checkbox" id="lPo" checked><input type="checkbox" id="lPg" checked>
+  <input type="checkbox" id="lOil" aria-label="Camada de petróleo" checked><input type="checkbox" id="lGas" aria-label="Camada de gás" checked><input type="checkbox" id="lPo" aria-label="Dutos de petróleo" checked><input type="checkbox" id="lPg" aria-label="Dutos de gás" checked>
  </div>
 </div>
 
@@ -532,11 +532,11 @@ body.chart-float .chead{flex-wrap:wrap;row-gap:2px}body.chart-float .chartbar{fl
    <h4>Geologia</h4>
    <label class="opt"><input type="checkbox" id="lBas" checked> Bacias (províncias do USGS)</label>
    <span class="small lnote" id="basLeg"></span>
-   <div class="opt" style="display:flex;align-items:center;gap:6px;padding-left:24px;min-height:25px"><label title="Opacidade do preenchimento das bacias" style="display:flex;align-items:center;gap:6px;flex:1">Cor <input type="range" id="bOp" min="10" max="70" step="5" value="30" style="flex:1;height:18px;accent-color:var(--verde)"><span id="bOpV" class="small mut" style="width:2.6em">30%</span></label><label style="display:flex;align-items:center;gap:4px;cursor:pointer"><input type="checkbox" id="bLine" style="width:16px;height:16px;margin:0;accent-color:var(--verde)"> Contorno</label></div>
+   <div class="opt" style="display:flex;align-items:center;gap:6px;padding-left:24px;min-height:25px"><label title="Opacidade do preenchimento das bacias" style="display:flex;align-items:center;gap:6px;flex:1">Cor <input type="range" id="bOp" aria-label="Opacidade das bacias" min="10" max="70" step="5" value="30" style="flex:1;height:18px;accent-color:var(--verde)"><span id="bOpV" class="small mut" style="width:2.6em">30%</span></label><label style="display:flex;align-items:center;gap:4px;cursor:pointer"><input type="checkbox" id="bLine" style="width:16px;height:16px;margin:0;accent-color:var(--verde)"> Contorno</label></div>
    <label class="opt" title="Coluna sobre cada bacia com altura proporcional à produção média aproximada no ano: petróleo embaixo (preto), gás em cima (amarelo, em óleo equivalente)"><input type="checkbox" id="lBcol" checked> Colunas de produção por bacia</label>
    <div id="mlBase" hidden><h4>Base do mapa</h4>
    <label class="opt sel"><span>Fundo</span><select id="mlBaseSel" aria-label="Fundo do mapa"><option value="flat" selected>Plano</option><option value="relief">Relevo</option><option value="night">Noturno</option></select></label>
-   <div class="opt" id="mlRelRow" style="display:flex;align-items:center;gap:6px;padding-left:24px;min-height:25px"><label title="Intensidade do sombreado do relevo" style="display:flex;align-items:center;gap:6px;flex:1">Relevo <input type="range" id="mlRelAmt" min="0" max="100" value="45" style="flex:1"><span class="small mut" id="mlRelV">45%</span></label></div>
+   <div class="opt" id="mlRelRow" style="display:flex;align-items:center;gap:6px;padding-left:24px;min-height:25px"><label title="Intensidade do sombreado do relevo" style="display:flex;align-items:center;gap:6px;flex:1">Relevo <input type="range" id="mlRelAmt" aria-label="Intensidade do relevo" min="0" max="100" value="45" style="flex:1"><span class="small mut" id="mlRelV">45%</span></label></div>
    <label class="opt" title="No zoom alto, usa a costa e as fronteiras do OpenStreetMap (só nos anos com fronteiras iguais às de hoje)"><input type="checkbox" id="mlOsm"> Costa e fronteiras em alto detalhe (OSM)</label>
    <span class="small lnote mut" id="mlBaseNote"></span></div>
    </div><div>

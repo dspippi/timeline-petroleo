@@ -264,7 +264,7 @@
   var tu=ult&&TRAILS.find(function(t){return t.id===ult;});
   var feitos=CAPITULOS.filter(function(c){return (P[c.id]||{}).ok;}).length;
   panel.innerHTML='<div class="mch"><h3>Estudar</h3><span class="small">'+feitos+" de "+CAPITULOS.length+" capítulos concluídos</span></div>"+
-   '<p class="mcl">Cada capítulo tem de 3 a 5 passos: o mapa vai ao ano e ao lugar certos e mostra só o que importa.</p>'+
+   '<p class="mcl">Cada capítulo tem de 5 a 7 passos: o mapa vai ao ano e ao lugar certos e mostra só o que importa.</p>'+
    (tu?'<button type="button" class="mcont" data-cap="'+tu.id+'" data-go="'+Math.min(P[ult].i,tu.s.length-1)+'">Continuar: <b>'+esc(rotulo(tu))+" · "+esc(tu.t)+"</b> <small>passo "+(Math.min(P[ult].i,tu.s.length-1)+1)+" de "+tu.s.length+"</small></button>":"")+
    '<h4>A história, em ordem</h4><div class="mcg">'+CAPITULOS.map(item).join("")+"</div>"+
    '<h4>Temas que atravessam as eras</h4><div class="mcg">'+TRAILS.filter(function(t){return !t.cap;}).map(item).join("")+"</div>"+
