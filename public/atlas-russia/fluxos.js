@@ -297,14 +297,37 @@ let svg,gl,gn,gt,gf;
 function attach(){const fig=$("#fig");if(!fig)return;fig.appendChild(box);svg=box.querySelector("#skSvg");
  svg.innerHTML='<g id="skL"></g><g id="skN"></g><g id="skT"></g>';gl=svg.querySelector("#skL");gn=svg.querySelector("#skN");gt=svg.querySelector("#skT");}
 let ON=false,DOM=true,SEA=true,RESUMIDO=true,FUEL="o",YR=2025,FIXED=false,cur=null,anim=null,TARGET=null,MODEL=null,SIZE={w:0,h:0};
-const ROUTE_FOCUS={dr:"Druzhba",bl:"Báltico",bk:"Novorossiysk",ar:"Varandey",rl:"ESPO",fe:"Sakhalin",ua:"Urengoy",ye:"Yamal–Europa",n1:"Nord Stream",bs:"Blue Stream",ts:"TurkStream",ps:"Power of Siberia",ca:"Bukhara",ls:"Sakhalin",ly:"Yamal LNG"};
+const ROUTE_FOCUS={
+ // Petróleo (o)
+ dr:{kind:"p",name:"Druzhba",fuel:"o"},
+ bl:{kind:"p",name:"Baltic Pipeline System (BPS-1 e BPS-2)",fuel:"o"},
+ bk:{kind:"s",name:"Novorossiysk → Europa, pelo Bósforo (petróleo)",fuel:"o"},
+ fe:{kind:"p",name:"ESPO (Eastern Siberia–Pacific Ocean)",fuel:"o"},
+ ar:{kind:"f",name:"Prirazlomnoye",fuel:"o"},
+ rl:{kind:"ll",ll:[58,52],kz:2.0},
+ // Gás (g)
+ ua:{kind:"p",name:"Urengoy–Pomary–Uzhhorod",fuel:"g"},
+ ye:{kind:"p",name:"Yamal–Europe",fuel:"g"},
+ nl:{kind:"p",name:"Northern Lights (Siyanie Severa)",fuel:"g"},
+ n1:{kind:"p",name:"Nord Stream 1",fuel:"g"},
+ bs:{kind:"p",name:"Blue Stream",fuel:"g"},
+ ts:{kind:"p",name:"TurkStream",fuel:"g"},
+ ps:{kind:"p",name:"Power of Siberia",fuel:"g"},
+ ca:{kind:"p",name:"Bukhara–Urals",fuel:"g"},
+ ls:{kind:"g",name:"Sakhalin-2 (Prigorodnoye)",fuel:"g"},
+ ly:{kind:"g",name:"Yamal LNG (Sabetta)",fuel:"g"}
+};
 function focusNode(n){
  if(!n||!window.__atlasFocus)return;
  if(n.id==="b:Outras"||n.id==="b:Outras bacias"||n.id==="r:out"||n.id==="d:out"||n.id==="d:oth"||n.id.startsWith("d:g"))return;
  if(n.col===0)window.__atlasFocus({kind:"b",basin:n.lab});
  else if(n.col===1){
   if(n.id==="r:int")window.__atlasFocus({kind:"c",country:"Rússia"});
-  else window.__atlasFocus({kind:"p",route:ROUTE_FOCUS[n.id.slice(2)]||n.lab});
+  else{
+   const spec=ROUTE_FOCUS[n.id.slice(2)];
+   if(spec)window.__atlasFocus(spec);
+   else window.__atlasFocus({kind:"p",route:n.lab,fuel:FUEL});
+  }
  }else if(n.col===2){
   window.__atlasFocus({kind:"c",country:n.id.startsWith("d:Rússia")?"Rússia":n.lab});
  }
