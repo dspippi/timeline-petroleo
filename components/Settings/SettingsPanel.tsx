@@ -29,8 +29,8 @@ function Slider({
   return (
     <label className="flex flex-col gap-1.5">
       <div className="flex items-center justify-between">
-        <span className="text-[11px] font-medium text-content-secondary">{label}</span>
-        <span className="text-[11px] font-mono text-content-tertiary">
+        <span className="text-xs font-medium text-content-secondary">{label}</span>
+        <span className="text-xs font-mono text-content-tertiary">
           {value}{unit}
         </span>
       </div>
@@ -80,7 +80,7 @@ export function SettingsPanel({ open, onClose, anchorRef }: Props) {
         </span>
         <button
           onClick={() => updateSettings(DEFAULT_SETTINGS)}
-          className="text-[10px] text-brand hover:text-brand-hover transition-colors"
+          className="text-[11px] text-brand hover:text-brand-hover transition-colors"
         >
           Restaurar padrões
         </button>
@@ -113,7 +113,7 @@ export function SettingsPanel({ open, onClose, anchorRef }: Props) {
           onChange={(e) => updateSettings({ showEventLabels: e.target.checked })}
           className="w-3.5 h-3.5 rounded accent-brand"
         />
-        <span className="text-[11px] font-medium text-content-secondary">
+        <span className="text-xs font-medium text-content-secondary">
           Mostrar rótulos dos eventos
         </span>
       </label>

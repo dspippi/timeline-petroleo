@@ -21,7 +21,7 @@ export default function HomePage() {
           <h1 className="text-base md:text-lg font-bold text-content-primary tracking-tight leading-none dark:drop-shadow-text-glow">
             Timeline do Petróleo
           </h1>
-          <p className="text-[10px] text-content-tertiary mt-0.5 tracking-wide uppercase">
+          <p className="text-[11px] text-content-tertiary mt-0.5 tracking-wide uppercase">
             Geopolítica energética
           </p>
         </div>

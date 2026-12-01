@@ -50,7 +50,7 @@ export default function SourcesPage() {
           <h1 className="text-base md:text-lg font-bold text-content-primary tracking-tight leading-none dark:drop-shadow-text-glow">
             Fontes & Referências
           </h1>
-          <p className="text-[10px] text-content-tertiary mt-0.5 tracking-wide uppercase">
+          <p className="text-[11px] text-content-tertiary mt-0.5 tracking-wide uppercase">
             Timeline do Petróleo
           </p>
         </div>
@@ -79,7 +79,7 @@ export default function SourcesPage() {
                 className="p-5 bg-surface rounded-xl border border-line shadow-sm hover:shadow-md transition-shadow"
               >
                 <div className="flex justify-between items-start mb-2">
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-surface-alt text-gray-600 dark:text-[#b0bdcc] uppercase tracking-wider">
+                  <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-surface-alt text-gray-600 dark:text-[#b0bdcc] uppercase tracking-wider">
                     {source.type}
                   </span>
                   <span className="text-xs font-medium text-gray-500 dark:text-[#6a7a8c]">

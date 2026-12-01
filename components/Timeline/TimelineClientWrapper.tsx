@@ -19,7 +19,7 @@ import { useSettings, useDarkMode } from "@/context/SettingsContext";
 import { DEFAULT_PX_PER_DAY } from "@/lib/timelineScale";
 import { FilterDropdown } from "@/components/Filters/FilterDropdown";
 import { Timeline } from "@/components/Timeline/Timeline";
-import { MobileEventList } from "@/components/Timeline/MobileEventList";
+import { MobileViews } from "@/components/Timeline/MobileViews";
 import { LABEL_WIDTH } from "@/components/Timeline/TimelineRows";
 import { OilPriceChart } from "@/components/OilChart/OilPriceChart";
 import { EventCard } from "@/components/EventCard/EventCard";
@@ -313,7 +313,7 @@ export function TimelineClientWrapper({ serializedEvents }: Props) {
         <div className="w-px h-4 bg-surface-alt mx-1 hidden md:block" />
 
         <div className="hidden md:flex items-center gap-1">
-          <span className="text-[10px] text-content-tertiary uppercase tracking-wider font-medium mr-1">Zoom</span>
+          <span className="text-[11px] text-content-tertiary uppercase tracking-wider font-medium mr-1">Zoom</span>
           <button
             onClick={zoomOut}
             disabled={pxPerDay <= MIN_PX_PER_DAY}
@@ -324,7 +324,7 @@ export function TimelineClientWrapper({ serializedEvents }: Props) {
           </button>
           <button
             onClick={zoomReset}
-            className="px-2 h-6 text-[10px] font-mono text-content-secondary hover:bg-surface-hover rounded transition-colors min-w-[42px] text-center"
+            className="px-2 h-6 text-[11px] font-mono text-content-secondary hover:bg-surface-hover rounded transition-colors min-w-[42px] text-center"
             title="Resetar zoom"
           >
             {zoomPercent}%
@@ -339,21 +339,21 @@ export function TimelineClientWrapper({ serializedEvents }: Props) {
           </button>
           <button
             onClick={zoomFit}
-            className="px-2 h-6 text-[10px] text-content-secondary hover:bg-surface-hover rounded transition-colors"
+            className="px-2 h-6 text-[11px] text-content-secondary hover:bg-surface-hover rounded transition-colors"
             title="Ajustar toda a timeline à tela"
           >
             Fit
           </button>
         </div>
 
-        <span className="text-[9px] text-content-muted hidden xl:block">Ctrl+Scroll para zoom · Arraste para navegar</span>
+        <span className="text-[10px] text-content-muted hidden xl:block">Ctrl+Scroll para zoom · Arraste para navegar</span>
 
         <div className="w-px h-4 bg-surface-alt mx-1 hidden md:block" />
 
         {/* Overview mode toggle */}
         <button
           onClick={() => setOverviewMode((v) => !v)}
-          className={`hidden md:flex items-center gap-1.5 px-2 h-6 rounded text-[10px] font-medium transition-colors ${
+          className={`hidden md:flex items-center gap-1.5 px-2 h-6 rounded text-[11px] font-medium transition-colors ${
             overviewMode
               ? "bg-brand-bg text-brand dark:shadow-brand-glow"
               : "text-content-secondary hover:bg-surface-hover"
@@ -460,7 +460,7 @@ export function TimelineClientWrapper({ serializedEvents }: Props) {
       )}
 
       <div className="md:hidden flex flex-1 min-h-0 min-w-0 w-full overflow-hidden">
-        <MobileEventList events={filteredEvents} onEventClick={setSelectedEvent} />
+        <MobileViews events={filteredEvents} prices={prices} onEventClick={setSelectedEvent} />
       </div>
 
       <EventCard event={selectedEvent} onClose={() => setSelectedEvent(null)} />

@@ -230,7 +230,7 @@ export const OilPriceChart = memo(function OilPriceChart({
                   }}
                 />
                 <span
-                  className="absolute text-[9px] font-medium whitespace-nowrap"
+                  className="absolute text-[10px] font-medium whitespace-nowrap"
                   style={{ bottom: 6, left: 6, color: darkMode ? "rgba(136,150,168,0.38)" : "rgba(0,0,0,0.18)" }}
                 >
                   sem dados disponíveis
@@ -346,7 +346,7 @@ export const OilPriceChart = memo(function OilPriceChart({
                 className="absolute"
                 style={{
                   right: 6, top: priceToY(price, yDomain) - 5,
-                  fontSize: 9, fontFamily: "monospace",
+                  fontSize: 10, fontFamily: "monospace",
                   color: darkMode ? "#8896a8" : "#9ca3af", lineHeight: 1, userSelect: "none",
                 }}
               >
@@ -367,7 +367,7 @@ export const OilPriceChart = memo(function OilPriceChart({
           ),
           background: darkMode ? "rgba(7,16,24,0.94)" : "rgba(15,15,15,0.88)",
           color: "white",
-          fontSize: 10,
+          fontSize: 11,
           fontWeight: 500,
           padding: "3px 7px",
           borderRadius: 4,
@@ -383,7 +383,7 @@ export const OilPriceChart = memo(function OilPriceChart({
           <span style={{ color: activeShockData.effect === "up" ? "#dc2626" : "#2563eb", marginLeft: 4 }}>
             {activeShockData.effect === "up" ? "▲" : "▼"}
           </span>
-          <div style={{ color: darkMode ? "#b7ff00" : "#d97706", fontSize: 9, marginTop: 2, fontWeight: 600 }}>
+          <div style={{ color: darkMode ? "#b7ff00" : "#d97706", fontSize: 10, marginTop: 2, fontWeight: 600 }}>
             ${activeShockData.price.toFixed(2)}/bbl
           </div>
         </div>

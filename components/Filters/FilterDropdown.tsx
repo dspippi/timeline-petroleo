@@ -48,7 +48,7 @@ export const FilterDropdown = memo(function FilterDropdown({
       >
         <span className="font-medium">{label}</span>
         {count > 0 && (
-          <span className="bg-amber-500 dark:bg-[#b7ff00] text-white dark:text-[#061018] text-[9px] rounded-full w-4 h-4 flex items-center justify-center font-bold leading-none shrink-0">
+          <span className="bg-amber-500 dark:bg-[#b7ff00] text-white dark:text-[#061018] text-[10px] rounded-full w-4 h-4 flex items-center justify-center font-bold leading-none shrink-0">
             {count}
           </span>
         )}
@@ -68,7 +68,7 @@ export const FilterDropdown = memo(function FilterDropdown({
           {count > 0 && (
             <button
               onClick={() => { onClear(); setOpen(false); }}
-              className="w-full text-left px-3 py-1.5 text-[10px] text-brand hover:bg-amber-50 dark:hover:bg-[rgba(183,255,0,0.08)] border-b border-gray-100 dark:border-[#1d2a36] font-medium"
+              className="w-full text-left px-3 py-1.5 text-[11px] text-brand hover:bg-amber-50 dark:hover:bg-[rgba(183,255,0,0.08)] border-b border-gray-100 dark:border-[#1d2a36] font-medium"
             >
               Limpar seleção
             </button>

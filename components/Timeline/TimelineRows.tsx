@@ -115,7 +115,7 @@ export function TimelineRows({ events, scale, onEventClick, onTypeFilter }: Prop
                 className="sm:sticky left-0 z-10 bg-app px-2 py-1 flex items-center"
                 style={{ width: LABEL_WIDTH }}
               >
-                <span className="text-[9px] font-bold text-content-tertiary uppercase tracking-[0.08em] leading-tight break-words">
+                <span className="text-[10px] font-bold text-content-tertiary uppercase tracking-[0.08em] leading-tight break-words">
                   {row.region}
                 </span>
               </div>

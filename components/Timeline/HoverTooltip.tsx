@@ -55,7 +55,7 @@ export function HoverTooltip({ event, x, y, onMouseEnter, onMouseLeave, onTypeCl
           {/* Type badge + date */}
           <div className="flex items-center justify-between mb-2">
             <button
-              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider hover:opacity-75 transition-opacity"
+              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider hover:opacity-75 transition-opacity"
               style={{ backgroundColor: color + "1a", color }}
               onClick={(e) => { e.stopPropagation(); onTypeClick(event.type); }}
             >
@@ -78,7 +78,7 @@ export function HoverTooltip({ event, x, y, onMouseEnter, onMouseLeave, onTypeCl
           {/* Description */}
           {event.description && (
             <div
-              className="text-[11px] leading-relaxed"
+              className="text-xs leading-relaxed"
               style={{
                 color: darkMode ? "#a8b4c2" : "#6b7280",
                 display: "-webkit-box",
@@ -93,13 +93,13 @@ export function HoverTooltip({ event, x, y, onMouseEnter, onMouseLeave, onTypeCl
 
           {/* Country / company footer */}
           <div className="flex items-center gap-2 mt-2.5 pt-2 border-t" style={{ borderColor: color + "22" }}>
-            <span className="text-[10px] font-semibold" style={{ color: color }}>
+            <span className="text-[11px] font-semibold" style={{ color: color }}>
               {event.country}
             </span>
             {event.company && (
               <>
                 <span className="text-content-muted">·</span>
-                <span className="text-[10px] text-content-tertiary">{event.company}</span>
+                <span className="text-[11px] text-content-tertiary">{event.company}</span>
               </>
             )}
           </div>

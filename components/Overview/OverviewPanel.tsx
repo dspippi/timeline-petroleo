@@ -158,7 +158,7 @@ export function OverviewPanel({ events, onEventClick }: Props) {
               className="absolute top-0 flex flex-col items-center pointer-events-none"
               style={{ left: x, transform: "translateX(-50%)" }}
             >
-              <span className="font-mono text-[9px] font-medium text-content-tertiary whitespace-nowrap">
+              <span className="font-mono text-[10px] font-medium text-content-tertiary whitespace-nowrap">
                 {year}
               </span>
               <div className="mt-0.5 h-1.5 w-px bg-line-strong" />
@@ -225,7 +225,7 @@ export function OverviewPanel({ events, onEventClick }: Props) {
                       className="absolute -translate-x-1/2 rounded-full whitespace-nowrap overflow-hidden text-ellipsis font-medium leading-none opacity-80 group-hover:opacity-100 transition-opacity"
                       style={{
                         top: chipY,
-                        fontSize: 8.5,
+                        fontSize: 10,
                         padding: "2.5px 5px",
                         height: CHIP_H,
                         display: "flex",
@@ -273,7 +273,7 @@ export function OverviewPanel({ events, onEventClick }: Props) {
                 className="rounded-full shrink-0"
                 style={{ width: 7, height: 7, backgroundColor: color, opacity: 0.8 }}
               />
-              <span className="text-[9px] text-content-tertiary font-medium">
+              <span className="text-[10px] text-content-tertiary font-medium">
                 {getLabel(type)}
               </span>
             </div>
@@ -296,7 +296,7 @@ export function OverviewPanel({ events, onEventClick }: Props) {
               className="rounded-full shrink-0"
               style={{ width: 6, height: 6, backgroundColor: getColor(tooltip.event.type) }}
             />
-            <span className="text-[9px] font-semibold" style={{ color: getColor(tooltip.event.type) }}>
+            <span className="text-[10px] font-semibold" style={{ color: getColor(tooltip.event.type) }}>
               {getLabel(tooltip.event.type)}
             </span>
           </div>

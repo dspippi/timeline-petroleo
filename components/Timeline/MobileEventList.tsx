@@ -30,7 +30,7 @@ export function MobileEventList({ events, onEventClick }: Props) {
   return (
     <div className="flex-1 overflow-y-auto bg-app px-3 pb-6 pt-3">
       <div className="mb-3 rounded-2xl border border-line bg-surface px-4 py-3 shadow-panel">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-content-tertiary">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-content-tertiary">
           Modo celular
         </p>
         <h1 className="mt-1 text-base font-bold text-content-primary">
@@ -78,7 +78,7 @@ export function MobileEventList({ events, onEventClick }: Props) {
 
                 <div className="mb-2 flex flex-wrap items-center gap-1.5">
                   <span
-                    className="rounded-full px-2 py-0.5 text-[10px] font-semibold"
+                    className="rounded-full px-2 py-0.5 text-[11px] font-semibold"
                     style={{
                       backgroundColor: `${color}18`,
                       border: `1px solid ${color}44`,
@@ -87,7 +87,7 @@ export function MobileEventList({ events, onEventClick }: Props) {
                   >
                     {getLabel(event.type)}
                   </span>
-                  <span className="rounded-full border border-line px-2 py-0.5 text-[10px] text-content-tertiary">
+                  <span className="rounded-full border border-line px-2 py-0.5 text-[11px] text-content-tertiary">
                     {event.region}
                   </span>
                 </div>
@@ -100,7 +100,7 @@ export function MobileEventList({ events, onEventClick }: Props) {
                   {event.title}
                 </h2>
 
-                <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-content-tertiary">
+                <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-content-tertiary">
                   <span className="font-mono">{formatEventDate(event.start_date, event.end_date)}</span>
                   <span className="h-3 w-px bg-line-strong" />
                   <span className={brasil ? "font-semibold text-brand-hover" : ""}>
