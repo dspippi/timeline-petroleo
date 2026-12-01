@@ -56,7 +56,8 @@ body.mh .pdock #play{margin:0;height:calc(24px*var(--fz));min-height:0;padding:0
 body.mh .pdock #play:hover{background:var(--dk-btn-h);border-color:var(--verde);color:var(--verde)}
 body.mh .pdock #play[aria-pressed="true"]{background:color-mix(in srgb,var(--verde) 14%,var(--dk-btn));color:var(--verde);border:1px solid var(--verde);box-shadow:none}
 body.mh .pdock #trBtn{display:none!important}
-body.mh .pdock .mcnav{display:flex;align-items:center;border:1px solid var(--dk-bdr);border-radius:12px;overflow:hidden;max-width:340px;background:transparent}
+body.mh .pdock .mcnav{display:none!important}
+body.mh.estudar.trailon .pdock #play{display:none!important}
 body.mh .pdock .mcnav[hidden]{display:none}
 body.mh .pdock .mcnav button{border:0;border-radius:0;height:calc(24px*var(--fz));min-height:0;background:transparent;color:var(--dk-ink);font-size:calc(11.5px*var(--fz));font-weight:600;padding:0 9px}
 body.mh .pdock .mcnav button:hover:not(:disabled){background:var(--dk-btn-h)}

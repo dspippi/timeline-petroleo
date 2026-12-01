@@ -420,16 +420,76 @@ window.FOTOS={
  }
 };
 
-// Tema "Destino da produção russa": reaproveita fotos livres já usadas nos capítulos (mesmo autor e licença).
-(function(F){if(!F)return;[
- ["Quanto fica e quanto sai","c7:Pico e queda"],
- ["Druzhba: o petróleo dos aliados","c6:Druzhba"],
- ["Gás: o cliente preso ao tubo","c8:O gás como arma"],
- ["Alemanha: a dependência construída","c9:Nord Stream: sem passar pela Ucrânia"],
- ["Para o leste: ESPO e Kozmino","c9:O ESPO e a China"],
- ["GNL: gás sem duto","c8:A recuperação"],
- ["Dependência de mão dupla","c6:Gás por tubos"],
- ["2022: o petróleo troca de cliente","c10:O petróleo muda de rota"],
- ["O gás que sobrou para o oeste","c10:Fim do trânsito pela Ucrânia"],
- ["Quem tem o poder agora","c9:Ártico e Power of Siberia"]
-].forEach(function(p){if(F[p[1]])F["destino:"+p[0]]=F[p[1]];});})(window.FOTOS);
+// Temas transversais do modo Estudar: reaproveita fotos livres já usadas nos capítulos (mesmo autor e licença).
+(function(F){if(!F)return;
+ var map={
+  "destino":[
+   ["Quanto fica e quanto sai","c7:Pico e queda"],
+   ["Druzhba: o petróleo dos aliados","c6:Druzhba"],
+   ["Gás: o cliente preso ao tubo","c8:O gás como arma"],
+   ["Alemanha: a dependência construída","c9:Nord Stream: sem passar pela Ucrânia"],
+   ["Para o leste: ESPO e Kozmino","c9:O ESPO e a China"],
+   ["GNL: gás sem duto","c8:A recuperação"],
+   ["Dependência de mão dupla","c6:Gás por tubos"],
+   ["2022: o petróleo troca de cliente","c10:O petróleo muda de rota"],
+   ["O gás que sobrou para o oeste","c10:Fim do trânsito pela Ucrânia"],
+   ["Quem tem o poder agora","c9:Ártico e Power of Siberia"]
+  ],
+  "gas-europa":[
+   ["O primeiro gasoduto","c5:Começa o gás encanado"],
+   ["A rede cresce: Ucrânia e Ásia Central","c2:Ásia Central"],
+   ["Gás por tubos: a Europa Ocidental entra","c6:Gás por tubos"],
+   ["Os gigantes do norte da Sibéria","c6:O gás da Sibéria chega à Europa"],
+   ["Fim da URSS: os países de trânsito","c7:Fim da URSS e a Gazprom"],
+   ["O gás como arma: os cortes de 2006 e 2009","c8:O gás como arma"],
+   ["Contornar a Ucrânia pelo mar","c9:Nord Stream: sem passar pela Ucrânia"],
+   ["Duas frentes: Europa e Ásia","c9:Ártico e Power of Siberia"],
+   ["Ruptura: guerra e sabotagem","c10:Nord Stream destruído"],
+   ["Fim do trânsito e virada para o leste","c10:Fim do trânsito pela Ucrânia"]
+  ],
+  "empresas":[
+   ["Baku: o primeiro capitalismo do petróleo","c3:Os Nobel e a rota do Volga"],
+   ["Nacionalização: o petróleo vira plano","c4:Nacionalização"],
+   ["As associações de produção da Sibéria","c6:A maior bacia do país"],
+   ["Decreto 1403: nascem as petroleiras","c7:Nascem as petroleiras"],
+   ["Ações por empréstimos: os oligarcas","c7:Ações por empréstimos"],
+   ["O caso Yukos e a ascensão da Rosneft","c8:O caso Yukos"],
+   ["O Estado retoma o controle","c8:A regra do Kremlin"],
+   ["Rosneft, a campeã nacional","c5:O Volga-Urais assume"],
+   ["Sanções e o Ártico","c8:A recuperação"]
+  ],
+  "china":[
+   ["Nerchinsk: a primeira fronteira","c1:A primeira fronteira com a China"],
+   ["A China enfraquecida perde o Amur","c2:Amur e Vladivostok"],
+   ["De rivais a aliados","c5:Reparações e Comecon"],
+   ["Ussuri: a ruptura vira conflito","c6:Petrodólares"],
+   ["Fronteira resolvida, o petróleo vira o elo","c9:O ESPO e a China"],
+   ["O gás espera a Crimeia","c9:Crimeia e sanções"],
+   ["O gás atravessa o Amur","c9:Ártico e Power of Siberia"],
+   ["Depois de 2022, o petróleo vira para a Ásia","c10:O petróleo muda de rota"],
+   ["Power of Siberia 2: o gás da Europa vai para o leste?","c10:A aposta na China"]
+  ],
+  "opep":[
+   ["Nasce a OPEP","c9:OPEP+"],
+   ["O embargo e os petrodólares","c5:O mundo se enche de óleo barato"],
+   ["Riad abre as torneiras","c6:O preço desaba"],
+   ["Promessas que não se cumprem","c7:O calote"],
+   ["O shale muda o jogo","c2:Enquanto isso, na Pensilvânia"],
+   ["Nasce a OPEP+","c9:OPEP+"],
+   ["Guerra de preços e o maior corte","c8:A regra do Kremlin"],
+   ["Sócia sob sanções","c10:O petróleo muda de rota"]
+  ],
+  "marcha":[
+   ["Baku, o primeiro centro","c3:Metade do petróleo do mundo"],
+   ["O norte do Cáucaso","c3:1905 e o Cáucaso Norte"],
+   ["O Segundo Baku","c4:O Segundo Baku"],
+   ["A Sibéria Ocidental","c6:A maior bacia do país"],
+   ["Pico e queda","c7:Pico e queda"],
+   ["A nova fronteira no leste","c9:O ESPO e a China"],
+   ["O Ártico","c8:A recuperação"]
+  ]
+ };
+ Object.keys(map).forEach(function(tid){
+  map[tid].forEach(function(p){if(F[p[1]])F[tid+":"+p[0]]=F[p[1]];});
+ });
+})(window.FOTOS);

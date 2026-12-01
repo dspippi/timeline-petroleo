@@ -127,6 +127,15 @@ function icons(){
   const pillOpts={stretchX:[[16,32]],stretchY:[[16,28]],content:[12,8,36,36]};
   setImg("pill-red",pill(night()?"#e03131":"#c81e1e","#ffffff"),pillOpts);
   setImg("pill-light",pill(night()?"#182233":"#ffffff",night()?"#ff6b5e":"#d52b1e"),pillOpts);
+  setImg("boom-star",canvas(32,32,x=>{
+    const cx=16,cy=16,spikes=10;
+    x.beginPath();
+    for(let i=0;i<spikes*2;i++){const r=i%2?6.2:14,a=i*Math.PI/spikes-Math.PI/2;x[i?"lineTo":"moveTo"](cx+Math.cos(a)*r,cy+Math.sin(a)*r);}
+    x.closePath();
+    const gr=x.createRadialGradient(cx,cy,1,cx,cy,14);
+    gr.addColorStop(0,"#fff9c4");gr.addColorStop(0.45,"#ff9800");gr.addColorStop(1,"#d50000");
+    x.fillStyle=gr;x.fill();x.lineWidth=1.2;x.strokeStyle="#fff3e0";x.stroke();
+  }));
 }
 
 /* ---------- camadas ---------- */
@@ -142,7 +151,7 @@ function restyle(){
 const SZ=()=>13.2*Math.sqrt(C.FZ());
 function addLayers(){
   const lay=(extra)=>({"text-font":FONT,"text-optional":true,...extra});
-  ["grat","seamask","ctry","ctryl","hcoast","ru","crimea","emp","empl","hbase","bas","basl","sea","pipes","hubs","lng","fields","cities","clab","ctrlab","seal","ru-l","h-lab","flow","hinner","rel","exp","tv","trp","fxp","fxl","fxc","pdr","ptl"].forEach(n=>map.addSource(n,{type:"geojson",data:EMPTY}));
+  ["grat","seamask","ctry","ctryl","hcoast","ru","crimea","emp","empl","hbase","bas","basl","sea","pipes","hubs","lng","fields","cities","clab","ctrlab","seal","ru-l","h-lab","flow","hinner","rel","exp","tv","trp","fxp","fxl","fxc","pdr","ptl","boom"].forEach(n=>map.addSource(n,{type:"geojson",data:EMPTY}));
   A({id:"grat",type:"line",source:"grat",paint:{"line-width":.6}},{"line-color":()=>col("--line")});
   map.addSource("dem",{type:"raster-dem",tiles:["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],encoding:"terrarium",tileSize:256,maxzoom:10,attribution:"Relevo: Mapzen / NASA SRTM"});
   A({id:"ctry-f",type:"fill",source:"ctry",paint:{}},{"fill-color":()=>col("--land")});
@@ -234,7 +243,7 @@ function addLayers(){
   A({id:"lng-t",type:"symbol",source:"lng",layout:lay({"text-field":["get","nm"],"text-font":FBOLD,"text-size":10.5,"text-anchor":"left","text-offset":[1,0]}),paint:{"text-halo-width":1.5,"text-opacity":["coalesce",["get","op"],1]}},{"text-color":()=>col("--ink"),"text-halo-color":()=>col("--sea")});
   A({id:"c-tv",type:"symbol",source:"tv",layout:lay({"text-field":["get","txt"],"text-size":10.5,"text-allow-overlap":true,"text-ignore-placement":true,"text-offset":["case",["==",["get","tz"],1.5],["literal",[0,1.7]],["==",["get","tz"],1.25],["literal",[0,1.45]],["literal",[0,1.15]]]}),paint:{"text-halo-width":1.5}},{"text-color":()=>col("--mute"),"text-halo-color":()=>col("--sea")});
   // etiqueta de duto / rota destacada em pílula branca sobre os demais rótulos
-  A({id:"pipe-tp",type:"symbol",source:"ptl",layout:{"icon-image":"pill-light","icon-text-fit":"both","icon-text-fit-padding":[2,6,2,6],"icon-allow-overlap":true,"text-field":["get","nm"],"text-font":FBOLD,"text-size":12.5,"text-anchor":"bottom","text-offset":[0,-.65],"text-allow-overlap":true,"text-optional":false}},{"text-color":()=>col("--ink")});
+  A({id:"pipe-tp",type:"symbol",source:"ptl",layout:{"icon-image":"pill-light","icon-text-fit":"both","icon-text-fit-padding":[2,6,2,6],"icon-allow-overlap":true,"text-field":["get","nm"],"text-font":FBOLD,"text-size":12.5,"text-anchor":["coalesce",["get","anc"],"bottom"],"text-offset":["coalesce",["get","off"],["literal",[0,-.65]]],"text-allow-overlap":true,"text-optional":false}},{"text-color":()=>col("--ink")});
   const K_=["get","k"],PIN_K=["in",K_,["literal",["m","pin"]]];
   A({id:"trp-glow",type:"circle",source:"trp",filter:PIN_K,paint:{"circle-radius":19,"circle-color":"#d52b1e","circle-opacity":.28,"circle-blur":.65}});
   A({id:"trp-ring",type:"circle",source:"trp",filter:PIN_K,paint:{"circle-radius":14,"circle-color":"rgba(213,43,30,0)","circle-stroke-color":"#d52b1e","circle-stroke-width":2.6,"circle-stroke-opacity":.85}});
@@ -247,6 +256,13 @@ function addLayers(){
   A({id:"fx-pl",type:"line",source:"fxp",paint:{"line-color":["get","c"],"line-width":["get","w"],"line-opacity":["get","op"]}});
   A({id:"fx-l",type:"line",source:"fxl",layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":["get","c"],"line-width":["get","w"],"line-opacity":["get","op"]}});
   A({id:"fx-c",type:"circle",source:"fxc",paint:{"circle-radius":["get","r"],"circle-color":["get","c"],"circle-opacity":["get","fo"],"circle-stroke-color":["get","c"],"circle-stroke-width":["get","w"],"circle-stroke-opacity":["get","op"]}});
+  // animação de explosão submarina (Nord Stream)
+  A({id:"boom-wave2",type:"circle",source:"boom",paint:{"circle-radius":28,"circle-color":"rgba(255,85,0,0)","circle-stroke-color":"#ff5500","circle-stroke-width":2.6,"circle-stroke-opacity":.5}});
+  A({id:"boom-wave1",type:"circle",source:"boom",paint:{"circle-radius":18,"circle-color":"rgba(255,190,11,0)","circle-stroke-color":"#ffbe0b","circle-stroke-width":2.8,"circle-stroke-opacity":.8}});
+  A({id:"boom-glow",type:"circle",source:"boom",paint:{"circle-radius":22,"circle-color":"#ff3b00","circle-opacity":.52,"circle-blur":.78}});
+  A({id:"boom-core",type:"circle",source:"boom",paint:{"circle-radius":7,"circle-color":"#fff3a1","circle-opacity":.95,"circle-blur":.25}});
+  A({id:"boom-ic",type:"symbol",source:"boom",layout:{"icon-image":"boom-star","icon-size":.95,"icon-allow-overlap":true,"icon-ignore-placement":true}});
+  A({id:"boom-t",type:"symbol",source:"boom",filter:["!=",["get","t"],""],layout:{"icon-image":"pill-red","icon-text-fit":"both","icon-text-fit-padding":[3,8,3,8],"icon-allow-overlap":true,"icon-ignore-placement":true,"text-field":["get","t"],"text-font":FBOLD,"text-size":12.5,"text-anchor":"bottom","text-offset":[0,-1.55],"text-allow-overlap":true,"text-ignore-placement":true},paint:{"text-color":"#ffffff"}});
   pickL=[["exp-i","x"],["fld-c","f"],["lng-i","g"],["hub-i","h"],["pipe-on","p"],["pipe-plan","p"],["pipe-dead","p"],["sea-l","s"],["bas-f","b"]];
 }
 const KIND={x:()=>C.EXP,f:()=>C.FIELDS,g:()=>C.LNG,h:()=>C.HUBS,p:()=>C.PIPES,s:()=>C.SEA,b:()=>C.BASINS};
@@ -348,7 +364,14 @@ function pulse(active){
       sp("hub-pu","circle-radius",12+s*6);sp("hub-pu","circle-opacity",.22+.22*s);
       sp("exp-ring","circle-radius",9+eu*18);sp("exp-ring","circle-stroke-opacity",ro);
       ["pipe-tg3","pipe-g3","sea-tg3","sea-g3"].forEach(id=>sp(id,"line-opacity",.4+.25*s));
-      sp("bas-hi-glow","line-opacity",.3+.25*s);}
+      sp("bas-hi-glow","line-opacity",.3+.25*s);
+      // animação da explosão (duas ondas de choque defasadas + clarão pulsante)
+      const bu1=(now%1350)/1350,bu2=((now+675)%1350)/1350,be1=ease(bu1),be2=ease(bu2),fl=.55+.45*Math.abs(Math.sin(now*.013));
+      sp("boom-wave1","circle-radius",6+be1*34);sp("boom-wave1","circle-stroke-opacity",.95*(1-bu1));sp("boom-wave1","circle-stroke-width",3.4*(1-bu1*.55));
+      sp("boom-wave2","circle-radius",6+be2*44);sp("boom-wave2","circle-stroke-opacity",.82*(1-bu2));sp("boom-wave2","circle-stroke-width",3.0*(1-bu2*.6));
+      sp("boom-glow","circle-radius",14+fl*14);sp("boom-glow","circle-opacity",.36+.34*fl);
+      sp("boom-core","circle-radius",5+fl*4.5);sp("boom-core","circle-opacity",.78+.22*fl);
+      if(map.getLayer("boom-ic"))map.setLayoutProperty("boom-ic","icon-size",.78+.34*fl);}
     pulseRaf=requestAnimationFrame(step);};
   pulseRaf=requestAnimationFrame(step);
 }
@@ -441,9 +464,37 @@ function flowFrame(now){
   map.getSource("flow").setData({type:"FeatureCollection",features:out});
 }
 
-// ponto do meio (por comprimento) do traçado mais longo de um duto
-function midPt(co){let best=co[0],bl=-1;co.forEach(l=>{let t=0;for(let k=1;k<l.length;k++)t+=Math.hypot(l[k][0]-l[k-1][0],l[k][1]-l[k-1][1]);if(t>bl){bl=t;best=l;}});
-  let h=bl/2;for(let k=1;k<best.length;k++){const a=best[k-1],b=best[k],d=Math.hypot(b[0]-a[0],b[1]-a[1]);if(d>=h&&d>0)return [a[0]+(b[0]-a[0])*h/d,a[1]+(b[1]-a[1])*h/d];h-=d;}return best[0];}
+// ponto em fração f (0..1) do traçado mais longo de um duto
+function ptAtFrac(co,frac){let best=co[0],bl=-1;co.forEach(l=>{let t=0;for(let k=1;k<l.length;k++)t+=Math.hypot(l[k][0]-l[k-1][0],l[k][1]-l[k-1][1]);if(t>bl){bl=t;best=l;}});
+  let h=bl*frac;for(let k=1;k<best.length;k++){const a=best[k-1],b=best[k],d=Math.hypot(b[0]-a[0],b[1]-a[1]);if(d>=h&&d>0)return [a[0]+(b[0]-a[0])*h/d,a[1]+(b[1]-a[1])*h/d];h-=d;}return best[0];}
+function midPt(co){return ptAtFrac(co,0.5);}
+// distribui rótulos de dutos/rotas destacados evitando sobreposição (ex.: Nord Stream 1 e 2)
+function placePipeLabels(items){
+  const placed=[],out=[];
+  const OPTS=[["bottom",[0,-.8],0,-16],["top",[0,.8],0,16],["left",[.9,0],48,0],["right",[-.9,0],-48,0]];
+  const FRACS=[0.5,0.34,0.66,0.22,0.78];
+  const hit=(cx,cy,hw,hh)=>placed.some(b=>Math.abs(cx-b.cx)<(hw+b.hw)&&Math.abs(cy-b.cy)<(hh+b.hh));
+  items.forEach(it=>{
+    const hw=Math.max(36,it.nm.length*3.6+14),hh=13;
+    let pick=null;
+    for(let oi=0;oi<OPTS.length&&!pick;oi++){
+      for(let fi=0;fi<FRACS.length&&!pick;fi++){
+        const c=ptAtFrac(it.co,FRACS[fi]);
+        const pr=map?map.project(c):{x:c[0]*8,y:-c[1]*8};
+        const cx=pr.x+OPTS[oi][2],cy=pr.y+OPTS[oi][3];
+        if(!hit(cx,cy,hw,hh))pick={c,anc:OPTS[oi][0],off:OPTS[oi][1],cx,cy,hw,hh};
+      }
+    }
+    if(!pick){
+      const alt=OPTS[placed.length%OPTS.length],c=ptAtFrac(it.co,FRACS[placed.length%FRACS.length]);
+      const pr=map?map.project(c):{x:c[0]*8,y:-c[1]*8};
+      pick={c,anc:alt[0],off:alt[1],cx:pr.x+alt[2],cy:pr.y+alt[3],hw,hh};
+    }
+    placed.push(pick);
+    out.push(feat({type:"Point",coordinates:pick.c},{nm:it.nm,anc:pick.anc,off:pick.off}));
+  });
+  return out;
+}
 /* ---------- dados do ano: usa as mesmas regras do modo Atual ---------- */
 function refresh(){
   if(!map||!E.on||curY==null||!curP||(mode==="h"&&!HD[curP.key]))return;const Y=curY,Yp=Math.min(Y,2026),sel=C.getSel(),sD=sel&&sel.d,pin=C.getPin?C.getPin():null,sq=Math.sqrt(C.FZ());
@@ -461,22 +512,26 @@ function refresh(){
       tp:d.n+(d.st==="und"?" · não desenvolvido":d.st==="dev"?` · previsto ≈${d.y}`:` · produção desde ${d.e?"≈":""}${d.y}`)+(pr&&C.fprodTxt(d,Y)?` · ${Yp}: ${C.fprodTxt(d,Y)}`:"")}));});
   C.PIPES.forEach((d,i)=>{if(!d.L)return;const s=C.pipeStatus(d,Y);if(s==="hide"||!(d.t==="oil"?po:pg)||!(s==="on"?g("lPip",true):pl))return;
     const ac=C.activeBy(d.ops),hl=ac&&C.hlOn(),se=sD===d,fw=C.flowWidth(d,Y),tn=!TR||TR.P.has(d.n)||hl,w0=(s==="dead"?Math.max(fw??0,3.4):(fw??2.2))+(se?2.3:0),w=TR&&tn?Math.max(w0,4.0):w0,t=C.flowText(d,Y),co=C.pL(d).map(unw);
-    const nm=g("lPname",false)&&tn?glyph(d.n.replace(/ \(.*\)$/,"")):"";if((nm&&TR)||(!TR&&se))PT.push(feat({type:"Point",coordinates:midPt(co)},{nm:glyph(d.n.replace(/ \(.*\)$/,""))}));
+    const nm=g("lPname",false)&&tn?glyph(d.n.replace(/ \(.*\)$/,"")):"";if((nm&&TR)||(!TR&&se))PT.push({co,nm:glyph(d.n.replace(/ \(.*\)$/,""))});
     const ft=feat({type:"MultiLineString",coordinates:co},{i,n:d.n,nm:TR?"":nm,s,w,c:d.t==="oil"?oil:gas,op:(s==="on"?.9:s==="plan"?.85:.7)*(ac?1:.12)*(tn?1:.1),sel:se?1:0,hl:hl?1:0,tg:TR&&tn?1:0,
       tp:d.n+(t?` · ${Math.min(Y,2025)}: ${t}`:"")});
     V.push({d,k:"ln",co,col:d.t==="oil"?oil:gas});
     (drawSet.has(d)?PD:Pp).push(ft);});
   const on=g("lSea",true),pb=document.querySelector("#prod button.on"),pv=pb?pb.dataset.p:"a",po2=pv!=="g",pg2=pv!=="o";
   C.SEA.forEach((d,i)=>{if(!d.L||!on||!(d.t==="oil"?po2:pg2)||!(Y>=d.y&&(d.y1==null||Y<=d.y1)))return;const se=sD===d;
-    const tn=!TR||TR.Sr.has(d.n);if((TR&&tn&&TR.Sr.has(d.n))||(!TR&&se))PT.push(feat({type:"Point",coordinates:midPt([unw(d.L)])},{nm:glyph(d.n.replace(/ \(.*\)$/,""))}));S.push(feat({type:"LineString",coordinates:unw(d.L)},{i,n:d.n,w:se?3.8:(TR&&tn?3.4:1.8),op:(se?1:.8)*(tn?1:.1),tg:TR&&tn?1:0,c:d.t==="oil"?oil:gas,sel:se?1:0,tp:d.n+" · clique para detalhes"}));});
+    const tn=!TR||TR.Sr.has(d.n);if((TR&&tn&&TR.Sr.has(d.n))||(!TR&&se))PT.push({co:[unw(d.L)],nm:glyph(d.n.replace(/ \(.*\)$/,""))});S.push(feat({type:"LineString",coordinates:unw(d.L)},{i,n:d.n,w:se?3.8:(TR&&tn?3.4:1.8),op:(se?1:.8)*(tn?1:.1),tg:TR&&tn?1:0,c:d.t==="oil"?oil:gas,sel:se?1:0,tp:d.n+" · clique para detalhes"}));});
   C.LNG.forEach((d,i)=>{if(!d.c||!on||!pg2||!(d.st==="plan"?Y>=2026&&g("lPlan",true):Y>=d.y))return;
     const tn=!TR||TR.Lg.has(d.n);L.push(feat({type:"Point",coordinates:d.c},{i,n:d.n,pl:d.st==="plan"?1:0,nm:names?d.n.replace(/ \(.*\)$/,""):"",op:tn?1:.1,tg:TR&&tn?1:0,sel:sD===d?1:0,tp:d.n+" · "+d.k+(d.y?" · desde "+d.y:" · previsto")}));});
   if(g("lHub",true))C.HUBS.forEach((d,i)=>{if(!d.c||!(d.y<=Y))return;const tn=!TR||TR.Hs.has(d.n);V.push({d,k:"pt",c:d.c,col:d.t==="oil"?oil:d.t==="gas"?gas:col("--verde"),t:d.t});H.push(feat({type:"Point",coordinates:d.c},{i,n:d.n,op:tn?1:.1,tg:TR&&TR.Hs.has(d.n)?1:0,sel:sD===d?1:0,k:d.t==="oil"?"oil":d.t==="gas"?"gas":"ink",tp:d.n+" · "+d.k}));});
   if(g("lBas",true)){const o=(+($("#bOp")||{}).value||30)/100,bl=g("bLine",false);
+    const hasBs=!!(TR&&TR.Bs&&TR.Bs.size>0);
     C.BASINS.forEach((d,i)=>{if(!d.g||!C.basOn(d,Y))return;const s=sD===d,cl=col(C.GRPC[d.grp]);
-      const tn=!TR||TR.Bs.has(d.n);V.push({d,k:"pg",g:d.g,col:cl,grp:d.grp});
-      B.push(feat(d.g,{i,n:d.n,col:cl,op:TR?(tn?Math.max(.55,o):.07):s?Math.min(.9,o+.18):o,lw:s?2.4:bl?1.5:0,tg:TR&&TR.Bs.has(d.n)?1:0,sel:s?1:0,tp:d.n}));
-      if(d.l&&tn)BL.push(feat({type:"Point",coordinates:d.l},{n:d.n,col:cl}));});}
+      const hlB=!!(TR&&TR.Bs.has(d.n));
+      const op=TR?(hlB?Math.max(.56,o):hasBs?.22:Math.max(.34,o*.78)):s?Math.min(.9,o+.18):o;
+      const lw=s?2.4:hlB?1.8:TR?(hasBs?.8:1.25):bl?1.5:0;
+      V.push({d,k:"pg",g:d.g,col:cl,grp:d.grp});
+      B.push(feat(d.g,{i,n:d.n,col:cl,op,lw,tg:hlB?1:0,sel:s?1:0,tp:d.n}));
+      if(d.l&&(!TR||hlB||!hasBs))BL.push(feat({type:"Point",coordinates:d.l},{n:d.n,col:cl}));});}
   const cm=($("#lCity")||{}).value||"off";
   if(cm!=="off")C.CITIES.forEach(d=>{if(!(d.f<=Y&&(cm==="all"||d.t===1)))return;let n=d.n;for(const [y,nm] of d.h)if(y<=Y)n=nm;else break;if(d.h.length&&Y<d.h[0][0])n=d.h[0][0]===d.f?d.h[0][1]:n;
     CT.push(feat({type:"Point",coordinates:d.c},{n,t:d.t}));});
@@ -488,12 +543,13 @@ function refresh(){
   else{LABS=CL.features;map.getSource("clab").setData(decor(CL,LC));}
   set("tv",fc(LC.tv));set("rel",fc(relPolys(Y,Yp)));set("exp",fc(EX));set("trp",fc(pins(TR,sel,pin,Y)));
   PDl=PD;drawFrame();
-  set("fields",fc(F));set("pipes",fc(Pp));set("ptl",fc(PT));set("sea",fc(S));set("lng",fc(L));set("hubs",fc(H));set("bas",fc(B));set("basl",fc(BL));set("cities",fc(CT));
+  const BM=((TR&&TR.h&&TR.h.boom)||[]).map(z=>feat(pt([z[0],z[1]]),{t:glyph(z[2]||"")}));
+  set("fields",fc(F));set("pipes",fc(Pp));set("ptl",fc(placePipeLabels(PT)));set("sea",fc(S));set("lng",fc(L));set("hubs",fc(H));set("bas",fc(B));set("basl",fc(BL));set("cities",fc(CT));set("boom",fc(BM));
   mkFlow(Pp,S,TR);
   E.apply();
   if(fxPrev&&fxY!=null&&fxY!==Y&&!C.FXRM){const neu=V.filter(x=>!fxPrev.has(x.d));if(neu.length)fxStart(neu);}
   fxPrev=new Set(V.map(x=>x.d));fxY=Y;
-  pulse(!!(TR||sD||pin));
+  pulse(!!(TR||sD||pin||BM.length));
 }
 /* ---------- base do mapa: plano | relevo | noturno ---------- */
 const store={get:k=>{try{return localStorage.getItem(k);}catch(_){return null;}},set:(k,v)=>{try{localStorage.setItem(k,v);}catch(_){}}};

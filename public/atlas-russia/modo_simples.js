@@ -111,16 +111,6 @@
    if(usa.l)liga("lSea");
    if(usa.f)liga("lFld");
    if(!L.city&&t.id!=="opep")L.city="all";
-   (t.s||[]).forEach(function(st){
-    var c=st.ch;if(!c||!c.r||c.r[1]-c.r[0]<=45)return;
-    var lo=st.y,hi=st.y;
-    if(c.b){lo=Math.min(lo,c.b[0]);hi=Math.max(hi,c.b[1]);}
-    (c.a||[]).forEach(function(a){lo=Math.min(lo,a[0]);hi=Math.max(hi,a[0]);});
-    var pad=Math.max(8,Math.round((hi-lo)*0.25));lo-=pad;hi+=pad;
-    lo=Math.max(lo,c.r[0]);hi=Math.min(hi,c.r[1]);
-    if(hi-lo<30){var m=(hi+lo)/2;lo=Math.round(m-15);hi=Math.round(m+15);if(lo<c.r[0]){lo=c.r[0];hi=lo+30;}if(hi>c.r[1]){hi=c.r[1];lo=hi-30;}}
-    c.r=[Math.round(lo),Math.round(hi)];
-   });
   });
  }
   // o gráfico precisa estar visível durante a trilha (a visão Simples o esconde); ao sair, volta como estava
@@ -280,6 +270,7 @@
     if(sb&&gb&&sb.classList.contains("on"))gb.click();
     if(typeof applyChartMode==="function"&&$("#chartMode").value==="off")applyChartMode("below");
   }else if(!TRL){desenha();panel.hidden=false;if(!silencioso&&!document.body.classList.contains("ws3")&&typeof applyChartMode==="function"&&$("#chartMode").value!=="off")applyChartMode("off");}
+  syncStudyArrows();
  }
  seg.addEventListener("click",function(e){var b=e.target.closest("button[data-m]");if(b)setModo(b.dataset.m);});
 
@@ -310,20 +301,41 @@
   panel.hidden=true;trStart(id,i||0);
  }
 
- // navegação entre capítulos no cabeçalho, durante um capítulo
- function navega(){
-  if(!TRL){nav.hidden=true;return;}
-  var T=TRL.T,L=irmaos(T),k=L.indexOf(T);
-  nav.hidden=false;
-  nav.innerHTML='<button type="button" data-d="-1" '+(k>0?"":"disabled")+' aria-label="Capítulo anterior" title="Capítulo anterior">‹</button>'+
-   '<button type="button" class="mcn" data-d="0" title="Voltar à lista de capítulos"><span>'+esc(rotulo(T))+" · </span><b>"+esc(T.t)+"</b></button>"+
-   '<button type="button" data-d="1" '+(k<L.length-1?"":"disabled")+' aria-label="Próximo capítulo" title="Próximo capítulo">›</button>';
+ // navegação entre capítulos/paradas usando as próprias setas (.evb) durante o modo Estudar
+ function syncStudyArrows(){
+  var on=document.body.classList.contains("estudar")&&typeof TRL!=="undefined"&&!!TRL;
+  nav.hidden=true;
+  var ep=$("#eraPrev"),evp=$("#evPrev"),evn=$("#evNext"),en=$("#eraNext"),gt=$("#goToday");
+  if(!ep||!evp||!evn||!en)return;
+  if(!on){
+   if(gt)gt.hidden=false;
+   evp.disabled=false;evp.title="Evento anterior (tecla ←)";evp.setAttribute("aria-label","Evento anterior");
+   evn.title="Próximo evento (tecla →)";evn.setAttribute("aria-label","Próximo evento");
+   if(typeof eraBtns==="function")eraBtns();
+   return;
+  }
+  var T=TRL.T,L=irmaos(T),k=L.indexOf(T),n=T.s.length,ehCap=!!T.cap;
+  if(gt)gt.hidden=true;
+  ep.disabled=k<=0;
+  ep.title=k>0?(ehCap?"Capítulo anterior: ":"Tema anterior: ")+L[k-1].t+" (Shift + ←)":(ehCap?"Já no primeiro capítulo":"Já no primeiro tema");
+  ep.setAttribute("aria-label",ehCap?"Capítulo anterior":"Tema anterior");
+  evp.disabled=TRL.i<=0;
+  evp.title=TRL.i>0?"Parada anterior (tecla ←)":"Já na primeira parada";
+  evp.setAttribute("aria-label","Parada anterior");
+  evn.disabled=TRL.i>=n-1;
+  evn.title=TRL.i<n-1?"Próxima parada (tecla →)":"Já na última parada";
+  evn.setAttribute("aria-label","Próxima parada");
+  en.disabled=k>=L.length-1;
+  en.title=k<L.length-1?(ehCap?"Próximo capítulo: ":"Próximo tema: ")+L[k+1].t+" (Shift + →)":(ehCap?"Já no último capítulo":"Já no último tema");
+  en.setAttribute("aria-label",ehCap?"Próximo capítulo":"Próximo tema");
  }
- nav.addEventListener("click",function(e){
-  var b=e.target.closest("button[data-d]");if(!b||!TRL)return;var d=+b.dataset.d;
-  if(!d){trEnd();return;}
-  var L=irmaos(TRL.T),k=L.indexOf(TRL.T)+d;if(L[k])abre(L[k].id,0);
- });
+ window.__atlasStudyNav={
+  active:function(){return document.body.classList.contains("estudar")&&typeof TRL!=="undefined"&&!!TRL;},
+  step:function(d){if(!TRL)return;trGo(TRL.i+d);},
+  chap:function(d){if(!TRL)return;var L=irmaos(TRL.T),k=L.indexOf(TRL.T)+d;if(L[k])abre(L[k].id,0);},
+  sync:syncStudyArrows
+ };
+ function navega(){syncStudyArrows();}
 
  // ---------- 3. ganchos no motor das trilhas ----------
  var trail=$("#trail"),visto=null; // visto = {id, i, n} do último passo mostrado
@@ -351,6 +363,7 @@
   if(visto&&visto.i===visto.n-1)salva(visto.id,visto.i,true); // saiu no último passo: capítulo concluído
   var estava=!!visto;visto=null;nav.hidden=true;if(estava)emiteHash("");
   if(modo==="estudar"){desenha();panel.hidden=false;}
+  syncStudyArrows();
  });
  $("#trail").addEventListener("click",function(e){
   var nx=e.target.closest(".mqnext");

@@ -547,7 +547,7 @@ body.chart-fs #chartSec .fig{flex:1 1 auto!important;min-height:180px!important;
 
 </style>
 <link rel="stylesheet" href="modo_simples.css?v=ws12">
-<link rel="stylesheet" href="interface2.css?v=ws15">
+<link rel="stylesheet" href="interface2.css?v=ws16">
 <link rel="stylesheet" href="fluxos.css?v=ws9">
 <link rel="stylesheet" href="boas_vindas.css?v=ws7">
 </head>
@@ -702,7 +702,7 @@ body.chart-fs #chartSec .fig{flex:1 1 auto!important;min-height:180px!important;
 <script>window.ML_BASE="vendor/";</script>
 <script src="vendor/d3.min.js"></script>
 <script src="vendor/topojson-client.min.js"></script>
-<script src="data.js?v=ws4"></script>
+<script src="data.js?v=ws5"></script>
 <script src="portraits.js?v=ws4"></script>
 <script>
 {
@@ -1275,7 +1275,7 @@ function evText(){const el=$("#evTxt");const t0=evAt(YEAR),t=t0.length?t0:null,c
  el.innerHTML=parts.join(" · ");el.title=[ct?c.n+": "+ct.join("; "):"",t?YEAR+": "+t.join("; "):""].filter(Boolean).join(" · ");}
 function jumpEv(dir){const L=state.comp?tStops():EVY;const y=YEAR>=2026&&dir>0?null:(dir>0?L.find(v=>v>YEAR):[...L].reverse().find(v=>v<Math.min(YEAR,2026)));
  if(y==null){if(dir>0&&YEAR<2026){lockYear=null;setYear(2026);}return;}lockYear=null;setYear(y);}
-$("#evNext").onclick=()=>{stopPlay();jumpEv(1);};$("#evPrev").onclick=()=>{stopPlay();jumpEv(-1);};
+$("#evNext").onclick=()=>{if(window.__atlasStudyNav&&window.__atlasStudyNav.active()){window.__atlasStudyNav.step(1);return;}stopPlay();jumpEv(1);};$("#evPrev").onclick=()=>{if(window.__atlasStudyNav&&window.__atlasStudyNav.active()){window.__atlasStudyNav.step(-1);return;}stopPlay();jumpEv(-1);};
 
 // ---------- busca: campos, bacias, dutos, nós, empresas, governantes, eventos, países, cidades e anos ----------
 {const norm=s=>String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[‐-―]/g,"-");
@@ -1335,9 +1335,9 @@ const eraOf=y=>ERAS.find(x=>Math.min(y,2026)>=x[0]&&Math.min(y,2026)<x[1])||ERAS
 // blocos de história (ERAS): » vai ao início do próximo bloco (do último volta ao primeiro); « vai ao início do anterior
 const eraIdx=y=>ERAS.indexOf(eraOf(y)),eraName=i=>String(i+1).padStart(2,"0")+" - "+ERAS[i][2];
 function jumpEra(dir){const i=eraIdx(YEAR),j=dir>0?i+1:i-1;if(j<0||j>=ERAS.length)return;lockYear=null;setYear(ERAS[j][0]);}
-function eraBtns(){const i=eraIdx(YEAR),n=i+1,b=$("#eraPrev"),f=$("#eraNext");{const t=$("#goToday");if(t)t.disabled=YEAR>=2026;}f.disabled=n>=ERAS.length;{const e=$("#evNext");if(e)e.disabled=YEAR>=2026;}
+function eraBtns(){if(window.__atlasStudyNav&&window.__atlasStudyNav.active()){window.__atlasStudyNav.sync();return;}const i=eraIdx(YEAR),n=i+1,b=$("#eraPrev"),f=$("#eraNext");{const t=$("#goToday");if(t){t.hidden=false;t.disabled=YEAR>=2026;}}f.disabled=n>=ERAS.length;{const e=$("#evNext");if(e)e.disabled=YEAR>=2026;}{const ep=$("#evPrev");if(ep)ep.disabled=false;}
  b.disabled=i===0;b.title=i>0?`Bloco anterior: ${eraName(i-1)} (Shift + ←)`:"Já no primeiro bloco";f.title=n<ERAS.length?`Próximo bloco: ${eraName(n)} (Shift + →)`:"Já no último bloco";}
-$("#eraNext").onclick=()=>{stopPlay();jumpEra(1);};$("#eraPrev").onclick=()=>{stopPlay();jumpEra(-1);};eraBtns();
+$("#eraNext").onclick=()=>{if(window.__atlasStudyNav&&window.__atlasStudyNav.active()){window.__atlasStudyNav.chap(1);return;}stopPlay();jumpEra(1);};$("#eraPrev").onclick=()=>{if(window.__atlasStudyNav&&window.__atlasStudyNav.active()){window.__atlasStudyNav.chap(-1);return;}stopPlay();jumpEra(-1);};eraBtns();
 let PLAY=null;
 function say(t){return new Promise(res=>{if(!PLAY)return res();
  const rd=()=>Math.max(2500,t.length*55);if(!TTS||!TTS.getVoices().length){PLAY.timer=setTimeout(res,rd());return;}
@@ -1514,16 +1514,25 @@ function trRestore(S){let o=null;try{o=JSON.parse(S.ui||"null");}catch(e){}
 function trChart(c){if(!c)return;const b=document.querySelector(`#cmode button[data-m="${c.m||""}"]`);CMODE=c.m||"";document.querySelectorAll("#cmode button").forEach(x=>x.classList.toggle("on",x===b));
  if(c.f){CF=c.f;document.querySelectorAll("#cfuel button").forEach(x=>x.classList.toggle("on",x.dataset.f===CF));}if(c.wv){WV=c.wv;document.querySelectorAll("#cwv button").forEach(x=>x.classList.toggle("on",x.dataset.v===WV));}if(CMODE==="w"&&!WPD)wpLoad();syncBar();if(c.r)setRange(c.r[0],c.r[1]);else chartDraw();}
 function trFly(v,h){if(window.mlEngine&&mlEngine.on&&mlEngine.flyTrail)mlEngine.flyTrail(v,h);}
-// janela do gráfico na trilha: começa no início pedido e termina pouco depois do ano da parada (ou do fim da faixa e das anotações)
-function trRange(st){const c=st.ch;if(!c||!c.r)return undefined;const last=Math.max(st.y,c.b?c.b[1]:0,...(c.a||[]).map(a=>a[0]));const pad=Math.max(2,Math.round((last-c.r[0])*.1));const r1=Math.min(c.r[1],Math.max(last+pad,Math.max(c.r[0],1900)+20),2025);return [Math.max(c.r[0],r1-45),r1];}
+// janela do gráfico na trilha: aplica zoom focado na área de interesse da parada (ano, faixa e anotações)
+function trRange(st){const c=st.ch;if(!c||!c.r)return undefined;
+ let lo=st.y,hi=st.y;
+ if(c.b){lo=Math.min(lo,c.b[0]);hi=Math.max(hi,c.b[1]);}
+ (c.a||[]).forEach(a=>{lo=Math.min(lo,a[0]);hi=Math.max(hi,a[0]);});
+ const span=Math.max(1,hi-lo);
+ const padL=Math.max(5,Math.round(span*0.35)),padR=Math.max(3,Math.round(span*0.22));
+ let a=Math.max(1900,c.r[0],lo-padL),b=Math.min(2025,c.r[1],hi+padR);
+ if(b-a<10){const need=10-(b-a);a=Math.max(1900,c.r[0],a-Math.ceil(need*0.6));b=Math.min(2025,c.r[1],a+10);}
+ if(b-a<10)a=Math.max(1900,b-10);
+ return [a,b];}
 const trNm=t=>t.replace(/^[^\p{L}]+/u,"").trim();
 // marcadores da trilha: lugares citados no texto (hl.m), produção dos campos e nomes dos terminais destacados
 function trMark(){if(window.mlEngine&&mlEngine.on&&mlEngine.trail)mlEngine.trail();}
 {const u0=update;update=function(){u0.apply(this,arguments);if(TRL)trMark();};}
 // traçado animado dos dutos que entram na parada
 function trDraw(prevY){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const h=TRL.T.s[TRL.i].hl||{},P=new Set(h.p||[]);if(window.mlEngine&&mlEngine.on&&mlEngine.draw)mlEngine.draw(P,prevY);}
-// gráfico na trilha: série em foco, faixa do período, anotações e véu sobre os anos que ainda não chegaram
-const trNoPx=()=>!!(TRL&&TRL.i>=0&&!((TRL.T.s[TRL.i].ch||{}).px));const trNoFx=()=>!!(TRL&&TRL.i>=0&&!((TRL.T.s[TRL.i].ch||{}).fx));
+// gráfico na trilha: série em foco, faixa do período e anotações (respeita sempre os checkboxes de preço e câmbio)
+const trNoPx=()=>false;const trNoFx=()=>false;
 function trDeco(g,x,m,W,H,fs,st,inD){const c=st.ch||{},top=m.t,bot=H-m.b,rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
  if(c.k){const K=new Set([].concat(c.k));ch.selectAll("path.barea,path.tarea").attr("fill-opacity",d=>d&&K.has(d.key)?.95:.14);
   ch.selectAll("path").each(function(){const t=this.querySelector("title");if(!t||this.classList.contains("barea"))return;const on=K.has(t.textContent),s0=d3.select(this);s0.attr("opacity",on?1:.22);if(on){s0.attr("stroke-width",(+s0.attr("stroke-width")||2)+2);this.parentNode.appendChild(this);}});}
@@ -1570,7 +1579,7 @@ function trStart(id,startIndex){const T=TRAILS.find(t=>t.id===id);if(!T)return;s
 function trEnd(){if(!TRL)return;document.body.classList.remove("trailon");$("#trail").classList.remove("min");const S=TRL.S,c0=TRL.ch0;if(c0)document.documentElement.style.setProperty("--chartH",c0);else document.documentElement.style.removeProperty("--chartH");TRL=null;state.hl=null;$("#trail").hidden=true;$("#trade").style.display="";trMark();trRestore(S);document.dispatchEvent(new CustomEvent("atlas:trail-end"));}
 $("#trail").addEventListener("click",e=>{const b=e.target.closest("button");if(!b){if(isMob()&&e.target.closest(".trh,h3"))$("#trail").classList.toggle("min");return;}if(b.dataset.tx)trEnd();else if(b.dataset.tp)trGo(TRL.i-1);else if(b.dataset.tn){if(TRL.i<TRL.T.s.length-1)trGo(TRL.i+1);else trEnd();}else if(b.dataset.ti)trGo(+b.dataset.ti);else if(b.dataset.tg){const t=document.querySelector('#mtabs [data-mt="chart"]');if(t){t.click();$("#trail").classList.add("min");$("#chartSec").scrollIntoView({behavior:"smooth",block:"start"});}}});
 addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;if(t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)&&t.type!=="checkbox"&&t.type!=="range")return;
- if(TRL&&(e.key==="ArrowRight"||e.key==="ArrowLeft")){e.preventDefault();e.stopImmediatePropagation();trGo(TRL.i+(e.key==="ArrowRight"?1:-1));}else if(e.key==="Escape"){if(document.querySelector("#bv.on,#bv:not([hidden]),#chartTab:not([hidden]),.pop:not([hidden]),#mapPanel:not([hidden]),#srcpop:not([hidden]),#glpop:not([hidden]),#trMenu:not([hidden])"))return;if(!$("#info").hidden){e.stopImmediatePropagation();closeInfo();return;}if(TRL){e.stopImmediatePropagation();trEnd();}}},true);
+ if(TRL&&(e.key==="ArrowRight"||e.key==="ArrowLeft")){e.preventDefault();e.stopImmediatePropagation();if(e.shiftKey&&window.__atlasStudyNav&&window.__atlasStudyNav.active())window.__atlasStudyNav.chap(e.key==="ArrowRight"?1:-1);else trGo(TRL.i+(e.key==="ArrowRight"?1:-1));}else if(e.key==="Escape"){if(document.querySelector("#bv.on,#bv:not([hidden]),#chartTab:not([hidden]),.pop:not([hidden]),#mapPanel:not([hidden]),#srcpop:not([hidden]),#glpop:not([hidden]),#trMenu:not([hidden])"))return;if(!$("#info").hidden){e.stopImmediatePropagation();closeInfo();return;}if(TRL){e.stopImmediatePropagation();trEnd();}}},true);
 {const btn=$("#trBtn"),menu=document.createElement("div");menu.id="trMenu";menu.hidden=true;menu.setAttribute("role","menu");document.body.appendChild(menu);
  menu.innerHTML=TRAILS.map(t=>`<button type="button" role="menuitem" data-tid="${t.id}"><b>${esc(t.t)}</b><small>${esc(t.sub)} · ${t.s.length} paradas</small></button>`).join("");
  btn.addEventListener("click",e=>{e.stopPropagation();const r=btn.getBoundingClientRect();menu.style.left=r.left+"px";menu.style.top=(r.bottom+6)+"px";menu.hidden=!menu.hidden;btn.setAttribute("aria-expanded",String(!menu.hidden));});
@@ -1588,7 +1597,7 @@ window.__mlCtx={get FIELDS(){return FIELDS},get PIPES(){return PIPES},get LNG(){
  get EXP(){return EXP},get REL(){return REL},tradeAt,tNorm,BCMD,expVisible,bprod,fmtN,trNm,
  get relMap(){return RELNOW},get BASEK(){return BASEK||""},get TRL(){return TRL},relUpdate,
  get FXRM(){return FXRM.matches},infoOpen:()=>!$("#info").hidden,borderMode,histKey,baseKey,HNAME,get LR(){return LR},get LBLY(){return LBLY},USSR_IDS,get WT(){return GEOW},get HIST(){return HIST}};
-function loadML(){if(window.mlEngine&&mlEngine.start)return mlEngine.start();const sc=document.createElement("script");sc.src="ml.js?v=ws15";sc.onload=()=>mlEngine.start();document.head.appendChild(sc);}
+function loadML(){if(window.mlEngine&&mlEngine.start)return mlEngine.start();const sc=document.createElement("script");sc.src="ml.js?v=ws16";sc.onload=()=>mlEngine.start();document.head.appendChild(sc);}
 $("#bd").addEventListener("change",update);
 // menus suspensos (Camadas, Como usar, Fontes)
 document.querySelectorAll("[data-pop]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();const el=$("#"+b.dataset.pop);const open=el.hidden;
@@ -1771,9 +1780,26 @@ function tradeSeries(k,years){const cv=k==="g"?BCMD:1;
  const rank=(f,n)=>{const m=new Map();rows.forEach(r=>r[f].forEach((v,c)=>m.set(c,Math.max(m.get(c)||0,v))));return [...m].sort((a,b)=>b[1]-a[1]).slice(0,n).map(d=>d[0]);};
  const topE=rank("E",12),topI=rank("I",5),TC=new Map();[...topE,...topI].forEach(c=>{if(!TC.has(c))TC.set(c,TPAL[TC.size%TPAL.length]);});
  return {rows,topE,topI,TC,eMax:d3.max(rows,r=>r.eTot)||0,iMax:d3.max(rows,r=>r.iTot)||0};}
-// zoom horizontal do gráfico: roda do mouse aproxima; Shift+roda desloca; duplo clique volta ao período inteiro
-function setRange(a,b){const sp=Math.max(8,Math.min(125,b-a));if(a<1900){a=1900;}if(a+sp>2025)a=2025-sp;FROM=Math.max(1900,a);TO=Math.min(2025,FROM+sp);
- chartDraw();}
+// zoom horizontal fluido do gráfico: roda do mouse aproxima (até 2 anos); arrastar ou Shift+roda desloca; duplo clique volta ao período inteiro
+let chDrawRaf=0,chAnimRaf=0;
+function schedChartDraw(){if(chDrawRaf)return;chDrawRaf=requestAnimationFrame(()=>{chDrawRaf=0;chartDraw();});}
+function setRange(a,b,smooth){
+ const sp=Math.max(2,Math.min(125,b-a));
+ if(a<1900)a=1900;
+ if(a+sp>2025)a=2025-sp;
+ a=Math.max(1900,a);const nb=Math.min(2025,a+sp);
+ if(chAnimRaf){cancelAnimationFrame(chAnimRaf);chAnimRaf=0;}
+ if(smooth&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  const f0=FROM,t0=TO,dur=220,st0=performance.now();
+  const step=now=>{const u=Math.min(1,(now-st0)/dur),e=1-Math.pow(1-u,3);
+   FROM=f0+(a-f0)*e;TO=t0+(nb-t0)*e;chartDraw();
+   if(u<1)chAnimRaf=requestAnimationFrame(step);else{chAnimRaf=0;FROM=a;TO=nb;chartDraw();}};
+  chAnimRaf=requestAnimationFrame(step);
+  return;
+ }
+ FROM=a;TO=nb;
+ schedChartDraw();
+}
 $("#chartLeg").addEventListener("click",e=>{
  const b=e.target.closest("button[data-clb],button[data-clc]");if(!b)return;
  if(b.dataset.clb){const z=BASINS.find(x=>x.n===b.dataset.clb);if(z){if(!$("#lBas").checked)$("#lBas").checked=true;select({k:"b",d:z});}}
@@ -1787,9 +1813,10 @@ function setChartEmpty(on,msg){
 window.__atlasSetChartEmpty=setChartEmpty;
 window.__atlasChartDraw=()=>chartDraw();
 function chartDraw(){const s=ch.node(),cleg=$("#chartLeg");if(!s)return;ch.selectAll("*").remove();if(CMODE==="s"){if(cleg)cleg.hidden=true;return;}
- const vis=d3.range(FROM,TO+1),mx=(T,k,on)=>on?d3.max(vis,y=>{const v=interp(T,y);return v?v.v*k:0})||0:0;
+ const f0=Math.max(1900,Math.floor(FROM)),t0=Math.min(2025,Math.ceil(TO));
+ const vis=d3.range(f0,t0+1),mx=(T,k,on)=>on?d3.max(vis,y=>{const v=interp(T,y);return v?v.v*k:0})||0:0;
  const BM=CMODE==="b"?CF:"",TM=CMODE==="t"?CF:"",EM=CMODE==="e"?CF:"",WM=CMODE==="w"&&WPD?CF:"",FU=BM||TM||EM||WM,PG=FU==="g",BS=BM?BASINS.filter(b=>BPROD[b.n]):[],btot=y=>d3.sum(BS,b=>bprod(b,y)[BM]);
- const showBrent=!WM&&!PG&&$("#cPrice").checked,showFx=!WM&&!PG&&$("#cFx").checked&&!trNoFx(),dualR=showBrent&&showFx;
+ const showBrent=!WM&&!PG&&$("#cPrice").checked,showFx=!WM&&!PG&&$("#cFx").checked&&!trNoFx(),showGasPx=!WM&&PG&&!trNoPx()&&($("#cEu").checked||$("#cJkm").checked),dualR=showBrent&&showFx;
  const TR=TM?tradeSeries(TM,vis):null,tsp=TR?TR.eMax+TR.iMax:0;
  const etot=y=>eprod(y,EM).tot;
  const oMax=EM==="o"?d3.max(vis,etot):BM==="o"?d3.max(vis,btot):TM==="o"?tsp:PG?0:Math.max(mx(OIL,KO,$("#cOil").checked),mx(OILT,KO,$("#cOilT").checked)),gMax=EM==="g"?d3.max(vis,etot):BM==="g"?d3.max(vis,btot):TM==="g"?tsp:FU==="o"?0:mx(GAS,KG,$("#cGas").checked);
@@ -1805,7 +1832,8 @@ function chartDraw(){const s=ch.node(),cleg=$("#chartLeg");if(!s)return;ch.selec
  const small=W<620,tinyH=H<145;const F=FZ,Ef=Math.min(F,Math.max(0.68,W/(compactWs3?500:560)));const fs=compactWs3?Math.max(8.5,Math.min(10.5,10*Ef)):Math.max(9.5,11.5*Ef);const cw=fs*0.58;
  const unitH=tinyH?Math.round(fs+8):Math.round(fs+12);
  const oW=FU==="g"?0:5.4*cw,gW=(gMax>0||WM==="g")?5.0*cw:0;
- const m={t:unitH,r:(dualR?(small?44:64):(!WM&&(PG||showBrent||showFx))?(small?28:40):10)*Ef,b:tinyH?Math.round(12+8*Ef):Math.round((compactWs3?13:16)+(compactWs3?10:13)*Ef),l:Math.max(30,6+gW+(gW&&oW?8:2)+oW+2)};const oX=m.l-6-gW-(gW?8:0);
+ const rCol1=Math.max(34,Math.round(6.2*cw)+8),rCol2=Math.max(34,Math.round(5.8*cw)+8);
+ const m={t:unitH,r:dualR?(rCol1+rCol2+2):(!WM&&(showGasPx||showBrent||showFx))?Math.max(30,Math.round(5.2*cw)+10):10,b:tinyH?Math.round(12+8*Ef):Math.round((compactWs3?13:16)+(compactWs3?10:13)*Ef),l:Math.max(30,6+gW+(gW&&oW?8:2)+oW+2)};const oX=m.l-6-gW-(gW?8:0);
  if(H<44||W-m.l-m.r<24)return;
  if(m.t+m.b>H-18)m.t=Math.max(Math.round(fs+4),H-m.b-18);
  const ph=Math.max(18,H-m.t-m.b);
@@ -1822,25 +1850,30 @@ function chartDraw(){const s=ch.node(),cleg=$("#chartLeg");if(!s)return;ch.selec
  const yFx=dualR?d3.scaleLinear([0,fxMax*1.06],[rBot,m.t]).nice():y$;
  let legHtml="";
  const g=ch.append("g");
+ ch.append("defs").append("clipPath").attr("id","chPlotClip").append("rect").attr("x",m.l).attr("y",m.t).attr("width",Math.max(0,W-m.l-m.r)).attr("height",Math.max(0,ph));
+ const gp=g.append("g").attr("clip-path","url(#chPlotClip)");
  LEADERS.forEach((L,i)=>{const a=Math.max(FROM,L[1]),b=Math.min(TO+0.99,L[2]);if(b<=FROM||a>=TO+0.99)return;const x0=x(a),x1=x(b);
-  g.append("rect").attr("x",x0).attr("y",m.t).attr("width",x1-x0).attr("height",ph).attr("fill",C("--ink")).attr("opacity",i%2?0.035:0);});
+  gp.append("rect").attr("x",x0).attr("y",m.t).attr("width",x1-x0).attr("height",ph).attr("fill",C("--ink")).attr("opacity",i%2?0.035:0);});
  if(state.comp){const t=compTraj(state.comp);const cz=C("--azul");
-  t.seg.forEach(([a,b])=>{const x0=x(Math.max(FROM,a)),x1=x(Math.min(TO,b+1));if(x1<=x0)return;g.append("rect").attr("x",x0).attr("y",m.t).attr("width",x1-x0).attr("height",H-m.t-m.b).attr("fill",cz).attr("opacity",.09);
-   g.append("rect").attr("x",x0).attr("y",m.t).attr("width",x1-x0).attr("height",3).attr("fill",cz);});
+  t.seg.forEach(([a,b])=>{const x0=x(Math.max(FROM,a)),x1=x(Math.min(TO,b+1));if(x1<=x0)return;gp.append("rect").attr("x",x0).attr("y",m.t).attr("width",x1-x0).attr("height",H-m.t-m.b).attr("fill",cz).attr("opacity",.09);
+   gp.append("rect").attr("x",x0).attr("y",m.t).attr("width",x1-x0).attr("height",3).attr("fill",cz);});
   t.yrs.filter(y=>y>=FROM&&y<=TO).forEach(y=>g.append("path").attr("d",`M${x(y)},${m.t+3}l-4,-7h8z`).attr("fill",cz).append("title").text(y+": "+t.ev.get(y).join("; ")));
   const s0=t.seg.find(g2=>g2[1]>=FROM&&g2[0]<=TO);if(s0)g.append("text").attr("x",x(Math.max(FROM,s0[0]))+4).attr("y",m.t+fs+4).attr("font-size",fs).attr("font-weight",700).attr("fill",cz).text(state.comp.n.replace(/ \(.*\)$/,""));}
- const ax=g.append("g").attr("transform",`translate(0,${H-m.b})`).call(d3.axisBottom(x).ticks(Math.min(small?6:20,TO-FROM)).tickFormat(d3.format("d")).tickSizeOuter(0));
+ const spanY=TO-FROM,axBot=d3.axisBottom(x).tickFormat(d3.format("d")).tickSizeOuter(0);
+ if(spanY<=14){const tv=d3.range(Math.ceil(FROM),Math.floor(TO)+1);axBot.tickValues(small&&tv.length>7?tv.filter((_,i)=>i%2===0):tv);}
+ else axBot.ticks(Math.min(small?6:20,Math.round(spanY)));
+ const ax=g.append("g").attr("transform",`translate(0,${H-m.b})`).call(axBot);
  const TI=TR?d3.range(-nI,nE+1).filter((i,_,a)=>a.length<=6||ph>=160||i%2===0):ph<70?[0,5]:ph<130?[0,2,4]:d3.range(0,6);
  const al=g.append("g").attr("transform",`translate(${m.l},0)`).call(d3.axisLeft(yO).tickValues(TI.map(i=>i*sO)).tickSize(-(W-m.l-m.r)).tickFormat(""));
  const nf=v=>Math.abs(v).toLocaleString("pt-BR");
  TI.forEach(i=>{const yy=yO(i*sO)+fs*0.35;if(FU!=="g")g.append("text").attr("x",oX).attr("y",yy).attr("text-anchor","end").attr("font-size",fs).attr("fill",C("--chOil")).text(nf(i*sO));
   if(gMax>0||WM==="g")g.append("text").attr("x",m.l-6).attr("y",yy).attr("text-anchor","end").attr("font-size",fs).attr("fill",C("--chGasTx")).text(nf(i*sG));});
  const rTicks=ph<70?1:ph<130?3:5;
- const ar=g.append("g").attr("transform",`translate(${W-m.r},0)`);if(!WM&&(PG||showBrent||showFx))ar.call(d3.axisRight(y$).ticks(rTicks));
+ const ar=g.append("g").attr("transform",`translate(${W-m.r},0)`);if(!WM&&(showGasPx||showBrent||showFx))ar.call(d3.axisRight(y$).ticks(rTicks));
  [ax,al,ar].forEach(a=>{a.selectAll("text").attr("fill",C("--mute")).attr("font-size",fs);a.selectAll("path,line").attr("stroke",C("--line"));});
  if(dualR){
   ar.selectAll("text").attr("fill",C("--chBrent"));
-  const ar2=g.append("g").attr("transform",`translate(${W-m.r+36*F},0)`).call(d3.axisRight(yFx).ticks(rTicks));
+  const ar2=g.append("g").attr("transform",`translate(${W-m.r+rCol1},0)`).call(d3.axisRight(yFx).ticks(rTicks));
   ar2.selectAll("text").attr("fill",C("--fx")).attr("font-size",fs);ar2.selectAll("path,line").attr("stroke",C("--line"));ar2.select(".domain").remove();
  }else if(!WM&&!PG&&(showBrent||showFx)){
   ar.selectAll("text").attr("fill",C(showBrent?"--chBrent":"--fx"));
@@ -1850,19 +1883,20 @@ function chartDraw(){const s=ch.node(),cleg=$("#chartLeg");if(!s)return;ch.selec
  if(FU!=="g")g.append("text").attr("x",oX>=28?oX:2).attr("y",hy).attr("text-anchor",oX>=28?"end":"start").attr("font-size",fs).attr("font-weight",700).attr("fill",C("--chOil")).text(WB?"% da produção mundial":"kbpd");
  if(gMax>0||WM==="g")g.append("text").attr("x",m.l-6).attr("y",hy).attr("text-anchor","end").attr("font-size",fs).attr("font-weight",700).attr("fill",C("--chGasTx")).text(WB?"% da produção mundial":WM?(WM==="o"?"kbpd":"Mm³/d"):"Mm³/d");
  if(dualR){
-  g.append("text").attr("x",W-m.r+28*F).attr("y",hy).attr("text-anchor","end").attr("font-size",fs*0.92).attr("font-weight",700).attr("fill",C("--chBrent")).text("US$/bbl");
+  g.append("text").attr("x",W-m.r+rCol1-4).attr("y",hy).attr("text-anchor","end").attr("font-size",fs*0.92).attr("font-weight",700).attr("fill",C("--chBrent")).text("US$/bbl");
   g.append("text").attr("x",W-2).attr("y",hy).attr("text-anchor","end").attr("font-size",fs*0.92).attr("font-weight",700).attr("fill",C("--fx")).text("₽/US$");
  }else{
-  const rLab=WM?"":PG?"Gás US$/MMBtu":showBrent?"Brent US$/barril":showFx?"Câmbio ₽/US$":"";
-  if(rLab)g.append("text").attr("x",W-4).attr("y",hy).attr("text-anchor","end").attr("font-size",fs).attr("font-weight",700).attr("fill",C(PG?"--mute":showBrent?"--chBrent":"--fx")).text(rLab);
+  const rLab=WM?"":showGasPx?"Gás US$/MMBtu":showBrent?"Brent US$/barril":showFx?"Câmbio ₽/US$":"";
+  if(rLab)g.append("text").attr("x",W-4).attr("y",hy).attr("text-anchor","end").attr("font-size",fs).attr("font-weight",700).attr("fill",C(showGasPx?"--gEu":showBrent?"--chBrent":"--fx")).text(rLab);
  }
  Object.keys(EVENTS).map(Number).filter(v=>v>=FROM&&v<=TO).forEach(yv=>g.append("line").attr("x1",x(yv)).attr("x2",x(yv)).attr("y1",H-m.b).attr("y2",H-m.b-8).attr("stroke",C("--cinza")).attr("stroke-width",2));
- const rng=d3.range(FROM,TO+1);const inD=y=>y>=FROM&&y<=TO;
+ const rng=vis;const inD=y=>y>=FROM&&y<=TO;
+ const gD=g.append("g").attr("clip-path","url(#chPlotClip)");
  const line=(T,sc,k=1)=>d3.line().defined(y=>interp(T,y)!=null).x(y=>x(y)).y(y=>sc(interp(T,y).v*k))(rng);
  if(BM){const sc=BM==="o"?yO:yG,ord=[...BS].sort((a,b)=>(BPROD[a.n][BM][0]||[9999])[0]-(BPROD[b.n][BM][0]||[9999])[0]);
   const st=d3.stack().keys(ord.map(b=>b.n)).value((y,k)=>bprod(ord.find(b=>b.n===k),y)[BM])(rng);
   const ar2=d3.area().x(d=>x(d.data)).y0(d=>sc(d[0])).y1(d=>sc(d[1])).curve(d3.curveMonotoneX);
-  g.append("g").selectAll("path").data(st).join("path").attr("class","barea").attr("d",ar2).attr("fill",d=>BCOL[d.key]||"#999").attr("fill-opacity",.85).attr("stroke","#fff").attr("stroke-width",.5).style("cursor","pointer")
+  gD.append("g").selectAll("path").data(st).join("path").attr("class","barea").attr("d",ar2).attr("fill",d=>BCOL[d.key]||"#999").attr("fill-opacity",.85).attr("stroke","#fff").attr("stroke-width",.5).style("cursor","pointer")
    .on("click",(e,d)=>{e.stopPropagation();const b=BASINS.find(z=>z.n===d.key);if(b){if(!$("#lBas").checked){$("#lBas").checked=true;}select({k:"b",d:b});}}).append("title").text(d=>d.key);
   legHtml=ord.filter(b=>st.find(s1=>s1.key===b.n).some(v=>v[1]-v[0]>0.2)).map(b=>`<button type="button" class="cl-i" data-clb="${esc(b.n)}" title="Abrir ficha da bacia"><i class="cl-sw" style="background:${BCOL[b.n]||"#999"}"></i>${esc(b.n.replace(/ \(.*\)$/,""))}</button>`).join("");
   if(!small){const yl=TO;st.forEach(s1=>{const v=s1[s1.length-1];if(sc(v[0])-sc(v[1])>fs+2)g.append("text").attr("x",x(yl)-4).attr("y",(sc(v[0])+sc(v[1]))/2+fs*0.35).attr("text-anchor","end").attr("font-size",fs*0.92).attr("font-weight",700).attr("fill","#fff").attr("paint-order","stroke").attr("stroke","#0006").attr("stroke-width",2).text(s1.key.replace(/ \(.*\)$/,""));});}}
@@ -1870,7 +1904,7 @@ function chartDraw(){const s=ch.node(),cleg=$("#chartLeg");if(!s)return;ch.selec
   const first=k=>rng.find(y=>(eprod(y,EM).M.get(k)||0)>0.5)??9999;const ord=[...ks].filter(k=>k!=="outras").sort((a,b)=>first(a)-first(b));if(ks.has("outras"))ord.push("outras");
   const st=d3.stack().keys(ord).value((y,k)=>eprod(y,EM).M.get(k)||0)(rng);const nm=k=>k==="outras"?(EM==="o"?"Outras (associações estatais até 1995; depois Slavneft, Gazprom, PSAs e menores; antes de 1918, outras privadas)":"Outras e campos fora do atlas"):(COMP.find(c=>c.k===k)||{n:k}).n;
   const ar2=d3.area().x(d=>x(d.data)).y0(d=>sc(d[0])).y1(d=>sc(d[1])).curve(d3.curveMonotoneX);let hT=0;
-  g.append("g").selectAll("path").data(st).join("path").attr("class","barea").attr("d",ar2).attr("fill",d=>CCOL[d.key]||"#999").attr("fill-opacity",d=>d.key==="outras"?.6:.88).attr("stroke","#fff").attr("stroke-width",.5).style("cursor",d=>d.key==="outras"?null:"pointer")
+  gD.append("g").selectAll("path").data(st).join("path").attr("class","barea").attr("d",ar2).attr("fill",d=>CCOL[d.key]||"#999").attr("fill-opacity",d=>d.key==="outras"?.6:.88).attr("stroke","#fff").attr("stroke-width",.5).style("cursor",d=>d.key==="outras"?null:"pointer")
    .on("mouseenter",(e,d)=>{const c=COMP.find(z=>z.k===d.key);cancelAnimationFrame(hT);hT=requestAnimationFrame(()=>{state.hl=c||null;update();});})
    .on("mouseleave",()=>{cancelAnimationFrame(hT);hT=requestAnimationFrame(()=>{state.hl=null;update();});})
    .on("click",(e,d)=>{e.stopPropagation();const c=COMP.find(z=>z.k===d.key);if(c){state.prev=null;select({k:"c",d:c});}}).append("title").text(d=>nm(d.key));
@@ -1880,7 +1914,7 @@ function chartDraw(){const s=ch.node(),cleg=$("#chartLeg");if(!s)return;ch.selec
   const vE=(r,c)=>c==="Outros"?Math.max(0,r.eTot-d3.sum(TR.topE,z=>r.E.get(z)||0)):(r.E.get(c)||0),vI=(r,c)=>c==="Outros "?Math.max(0,r.iTot-d3.sum(TR.topI,z=>r.I.get(z)||0)):(r.I.get(c)||0);
   const col=c=>TC.get(c)||"#a3a7ab",sE=d3.stack().keys(kE).value(vE)(R),sI=d3.stack().keys(kI).value(vI)(R);
   const aE=d3.area().x(d=>x(d.data.y)).y0(d=>sc(d[0])).y1(d=>sc(d[1])).curve(d3.curveMonotoneX),aI=d3.area().x(d=>x(d.data.y)).y0(d=>sc(-d[0])).y1(d=>sc(-d[1])).curve(d3.curveMonotoneX);
-  const gT=g.append("g").attr("class","gtrade");
+  const gT=gD.append("g").attr("class","gtrade");
   gT.selectAll("path.te").data(sE).join("path").attr("class","tarea te").attr("d",aE).attr("fill",d=>col(d.key)).attr("fill-opacity",.88).attr("stroke",C("--bg")).attr("stroke-width",.5);
   gT.selectAll("path.ti").data(sI).join("path").attr("class","tarea ti").attr("d",aI).attr("fill",d=>col(d.key.trim()==="Outros"?"":d.key)).attr("fill-opacity",.55).attr("stroke",C("--bg")).attr("stroke-width",.5);
   g.append("line").attr("x1",m.l).attr("x2",W-m.r).attr("y1",sc(0)).attr("y2",sc(0)).attr("stroke",C("--ink")).attr("stroke-width",1.2);
@@ -1888,14 +1922,14 @@ function chartDraw(){const s=ch.node(),cleg=$("#chartLeg");if(!s)return;ch.selec
   if(nI>0){const room=(H-m.b)-sc(0)>fs+8;g.append("text").attr("x",room?m.l+4:W-m.r-4).attr("y",room?sc(0)+fs+2:sc(0)-5).attr("text-anchor",room?"start":"end").attr("font-size",fs*0.92).attr("font-weight",700).attr("fill",C("--mute")).attr("paint-order","stroke").attr("stroke",C("--bg")).attr("stroke-width",3).text("▼ importa de");}
   legHtml=TR.topE.slice(0,10).map(c=>`<span class="cl-i"><i class="cl-sw" style="background:${col(c)}"></i>${esc(c.replace(/ \(.*\)$/,""))}</span>`).join("")+`<span class="cl-i"><i class="cl-sw" style="background:#a3a7ab"></i>Outros</span>`;
   if(!small){const lab=(S,neg)=>S.forEach(s1=>{const v=s1[s1.length-1],a=sc(neg?-v[0]:v[0]),b=sc(neg?-v[1]:v[1]);if(Math.abs(a-b)>fs+2)g.append("text").attr("x",x(TO)-4).attr("y",(a+b)/2+fs*0.35).attr("text-anchor","end").attr("font-size",fs*0.92).attr("font-weight",700).attr("fill","#fff").attr("paint-order","stroke").attr("stroke","#0007").attr("stroke-width",2).attr("pointer-events","none").text(s1.key.trim().replace(/ \(.*\)$/,""));});lab(sE,false);lab(sI,true);}}
- if(FU){const cas=(d,col,w,da)=>{if(!d)return;g.append("path").attr("d",d).attr("fill","none").attr("stroke",C("--bg")).attr("stroke-width",w+3.5).attr("stroke-opacity",.85).attr("stroke-linejoin","round").attr("pointer-events","none");g.append("path").attr("d",d).attr("fill","none").attr("stroke",col).attr("stroke-width",w).attr("stroke-dasharray",da||null).attr("stroke-linecap","round").attr("pointer-events","none");};
+ if(FU){const cas=(d,col,w,da)=>{if(!d)return;gD.append("path").attr("d",d).attr("fill","none").attr("stroke",C("--bg")).attr("stroke-width",w+3.5).attr("stroke-opacity",.85).attr("stroke-linejoin","round").attr("pointer-events","none");gD.append("path").attr("d",d).attr("fill","none").attr("stroke",col).attr("stroke-width",w).attr("stroke-dasharray",da||null).attr("stroke-linecap","round").attr("pointer-events","none");};
   if(WM||(PG&&trNoPx())){}else if(PG){if($("#cEu").checked)cas(line(GASP.eu,y$),C("--gEu"),2.4);if($("#cJkm").checked)cas(line(GASP.jkm,y$),C("--gJkm"),2.2,"6 3");}
   else{if(showBrent)cas(line(PRICE,y$),C("--chBrent"),2.4);if(showFx)cas(line(FX,yFx),C("--fx"),2.2,"2 3");}}
- if(!FU&&$("#cGas").checked)g.append("path").attr("d",line(GAS,yG,KG)).attr("fill","none").attr("stroke",C("--chGas")).attr("stroke-width",2.5);
- if(!FU&&$("#cOilT").checked)g.append("path").attr("d",line(OILT,yO,KO)).attr("fill","none").attr("stroke",C("--chOil")).attr("stroke-width",1.8).attr("stroke-dasharray","5 3");
- if(!FU&&$("#cOil").checked)g.append("path").attr("d",line(OIL,yO,KO)).attr("fill","none").attr("stroke",C("--chOil")).attr("stroke-width",2.5);
- if(!FU&&showBrent)g.append("path").attr("d",line(PRICE,y$)).attr("fill","none").attr("stroke",C("--chBrent")).attr("stroke-width",2.5);
- if(!FU&&showFx)g.append("path").attr("d",line(FX,yFx)).attr("fill","none").attr("stroke",C("--fx")).attr("stroke-width",2.2).attr("stroke-dasharray","2 3").attr("stroke-linecap","round");
+ if(!FU&&$("#cGas").checked)gD.append("path").attr("d",line(GAS,yG,KG)).attr("fill","none").attr("stroke",C("--chGas")).attr("stroke-width",2.5);
+ if(!FU&&$("#cOilT").checked)gD.append("path").attr("d",line(OILT,yO,KO)).attr("fill","none").attr("stroke",C("--chOil")).attr("stroke-width",1.8).attr("stroke-dasharray","5 3");
+ if(!FU&&$("#cOil").checked)gD.append("path").attr("d",line(OIL,yO,KO)).attr("fill","none").attr("stroke",C("--chOil")).attr("stroke-width",2.5);
+ if(!FU&&showBrent)gD.append("path").attr("d",line(PRICE,y$)).attr("fill","none").attr("stroke",C("--chBrent")).attr("stroke-width",2.5);
+ if(!FU&&showFx)gD.append("path").attr("d",line(FX,yFx)).attr("fill","none").attr("stroke",C("--fx")).attr("stroke-width",2.2).attr("stroke-dasharray","2 3").attr("stroke-linecap","round");
  if(!small&&!FU){
   const elab=[],lastY=(T)=>([...rng].reverse().find(y=>interp(T,y)!=null));
   if($("#cGas").checked){const ly=lastY(GAS);if(ly!=null)elab.push(["Gás",C("--chGasTx"),yG(interp(GAS,ly).v*KG)-5,x(ly)-4]);}
@@ -1916,38 +1950,44 @@ function chartDraw(){const s=ch.node(),cleg=$("#chartLeg");if(!s)return;ch.selec
   WMK.filter(([y])=>inD(y)).forEach(([y,t],i)=>{g.append("line").attr("x1",x(y)).attr("x2",x(y)).attr("y1",m.t).attr("y2",H-m.b).attr("stroke","#7b3fa0").attr("stroke-opacity",.45).attr("stroke-dasharray","2 3");
    const rt=x(y)>W-m.r-140;g.append("text").attr("x",x(y)+(rt?-3:3)).attr("text-anchor",rt?"end":"start").attr("y",m.t+fs+(i%4)*(fs+2)).attr("font-size",fs*0.9).attr("fill","#7b3fa0").attr("paint-order","stroke").attr("stroke",C("--bg")).attr("stroke-width",3).text(y+" · "+t);});
   if(WB){const L2=(f,def)=>d3.line().defined(y=>def(y)&&f(y)!=null).x(y=>x(y)).y(y=>sc(f(y))).curve(d3.curveMonotoneX)(rng);
-   WBL.forEach(([n,col])=>{if(n==="OPEP+"){g.append("path").attr("d",L2(y=>bsh(n,WM,y),y=>y<=2017)).attr("fill","none").attr("stroke",col).attr("stroke-opacity",.45).attr("stroke-width",2).attr("stroke-dasharray","5 4").append("title").text("OPEP+ (antes de 2017: mesmo grupo, só como referência)");
-     g.append("path").attr("d",L2(y=>bsh(n,WM,y),y=>y>=2017)).attr("fill","none").attr("stroke",col).attr("stroke-width",3).append("title").text(n);}
-    else g.append("path").attr("d",L2(y=>bsh(n,WM,y),y=>n!=="OPEP"||y>=1960)).attr("fill","none").attr("stroke",col).attr("stroke-width",3).append("title").text(n);});
-   g.append("path").attr("d",L2(y=>wRu(WM,y).u,y=>y<=1991)).attr("fill","none").attr("stroke","#d32f2f").attr("stroke-width",2.4).attr("stroke-dasharray","6 3").append("title").text("URSS");
-   g.append("path").attr("d",L2(y=>wRu(WM,y).r,()=>true)).attr("fill","none").attr("stroke","#d32f2f").attr("stroke-width",3).append("title").text("Rússia");
-   if(!small){const ye=Math.min(TO,2024),lab=[];[...WBL,["Rússia","#d32f2f"]].forEach(([n,col])=>{const v=n==="Rússia"?wRu(WM,ye).r:bsh(n,WM,ye);if(v!=null)lab.push([n,col,sc(v)]);});
+   WBL.forEach(([n,col])=>{if(n==="OPEP+"){gD.append("path").attr("d",L2(y=>bsh(n,WM,y),y=>y<=2017)).attr("fill","none").attr("stroke",col).attr("stroke-opacity",.45).attr("stroke-width",2).attr("stroke-dasharray","5 4").append("title").text("OPEP+ (antes de 2017: mesmo grupo, só como referência)");
+     gD.append("path").attr("d",L2(y=>bsh(n,WM,y),y=>y>=2017)).attr("fill","none").attr("stroke",col).attr("stroke-width",3).append("title").text(n);}
+    else gD.append("path").attr("d",L2(y=>bsh(n,WM,y),y=>n!=="OPEP"||y>=1960)).attr("fill","none").attr("stroke",col).attr("stroke-width",3).append("title").text(n);});
+   gD.append("path").attr("d",L2(y=>wRu(WM,y).u,y=>y<=1991)).attr("fill","none").attr("stroke","#d32f2f").attr("stroke-width",2.4).attr("stroke-dasharray","6 3").append("title").text("URSS");
+   gD.append("path").attr("d",L2(y=>wRu(WM,y).r,()=>true)).attr("fill","none").attr("stroke","#d32f2f").attr("stroke-width",3).append("title").text("Rússia");
+   if(!small){const ye=Math.min(Math.floor(TO),2024),lab=[];[...WBL,["Rússia","#d32f2f"]].forEach(([n,col])=>{const v=n==="Rússia"?wRu(WM,ye).r:bsh(n,WM,ye);if(v!=null)lab.push([n,col,sc(v)]);});
     lab.sort((a,b)=>a[2]-b[2]);for(let i=1;i<lab.length;i++)if(lab[i][2]-lab[i-1][2]<fs+1)lab[i][2]=lab[i-1][2]+fs+1;
     lab.forEach(([c,col,yy])=>g.append("text").attr("x",x(ye)-4).attr("y",yy-5).attr("text-anchor","end").attr("font-size",fs).attr("font-weight",700).attr("fill",col).attr("paint-order","stroke").attr("stroke",C("--bg")).attr("stroke-width",3).text(c));}}
   else{const ln=c=>d3.line().defined(y=>wv(c,WM,y)!=null).x(y=>x(y)).y(y=>sc(wv(c,WM,y))).curve(d3.curveMonotoneX)(rng);
-  g.append("path").attr("d",d3.line().defined(y=>wv("URSS",WM,y)!=null&&y<=1991).x(y=>x(y)).y(y=>sc(wv("URSS",WM,y))).curve(d3.curveMonotoneX)(rng)).attr("fill","none").attr("stroke","#d32f2f").attr("stroke-width",2.4).attr("stroke-dasharray","6 3").append("title").text("URSS");
-  WHL.forEach(([c,col])=>g.append("path").attr("d",ln(c)).attr("fill","none").attr("stroke",col).attr("stroke-width",c==="Brasil"?2.6:3).append("title").text(c));
-  if(!small){const ye=Math.min(TO,2024);const lab=[];WHL.forEach(([c,col])=>{const v=wv(c,WM,ye);if(v!=null)lab.push([c,col,sc(v)]);});
+  gD.append("path").attr("d",d3.line().defined(y=>wv("URSS",WM,y)!=null&&y<=1991).x(y=>x(y)).y(y=>sc(wv("URSS",WM,y))).curve(d3.curveMonotoneX)(rng)).attr("fill","none").attr("stroke","#d32f2f").attr("stroke-width",2.4).attr("stroke-dasharray","6 3").append("title").text("URSS");
+  WHL.forEach(([c,col])=>gD.append("path").attr("d",ln(c)).attr("fill","none").attr("stroke",col).attr("stroke-width",c==="Brasil"?2.6:3).append("title").text(c));
+  if(!small){const ye=Math.min(Math.floor(TO),2024);const lab=[];WHL.forEach(([c,col])=>{const v=wv(c,WM,ye);if(v!=null)lab.push([c,col,sc(v)]);});
    lab.sort((a,b)=>a[2]-b[2]);for(let i=1;i<lab.length;i++)if(lab[i][2]-lab[i-1][2]<fs+1)lab[i][2]=lab[i-1][2]+fs+1;
    lab.forEach(([c,col,yy])=>g.append("text").attr("x",x(ye)-4).attr("y",yy-5).attr("text-anchor","end").attr("font-size",fs).attr("font-weight",700).attr("fill",col).attr("paint-order","stroke").attr("stroke",C("--bg")).attr("stroke-width",3).text(c));}}}
  if(TRL&&TRL.i>=0)trDeco(g,x,m,W,H,fs,TRL.T.s[TRL.i],inD);
  if(CMODE==="w"&&!WPD)g.append("text").attr("x",(m.l+W-m.r)/2).attr("y",(m.t+H-m.b)/2).attr("text-anchor","middle").attr("font-size",fs).attr("fill",C("--mute")).text("Carregando a produção mundial…");
  g.append("line").attr("class","cur").attr("y1",m.t).attr("y2",H-m.b).attr("stroke",C("--ink")).attr("stroke-width",1).style("display","none");
  [["cO","--chOil"],["cT","--chOil"],["cG","--chGas"],["cP","--chBrent"],["cF","--fx"]].forEach(([c,v])=>g.append("circle").attr("class",c).attr("r",4).attr("fill",C(v)).style("display","none"));
- const yearAt=e=>{const [mx]=d3.pointer(e);const yv=Math.round(x.invert(mx));return yv<FROM||yv>TO?null:yv;};
- // arrastar desloca o período (com zoom); clique sem arrastar escolhe o ano; fora do mouse, a janela volta ao ano escolhido
+ const yearAt=e=>{const [mx]=d3.pointer(e);const yv=Math.round(x.invert(mx));return yv<Math.floor(FROM)||yv>Math.ceil(TO)||yv<1900||yv>2025?null:yv;};
+ // arrastar desloca o período de forma contínua; roda aproxima/afasta mantendo o ano sob o cursor; clique escolhe o ano
  const ppy=(x.range()[1]-x.range()[0])/Math.max(1,TO-FROM);
- ch.style("cursor",TO-FROM<125?"grab":null);
- ch.on("pointerdown",e=>{if(e.button)return;DRAG={x:e.clientX,f:FROM,t:TO,ppy,moved:false};})
-   .on("mousemove",e=>{if(DRAG&&e.buttons===1){const dx=e.clientX-DRAG.x;if(Math.abs(dx)>4)DRAG.moved=true;
-     if(DRAG.moved){ch.style("cursor","grabbing");const dy=Math.round(dx/DRAG.ppy);if(DRAG.f-dy!==FROM)setRange(DRAG.f-dy,DRAG.t-dy);return;}}
+ ch.style("cursor",TO-FROM<124.9?"grab":null);
+ ch.on("pointerdown",e=>{if(e.button)return;DRAG={x:e.clientX,f:FROM,t:TO,ppy,moved:false,id:e.pointerId};try{s.setPointerCapture(e.pointerId);}catch(_){}})
+   .on("pointermove",e=>{if(DRAG&&e.buttons===1){const dx=e.clientX-DRAG.x;if(Math.abs(dx)>3)DRAG.moved=true;
+     if(DRAG.moved){ch.style("cursor","grabbing");ctip(null);const dy=dx/DRAG.ppy;setRange(DRAG.f-dy,DRAG.t-dy);return;}}
     HOVER=true;if(COMMIT==null)COMMIT=YEAR;const yv=yearAt(e);if(yv==null){ctip(null);return;}if(!PLAY)setYearSoon(yv);markChart(yv);ctip(yv,e);})
-   .on("mouseleave",()=>{HOVER=false;DRAG=null;ctip.r=false;cancelAnimationFrame(cRaf);cRaf=0;const c=COMMIT??YEAR;if(c!==YEAR)setYear(c,true);markChart(c);})
-   .on("click",e=>{const was=DRAG&&DRAG.moved;DRAG=null;ch.style("cursor",TO-FROM<125?"grab":null);if(was)return;const yv=yearAt(e);if(yv==null)return;stopPlay();setYear(yv);markChart(yv);});
+   .on("pointerup pointercancel",e=>{if(DRAG){try{s.releasePointerCapture(DRAG.id);}catch(_){}if(DRAG.moved)ch.style("cursor",TO-FROM<124.9?"grab":null);}})
+   .on("mouseleave",()=>{if(DRAG&&DRAG.moved)return;HOVER=false;DRAG=null;ctip.r=false;cancelAnimationFrame(cRaf);cRaf=0;const c=COMMIT??YEAR;if(c!==YEAR)setYear(c,true);markChart(c);})
+   .on("click",e=>{const was=DRAG&&DRAG.moved;DRAG=null;ch.style("cursor",TO-FROM<124.9?"grab":null);if(was)return;const yv=yearAt(e);if(yv==null)return;stopPlay();setYear(yv);markChart(yv);});
  ch.on("wheel",e=>{e.preventDefault();ctip(null);const [mx]=d3.pointer(e);const span0=TO-FROM;
-   if(e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)){const d=Math.sign(e.deltaX||e.deltaY)*Math.max(1,Math.round(span0*0.08));setRange(FROM+d,TO+d);return;}
-   const c=x.invert(mx),span=Math.max(8,Math.min(125,Math.round(span0*(e.deltaY>0?1.25:0.8))));const a=Math.round(c-(c-FROM)*span/span0);setRange(a,a+span);},{passive:false})
-   .on("dblclick",()=>setRange(YEAR<1965?1900:1965,2025));
+   const dyRaw=e.deltaMode===1?e.deltaY*28:e.deltaMode===2?e.deltaY*240:e.deltaY;
+   const dxRaw=e.deltaMode===1?e.deltaX*28:e.deltaMode===2?e.deltaX*240:e.deltaX;
+   if(e.shiftKey||Math.abs(dxRaw)>Math.abs(dyRaw)){const d=((Math.abs(dxRaw)>Math.abs(dyRaw)?dxRaw:dyRaw)/Math.max(120,W-m.l-m.r))*span0*0.85;setRange(FROM+d,TO+d);return;}
+   const c=x.invert(mx),factor=Math.exp(Math.max(-220,Math.min(220,dyRaw))*0.0022);
+   const span=Math.max(2,Math.min(125,span0*factor));
+   const a=c-(c-FROM)*(span/span0);
+   setRange(a,a+span);},{passive:false})
+   .on("dblclick",()=>setRange(YEAR<1965?1900:1965,2025,true));
  ch.node().__s={x,yO,yG,y$,yFx,BM,TM,EM,WM,FU,TR,mt:m.t};
  markChart(YEAR);
 }
@@ -2045,10 +2085,10 @@ const mo=new MutationObserver(()=>{_CC.clear();update();chartDraw();});mo.observ
 readout(null);eraPanel();
 }
 </script>
-<script src="capitulos.js?v=ws7"></script>
-<script src="fotos.js?v=ws7"></script>
-<script src="modo_simples.js?v=ws15"></script>
-<script src="interface2.js?v=ws15"></script>
+<script src="capitulos.js?v=ws8"></script>
+<script src="fotos.js?v=ws8"></script>
+<script src="modo_simples.js?v=ws16"></script>
+<script src="interface2.js?v=ws16"></script>
 <script src="fluxos.js?v=ws10"></script>
 <script src="boas_vindas.js?v=ws7"></script>
 </body>
