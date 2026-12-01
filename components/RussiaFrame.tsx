@@ -18,7 +18,9 @@ export default function RussiaFrame() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const forceDesktop = params.get("desktop") === "1";
-    const isNarrow = window.matchMedia("(max-width: 700px)").matches;
+    const isNarrow = window.matchMedia(
+      "(max-width: 700px), ((pointer: coarse) and (max-height: 520px))"
+    ).matches;
     const rawHash = window.location.hash;
     const safeHash = VALID_HASH.test(rawHash) ? rawHash : "";
 

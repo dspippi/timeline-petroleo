@@ -14,16 +14,17 @@ import {
 import { clamp } from "@/lib/utils";
 import { useFilters } from "@/hooks/useFilters";
 import { useOilPrices } from "@/hooks/useOilPrices";
+import { useIsMobile } from "@/hooks/useIsMobile";
 import { usePxPerDay, useSetPxPerDay, useDensityMode, useSetDensityMode } from "@/context/TimelineSyncContext";
-import { useSettings, useDarkMode } from "@/context/SettingsContext";
 import { DEFAULT_PX_PER_DAY } from "@/lib/timelineScale";
 import { FilterDropdown } from "@/components/Filters/FilterDropdown";
 import { Timeline } from "@/components/Timeline/Timeline";
-import { MobileViews } from "@/components/Timeline/MobileViews";
+import { MobileViews, MobileViewId } from "@/components/Timeline/MobileViews";
 import { LABEL_WIDTH } from "@/components/Timeline/TimelineRows";
 import { OilPriceChart } from "@/components/OilChart/OilPriceChart";
 import { EventCard } from "@/components/EventCard/EventCard";
 import { Toggle } from "@/components/ui/Toggle";
+import { DarkModeButton } from "@/components/ui/DarkModeButton";
 import { useCategories } from "@/context/CategoriesContext";
 import { SettingsPanel } from "@/components/Settings/SettingsPanel";
 import { parseLocalDate } from "@/lib/date";
@@ -48,11 +49,12 @@ export function TimelineClientWrapper({ serializedEvents }: Props) {
   const setPxPerDay = useSetPxPerDay();
   const densityMode = useDensityMode();
   const setDensityMode = useSetDensityMode();
-  const { settings, updateSettings } = useSettings();
-  const darkMode = useDarkMode();
+  const isMobile = useIsMobile();
   const { categories } = useCategories();
   const [showChart, setShowChart] = useState(true);
   const [selectedEvent, setSelectedEvent] = useState<OilEvent | null>(null);
+  const [eventNavList, setEventNavList] = useState<OilEvent[] | null>(null);
+  const [mobileView, setMobileView] = useState<MobileViewId>("eventos");
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [overviewMode, setOverviewMode] = useState(false);
   const settingsBtnRef = useRef<HTMLButtonElement>(null);
@@ -107,6 +109,7 @@ export function TimelineClientWrapper({ serializedEvents }: Props) {
   const initialZoomPxPerDayRef = useRef(DEFAULT_PX_PER_DAY);
 
   useEffect(() => {
+    if (isMobile !== false) return;
     const timelineEl = timelineScrollRef.current;
     if (!timelineEl || scale.totalWidthPx === 0) return;
 
@@ -162,7 +165,7 @@ export function TimelineClientWrapper({ serializedEvents }: Props) {
       cancelled = true;
       observer.disconnect();
     };
-  }, [scale.totalWidthPx, getMaxAllowedScrollLeft, pxPerDay, setPxPerDay]);
+  }, [isMobile, scale.totalWidthPx, getMaxAllowedScrollLeft, pxPerDay, setPxPerDay]);
 
   // When chart prices arrive asynchronously, sync its scroll to the timeline.
   useEffect(() => {
@@ -267,11 +270,31 @@ export function TimelineClientWrapper({ serializedEvents }: Props) {
 
   const zoomPercent = getZoomPercent(pxPerDay, initialZoomPxPerDayRef.current);
 
+  const handleEventClick = useCallback((event: OilEvent, contextList?: OilEvent[]) => {
+    setSelectedEvent(event);
+    setEventNavList(contextList ?? null);
+  }, []);
+
+  const activeNavList = eventNavList ?? filteredEvents;
+  const selectedIndex = selectedEvent
+    ? activeNavList.findIndex((e) => e.id === selectedEvent.id)
+    : -1;
+  const handlePrevEvent =
+    selectedIndex > 0 ? () => setSelectedEvent(activeNavList[selectedIndex - 1]) : undefined;
+  const handleNextEvent =
+    selectedIndex >= 0 && selectedIndex < activeNavList.length - 1
+      ? () => setSelectedEvent(activeNavList[selectedIndex + 1])
+      : undefined;
+  const positionLabel =
+    selectedIndex >= 0 ? `${selectedIndex + 1} / ${activeNavList.length}` : undefined;
+
+  const showMobileFilters = mobileView === "eventos" || mobileView === "visao";
+
   return (
     <div className="flex flex-col flex-1 min-h-0 bg-app">
 
       {/* ── Toolbar ── */}
-      <div className="shrink-0 flex flex-wrap items-center gap-2 px-3 py-2 border-b border-line bg-surface">
+      <div className={`${showMobileFilters ? "flex" : "hidden md:flex"} shrink-0 flex-wrap items-center gap-2 px-3 py-2 border-b border-line bg-surface`}>
         {/* Filter dropdowns */}
         <FilterDropdown
           label="Tipo"
@@ -384,7 +407,7 @@ export function TimelineClientWrapper({ serializedEvents }: Props) {
           )}
         </span>
 
-        <div className="relative">
+        <div className="relative hidden md:block">
           <button
             ref={settingsBtnRef}
             onClick={() => setSettingsOpen((o) => !o)}
@@ -404,66 +427,69 @@ export function TimelineClientWrapper({ serializedEvents }: Props) {
         </div>
 
         {/* Dark mode toggle */}
-        <button
-          onClick={() => updateSettings({ darkMode: !darkMode })}
-          className="w-7 h-7 flex items-center justify-center rounded-full text-gray-400 hover:text-gray-700 dark:text-[#8896a8] dark:hover:text-[#b7ff00] hover:bg-surface-hover transition-all"
-          title={darkMode ? "Modo claro" : "Modo noturno"}
-        >
-          {darkMode ? (
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <circle cx="12" cy="12" r="5" />
-              <line x1="12" y1="1" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" />
-              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-              <line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" />
-              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-            </svg>
-          ) : (
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-            </svg>
-          )}
-        </button>
+        <DarkModeButton className="hidden md:flex w-7 h-7 items-center justify-center rounded-full text-gray-400 hover:text-gray-700 dark:text-[#8896a8] dark:hover:text-[#b7ff00] hover:bg-surface-hover transition-all" />
       </div>
 
-      {/* Chart */}
-      {showChart && !overviewMode && (
-        <div className="hidden md:block">
-          <OilPriceChart
-            prices={prices}
-            scale={scale}
-            scrollRef={chartScrollRef}
-            onScroll={handleChartScroll}
-            visibleRange={visibleRange}
-          />
-        </div>
-      )}
-
-      {/* Timeline */}
-      {!overviewMode && (
-        <div className="hidden md:flex flex-1 min-h-0 min-w-0 w-full overflow-hidden">
-          <Timeline
+      {isMobile === null ? (
+        <div className="flex-1 min-h-0" />
+      ) : isMobile ? (
+        <div className="flex flex-1 min-h-0 min-w-0 w-full overflow-hidden">
+          <MobileViews
+            view={mobileView}
+            onViewChange={setMobileView}
             events={filteredEvents}
-            scale={scale}
-            scrollRef={timelineScrollRef}
-            onScroll={handleTimelineScroll}
-            onEventClick={setSelectedEvent}
-            onTypeFilter={toggleType}
+            prices={prices}
+            onEventClick={handleEventClick}
           />
         </div>
+      ) : (
+        <>
+          {/* Chart */}
+          {showChart && !overviewMode && (
+            <div>
+              <OilPriceChart
+                prices={prices}
+                scale={scale}
+                scrollRef={chartScrollRef}
+                onScroll={handleChartScroll}
+                visibleRange={visibleRange}
+              />
+            </div>
+          )}
+
+          {/* Timeline */}
+          {!overviewMode && (
+            <div className="flex flex-1 min-h-0 min-w-0 w-full overflow-hidden">
+              <Timeline
+                events={filteredEvents}
+                scale={scale}
+                scrollRef={timelineScrollRef}
+                onScroll={handleTimelineScroll}
+                onEventClick={handleEventClick}
+                onTypeFilter={toggleType}
+              />
+            </div>
+          )}
+
+          {/* Overview mode */}
+          {overviewMode && (
+            <div className="flex flex-1 min-h-0 min-w-0 w-full">
+              <OverviewPanel events={filteredEvents} onEventClick={handleEventClick} />
+            </div>
+          )}
+        </>
       )}
 
-      {/* Overview mode */}
-      {overviewMode && (
-        <div className="hidden md:flex flex-1 min-h-0 min-w-0 w-full">
-          <OverviewPanel events={filteredEvents} onEventClick={setSelectedEvent} />
-        </div>
-      )}
-
-      <div className="md:hidden flex flex-1 min-h-0 min-w-0 w-full overflow-hidden">
-        <MobileViews events={filteredEvents} prices={prices} onEventClick={setSelectedEvent} />
-      </div>
-
-      <EventCard event={selectedEvent} onClose={() => setSelectedEvent(null)} />
+      <EventCard
+        event={selectedEvent}
+        onClose={() => {
+          setSelectedEvent(null);
+          setEventNavList(null);
+        }}
+        onPrev={handlePrevEvent}
+        onNext={handleNextEvent}
+        positionLabel={positionLabel}
+      />
     </div>
   );
 }

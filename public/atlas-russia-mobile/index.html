@@ -7,10 +7,11 @@
 <title>Atlas Geopolítico da Rússia — celular</title>
 <link rel="stylesheet" href="m.css">
 <link rel="stylesheet" href="/atlas-russia/boas_vindas.css">
-<script>try{var t=localStorage.getItem("mTheme")||localStorage.getItem("atlasTheme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script>try{var q=new URLSearchParams(location.search).get("theme");var t=(q==="light"||q==="dark")?q:(localStorage.getItem("mTheme")||localStorage.getItem("atlasTheme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 </head>
 <body>
 <header>
+  <a id="homeLink" class="homeb" href="/" aria-label="Voltar à Timeline" title="Voltar à Timeline">←</a>
   <div class="ttl"><b>Atlas Geopolítico da Rússia</b><small id="era"></small></div>
   <div class="yr" id="yr">2026</div>
   <button class="th" id="theme" aria-label="Alternar modo dia/noite">☾</button>
@@ -34,12 +35,13 @@
   </section>
   <section id="chartv" hidden>
     <div class="chips" id="chips1">
-      <button data-m="s" class="on">Séries</button><button data-m="b">Bacias</button><button data-m="t">Comércio</button><button data-m="e">Empresas</button><button data-m="w">Mundo</button><button id="csrc" class="info" aria-label="Fonte e notas">ⓘ</button>
+      <button data-m="s" class="on">Séries</button><button data-m="b">Bacias</button><button data-m="t">Comércio</button><button data-m="f">Fluxos</button><button data-m="e">Empresas</button><button data-m="w">Mundo</button><button id="csrc" class="info" aria-label="Fonte e notas">ⓘ</button>
     </div>
     <div class="chips" id="chips2"></div>
     <div id="lg"></div>
     <div id="zc"><span id="zr"></span><button data-z="in" aria-label="Aproximar">＋</button><button data-z="out" aria-label="Afastar">－</button><button data-z="reset" aria-label="Período inteiro">⟲</button></div>
     <svg id="chart"></svg>
+    <div id="skBox" hidden><svg id="skSvg" role="img" aria-label="Fluxos de bacias, rotas e destinos"></svg><div id="skMsg" class="sk-msg" hidden></div></div>
     <div id="readout"></div>
   </section>
 </main>

@@ -56,7 +56,7 @@ export default function SourcesPage() {
         </div>
         <Link
           href="/"
-          className="px-3 py-1.5 text-xs font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 dark:text-[#f2f7f4] dark:bg-[#151c24] dark:hover:bg-[#1d2a36] rounded-md transition-colors border border-line-subtle"
+          className="px-3 py-1.5 text-xs font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 dark:text-[#f2f7f4] dark:bg-[#151c24] dark:hover:bg-[#1d2a36] rounded-md transition-colors border border-line-subtle whitespace-nowrap shrink-0"
         >
           ← Voltar ao Início
         </Link>
@@ -86,17 +86,17 @@ export default function SourcesPage() {
                     {source.year}
                   </span>
                 </div>
-                <div className="flex gap-4">
-                  <div className="shrink-0 hidden sm:block">
+                <div className="flex gap-3 sm:gap-4">
+                  <div className="shrink-0 block">
                     {source.imageUrl ? (
                       <img
                         src={source.imageUrl}
                         alt={source.title}
-                        className="w-20 h-28 object-cover rounded-md border border-line-strong bg-surface"
+                        className="w-14 h-20 sm:w-20 sm:h-28 object-cover rounded-md border border-line-strong bg-surface"
                         loading="lazy"
                       />
                     ) : (
-                      <div className="w-20 h-28 flex items-center justify-center rounded-md border border-line-subtle bg-surface-alt">
+                      <div className="w-14 h-20 sm:w-20 sm:h-28 flex items-center justify-center rounded-md border border-line-subtle bg-surface-alt">
                         <SourceIcon type={source.type} />
                       </div>
                     )}

@@ -209,7 +209,7 @@ export function OverviewPanel({ events, onEventClick }: Props) {
                     key={event.id}
                     type="button"
                     className="absolute group hover:z-20 p-0 border-0 bg-transparent cursor-pointer"
-                    style={{ left: x, top: 0, width: 1, height: rowH }}
+                    style={{ left: x, top: chipY, width: 1, height: CHIP_H + CHIP_BAR_GAP + barH }}
                     onMouseEnter={(e) => {
                       const rect = e.currentTarget.getBoundingClientRect();
                       setTooltip({
@@ -224,7 +224,7 @@ export function OverviewPanel({ events, onEventClick }: Props) {
                     <div
                       className="absolute -translate-x-1/2 rounded-full whitespace-nowrap overflow-hidden text-ellipsis font-medium leading-none opacity-80 group-hover:opacity-100 transition-opacity"
                       style={{
-                        top: chipY,
+                        top: 0,
                         fontSize: 10,
                         padding: "2.5px 5px",
                         height: CHIP_H,
@@ -243,7 +243,7 @@ export function OverviewPanel({ events, onEventClick }: Props) {
                     <div
                       className="absolute -translate-x-1/2 rounded-[2px] opacity-60 group-hover:opacity-90 transition-opacity"
                       style={{
-                        top: barY,
+                        top: CHIP_H + CHIP_BAR_GAP,
                         width: BAR_W,
                         height: barH,
                         backgroundColor: color,
@@ -263,7 +263,7 @@ export function OverviewPanel({ events, onEventClick }: Props) {
       {/* Legend */}
       <div
         className="shrink-0 flex flex-wrap items-center gap-x-5 gap-y-1 px-1"
-        style={{ height: LEGEND_H, paddingTop: 8 }}
+        style={{ minHeight: LEGEND_H, paddingTop: 8, paddingBottom: 8 }}
       >
         {legendTypes.map((type) => {
           const color = getColor(type);
