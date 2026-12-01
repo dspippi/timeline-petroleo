@@ -27,7 +27,7 @@
     "id": "us-civil-war-impact-1861",
     "title": "Guerra Civil Americana",
     "start_date": "1861-04-12",
-    "end_date": "1865-04-89",
+    "end_date": "1865-04-09",
     "country": "Estados Unidos",
     "region": "América do Norte",
     "type": "war",
@@ -70,6 +70,18 @@
     "company": "Branobel",
     "wikipedia": "https://en.wikipedia.org/wiki/Baku_oil_boom",
     "description": "O governo russo aboliu o monopólio czarista e abriu a exploração em Baku em 1872, atraindo investidores como a família Nobel, que a partir de 1874 introduziram refinarias, oleodutos e navios-tanque para exportação."
+  },
+  {
+    "id": "branobel-baku-russian-empire-1879",
+    "title": "Branobel e o Auge de Baku no Império Russo",
+    "start_date": "1879-05-18",
+    "end_date": null,
+    "country": "Rússia",
+    "region": "Europa",
+    "type": "company",
+    "company": "Branobel",
+    "wikipedia": "https://en.wikipedia.org/wiki/Branobel",
+    "description": "Os irmãos Ludvig e Robert Nobel fundam a Branobel em Baku, primeira petroleira integrada do Império Russo, pioneira em oleodutos, refinarias e no petroleiro moderno Zoroaster. Com o avanço dos Nobel (rota do Volga) e dos Rothschild (rota de Batumi), o Império chega a produzir cerca de metade do petróleo mundial em 1901, antes do baque da Revolução de 1905."
   },
   {
     "id": "tidewater-o-1-oleoduto-de-longa-distancia-1879",
@@ -257,11 +269,11 @@
     "start_date": "1917-03-08",
     "end_date": "1922-10-25",
     "country": "Rússia",
-    "region": "Ásia",
+    "region": "Europa",
     "type": "policy",
     "company": null,
     "wikipedia": "https://en.wikipedia.org/wiki/Russian_Revolution",
-    "description": "Os bolcheviques tomam o poder e nacionalizam toda a indústria russa, alterando drasticamente o fluxo de óleo para o Ocidente."
+    "description": "Os bolcheviques tomam o poder e nacionalizam a indústria petrolífera (decreto de junho de 1918; em Baku, com a entrada do Exército Vermelho em 1920, nasce a estatal Azneft). Os Nobel vendem seus direitos à Standard Oil e, a partir do 1º Plano Quinquenal (1928), o petróleo passa a operar sob metas de volume do Gosplan."
   },
   {
     "id": "teapot-dome-scandal-1922",
@@ -334,6 +346,18 @@
     "company": null,
     "wikipedia": "https://en.wikipedia.org/wiki/Great_Depression",
     "description": "A quebra da bolsa derruba o consumo mundial de combustíveis, gerando um excedente que forçou o fechamento de inúmeras produtoras independentes nos EUA."
+  },
+  {
+    "id": "ishimbay-segundo-baku-volga-urais-1932",
+    "title": "Ishimbay: Nasce o \"Segundo Baku\" (Volga-Urais)",
+    "start_date": "1932-05-16",
+    "end_date": null,
+    "country": "Rússia",
+    "region": "Europa",
+    "type": "discovery",
+    "company": "Bashneft",
+    "wikipedia": "https://en.wikipedia.org/wiki/Volga-Ural_Petroleum_and_Gas_Province",
+    "description": "Jorra petróleo comercial em Ishimbay, no Bascortostão, inaugurando a bacia Volga-Urais no interior soviético, longe das fronteiras do Cáucaso. A aposta de Stalin se paga na 2ª Guerra Mundial (1942), quando Hitler mira Baku e é barrado em Stalingrado; com a descoberta de Romashkino (1948), o Volga-Urais supera o Cáspio nos anos 1950."
   },
   {
     "id": "descoberta-de-petroleo-no-bahrein-1932",
@@ -511,21 +535,9 @@
     "country": "Irã",
     "region": "Oriente Médio",
     "type": "policy",
-    "company": "Anglo-Iranian Oil Company",
+    "company": "Anglo-Iranian Oil Company (AIOC); National Iranian Oil Company (NIOC)",
     "wikipedia": "https://en.wikipedia.org/wiki/Nationalization_of_the_Iranian_oil_industry",
-    "description": "O parlamento iraniano aprova a nacionalização em março de 1951; em 1º de maio o Xá assina os decretos de implementação, expropriando a Anglo-Iranian Oil Company e gerando uma crise diplomática que levaria ao golpe de Estado de 1953."
-  },
-  {
-    "id": "nacionalizacao-do-petroleo-no-ira-1951",
-    "title": "Nacionalização do Petróleo no Irã",
-    "start_date": "1951-05-01",
-    "end_date": null,
-    "country": "Irã",
-    "region": "Oriente Médio",
-    "type": "policy",
-    "company": " Anglo-Iranian Oil Company (AIOC);National Iranian Oil Company (NIOC)",
-    "wikipedia": "https://en.wikipedia.org/wiki/Nationalization_of_the_Iranian_oil_industry",
-    "description": "Sob a liderança de Mohammed Mossadegh, o Irã nacionaliza sua indústria petrolífera, encerrando décadas de controle britânico. A lei transformou a poderosa Anglo-Iraniana na \"Ex-Companhia\" e estabeleceu a NIOC para gerir os recursos nacionais. Considerado um ato de soberania e \"limpeza ritual\" contra o colonialismo, o evento desencadeou uma severa crise global, levando ao embargo naval britânico e à paralisia econômica iraniana."
+    "description": "O parlamento iraniano aprova a nacionalização em março de 1951 e, em 1º de maio, o Xá assina os decretos sob liderança do primeiro-ministro Mohammed Mossadegh. A medida expropriou a Anglo-Iranian Oil Company, criou a estatal NIOC e desencadeou embargo naval britânico e severa crise diplomática que culminaria no golpe de 1953."
   },
   {
     "id": "criacao-da-eni-1953",
@@ -720,6 +732,30 @@
     "description": "O petróleo torna-se o combustível mais utilizado no mundo em conteúdo energético, consolidando a era moderna dependente de hidrocarbonetos."
   },
   {
+    "id": "druzhba-pipeline-inauguration-1964",
+    "title": "Inauguração do Oleoduto Druzhba",
+    "start_date": "1964-10-15",
+    "end_date": null,
+    "country": "Rússia",
+    "region": "Europa",
+    "type": "tecnologia",
+    "company": "Transneft",
+    "wikipedia": "https://en.wikipedia.org/wiki/Druzhba_pipeline",
+    "description": "Entra em operação o sistema Druzhba (\"Amizade\"), maior rede de oleodutos do mundo, levando o petróleo do Volga-Urais — e, a partir de 1976, também da Sibéria Ocidental — aos aliados do Comecon (Polônia, Alemanha Oriental, Tchecoslováquia e Hungria), transformando o óleo soviético em instrumento de integração geopolítica."
+  },
+  {
+    "id": "samotlor-west-siberia-discovery-1965",
+    "title": "Descoberta de Samotlor (Sibéria Ocidental)",
+    "start_date": "1965-05-29",
+    "end_date": null,
+    "country": "Rússia",
+    "region": "Europa",
+    "type": "discovery",
+    "company": "Rosneft",
+    "wikipedia": "https://en.wikipedia.org/wiki/Samotlor_Field",
+    "description": "Descoberto sob um lago nos pântanos do Ob, Samotlor torna-se o maior campo de petróleo da história russa, atingindo cerca de 3,2 milhões de barris/dia em 1980. A ascensão da Sibéria Ocidental eleva a URSS à liderança mundial de produção em 1974 (pico soviético de ~12,5 milhões de bpd em 1988)."
+  },
+  {
     "id": "six-day-war-embargo-1967",
     "title": "Guerra dos Seis Dias",
     "start_date": "1967-06-05",
@@ -778,6 +814,18 @@
     "company": "Phillips Petroleum",
     "wikipedia": "https://en.wikipedia.org/wiki/North_Sea_oil",
     "description": "A Phillips Petroleum descobre o campo Ekofisk na plataforma Ocean Viking e notifica oficialmente o governo norueguês em 23 de dezembro de 1969, transformando Reino Unido e Noruega em produtores de peso fora do controle da OPEP."
+  },
+  {
+    "id": "gas-for-pipes-west-germany-1970",
+    "title": "Acordo \"Gás por Tubos\" com a Alemanha Ocidental",
+    "start_date": "1970-02-01",
+    "end_date": null,
+    "country": "Rússia",
+    "region": "Europa",
+    "type": "policy",
+    "company": "Gazprom; Ruhrgas; Mannesmann",
+    "wikipedia": "https://en.wikipedia.org/wiki/Ostpolitik",
+    "description": "No auge da Ostpolitik de Willy Brandt, a URSS firma acordo com a Ruhrgas, a Mannesmann e bancos alemães trocando tubos de grande diâmetro e crédito por 20 anos de fornecimento de gás (primeira entrega em 1973). Expandida pelos gigantes siberianos (Medvezhye, Urengoy) e pelo gasoduto Urengoy–Pomary–Uzhhorod (1984), a ponte energética duraria cinco décadas."
   },
   {
     "id": "eua-a-100-da-producao-1971",
@@ -960,6 +1008,18 @@
     "description": "A invasão do Kuwait por Saddam Hussein ameaça as reservas mundiais e culmina na queima de centenas de poços kuwaitianos pelas tropas em retirada. O impacto foi o 3º choque do petróleo."
   },
   {
+    "id": "ussr-collapse-oil-privatization-1991",
+    "title": "Fim da URSS, Privatizações e Oligarcas",
+    "start_date": "1991-12-26",
+    "end_date": "1998-08-17",
+    "country": "Rússia",
+    "region": "Europa",
+    "type": "policy",
+    "company": "Gazprom; LUKoil; Yukos; Surgutneftegas; Rosneft",
+    "wikipedia": "https://en.wikipedia.org/wiki/Dissolution_of_the_Soviet_Union",
+    "description": "Com o fim da URSS, Ucrânia e Belarus tornam-se países de trânsito e o Cáspio sai do controle russo. O gás fica preservado na estatal Gazprom (1989), mas o petróleo é fragmentado pelo Decreto 1403 (1992) e vendido nos leilões \"ações por empréstimos\" (1995), criando os oligarcas. A produção cai quase pela metade até o calote de agosto de 1998, quando a desvalorização do rublo inicia a retomada."
+  },
+  {
     "id": "petrobras-monopoly-end-1995",
     "title": "Fim do Monopólio da Petrobras",
     "start_date": "1995-11-09",
@@ -1032,6 +1092,18 @@
     "description": "A queda de Saddam Hussein desestrutura o setor petrolífero iraquiano, mantendo a oferta instável por mais de uma década."
   },
   {
+    "id": "yukos-affair-rosneft-state-takeover-2004",
+    "title": "Caso Yukos e Retomada Estatal pela Rosneft",
+    "start_date": "2004-12-19",
+    "end_date": null,
+    "country": "Rússia",
+    "region": "Europa",
+    "type": "policy",
+    "company": "Yukos; Rosneft; Gazprom",
+    "wikipedia": "https://en.wikipedia.org/wiki/Yukos",
+    "description": "Após a prisão de Mikhail Khodorkovsky (out/2003), a Yuganskneftegaz — principal produtora da Yukos — é leiloada por dívidas fiscais e transferida à estatal Rosneft. Seguido pela compra da Sibneft pela Gazprom (2005) e pelo controle estatal de Sakhalin-2 (2006), o episódio consolida a era dos \"campeões nacionais\" sob Putin."
+  },
+  {
     "id": "pre-sal-major-discovery-2007",
     "title": "Descoberta do Pré-Sal (Tupi/Lula)",
     "start_date": "2007-11-08",
@@ -1054,6 +1126,30 @@
     "company": null,
     "wikipedia": "https://en.wikipedia.org/wiki/2000s_energy_crisis",
     "description": "Impulsionado pela demanda chinesa e especulação, o petróleo WTI atinge US$ 147,27 por barril em 11 de julho de 2008, seu ápice histórico nominal, antes do tombo causado pela crise financeira global."
+  },
+  {
+    "id": "russia-ukraine-gas-crisis-2009",
+    "title": "Crise do Gás Rússia–Ucrânia e Rotas de Contorno",
+    "start_date": "2009-01-07",
+    "end_date": "2009-01-20",
+    "country": "Rússia",
+    "region": "Europa",
+    "type": "crisis",
+    "company": "Gazprom",
+    "wikipedia": "https://en.wikipedia.org/wiki/Russia%E2%80%93Ukraine_gas_disputes",
+    "description": "Após um corte breve em 2006, a suspensão de duas semanas no fornecimento via Ucrânia em pleno inverno de 2009 deixa Bálcãs e Europa Central sem gás. O episódio evidencia o uso geopolítico do gás e acelera a estratégia russa de contornar o trânsito ucraniano pelo mar, com o Nord Stream 1 (2011) e depois o TurkStream (2020)."
+  },
+  {
+    "id": "espo-sakhalin2-pivot-to-asia-2009",
+    "title": "ESPO e Sakhalin-2: A Virada Russa para a Ásia",
+    "start_date": "2009-12-28",
+    "end_date": null,
+    "country": "Rússia",
+    "region": "Europa",
+    "type": "tecnologia",
+    "company": "Transneft; Gazprom; Rosneft",
+    "wikipedia": "https://en.wikipedia.org/wiki/Eastern_Siberia%E2%80%93Pacific_Ocean_oil_pipeline",
+    "description": "Em 2009, a Rússia inaugura sua primeira planta de GNL (Sakhalin-2, voltada a Japão e Coreia do Sul) e a primeira etapa do oleoduto ESPO, financiado com US$ 25 bilhões chineses. Com o ramal para Daqing (2011) e a chegada ao porto de Kozmino (2012), o óleo da Sibéria Oriental abre a frente asiática, levando a China a se tornar a maior compradora individual em 2017."
   },
   {
     "id": "deepwater-horizon-blowout-2010",
@@ -1102,6 +1198,18 @@
     "company": "Petrobras",
     "wikipedia": "https://pt.wikipedia.org/wiki/Opera%C3%A7%C3%A3o_Lava_Jato",
     "description": "A Polícia Federal deflagra investigação que revela esquema sistêmico de propinas e cartelização nas diretorias da Petrobras, com as maiores empreiteiras do país. O ex-diretor Paulo Roberto Costa torna-se o primeiro grande delator do petrolão, resultando em perda de valor de mercado e paralisia de investimentos."
+  },
+  {
+    "id": "crimea-sanctions-power-of-siberia-2014",
+    "title": "Anexação da Crimeia, Sanções e Power of Siberia",
+    "start_date": "2014-03-18",
+    "end_date": null,
+    "country": "Rússia",
+    "region": "Europa",
+    "type": "war",
+    "company": "Gazprom; Novatek; Rosneft",
+    "wikipedia": "https://en.wikipedia.org/wiki/Annexation_of_Crimea_by_the_Russian_Federation",
+    "description": "A anexação da Crimeia provoca as primeiras sanções setoriais ocidentais, restringindo crédito e tecnologia para o Ártico offshore e o shale russo. Dois meses depois, Moscou e Pequim fecham o contrato de US$ 400 bilhões do gasoduto Power of Siberia (em operação desde dez/2019), enquanto a Novatek avança no Ártico com o Yamal LNG (2017)."
   },
   {
     "id": "opec-shale-price-war-2014",
@@ -1221,7 +1329,7 @@
     "type": "war",
     "company": null,
     "wikipedia": "https://en.wikipedia.org/wiki/Russian_invasion_of_Ukraine",
-    "description": "O conflito provoca sanções massivas ao petróleo russo e reconfigura as rotas globais de energia, elevando o Brent acima de US$ 100 e gerando alto impacto no marcado de Gás Natural."
+    "description": "Dois dias após a Alemanha suspender a certificação do Nord Stream 2 (22/02), a Rússia invade a Ucrânia em larga escala. O conflito dispara as maiores sanções já impostas a um grande produtor — incluindo o embargo marítimo da UE e o teto de preço de US$ 60/barril do G7 em dezembro, levando Moscou a redirecionar petróleo à Índia e à China via \"frota sombra\" — rompe a relação energética com a Europa construída desde 1970, eleva o Brent acima de US$ 100 e gera crise histórica no mercado europeu de gás natural."
   },
   {
     "id": "nord-stream-sabotage-2022",
@@ -1233,7 +1341,55 @@
     "type": "war",
     "company": "Nord Stream AG",
     "wikipedia": "https://en.wikipedia.org/wiki/Nord_Stream_pipeline_sabotage",
-    "description": "Explosões submarinas no Mar Báltico destroem os gasodutos Nord Stream 1 e 2, encerrando a principal rota de gás russo para a Europa e a dependência energética alemã de Moscou."
+    "description": "Explosões submarinas no Mar Báltico rompem três das quatro linhas dos gasodutos Nord Stream 1 e 2 (apenas uma linha do Nord Stream 2 permanece intacta), encerrando definitivamente a principal artéria de gás russo para a Alemanha e selando a ruptura energética com Moscou."
+  },
+  {
+    "id": "red-sea-shipping-crisis-2023",
+    "title": "Crise do Mar Vermelho (Ataques Houthis)",
+    "start_date": "2023-11-19",
+    "end_date": null,
+    "country": "Iêmen",
+    "region": "Oriente Médio",
+    "type": "war",
+    "company": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Red_Sea_crisis",
+    "description": "Militantes houthis do Iêmen iniciam ataques com drones e mísseis contra embarcações comerciais no estreito de Bab el-Mandeb em retaliação à guerra em Gaza. Grandes petroleiras e armadores abandonam a rota do Canal de Suez e desviam navios pelo Cabo da Boa Esperança, alongando viagens e elevando fretes e seguros."
+  },
+  {
+    "id": "cop28-dubai-fossil-fuels-2023",
+    "title": "COP28 em Dubai: Transição para Longe dos Fósseis",
+    "start_date": "2023-12-13",
+    "end_date": null,
+    "country": "Emirados Árabes Unidos",
+    "region": "Oriente Médio",
+    "type": "policy",
+    "company": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/2023_United_Nations_Climate_Change_Conference",
+    "description": "Quase 200 países aprovam o Consenso dos Emirados Árabes Unidos na COP28, primeiro acordo climático da ONU em 30 anos a citar explicitamente os combustíveis fósseis, conclamando uma transição ordenada para longe de petróleo, gás e carvão rumo à neutralidade de carbono até 2050."
+  },
+  {
+    "id": "angola-leaves-opec-2024",
+    "title": "Saída de Angola da OPEP",
+    "start_date": "2024-01-01",
+    "end_date": null,
+    "country": "Angola",
+    "region": "África",
+    "type": "policy",
+    "company": "Sonangol",
+    "wikipedia": "https://en.wikipedia.org/wiki/OPEC",
+    "description": "Após 16 anos como membro, Angola oficializa sua saída da OPEP em razão de disputas sobre cotas de produção reduzidas para 1,11 milhão de barris/dia. A ruptura expõe tensões crescentes entre produtores africanos e a liderança saudita sobre limites de oferta no cartel."
+  },
+  {
+    "id": "russia-ukraine-transit-end-rosneft-lukoil-sanctions-2025",
+    "title": "Fim do Trânsito pela Ucrânia e Sanções a Rosneft e LUKoil",
+    "start_date": "2025-01-01",
+    "end_date": "2025-10-22",
+    "country": "Rússia",
+    "region": "Europa",
+    "type": "policy",
+    "company": "Gazprom; Rosneft; LUKoil",
+    "wikipedia": "https://en.wikipedia.org/wiki/Russia_in_the_European_energy_sector",
+    "description": "Em 1º de janeiro de 2025 encerra-se o histórico trânsito de gás russo pela Ucrânia, deixando o TurkStream como única rota por duto até a UE. Em setembro, Gazprom e CNPC assinam memorando para o Power of Siberia 2 (ainda sem acordo de preço); em 22 de outubro, os EUA sancionam diretamente Rosneft e LUKoil, pressionando metade das exportações russas e forçando a LUKoil a negociar seus ativos no exterior."
   },
   {
     "id": "buzios-record-1million-2025",
@@ -1272,6 +1428,18 @@
     "description": "A captura de Nicolás Maduro em 3 de janeiro de 2026 marcou uma ruptura política e energética na Venezuela. Preso e levado a Nova York sob acusações ligadas a narcoterrorismo e tráfico, Maduro deixou um vácuo preenchido por Delcy Rodríguez como presidente interina. A mudança decisiva veio no petróleo: Caracas retomou exportações aos EUA e iniciou reformas para ampliar a participação estrangeira no setor. Com as maiores reservas provadas do mundo, a Venezuela voltou ao centro da disputa energética global."
   },
   {
+    "id": "eu-russian-gas-ban-port-drone-strikes-2026",
+    "title": "Banimento Europeu do Gás Russo e Ataques a Terminais",
+    "start_date": "2026-01-26",
+    "end_date": "2026-07-31",
+    "country": "Rússia",
+    "region": "Europa",
+    "type": "policy",
+    "company": "Gazprom; Transneft",
+    "wikipedia": "https://en.wikipedia.org/wiki/REPowerEU",
+    "description": "Em 26 de janeiro de 2026, a UE aprova o Regulamento (UE) 2026/261, proibindo gradualmente todo o gás russo (contratos curtos banidos em abril/junho de 2026; contratos longos de GNL em jan/2027 e de duto em set/2027). Entre março e julho, ataques de drones ucranianos atingem Primorsk, Ust-Luga e Novorossiysk (incluindo CPC e Sheskharis), paralisando cerca de 40% da capacidade marítima de exportação."
+  },
+  {
     "id": "operation-epic-fury-iran-2026",
     "title": "Operação Fúria Épica",
     "start_date": "2026-02-28",
@@ -1296,6 +1464,30 @@
     "description": "Como efeito do bloqueio de Ormuz, o barril dispara nas três semanas seguintes ao início do conflito, ameaçando o suprimento global."
   },
   {
+    "id": "us-naval-blockade-iran-ports-2026",
+    "title": "Bloqueio Naval dos EUA aos Portos Iranianos",
+    "start_date": "2026-04-13",
+    "end_date": null,
+    "country": "Irã",
+    "region": "Oriente Médio",
+    "type": "war",
+    "company": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/Strait_of_Hormuz",
+    "description": "Após o colapso do breve cessar-fogo de abril no conflito com o Irã, os Estados Unidos instituem bloqueio naval formal aos portos iranianos — reinstalado em julho após novo fracasso diplomático — agravando o estrangulamento logístico no Golfo Pérsico e mantendo milhares de embarcações retidas."
+  },
+  {
+    "id": "uae-leaves-opec-2026",
+    "title": "Saída dos Emirados Árabes Unidos da OPEP e OPEP+",
+    "start_date": "2026-05-01",
+    "end_date": null,
+    "country": "Emirados Árabes Unidos",
+    "region": "Oriente Médio",
+    "type": "policy",
+    "company": "ADNOC",
+    "wikipedia": "https://en.wikipedia.org/wiki/OPEC",
+    "description": "Anunciada em 28 de abril e efetivada em 1º de maio de 2026, a saída dos Emirados Árabes Unidos encerra 59 anos de filiação à OPEP. O movimento libera a ADNOC para produzir de forma independente em patamares elevados e altera o equilíbrio interno da OPEP+."
+  },
+  {
     "id": "buzios-8-production-2026",
     "title": "Início da Produção na P-79 (Búzios 8)",
     "start_date": "2026-05-01",
@@ -1306,5 +1498,41 @@
     "company": "Petrobras",
     "wikipedia": "https://agencia.petrobras.com.br/w/negocio/petrobras-antecipa-in%C3%ADcio-de-produ%C3%A7%C3%A3o-de-b%C3%BAzios-8-p-79-",
     "description": "A plataforma P-79, integrante do projeto Búzios 8, inicia produção no pré-sal da Bacia de Santos."
+  },
+  {
+    "id": "foz-do-amazonas-morpho-discovery-2026",
+    "title": "Descoberta na Foz do Amazonas (Poço Morpho)",
+    "start_date": "2026-08-14",
+    "end_date": null,
+    "country": "Brasil",
+    "region": "América Central e do Sul",
+    "type": "discovery",
+    "company": "Petrobras",
+    "wikipedia": "https://agencia.petrobras.com.br/",
+    "description": "A Petrobras confirma a descoberta de petróleo de alta qualidade no poço pioneiro Morpho (bloco FZA-M-59), em águas ultraprofundas (2.886 m) na Bacia da Foz do Amazonas, a 175 km da costa do Amapá. Em outubro de 2026 a estatal confirma uma 2ª e uma 3ª camadas de óleo no mesmo poço, consolidando a Margem Equatorial como nova fronteira exploratória."
+  },
+  {
+    "id": "iea-weo-2026-hormuz-shock-2026",
+    "title": "WEO 2026 (AIE): Crise de Ormuz como Maior Choque Energético",
+    "start_date": "2026-11-19",
+    "end_date": null,
+    "country": "Global",
+    "region": "Global",
+    "type": "crisis",
+    "company": null,
+    "wikipedia": "https://www.iea.org/reports/world-energy-outlook-2026",
+    "description": "Em meio a nova escalada militar no Estreito de Ormuz em novembro, a Agência Internacional de Energia publica o World Energy Outlook 2026 classificando o bloqueio como a maior ameaça à segurança energética da história, com perdas acumuladas estimadas em 2,8 bilhões de barris de petróleo e 60 bilhões de m³ de gás."
+  },
+  {
+    "id": "opec-plus-42nd-meeting-impasse-2026",
+    "title": "Impasse na 42ª Reunião da OPEP+ sobre Cotas de 2027",
+    "start_date": "2026-11-29",
+    "end_date": null,
+    "country": "Global",
+    "region": "Global",
+    "type": "policy",
+    "company": null,
+    "wikipedia": "https://www.opec.org/",
+    "description": "A 42ª reunião ministerial da OPEP+ termina sem consenso para as cotas anuais de 2027 após divergências de Iraque e Cazaquistão sobre revisões independentes de capacidade produtiva. O grupo congela metas para o 1º trimestre e adia a definição para junho de 2027, enquanto o Brent recua para cerca de US$ 95 após o repique de outubro acima de US$ 117."
   }
 ]

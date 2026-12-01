@@ -42,9 +42,45 @@
     "id": "oil-prices-eia-brent",
     "title": "Spot Prices — Brent Crude Oil (RBRTE)",
     "author": "U.S. Energy Information Administration (EIA)",
-    "year": 2025,
+    "year": 2026,
     "type": "dataset",
     "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=RBRTE&f=M",
     "description": "Dados mensais do preço spot do petróleo Brent (série RBRTE) fornecidos pela API aberta da EIA. Utilizados no gráfico de preços da Timeline para cobrir o período de 1987 até o presente, com atualização automática via API."
+  },
+  {
+    "id": "energy-institute-srwe-2026",
+    "title": "Statistical Review of World Energy 2026",
+    "author": "Energy Institute",
+    "year": 2026,
+    "type": "dataset",
+    "url": "https://www.energyinst.org/statistical-review",
+    "description": "Base histórica de produção, comércio e preços de petróleo e gás utilizada no Atlas da Rússia e na cronologia global."
+  },
+  {
+    "id": "iea-weo-2026",
+    "title": "World Energy Outlook 2026",
+    "author": "International Energy Agency (IEA)",
+    "year": 2026,
+    "type": "report",
+    "url": "https://www.iea.org/reports/world-energy-outlook-2026",
+    "description": "Análise dos impactos da crise do Estreito de Ormuz de 2026 e cenários globais de oferta e segurança energética."
+  },
+  {
+    "id": "gustafson-wheel-of-fortune",
+    "title": "Wheel of Fortune: The Battle for Oil and Power in Russia",
+    "author": "Thane Gustafson",
+    "year": 2012,
+    "type": "book",
+    "url": "https://www.hup.harvard.edu/books/9780674066472",
+    "description": "Referência central do Atlas da Rússia sobre o colapso soviético, privatizações, oligarcas e retomada estatal sob Putin."
+  },
+  {
+    "id": "gustafson-the-bridge",
+    "title": "The Bridge: Natural Gas in a Redivided Europe",
+    "author": "Thane Gustafson",
+    "year": 2020,
+    "type": "book",
+    "url": "https://www.hup.harvard.edu/books/9780674987951",
+    "description": "História da relação de gás natural entre URSS/Rússia e Europa desde o acordo gás por tubos (1970) até o Nord Stream."
   }
 ]
