@@ -12,7 +12,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const SVGNS="http://www.w3.org/2000/svg";
 
 /* ---------- classes de alinhamento (cores como na figura de referência) ---------- */
-const CL={ru:"#8a8880",ally:"#7b6fe0",partner:"#d9532b",west:"#3b82e0",asia:"#1f9d76",oth:"#9aa0a6"};
+const CL={ru:"#8a8880",ally:"#7b6fe0",partner:"#2e9e5b",west:"#3b82e0",asia:"#d97706",oth:"#9aa0a6"};
 const CORDER=["ru","ally","partner","west","asia","oth"];
 const WARSAW=new Set(["Tchecoslováquia","Alemanha Oriental","Polônia","Hungria","Bulgária","Romênia","Cuba","Mongólia"]);
 const OTSC=new Set(["Belarus","Cazaquistão","Quirguistão","Armênia","Tajiquistão"]);
@@ -222,21 +222,57 @@ function build(f,y,dom,sea){
   return {f,y,unit,P:Pn,Pall:P,E,Ex,D,Dreal,dom,sea,nodes:N3,links:L3,ndest:dest.length,est:{}};}
  return {f,y,unit,P,Pall:P,E,Ex:E,D,Dreal,dom,sea,nodes,links,ndest:dest.length,est:{}};}
 
+function summarizeModel(M){
+ if(!M||M.empty||!M.nodes)return M;
+ const byC=[[],[],[]];M.nodes.forEach(n=>byC[n.col].push(n));
+ const bKeep=new Set(byC[0].filter(n=>n.id!=="b:Outras bacias").sort((a,b)=>b.v-a.v).slice(0,3).map(n=>n.id));
+ const rEx=byC[1].filter(n=>n.id!=="r:int").sort((a,b)=>b.v-a.v);
+ const rKeep=new Set([...(byC[1].some(n=>n.id==="r:int")?["r:int"]:[]),...rEx.slice(0,4).map(n=>n.id)]);
+ const dKeep=new Set();
+ byC[2].forEach(n=>{if(n.id==="d:Rússia")dKeep.add(n.id);});
+ byC[2].filter(n=>n.id!=="d:Rússia"&&n.id!=="d:oth"&&!n.id.startsWith("d:g")).sort((a,b)=>b.v-a.v).slice(0,4).forEach(n=>dKeep.add(n.id));
+ const mapId=new Map(),nodes=[],bOth=[],rOth=[],dOth=[];
+ byC[0].forEach(n=>{if(bKeep.has(n.id)){mapId.set(n.id,n.id);nodes.push(n);}else{mapId.set(n.id,"b:Outras");bOth.push(n);}});
+ byC[1].forEach(n=>{if(rKeep.has(n.id)){mapId.set(n.id,n.id);nodes.push(n);}else{mapId.set(n.id,"r:out");rOth.push(n);}});
+ byC[2].forEach(n=>{if(dKeep.has(n.id)){mapId.set(n.id,n.id);nodes.push(n);}else{mapId.set(n.id,"d:out");dOth.push(n);}});
+ const addGrp=(id,col,lab,cls,arr)=>{if(!arr.length)return;
+  if(arr.length===1&&id!=="b:Outras"&&arr[0].id!=="b:Outras bacias"&&!arr[0].id.startsWith("d:g")&&arr[0].id!=="d:oth"){
+   mapId.set(arr[0].id,arr[0].id);nodes.push(arr[0]);return;}
+  const v=arr.reduce((s,n)=>s+n.v,0),items=[];
+  arr.forEach(n=>{if(n.items&&n.items.length)n.items.forEach(it=>items.push(it));else items.push([n.lab,n.v]);});
+  nodes.push({id,col,lab,v,cls,group:true,items});};
+ addGrp("b:Outras",0,"Outras bacias","ru",bOth);
+ addGrp("r:out",1,"Outras rotas","ru",rOth);
+ addGrp("d:out",2,"Outros países","oth",dOth);
+ const lMap=new Map();
+ M.links.forEach(l=>{
+  const s=mapId.get(l.s)||l.s,t=mapId.get(l.t)||l.t,k=s+">"+t;
+  const curL=lMap.get(k);
+  if(curL)curL.v+=l.v;
+  else lMap.set(k,{s,t,v:l.v,k:l.k,cls:t==="d:out"?"oth":l.cls});
+ });
+ return Object.assign({},M,{nodes,links:[...lMap.values()],summarized:true});
+}
+
 /* ---------- layout ---------- */
 function layout(M,W,H,fixedMax){
  const cols=[[],[],[]];
- const ordB=n=>{const i=BORD.indexOf(n.lab);return i<0?99:i;};
+ const ordB=n=>{if(n.id==="b:Outras"||n.lab==="Outras bacias")return 999;const i=BORD.indexOf(n.lab);return i<0?99:i;};
  M.nodes.forEach(n=>cols[n.col].push(n));
  cols[0].sort((a,b)=>ordB(a)-ordB(b));
- cols[1].sort((a,b)=>{const o=ROUTE_ORDER[M.f];return o.indexOf(a.id.slice(2))-o.indexOf(b.id.slice(2));});
- cols[2].sort((a,b)=>{const ca=CORDER.indexOf(a.cls),cb=CORDER.indexOf(b.cls);if(ca!==cb)return ca-cb;return b.v-a.v;});
- const gap=n=>Math.max(3,Math.min(10,H/(n*4)));
+ cols[1].sort((a,b)=>{if(a.id==="r:out")return 1;if(b.id==="r:out")return -1;const o=ROUTE_ORDER[M.f];return o.indexOf(a.id.slice(2))-o.indexOf(b.id.slice(2));});
+ cols[2].sort((a,b)=>{
+  if(a.id==="d:Rússia")return -1;if(b.id==="d:Rússia")return 1;
+  if(a.id==="d:out")return 1;if(b.id==="d:out")return -1;
+  if(M.summarized)return b.v-a.v;
+  const ca=CORDER.indexOf(a.cls),cb=CORDER.indexOf(b.cls);if(ca!==cb)return ca-cb;return b.v-a.v;});
+ const gap=n=>Math.max(3,Math.min(10,H/(Math.max(1,n)*4)));
  const tot=M.P;let ky=Infinity;
  cols.forEach(c=>{if(!c.length)return;const g=gap(c.length);ky=Math.min(ky,(H-g*(c.length-1))/Math.max(1e-9,c.reduce((a,n)=>a+n.v,0)));});
  if(fixedMax)ky=Math.min(ky,Math.max(40,H-6*20)/fixedMax);
  const geo={nodes:{},links:{}};
- const NODE_W=12,pad=8;
- const xs=[pad,Math.round(W*0.40),W-pad-NODE_W-0];
+ const NODE_W=W<440?9:12,pad=W<440?5:8;
+ const xs=[pad,Math.round(W*(W<440?0.42:0.40)),W-pad-NODE_W];
  cols.forEach((c,ci)=>{const g=gap(c.length);const hh=c.reduce((a,n)=>a+Math.max(1.5,n.v*ky),0)+g*(c.length-1);let y=(H-hh)/2;
   c.forEach(n=>{const h=Math.max(1.5,n.v*ky);geo.nodes[n.id]={x:xs[ci],w:NODE_W,y,h,v:n.v,col:ci,node:n};y+=h+g;});});
  // posições dos rótulos (sem sobreposição)
@@ -256,11 +292,23 @@ function layout(M,W,H,fixedMax){
 
 /* ---------- interface ---------- */
 const box=document.createElement("div");box.id="skBox";box.hidden=true;
-box.innerHTML='<div class="sk-head"><div class="sk-t"><b id="skTitle"></b><span id="skSub"></span></div><div class="sk-row"><div class="sk-leg" id="skLeg"></div><div class="sk-btns"><button type="button" class="sk-sc" id="skSea" title="Rotas marítimas: portos do Báltico, do Mar Negro e do Ártico (petróleo) e GNL (gás). Dutos e ferrovias não entram aqui">Rotas marítimas: incluídas</button><button type="button" class="sk-sc" id="skDom" title="Inclui ou tira o consumo interno da Rússia. Sem ele, o desenho mostra só o que sai do país">Consumo interno: oculto</button><button type="button" class="sk-sc" id="skScale" title="Escala por ano: o gráfico enche a altura. Escala fixa: a mesma largura por unidade em todos os anos, para ver o fluxo crescer e encolher">Escala: por ano</button><button type="button" class="sk-sc" id="skTall" title="Alternar altura expandida do diagrama de fluxos">Expandir ⤢</button></div></div></div><div class="sk-body"><svg id="skSvg" role="img" aria-label="Fluxos de bacias, rotas e destinos"></svg><div class="sk-msg" id="skMsg" hidden></div></div><div class="sk-foot" id="skFoot"></div>';
+box.innerHTML='<div class="sk-head"><b id="skTitle"></b><div class="sk-btns"><button type="button" class="sk-sc" id="skMode" title="Resumido: principais origens, rotas e compradores. Detalhado: todos os fluxos">Resumido</button><button type="button" class="sk-sc" id="skSea" title="Incluir ou ocultar rotas marítimas e terminais de GNL">Mar ✓</button><button type="button" class="sk-sc" id="skDom" title="Incluir ou ocultar consumo interno da Rússia/URSS">Interno ✓</button><button type="button" class="sk-sc" id="skScale" title="Escala por ano ou fixa para comparar o volume entre anos">Escala: ano</button><button type="button" class="sk-sc" id="skTall" title="Alternar altura expandida do diagrama de fluxos">⤢</button><button type="button" class="sk-sc" id="skInfoBtn" aria-expanded="false" aria-controls="skInfoPop" title="Detalhes e fontes do diagrama de fluxos">ⓘ Info</button></div></div><div class="sk-body"><svg id="skSvg" role="img" aria-label="Fluxos de bacias, rotas e destinos"></svg><div class="sk-msg" id="skMsg" hidden></div><div id="skInfoPop" role="dialog" aria-label="Informações do gráfico de fluxos" hidden><div class="sk-ih"><b id="skInfoTitle"></b><button type="button" class="sk-ix" aria-label="Fechar">×</button></div><p id="skSub"></p><div class="sk-foot" id="skFoot"></div></div></div><div class="sk-leg" id="skLeg"></div>';
 let svg,gl,gn,gt,gf;
 function attach(){const fig=$("#fig");if(!fig)return;fig.appendChild(box);svg=box.querySelector("#skSvg");
  svg.innerHTML='<g id="skL"></g><g id="skN"></g><g id="skT"></g>';gl=svg.querySelector("#skL");gn=svg.querySelector("#skN");gt=svg.querySelector("#skT");}
-let ON=false,DOM=false,SEA=true,FUEL="o",YR=2025,FIXED=false,cur=null,anim=null,TARGET=null,MODEL=null,SIZE={w:0,h:0};
+let ON=false,DOM=true,SEA=true,RESUMIDO=true,FUEL="o",YR=2025,FIXED=false,cur=null,anim=null,TARGET=null,MODEL=null,SIZE={w:0,h:0};
+const ROUTE_FOCUS={dr:"Druzhba",bl:"Báltico",bk:"Novorossiysk",ar:"Varandey",rl:"ESPO",fe:"Sakhalin",ua:"Urengoy",ye:"Yamal–Europa",n1:"Nord Stream",bs:"Blue Stream",ts:"TurkStream",ps:"Power of Siberia",ca:"Bukhara",ls:"Sakhalin",ly:"Yamal LNG"};
+function focusNode(n){
+ if(!n||!window.__atlasFocus)return;
+ if(n.id==="b:Outras"||n.id==="b:Outras bacias"||n.id==="r:out"||n.id==="d:out"||n.id==="d:oth"||n.id.startsWith("d:g"))return;
+ if(n.col===0)window.__atlasFocus({kind:"b",basin:n.lab});
+ else if(n.col===1){
+  if(n.id==="r:int")window.__atlasFocus({kind:"c",country:"Rússia"});
+  else window.__atlasFocus({kind:"p",route:ROUTE_FOCUS[n.id.slice(2)]||n.lab});
+ }else if(n.col===2){
+  window.__atlasFocus({kind:"c",country:n.id.startsWith("d:Rússia")?"Rússia":n.lab});
+ }
+}
 const nodeEls=new Map(),linkEls=new Map();
 const el=(tag,attrs,parent)=>{const e=document.createElementNS(SVGNS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;};
 const fmt=v=>{const r=v>=10?Math.round(v):Math.round(v*10)/10;return r.toLocaleString("pt-BR");};
@@ -277,13 +325,18 @@ function apply(){ // desenha o estado `cur` nos elementos SVG
   if(!e){e={rect:el("rect",{rx:1},gn),lab:el("text",{class:"sk-l"},gt),val:null,flag:null,id};nodeEls.set(id,e);
    e.rect.addEventListener("mouseenter",()=>hover(id));e.rect.addEventListener("mouseleave",()=>hover(null));
    e.lab.addEventListener("mouseenter",()=>hover(id));e.lab.addEventListener("mouseleave",()=>hover(null));
+   const onClick=()=>{const gNow=cur&&cur.nodes[id];if(gNow)focusNode(gNow.node);};
+   e.rect.addEventListener("click",onClick);e.lab.addEventListener("click",onClick);
    e.tspan1=el("tspan",{class:"sk-n"},e.lab);e.tspan2=el("tspan",{class:"sk-v"},e.lab);e.tt=el("title",{},e.rect);}
   const n=g.node;const c=n.col===2?CL[n.cls]:(n.col===1?(n.dom?"#8a8880":"#5c5a55"):"#5c5a55");
+  const canFocus=!(id==="b:Outras"||id==="b:Outras bacias"||id==="r:out"||id==="d:out"||id==="d:oth"||id.startsWith("d:g"));
+  e.rect.classList.toggle("sk-go",canFocus);e.lab.classList.toggle("sk-go",canFocus);
   e.rect.setAttribute("x",g.x);e.rect.setAttribute("y",g.y);e.rect.setAttribute("width",g.w);e.rect.setAttribute("height",Math.max(0,g.h));e.rect.setAttribute("fill",c);e.rect.setAttribute("opacity",g.op==null?1:g.op);
   const col=n.col;let tx,anchor;
-  if(col===0){tx=g.x+g.w+6;anchor="start";}else if(col===1){tx=g.x+g.w+6;anchor="start";}else{tx=g.x-(n.flag?26:6);anchor="end";}
+  if(col===0){tx=g.x+g.w+6;anchor="start";}else if(col===1){tx=g.x+g.w+6;anchor="start";}else{tx=g.x-(n.flag?24:6);anchor="end";}
   e.lab.setAttribute("x",tx);e.lab.setAttribute("y",g.ly+4);e.lab.setAttribute("text-anchor",anchor);e.lab.setAttribute("opacity",g.op==null?1:g.op);
-  e.tspan1.textContent=n.lab+" ";e.tspan2.textContent=fmt(g.v);
+  const narrow=SIZE.w<440;const labTxt=narrow&&n.lab.length>17?n.lab.slice(0,15)+"…":n.lab;
+  e.tspan1.textContent=labTxt+" ";e.tspan2.textContent=fmt(g.v);
   e.tt.textContent=tipNode(n,g.v);
   if(n.flag&&!e.flag){e.flag=el("image",{width:20,height:15,preserveAspectRatio:"xMidYMid slice",href:"vendor/flags/"+n.flag+".svg"},gt);}
   else if(!n.flag&&e.flag){e.flag.remove();e.flag=null;}
@@ -346,13 +399,16 @@ function tweenTo(tgt,instant){
 function titleOf(M){const F=FUEL==="g"?"Gás":"Petróleo";return F+" da "+(M.y<=1991?"URSS":"Rússia")+": bacias, rotas e destinos";}
 function render(instant){
  if(!ON||!svg)return;
+ let M=build(FUEL,YR,DOM,SEA);if(RESUMIDO&&!M.empty)M=summarizeModel(M);MODEL=M;
+ const yShow=(YR>=2026?2025:YR),fLab=(FUEL==="g"?"Fluxos de gás (Mm³/d)":"Fluxos de petróleo (kbpd)");
+ $("#skTitle").textContent=fLab+" · "+yShow;
+ const it=$("#skInfoTitle");if(it)it.textContent=titleOf(M)+" · "+yShow;
+ const leg=$("#skLeg");
+ if(window.__atlasSetChartEmpty)window.__atlasSetChartEmpty(!!M.empty,M.msg);
+ if(M.empty){if(anim)cancelAnimationFrame(anim);anim=0;$("#skMsg").hidden=false;$("#skMsg").textContent=M.msg;gl.innerHTML=gn.innerHTML=gt.innerHTML="";nodeEls.clear();linkEls.clear();cur=null;leg.innerHTML="";$("#skSub").textContent="";$("#skFoot").innerHTML=foot(M);return;}
  const r=svg.getBoundingClientRect();if(r.width<50||r.height<50)return;
  const W=Math.round(r.width),H=Math.round(r.height);SIZE={w:W,h:H};
  svg.setAttribute("viewBox","0 0 "+W+" "+H);
- const M=build(FUEL,YR,DOM,SEA);MODEL=M;
- $("#skTitle").textContent=titleOf(M)+" · "+(YR>=2026?2025:YR);
- const leg=$("#skLeg");
- if(M.empty){if(anim)cancelAnimationFrame(anim);anim=0;$("#skMsg").hidden=false;$("#skMsg").textContent=M.msg;gl.innerHTML=gn.innerHTML=gt.innerHTML="";nodeEls.clear();linkEls.clear();cur=null;leg.innerHTML="";$("#skSub").textContent="";$("#skFoot").innerHTML=foot(M);return;}
  $("#skMsg").hidden=true;
  const L=legend(M.y,FUEL),present=new Set(M.nodes.filter(n=>n.col===2).map(n=>n.cls));
  leg.innerHTML=CORDER.filter(c=>present.has(c)).map(c=>'<span class="sk-chip" data-c="'+c+'"><i style="background:'+CL[c]+'"></i>'+esc(L[c])+'</span>').join("");
@@ -360,6 +416,7 @@ function render(instant){
  $("#skFoot").innerHTML=foot(M);
  const geo=layout(M,W,H-0,fixedMax());
  tweenTo(geo,instant||!cur);}
+window.fluxosRender=render;
 function foot(M){
  const g=FUEL==="g";
  const base=g?"Produção e exportação total: Energy Institute (Statistical Review 2026) e anuários soviéticos; país de destino: dados do atlas (relatórios da Gazprom, alfândegas dos importadores, Energy Institute); vazão por duto: operadoras (Nord Stream AG, Gazprom, GTSOU, ENTSOG) quando publicada, senão estimativa do atlas pela capacidade."
@@ -379,6 +436,8 @@ function sync(){
  if(on!==ON){ON=on;box.hidden=!on;if(sec){sec.classList.toggle("sk",on);}
   if(on){FUEL=readFuel();YR=readYear();cur=null;startPoll();requestAnimationFrame(()=>requestAnimationFrame(()=>render(true)));}
   else{stopPoll();if(anim)cancelAnimationFrame(anim);anim=0;
+   if(window.__atlasSetChartEmpty)window.__atlasSetChartEmpty(false);
+   if(window.__atlasChartDraw)requestAnimationFrame(window.__atlasChartDraw);
    if(typeof window.dispatchEvent==="function")window.dispatchEvent(new Event("resize"));}
   return;}
  if(!on)return;
@@ -393,10 +452,19 @@ function init(){
  if(cm)mo.observe(cm,{attributes:true,subtree:true,attributeFilter:["class"]});
  if(cf)mo.observe(cf,{attributes:true,subtree:true,attributeFilter:["class"]});
  new ResizeObserver(()=>{if(ON)render(true);}).observe($("#fig"));
- $("#skSea").addEventListener("click",e=>{SEA=!SEA;e.target.textContent="Rotas marítimas: "+(SEA?"incluídas":"retiradas");render(false);});
- $("#skDom").addEventListener("click",e=>{DOM=!DOM;e.target.textContent="Consumo interno: "+(DOM?"visível":"oculto");render(false);});
- $("#skScale").addEventListener("click",e=>{FIXED=!FIXED;e.target.textContent="Escala: "+(FIXED?"fixa":"por ano");render(false);});
- $("#skTall").addEventListener("click",e=>{const sec=$("#chartSec");if(!sec)return;const t=sec.classList.toggle("sk-tall");e.target.textContent=t?"Reduzir ⤡":"Expandir ⤢";if(window.mlEngine&&window.__mlMap)requestAnimationFrame(()=>window.__mlMap.resize());});
+ $("#skMode").addEventListener("click",e=>{RESUMIDO=!RESUMIDO;e.target.textContent=RESUMIDO?"Resumido":"Detalhado";render(true);});
+ $("#skSea").addEventListener("click",e=>{SEA=!SEA;e.target.textContent="Mar "+(SEA?"✓":"✕");render(false);});
+ $("#skDom").addEventListener("click",e=>{DOM=!DOM;e.target.textContent="Interno "+(DOM?"✓":"✕");render(false);});
+ $("#skScale").addEventListener("click",e=>{FIXED=!FIXED;e.target.textContent="Escala: "+(FIXED?"fixa":"ano");render(false);});
+ $("#skTall").addEventListener("click",e=>{const sec=$("#chartSec");if(!sec)return;const t=sec.classList.toggle("sk-tall");e.target.textContent=t?"⤡":"⤢";if(window.mlEngine&&window.__mlMap)requestAnimationFrame(()=>window.__mlMap.resize());});
+ {const ib=$("#skInfoBtn"),ip=$("#skInfoPop");
+  const closeIP=()=>{if(!ip||ip.hidden)return;ip.hidden=true;if(ib){ib.classList.remove("on");ib.setAttribute("aria-expanded","false");}};
+  if(ib&&ip){
+   ib.addEventListener("click",e=>{e.stopPropagation();const open=ip.hidden;ip.hidden=!open;ib.classList.toggle("on",open);ib.setAttribute("aria-expanded",String(open));});
+   ip.querySelector(".sk-ix")?.addEventListener("click",closeIP);
+   document.addEventListener("click",e=>{if(!ip.hidden&&!e.target.closest("#skInfoPop,#skInfoBtn"))closeIP();});
+   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!ip.hidden)closeIP();});
+  }}
  $("#skLeg").addEventListener("mouseover",e=>{const c=e.target.closest(".sk-chip");if(!c||!cur){hover(null);return;}const k=c.dataset.c;
   linkEls.forEach((el2,key)=>{const g=cur.links[key];const hit=g&&g.cls===k;el2.classList.toggle("hi",!!hit);el2.classList.toggle("lo",!hit);});});
  $("#skLeg").addEventListener("mouseleave",()=>hover(null));

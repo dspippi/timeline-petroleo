@@ -7,23 +7,23 @@
 :root{--big:var(--fz,1)}
 @media (min-width:1400px){
  /* eventos da era (esquerda) */
- body #era{width:min(calc(320px*var(--big)),36%);max-height:calc(100% - 24px)}
+ body:not(.ws3) #era{width:min(calc(320px*var(--big)),36%);max-height:calc(100% - 24px)}
  /* comércio exterior (direita, embaixo) */
- body #trade{width:min(calc(270px*var(--big)),30%);max-height:55%}
+ body:not(.ws3) #trade{width:min(calc(270px*var(--big)),30%);max-height:55%}
  /* ficha aberta ao clicar (direita) */
- body #info{width:min(calc(360px*var(--big)),36%)}
+ body:not(.ws3) #info{width:min(calc(360px*var(--big)),36%)}
  /* governante e empresas */
- body #ruler{max-width:min(calc(300px*var(--big)),40%)}
- body #cpanel{width:min(calc(250px*var(--big)),34%)}
+ body:not(.ws3) #ruler{max-width:min(calc(300px*var(--big)),40%)}
+ body:not(.ws3) #cpanel{width:min(calc(250px*var(--big)),34%)}
 }
 
 /* ---------- painel de eventos como janela (mover e redimensionar) ---------- */
 @media (min-width:701px){
- body #era{resize:both;overflow:auto;min-width:240px;min-height:90px;max-width:calc(100% - 24px)}
- body #era.min{height:auto!important;resize:horizontal}
- body #era>b{cursor:move;touch-action:none;user-select:none}
- body #era.arrastando{opacity:.92;box-shadow:0 6px 22px rgba(0,0,0,.28)}
- body #era.arrastando>b{cursor:grabbing}
+ body:not(.ws3) #era{resize:both;overflow:auto;min-width:240px;min-height:90px;max-width:calc(100% - 24px)}
+ body:not(.ws3) #era.min{height:auto!important;resize:horizontal}
+ body:not(.ws3) #era>b{cursor:move;touch-action:none;user-select:none}
+ body:not(.ws3) #era.arrastando{opacity:.92;box-shadow:0 6px 22px rgba(0,0,0,.28)}
+ body:not(.ws3) #era.arrastando>b{cursor:grabbing}
 }
 
 /* botão de escala completa do gráfico: só durante as trilhas */
@@ -68,9 +68,9 @@ body.mh .pop .mcred{margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid v
 body.mh .mhdr #ana{display:none;position:absolute;top:calc(100% + 4px);right:max(1.5vw,12px);z-index:45;width:min(560px,92vw);flex-wrap:wrap;gap:6px;
  padding:10px 12px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--verde);box-shadow:0 6px 18px #0002}
 body.mh .mhdr #ana.open{display:flex}
-/* linha do tempo: um pouco mais justa, mas com nomes, anos e marcos */
-body.mh .mhdr .yrtrack{padding-bottom:calc(37px*var(--fz))}
-body.mh .mhdr .eraband{height:calc(37px*var(--fz))}
+/* linha do tempo: com faixas de eras, governantes e regimes */
+body.mh .mhdr .yrtrack{padding-bottom:calc(58px*var(--fz))}
+body.mh .mhdr .eraband{height:calc(58px*var(--fz))}
 /* modo */
 body.mh .mseg{display:inline-flex;border:1px solid var(--verde);border-radius:6px;overflow:hidden}
 body.mh .mseg button{border:0;border-radius:0;min-height:calc(28px*var(--fz));padding:0 11px;background:var(--bg);color:var(--verde);font-weight:700}
@@ -152,9 +152,9 @@ body.mh #trail .trh span{min-width:0}
  body .mwin{resize:both;overflow:auto;min-width:200px;min-height:60px}
  body .mwin.mwin-alca{cursor:move}
  body .mwin.arrastando{opacity:.94;box-shadow:0 6px 22px rgba(0,0,0,.28);user-select:none;cursor:grabbing}
- body #rcol.mwin{max-height:calc(100% - 24px)}
- body #ana.mwin{min-height:0}
- body #ana.mwin:not(.open){resize:none}
+ body:not(.ws3) #rcol.mwin{max-height:calc(100% - 24px)}
+ body:not(.ws3) #ana.mwin{min-height:0}
+ body:not(.ws3) #ana.mwin:not(.open){resize:none}
 }
 
 /* ---------- gráfico flutuante: faixa de cima para arrastar ---------- */
@@ -172,12 +172,12 @@ body.mh #trail .trh span{min-width:0}
 .sr-only{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
 /* tabela de dados do gráfico */
-#chartTab{position:fixed;right:12px;bottom:12px;z-index:60;max-height:60vh;max-width:min(94vw,520px);overflow:auto;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;box-shadow:0 4px 18px #0004;padding:8px 10px;font-size:13px}
+#chartTab{position:fixed;right:12px;bottom:12px;z-index:60;max-height:60vh;max-width:min(94vw,520px);overflow:auto;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;box-shadow:0 4px 18px #0004;padding:8px 10px;font-size:calc(13px*var(--fz,1))}
 #chartTab[hidden]{display:none}
 #chartTab .ctb{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
-#chartTab .ctx{background:none;border:1px solid var(--line);color:var(--ink);cursor:pointer;border-radius:4px;padding:2px 8px;font-size:13px}
+#chartTab .ctx{background:none;border:1px solid var(--line);color:var(--ink);cursor:pointer;border-radius:4px;padding:2px 8px;font-size:calc(13px*var(--fz,1))}
 #chartTab table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
-#chartTab th,#chartTab td{padding:2px 8px;text-align:right;border-bottom:1px solid var(--line);font-size:13px}
+#chartTab th,#chartTab td{padding:2px 8px;text-align:right;border-bottom:1px solid var(--line);font-size:calc(12.5px*var(--fz,1))}
 #chartTab thead th{position:sticky;top:0;background:var(--bg)}
 #chartTab tbody th{text-align:left}
 
@@ -195,7 +195,7 @@ body.mh #trail .trh span{min-width:0}
 
 /* ---------- menu Mapa: colunas que quebram em vez de espremer; seletores ao lado do rótulo sem cortar ---------- */
 @media (min-width:701px){
- body #mapPanel{width:min(calc(1180px*var(--fz)),calc(100% - 24px))}
+ body:not(.ws3) #mapPanel{width:min(calc(1180px*var(--fz)),calc(100% - 24px))}
  body #mapPanel .mcols{grid-template-columns:repeat(auto-fit,minmax(calc(215px*var(--fz)),1fr));gap:4px calc(20px*var(--fz))}
  body #mapPanel .mtop{gap:4px calc(24px*var(--fz));align-items:center}
  body #mapPanel .mrow{flex-wrap:wrap}

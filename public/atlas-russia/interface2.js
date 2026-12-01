@@ -1,23 +1,25 @@
-/* interface2.js — linha do tempo na base (player), barra lateral de vidro retrátil, card contextual.
-   Só telas ≥ 701 px e depois do modo_simples.js (body.mh). Não altera data.js nem a lógica do atlas:
-   move controles existentes para a base e observa o DOM. */
+/* interface2.js — linha do tempo na base (player) + cortinas laterais sobrepostas sobre mapa fixo.
+   Cortina direita dividida horizontalmente: Topo (Ficha ou Produção Mundial Top 4 + Brasil) | Base (Gráficos compactos + Comércio)
+   com botão ⚙ Filtros que substitui toda a área da cortina direita. */
 (function(){
  "use strict";
  var $=function(s){return document.querySelector(s);};
  if(!window.matchMedia("(min-width:701px)").matches)return;
  var body=document.body,stage=$("main.stage"),mapbox=$("#mapbox");
  if(!body.classList.contains("mh")||!stage||!mapbox)return;
- var LS={get:function(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}},
+ var LS={get:function(k,d){if(!window.PERSIST_UI)return d;try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}},
          set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
 
  // ---------- 1. linha do tempo na base ----------
  var dock=document.createElement("div");dock.className="pdock";dock.id="pdock";
+ var yw=document.createElement("div");yw.className="dk-yr";
+ var yl=$("#yLab");if(yl)yw.appendChild(yl);
  var ctl=document.createElement("div");ctl.className="dk-ctl";
  ["#mcNav",".evb","#play","#trBtn"].forEach(function(s){var e=$(s);if(e)ctl.appendChild(e);});
- dock.appendChild(ctl);
- ["#yLab",".yrtrack"].forEach(function(s){var e=$(s);if(e)dock.appendChild(e);});
+ yw.appendChild(ctl);
+ dock.appendChild(yw);
+ var trk=$(".yrtrack");if(trk)dock.appendChild(trk);
  stage.parentNode.insertBefore(dock,stage.nextSibling);
- // eras: paletas coordenadas para tema claro (--ec-l) e escuro (--ec-d)
  var PAL_D={"moscóvia":"#46403a","império":"#4b4330","urss":"#4f3135","rússia":"#2c3e55"},CIC_D=["#3a3f4b","#3b4a44","#4a3b4a","#3a4552","#4b4636"];
  var PAL_L={"moscóvia":"#e6dfd7","império":"#efe5c8","urss":"#f0d6d8","rússia":"#d5e2f2"},CIC_L=["#e1e5ec","#dbe8e2","#e8dfeb","#dbe5f0","#ebe6d6"];
  var band=$("#eraband");
@@ -31,69 +33,276 @@
  }
  if(band){eras();new MutationObserver(eras).observe(band,{childList:true});}
 
- // ---------- 2. barra lateral retrátil ----------
- var mcap=$("#mcap"),trail=$("#trail");
- var tab=document.createElement("button");tab.type="button";tab.id="sideTab";tab.hidden=true;
- mapbox.appendChild(tab);
- function col(){return !!LS.get("atlasSide",false);}
- function tabUpd(){
-  var vis=(mcap&&!mcap.hidden)||(trail&&!trail.hidden);
-  tab.hidden=!vis;
-  var c=body.classList.contains("sidecol");
-  tab.textContent=c?"› Capítulos":"‹";
-  tab.setAttribute("aria-expanded",String(!c));
-  tab.title=c?"Mostrar o painel lateral":"Recolher o painel e liberar o mapa";
-  tab.setAttribute("aria-label",tab.title);
+ // ---------- 2. workspace com mapa fixo atrás e cortinas laterais ----------
+ body.classList.add("ws3");
+ var clearFloatStyle=function(el){if(!el)return;["left","top","right","bottom","width","height","maxWidth","maxHeight","transform"].forEach(function(k){el.style[k]="";});};
+
+ var wsMid=document.createElement("section");wsMid.id="wsMid";wsMid.setAttribute("aria-label","Mapa interativo");
+ var wsLeftWrap=document.createElement("div");wsLeftWrap.id="wsLeftWrap";
+ var wsLeft=document.createElement("aside");wsLeft.id="wsLeft";wsLeft.setAttribute("aria-label","Textos e narrativa");
+ var splitL=document.createElement("div");splitL.id="splitL";splitL.className="ws-split";splitL.setAttribute("role","separator");splitL.setAttribute("aria-orientation","vertical");splitL.setAttribute("title","Arraste para redimensionar a coluna de textos");
+
+ var wsRightWrap=document.createElement("div");wsRightWrap.id="wsRightWrap";
+ var splitR=document.createElement("div");splitR.id="splitR";splitR.className="ws-split";splitR.setAttribute("role","separator");splitR.setAttribute("aria-orientation","vertical");splitR.setAttribute("title","Arraste para redimensionar a coluna direita");
+ var wsRight=document.createElement("aside");wsRight.id="wsRight";wsRight.setAttribute("aria-label","Fichas, gráficos e filtros");
+
+ var infohost=$(".infohost"),chartSec=$("#chartSec"),gripChart=$("#gripChart");
+ var mcap=$("#mcap"),trail=$("#trail"),rcol=$("#rcol"),era=$("#era"),trade=$("#trade"),info=$("#info"),mapPanel=$("#mapPanel"),ana=$("#ana");
+
+ [mcap,trail,rcol,era].forEach(function(el){if(el){clearFloatStyle(el);wsLeft.appendChild(el);}});
+ if(infohost)wsMid.appendChild(infohost);
+
+ wsLeftWrap.appendChild(wsLeft);wsLeftWrap.appendChild(splitL);
+
+ // Barra superior da cortina direita: título contextual + botão ⚙ Filtros (substitui toda a área)
+ var rBar=document.createElement("div");rBar.id="rBar";
+ rBar.innerHTML='<span id="rBarTitle">Produção mundial</span><button type="button" id="rFilterBtn" aria-expanded="false" title="Abrir filtros e camadas do mapa">⚙ Filtros</button>';
+ wsRight.appendChild(rBar);
+ var rBarTitle=rBar.querySelector("#rBarTitle"),rFilterBtn=rBar.querySelector("#rFilterBtn");
+
+ // Área dividida (Topo: Produção mundial ou Ficha | Base: Gráficos + Comércio)
+ var wsRSplitWrap=document.createElement("div");wsRSplitWrap.id="wsRSplitWrap";
+ var wsRTop=document.createElement("div");wsRTop.id="wsRTop";
+ var worldColBox=document.createElement("div");worldColBox.id="worldColBox";
+ wsRTop.appendChild(worldColBox);
+ if(info){clearFloatStyle(info);info.classList.remove("mwin");wsRTop.appendChild(info);}
+
+ var wsRHsplit=document.createElement("div");wsRHsplit.id="wsRHsplit";wsRHsplit.setAttribute("role","separator");wsRHsplit.setAttribute("aria-orientation","horizontal");wsRHsplit.setAttribute("title","Arraste para dividir cima e baixo");
+
+ var wsRBot=document.createElement("div");wsRBot.id="wsRBot";
+ if(chartSec){clearFloatStyle(chartSec);chartSec.hidden=false;wsRBot.appendChild(chartSec);}
+ var rSplit=document.createElement("div");rSplit.id="rSplit";rSplit.setAttribute("role","separator");rSplit.setAttribute("aria-orientation","horizontal");rSplit.setAttribute("title","Arraste para ajustar a altura entre gráfico e comércio");
+ wsRBot.appendChild(rSplit);
+ if(trade){clearFloatStyle(trade);wsRBot.appendChild(trade);}
+
+ wsRSplitWrap.appendChild(wsRTop);wsRSplitWrap.appendChild(wsRHsplit);wsRSplitWrap.appendChild(wsRBot);
+
+ // Painel de Filtros unificados (substitui toda a cortina direita quando acionado)
+ var rpFilters=document.createElement("div");rpFilters.id="rpFilters";rpFilters.className="ws-rpane";rpFilters.hidden=true;
+ if(ana){
+  clearFloatStyle(ana);ana.classList.remove("open","mwin");
+  var fAna=document.createElement("div");fAna.className="ws-fsec";
+  fAna.innerHTML='<h4>Textos e eventos</h4>';
+  fAna.appendChild(ana);
+  rpFilters.appendChild(fAna);
  }
- function setCol(v,keep){body.classList.toggle("sidecol",v);if(!keep)LS.set("atlasSide",v);tabUpd();}
- tab.addEventListener("click",function(){setCol(!body.classList.contains("sidecol"));});
- setCol(col(),true);
- [mcap,trail].forEach(function(e){if(e)new MutationObserver(tabUpd).observe(e,{attributes:true,attributeFilter:["hidden"]});});
- // ao iniciar uma trilha, o painel reabre (o passo é o conteúdo principal)
+ if(mapPanel){
+  clearFloatStyle(mapPanel);mapPanel.hidden=false;mapPanel.classList.remove("mwin");
+  var adv=document.getElementById("advDet");if(adv)adv.open=true;
+  rpFilters.appendChild(mapPanel);
+ }
+
+ wsRight.appendChild(wsRSplitWrap);
+ wsRight.appendChild(rpFilters);
+ wsRightWrap.appendChild(splitR);wsRightWrap.appendChild(wsRight);
+
+ if(gripChart)gripChart.hidden=true;
+ stage.appendChild(wsMid);
+ stage.appendChild(wsLeftWrap);
+ stage.appendChild(wsRightWrap);
+
+ var MIN_L=210,MIN_R=270;
+ function stageW(){return stage.getBoundingClientRect().width||innerWidth;}
+ function occLeft(){return body.classList.contains("ws-lcol")?0:Math.round(wsLeftWrap.getBoundingClientRect().width);}
+ function occRight(){return body.classList.contains("ws-rcol")?0:Math.round(wsRightWrap.getBoundingClientRect().width);}
+ function updOcc(){
+  var l=occLeft(),r=occRight(),sw=stageW();
+  document.documentElement.style.setProperty("--ws-l-occ",l+"px");
+  document.documentElement.style.setProperty("--ws-r-occ",r+"px");
+  body.classList.toggle("ws-gap-tight",(sw-l-r)<240);
+ }
+ function clampCurtains(){
+  var sw=stageW(),lOn=!body.classList.contains("ws-lcol"),rOn=!body.classList.contains("ws-rcol");
+  if(lOn&&rOn){
+   var lw=wsLeft.getBoundingClientRect().width,rw=wsRight.getBoundingClientRect().width,tot=lw+rw+12;
+   if(tot>sw){
+    var avail=Math.max(MIN_L+MIN_R,sw-12);
+    var nl=Math.max(MIN_L,Math.round(lw*(avail/(lw+rw))));
+    var nr=Math.max(MIN_R,avail-nl);
+    if(nl+nr>avail)nl=Math.max(MIN_L,avail-nr);
+    document.documentElement.style.setProperty("--ws-leftW",nl+"px");
+    document.documentElement.style.setProperty("--ws-rightW",nr+"px");
+   }
+  }else if(lOn){
+   var ml=Math.max(MIN_L,sw-6);
+   if(wsLeft.getBoundingClientRect().width>ml)document.documentElement.style.setProperty("--ws-leftW",ml+"px");
+  }else if(rOn){
+   var mr=Math.max(MIN_R,sw-6);
+   if(wsRight.getBoundingClientRect().width>mr)document.documentElement.style.setProperty("--ws-rightW",mr+"px");
+  }
+  updOcc();
+ }
+
+ var chTm=0,mpTm=0;
+ function syncCharts(){
+  updOcc();
+  if(chTm)cancelAnimationFrame(chTm);
+  chTm=requestAnimationFrame(function(){
+   chTm=0;
+   if(window.__atlasWorldColDraw)window.__atlasWorldColDraw();
+   if(window.__atlasChartDraw)window.__atlasChartDraw();
+   if(window.fluxosRender)window.fluxosRender(true);
+  });
+ }
+ function syncStage(){
+  clampCurtains();
+  if(mpTm)cancelAnimationFrame(mpTm);
+  mpTm=requestAnimationFrame(function(){
+   mpTm=0;
+   if(window.__mlMap&&typeof window.__mlMap.resize==="function")window.__mlMap.resize();
+   if(window.__atlasWorldColDraw)window.__atlasWorldColDraw();
+   if(window.__atlasChartDraw)window.__atlasChartDraw();
+   if(window.fluxosRender)window.fluxosRender(true);
+  });
+ }
+
+ // ---------- 3. recolher / expandir cortinas laterais ----------
+ var sideTab=document.createElement("button");sideTab.type="button";sideTab.id="sideTab";
+ var rightTab=document.createElement("button");rightTab.type="button";rightTab.id="rightTab";
+ stage.appendChild(sideTab);stage.appendChild(rightTab);
+
+ function updTabs(){
+  var lc=body.classList.contains("ws-lcol"),rc=body.classList.contains("ws-rcol");
+  sideTab.textContent=lc?"› Textos":"‹";sideTab.title=lc?"Mostrar coluna de textos":"Recolher coluna de textos";sideTab.setAttribute("aria-expanded",String(!lc));
+  rightTab.textContent=rc?"‹ Painel":"›";rightTab.title=rc?"Mostrar coluna de gráficos e fichas":"Recolher coluna direita";rightTab.setAttribute("aria-expanded",String(!rc));
+ }
+ function setLeftCol(c,keep){body.classList.toggle("ws-lcol",!!c);if(!keep)LS.set("atlasSide",!!c);updTabs();clampCurtains();syncCharts();}
+ function setRightCol(c,keep){body.classList.toggle("ws-rcol",!!c);if(!keep)LS.set("atlasRightCol",!!c);updTabs();clampCurtains();syncCharts();}
+ sideTab.addEventListener("click",function(){setLeftCol(!body.classList.contains("ws-lcol"));});
+ rightTab.addEventListener("click",function(){setRightCol(!body.classList.contains("ws-rcol"));});
+ setLeftCol(!!LS.get("atlasSide",false),true);
+ setRightCol(!!LS.get("atlasRightCol",false),true);
+
  document.addEventListener("atlas:trail-step",function(){
-  if(body.classList.contains("sidecol"))setCol(false,true);
-  tabUpd();
+  if(body.classList.contains("ws-lcol"))setLeftCol(false,true);
  });
- document.addEventListener("atlas:trail-end",tabUpd);
  addEventListener("keydown",function(e){
-  if(e.key==="["&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target||{}).tagName||"")&&!(e.target&&e.target.isContentEditable)&&!tab.hidden)tab.click();});
- tabUpd();
+  if(e.key==="["&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target||{}).tagName||"")&&!(e.target&&e.target.isContentEditable))sideTab.click();
+ });
 
- // ---------- 3. card contextual ----------
- var card=document.createElement("div");card.className="ctxcard";card.id="ctxStep";card.hidden=true;
- card.setAttribute("aria-live","polite");
- mapbox.appendChild(card);
- var info=$("#info"),evTxt=$("#evTxt"),lastKey="",dismissed="",tm=0;
- function stepKey(){if(trail&&trail.dataset.stepKey)return trail.dataset.stepKey;var h=trail&&trail.querySelector("h3"),t=trail&&trail.querySelector(".trh b");return (t?t.textContent:"")+"|"+(h?h.textContent:"");}
- function render(){
-  tm=0;
-  var on=body.classList.contains("trailon")&&trail&&!trail.hidden;
-  var infoOpen=info&&!info.hidden;
-  if(!on){lastKey="";dismissed="";card.dataset.tro="";card.hidden=true;return;}
-  if(infoOpen){card.hidden=true;return;}
-  var tro=trail.querySelector(".tro");
-  var key=stepKey();
-  if(key!==lastKey){lastKey=key;dismissed="";}
-  card.dataset.tro=tro?tro.outerHTML:"";
-  var ev=evTxt&&evTxt.innerHTML.trim(),obs=card.dataset.tro||"";
-  if(!ev&&!obs){card.hidden=true;return;}
-  if(dismissed===key){card.hidden=true;return;}
-  var html='<div class="ctxh"><span>Neste passo</span><button type="button" aria-label="Fechar o card" title="Fechar">×</button></div>';
-  if(ev)html+='<p class="ctxb">'+ev+'</p>';
-  if(obs)html+='<div class="ctxb">'+obs+'</div>';
-  if(card.dataset.h!==html){card.dataset.h=html;card.innerHTML=html;card.style.animation="none";void card.offsetWidth;card.style.animation="";}
-  card.hidden=false;
+ // ---------- 4. controle de Filtros e alternância Topo (Produção mundial <-> Ficha) ----------
+ var filtersOn=false,advInit=false;
+ function updTopView(){
+  var hasInfo=!!(info&&!info.hidden);
+  worldColBox.hidden=hasInfo;
+  if(filtersOn){
+   rBarTitle.textContent="Filtros do atlas";
+   rFilterBtn.textContent="← Voltar";
+   rFilterBtn.title="Voltar para fichas e gráficos";
+  }else{
+   rBarTitle.textContent=hasInfo?"Ficha":"Produção mundial";
+   rFilterBtn.textContent="⚙ Filtros";
+   rFilterBtn.title="Abrir filtros e camadas do mapa";
+  }
+  rFilterBtn.classList.toggle("on",filtersOn);
+  rFilterBtn.setAttribute("aria-expanded",String(filtersOn));
+  var zl=$("#zLeg");
+  if(zl){zl.classList.toggle("on",filtersOn);zl.setAttribute("aria-expanded",String(filtersOn));}
  }
- function sched(){if(!tm)tm=setTimeout(render,20);}
- card.addEventListener("click",function(e){if(e.target.closest(".ctxh button")){dismissed=lastKey;card.hidden=true;}});
- document.addEventListener("atlas:trail-step",render);
- document.addEventListener("atlas:trail-end",render);
- if(evTxt)new MutationObserver(sched).observe(evTxt,{childList:true,characterData:true,subtree:true});
- if(info)new MutationObserver(sched).observe(info,{attributes:true,attributeFilter:["hidden"]});
+ function setFilters(on){
+  filtersOn=!!on;
+  if(filtersOn&&body.classList.contains("ws-rcol"))setRightCol(false,true);
+  rpFilters.hidden=!filtersOn;
+  wsRSplitWrap.hidden=filtersOn;
+  if(filtersOn&&mapPanel){
+   mapPanel.hidden=false;
+   if(!advInit){var adv=document.getElementById("advDet");if(adv)adv.open=true;advInit=true;}
+   if(typeof window.__atlasLineLeg==="function")window.__atlasLineLeg();
+  }
+  updTopView();
+  if(!filtersOn)syncCharts();
+ }
+ rFilterBtn.addEventListener("click",function(){setFilters(!filtersOn);});
+ window.__ws3Tab=function(k){setFilters(k==="filters");};
+ window.__ws3ToggleFilters=function(){
+  if(body.classList.contains("ws-rcol"))setFilters(true);
+  else setFilters(!filtersOn);
+ };
+ window.__ws3OnSelect=function(){
+  if(filtersOn)setFilters(false);
+  if(body.classList.contains("ws-rcol"))setRightCol(false,true);
+ };
 
- // ficha de campo, duto, bacia, marco: resumida; "Ver ficha completa" abre tudo (preferência lembrada)
+ // ---------- 5. divisores arrastáveis (cortinas verticais + divisórias horizontais direita) ----------
+ function wireColDrag(el,prop,minW,invert){
+  var on=false,x0=0,w0=0,target=prop==="--ws-leftW"?wsLeft:wsRight;
+  el.addEventListener("pointerdown",function(e){
+   if(e.button!==0)return;
+   on=true;x0=e.clientX;w0=target.getBoundingClientRect().width;
+   el.setPointerCapture(e.pointerId);el.classList.add("drag");body.classList.add("ws-curtain-drag");e.preventDefault();
+  });
+  el.addEventListener("pointermove",function(e){
+   if(!on)return;
+   var dx=e.clientX-x0;if(invert)dx=-dx;
+   var other=prop==="--ws-leftW"?occRight():occLeft();
+   var maxW=Math.max(minW,stageW()-other-6);
+   var w=Math.round(Math.max(minW,Math.min(maxW,w0+dx)));
+   document.documentElement.style.setProperty(prop,w+"px");
+   updOcc();
+   if(prop==="--ws-rightW")syncCharts();
+  });
+  var stop=function(){if(!on)return;on=false;el.classList.remove("drag");body.classList.remove("ws-curtain-drag");updOcc();syncCharts();};
+  el.addEventListener("pointerup",stop);el.addEventListener("pointercancel",stop);
+  el.addEventListener("dblclick",function(){document.documentElement.style.removeProperty(prop);clampCurtains();syncCharts();});
+ }
+ wireColDrag(splitL,"--ws-leftW",MIN_L,false);
+ wireColDrag(splitR,"--ws-rightW",MIN_R,true);
+
+ // divisória horizontal principal no meio da cortina direita (Topo <-> Base)
+ (function(){
+  var on=false,y0=0,h0=0;
+  wsRHsplit.addEventListener("pointerdown",function(e){
+   if(e.button!==0)return;
+   on=true;y0=e.clientY;h0=wsRTop.getBoundingClientRect().height;
+   wsRHsplit.setPointerCapture(e.pointerId);wsRHsplit.classList.add("drag");body.classList.add("ws-curtain-drag");e.preventDefault();
+  });
+  wsRHsplit.addEventListener("pointermove",function(e){
+   if(!on)return;
+   var totalH=wsRSplitWrap.getBoundingClientRect().height||400;
+   var maxH=Math.max(130,totalH-130);
+   var nh=Math.round(Math.max(110,Math.min(maxH,h0+(e.clientY-y0))));
+   document.documentElement.style.setProperty("--ws-rTopH",nh+"px");
+   syncCharts();
+  });
+  var stop=function(){if(!on)return;on=false;wsRHsplit.classList.remove("drag");body.classList.remove("ws-curtain-drag");syncCharts();};
+  wsRHsplit.addEventListener("pointerup",stop);wsRHsplit.addEventListener("pointercancel",stop);
+  wsRHsplit.addEventListener("dblclick",function(){document.documentElement.style.removeProperty("--ws-rTopH");syncCharts();});
+ })();
+
+ // divisória horizontal interna entre Gráfico e Comércio dentro de #wsRBot
+ (function(){
+  var on=false,y0=0,h0=0;
+  rSplit.addEventListener("pointerdown",function(e){
+   if(e.button!==0)return;
+   if(trade&&trade.classList.contains("min")){
+    var bt=trade.querySelector("[data-tmin]");if(bt)bt.click();
+   }
+   on=true;y0=e.clientY;h0=trade?trade.getBoundingClientRect().height:140;
+   rSplit.setPointerCapture(e.pointerId);rSplit.classList.add("drag");e.preventDefault();
+  });
+  rSplit.addEventListener("pointermove",function(e){
+   if(!on)return;
+   var maxH=Math.max(90,wsRBot.getBoundingClientRect().height-90);
+   var nh=Math.round(Math.max(64,Math.min(maxH,h0-(e.clientY-y0))));
+   document.documentElement.style.setProperty("--ws-tradeH",nh+"px");
+   syncCharts();
+  });
+  var stop=function(){if(!on)return;on=false;rSplit.classList.remove("drag");syncCharts();};
+  rSplit.addEventListener("pointerup",stop);rSplit.addEventListener("pointercancel",stop);
+  rSplit.addEventListener("dblclick",function(){document.documentElement.style.removeProperty("--ws-tradeH");syncCharts();});
+ })();
+
+ if(window.ResizeObserver){
+  new ResizeObserver(syncStage).observe(stage);
+  new ResizeObserver(syncCharts).observe(wsRight);
+  new ResizeObserver(syncCharts).observe(wsRTop);
+ }
+ addEventListener("resize",syncStage);
+
+ // ---------- 6. Ficha resumida / completa + alternância automática com gráfico mundial ----------
+ var ctx=document.createElement("div");ctx.id="ctxStep";ctx.hidden=true;mapbox.appendChild(ctx);
  if(info){
-  var guard=false;
+  var guard=false,prevInfoHidden=info.hidden;
   function hasHidden(el){
    var kids=[].slice.call(el.children);
    for(var i=0;i<kids.length;i++){
@@ -111,8 +320,18 @@
    return false;
   }
   new MutationObserver(function(){
-   if(guard||info.hidden||!info.firstElementChild)return;
-   if(info.querySelector(":scope>.cmore"))return;
+   var nowHidden=info.hidden,justOpened=prevInfoHidden&&!nowHidden;
+   prevInfoHidden=nowHidden;
+   if(justOpened){
+    if(filtersOn)setFilters(false);
+    if(body.classList.contains("ws-rcol"))setRightCol(false,true);
+   }
+   updTopView();
+   if(info.hidden){
+    if(window.__atlasWorldColDraw)requestAnimationFrame(window.__atlasWorldColDraw);
+    return;
+   }
+   if(guard||!info.firstElementChild||info.querySelector(":scope>.cmore"))return;
    guard=true;
    var full=!!LS.get("atlasFicha",false);
    info.classList.toggle("cmp",!full);
@@ -122,12 +341,13 @@
     b.setAttribute("aria-expanded",String(full));
     b.addEventListener("click",function(ev){ev.stopPropagation();var f=info.classList.contains("cmp");
      LS.set("atlasFicha",f);info.classList.toggle("cmp",!f);
-     info.style.height="";info.style.maxHeight="";
-     try{var w=JSON.parse(localStorage.getItem("atlasWin:info")||"null");if(w&&w.h){delete w.h;localStorage.setItem("atlasWin:info",JSON.stringify(w));}}catch(e){}
      b.textContent=f?"Resumir ▴":"Ver ficha completa ▾";b.setAttribute("aria-expanded",String(f));});
     info.appendChild(b);
    }else{info.classList.remove("cmp");}
    guard=false;
-  }).observe(info,{childList:true});
+  }).observe(info,{childList:true,attributes:true,attributeFilter:["hidden"]});
  }
+
+ updTopView();
+ requestAnimationFrame(function(){updOcc();syncCharts();});
 })();

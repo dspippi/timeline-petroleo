@@ -12,11 +12,11 @@
  function setBox(id,v){var e=$("#"+id);if(e&&e.checked!==v){e.checked=v;e.dispatchEvent(new Event("change",{bubbles:true}));}}
  function setSel(id,v){var e=$("#"+id);if(e&&e.value!==v&&[].some.call(e.options||[],function(o){return o.value===v;})){e.value=v;e.dispatchEvent(new Event("change",{bubbles:true}));}}
  function apply(){
-  ON.forEach(function(k){setBox(k,true);});
-  OFF.forEach(function(k){setBox(k,false);});
-  for(var k in SEL)setSel(k,SEL[k]);
+  ON.forEach(function(k){var e=$("#"+k);if(e)e.checked=true;});
+  OFF.forEach(function(k){var e=$("#"+k);if(e)e.checked=false;});
+  for(var k in SEL){var e=$("#"+k);if(e&&[].some.call(e.options||[],function(o){return o.value===SEL[k];}))e.value=SEL[k];}
   var p=document.querySelector('#prod button[data-p="a"]');if(p)p.click();
-  setSel("chartMode","off");
+  if(!document.body.classList.contains("ws3"))setSel("chartMode","off");
   setFimp(true);
   mark(true);
  }
@@ -34,7 +34,7 @@
   lab.title="Esconde do mapa os campos de importância média e baixa. A produção deles continua nos gráficos e totais.";
   lab.innerHTML='<input type="checkbox" id="lFimp"> <span>Só campos principais <span class="small mut">· os demais seguem somados na produção</span></span>';
   row.insertAdjacentElement("afterend",lab);fimp=lab.querySelector("input");
-  var v=null;try{v=localStorage.getItem(KFI);}catch(e){}
+  var v=null;try{if(window.PERSIST_UI)v=localStorage.getItem(KFI);}catch(e){}
   fimp.checked=v!=="0";// ligado por padrão
   fimp.addEventListener("change",function(){setFimp(fimp.checked);});
   function hook(){var C=window.__mlCtx;if(!C||!C.fieldVisible)return false;if(C.__fimp)return true;var orig=C.fieldVisible;
@@ -45,16 +45,15 @@
 
  var views=$("#views");if(!views)return;
  var btn=document.createElement("button");btn.type="button";btn.dataset.v="simples";btn.textContent="Simples";
- btn.title="Países, bacias, dutos e rotas marítimas: a abertura enxuta";
+ btn.title="Países, bacias, dutos e rotas marítimas: visão enxuta";
  views.insertBefore(btn,views.firstChild);
  btn.addEventListener("click",apply);
- // a visão Simples é sempre a abertura: as camadas salvas na visita anterior são ignoradas
- apply();
+ // a abertura segue sempre o preset padrão do atlas (Estudar e Explorar uniformes)
 
  // ---------- painel de eventos como janela: arrasta pelo título, redimensiona pelo canto ----------
- var era=$("#era"),KEY="atlasEraBox",desk=function(){return window.matchMedia("(min-width:701px)").matches;};
+ var era=$("#era"),KEY="atlasEraBox",desk=function(){return window.matchMedia("(min-width:701px)").matches&&!document.body.classList.contains("ws3");};
  if(!era)return;
- function lerBox(){try{return JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){return null;}}
+ function lerBox(){if(!window.PERSIST_UI)return null;try{return JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){return null;}}
  function gravar(){
   if(!desk())return;var o={};
   if(era.style.left){o.l=parseFloat(era.style.left);o.t=parseFloat(era.style.top);}
@@ -241,7 +240,7 @@
  mapbox.appendChild(panel);
 
  var LIST=TRAILS.filter(function(t){return t.cap;}).concat(TRAILS.filter(function(t){return !t.cap;}));
- var modo=LS.get("atlasModo","estudar");
+ var modo=window.PERSIST_UI?LS.get("atlasModo","estudar"):"estudar";
  /* Progresso por passo, com chave estável (ano|título): reordenar passos não perde o que o leitor já viu.
     {id:{i:passo máximo visto, k:chave desse passo, n:total, ok:concluído}} */
  var ORDEM_ANTIGA={ // ordem dos passos antes de 30/11/2026, para migrar o progresso salvo só com o índice
@@ -280,7 +279,7 @@
     var sb=$('#views button[data-v="simples"]'),gb=$('#views button[data-v="geral"]');
     if(sb&&gb&&sb.classList.contains("on"))gb.click();
     if(typeof applyChartMode==="function"&&$("#chartMode").value==="off")applyChartMode("below");
-  }else if(!TRL){desenha();panel.hidden=false;if(!silencioso&&typeof applyChartMode==="function"&&$("#chartMode").value!=="off")applyChartMode("off");}
+  }else if(!TRL){desenha();panel.hidden=false;if(!silencioso&&!document.body.classList.contains("ws3")&&typeof applyChartMode==="function"&&$("#chartMode").value!=="off")applyChartMode("off");}
  }
  seg.addEventListener("click",function(e){var b=e.target.closest("button[data-m]");if(b)setModo(b.dataset.m);});
 
@@ -340,7 +339,7 @@
    if(trn&&L[k+1]){var nx=document.createElement("button");nx.type="button";nx.className="mqnext";nx.dataset.next=L[k+1].id;nx.textContent=(T.cap?"Próximo capítulo: ":"Próximo tema: ")+L[k+1].t+" ▶";trn.appendChild(nx);}
   }
   var sx=trail.querySelector("[data-tx]");if(sx){sx.textContent="Capítulos";sx.title="Voltar à lista de capítulos (Esc)";}
-  if(T.cap&&typeof applyChartMode==="function"){ // capítulo: o gráfico só aparece nos passos que o usam
+  if(T.cap&&!document.body.classList.contains("ws3")&&typeof applyChartMode==="function"){ // capítulo: o gráfico só aparece nos passos que o usam
    var off=$("#chartMode").value==="off";
    if(st.ch&&off)applyChartMode("below");else if(!st.ch&&!off)applyChartMode("off");
   }
@@ -397,14 +396,16 @@
  var BARRA=28; // altura da faixa de cima que serve de alça
  var INTER="button,a,input,select,textarea,label,summary,[contenteditable],.srcb,[data-c],[data-cap]";
  function chave(el){return "atlasWin:"+el.id;}
- function ler(el){try{return JSON.parse(localStorage.getItem(chave(el))||"null");}catch(e){return null;}}
+ function dockedWs3(el){return document.body.classList.contains("ws3")&&el&&el.id!=="popHelp"&&el.id!=="popSrc";}
+ function ler(el){if(!window.PERSIST_UI||dockedWs3(el))return null;try{return JSON.parse(localStorage.getItem(chave(el))||"null");}catch(e){return null;}}
  function gravar(el){
+  if(dockedWs3(el))return;
   var o={};["left","top","width","height"].forEach(function(k){if(el.style[k])o[k[0]]=parseFloat(el.style[k]);});
   try{if(Object.keys(o).length)localStorage.setItem(chave(el),JSON.stringify(o));}catch(e){}
  }
  function solto(el){el.style.right="auto";el.style.bottom="auto";el.style.transform="none";}
  function limitar(el){ // mantém a janela dentro da tela
-  if(!el.style.left||el.hidden||!el.offsetWidth)return;
+  if(dockedWs3(el)||!el.style.left||el.hidden||!el.offsetWidth)return;
   // dentro do mapa, fica no mapa (não cobre o cabeçalho); nos menus do cabeçalho, fica na tela
   var r=el.getBoundingClientRect(),dx=0,dy=0,X0=0,Y0=0,W=innerWidth,H=innerHeight,pa=el.offsetParent;
   if(pa&&pa!==document.body&&pa.offsetHeight>200){var q=pa.getBoundingClientRect();X0=Math.max(0,q.left);Y0=Math.max(0,q.top);W=Math.min(W,q.right);H=Math.min(H,q.bottom);}
@@ -423,9 +424,10 @@
   if(o){if(o.w){el.style.width=o.w+"px";el.style.maxWidth="none";}if(o.h){el.style.height=o.h+"px";el.style.maxHeight="none";}
    if(o.l!=null){el.style.left=o.l+"px";el.style.top=o.t+"px";solto(el);}}
   var dr=null;
-  el.addEventListener("pointermove",function(e){if(!dr)el.classList.toggle("mwin-alca",naBarra(el,e));});
+  el.addEventListener("pointermove",function(e){if(!dr)el.classList.toggle("mwin-alca",!dockedWs3(el)&&naBarra(el,e));});
   el.addEventListener("pointerleave",function(){if(!dr)el.classList.remove("mwin-alca");});
   el.addEventListener("pointerdown",function(e){
+   if(dockedWs3(el))return;
    // canto de redimensionar: libera os limites de tamanho do CSS para a janela poder crescer
    var rr=el.getBoundingClientRect();
    if(e.button===0&&rr.right-e.clientX<20&&rr.bottom-e.clientY<20){
@@ -477,8 +479,8 @@
  var el=document.getElementById("chartSec");if(!el)return;
  var K="atlasWin:chartSec",PROPS=["left","top","right","bottom","width","height"];
  var INTER="button,a,input,select,textarea,label,summary,[contenteditable],.srcb,.gl,.seg";
- function flutua(){return document.body.classList.contains("chart-float")&&!el.hidden;}
- function ler(){try{return JSON.parse(localStorage.getItem(K)||"null");}catch(e){return null;}}
+ function flutua(){return !document.body.classList.contains("ws3")&&document.body.classList.contains("chart-float")&&!el.hidden;}
+ function ler(){if(!window.PERSIST_UI)return null;try{return JSON.parse(localStorage.getItem(K)||"null");}catch(e){return null;}}
  function gravar(){var o={};["left","top","width","height"].forEach(function(k){if(el.style[k])o[k[0]]=parseFloat(el.style[k]);});
   try{if(Object.keys(o).length)localStorage.setItem(K,JSON.stringify(o));}catch(e){}}
  function limpa(){PROPS.forEach(function(k){el.style[k]="";});}
@@ -527,35 +529,4 @@
  d.innerHTML='<b>Todos os números, ano a ano:</b> <a href="dados.html" target="_blank" rel="noopener">abrir a tabela de dados com as fontes</a> (mesmos dados do atlas, com o que é valor lançado, interpolado ou estimado).';
  var h=p.firstElementChild;if(h&&/^H\d$/.test(h.tagName))h.insertAdjacentElement("afterend",d);else p.insertBefore(d,p.firstChild);})();
 
-/* Gráfico em tabela (acessibilidade): botão "Tabela" na barra do gráfico; mostra os valores do modo Séries
-   (petróleo em kbpd, gás em Mm³/d, Brent e câmbio) do período visível. Nos outros modos, remete aos dados completos. */
-(function(){
- var bar=document.getElementById("chartFloatBtn");if(!bar||document.getElementById("chartTabBtn"))return;
- var btn=document.createElement("button");btn.id="chartTabBtn";btn.className="tb";btn.type="button";btn.textContent="Tabela";
- btn.title="Ver os dados do gráfico em tabela";btn.setAttribute("aria-haspopup","dialog");
- bar.parentNode.insertBefore(btn,bar);
- var box=document.createElement("div");box.id="chartTab";box.hidden=true;box.setAttribute("role","dialog");box.setAttribute("aria-label","Dados do gráfico em tabela");
- document.body.appendChild(box);
- function fmt(v,d){return v==null?"–":v.toLocaleString("pt-BR",{maximumFractionDigits:d});}
- function monta(){
-  var h='<div class="ctb"><b>Dados do gráfico</b><button type="button" class="ctx" aria-label="Fechar a tabela">✕</button></div>';
-  var A=window.ATLAS_CH;
-  if(!A){return;}
-  if(A.modo()!==""){
-   h+='<p class="small">A tabela cobre o modo Séries. Para os outros modos, veja <a href="dados.html" target="_blank" rel="noopener">todos os números, ano a ano</a>.</p>';
-  }else{
-   var ft=A.fromTo(),a=Math.round(ft[0]),b=Math.round(ft[1]),passo=(b-a)>40?5:(b-a)>15?2:1,anos=[];
-   for(var y=a;y<=b;y+=passo)anos.push(y);if(anos[anos.length-1]!==b)anos.push(b);
-   var cols=[["Petróleo (kbpd)",OIL,A.KO,0],["Gás (Mm³/d)",GAS,A.KG,0],["Brent (US$/barril)",PRICE,1,1],["Câmbio (₽/US$)",FX,1,2]];
-   h+='<table><caption class="sr-only">Valores a cada '+passo+(passo>1?" anos":" ano")+', de '+a+' a '+b+'</caption><thead><tr><th scope="col">Ano</th>'+cols.map(function(c){return '<th scope="col">'+c[0]+"</th>";}).join("")+"</tr></thead><tbody>";
-   anos.forEach(function(y){h+='<tr><th scope="row">'+y+"</th>"+cols.map(function(c){var r=null;try{r=A.interp(c[1],y);}catch(e){}return "<td>"+fmt(r?r.v*c[2]:null,c[3])+"</td>";}).join("")+"</tr>";});
-   h+="</tbody></table>";
-  }
-  box.innerHTML=h;
- }
- function abre(){monta();box.hidden=false;btn.setAttribute("aria-expanded","true");var x=box.querySelector(".ctx");if(x)x.focus();}
- function fecha(){box.hidden=true;btn.setAttribute("aria-expanded","false");btn.focus();}
- btn.addEventListener("click",function(){box.hidden?abre():fecha();});
- box.addEventListener("click",function(e){if(e.target.closest(".ctx"))fecha();});
- document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!box.hidden)fecha();});
-})();
+
