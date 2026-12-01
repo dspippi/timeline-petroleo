@@ -1593,11 +1593,11 @@ document.querySelectorAll("#mapPanel input,#mapPanel select").forEach(i=>i.addEv
  if(o){UIK.forEach(k=>{if(typeof o[k]==="boolean")$("#"+k).checked=o[k];});UIS.forEach(k=>{const el=$("#"+k);if(o[k]&&(!el.options||[...el.options].some(x=>x.value===o[k])))el.value=o[k];});$("#bOpV").textContent=$("#bOp").value+"%";if(["o","g","a"].includes(o.p))PROD=o.p;VIEW=o.v||"";}
  syncProd();markView();update();}
 // projeção: Mercator ou Globo, junto dos botões do mapa (lembrada entre visitas)
-window.__mlCtx={get FIELDS(){return FIELDS},get PIPES(){return PIPES},get LNG(){return LNG},get BASINS(){return BASINS},get HUBS(){return HUBS},get SEA(){return SEA},fprodAt,select,setYear,YE,get LX(){return LX},get CITIES(){return CITIES},get GRPC(){return GRPC},get REG(){return REG},get ruShape(){return ruShape},get crimea(){return crimea},FZ:()=>FZ,tip,untip,closeInfo,producing,fieldVisible,fieldActive,pipeStatus,flowWidth,flowText,activeBy,hlOn,opAt,basOn,pL,fprodTxt,fBoe,get COUNTRIES(){return COUNTRIES},get KEEPIN(){return KEEPIN},decH,getYear:()=>YEAR,getSel:()=>state.sel,getPin:()=>state.pin,
+window.__mlCtx={get FIELDS(){return FIELDS},get PIPES(){return PIPES},get LNG(){return LNG},get BASINS(){return BASINS},get HUBS(){return HUBS},get SEA(){return SEA},fprodAt,select,setYear,YE,get LX(){return LX},get CITIES(){return CITIES},get GRPC(){return GRPC},get REG(){return REG},get ruShape(){return ruShape},get crimea(){return crimea},FZ:()=>FZ,tip,untip,closeInfo,producing,fieldVisible,fieldActive,pipeStatus,flowAt,flowWidth,flowText,activeBy,hlOn,opAt,basOn,pL,fprodTxt,fBoe,get COUNTRIES(){return COUNTRIES},get KEEPIN(){return KEEPIN},decH,getYear:()=>YEAR,getSel:()=>state.sel,getPin:()=>state.pin,
  get EXP(){return EXP},get REL(){return REL},tradeAt,tNorm,BCMD,expVisible,bprod,fmtN,trNm,
  get relMap(){return RELNOW},get BASEK(){return BASEK||""},get TRL(){return TRL},relUpdate,
  get FXRM(){return FXRM.matches},infoOpen:()=>!$("#info").hidden,borderMode,histKey,baseKey,HNAME,get LR(){return LR},get LBLY(){return LBLY},USSR_IDS,get WT(){return GEOW},get HIST(){return HIST}};
-function loadML(){if(window.mlEngine&&mlEngine.start)return mlEngine.start();const sc=document.createElement("script");sc.src="ml.js?v=ws16";sc.onload=()=>mlEngine.start();document.head.appendChild(sc);}
+function loadML(){if(window.mlEngine&&mlEngine.start)return mlEngine.start();const sc=document.createElement("script");sc.src="ml.js?v=ws17";sc.onload=()=>mlEngine.start();document.head.appendChild(sc);}
 $("#bd").addEventListener("change",update);
 // menus suspensos (Camadas, Como usar, Fontes)
 document.querySelectorAll("[data-pop]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();const el=$("#"+b.dataset.pop);const open=el.hidden;
