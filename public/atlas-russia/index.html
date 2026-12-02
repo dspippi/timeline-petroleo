@@ -14,7 +14,7 @@
  --bg:#ffffff;--surf:#f6f7f9;--surf2:#eceff3;--glass:rgba(255,255,255,.88);--bdr:rgba(15,23,42,.12);--sh:0 8px 26px rgba(15,23,42,.12);
  --ldr1:#eaedf2;--ldr2:#dce1e9;
  --ink:#111418;--mute:#5a6069;--line:#e4e7ec;--sea:#f8fafc;--land:#e5e8ee;
- --cbord:#8f9593;--ru:#0039a629;--ussr:#cc000022;--emp:#ffd70047;
+ --cbord:#6b727a;--ru:#0039a629;--ussr:#cc000022;--emp:#ffd70047;
  --ruBlue:#0039a6;--ruRed:#d52b1e;--suRed:#cc0000;--suGold:#ffd700;--empInk:#111418;--card:#fffffff2;
  --oil:#232629;--gasEdge:#6b4c00;--gas:#ffbf00;--price:#fdc82f;--fx:#8a3ffc;--chOil:#111418;--chGas:#f7b500;--chGasTx:#8a6500;--chBrent:#2a6f97;--gEu:#c2185b;--gJkm:#1565c0;--plan:#75787b;--hist:#fdc82f;--histInk:#111418;--border:#d52b1e}
 @media (prefers-color-scheme:dark){
@@ -30,7 +30,7 @@
  --bg:#ffffff;--surf:#f6f7f9;--surf2:#eceff3;--glass:rgba(255,255,255,.88);--bdr:rgba(15,23,42,.12);--sh:0 8px 26px rgba(15,23,42,.12);
  --ldr1:#eaedf2;--ldr2:#dce1e9;
  --ink:#111418;--mute:#5a6069;--line:#e4e7ec;--sea:#f8fafc;--land:#e5e8ee;
- --cbord:#8f9593;--ru:#0039a629;--ussr:#cc000022;--emp:#ffd70047;
+ --cbord:#6b727a;--ru:#0039a629;--ussr:#cc000022;--emp:#ffd70047;
  --empInk:#111418;--card:#fffffff2;--oil:#232629;--gasEdge:#6b4c00;--gas:#ffbf00;
  --fx:#8a3ffc;--chOil:#111418;--chGas:#f7b500;--chGasTx:#8a6500;--chBrent:#2a6f97;--gEu:#c2185b;--gJkm:#1565c0;--plan:#75787b;--histInk:#111418}
 :root[data-theme=dark]{color-scheme:dark;
@@ -655,7 +655,7 @@ body.chart-fs #chartSec .fig{flex:1 1 auto!important;min-height:180px!important;
    <div class="opt" style="display:flex;align-items:center;gap:6px;padding-left:24px;min-height:25px"><label title="Opacidade do preenchimento das bacias" style="display:flex;align-items:center;gap:6px;flex:1">Cor <input type="range" id="bOp" aria-label="Opacidade das bacias" min="10" max="70" step="5" value="45" style="flex:1;height:18px;accent-color:var(--verde)"><span id="bOpV" class="small mut" style="width:2.6em">45%</span></label><label style="display:flex;align-items:center;gap:4px;cursor:pointer"><input type="checkbox" id="bLine" style="width:16px;height:16px;margin:0;accent-color:var(--verde)"> Contorno</label></div>
    <div id="mlBase" hidden><h4>Base do mapa</h4>
    <label class="opt sel"><span>Fundo</span><select id="mlBaseSel" aria-label="Fundo do mapa"><option value="flat">Plano</option><option value="relief" selected>Relevo</option><option value="night">Noturno</option></select></label>
-   <div class="opt" id="mlRelRow" style="display:flex;align-items:center;gap:6px;padding-left:24px;min-height:25px"><label title="Intensidade do sombreado do relevo" style="display:flex;align-items:center;gap:6px;flex:1">Relevo <input type="range" id="mlRelAmt" aria-label="Intensidade do relevo" min="0" max="100" value="100" style="flex:1"><span class="small mut" id="mlRelV">100%</span></label></div>
+   <div class="opt" id="mlRelRow" style="display:flex;align-items:center;gap:6px;padding-left:24px;min-height:25px"><label title="Intensidade do sombreado do relevo" style="display:flex;align-items:center;gap:6px;flex:1">Relevo <input type="range" id="mlRelAmt" aria-label="Intensidade do relevo" min="0" max="100" value="40" style="flex:1"><span class="small mut" id="mlRelV">40%</span></label></div>
    <span class="small lnote mut" id="mlBaseNote"></span></div>
    </div><div>
    <h4>Detalhes dos campos e dutos</h4>
@@ -1597,7 +1597,7 @@ window.__mlCtx={get FIELDS(){return FIELDS},get PIPES(){return PIPES},get LNG(){
  get EXP(){return EXP},get REL(){return REL},tradeAt,tNorm,BCMD,expVisible,bprod,fmtN,trNm,
  get relMap(){return RELNOW},get BASEK(){return BASEK||""},get TRL(){return TRL},relUpdate,
  get FXRM(){return FXRM.matches},infoOpen:()=>!$("#info").hidden,borderMode,histKey,baseKey,HNAME,get LR(){return LR},get LBLY(){return LBLY},USSR_IDS,get WT(){return GEOW},get HIST(){return HIST}};
-function loadML(){if(window.mlEngine&&mlEngine.start)return mlEngine.start();const sc=document.createElement("script");sc.src="ml.js?v=ws17";sc.onload=()=>mlEngine.start();document.head.appendChild(sc);}
+function loadML(){if(window.mlEngine&&mlEngine.start)return mlEngine.start();const sc=document.createElement("script");sc.src="ml.js?v=ws18";sc.onload=()=>mlEngine.start();document.head.appendChild(sc);}
 $("#bd").addEventListener("change",update);
 // menus suspensos (Camadas, Como usar, Fontes)
 document.querySelectorAll("[data-pop]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();const el=$("#"+b.dataset.pop);const open=el.hidden;

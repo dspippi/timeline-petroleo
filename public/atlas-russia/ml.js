@@ -11,7 +11,7 @@ const fc=a=>({type:"FeatureCollection",features:a});
 const EMPTY=fc([]),NONE=["==",["get","n"],""];
 const HOME=[[6,38],[150,80]],WORLD=[[-165,-48],[175,76]];
 const PERSIST_UI=false;
-let sov=false,fxPrev=null,fxY=null,fxItems=[],fxRaf=0,drawSet=new Set(),drawT=null,PDl=[],pulseRaf=0,RELG=null,relLoad=false,baseMode="relief",relAmt=1,map=null,busy=false,wtopo=null,CL=null,curY=null,reqY=null,mode="now",HD={},HD_IN={},hovN="",hovRaf=0,STY=[],pickL=[];
+let sov=false,fxPrev=null,fxY=null,fxItems=[],fxRaf=0,drawSet=new Set(),drawT=null,PDl=[],pulseRaf=0,RELG=null,relLoad=false,baseMode="relief",relAmt=0.4,map=null,busy=false,wtopo=null,CL=null,curY=null,reqY=null,mode="now",HD={},HD_IN={},hovN="",hovRaf=0,STY=[],pickL=[];
 const fetchJson=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+" HTTP "+r.status);return r.json();});
 
 /* ---------- cores: resolve as variáveis do tema (inclusive light-dark) ---------- */
@@ -157,13 +157,13 @@ function addLayers(){
   A({id:"ctry-f",type:"fill",source:"ctry",paint:{}},{"fill-color":()=>col("--land")});
   A({id:"relief",type:"hillshade",source:"dem",layout:{visibility:"none"},paint:{"hillshade-exaggeration":relAmt}},{"hillshade-shadow-color":()=>night()?"#000000":"#4a4a4a","hillshade-highlight-color":()=>night()?"#56627a":"#ffffff","hillshade-accent-color":()=>night()?"#161b28":"#777777"});
   A({id:"seamask",type:"fill",source:"seamask",layout:{visibility:"none"},paint:{}},{"fill-color":()=>col("--sea")});
-  A({id:"ctry-l",type:"line",source:"ctryl",layout:{"line-join":"round"},paint:{"line-width":.85}},{"line-color":()=>col("--cbord")});
+  A({id:"ctry-l",type:"line",source:"ctryl",layout:{"line-join":"round"},paint:{}},{"line-color":()=>col("--cbord"),"line-width":()=>night()?.85:1.1});
   A({id:"ru-f",type:"fill",source:"ru",paint:{}},{"fill-color":()=>col("--ru")});
   A({id:"crimea",type:"fill",source:"crimea",paint:{"fill-pattern":"hatch"}});
   A({id:"h-emp",type:"fill",source:"emp",layout:{visibility:"none"},paint:{}},{"fill-color":()=>col(sov?"--ussr":"--emp")});
   // costa moderna (Natural Earth) em todos os mapas históricos: as bases base_*.json só trazem fronteiras internas
-  A({id:"h-coast",type:"line",source:"hcoast",layout:{visibility:"none","line-join":"round"},paint:{"line-width":.95}},{"line-color":()=>col("--cbord")});
-  A({id:"h-base",type:"line",source:"hbase",layout:{visibility:"none","line-join":"round"},paint:{"line-width":.95}},{"line-color":()=>col("--cbord")},"h-emp");
+  A({id:"h-coast",type:"line",source:"hcoast",layout:{visibility:"none","line-join":"round"},paint:{}},{"line-color":()=>col("--cbord"),"line-width":()=>night()?.95:1.15});
+  A({id:"h-base",type:"line",source:"hbase",layout:{visibility:"none","line-join":"round"},paint:{}},{"line-color":()=>col("--cbord"),"line-width":()=>night()?.95:1.15},"h-emp");
   A({id:"h-empl",type:"line",source:"empl",layout:{visibility:"none","line-join":"round"},paint:{"line-width":.8,"line-opacity":.85,"line-dasharray":[6.25,3.75]}},{"line-color":()=>col(sov?"--suRed":"--empInk")});
   A({id:"h-inner",type:"line",source:"hinner",layout:{visibility:"none","line-join":"round"},paint:{"line-width":.7,"line-dasharray":[2.9,4.3]}},{"line-color":()=>col("--mute")});
   A({id:"ru-l",type:"line",source:"ru-l",layout:{"line-join":"round"},paint:{"line-width":.8,"line-opacity":.85}},{"line-color":()=>col("--ruRed")});
