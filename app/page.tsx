@@ -1,59 +1,146 @@
-import { parseEvents } from "@/lib/parseEvents";
-import { TimelineClientWrapper } from "@/components/Timeline/TimelineClientWrapper";
-import { DarkModeButton } from "@/components/ui/DarkModeButton";
-import { SerializedOilEvent } from "@/types";
-import { serializeLocalDate } from "@/lib/date";
 import Link from "next/link";
+import { DarkModeButton } from "@/components/ui/DarkModeButton";
+import { parseEvents } from "@/lib/parseEvents";
 
 export default function HomePage() {
-  const events = parseEvents();
-
-  const serialized: SerializedOilEvent[] = events.map((e) => ({
-    ...e,
-    start_date: serializeLocalDate(e.start_date),
-    end_date: e.end_date ? serializeLocalDate(e.end_date) : null,
-  }));
+  const eventCount = parseEvents().length;
 
   return (
-    <main className="flex flex-col h-[100dvh] overflow-hidden bg-app">
-      {/* Header */}
-      <header className="shrink-0 px-4 md:px-6 py-2.5 border-b border-line flex items-center gap-3 bg-surface dark:shadow-brand-glow shadow-sm">
-        <div className="min-w-0">
-          <h1 className="text-base md:text-lg font-bold text-content-primary tracking-tight leading-none truncate dark:drop-shadow-text-glow">
-            Timeline do Petróleo
-          </h1>
-          <p className="text-[11px] text-content-tertiary mt-0.5 tracking-wide uppercase truncate">
-            Geopolítica energética
-          </p>
-        </div>
-        <div className="ml-auto flex items-center gap-2 shrink-0">
-          <Link
-            href="/mapaplataformas"
-            className="hidden md:flex text-xs font-medium text-content-tertiary hover:text-gray-900 dark:hover:text-[#f2f7f4] transition-colors bg-black/5 dark:bg-white/5 px-2.5 py-1.5 rounded-md items-center gap-1.5 whitespace-nowrap"
-          >
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" width="12" height="12" aria-hidden="true">
-              <circle cx="8" cy="8" r="6.5"/>
-              <path d="M8 1.5C8 1.5 5.5 5 5.5 8s2.5 6.5 2.5 6.5M8 1.5C8 1.5 10.5 5 10.5 8S8 14.5 8 14.5M1.5 8h13"/>
-            </svg>
-            Mapa Offshore Brasil
-          </Link>
-          <Link
-            href="/sources"
-            className="text-xs font-medium text-content-tertiary hover:text-gray-900 dark:hover:text-[#f2f7f4] transition-colors bg-black/5 dark:bg-white/5 px-2.5 py-1.5 rounded-md whitespace-nowrap shrink-0"
-          >
-            Fontes
-          </Link>
-          <Link
-            href="/russia"
-            className="hidden md:inline-flex text-xs font-medium text-content-tertiary hover:text-gray-900 dark:hover:text-[#f2f7f4] transition-colors bg-black/5 dark:bg-white/5 px-2.5 py-1.5 rounded-md whitespace-nowrap"
-          >
-            Atlas Rússia
-          </Link>
-          <DarkModeButton className="md:hidden w-8 h-8 flex items-center justify-center rounded-full text-content-tertiary hover:bg-surface-hover transition-all shrink-0" />
-        </div>
+    <main className="min-h-[100dvh] flex flex-col bg-app text-content-primary">
+      {/* Top bar */}
+      <header className="max-w-5xl w-full mx-auto px-6 pt-6 flex items-center justify-between">
+        <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-content-tertiary">
+          Geopolítica da Energia
+        </span>
+        <DarkModeButton className="w-9 h-9 flex items-center justify-center rounded-full border border-line bg-surface text-content-secondary hover:text-content-primary hover:bg-surface-hover transition-colors" />
       </header>
 
-      <TimelineClientWrapper serializedEvents={serialized} />
+      {/* Center content */}
+      <section className="flex-1 flex items-center justify-center px-6 py-10 md:py-16">
+        <div className="max-w-5xl w-full mx-auto">
+          <div className="max-w-2xl mb-10 md:mb-12">
+            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-content-primary leading-tight dark:drop-shadow-text-glow">
+              Geopolítica da Energia
+            </h1>
+            <p className="mt-3 text-sm sm:text-base text-content-secondary leading-relaxed">
+              Escolha um dos estudos interativos abaixo para explorar a cronologia histórica do petróleo ou o atlas cartográfico da Rússia.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
+            {/* Card 1: Timeline do Petróleo */}
+            <Link
+              href="/timeline"
+              className="group relative flex flex-col justify-between rounded-2xl border border-line bg-surface p-6 sm:p-8 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-line-strong hover:shadow-panel focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-4 mb-6">
+                  <span className="h-1 w-12 rounded-full bg-brand" aria-hidden="true" />
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="w-5 h-5 text-amber-600 dark:text-[#b7ff00]"
+                    aria-hidden="true"
+                  >
+                    <path d="M3 17l5-5 4 3 9-8" />
+                    <path d="M17 7h4v4" />
+                    <path d="M3 21h18" />
+                  </svg>
+                </div>
+
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-content-tertiary">
+                  Cronologia &amp; Preços · 1854–2026
+                </p>
+                <h2 className="mt-2 text-xl sm:text-2xl font-bold tracking-tight text-content-primary">
+                  Timeline do Petróleo
+                </h2>
+                <p className="mt-3 text-sm text-content-secondary leading-relaxed">
+                  Cronologia interativa dos principais marcos geopolíticos, guerras, descobertas e políticas energéticas correlacionados ao preço histórico do barril Brent.
+                </p>
+              </div>
+
+              <div className="mt-8 pt-5 border-t border-line-subtle flex items-center justify-between">
+                <span className="text-sm font-semibold text-amber-600 dark:text-[#b7ff00] inline-flex items-center gap-1.5">
+                  Acessar Timeline
+                  <span className="transition-transform group-hover:translate-x-1" aria-hidden="true">
+                    →
+                  </span>
+                </span>
+                <span className="text-xs text-content-tertiary">
+                  {eventCount} eventos
+                </span>
+              </div>
+            </Link>
+
+            {/* Card 2: Atlas Geopolítico da Rússia */}
+            <Link
+              href="/russia"
+              className="group relative flex flex-col justify-between rounded-2xl border border-line bg-surface p-6 sm:p-8 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-line-strong hover:shadow-panel focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d52b1e]"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-4 mb-6">
+                  <span className="h-1 w-12 rounded-full bg-[#d52b1e]" aria-hidden="true" />
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="w-5 h-5 text-[#d52b1e] dark:text-[#ff6b5e]"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 3c-2.6 3-2.6 15 0 18" />
+                    <path d="M12 3c2.6 3 2.6 15 0 18" />
+                    <path d="M3.5 9.5h17" />
+                    <path d="M3.5 14.5h17" />
+                  </svg>
+                </div>
+
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-content-tertiary">
+                  Atlas Cartográfico · 1480–Hoje
+                </p>
+                <h2 className="mt-2 text-xl sm:text-2xl font-bold tracking-tight text-content-primary">
+                  Atlas Geopolítico da Rússia
+                </h2>
+                <p className="mt-3 text-sm text-content-secondary leading-relaxed">
+                  Mapa interativo da evolução territorial, campos, oleodutos, gasodutos, empresas, comércio exterior e fluxos de petróleo e gás da Rússia, com capítulos guiados.
+                </p>
+              </div>
+
+              <div className="mt-8 pt-5 border-t border-line-subtle flex items-center justify-between">
+                <span className="text-sm font-semibold text-[#d52b1e] dark:text-[#ff6b5e] inline-flex items-center gap-1.5">
+                  Acessar Atlas
+                  <span className="transition-transform group-hover:translate-x-1" aria-hidden="true">
+                    →
+                  </span>
+                </span>
+                <span className="text-xs text-content-tertiary">
+                  Mapa &amp; Capítulos
+                </span>
+              </div>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="max-w-5xl w-full mx-auto px-6 pb-6 pt-2 text-xs text-content-tertiary">
+        Criado e revisado por{" "}
+        <a
+          href="https://www.linkedin.com/in/calegaribr/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-medium text-content-secondary hover:text-content-primary underline-offset-2 hover:underline transition-colors"
+        >
+          Diogo S. P. Calegari
+        </a>
+      </footer>
     </main>
   );
 }

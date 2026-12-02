@@ -16,9 +16,12 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Timeline do Petróleo",
+  title: {
+    default: "Geopolítica da Energia",
+    template: "%s | Geopolítica da Energia",
+  },
   description:
-    "Visualização interativa da geopolítica do petróleo e correlação com preços históricos do Brent.",
+    "Estudos interativos independentes sobre a geopolítica do petróleo e do gás: Timeline do Petróleo e Atlas Geopolítico da Rússia.",
   verification: {
     google: "uPJ41I9rL3gBtLUvF77owQnmEZJ0MACZYP-iUTTscHU",
   },

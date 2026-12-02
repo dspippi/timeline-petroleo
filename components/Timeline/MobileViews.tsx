@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import {
   Area,
   AreaChart,
@@ -14,13 +14,12 @@ import {
 import { format, getYear } from "date-fns";
 import { OilEvent, OilPrice } from "@/types";
 import { MobileEventList } from "@/components/Timeline/MobileEventList";
-import { withBasePath } from "@/lib/basePath";
 import { OIL_SHOCKS } from "@/lib/oilShocks";
 import { useDarkMode } from "@/context/SettingsContext";
 import { useCategories } from "@/context/CategoriesContext";
 import { isBrasil } from "@/lib/utils";
 
-export type MobileViewId = "eventos" | "preco" | "visao" | "russia";
+export type MobileViewId = "eventos" | "preco" | "visao";
 
 type PriceRangeId = "all" | "1970" | "2000" | "10y";
 
@@ -439,33 +438,6 @@ interface Props {
 }
 
 export function MobileViews({ view, onViewChange, events, prices, onEventClick }: Props) {
-  const dark = useDarkMode();
-  const initialThemeRef = useRef<"dark" | "light">(dark ? "dark" : "light");
-  const russiaIframeRef = useRef<HTMLIFrameElement>(null);
-
-  const russiaSrc = useMemo(
-    () => `${withBasePath("/atlas-russia-mobile/index.html")}?embed=1&theme=${initialThemeRef.current}`,
-    []
-  );
-
-  const syncRussiaTheme = () => {
-    try {
-      russiaIframeRef.current?.contentWindow?.postMessage(
-        { atlas: "theme", theme: dark ? "dark" : "light" },
-        window.location.origin
-      );
-    } catch {
-      // Ignore cross-frame timing errors before iframe is ready
-    }
-  };
-
-  useEffect(() => {
-    if (view === "russia") {
-      syncRussiaTheme();
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dark, view]);
-
   const navItems: { id: MobileViewId; label: string; icon: JSX.Element }[] = [
     {
       id: "eventos",
@@ -497,16 +469,6 @@ export function MobileViews({ view, onViewChange, events, prices, onEventClick }
         </svg>
       ),
     },
-    {
-      id: "russia",
-      label: "Rússia",
-      icon: (
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" className="w-4 h-4" aria-hidden="true">
-          <circle cx="10" cy="10" r="7" />
-          <path d="M10 3c-2.2 2.5-2.2 11.5 0 14M10 3c2.2 2.5 2.2 11.5 0 14M3 10h14" />
-        </svg>
-      ),
-    },
   ];
 
   return (
@@ -519,20 +481,11 @@ export function MobileViews({ view, onViewChange, events, prices, onEventClick }
         {view === "visao" && (
           <MobileOverview events={events} onEventClick={onEventClick} />
         )}
-        {view === "russia" && (
-          <iframe
-            ref={russiaIframeRef}
-            src={russiaSrc}
-            onLoad={syncRussiaTheme}
-            title="Atlas geopolítico da Rússia, versão celular"
-            className="flex-1 w-full border-0"
-          />
-        )}
       </div>
 
       <nav
         aria-label="Navegação mobile"
-        className="shrink-0 grid grid-cols-4 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)]"
+        className="shrink-0 grid grid-cols-3 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)]"
       >
         {navItems.map((item) => {
           const active = view === item.id;

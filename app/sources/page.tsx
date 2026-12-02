@@ -55,10 +55,10 @@ export default function SourcesPage() {
           </p>
         </div>
         <Link
-          href="/"
+          href="/timeline"
           className="px-3 py-1.5 text-xs font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 dark:text-[#f2f7f4] dark:bg-[#151c24] dark:hover:bg-[#1d2a36] rounded-md transition-colors border border-line-subtle whitespace-nowrap shrink-0"
         >
-          ← Voltar ao Início
+          ← Voltar à Timeline
         </Link>
       </header>
 

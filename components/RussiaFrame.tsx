@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 
 const PREFIX = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const DESKTOP_BASE = `${PREFIX}/atlas-russia/index.html`;
@@ -55,19 +56,30 @@ export default function RussiaFrame() {
     };
   }, []);
 
-  if (!src) return null;
   return (
-    <iframe
-      ref={ref}
-      src={src}
-      style={{
-        position: "fixed",
-        inset: 0,
-        width: "100%",
-        height: "100%",
-        border: "none",
-      }}
-      title="Atlas geopolítico da Rússia"
-    />
+    <div className="flex flex-col h-[100dvh] w-full overflow-hidden bg-app">
+      <div className="shrink-0 h-9 px-3 border-b border-line bg-surface flex items-center justify-between gap-3">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-content-secondary hover:text-content-primary transition-colors"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Início</span>
+        </Link>
+        <span className="text-[11px] font-medium uppercase tracking-wider text-content-tertiary truncate">
+          Atlas Geopolítico da Rússia
+        </span>
+      </div>
+      {src ? (
+        <iframe
+          ref={ref}
+          src={src}
+          className="flex-1 min-h-0 w-full border-0"
+          title="Atlas geopolítico da Rússia"
+        />
+      ) : (
+        <div className="flex-1 min-h-0" />
+      )}
+    </div>
   );
 }

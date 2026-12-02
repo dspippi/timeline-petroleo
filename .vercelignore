@@ -4,3 +4,4 @@ docs/
 data/events.xlsx
 data/*.bak-*
 .claude/
+archive/
