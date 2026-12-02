@@ -37,3 +37,9 @@ next-env.d.ts
 # Arquivos de apoio do atlas (planilhas-fonte) ficam fora do repositório
 public/atlas-russia/arquivos de apoio/
 public/atlas-russia/**/*.xlsx
+
+# test build output & local logs/screenshots
+/.test-dist/
+/next-dev.*.log
+/next-prod*.log
+/tmp-*.png
