@@ -193,12 +193,12 @@ body.ws3:not(.chart-fs) .chead #cmode{order:1;flex:1 1 100%;display:flex;flex-wr
 body.ws3:not(.chart-fs) .chead #cmode button{flex:1 1 auto}
 body.ws3:not(.chart-fs) .chead #cfuel,body.ws3:not(.chart-fs) .chead #cwv,body.ws3:not(.chart-fs) .chead #chartSrc,body.ws3:not(.chart-fs) .chead #chartTabBtn,body.ws3:not(.chart-fs) .chead #chartFsBtn{order:2;flex:0 0 auto}
 body.ws3:not(.chart-fs) .chead #chartFsBtn{margin-left:auto}
-body.ws3:not(.chart-fs) .chead .chartbar{order:3;flex:1 1 100%;width:100%;justify-content:flex-start;gap:1px 8px}
-body.ws3:not(.chart-fs) .chead .chartbar .lt{display:none}
-body.ws3:not(.chart-fs) .chead .chartbar .ls{display:inline}
-body.ws3:not(.chart-fs) .chead .chartbar label.opt{min-height:calc(18px*var(--fz));font-size:calc(10.5px*var(--fz));gap:4px}
-body.ws3:not(.chart-fs) .chead .chartbar label.opt input{width:calc(12px*var(--fz));height:calc(12px*var(--fz))}
-body.ws3:not(.chart-fs) .chead .chartbar .sw{width:11px}
+body.ws3:not(.chart-fs) #chartSec .chead .chartbar{order:3;flex:1 1 100%;width:100%;justify-content:flex-start;gap:2px 9px;margin:2px 0 3px}
+body.ws3:not(.chart-fs) #chartSec .chead .chartbar .lt{display:none}
+body.ws3:not(.chart-fs) #chartSec .chead .chartbar .ls{display:inline}
+body.ws3:not(.chart-fs) #chartSec .chead .chartbar label.opt{min-height:calc(17px*var(--fz));font-size:calc(10.5px*var(--fz));line-height:1.2;gap:4px}
+body.ws3:not(.chart-fs) #chartSec .chead .chartbar label.opt input{width:calc(12px*var(--fz));height:calc(12px*var(--fz))}
+body.ws3:not(.chart-fs) #chartSec .chead .chartbar .sw{width:14px;border-top-width:2.5px}
 body.ws3:not(.chart-fs) #cmode button,body.ws3:not(.chart-fs) #cfuel button,body.ws3:not(.chart-fs) #cwv button,body.ws3:not(.chart-fs) #chartTabBtn,body.ws3:not(.chart-fs) #chartFsBtn{min-height:calc(21px*var(--fz));padding:1px 5px;font-size:calc(10.5px*var(--fz))}
 body.ws3:not(.chart-fs) #chartLeg{font-size:calc(10px*var(--fz));gap:1px 7px;padding:1px 2px 0;line-height:1.25}
 body.ws3:not(.chart-fs) #readout{font-size:calc(10.5px*var(--fz));height:1.35em}

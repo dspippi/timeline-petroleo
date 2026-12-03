@@ -138,11 +138,11 @@ window.FOTOS={
   "pos": "50% 18%"
  },
  "c4:Concessões da NEP": {
-  "f": "https://upload.wikimedia.org/wikipedia/commons/6/69/Oil_Field_Baku_1926.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-  "c": "Campo de petróleo de Baku em 1926",
+  "f": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Kitakarafuto_sekiyu.jpg",
+  "c": "Poços de petróleo japoneses e soviéticos no norte de Sacalina (concessão Kita Karafuto, anterior a 1944)",
   "a": "autor desconhecido",
   "l": "domínio público",
-  "u": "https://commons.wikimedia.org/wiki/File:Oil_Field_Baku_1926.jpg"
+  "u": "https://commons.wikimedia.org/wiki/File:Kitakarafuto_sekiyu.jpg"
  },
  "c4:O plano quinquenal": {
   "f": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Yakov_Guminer_-_Arithmetic_of_a_counter-plan_poster_%281931%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",

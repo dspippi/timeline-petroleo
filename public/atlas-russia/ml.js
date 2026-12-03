@@ -9,7 +9,20 @@ const g=(id,d)=>{const e=document.getElementById(id);return e?e.checked:d;};
 const feat=(geo,p)=>({type:"Feature",geometry:geo,properties:p||{}});
 const fc=a=>({type:"FeatureCollection",features:a});
 const EMPTY=fc([]),NONE=["==",["get","n"],""];
-const HOME=[[6,38],[150,80]],WORLD=[[-165,-48],[175,76]];
+const HOME=[[6,38],[150,80]],MERC_DEF=[[-12,10],[176,80]],WORLD=[[-165,-48],[175,76]];
+// rios citados nas paradas do modo Estudar (exibidos somente quando hl.r da parada os menciona)
+const RIVERS={
+  Volga:{n:"Rio Volga",c:[[32.47,57.25],[33.9,56.85],[35.9,56.86],[37.1,56.75],[38.3,57.5],[38.84,58.05],[39.89,57.63],[40.93,57.77],[42.15,57.45],[43.35,56.75],[44.0,56.33],[46.3,56.1],[47.25,56.14],[49.1,55.79],[49.25,55.2],[48.4,54.32],[48.8,53.6],[49.4,53.5],[50.1,53.2],[48.5,52.8],[47.8,52.05],[46.03,51.53],[45.4,50.1],[44.51,48.7],[45.4,48.35],[46.5,47.7],[47.4,47.0],[48.03,46.35],[48.2,45.7]]},
+  Amur:{n:"Rio Amur",c:[[121.48,53.33],[122.4,53.5],[124.09,53.38],[125.6,53.15],[126.6,52.5],[127.0,51.3],[127.53,50.26],[128.4,49.55],[129.8,49.35],[130.7,48.88],[131.6,47.75],[132.7,47.95],[134.1,48.35],[135.07,48.48],[136.3,49.45],[137.01,50.55],[138.6,51.4],[139.9,52.35],[140.73,53.14],[141.2,52.95]]},
+  Argun:{n:"Rio Argun",c:[[117.7,49.5],[118.1,49.85],[119.1,50.37],[119.45,50.85],[119.8,51.3],[120.0,51.85],[120.35,52.35],[120.8,52.85],[121.48,53.33]]},
+  Ussuri:{n:"Rio Ussuri",c:[[133.5,44.5],[133.4,45.48],[133.72,45.93],[134.1,46.4],[134.25,46.81],[134.4,47.55],[134.7,48.0],[135.02,48.44]]},
+  Ob:{n:"Rio Ob",c:[[83.78,53.35],[82.92,55.03],[84.1,56.6],[83.5,57.5],[82.9,58.31],[80.2,59.0],[78.6,60.4],[76.55,60.93],[74.7,61.15],[73.4,61.25],[71.0,61.1],[69.0,61.0],[67.4,61.8],[66.05,62.45],[65.5,63.2],[65.05,63.93],[65.6,65.2],[66.6,66.53],[69.2,66.6],[72.0,66.8]]}
+};
+// fronteiras históricas destacadas em paradas do modo Estudar (hl.br)
+const BORDERS={
+  nerchinsk:{n:"Fronteira de Nerchinsk (1689)",c:[[117.7,49.5],[119.1,50.37],[119.8,51.3],[120.7,52.7],[121.48,53.33],[123.4,54.6],[125.6,55.8],[128.5,56.0],[131.5,55.8],[134.5,55.4],[136.8,54.9],[138.2,54.8]]},
+  aigun_pequim:{n:"Nova fronteira (1858–1860)",c:[[117.7,49.5],[119.1,50.37],[120.7,52.7],[121.48,53.33],[124.09,53.38],[126.6,52.5],[127.53,50.26],[130.7,48.88],[134.1,48.35],[135.02,48.44],[134.25,46.81],[133.4,45.48],[131.6,44.4],[130.65,42.42]]}
+};
 const PERSIST_UI=false;
 let sov=false,fxPrev=null,fxY=null,fxItems=[],fxRaf=0,drawSet=new Set(),drawT=null,PDl=[],pulseRaf=0,RELG=null,relLoad=false,baseMode="relief",relAmt=0.4,map=null,busy=false,wtopo=null,CL=null,curY=null,reqY=null,mode="now",HD={},HD_IN={},hovN="",hovRaf=0,STY=[],pickL=[];
 const fetchJson=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+" HTTP "+r.status);return r.json();});
@@ -68,6 +81,48 @@ const BIGN={"GRÃO-PRINCIPADO DE MOSCOU":"Grão-Principado de Moscou","CZARADO D
 let curP=null,LABS=[],hjC=null;
 function period(Y){const m=C.borderMode(),hk=C.histKey(),base=C.baseKey(m,hk,Math.min(Y,2026));return {m,hk,base,hist:!(m==="ru"&&!base),key:m+"|"+hk+"|"+base};}
 const bigName=P=>P.m==="emp"?BIGN[(P.hk===1920&&C.getYear()>=1922)?"URSS":C.HNAME[P.hk]]:"URSS";
+function clipBaseOutside(baseLines,gm,is360){
+  if(!baseLines||!gm)return baseLines;
+  const polys=gm.type==="Polygon"?[gm.coordinates]:gm.coordinates,R=[];
+  let X0=1e9,X1=-1e9,Y0=1e9,Y1=-1e9;
+  polys.forEach(poly=>poly.forEach(r=>{let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+    for(let i=0;i<r.length;i++){const x=r[i][0],y=r[i][1];if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}
+    if(x0<X0)X0=x0;if(x1>X1)X1=x1;if(y0<Y0)Y0=y0;if(y1>Y1)Y1=y1;
+    R.push({r,x0,x1,y0,y1});}));
+  const inP=(x,y)=>{let ins=false;for(let k=0;k<R.length;k++){const o=R[k];if(x<o.x0||x>o.x1||y<o.y0||y>o.y1)continue;
+    const r=o.r;for(let i=0,j=r.length-1;i<r.length;j=i++){const xi=r[i][0],yi=r[i][1],xj=r[j][0],yj=r[j][1];
+      if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))ins=!ins;}}return ins;};
+  const tx=x=>(is360&&x<0)?x+360:x;
+  const out=[];
+  baseLines.forEach(line=>{if(line.length<2)return;
+    let lx0=1e9,lx1=-1e9,ly0=1e9,ly1=-1e9;
+    for(let i=0;i<line.length;i++){const x=tx(line[i][0]),y=line[i][1];if(x<lx0)lx0=x;if(x>lx1)lx1=x;if(y<ly0)ly0=y;if(y>ly1)ly1=y;}
+    if(lx1<X0||lx0>X1||ly1<Y0||ly0>Y1){out.push(line);return;}
+    let cur=[];
+    for(let i=0;i<line.length-1;i++){
+      const p0=line[i],p1=line[i+1],ax=tx(p0[0]),ay=p0[1],bx=tx(p1[0]),by=p1[1];
+      const sx0=Math.min(ax,bx),sx1=Math.max(ax,bx),sy0=Math.min(ay,by),sy1=Math.max(ay,by);
+      if(sx1<X0||sx0>X1||sy1<Y0||sy0>Y1){if(!cur.length)cur.push(p0);cur.push(p1);continue;}
+      const ts=[0,1],dx=bx-ax,dy=by-ay;
+      for(let k=0;k<R.length;k++){const o=R[k];if(sx1<o.x0||sx0>o.x1||sy1<o.y0||sy0>o.y1)continue;
+        const r=o.r;for(let m=0;m<r.length-1;m++){const cx=r[m][0],cy=r[m][1],ex=r[m+1][0]-cx,ey=r[m+1][1]-cy;
+          const den=dx*ey-dy*ex;if(Math.abs(den)<1e-12)continue;
+          const t=((cx-ax)*ey-(cy-ay)*ex)/den,u=((cx-ax)*dy-(cy-ay)*dx)/den;
+          if(t>1e-5&&t<1-1e-5&&u>=-1e-6&&u<=1+1e-6)ts.push(t);}}
+      ts.sort((a,b)=>a-b);
+      for(let k=0;k<ts.length-1;k++){const ta=ts[k],tb=ts[k+1];if(tb-ta<1e-5)continue;
+        const tm=(ta+tb)/2;
+        if(!inP(ax+dx*tm,ay+dy*tm)){
+          const qa=[p0[0]+(p1[0]-p0[0])*ta,p0[1]+(p1[1]-p0[1])*ta],qb=[p0[0]+(p1[0]-p0[0])*tb,p0[1]+(p1[1]-p0[1])*tb];
+          if(!cur.length)cur.push(qa);
+          else{const lp=cur[cur.length-1];if(Math.hypot(lp[0]-qa[0],lp[1]-qa[1])>1e-4){if(cur.length>1)out.push(cur);cur=[qa];}}
+          cur.push(qb);
+        }else if(cur.length){if(cur.length>1)out.push(cur);cur=[];}}
+    }
+    if(cur.length>1)out.push(cur);
+  });
+  return out;
+}
 async function histData(P){
   if(HD[P.key])return HD[P.key];
   if(HD_IN[P.key])return HD_IN[P.key];
@@ -80,7 +135,8 @@ async function histData(P){
     let L=b?b.l.map(x=>[x[0],x[1],x[2]]).concat(C.LX[P.base]||[]):C.COUNTRIES.map(x=>[x[0],x[1],x[2]]);
     if(P.m==="emp")L=L.filter(d=>C.KEEPIN.has(d[0])||!d3.geoContains(shape,d[1]));
     const bc=P.m==="emp"&&P.hk<=1600?d3.geoCentroid(shape):[88,61];
-    return HD[P.key]={emp:feat(splitAM(shape),{}),empl:feat(lines(rings(shape)),{}),inner:inner?feat(inner,{}):EMPTY,base:b?feat({type:"MultiLineString",coordinates:b.m},{}):null,raw:L,bc};
+    const bm=b?clipBaseOutside(b.m,shape,P.m==="emp"):null;
+    return HD[P.key]={emp:feat(splitAM(shape),{}),empl:feat(lines(rings(shape)),{}),inner:inner?feat(inner,{}):EMPTY,base:bm?feat({type:"MultiLineString",coordinates:bm},{}):null,raw:L,bc};
   })();
   try{return await HD_IN[P.key];}finally{delete HD_IN[P.key];}
 }
@@ -151,30 +207,39 @@ function restyle(){
 const SZ=()=>13.2*Math.sqrt(C.FZ());
 function addLayers(){
   const lay=(extra)=>({"text-font":FONT,"text-optional":true,...extra});
-  ["grat","seamask","ctry","ctryl","hcoast","ru","crimea","emp","empl","hbase","bas","basl","sea","pipes","hubs","lng","fields","cities","clab","ctrlab","seal","ru-l","h-lab","flow","hinner","rel","exp","tv","trp","fxp","fxl","fxc","pdr","ptl","boom"].forEach(n=>map.addSource(n,{type:"geojson",data:EMPTY}));
-  A({id:"grat",type:"line",source:"grat",paint:{"line-width":.6}},{"line-color":()=>col("--line")});
+  ["grat","seamask","ctry","ctryl","hcoast","ru","crimea","emp","empl","hbase","bas","basl","rivers","trb","sea","pipes","hubs","lng","fields","cities","clab","ctrlab","seal","ru-l","h-lab","flow","hinner","rel","exp","tv","trp","fxp","fxl","fxc","pdr","ptl","boom"].forEach(n=>map.addSource(n,{type:"geojson",data:EMPTY}));
   map.addSource("dem",{type:"raster-dem",tiles:["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],encoding:"terrarium",tileSize:256,maxzoom:10,attribution:"Relevo: Mapzen / NASA SRTM"});
   A({id:"ctry-f",type:"fill",source:"ctry",paint:{}},{"fill-color":()=>col("--land")});
-  A({id:"relief",type:"hillshade",source:"dem",layout:{visibility:"none"},paint:{"hillshade-exaggeration":relAmt}},{"hillshade-shadow-color":()=>night()?"#000000":"#4a4a4a","hillshade-highlight-color":()=>night()?"#56627a":"#ffffff","hillshade-accent-color":()=>night()?"#161b28":"#777777"});
-  A({id:"seamask",type:"fill",source:"seamask",layout:{visibility:"none"},paint:{}},{"fill-color":()=>col("--sea")});
-  A({id:"ctry-l",type:"line",source:"ctryl",layout:{"line-join":"round"},paint:{}},{"line-color":()=>col("--cbord"),"line-width":()=>night()?.85:1.1});
+  A({id:"h-base",type:"line",source:"hbase",layout:{visibility:"none","line-join":"round"},paint:{}},{"line-color":()=>col("--cbord"),"line-width":()=>night()?.95:1.15});
+  // aliados e inimigos (sob a máscara da Rússia histórica e sob a máscara do mar)
+  A({id:"rel-a",type:"fill",source:"rel",filter:["==",["get","tp"],"a"],paint:{"fill-opacity":.45}},{"fill-color":()=>col("light-dark(#8fcaff,#3d6f99)")});
+  A({id:"rel-e",type:"fill",source:"rel",filter:["!=",["get","tp"],"a"],paint:{"fill-pattern":"relh"}});
+  // máscara opaca sob o Estado russo histórico: esconde linhas do mapa-base e hachuras de aliados/inimigos que caem dentro dele
+  A({id:"h-mask",type:"fill",source:"emp",layout:{visibility:"none"},paint:{}},{"fill-color":()=>col("--land")});
+  A({id:"h-emp",type:"fill",source:"emp",layout:{visibility:"none"},paint:{}},{"fill-color":()=>col(sov?"--ussr":"--emp")});
   A({id:"ru-f",type:"fill",source:"ru",paint:{}},{"fill-color":()=>col("--ru")});
   A({id:"crimea",type:"fill",source:"crimea",paint:{"fill-pattern":"hatch"}});
-  A({id:"h-emp",type:"fill",source:"emp",layout:{visibility:"none"},paint:{}},{"fill-color":()=>col(sov?"--ussr":"--emp")});
-  // costa moderna (Natural Earth) em todos os mapas históricos: as bases base_*.json só trazem fronteiras internas
-  A({id:"h-coast",type:"line",source:"hcoast",layout:{visibility:"none","line-join":"round"},paint:{}},{"line-color":()=>col("--cbord"),"line-width":()=>night()?.95:1.15});
-  A({id:"h-base",type:"line",source:"hbase",layout:{visibility:"none","line-join":"round"},paint:{}},{"line-color":()=>col("--cbord"),"line-width":()=>night()?.95:1.15},"h-emp");
-  A({id:"h-empl",type:"line",source:"empl",layout:{visibility:"none","line-join":"round"},paint:{"line-width":.8,"line-opacity":.85,"line-dasharray":[6.25,3.75]}},{"line-color":()=>col(sov?"--suRed":"--empInk")});
+  // relevo acima dos preenchimentos de terra/império e recortado exatamente pela máscara do mar
+  A({id:"relief",type:"hillshade",source:"dem",layout:{visibility:"none"},paint:{"hillshade-exaggeration":relAmt}},{"hillshade-shadow-color":()=>night()?"#000000":"#4a4a4a","hillshade-highlight-color":()=>night()?"#56627a":"#ffffff","hillshade-accent-color":()=>night()?"#161b28":"#777777"});
+  A({id:"seamask",type:"fill",source:"seamask",layout:{visibility:"none"},paint:{}},{"fill-color":()=>col("--sea")});
+  A({id:"grat",type:"line",source:"grat",paint:{"line-width":.6}},{"line-color":()=>col("--line")});
+  A({id:"ctry-l",type:"line",source:"ctryl",layout:{"line-join":"round"},paint:{}},{"line-color":()=>col("--cbord"),"line-width":()=>night()?.85:1.1});
+  A({id:"h-empl",type:"line",source:"empl",layout:{visibility:"none","line-join":"round"},paint:{"line-width":1.5,"line-opacity":.9,"line-dasharray":[6.25,3.75]}},{"line-color":()=>col(sov?"--suRed":"--empInk")});
   A({id:"h-inner",type:"line",source:"hinner",layout:{visibility:"none","line-join":"round"},paint:{"line-width":.7,"line-dasharray":[2.9,4.3]}},{"line-color":()=>col("--mute")});
   A({id:"ru-l",type:"line",source:"ru-l",layout:{"line-join":"round"},paint:{"line-width":.8,"line-opacity":.85}},{"line-color":()=>col("--ruRed")});
-  // aliados e inimigos
-  A({id:"rel-a",type:"fill",source:"rel",filter:["==",["get","tp"],"a"],paint:{"fill-opacity":.45}},{"fill-color":()=>col("light-dark(#8fcaff,#3d6f99)")},"h-emp");
-  A({id:"rel-e",type:"fill",source:"rel",filter:["!=",["get","tp"],"a"],paint:{"fill-pattern":"relh"}},null,"h-emp");
-  // máscara opaca sob o Estado russo histórico: esconde as linhas do mapa-base e a hachura de aliados/inimigos que caem dentro dele
-  A({id:"h-mask",type:"fill",source:"emp",layout:{visibility:"none"},paint:{}},{"fill-color":()=>col("--land")},"h-emp");
   // bacias
   A({id:"bas-f",type:"fill",source:"bas",paint:{"fill-color":["get","col"],"fill-opacity":["get","op"]}});
   A({id:"bas-l",type:"line",source:"bas",layout:{"line-join":"round"},paint:{"line-color":["get","col"],"line-width":["get","lw"]}});
+  // costa moderna (Natural Earth) acima das bacias para manter o contorno dos mares (ex.: Cáspio) sempre nítido
+  A({id:"h-coast",type:"line",source:"hcoast",layout:{visibility:"none","line-join":"round"},paint:{}},{"line-color":()=>col("--cbord"),"line-width":()=>night()?.95:1.15});
+  // rios destacados nas paradas do modo Estudar
+  A({id:"riv-glow",type:"line",source:"rivers",layout:{"line-cap":"round","line-join":"round"},paint:{"line-width":7.5,"line-opacity":.28,"line-blur":3}},{"line-color":()=>col("light-dark(#2563eb,#60a5fa)")});
+  A({id:"riv-case",type:"line",source:"rivers",layout:{"line-cap":"round","line-join":"round"},paint:{"line-width":4.4,"line-opacity":.85}},{"line-color":()=>col("light-dark(#ffffff,#0f172a)")});
+  A({id:"riv-line",type:"line",source:"rivers",layout:{"line-cap":"round","line-join":"round"},paint:{"line-width":2.6,"line-opacity":.95}},{"line-color":()=>col("light-dark(#1d6fd8,#56b4ff)")});
+  // fronteiras históricas destacadas nas paradas do modo Estudar
+  A({id:"trb-glow",type:"line",source:"trb",layout:{"line-cap":"round","line-join":"round"},paint:{"line-width":11,"line-opacity":.32,"line-blur":4}},{"line-color":()=>col("light-dark(#dc2626,#ff6b5e)")});
+  A({id:"trb-case",type:"line",source:"trb",layout:{"line-cap":"round","line-join":"round"},paint:{"line-width":5.5,"line-opacity":.92}},{"line-color":()=>col("light-dark(#ffffff,#0f172a)")});
+  A({id:"trb-line",type:"line",source:"trb",layout:{"line-cap":"round","line-join":"round"},paint:{"line-width":3.2,"line-opacity":.98,"line-dasharray":[3,1.8]}},{"line-color":()=>col("light-dark(#c81e1e,#ff5a52)")});
   // brilho da seleção e parada (vermelho + contorno branco) e da empresa em destaque (ciano)
   const glow=(id,src,filter,w,color,op,blur)=>A({id,type:"line",source:src,filter,layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":color,"line-width":["+",["get","w"],w],"line-opacity":op,"line-blur":blur}});
   const TG=["==",["get","tg"],1],SEL=["==",["get","sel"],1],HLF=["==",["get","hl"],1],HI=["any",TG,SEL];
@@ -229,8 +294,8 @@ function addLayers(){
     RELI=["case",["==",["coalesce",["get","rl"],0],1],"rel-a",["==",["coalesce",["get","rl"],0],2],"rel-e",""],
     z0=["coalesce",["get","tc"],0],
     BOLDX=["case",["any",[">",z0,0],[">",["coalesce",["get","rl"],0],0],["==",["coalesce",["get","tr"],0],1],[">=",["coalesce",["get","s"],0],20]],["literal",FBOLD],["literal",FONT]];
-  const tl=()=>lay({"text-field":NAMEF,"text-font":BOLDX,"text-size":["*",["coalesce",["get","tz"],1],SZ()],"text-max-width":7,"text-letter-spacing":.04,"symbol-sort-key":["-",0,["get","s"]],"icon-image":RELI,"icon-anchor":"bottom","icon-offset":["case",[">=",["coalesce",["get","tz"],1],1.4],["literal",[0,-11]],["literal",[0,-8]]],"icon-optional":true});
-  const tp={"text-halo-width":2.6,"text-halo-blur":.4,"text-opacity":["coalesce",["get","to"],1]},tpd={"text-color":()=>["case",["==",["coalesce",["get","tr"],0],1],"#d52b1e",["==",z0,1],col("light-dark(#15191f,#ffffff)"),["==",z0,2],col("light-dark(#785300,#ffd23f)"),["==",z0,3],col("light-dark(#3b434f,#d8dee9)"),col("light-dark(#243040,#cfd8e6)")],"text-halo-color":()=>["case",["==",["coalesce",["get","tr"],0],1],col("light-dark(#ffffff,#0f172a)"),col("--sea")]};
+  const tl=()=>lay({"text-field":NAMEF,"text-font":BOLDX,"text-size":["*",["coalesce",["get","tz"],1],SZ()],"text-max-width":7,"text-letter-spacing":.04,"symbol-sort-key":["case",["==",["coalesce",["get","tr"],0],1],-99999,["-",0,["get","s"]]],"icon-image":RELI,"icon-anchor":"bottom","icon-offset":["case",[">=",["coalesce",["get","tz"],1],1.4],["literal",[0,-11]],["literal",[0,-8]]],"icon-optional":true});
+  const tp={"text-halo-width":2.8,"text-halo-blur":.4,"text-opacity":["coalesce",["get","to"],1]},tpd={"text-color":()=>["case",["==",["coalesce",["get","tr"],0],1],col("light-dark(#c81e1e,#ff6b5e)"),["==",z0,1],col("light-dark(#15191f,#ffffff)"),["==",z0,2],col("light-dark(#785300,#ffd23f)"),["==",z0,3],col("light-dark(#3b434f,#d8dee9)"),col("light-dark(#243040,#cfd8e6)")],"text-halo-color":()=>["case",["==",["coalesce",["get","tr"],0],1],col("light-dark(#ffffff,#0f172a)"),col("--sea")]};
   A({id:"c-lab",type:"symbol",source:"clab",layout:tl(),paint:{...tp}},tpd);
   A({id:"c-hov",type:"symbol",source:"clab",filter:NONE,layout:{...tl(),"text-optional":false,"text-allow-overlap":true},paint:{...tp}},tpd);
   A({id:"h-lab",type:"symbol",source:"h-lab",filter:["!",["has","emp"]],layout:{...tl(),visibility:"none"},paint:{...tp}},tpd);
@@ -249,8 +314,10 @@ function addLayers(){
   A({id:"trp-ring",type:"circle",source:"trp",filter:PIN_K,paint:{"circle-radius":14,"circle-color":"rgba(213,43,30,0)","circle-stroke-color":"#d52b1e","circle-stroke-width":2.6,"circle-stroke-opacity":.85}});
   A({id:"trp-case",type:"circle",source:"trp",filter:PIN_K,paint:{"circle-radius":9.5,"circle-color":"#ffffff","circle-stroke-color":"rgba(0,0,0,0.45)","circle-stroke-width":1.2}});
   A({id:"trp-c",type:"circle",source:"trp",filter:PIN_K,paint:{"circle-radius":6.5,"circle-color":"#d52b1e","circle-stroke-color":"#ffffff","circle-stroke-width":2}});
-  A({id:"trp-t-pin",type:"symbol",source:"trp",filter:["all",PIN_K,["!=",["get","t"],""]],layout:{"icon-image":"pill-red","icon-text-fit":"both","icon-text-fit-padding":[3,8,3,8],"icon-allow-overlap":true,"icon-ignore-placement":true,"text-field":["get","t"],"text-font":FBOLD,"text-size":13.5,"text-anchor":"left","text-offset":[1.15,0],"text-allow-overlap":true,"text-ignore-placement":true},paint:{"text-color":"#ffffff"}});
-  A({id:"trp-t-sub",type:"symbol",source:"trp",filter:["all",["in",K_,["literal",["p","h"]]],["!=",["get","t"],""]],layout:{"icon-image":"pill-light","icon-text-fit":"both","icon-text-fit-padding":[2,6,2,6],"icon-allow-overlap":true,"text-field":["get","t"],"text-font":FBOLD,"text-size":12,"text-anchor":["case",["==",K_,"p"],"top-left","left"],"text-offset":["case",["==",K_,"p"],["literal",[.85,.45]],["literal",[.95,-.55]]],"text-allow-overlap":true}},{"text-color":()=>col("--ink")});
+  A({id:"trp-t-pin",type:"symbol",source:"trp",filter:["all",PIN_K,["!=",["get","t"],""]],layout:{"icon-image":"pill-red","icon-text-fit":"both","icon-text-fit-padding":[3,8,3,8],"icon-allow-overlap":true,"icon-ignore-placement":true,"text-field":["get","t"],"text-font":FBOLD,"text-size":13.5,"text-anchor":["coalesce",["get","anc"],"left"],"text-offset":["coalesce",["get","off"],["literal",[1.15,0]]],"text-allow-overlap":true,"text-ignore-placement":true},paint:{"text-color":"#ffffff"}});
+  A({id:"trp-t-sub",type:"symbol",source:"trp",filter:["all",["in",K_,["literal",["p","h"]]],["!=",["get","t"],""]],layout:{"icon-image":"pill-light","icon-text-fit":"both","icon-text-fit-padding":[2,6,2,6],"icon-allow-overlap":true,"icon-ignore-placement":true,"text-field":["get","t"],"text-font":FBOLD,"text-size":12,"text-anchor":["coalesce",["get","anc"],["case",["==",K_,"p"],"top-left","left"]],"text-offset":["coalesce",["get","off"],["case",["==",K_,"p"],["literal",[.85,.45]],["literal",[.95,-.55]]]],"text-allow-overlap":true,"text-ignore-placement":true}},{"text-color":()=>col("--ink")});
+  A({id:"trp-t-riv",type:"symbol",source:"trp",filter:["all",["==",K_,"riv"],["!=",["get","t"],""]],layout:{"icon-image":"pill-light","icon-text-fit":"both","icon-text-fit-padding":[2,6,2,6],"icon-allow-overlap":true,"icon-ignore-placement":true,"text-field":["get","t"],"text-font":FBOLD,"text-size":12,"text-anchor":["coalesce",["get","anc"],"bottom"],"text-offset":["coalesce",["get","off"],["literal",[0,-.65]]],"text-allow-overlap":true,"text-ignore-placement":true}},{"text-color":()=>col("light-dark(#1552a3,#60a5fa)")});
+  A({id:"trp-t-br",type:"symbol",source:"trp",filter:["all",["==",K_,"br"],["!=",["get","t"],""]],layout:{"icon-image":"pill-light","icon-text-fit":"both","icon-text-fit-padding":[2,6,2,6],"icon-allow-overlap":true,"icon-ignore-placement":true,"text-field":["get","t"],"text-font":FBOLD,"text-size":11.5,"text-anchor":["coalesce",["get","anc"],"bottom"],"text-offset":["coalesce",["get","off"],["literal",[0,-.65]]],"text-allow-overlap":true,"text-ignore-placement":true}},{"text-color":()=>col("light-dark(#b91c1c,#ff7b72)")});
   A({id:"trp-t-c",type:"symbol",source:"trp",filter:["all",["==",K_,"c"],["!=",["get","t"],""]],layout:{"text-field":["get","t"],"text-font":FBOLD,"text-size":17.5,"text-anchor":"center","text-letter-spacing":.08,"text-allow-overlap":true},paint:{"text-halo-width":3.2}},{"text-color":()=>col("light-dark(#c81e1e,#ff6b5e)"),"text-halo-color":()=>col("light-dark(#ffffff,#0f172a)")});
   A({id:"fx-p",type:"fill",source:"fxp",paint:{"fill-color":["get","c"],"fill-opacity":["get","fo"]}});
   A({id:"fx-pl",type:"line",source:"fxp",paint:{"line-color":["get","c"],"line-width":["get","w"],"line-opacity":["get","op"]}});
@@ -270,8 +337,62 @@ const KIND={x:()=>C.EXP,f:()=>C.FIELDS,g:()=>C.LNG,h:()=>C.HUBS,p:()=>C.PIPES,s:
 
 /* ---------- trilha, comércio, alianças, colunas, animações ---------- */
 const pt=c=>({type:"Point",coordinates:c});
+// detecta países/impérios citados no texto da parada do modo Estudar para destacar seus nomes no mapa
+const CITED_RULES=[
+  [/otoman/i,["Império Otomano"]],
+  [/suéci|suec/i,["Suécia","Suécia-Noruega"]],
+  [/polôni|poloni/i,["Polônia","Polônia-Lituânia"]],
+  [/prússi|prussi/i,["Prússia"]],
+  [/dinamarc/i,["Dinamarca","Dinamarca-Noruega"]],
+  [/norueg/i,["Noruega","Suécia-Noruega","Dinamarca-Noruega"]],
+  [/aleman|berlim|hitler/i,["Alemanha","Império Alemão","Alemanha Ocidental","Alemanha Oriental"]],
+  [/áustr|austr/i,["Áustria","Áustria-Hungria","Império Austríaco"]],
+  [/hungri|húngar/i,["Hungria","Áustria-Hungria"]],
+  [/pérsi|persi|\birã\b/i,["Pérsia","Irã"]],
+  [/china|qing|pequim/i,["China","Império Qing","República da China"]],
+  [/japão|japon/i,["Japão","Japão (Tokugawa)","Império do Japão"]],
+  [/grã-bretanha|reino unido|britân|londres/i,["Reino Unido","Grã-Bretanha"]],
+  [/franç|franc|paris/i,["França"]],
+  [/estados unidos|\beua\b|american|pensilvânia/i,["Estados Unidos"]],
+  [/turqu|bósforo|istambul/i,["Turquia"]],
+  [/ucrân|kiev|kyiv/i,["Ucrânia"]],
+  [/belarus|bielorrúss/i,["Belarus"]],
+  [/geórgi|georgi|tíflis|tbilisi|batumi/i,["Geórgia"]],
+  [/azerbaij/i,["Azerbaijão"]],
+  [/armên|erevan/i,["Armênia"]],
+  [/cazaquist/i,["Cazaquistão"]],
+  [/turcomenist/i,["Turcomenistão"]],
+  [/uzbequist/i,["Uzbequistão"]],
+  [/afeganist/i,["Afeganistão"]],
+  [/índia|indian/i,["Índia"]],
+  [/arábia saudita|saudit/i,["Arábia Saudita"]],
+  [/finlând/i,["Finlândia"]],
+  [/estôn/i,["Estônia"]],
+  [/letôn/i,["Letônia"]],
+  [/lituân/i,["Lituânia"]],
+  [/romên/i,["Romênia"]],
+  [/bulgár/i,["Bulgária"]],
+  [/sérv/i,["Sérvia"]],
+  [/gréci|greg/i,["Grécia"]],
+  [/itáli|itali/i,["Itália"]],
+  [/eslováq/i,["Eslováquia"]],
+  [/tchéq|tchecoslov/i,["Tchéquia","Tchecoslováquia"]],
+  [/moldáv/i,["Moldávia"]],
+  [/países baixos|holand|roterdã/i,["Países Baixos"]],
+  [/bélgic/i,["Bélgica"]],
+  [/espanh/i,["Espanha"]],
+  [/coreia/i,["Coreia do Sul","Coreia do Norte","Coreia"]],
+  [/taiwan/i,["Taiwan"]],
+  [/mongól/i,["Mongólia"]],
+  [/brasil/i,["Brasil"]],
+  [/cuba/i,["Cuba"]],
+  [/egito|suez/i,["Egito"]]
+];
 function trSets(){const T=C.TRL;if(!T||T.i<0||!T.T.s[T.i])return null;const st=T.T.s[T.i],h=st.hl||{},S=k=>new Set(h[k]||[]);
-  return {P:S("p"),F:S("f"),Lg:S("l"),Cc:S("c"),Sr:S("s"),Bs:S("b"),Hs:S("h"),names:!!(T.T.L&&T.T.L.names),st,h};}
+  const Cc=S("c");
+  const txt=[st.t||"",...(st.x||[]),st.o||""].join(" ");
+  CITED_RULES.forEach(([re,ns])=>{if(re.test(txt))ns.forEach(n=>Cc.add(n));});
+  return {P:S("p"),F:S("f"),Lg:S("l"),Cc,Sr:S("s"),Bs:S("b"),Hs:S("h"),names:!!(T.T.L&&T.T.L.names),st,h};}
 function pins(TR,sel,pin,Y){const o=[];
   if(TR){const{st,h}=TR;
     (h.m||[]).forEach(z=>o.push(feat(pt([z[0],z[1]]),{t:glyph(z[2]),k:"m"})));(h.n||[]).forEach(z=>o.push(feat(pt([z[0],z[1]]),{t:glyph(z[2]),k:"c"})));
@@ -302,8 +423,9 @@ function labCtx(Yp,TR){
 function decor(src,LC){
   const TR=LC.TR,nn=C.tNorm;
   return fc(src.features.map(f=>{const p=f.properties;if(p.emp)return f;const k=nn(p.n),o=LC.W.get(k),sh=o?o.s/LC.tot:0,r=LC.rel.get(k);
-    const tc=LC.O.has(k)?1:LC.G.has(k)?2:LC.I.has(k)?3:0,tr=TR&&TR.Cc.has(p.t||p.n)?1:0,tz=Math.max(tr?1.4:1,!o?1:sh>=.2?1.5:sh>=.05?1.25:1),td=LC.t&&LC.W.size&&!o;
-    let to=td?.8:1;if(r)to=1;if(TR)to=tr?1:(TR.names?.9:.3);
+    const lbl=p.t||p.n;
+    const tc=LC.O.has(k)?1:LC.G.has(k)?2:LC.I.has(k)?3:0,tr=TR&&(TR.Cc.has(lbl)||TR.Cc.has(p.n)||TR.Cc.has(k))?1:0,tz=Math.max(tr?1.45:(TR?(TR.names?1.12:1.05):1),!o?1:sh>=.2?1.5:sh>=.05?1.25:1),td=LC.t&&LC.W.size&&!o;
+    let to=td?.8:1;if(r)to=1;if(TR)to=tr?1:(TR.names?1:.88);
     if(LC.showTv&&!LC.hv&&o&&LC.top.has(k)&&!LC.seen.has(k)){LC.seen.add(k);const txt=[o.o>=1?LC.fmt(o.o)+" kbpd":"",o.g>=1?LC.fmt(o.g)+" Mm³/d":""].filter(Boolean).join(" · ");if(txt)LC.tv.push(feat(f.geometry,{txt,tz}));}
     return {type:"Feature",geometry:f.geometry,properties:{...p,tc,tz,to,tr,rl:r?(r.tp==="a"?1:2):0,rt:r?(r.tp==="a"?"🤝 ":"⚔️ ")+r.n+" · clique para ler":""}};}));
 }
@@ -468,32 +590,99 @@ function flowFrame(now){
 function ptAtFrac(co,frac){let best=co[0],bl=-1;co.forEach(l=>{let t=0;for(let k=1;k<l.length;k++)t+=Math.hypot(l[k][0]-l[k-1][0],l[k][1]-l[k-1][1]);if(t>bl){bl=t;best=l;}});
   let h=bl*frac;for(let k=1;k<best.length;k++){const a=best[k-1],b=best[k],d=Math.hypot(b[0]-a[0],b[1]-a[1]);if(d>=h&&d>0)return [a[0]+(b[0]-a[0])*h/d,a[1]+(b[1]-a[1])*h/d];h-=d;}return best[0];}
 function midPt(co){return ptAtFrac(co,0.5);}
-// distribui rótulos de dutos/rotas destacados evitando sobreposição (ex.: Nord Stream 1 e 2)
-function placePipeLabels(items){
-  const placed=[],out=[];
-  const OPTS=[["bottom",[0,-.8],0,-16],["top",[0,.8],0,16],["left",[.9,0],48,0],["right",[-.9,0],-48,0]];
-  const FRACS=[0.5,0.34,0.66,0.22,0.78];
-  const hit=(cx,cy,hw,hh)=>placed.some(b=>Math.abs(cx-b.cx)<(hw+b.hw)&&Math.abs(cy-b.cy)<(hh+b.hh));
+// distribui rótulos de dutos/rotas destacados evitando sobreposição (ex.: Nord Stream 1 e 2, Baku–Batumi)
+function placePipeLabels(items,seedPlaced){
+  const placed=seedPlaced?seedPlaced.slice():[],out=[];
+  const OPTS=[["bottom",[0,-.85],0,-17],["top",[0,.85],0,17],["top",[0,1.7],0,30],["bottom",[0,-1.7],0,-30],["left",[.9,0],48,0],["right",[-.9,0],-48,0]];
+  const FRACS=[0.5,0.34,0.66,0.22,0.78,0.14,0.86];
+  const overlapArea=(cx,cy,hw,hh)=>{let a=0;for(const b of placed){const dx=Math.min(cx+hw,b.cx+b.hw)-Math.max(cx-hw,b.cx-b.hw),dy=Math.min(cy+hh,b.cy+b.hh)-Math.max(cy-hh,b.cy-b.hh);if(dx>0&&dy>0)a+=dx*dy;}return a;};
   items.forEach(it=>{
-    const hw=Math.max(36,it.nm.length*3.6+14),hh=13;
-    let pick=null;
-    for(let oi=0;oi<OPTS.length&&!pick;oi++){
-      for(let fi=0;fi<FRACS.length&&!pick;fi++){
+    const hw=Math.max(36,it.nm.length*3.7+14),hh=13;
+    let pick=null,bestA=Infinity;
+    for(let oi=0;oi<OPTS.length;oi++){
+      for(let fi=0;fi<FRACS.length;fi++){
         const c=ptAtFrac(it.co,FRACS[fi]);
         const pr=map?map.project(c):{x:c[0]*8,y:-c[1]*8};
-        const cx=pr.x+OPTS[oi][2],cy=pr.y+OPTS[oi][3];
-        if(!hit(cx,cy,hw,hh))pick={c,anc:OPTS[oi][0],off:OPTS[oi][1],cx,cy,hw,hh};
+        const cx=pr.x+OPTS[oi][2],cy=pr.y+OPTS[oi][3],ov=overlapArea(cx,cy,hw,hh);
+        if(ov===0){pick={c,anc:OPTS[oi][0],off:OPTS[oi][1],cx,cy,hw,hh};bestA=0;break;}
+        if(ov<bestA){bestA=ov;pick={c,anc:OPTS[oi][0],off:OPTS[oi][1],cx,cy,hw,hh};}
       }
+      if(bestA===0)break;
     }
-    if(!pick){
-      const alt=OPTS[placed.length%OPTS.length],c=ptAtFrac(it.co,FRACS[placed.length%FRACS.length]);
-      const pr=map?map.project(c):{x:c[0]*8,y:-c[1]*8};
-      pick={c,anc:alt[0],off:alt[1],cx:pr.x+alt[2],cy:pr.y+alt[3],hw,hh};
+    if(pick){
+      placed.push(pick);
+      out.push(feat({type:"Point",coordinates:pick.c},{nm:it.nm,anc:pick.anc,off:pick.off}));
     }
-    placed.push(pick);
-    out.push(feat({type:"Point",coordinates:pick.c},{nm:it.nm,anc:pick.anc,off:pick.off}));
   });
   return out;
+}
+// distribui todos os rótulos do modo Estudar (pinos, campos/portos, rios e fronteiras) sem sobreposição em pixels de tela
+let lastStudy=null;
+function layoutStudyLabels(pinFeats,rivList,brList){
+  const placed=[],out=[];
+  const prj=c=>map?map.project(c):{x:c[0]*8,y:-c[1]*8};
+  const overlapArea=(cx,cy,hw,hh)=>{let a=0;for(const b of placed){const dx=Math.min(cx+hw,b.cx+b.hw)-Math.max(cx-hw,b.cx-b.hw),dy=Math.min(cy+hh,b.cy+b.hh)-Math.max(cy-hh,b.cy-b.hh);if(dx>0&&dy>0)a+=dx*dy;}return a;};
+  // reserva espaço para os círculos dos pinos e para grandes rótulos de região (k==="c")
+  pinFeats.forEach(f=>{
+    const p=prj(f.geometry.coordinates),k=f.properties.k,t=f.properties.t||"";
+    if(k==="m"||k==="pin")placed.push({cx:p.x,cy:p.y,hw:11,hh:11});
+    else if(k==="c"&&t)placed.push({cx:p.x,cy:p.y,hw:Math.max(46,t.length*5.2),hh:16});
+  });
+  const PIN_OPTS=[
+    ["left",[1.15,0],(hw,hh)=>[15+hw,0]],
+    ["right",[-1.15,0],(hw,hh)=>[-15-hw,0]],
+    ["bottom",[0,-1.15],(hw,hh)=>[0,-15-hh]],
+    ["top",[0,1.15],(hw,hh)=>[0,15+hh]],
+    ["bottom-left",[0.95,-0.95],(hw,hh)=>[12+hw,-12-hh]],
+    ["top-left",[0.95,0.95],(hw,hh)=>[12+hw,12+hh]],
+    ["bottom-right",[-0.95,-0.95],(hw,hh)=>[-12-hw,-12-hh]],
+    ["top-right",[-0.95,0.95],(hw,hh)=>[-12-hw,12+hh]],
+    ["bottom",[0,-2.35],(hw,hh)=>[0,-30-hh]],
+    ["top",[0,2.35],(hw,hh)=>[0,30+hh]]
+  ];
+  pinFeats.forEach(f=>{
+    const k=f.properties.k,t=f.properties.t||"";
+    if(!t||k==="c"){out.push(f);return;}
+    const p=prj(f.geometry.coordinates),hw=Math.max(28,t.length*(k==="m"||k==="pin"?4.1:3.7)+14),hh=k==="m"||k==="pin"?13.5:12;
+    let best=null,bestA=Infinity;
+    for(const [anc,off,fn] of PIN_OPTS){
+      const [dx,dy]=fn(hw,hh),cx=p.x+dx,cy=p.y+dy,ov=overlapArea(cx,cy,hw,hh);
+      if(ov===0){best={anc,off,cx,cy,hw,hh};break;}
+      if(ov<bestA){bestA=ov;best={anc,off,cx,cy,hw,hh};}
+    }
+    placed.push({cx:best.cx,cy:best.cy,hw:best.hw,hh:best.hh});
+    out.push(feat(f.geometry,{...f.properties,anc:best.anc,off:best.off}));
+  });
+  const LINE_OPTS=[["bottom",[0,-.75],0,-15],["top",[0,.75],0,15],["left",[.85,0],44,0],["right",[-.85,0],-44,0]];
+  const FRACS=[0.5,0.34,0.66,0.22,0.78,0.14,0.86];
+  const placeLine=(list,kind)=>{
+    list.forEach(it=>{
+      const t=glyph(it.n),hw=Math.max(32,t.length*3.8+14),hh=12.5;
+      let best=null,bestA=Infinity;
+      for(const fr of FRACS){
+        const c=ptAtFrac([it.c],fr),p=prj(c);
+        for(const [anc,off,dx,dy] of LINE_OPTS){
+          const cx=p.x+dx,cy=p.y+dy,ov=overlapArea(cx,cy,hw,hh);
+          if(ov===0){best={c,anc,off,cx,cy,hw,hh};break;}
+          if(ov<bestA){bestA=ov;best={c,anc,off,cx,cy,hw,hh};}
+        }
+        if(bestA===0)break;
+      }
+      if(best){
+        placed.push({cx:best.cx,cy:best.cy,hw:best.hw,hh:best.hh});
+        out.push(feat(pt(best.c),{t,k:kind,anc:best.anc,off:best.off}));
+      }
+    });
+  };
+  placeLine(rivList,"riv");
+  placeLine(brList,"br");
+  return {feats:out,placed};
+}
+function relayoutStudy(){
+  if(!map||!E.on||!lastStudy||!map.getSource("trp"))return;
+  const lay=layoutStudyLabels(lastStudy.pins,lastStudy.rivs,lastStudy.brs);
+  map.getSource("trp").setData(fc(lay.feats));
+  if(map.getSource("ptl"))map.getSource("ptl").setData(fc(placePipeLabels(lastStudy.pt||[],lay.placed)));
 }
 /* ---------- dados do ano: usa as mesmas regras do modo Atual ---------- */
 function refresh(){
@@ -543,10 +732,17 @@ function refresh(){
   const LC=labCtx(Yp,TR);
   if(mode==="h"){const dh=curP&&HD[curP.key];if(dh){LABS=mkLabs(curP,dh,Yp);const bn=bigName(curP);map.getSource("h-lab").setData(decor(fc(LABS.concat([feat({type:"Point",coordinates:dh.bc},{n:bn,t:bn,s:3000,emp:1})])),LC));}}
   else{LABS=CL.features;map.getSource("clab").setData(decor(CL,LC));}
-  set("tv",fc(LC.tv));set("rel",fc(relPolys(Y,Yp)));set("exp",fc(EX));set("trp",fc(pins(TR,sel,pin,Y)));
+  const rivList=((TR&&TR.h&&TR.h.r)||[]).map(k=>RIVERS[k]).filter(Boolean);
+  const brList=((TR&&TR.h&&TR.h.br)||[]).map(k=>BORDERS[k]).filter(Boolean);
+  const pinFeats=pins(TR,sel,pin,Y);
+  lastStudy=(TR||pinFeats.length||rivList.length||brList.length||PT.length)?{pins:pinFeats,rivs:rivList,brs:brList,pt:PT}:null;
+  const lay=layoutStudyLabels(pinFeats,rivList,brList);
+  set("tv",fc(LC.tv));set("rel",fc(relPolys(Y,Yp)));set("exp",fc(EX));set("trp",fc(lay.feats));
   PDl=PD;drawFrame();
   const BM=((TR&&TR.h&&TR.h.boom)||[]).map(z=>feat(pt([z[0],z[1]]),{t:glyph(z[2]||"")}));
-  set("fields",fc(F));set("pipes",fc(Pp));set("ptl",fc(placePipeLabels(PT)));set("sea",fc(S));set("lng",fc(L));set("hubs",fc(H));set("bas",fc(B));set("basl",fc(BL));set("cities",fc(CT));set("boom",fc(BM));
+  const RV=rivList.map(rv=>feat({type:"LineString",coordinates:rv.c},{n:glyph(rv.n)}));
+  const BR=brList.map(br=>feat({type:"LineString",coordinates:br.c},{n:glyph(br.n)}));
+  set("fields",fc(F));set("pipes",fc(Pp));set("ptl",fc(placePipeLabels(PT,lay.placed)));set("sea",fc(S));set("lng",fc(L));set("hubs",fc(H));set("bas",fc(B));set("basl",fc(BL));set("rivers",fc(RV));set("trb",fc(BR));set("cities",fc(CT));set("boom",fc(BM));
   mkFlow(Pp,S,TR);
   E.apply();
   if(fxPrev&&fxY!=null&&fxY!==Y&&!C.FXRM){const neu=V.filter(x=>!fxPrev.has(x.d));if(neu.length)fxStart(neu);}
@@ -558,11 +754,12 @@ const store={get:k=>{try{return localStorage.getItem(k);}catch(_){return null;}}
 let maskDone=false,prevThemeBeforeNight=null,inBase=false;
 function applyBase(){
   if(!map||!map.getLayer("relief"))return;
-  // máscara do mar pré-calculada em sea_mask.json (oceano em blocos de 20°): uma máscara única com 1.400 buracos gerava faixas e trapézios ao fatiar em tiles
-  if(baseMode==="relief"&&!maskDone){maskDone=true;fetchJson("sea_mask.json").then(g=>{if(map&&map.getSource("seamask"))map.getSource("seamask").setData(feat(g,{}));}).catch(()=>{maskDone=false;});}
-  vis(["relief","seamask"],baseMode==="relief");vis(["pipe-nl","fld-nl"],night());
+  const needMask=baseMode==="relief"||mode==="h";
+  // máscara do mar pré-calculada em sea_mask.json (oceano em blocos de 20°): recorta relevo e polígonos históricos exatamente na costa moderna
+  if(needMask&&!maskDone){maskDone=true;fetchJson("sea_mask.json").then(g=>{if(map&&map.getSource("seamask"))map.getSource("seamask").setData(feat(g,{}));}).catch(()=>{maskDone=false;});}
+  vis(["relief"],baseMode==="relief");vis(["seamask"],needMask);vis(["pipe-nl","fld-nl"],night());
   const set=(l,p,v)=>map.getLayer(l)&&map.setPaintProperty(l,p,v);
-  set("ctry-f","fill-opacity",1);set("h-mask","fill-opacity",baseMode==="relief"?0:1);set("seamask","fill-opacity",1);set("ctry-l","line-opacity",1);
+  set("ctry-f","fill-opacity",1);set("h-mask","fill-opacity",1);set("seamask","fill-opacity",1);set("ctry-l","line-opacity",1);
   set("ru-l","line-opacity",.85);
   set("relief","hillshade-exaggeration",relAmt);
 }
@@ -660,7 +857,7 @@ E.start=async function(){
     if(!map){
       if(!wtopo)wtopo=C.WT||await fetchJson("world_hi.json");
       const wp0=ws3Pad();
-      const m=new maplibregl.Map({container:"mlmap",style:{version:8,glyphs:GLYPHS,sources:{},layers:[{id:"sea",type:"background",paint:{"background-color":col("--sea")}}]},bounds:WORLD,fitBoundsOptions:{padding:{top:8,bottom:8,left:wp0.left+8,right:wp0.right+8}},minZoom:.6,maxZoom:14,attributionControl:false,renderWorldCopies:true});
+      const m=new maplibregl.Map({container:"mlmap",style:{version:8,glyphs:GLYPHS,sources:{},layers:[{id:"sea",type:"background",paint:{"background-color":col("--sea")}}]},bounds:MERC_DEF,fitBoundsOptions:{padding:{top:8,bottom:8,left:wp0.left+8,right:wp0.right+8}},minZoom:.6,maxZoom:14,attributionControl:false,renderWorldCopies:true});
       try{
         /* créditos completos concentrados em Fontes; barra de atribuição removida do mapa para liberar espaço */
         m.on("error",e=>{console.warn("[ml]",(e&&e.error&&e.error.message||String(e)).slice(0,220));});
@@ -671,7 +868,7 @@ E.start=async function(){
         map=window.__mlMap=m;
         STY.push(["sea",{"background-color":()=>col("--sea")}]);
         icons();addLayers();fzApply();
-        map.getSource("ctry").setData(topojson.feature(wtopo,wtopo.objects.countries));map.getSource("ctryl").setData(lines(topojson.mesh(wtopo,wtopo.objects.countries)));map.getSource("hcoast").setData(lines(topojson.mesh(wtopo,wtopo.objects.countries,(x,y)=>x===y&&!C.USSR_IDS.has(x.id))));
+        map.getSource("ctry").setData(topojson.feature(wtopo,wtopo.objects.countries));map.getSource("ctryl").setData(lines(topojson.mesh(wtopo,wtopo.objects.countries)));map.getSource("hcoast").setData(lines(topojson.mesh(wtopo,wtopo.objects.countries,(x,y)=>x===y)));
         map.getSource("grat").setData(d3.geoGraticule().step([10,10])());
         {const rg=topojson.feature(wtopo,{type:"GeometryCollection",geometries:wtopo.objects.countries.geometries.filter(x=>String(x.id)==="643")}).features;
          const ru=fc(rg);map.getSource("ru").setData(ru);map.getSource("ru-l").setData(fc(rg.map(f=>feat(lines(rings(f.geometry)),{}))));}
@@ -679,7 +876,7 @@ E.start=async function(){
         CL=fc(C.COUNTRIES.map(d=>feat({type:"Point",coordinates:d[1]},{n:d[0],s:d[2]||1})));map.getSource("clab").setData(CL);
         map.getSource("ctrlab").setData(feat({type:"Point",coordinates:[140,65.5]},{n:"Rússia"}));
         map.getSource("seal").setData(fc(SEAN.map(d=>feat({type:"Point",coordinates:[d[1],d[2]]},{n:d[0],t:d[3]}))));
-        wire();map.on("render",shade);map.keyboard.disable();midDrag();
+        wire();map.on("render",shade);map.on("moveend",relayoutStudy);map.keyboard.disable();midDrag();
         if(PERSIST_UI&&store.get("atlasProj")==="ortho"){try{map.setProjection({type:"globe"});E.globe=true;}catch(_){E.globe=false;}}
         {const sv=PERSIST_UI?store.get("atlasMLBase"):null;if(["flat","relief","night"].includes(sv))baseMode=sv;const ra=PERSIST_UI?+store.get("atlasMLRel"):null;if(PERSIST_UI&&ra>=0&&ra<=100&&store.get("atlasMLRel")!=null)relAmt=ra/100;
          const bs=$("#mlBaseSel"),rr=$("#mlRelAmt"),rv=$("#mlRelV");
@@ -705,7 +902,18 @@ E.fly=function(b){if(!map)return;const wp=ws3Pad();map.fitBounds(b,{padding:{top
 /* ---------- controles: mesma resposta do modo Atual (zoom ×1,6 em 220 ms) ---------- */
 const ease=t=>1-Math.pow(1-t,3),STEP=Math.log2(1.6);
 const zb=d=>map.easeTo({zoom:map.getZoom()+d,duration:220,easing:ease});
-function setProj(v){E.globe=v==="ortho";store.set("atlasProj",v);try{map.setProjection({type:E.globe?"globe":"mercator"});}catch(_){}if(!E.globe)map.easeTo({pitch:0,bearing:0,duration:400});ui(true);if(map){applyBase();map.triggerRepaint();}}
+function centerRussia(dur){
+  if(!map)return;
+  const wp=ws3Pad(),pad={top:14,bottom:14,left:wp.left+14,right:wp.right+14};
+  if(E.globe){
+    const w=Math.max(220,$("#mapbox").clientWidth-wp.left-wp.right),h=Math.max(220,$("#mapbox").clientHeight);
+    const z=Math.max(1.2,Math.min(2.4,Math.log2(Math.min(w,h)/210)));
+    map.easeTo({center:[92,62],zoom:z,pitch:0,bearing:0,padding:pad,duration:dur||750});
+  }else{
+    map.fitBounds(MERC_DEF,{padding:pad,pitch:0,bearing:0,duration:dur||750,essential:false});
+  }
+}
+function setProj(v){E.globe=v==="ortho";store.set("atlasProj",v);try{map.setProjection({type:E.globe?"globe":"mercator"});}catch(_){}ui(true);if(map){applyBase();centerRussia(750);map.triggerRepaint();}}
 document.addEventListener("click",e=>{
   if(!E.on||!map)return;const b=e.target.closest("#zReset,#zWorld,#zIn,#zOut");if(!b)return;
   e.stopImmediatePropagation();

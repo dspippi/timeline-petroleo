@@ -80,12 +80,54 @@ async function initGeo(){
  HK=Object.keys(HIST).map(Number).sort((a,b)=>a-b);
  gLand.datum(G.land);fit();}
 let drawTok=0;
+function clipBaseOutside(baseLines,gm,is360){
+ if(!baseLines||!gm)return baseLines;
+ const polys=gm.type==="Polygon"?[gm.coordinates]:gm.coordinates,R=[];
+ let X0=1e9,X1=-1e9,Y0=1e9,Y1=-1e9;
+ polys.forEach(poly=>poly.forEach(r=>{let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+  for(let i=0;i<r.length;i++){const x=r[i][0],y=r[i][1];if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}
+  if(x0<X0)X0=x0;if(x1>X1)X1=x1;if(y0<Y0)Y0=y0;if(y1>Y1)Y1=y1;
+  R.push({r,x0,x1,y0,y1});}));
+ const inP=(x,y)=>{let ins=false;for(let k=0;k<R.length;k++){const o=R[k];if(x<o.x0||x>o.x1||y<o.y0||y>o.y1)continue;
+  const r=o.r;for(let i=0,j=r.length-1;i<r.length;j=i++){const xi=r[i][0],yi=r[i][1],xj=r[j][0],yj=r[j][1];
+   if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))ins=!ins;}}return ins;};
+ const tx=x=>(is360&&x<0)?x+360:x;
+ const out=[];
+ baseLines.forEach(line=>{if(line.length<2)return;
+  let lx0=1e9,lx1=-1e9,ly0=1e9,ly1=-1e9;
+  for(let i=0;i<line.length;i++){const x=tx(line[i][0]),y=line[i][1];if(x<lx0)lx0=x;if(x>lx1)lx1=x;if(y<ly0)ly0=y;if(y>ly1)ly1=y;}
+  if(lx1<X0||lx0>X1||ly1<Y0||ly0>Y1){out.push(line);return;}
+  let cur=[];
+  for(let i=0;i<line.length-1;i++){
+   const p0=line[i],p1=line[i+1],ax=tx(p0[0]),ay=p0[1],bx=tx(p1[0]),by=p1[1];
+   const sx0=Math.min(ax,bx),sx1=Math.max(ax,bx),sy0=Math.min(ay,by),sy1=Math.max(ay,by);
+   if(sx1<X0||sx0>X1||sy1<Y0||sy0>Y1){if(!cur.length)cur.push(p0);cur.push(p1);continue;}
+   const ts=[0,1],dx=bx-ax,dy=by-ay;
+   for(let k=0;k<R.length;k++){const o=R[k];if(sx1<o.x0||sx0>o.x1||sy1<o.y0||sy0>o.y1)continue;
+    const r=o.r;for(let m=0;m<r.length-1;m++){const cx=r[m][0],cy=r[m][1],ex=r[m+1][0]-cx,ey=r[m+1][1]-cy;
+     const den=dx*ey-dy*ex;if(Math.abs(den)<1e-12)continue;
+     const t=((cx-ax)*ey-(cy-ay)*ex)/den,u=((cx-ax)*dy-(cy-ay)*dx)/den;
+     if(t>1e-5&&t<1-1e-5&&u>=-1e-6&&u<=1+1e-6)ts.push(t);}}
+   ts.sort((a,b)=>a-b);
+   for(let k=0;k<ts.length-1;k++){const ta=ts[k],tb=ts[k+1];if(tb-ta<1e-5)continue;
+    const tm=(ta+tb)/2;
+    if(!inP(ax+dx*tm,ay+dy*tm)){
+     const qa=[p0[0]+(p1[0]-p0[0])*ta,p0[1]+(p1[1]-p0[1])*ta],qb=[p0[0]+(p1[0]-p0[0])*tb,p0[1]+(p1[1]-p0[1])*tb];
+     if(!cur.length)cur.push(qa);
+     else{const lp=cur[cur.length-1];if(Math.hypot(lp[0]-qa[0],lp[1]-qa[1])>1e-4){if(cur.length>1)out.push(cur);cur=[qa];}}
+     cur.push(qb);
+    }else if(cur.length){if(cur.length>1)out.push(cur);cur=[];}}
+  }
+  if(cur.length>1)out.push(cur);
+ });
+ return out;
+}
 async function draw(force){
  if(!G||!W)return;const Y=YEAR,tok=++drawTok;gLand.attr("d",path);
  const bk=baseKey(Y);let ruShape,lines=null,labs;
  if(Y<1946){let k=HK[0];for(const h of HK)if(h<=Y)k=h;ruShape=HIST[k];}
  else ruShape=Y<1992?G.ussr:G.ru;
- if(bk){let b;try{b=await loadBase(bk);}catch(e){console.warn(e);return;}if(tok!==drawTok)return;lines={type:"MultiLineString",coordinates:b.m};labs=b.l;}
+ if(bk){let b;try{b=await loadBase(bk);}catch(e){console.warn(e);return;}if(tok!==drawTok)return;lines={type:"MultiLineString",coordinates:Y<1992?clipBaseOutside(b.m,ruShape,Y<1946):b.m};labs=b.l;}
  else{lines=G.mesh;labs=COUNTRIES;}
  gRu.attr("d",path(ruShape)).attr("fill",Y<1918?"var(--emp)":Y<1992?"var(--ussr)":"var(--ru)").attr("stroke",Y<1918?"var(--empInk)":Y<1992?"var(--suLine)":"var(--ruLine)");gBord.attr("d",path(lines));
  LABS=labs.filter(l=>l[2]>2).map(l=>({n:l[0],p:l[1],a:l[2]}));
@@ -321,6 +363,9 @@ function chart(){if(VIEW!=="chart")return;
  g.append("g").attr("transform",`translate(0,${yb})`).call(d3.axisBottom(x).ticks(Math.min(7,TO-FROM)).tickFormat(d3.format("d")).tickSizeOuter(0)).selectAll("text").attr("fill","var(--mute)");
  g.selectAll(".tick line,.domain").attr("stroke","var(--line)");g.selectAll(".tick text").attr("font-size",10.5);
  Object.keys(EVENTS).map(Number).filter(v=>v>=FROM&&v<=TO).forEach(yv=>g.append("line").attr("x1",x(yv)).attr("x2",x(yv)).attr("y1",yb).attr("y2",yb-7).attr("stroke","var(--mute)").attr("stroke-width",2));
+ if(FROM<=1991.9&&TO>=1991.9){const ux=x(1991.9),rt=ux>W-m.r-95;
+  g.append("line").attr("x1",ux).attr("x2",ux).attr("y1",m.t).attr("y2",yb).attr("stroke","var(--verde)").attr("stroke-opacity",.6).attr("stroke-width",1.2).attr("stroke-dasharray","4 3").style("pointer-events","none");
+  g.append("text").attr("x",ux+(rt?-3:3)).attr("y",m.t+10).attr("text-anchor",rt?"end":"start").attr("font-size",9.5).attr("font-weight",700).attr("fill","var(--verde)").attr("paint-order","stroke").attr("stroke","var(--bg)").attr("stroke-width",3).style("pointer-events","none").text("Fim da URSS (1991)");}
  CHCUR=g.append("line").attr("y1",m.t-2).attr("y2",yb).attr("stroke","var(--verde)").attr("stroke-width",1.8).style("pointer-events","none");
  CHX=x;CHW=[FROM,TO];CHL=m.l;CHR=m.r;
  $("#lg").innerHTML=legend.map(([c,n])=>`<span class="lg"><i style="background:${c}"></i>${esc(n)}</span>`).join("");
@@ -776,7 +821,7 @@ cs.addEventListener("pointerup",pend);cs.addEventListener("pointercancel",pend);
 function buildChips(){const el=$("#chips2");let h="";
  const tg=(k,t,cls="")=>`<button data-s="${k}" class="${cls} ${TG[k]?"on":""}">${t}</button>`;
  if(CM!=="s")h+=`<button data-f="o" class="oil ${CFUEL==="o"?"on":""}">Petróleo</button><button data-f="g" class="gas ${CFUEL==="g"?"on":""}">Gás</button>`;
- if(CM==="s")h+=tg("o","Petróleo","oil")+tg("g","Gás","gas")+tg("p","Brent")+tg("fx","Câmbio");
+ if(CM==="s")h+=tg("o","Prod. petróleo","oil")+tg("g","Prod. gás","gas")+tg("p","Preço Brent")+tg("fx","Câmbio");
  else if(CM==="f"){
   h+=`<button data-sk="mode" class="${SK_RESUMIDO?"on":""}">${SK_RESUMIDO?"Resumido":"Detalhado"}</button>`;
   h+=`<button data-sk="sea" class="${SK_SEA?"on":""}">Mar ${SK_SEA?"✓":"✕"}</button>`;
