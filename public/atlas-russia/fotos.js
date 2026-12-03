@@ -233,8 +233,8 @@ window.FOTOS={
   "a": "Robert L. Knudsen",
   "l": "domínio público",
   "u": "https://commons.wikimedia.org/wiki/File:Brezhnev_1973.jpg",
-  "fit": "cover",
-  "pos": "50% 14%"
+  "fit": "contain",
+  "pos": "50% 50%"
  },
  "c6:O gás da Sibéria chega à Europa": {
   "f": "https://upload.wikimedia.org/wikipedia/commons/9/99/1983_CPA_5445.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",

@@ -319,6 +319,7 @@ function addLayers(){
   A({id:"trp-t-riv",type:"symbol",source:"trp",filter:["all",["==",K_,"riv"],["!=",["get","t"],""]],layout:{"icon-image":"pill-light","icon-text-fit":"both","icon-text-fit-padding":[2,6,2,6],"icon-allow-overlap":true,"icon-ignore-placement":true,"text-field":["get","t"],"text-font":FBOLD,"text-size":12,"text-anchor":["coalesce",["get","anc"],"bottom"],"text-offset":["coalesce",["get","off"],["literal",[0,-.65]]],"text-allow-overlap":true,"text-ignore-placement":true}},{"text-color":()=>col("light-dark(#1552a3,#60a5fa)")});
   A({id:"trp-t-br",type:"symbol",source:"trp",filter:["all",["==",K_,"br"],["!=",["get","t"],""]],layout:{"icon-image":"pill-light","icon-text-fit":"both","icon-text-fit-padding":[2,6,2,6],"icon-allow-overlap":true,"icon-ignore-placement":true,"text-field":["get","t"],"text-font":FBOLD,"text-size":11.5,"text-anchor":["coalesce",["get","anc"],"bottom"],"text-offset":["coalesce",["get","off"],["literal",[0,-.65]]],"text-allow-overlap":true,"text-ignore-placement":true}},{"text-color":()=>col("light-dark(#b91c1c,#ff7b72)")});
   A({id:"trp-t-c",type:"symbol",source:"trp",filter:["all",["==",K_,"c"],["!=",["get","t"],""]],layout:{"text-field":["get","t"],"text-font":FBOLD,"text-size":17.5,"text-anchor":"center","text-letter-spacing":.08,"text-allow-overlap":true},paint:{"text-halo-width":3.2}},{"text-color":()=>col("light-dark(#c81e1e,#ff6b5e)"),"text-halo-color":()=>col("light-dark(#ffffff,#0f172a)")});
+  A({id:"trp-t-subreg",type:"symbol",source:"trp",filter:["all",["==",K_,"sub"],["!=",["get","t"],""]],layout:{"text-field":["get","t"],"text-font":FBOLD,"text-size":11.5,"text-anchor":["coalesce",["get","anc"],"center"],"text-offset":["coalesce",["get","off"],["literal",[0,0]]],"text-letter-spacing":.05,"text-optional":true},paint:{"text-opacity":.82,"text-halo-width":2.4}},{"text-color":()=>col("light-dark(#475569,#cbd5e1)"),"text-halo-color":()=>col("light-dark(#ffffff,#0f172a)")});
   A({id:"fx-p",type:"fill",source:"fxp",paint:{"fill-color":["get","c"],"fill-opacity":["get","fo"]}});
   A({id:"fx-pl",type:"line",source:"fxp",paint:{"line-color":["get","c"],"line-width":["get","w"],"line-opacity":["get","op"]}});
   A({id:"fx-l",type:"line",source:"fxl",layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":["get","c"],"line-width":["get","w"],"line-opacity":["get","op"]}});
@@ -395,12 +396,10 @@ function trSets(){const T=C.TRL;if(!T||T.i<0||!T.T.s[T.i])return null;const st=T
   return {P:S("p"),F:S("f"),Lg:S("l"),Cc,Sr:S("s"),Bs:S("b"),Hs:S("h"),names:!!(T.T.L&&T.T.L.names),st,h};}
 function pins(TR,sel,pin,Y){const o=[];
   if(TR){const{st,h}=TR;
-    (h.m||[]).forEach(z=>o.push(feat(pt([z[0],z[1]]),{t:glyph(z[2]),k:"m"})));(h.n||[]).forEach(z=>o.push(feat(pt([z[0],z[1]]),{t:glyph(z[2]),k:"c"})));
-    {const fl=(h.f||[]).map(n=>{const f=C.FIELDS.find(x=>x.n===n);return f?{f,v:C.fprodAt(f,Math.min(st.y,2026))}:null;}).filter(Boolean),nome=new Set(fl.filter(z=>!fl.some(w=>w!==z&&(w.v>z.v||(w.v===z.v&&fl.indexOf(w)<fl.indexOf(z)))&&Math.hypot((w.f.c[0]-z.f.c[0])*Math.cos(z.f.c[1]*Math.PI/180),w.f.c[1]-z.f.c[1])<1.2)).map(z=>z.f));
-     // campos da trilha: nome + produção; num grupo de campos muito próximos (< 1,2°) só o maior leva rótulo (nome e produção), para não sobrepor
-     fl.forEach(({f,v})=>{const nm=f.n.replace(/ \(.*\)$/,""),pr=v>=1?"≈ "+C.fmtN(Math.round(v))+(f.t==="gas"?" Mm³/d":" kbpd"):"";
-      const txt=nome.has(f)?(pr?nm+" · "+pr:nm):(fl.some(w=>nome.has(w.f)&&w.f!==f&&Math.hypot((w.f.c[0]-f.c[0])*Math.cos(f.c[1]*Math.PI/180),w.f.c[1]-f.c[1])<1.2)?"":pr);
-      o.push(feat(pt(f.c),{t:glyph(txt),k:"p"}));});}
+    (h.m||[]).forEach(z=>o.push(feat(pt([z[0],z[1]]),{t:glyph(z[2]),k:"m"})));(h.n||[]).forEach(z=>o.push(feat(pt([z[0],z[1]]),{t:glyph(z[2]),k:"c"})));(h.sub||[]).forEach(z=>o.push(feat(pt([z[0],z[1]]),{t:glyph(z[2]),k:"sub"})));
+    // campos da trilha: todos exibem nome + produção (o posicionador layoutStudyLabels evita sobreposições)
+    (h.f||[]).forEach(n=>{const f=C.FIELDS.find(x=>x.n===n);if(!f)return;const v=C.fprodAt(f,Math.min(st.y,2026)),nm=f.n.replace(/ \(.*\)$/,""),pr=v>=1?"≈ "+C.fmtN(Math.round(v))+(f.t==="gas"?" Mm³/d":" kbpd"):"";
+      o.push(feat(pt(f.c),{t:glyph(pr?nm+" · "+pr:nm),k:"p"}));});
     (h.h||[]).forEach(n=>{const b=C.HUBS.find(x=>x.n===n);if(b)o.push(feat(pt(b.c),{t:glyph(b.n),k:"h"}));});
     (h.l||[]).forEach(n=>{const b=(C.LNG||[]).find(x=>x.n===n);if(b&&b.c)o.push(feat(pt(b.c),{t:glyph(b.n.replace(/ \(.*\)$/,"")),k:"h"}));});
     return o;}
@@ -625,7 +624,7 @@ function layoutStudyLabels(pinFeats,rivList,brList){
   // reserva espaço para os círculos dos pinos e para grandes rótulos de região (k==="c")
   pinFeats.forEach(f=>{
     const p=prj(f.geometry.coordinates),k=f.properties.k,t=f.properties.t||"";
-    if(k==="m"||k==="pin")placed.push({cx:p.x,cy:p.y,hw:11,hh:11});
+    if(k==="m"||k==="pin"||k==="p"||k==="h")placed.push({cx:p.x,cy:p.y,hw:11,hh:11});
     else if(k==="c"&&t)placed.push({cx:p.x,cy:p.y,hw:Math.max(46,t.length*5.2),hh:16});
   });
   const PIN_OPTS=[
