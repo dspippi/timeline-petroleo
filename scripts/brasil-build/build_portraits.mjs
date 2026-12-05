@@ -56,8 +56,8 @@ for (const m of trMatches) {
   if (!imgMatch) continue;
   let src = imgMatch[1].replace(/&amp;/g, "&").split("?")[0];
   if (src.startsWith("//")) src = "https:" + src;
-  // Normalize thumbnail width to 160px for crisp 52x52@3x display
-  src = src.replace(/\/(\d+)px-([^/]+)$/, "/160px-$2");
+  // Normalize thumbnail width to 330px for crisp retina avatar display
+  src = src.replace(/\/(\d+)px-([^/]+)$/, "/330px-$2");
   // Ignore tiny flag/coat-of-arms/icon SVGs
   if (/Bras[aã]o|Flag_of|Coat_of_arms|Padlock|Crystal|Ambox|\.svg/i.test(src)) continue;
 
@@ -132,7 +132,7 @@ function findFromList(leader) {
 }
 
 async function fetchPageImage(wikiPage) {
-  const url = `https://pt.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(wikiPage)}&prop=pageimages&pithumbsize=160&format=json`;
+  const url = `https://pt.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(wikiPage)}&prop=pageimages&pithumbsize=330&format=json`;
   const data = await fetchJson(url);
   const pages = Object.values(data?.query?.pages || {});
   const th = pages[0]?.thumbnail?.source;

@@ -176,28 +176,28 @@ svg text{font-family:"Trebuchet MS",sans-serif}
 @media(max-width:1300px){.chead h2{display:none}.chartbar{justify-content:flex-start}}
 @media(max-width:700px){.chead{flex-wrap:wrap}.chead .chartbar{flex:1 1 100%}}
 /* barra de tempo com escala comprimida e faixas de época, governantes e regimes */
-.yrtrack{flex:1;position:relative;padding-bottom:calc(68px*var(--fz));min-width:200px}
+.yrtrack{flex:1;position:relative;padding-bottom:calc(74px*var(--fz));min-width:200px}
 .yrtrack input[type=range]{width:100%;margin:0;display:block;position:relative;z-index:2}
-.eraband{position:absolute;left:9px;right:9px;bottom:0;height:calc(68px*var(--fz))}
-.eraband .eseg{position:absolute;top:0;height:calc(16px*var(--fz));overflow:hidden;border-right:1px solid var(--bg);display:flex;align-items:center;cursor:pointer;transition:filter .12s}
+.eraband{position:absolute;left:9px;right:9px;bottom:0;height:calc(74px*var(--fz))}
+.eraband .eseg{position:absolute;top:0;height:calc(18px*var(--fz));overflow:hidden;border-right:1px solid var(--bg);display:flex;align-items:center;cursor:pointer;transition:filter .12s}
 .eraband .eseg:hover{filter:brightness(.94)}
-.eraband .eseg i{font-style:normal;font-size:calc(10px*var(--fz));line-height:1;padding-left:6px;color:var(--ink);white-space:nowrap;font-weight:700}
-.eraband .tld{position:absolute;top:calc(18px*var(--fz));height:calc(18px*var(--fz));overflow:hidden;border-right:1px solid var(--bg);display:flex;align-items:center;justify-content:center;background:var(--ldr1);color:var(--ink);cursor:pointer;transition:background .12s,color .12s,box-shadow .12s}
+.eraband .eseg i{font-style:normal;font-size:max(12px,calc(12px*var(--fz)));line-height:1;padding-left:6px;color:var(--ink);white-space:nowrap;font-weight:700}
+.eraband .tld{position:absolute;top:calc(20px*var(--fz));height:calc(20px*var(--fz));overflow:hidden;border-right:1px solid var(--bg);display:flex;align-items:center;justify-content:center;background:var(--ldr1);color:var(--ink);cursor:pointer;transition:background .12s,color .12s,box-shadow .12s}
 .eraband .tld.odd{background:var(--ldr2)}
 .eraband .tld:hover{filter:brightness(.94)}
 .eraband .tld.on{background:color-mix(in srgb,var(--verde) 16%,var(--ldr1))!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1.5px var(--verde)}
-.eraband .tld i{font-style:normal;font-size:calc(10.5px*var(--fz));line-height:1;font-weight:700;white-space:nowrap;padding:0 4px;pointer-events:none}
-.eraband .trg{position:absolute;top:calc(38px*var(--fz));height:calc(16px*var(--fz));min-height:0;padding:0;border:0;border-right:1px solid var(--bg);border-radius:0;overflow:hidden;display:flex;align-items:center;justify-content:center;opacity:.82;cursor:pointer;transition:opacity .12s,filter .12s,box-shadow .12s}
+.eraband .tld i{font-style:normal;font-size:max(12px,calc(12px*var(--fz)));line-height:1;font-weight:700;white-space:nowrap;padding:0 4px;pointer-events:none}
+.eraband .trg{position:absolute;top:calc(42px*var(--fz));height:calc(18px*var(--fz));min-height:0;padding:0;border:0;border-right:1px solid var(--bg);border-radius:0;overflow:hidden;display:flex;align-items:center;justify-content:center;opacity:.88;cursor:pointer;transition:opacity .12s,filter .12s,box-shadow .12s}
 .eraband .trg:hover{opacity:1;filter:brightness(1.08)}
 .eraband .trg.on{opacity:1;box-shadow:inset 0 0 0 1.5px #fff,0 0 0 1px var(--ink)}
-.eraband .trg i{font-style:normal;font-size:calc(10px*var(--fz));line-height:1;font-weight:700;color:#fff;white-space:nowrap;padding:0 4px;pointer-events:none}
+.eraband .trg i{font-style:normal;font-size:max(12px,calc(12px*var(--fz)));line-height:1;font-weight:700;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6);white-space:nowrap;padding:0 4px;pointer-events:none}
 .eraband .tld.narrow i,.eraband .trg.narrow i{display:none}
-.eraband .tl-hdr{position:absolute;left:4px;font-size:calc(9.5px*var(--fz));line-height:1;color:var(--mute);white-space:nowrap;pointer-events:none;opacity:.8}
-.eraband .tl-hdr.tld-h{top:calc(22px*var(--fz))}
-.eraband .tl-hdr.trg-h{top:calc(41px*var(--fz))}
+.eraband .tl-hdr{position:absolute;left:4px;font-size:max(11px,calc(11px*var(--fz)));line-height:1;color:var(--mute);white-space:nowrap;pointer-events:none;opacity:.85}
+.eraband .tl-hdr.tld-h{top:calc(24px*var(--fz))}
+.eraband .tl-hdr.trg-h{top:calc(45px*var(--fz))}
 .eraband .st{position:absolute;top:calc(-5px*var(--fz));height:calc(4px*var(--fz));border-left:1px solid var(--mute);opacity:.45;pointer-events:none}.eraband .st.cst{top:calc(-5px*var(--fz));height:calc(5px*var(--fz));border-left:2px solid var(--azul);opacity:.9}
-.eraband .tk{position:absolute;top:0;height:calc(55px*var(--fz));border-left:1px solid var(--mute);opacity:.55;pointer-events:none}
-.eraband .tk i{position:absolute;top:calc(56px*var(--fz));left:-2px;line-height:1.15;font-style:normal;font-size:calc(10px*var(--fz));color:var(--mute);white-space:nowrap}
+.eraband .tk{position:absolute;top:0;height:calc(60px*var(--fz));border-left:1px solid var(--mute);opacity:.55;pointer-events:none}
+.eraband .tk i{position:absolute;top:calc(61px*var(--fz));left:-2px;line-height:1.15;font-style:normal;font-size:max(11px,calc(11px*var(--fz)));color:var(--mute);white-space:nowrap}
 .eraband .yrguide{position:absolute;top:calc(-6px*var(--fz));bottom:calc(12px*var(--fz));width:2px;margin-left:-1px;background:var(--verde);opacity:.75;pointer-events:none;z-index:4}
 .ebt-dot{width:7px;height:7px;border-radius:50%;flex:none}
 #ebTip{position:fixed;z-index:90;max-width:min(320px,86vw);padding:7px 10px;border-radius:8px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--verde);box-shadow:0 8px 24px #0004;font-size:calc(12px*var(--fz));line-height:1.38;color:var(--ink);pointer-events:none}
@@ -554,7 +554,7 @@ body.chart-fs #chartSec .fig{flex:1 1 auto!important;min-height:180px!important;
 
 </style>
 <link rel="stylesheet" href="modo_simples.css?v=ws12">
-<link rel="stylesheet" href="interface2.css?v=ws16">
+<link rel="stylesheet" href="interface2.css?v=ws17">
 <link rel="stylesheet" href="fluxos.css?v=ws9">
 <link rel="stylesheet" href="boas_vindas.css?v=ws7">
 </head>
@@ -710,7 +710,7 @@ body.chart-fs #chartSec .fig{flex:1 1 auto!important;min-height:180px!important;
 <script src="vendor/topojson-client.min.js"></script>
 <script src="data.js?v=ws5"></script>
 <script src="portraits.js?v=ws4"></script>
-<script src="chart_style.js"></script>
+<script src="chart_style.js?v=cores1"></script>
 <script>
 {
 const USSR_IDS=new Set(["643","804","112","498","440","428","233","268","051","031","398","860","795","417","762"]);
@@ -1401,7 +1401,7 @@ function markTimelineLeader(yv){
 {const pc=y=>(yearToPos(Math.min(Math.max(y,Y0),YE))/PM*100).toFixed(2)+"%";
  const SEG=[[1480,1721,"Moscóvia","#ffd70026"],[1721,1917,"Império","#ffd70059"],[1917,1991,"URSS","#cc000030"],[1991,2026,"Rússia","#0039a630"]];
  const TK=[[1721,"1721"],[1871,"1871 · petróleo"],[1917,"1917"],[1991,"1991"]];
- const RS={otkup:"otkup",priv:"privado",guerra:"guerra",conc:"NEP",sov:"plano soviético",trans:"transição",privat:"privatização",estat:"capitalismo de Estado",decreto:"sanções"};
+ const RS={otkup:"Otkup",priv:"Privado",guerra:"Guerra",conc:"NEP",sov:"Plano soviético",trans:"Transição",privat:"Privatização",estat:"Capitalismo de Estado",decreto:"Sanções"};
  const ldrH=LEADERS.map((L,i)=>{const a=Math.max(Y0,L[1]),b=Math.min(YE,L[2]);if(b<=a)return"";
   const fromY=Math.floor(L[1]),toY=L[2]>2026?2025:Math.floor(L[2]);
   const per=fromY+"–"+(L[2]>2026?"hoje":toY);
@@ -1722,7 +1722,7 @@ wpLoad();
 // petróleo sempre em kbpd: a série vem em Mtep/ano e é convertida (1 Mtep/ano ≈ 20,08 kbpd); o gás em Mm³/d (1 Mtep/ano = 11,63 TWh ÷ 36 TWh por bcm × 1000/365 ≈ 3,186 Mm³/d, o mesmo fator do Energy Institute)
 const WKO=20.08,WKG=3.1863;
 const wv=(c,k,y)=>{const d=WPD&&WPD.c[c]&&WPD.c[c][k];if(!d)return null;const i=y-d[0];const v=i>=0&&i<d[1].length?d[1][i]:null;return v==null?null:v*(k==="o"?WKO:WKG);};
-const WHL=[["Estados Unidos","#2f6fd6"],["Rússia","#d32f2f"],["Arábia Saudita","#1b7f3b"],["Brasil","#e0a100"]];
+const WHL=["Estados Unidos","Rússia","Arábia Saudita","Brasil"].map(c=>[c,CountryColors.get(c)]);
 let WCOL_F="o";
 window.__atlasWorldColFuel=f=>{if(f==="o"||f==="g"){WCOL_F=f;drawWorldCols();}};
 function worldColData(y,fuel){
@@ -1730,7 +1730,7 @@ function worldColData(y,fuel){
  if(Y<1900)return{empty:true,msg:"Dados mundiais por país disponíveis a partir de 1900."};
  if(!WPD)return{loading:true,msg:"Carregando dados mundiais…"};
  const yRef=Math.min(Y,2024),total=wv("Mundo",fuel,yRef)||0;
- const colOf=c=>(c==="Rússia"||c==="URSS")?"#d32f2f":(WHL.find(h=>h[0]===c)||[])[1]||"#64748b";
+ const colOf=c=>CountryColors.get(c);
  const list=Object.keys(WPD.c).filter(c=>c!=="Mundo"&&!(c==="Rússia"&&yRef<=1991)&&!(c==="URSS"&&yRef>=1992)).map(c=>{
   const v=wv(c,fuel,yRef);return v!=null&&v>0?{name:c,label:(c==="URSS"&&yRef<=1917?"Imp. Russo":c),val:v,col:colOf(c)}:null;
  }).filter(Boolean).sort((a,b)=>b.val-a.val);
@@ -1738,7 +1738,7 @@ function worldColData(y,fuel){
  const rows=list.slice(0,4);
  if(!rows.some(r=>r.name==="Brasil")){
   const br=list.find(r=>r.name==="Brasil");
-  rows.push(br||{name:"Brasil",label:"Brasil",val:0,pct:0,rank:null,col:"#e0a100"});
+  rows.push(br||{name:"Brasil",label:"Brasil",val:0,pct:0,rank:null,col:colOf("Brasil")});
  }
  return{yRef,clamped:Y>2024,fuel,unit:fuel==="g"?"Mm³/d":"kbpd",total,rows};
 }
@@ -1821,7 +1821,7 @@ function drawWorldCols(){
 }
 window.__atlasWorldColDraw=drawWorldCols;
 // blocos: OPEP com os membros de cada ano; OPEP+ = OPEP do ano + 10 sócios do acordo de dez/2016 (antes de 2017, só referência); Oriente Médio (Energy Institute)
-let WV="p";const WBL=[["OPEP","#7b3fa0"],["OPEP+","#a0522d"],["Oriente Médio","#e07b00"]];
+let WV="p";const WBL=[["OPEP","#7b3fa0"],["OPEP+","#a0522d"],["Oriente Médio","#795548"]];
 const bv=(n,k,y)=>{const d=WPD&&WPD.b&&WPD.b[n]&&WPD.b[n][k];if(!d)return null;const i=y-d[0];const v=i>=0&&i<d[1].length?d[1][i]:null;return v==null?null:v*(k==="o"?WKO:WKG);};
 const bsh=(n,k,y)=>{const v=bv(n,k,y),w=wv("Mundo",k,y);return v!=null&&w?v/w*100:null;};
 const WMK=typeof WMK_EV!=="undefined"?WMK_EV:[[1960,"OPEP fundada"],[1973,"embargo árabe"],[1986,"Arábia abre as torneiras"],[2016,"OPEP+"],[2020,"maior corte"]];
@@ -1830,7 +1830,7 @@ const wRu=(k,y)=>{const r=wv("Rússia",k,y),u=wv("URSS",k,y),w=wv("Mundo",k,y);r
 $("#cmode").addEventListener("click",e=>{const b=e.target.closest("button[data-m]");if(!b)return;CMODE=b.dataset.m;if(CMODE==="w"&&!WPD)wpLoad();document.querySelectorAll("#cmode button").forEach(x=>x.classList.toggle("on",x===b));syncBar();chartDraw();});
 $("#cfuel").addEventListener("click",e=>{const b=e.target.closest("button[data-f]");if(!b)return;CF=b.dataset.f;document.querySelectorAll("#cfuel button").forEach(x=>x.classList.toggle("on",x===b));syncBar();chartDraw();});
 // comércio por país: séries anuais (interpoladas entre anos de referência), com "outros" = total da fonte oficial menos os países listados
-const TPAL=["#4e79a7","#f28e2b","#e15759","#76b7b2","#edc948","#ff9da7","#9c755f","#2f6497","#d37295","#a0cbe8","#8cd17d","#b6992d"];
+const TPAL=["#4e79a7","#76b7b2","#ff9da7","#9c755f","#d37295","#a0cbe8","#8cd17d","#b07aa1","#bab0ac","#499894","#d4a6c8","#79706e"];
 function tsrc(y){return TSRC.find(r=>y<=r[0])||TSRC[TSRC.length-1];}
 // fontes e notas ficam numa janela que abre por um ícone discreto (ⓘ)
 function srcBtn(html){return `<button type="button" class="srcb" data-src="${esc(html)}" aria-label="Fonte e notas" title="Fonte e notas">ⓘ</button>`;}
@@ -1852,7 +1852,7 @@ function tradeSeries(k,years){const cv=k==="g"?BCMD:1;
  const rows=years.map(y=>{const t=y>=1900?tradeAt(y):null;const E=new Map((t?t[k+"e"]:[]).map(r=>[r[0],r[1]*cv])),I=new Map((t?t[k+"i"]:[]).map(r=>[r[0],r[1]*cv]));
   const se=d3.sum([...E.values()]),tt=se>0?ttot(k,y):null;return {y,E,I,eTot:tt!=null?Math.max(se,tt*cv):se,iTot:d3.sum([...I.values()])};});
  const rank=(f,n)=>{const m=new Map();rows.forEach(r=>r[f].forEach((v,c)=>m.set(c,Math.max(m.get(c)||0,v))));return [...m].sort((a,b)=>b[1]-a[1]).slice(0,n).map(d=>d[0]);};
- const topE=rank("E",12),topI=rank("I",5),TC=new Map();[...topE,...topI].forEach(c=>{if(!TC.has(c))TC.set(c,TPAL[TC.size%TPAL.length]);});
+ const topE=rank("E",12),topI=rank("I",5),TC=new Map();[...topE,...topI].forEach(c=>{if(!TC.has(c))TC.set(c,CountryColors.get(c,TPAL[TC.size%TPAL.length]));});
  return {rows,topE,topI,TC,eMax:d3.max(rows,r=>r.eTot)||0,iMax:d3.max(rows,r=>r.iTot)||0};}
 // zoom horizontal fluido do gráfico: roda do mouse aproxima (até 2 anos); arrastar ou Shift+roda desloca; duplo clique volta ao período inteiro
 let chDrawRaf=0,chAnimRaf=0;
@@ -1916,8 +1916,7 @@ function chartDraw(){const s=ch.node(),cleg=$("#chartLeg");if(!s)return;ch.selec
  const small=W<620,tinyH=H<145;const F=FZ,Ef=Math.min(F,Math.max(0.68,W/(compactWs3?500:560)));const fs=compactWs3?Math.max(8.5,Math.min(10.5,10*Ef)):Math.max(9.5,11.5*Ef);const cw=fs*0.58;
  const unitH=tinyH?Math.round(fs+8):Math.round(fs+12);
  const oW=FU==="g"?0:5.4*cw,gW=(gMax>0||WM==="g")?5.0*cw:0;
- const rCol1=Math.max(34,Math.round(6.2*cw)+8),rCol2=Math.max(34,Math.round(5.8*cw)+8);
- const m={t:unitH,r:dualR?(rCol1+rCol2+2):(!WM&&(showGasPx||showBrent||showFx))?Math.max(30,Math.round(5.2*cw)+10):10,b:tinyH?Math.round(12+8*Ef):Math.round((compactWs3?13:16)+(compactWs3?10:13)*Ef),l:Math.max(30,6+gW+(gW&&oW?8:2)+oW+2)};const oX=m.l-6-gW-(gW?8:0);
+ const m={t:unitH,r:(!WM&&(showGasPx||showBrent))?Math.max(30,Math.round(5.2*cw)+10):10,b:tinyH?Math.round(12+8*Ef):Math.round((compactWs3?13:16)+(compactWs3?10:13)*Ef),l:Math.max(30,6+gW+(gW&&oW?8:2)+oW+2)};const oX=m.l-6-gW-(gW?8:0);
  if(H<44||W-m.l-m.r<24)return;
  if(m.t+m.b>H-18)m.t=Math.max(Math.round(fs+4),H-m.b-18);
  const ph=Math.max(18,H-m.t-m.b);
@@ -1953,26 +1952,17 @@ function chartDraw(){const s=ch.node(),cleg=$("#chartLeg");if(!s)return;ch.selec
  TI.forEach(i=>{const yy=yO(i*sO)+fs*0.35;if(FU!=="g")g.append("text").attr("x",oX).attr("y",yy).attr("text-anchor","end").attr("font-size",fs).attr("fill",C("--chOil")).text(nf(i*sO));
   if(gMax>0||WM==="g")g.append("text").attr("x",m.l-6).attr("y",yy).attr("text-anchor","end").attr("font-size",fs).attr("fill",C("--chGasTx")).text(nf(i*sG));});
  const rTicks=ph<70?1:ph<130?3:5;
- const ar=g.append("g").attr("transform",`translate(${W-m.r},0)`);if(!WM&&(showGasPx||showBrent||showFx))ar.call(d3.axisRight(y$).ticks(rTicks));
+ const ar=g.append("g").attr("transform",`translate(${W-m.r},0)`);if(!WM&&(showGasPx||showBrent))ar.call(d3.axisRight(y$).ticks(rTicks));
  [ax,al,ar].forEach(a=>{a.selectAll("text").attr("fill",C("--mute")).attr("font-size",fs);a.selectAll("path,line").attr("stroke",C("--line"));});
- if(dualR){
-  ChartStyle.mutedText(ar.selectAll("text"),C);
-  const ar2=g.append("g").attr("transform",`translate(${W-m.r+rCol1},0)`).call(d3.axisRight(yFx).ticks(rTicks));
-  ChartStyle.mutedText(ar2.selectAll("text"),C).attr("font-size",fs);ar2.selectAll("path,line").attr("stroke",C("--line"));ar2.select(".domain").remove();
- }else if(!WM&&!PG&&(showBrent||showFx)){
+ if(!WM&&!PG&&showBrent){
   ChartStyle.mutedText(ar.selectAll("text"),C);
  }
  al.select(".domain").remove();
  const hy=m.t-9;
  if(FU!=="g")g.append("text").attr("x",oX>=28?oX:2).attr("y",hy).attr("text-anchor",oX>=28?"end":"start").attr("font-size",fs).attr("font-weight",700).attr("fill",C("--chOil")).text(WB?"% da produção mundial":"kbpd");
  if(gMax>0||WM==="g")g.append("text").attr("x",m.l-6).attr("y",hy).attr("text-anchor","end").attr("font-size",fs).attr("font-weight",700).attr("fill",C("--chGasTx")).text(WB?"% da produção mundial":WM?(WM==="o"?"kbpd":"Mm³/d"):"Mm³/d");
- if(dualR){
-  g.append("text").attr("x",W-m.r+rCol1-4).attr("y",hy).attr("text-anchor","end").attr("font-size",fs*0.92).attr("fill",C("--mute")).text("US$/bbl");
-  g.append("text").attr("x",W-2).attr("y",hy).attr("text-anchor","end").attr("font-size",fs*0.92).attr("fill",C("--mute")).text("₽/US$");
- }else{
-  const rLab=WM?"":showGasPx?"Gás US$/MMBtu":showBrent?"Brent US$/barril":showFx?"Câmbio ₽/US$":"";
-  if(rLab)g.append("text").attr("x",W-4).attr("y",hy).attr("text-anchor","end").attr("font-size",fs).attr("font-weight",showGasPx?700:400).attr("fill",C(showGasPx?"--gEu":"--mute")).text(rLab);
- }
+ const rLab=WM?"":showGasPx?"Gás US$/MMBtu":showBrent?"Brent US$/barril":"";
+ if(rLab)g.append("text").attr("x",W-4).attr("y",hy).attr("text-anchor","end").attr("font-size",fs).attr("font-weight",showGasPx?700:400).attr("fill",C(showGasPx?"--gEu":"--mute")).text(rLab);
  Object.keys(EVENTS).map(Number).filter(v=>v>=FROM&&v<=TO).forEach(yv=>g.append("line").attr("x1",x(yv)).attr("x2",x(yv)).attr("y1",H-m.b).attr("y2",H-m.b-8).attr("stroke",C("--cinza")).attr("stroke-width",2));
  const rng=vis;const inD=y=>y>=FROM&&y<=TO;
  const gD=g.append("g").attr("clip-path","url(#chPlotClip)");
@@ -2123,7 +2113,7 @@ function ctip(yv,e){const fig=$("#fig");let t=document.querySelector("body>.ctip
    else{if(!compact&&bk.length)rows.push(`<div class="cs">${bk.join(" · ")}</div>`);
    const HC=new Map(WHL),L=Object.keys(WPD.c).filter(c=>c!=="Mundo"&&!(c==="URSS"&&(yv>1991||wv("Rússia",k,yv)!=null))).map(c=>[c,wv(c,k,yv)]).filter(r=>r[1]!=null&&r[1]>0).sort((a,b)=>b[1]-a[1]);
    const top=L.slice(0,compact?4:8);if(!top.some(r=>r[0]==="Brasil")){const b=L.find(r=>r[0]==="Brasil");if(b)top.push(b);}
-   top.forEach(([c,v])=>row(HC.get(c)||(c==="URSS"?"#d32f2f":"#a3a7ab"),`<span style="${HC.has(c)||c==="URSS"?"font-weight:700;color:"+(HC.get(c)||"#d32f2f"):""}">${L.findIndex(r=>r[0]===c)+1}º ${esc(c)}</span>`,compact?f(v):f(v)+" · "+pc(v),c==="URSS"?"dashed":""));
+   top.forEach(([c,v])=>row(CountryColors.get(c,"#a3a7ab"),`<span style="${HC.has(c)||c==="URSS"?"font-weight:700;color:"+CountryColors.get(c):""}">${L.findIndex(r=>r[0]===c)+1}º ${esc(c)}</span>`,compact?f(v):f(v)+" · "+pc(v),c==="URSS"?"dashed":""));
    row("transparent","Total mundial",f(w));}}}
  else if(s.BM){const R=BASINS.filter(b=>BPROD[b.n]).map(b=>[b,bprod(b,yv)[s.BM]]).filter(r=>r[1]>0.05).sort((a,b)=>b[1]-a[1]);const tot=d3.sum(R,r=>r[1]),u=s.BM==="o"?" kbpd":" Mm³/d";
   (compact?R.slice(0,4):R).forEach(([b,v])=>row(BCOL[b.n]||"#999",b.n.replace(/ \(.*\)$/,""),"≈ "+fmtN(v)+u));row("transparent","<b>Total</b>","≈ "+fmtN(tot)+u);pr();}

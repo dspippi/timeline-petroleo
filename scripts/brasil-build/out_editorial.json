@@ -3,115 +3,115 @@
     [
       1858,
       1953,
-      "Antes da Petrobras",
+      "Das concessões à Petrobras",
       [
-        "p.P.B|**1858–1864**: Primeiras concessões imperiais na Bahia. Decreto nº 2.266 (1858) autoriza José de Barros Pimentel a extrair betume no rio Maraú, e Thomas Denny Sargent obtém área em Camamu e Ilhéus (1864).|@1858;-39.02,-13.94,6",
-        "o.O.B|**1892–1897**: Primeira perfuração profunda em Bofete (SP). Eugênio Ferreira de Camargo importa sonda dos EUA e atinge ≈ 488 m na Bacia do Paraná, encontrando apenas água sulfurosa e vestígios de óleo.|@1897;-48.26,-23.10,6",
-        "p.P.B|**1907–1934**: Do SGMB ao Código de Minas. O Serviço Geológico e Mineralógico (1907) mapeia bacias sedimentares, e o Código de Minas (1934) separa a propriedade do solo da do subsolo, que passa à União.|@1934;-44.5,-16.5,4",
-        "o.PM.B|**1932–1936**: Campanha de Monteiro Lobato pelo petróleo. O escritor funda a Companhia Petróleos do Brasil, perfura em Alagoas e São Paulo e publica *O Escândalo do Petróleo* (1936), denunciando entraves estatais e interesses de companhias estrangeiras.|@1936;-35.7,-9.6,5.5",
-        "p.PO.B|**1938**: Criação do Conselho Nacional do Petróleo (CNP). Em 29 de abril, Getúlio Vargas edita o Decreto-Lei nº 395, nacionaliza o refino, declara o abastecimento utilidade pública e centraliza a política petrolífera.|@1938;-43.2,-22.9,5",
-        "o.OP.B|**1939**: Descoberta de Lobato (BA). Em 21 de janeiro, o poço DNPM-163 jorra petróleo em Salvador, validando a tese de que as bacias brasileiras guardavam hidrocarbonetos.|@1939;f:Lobato",
-        "o.O.B|**1941–1947**: Primeiros campos comerciais no Recôncavo. Candeias (1941) inaugura a produção comercial brasileira, seguido por Dom João (1947), consolidando a Bacia do Recôncavo como primeiro polo produtor.|@1941;f:Candeias",
-        "p.PO.B|**1947–1953**: Campanha “O Petróleo é Nosso” e criação da Petrobras. Em 3 de outubro de 1953, a Lei nº 2.004 institui o monopólio estatal da exploração, produção e refino pela Petrobras.|@1953;-43.2,-22.9,4.5"
+        "p.P.B|1858–1864: **Primeiras concessões na Bahia**. O Decreto nº 2.266 (1858) autoriza José de Barros Pimentel a extrair betume no rio Maraú, e Thomas Denny Sargent obtém concessão em Camamu e Ilhéus (1864) para fabricar querosene.|@1858;-39.02,-13.94,6",
+        "o.O.B|1892–1897: **Primeira perfuração profunda em Bofete (SP)**. Eugênio Ferreira de Camargo importa sonda a vapor dos EUA e atinge ≈ 488 m na Bacia do Paraná, encontrando apenas água sulfurosa e vestígios de óleo.|@1897;-48.26,-23.10,6",
+        "p.P.B|1907–1934: **Subsolo passa ao domínio da União**. O Serviço Geológico (1907) inicia o mapeamento sedimentar e o Código de Minas (1934) separa a propriedade do solo da do subsolo.|@1934;-44.5,-16.5,4",
+        "o.PM.B|1932–1936: **Campanha e perfurações de Monteiro Lobato**. O escritor cria empresas privadas, perfura em Alagoas e São Paulo e lança *O Escândalo do Petróleo* (1936), levando o tema ao debate nacional.|@1936;-35.7,-9.6,5.5",
+        "p.PO.B|1938: **Criação do CNP e nacionalização do refino**. Pelo Decreto-Lei nº 395 (29 de abril), Getúlio Vargas declara o abastecimento utilidade pública e centraliza pesquisa e refino no Conselho Nacional do Petróleo.|@1938;-43.2,-22.9,5",
+        "o.OP.B|1939: **Primeiro petróleo jorra em Lobato (BA)**. Em 21 de janeiro, o poço DNPM-163 encontra óleo leve em Salvador; embora subcomercial, comprova a existência de petróleo no país.|@1939;f:Lobato",
+        "o.O.B|1941–1947: **Candeias abre a produção comercial**. O CNP descobre Candeias (1941) e Dom João (1947), estruturando a Bacia do Recôncavo e a Refinaria de Mataripe (1950).|@1941;f:Candeias",
+        "p.PO.B|1947–1953: **“O Petróleo é Nosso” e criação da Petrobras**. Em 3 de outubro de 1953, a Lei nº 2.004 institui o monopólio da União e cria a Petrobras para explorar, produzir, refinar e transportar petróleo.|@1953;-43.2,-22.9,4.5"
       ]
     ],
     [
       1953,
       1968,
-      "Recôncavo, refino e Relatório Link",
+      "Petróleo baiano, refino e ida ao mar",
       [
-        "o.OP.B|**1950–1955**: Primeiras refinarias estatais na Bahia e em São Paulo. Mataripe (RLAM, 1950) processa o óleo do Recôncavo, e Cubatão (RPBC, 1955) inaugura o grande parque de refino da Petrobras no Sudeste.|@1955;-46.42,-23.88,5.5",
-        "p.PO.BW|**1955**: Missão Walter Link e formação técnica. A Petrobras contrata o ex-geólogo-chefe da Standard Oil of New Jersey e firma convênio com Stanford e o CENAP para formar os primeiros geólogos e engenheiros de petróleo do país.|@1955;-38.4,-12.6,5.5",
-        "o.O.B|**1951–1957**: Expansão do Recôncavo com Água Grande. O campo de Água Grande eleva a produção baiana e sustenta a primeira geração de infraestrutura petrolífera no Nordeste.|@1957;f:Água Grande",
-        "o.PO.B|**1960**: Publicação do Relatório Link. Walter Link conclui que as bacias terrestres interiores têm baixo potencial e recomenda concentrar esforços na plataforma continental e no exterior; o parecer sofre dura reação nacionalista.|@1960;b:Recôncavo",
-        "g.PM.W|**1960**: Fundação da OPEP em Bagdá. Arábia Saudita, Irã, Iraque, Kuwait e Venezuela criam o cartel que mudará o preço mundial do óleo importado pelo Brasil.|@1960;44.4,33.3,4",
-        "o.O.B|**1961–1968**: Salto do refino no Sudeste e Sul. Entram em operação a REDUC no Rio de Janeiro (1961) e REGAP e REFAP (1968), acompanhando a industrialização e o transporte rodoviário.|@1961;-43.27,-22.71,5.5",
-        "o.O.B|**1963**: Descoberta do campo de Carmópolis (SE). Com ≈ 1,15 bilhão de barris de óleo in place, é a maior descoberta terrestre até então e comprova o potencial das bacias marginais do Nordeste.|@1963;f:Carmópolis",
-        "o.O.B|**1968**: Guaricema inaugura o petróleo no mar. Descoberto em águas rasas de Sergipe pela primeira plataforma autoelevatória nacional, prova a viabilidade da produção offshore brasileira.|@1968;f:Guaricema"
+        "o.OP.B|1950–1955: **Mataripe e Cubatão inauguram o refino estatal**. Para poupar divisas com derivados importados, a Petrobras amplia Mataripe (BA) e inaugura a RPBC em Cubatão (SP, 1955).|@1955;-46.42,-23.88,5.5",
+        "p.PO.BW|1955: **Missão Walter Link e formação de geólogos**. A estatal contrata o ex-geólogo-chefe da Standard Oil e cria o CENAP com universidades para formar os primeiros quadros técnicos brasileiros.|@1955;-38.4,-12.6,5.5",
+        "o.O.B|1951–1959: **Água Grande impulsiona o Recôncavo**. O campo baiano multiplica a extração nacional de 2,5 kbpd (1953) para mais de 80 kbpd (1960), ainda insuficiente frente ao consumo.|@1957;f:Água Grande",
+        "o.PO.B|1960: **Relatório Link aponta limites em terra**. Após sondagens na Amazônia e no Paraná, Link avalia baixo potencial no interior e recomenda focar na plataforma marítima, sob forte crítica nacionalista.|@1960;b:Recôncavo",
+        "g.PM.W|1960: **Fundação da OPEP em Bagdá**. Arábia Saudita, Irã, Iraque, Kuwait e Venezuela organizam os países exportadores para defender preços e participação estatal.|@1960;44.4,33.3,4",
+        "o.O.B|1961–1968: **Expansão do refino no Sudeste e Sul**. Entram em operação REDUC (RJ, 1961), REGAP (MG, 1968) e REFAP (RS, 1968), acompanhando a industrialização rodoviária.|@1961;-43.27,-22.71,5.5",
+        "o.O.B|1963: **Carmópolis (SE), maior campo terrestre**. Com ≈ 1,15 bilhão de barris de óleo *in place*, comprova o potencial das bacias costeiras além da Bahia.|@1963;f:Carmópolis",
+        "o.O.B|1968: **Guaricema inaugura o petróleo no mar**. Perfurado em águas rasas de Sergipe (≈ 30 m) pela plataforma *Petrobras I*, abre a era offshore brasileira.|@1968;f:Guaricema"
       ]
     ],
     [
       1968,
       1984,
-      "Choques do petróleo, Campos e Proálcool",
+      "Choques externos, Campos e Proálcool",
       [
-        "o.O.B|**1969–1973**: Novas bacias costeiras entram no mapa. Descobertas no Espírito Santo (1969) e na Bacia Potiguar (1973) ampliam a fronteira antes do grande salto fluminense, enquanto a REPLAN (1972) se torna a maior refinaria do país.|@1972;-47.13,-22.73,5.5",
-        "g.PM.BW|**1973**: Primeiro Choque do Petróleo expõe vulnerabilidade. O embargo árabe quadruplica o preço do barril; importando ≈ 80% do petróleo consumido, o Brasil vê a conta externa disparar.|@1973;44.5,24.2,2.5",
-        "o.O.B|**1974**: Descoberta de Garoupa abre a Bacia de Campos. Em novembro de 1974, o poço pioneiro no litoral fluminense inicia a trajetória offshore que mudará o abastecimento nacional.|@1974;f:Garoupa",
-        "p.OM.B|**1975**: Programa Proálcool e contratos de risco. Em novembro, o governo cria o Proálcool para substituir gasolina por etanol de cana; semanas antes, o presidente Geisel autoriza contratos de risco com petroleiras estrangeiras.|@1975;-47.5,-21.8,4.5",
-        "p.PO.BW|**1976**: Braspetro descobre o megacampo de Majnoon no Iraque. A subsidiária internacional garante acesso direto a reservas externas até a renegociação do contrato às vésperas da guerra Irã-Iraque (1979).|@1976;47.6,30.9,4.5",
-        "o.O.B|**1977–1981**: Campos assume a dianteira nacional. Com Enchova (1977) e Namorado (1975/1979) produzindo via sistemas flutuantes antecipados, a Bacia de Campos supera o Recôncavo no início dos anos 1980.|@1981;b:Campos",
-        "g.PM.BW|**1979–1980**: Segundo Choque, guerra Irã-Iraque e carro a álcool. A Revolução Iraniana dobra o barril e o conflito no Golfo reduz o fornecimento iraquiano ao Brasil; a Fase II do Proálcool massifica veículos movidos a etanol hidratado.|@1979;51.4,35.7,3.5",
-        "o.O.B|**1980–1985**: Expansão de Potiguar e nova refinaria no Vale do Paraíba. A REVAP (1980) reforça o refino paulista, enquanto Fazenda Belém (1980) e Canto do Amaro (1985) consolidam o polo terrestre potiguar.|@1980;f:Canto do Amaro"
+        "o.O.B|1969–1973: **Novas bacias costeiras e inauguração da REPLAN**. Primeiros achados no Espírito Santo (1969) e Potiguar (1973); em 1972 entra em operação em Paulínia (SP) a maior refinaria do país.|@1972;-47.13,-22.73,5.5",
+        "g.PM.BW|1973: **Primeiro choque do petróleo atinge o Brasil**. O embargo árabe quadruplica o barril quando o país importava ≈ 80% do consumo, desequilibrando o balanço de pagamentos.|@1973;44.5,24.2,2.5",
+        "o.O.B|1974: **Garoupa revela a Bacia de Campos**. Descoberta a ≈ 120 m de lâmina d'água no litoral fluminense, transfere o eixo exploratório nacional para o Sudeste.|@1974;f:Garoupa",
+        "p.OM.B|1975: **Lançamento do Proálcool e contratos de risco**. O governo incentiva o etanol de cana para substituir gasolina e abre blocos a estrangeiras sem revogar o monopólio.|@1975;-47.5,-21.8,4.5",
+        "p.PO.BW|1976: **Braspetro descobre Majnoon no Iraque**. Maior achado externo da estatal no Golfo Pérsico; o contrato é renegociado em 1979 por suprimento de óleo antes da Guerra Irã-Iraque.|@1976;47.6,30.9,4.5",
+        "o.O.B|1977–1982: **Produção antecipada leva Campos à liderança**. Com sistemas flutuantes em Enchova (1977) e o Terminal de Cabiúnas (1982), Campos supera a produção do Recôncavo.|@1981;b:Campos",
+        "g.PM.BW|1979–1980: **Segundo choque e carro 100% a álcool**. A Revolução Iraniana e a Guerra Irã-Iraque cortam entregas ao Brasil e aceleram a Fase II do Proálcool.|@1979;51.4,35.7,3.5",
+        "o.O.B|1980–1985: **Polo terrestre potiguar e refinaria REVAP**. A REVAP (1980) amplia o refino paulista, enquanto Fazenda Belém e Canto do Amaro consolidam o Rio Grande do Norte e o Ceará.|@1985;f:Canto do Amaro"
       ]
     ],
     [
       1984,
       1997,
-      "A conquista das águas profundas",
+      "Salto para águas profundas",
       [
-        "o.O.B|**1984**: Albacora inaugura as águas profundas. Descoberto em lâmina d'água acima de 400 m na Bacia de Campos, abre uma fronteira tecnológica até então inexplorada no mundo.|@1984;f:Albacora",
-        "o.O.B|**1985**: Descoberta do gigante de Marlim. Com reservatórios espessos entre 600 m e 1.000 m de profundidade, Marlim torna-se o motor da produção brasileira nos anos 1990.|@1985;f:Marlim",
-        "m.PM.W|**1985–1986**: Contrachoque do petróleo derruba o barril. A Arábia Saudita abre as torneiras e o preço cai abaixo de US$ 10, aliviando a fatura de importação brasileira mas tirando fôlego econômico do Proálcool.|@1986;45,24,3",
-        "o.OG.B|**1986**: Descoberta de Urucu no Amazonas. Na Bacia do Solimões, a Petrobras encontra a maior reserva terrestre provada de petróleo leve e gás natural do Brasil.|@1986;f:Urucu (Rio Urucu / Leste)",
-        "o.P.B|**1986–1992**: PROCAP e liderança mundial em águas profundas. O programa tecnológico da Petrobras desenvolve árvores de natal molhadas, dutos flexíveis e ancoragem de plataformas semissubmersíveis e FPSOs.|@1991;b:Campos",
-        "f.G.B|**1993**: Merluza inaugura o gás na Bacia de Santos. Primeiro campo comercial da Bacia de Santos, abastece a Baixada Santista e o polo de Cubatão.|@1993;f:Merluza",
-        "p.P.B|**1995**: Emenda Constitucional nº 9 encerra o monopólio. Aprovada em novembro, permite à União contratar empresas estatais ou privadas para explorar petróleo e gás.|@1995;-47.9,-15.8,4",
-        "o.O.B|**1996**: Roncador ultrapassa 1.800 m de lâmina d'água. A descoberta em águas ultraprofundas sela o salto produtivo de Campos junto a Barracuda e Marlim Sul.|@1996;f:Roncador"
+        "o.O.B|1984: **Albacora abre as águas profundas**. Primeiro campo gigante descoberto além de 400 m de profundidade na Bacia de Campos, exigindo equipamentos submarinos sem mergulhadores.|@1984;f:Albacora",
+        "o.O.B|1985: **Descoberta do supergigante de Marlim**. Entre 600 m e 1.000 m de lâmina d'água, Marlim sustenta a duplicação da produção brasileira nos anos 1990.|@1985;f:Marlim",
+        "m.PM.W|1985–1986: **Contrachoque derruba o preço do barril**. A Arábia Saudita amplia a oferta e leva o óleo abaixo de US$ 15, aliviando importações mas reduzindo o fôlego do Proálcool.|@1986;45,24,3",
+        "o.OG.B|1986: **Urucu abre a fronteira amazônica**. Na Bacia do Solimões (AM), a Petrobras descobre a maior reserva terrestre provada de óleo leve e gás natural do país.|@1986;f:Urucu (Rio Urucu / Leste)",
+        "o.P.B|1986–1992: **PROCAP lidera a engenharia submarina mundial**. O CENPES desenvolve árvores de natal molhadas, dutos flexíveis e ancoragem de FPSOs para águas profundas.|@1991;b:Campos",
+        "f.G.B|1993: **Merluza inicia o gás na Bacia de Santos**. Único campo comercial oriundo dos contratos de risco (Pecten/Shell), passa a abastecer Cubatão.|@1993;f:Merluza",
+        "p.P.B|1995: **Emenda Constitucional nº 9 flexibiliza o monopólio**. Mantém o subsolo sob domínio da União, mas permite contratar empresas privadas e estatais.|@1995;-47.9,-15.8,4",
+        "o.O.B|1996: **Roncador chega às águas ultraprofundas**. Descoberto além de 1.500 m de profundidade em Campos, sela o avanço técnico antes da Lei do Petróleo.|@1996;f:Roncador"
       ]
     ],
     [
       1997,
       2006,
-      "Fim do monopólio, ANP e GASBOL",
+      "Abertura, gás boliviano e autossuficiência",
       [
-        "p.PO.B|**1997–1998**: Lei do Petróleo, criação da ANP e da Transpetro. A Lei nº 9.478/1997 institui o regime de concessão e o CNPE, cria a ANP e abre rodadas licitatórias; em 1998 nasce a Transpetro.|@1997;-43.2,-22.9,4.5",
-        "f.PG.BW|**1999**: Inauguração do GASBOL (Bolívia–Brasil). Operado pela TBG no trecho brasileiro, o gasoduto de ≈ 3.150 km traz gás de Santa Cruz de la Sierra ao Sudeste e Sul, impulsionando termelétricas e indústria.|@1999;p:GASBOL (Bolívia–Brasil)",
-        "o.PO.B|**2001**: Naufrágio da P-36 em Roncador. Três explosões matam 11 trabalhadores e afundam a maior plataforma do mundo à época; a crise força o programa de segurança Pégaso e acelera a adoção de FPSOs.|@2001;f:Roncador",
-        "o.O.B|**2001–2003**: Jubarte e entrada de estrangeiras no pós-sal. Descoberto no Parque das Baleias (ES), Jubarte amplia a fronteira ao norte de Campos, enquanto Shell (Parque das Conchas) e Chevron (Frade) avançam após as primeiras rodadas da ANP.|@2002;f:Jubarte (Parque das Baleias)",
-        "m.M.B|**2003**: Chegada dos veículos flex fuel reativa o etanol. Motores bicombustíveis devolvem dinamismo à cana-de-açúcar sem depender de subsídios fiscais diretos do antigo Proálcool.|@2003;-47.6,-22.7,5",
-        "p.PG.BW|**2006**: Bolívia nacionaliza hidrocarbonetos e ocupa refinarias da Petrobras. Em maio, o decreto de Evo Morales força renegociação de preços do gás e motiva o Brasil a investir em terminais de GNL e na malha doméstica.|@2006;-63.2,-17.8,4",
-        "o.OM.B|**2006**: P-50 em Albacora Leste alcança autossuficiência volumétrica em óleo bruto. Em abril, a produção nacional iguala o consumo agregado de petróleo, embora o país siga importando óleo leve e derivados como diesel.|@2006;f:Albacora Leste"
+        "p.PO.B|1997–1998: **Lei do Petróleo cria ANP, CNPE e Transpetro**. A Lei nº 9.478/1997 institui leilões de concessão, royalties e participação especial, abrindo o país a novas operadoras.|@1997;-43.2,-22.9,4.5",
+        "f.PG.BW|1999: **GASBOL traz o gás da Bolívia ao Centro-Sul**. Com ≈ 3.150 km até São Paulo e Rio Grande do Sul, estrutura o mercado industrial e termelétrico de gás.|@1999;p:GASBOL (Bolívia–Brasil)",
+        "o.PO.B|2001: **Naufrágio da P-36 em Roncador**. Explosões matam 11 trabalhadores e afundam a plataforma, levando a ampla reforma de segurança e à consolidação dos FPSOs.|@2001;f:Roncador",
+        "o.O.B|2001–2004: **Parque das Baleias e primeiras operadoras privadas**. Jubarte expande Campos ao Espírito Santo, enquanto Shell, Chevron (Frade) e futuros ativos da Equinor avançam.|@2002;f:Jubarte (Parque das Baleias)",
+        "m.M.B|2003: **Carro flex fuel reativa o etanol**. Motores bicombustíveis devolvem competitividade à cana-de-açúcar pela escolha direta do consumidor na bomba.|@2003;-47.6,-22.7,5",
+        "p.PG.BW|2006: **Nacionalização na Bolívia acelera aposta no GNL**. O decreto de Evo Morales renegocia o GASBOL e leva o Brasil a investir em regaseificação marítima e no GASENE.|@2006;-63.2,-17.8,4",
+        "o.OM.B|2006: **Plataforma P-50 alcança autossuficiência volumétrica**. Em Albacora Leste, a produção nacional iguala o consumo de óleo bruto, embora continue a importação de óleo leve e diesel.|@2006;f:Albacora Leste"
       ]
     ],
     [
       2006,
       2014,
-      "A revolução do Pré-Sal",
+      "Descoberta e partilha do Pré-Sal",
       [
-        "o.OG.B|**2006–2007**: Descoberta de Tupi (Lula) revela o Pré-Sal. Anunciado em novembro de 2007 na Bacia de Santos com 5 a 8 bilhões de barris recuperáveis abaixo da camada de sal, eleva o Brasil ao primeiro escalão mundial de reservas.|@2007;f:Tupi (Lula)",
-        "f.G.B|**2009–2010**: Primeiros terminais de GNL, Urucu–Manaus e GASENE. Pecém e Baía de Guanabara (2009) inauguram a regaseificação flexível; Urucu–Coari–Manaus (2009) e GASENE (2010) integram Amazônia, Sudeste e Nordeste.|@2009;p:GASENE (Cacimbas–Catu)",
-        "p.PO.BW|**2009–2010**: Empréstimo chinês e capitalização recorde de US$ 70 bilhões. Bancos chineses financiam o Pré-Sal em troca de petróleo (2009); em setembro de 2010, a União transfere 5 bilhões de barris em Cessão Onerosa — incluindo Búzios, Sépia, Atapu e Itapu.|@2010;f:Búzios",
-        "p.P.B|**2010**: Lei de Partilha e criação da PPSA e do Fundo Social. A Lei nº 12.351 reserva o Polígono do Pré-Sal ao regime de partilha, institui a Petrobras como operadora única mínima de 30% e destina excedente em óleo ao Estado.|@2010;b:Santos",
-        "f.G.B|**2011**: Mexilhão e Rota 1 escoam o gás de Santos. Com a entrada em escala do Pré-Sal (Tupi e Sapinhoá), o gás associado cresce rapidamente, mas boa parte passa a ser reinjetada nos reservatórios para aumentar a recuperação de óleo.|@2011;p:Rota 1 (Pré-Sal–Caraguatatuba)",
-        "o.PO.BW|**2013**: Primeiro leilão de partilha em Libra (Mero) e estreia do Parnaíba. Petrobras (40%), Shell (20%), Total (20%), CNOOC (10%) e CNPC (10%) formam consórcio histórico; no Maranhão, Gavião Real inaugura o modelo termelétrico integrado da Eneva.|@2013;f:Mero (Libra)"
+        "o.OG.B|2006–2007: **Tupi revela as megajazidas do Pré-Sal**. Anunciado em novembro de 2007 em Santos com 5 a 8 bilhões de boe sob a camada de sal, muda o patamar das reservas brasileiras.|@2007;f:Tupi (Lula)",
+        "f.G.B|2009–2010: **Estreia do GNL, Urucu–Manaus e GASENE**. Pecém e Guanabara (2009) trazem GNL flexível; Urucu–Manaus (2009) e GASENE (2010) integram Amazônia, Sudeste e Nordeste.|@2009;p:GASENE (Cacimbas–Catu)",
+        "p.PO.BW|2009–2010: **Cessão Onerosa (Búzios) e capitalização de US$ 70 bi**. Após empréstimo chinês (2009) e descoberta de Búzios (maio de 2010), a União cede 5 bilhões de barris em Búzios, Atapu, Sépia e Itapu.|@2010;f:Búzios",
+        "p.P.B|2010: **Lei de Partilha, PPSA e Fundo Social**. A Lei nº 12.351 reserva novos blocos do Polígono do Pré-Sal à partilha de produção, com Petrobras operadora obrigatória (mínimo de 30%).|@2010;b:Santos",
+        "f.G.B|2011: **Mexilhão, Rota 1 e reinjeção de gás**. Inicia-se o escoamento submarino de Santos para Caraguatatuba (SP), enquanto metade do gás bruto é reinjetada para elevar a extração de óleo.|@2011;p:Rota 1 (Pré-Sal–Caraguatatuba)",
+        "o.PO.BW|2013: **Leilão de Mero (Libra) e estreia do Parnaíba**. Petrobras, Shell, TotalEnergies, CNOOC e CNPC assumem o primeiro contrato de partilha; no Maranhão, Gavião Real gera energia na boca do poço.|@2013;f:Mero (Libra)"
       ]
     ],
     [
       2014,
       2022,
-      "Crise, Lava Jato e novas operadoras",
+      "Crise, venda de ativos e novos atores",
       [
-        "p.PM.B|**2014–2015**: Operação Lava Jato e choque de preços do Brent. Investigações sobre cartel e propina em obras da Petrobras coincidem com o tombo do barril puxado pelo shale americano, paralisando estaleiros e refinarias como RNEST e Comperj.|@2014;-43.2,-22.9,4.5",
-        "g.GM.BW|**2016**: Primeira carga de GNL de shale dos EUA desembarca no Rio. Em fevereiro, o terminal da Baía de Guanabara recebe o carregamento inaugural de Sabine Pass, simbolizando a nova geopolítica do gás.|@2016;-43.15,-22.8,5.5",
-        "p.PM.B|**2016**: Fim da exclusividade no Pré-Sal e adoção do PPI. A Lei nº 13.365 retira a obrigação de a Petrobras operar todos os blocos de partilha (mantendo preferência); em outubro, a estatal passa a seguir o Preço de Paridade de Importação.|@2016;b:Santos",
-        "f.PG.B|**2017–2019**: Venda de gasodutos NTS e TAG e abertura da malha. Para reduzir dívida e atender ao CADE, a Petrobras aliena 90% da NTS (2017, Brookfield) e a TAG (2019, Engie/CDPQ), além de avançar na Rota 2 (2016).|@2019;p:GASENE (Cacimbas–Catu)",
-        "o.PO.BW|**2019–2021**: Leilões dos excedentes da Cessão Onerosa e avanço das majors. Búzios, Itapu, Sépia e Atapu atraem CNOOC, CNPC, TotalEnergies, Shell e Galp; Equinor desenvolve Peregrino, Bacalhau e Raia (BM-C-33).|@2019;f:Bacalhau",
-        "p.GP.B|**2021–2022**: Nova Lei do Gás e privatização de refinarias. A Lei nº 14.134/2021 desverticaliza o transporte de gás e libera terminais privados de GNL (Sergipe 2020, Açu 2021); Petrobras vende RLAM/Mataripe (Acelen, 2021) e REMAN (Atem, 2022).|@2021;-38.57,-12.71,5.5",
-        "o.PO.B|**2019–2022**: Ascensão das independentes em campos maduros. PRIO assume Polvo, Tubarão Martelo, Frade e Albacora Leste, enquanto 3R Petroleum e Enauta (futuras Brava Energia) assumem polos em Campos, Espírito Santo, Potiguar e Recôncavo.|@2022;f:Albacora Leste"
+        "p.PM.B|2014–2015: **Lava Jato e tombo internacional do barril**. Escândalos em contratos e queda do Brent abaixo de US$ 40 expõem o endividamento da Petrobras e paralisam obras de refino.|@2014;-43.2,-22.9,4.5",
+        "g.GM.BW|2016: **Primeira carga de GNL de shale dos EUA chega ao Rio**. Carregamento inaugural de Sabine Pass aporta na Baía de Guanabara, ampliando fornecedores no Atlântico.|@2016;-43.15,-22.8,5.5",
+        "p.PM.B|2016: **Fim da operação única no Pré-Sal e adoção do PPI**. A Lei nº 13.365 torna opcional a liderança da Petrobras na partilha, e a estatal alinha derivados à paridade de importação.|@2016;b:Santos",
+        "f.PG.B|2016–2019: **Rota 2 e venda das transportadoras NTS e TAG**. Entra em operação o maior gasoduto submarino do país (Rota 2) e a Petrobras vende NTS (Brookfield) e TAG (Engie/CDPQ).|@2019;p:GASENE (Cacimbas–Catu)",
+        "o.PO.BW|2019–2021: **Megaleilão de Búzios e avanço estrangeiro**. Excedentes da Cessão Onerosa em Búzios, Sépia e Atapu atraem CNOOC, CNPC, TotalEnergies, Shell e Galp; Equinor desenvolve Bacalhau.|@2019;f:Búzios",
+        "p.GP.B|2021–2022: **Nova Lei do Gás e venda de refinarias**. A Lei nº 14.134/2021 abre o transporte de gás e terminais privados de GNL; RLAM/Mataripe (Acelen) e REMAN (Atem) são privatizadas.|@2021;-38.57,-12.71,5.5",
+        "o.PO.B|2019–2022: **Independentes assumem campos maduros**. PRIO revitaliza polos em Campos, enquanto 3R e Enauta (futura Brava Energia) compram ativos terrestres e marítimos.|@2022;f:Albacora Leste"
       ]
     ],
     [
       2022,
       2027,
-      "Potência exportadora, gás e Margem Equatorial",
+      "Exportação recorde, Búzios e novas fronteiras",
       [
-        "m.PM.BW|**2023–2024**: China absorve metade das exportações e Rússia lidera diesel. Pós-sanções europeias, o diesel russo com desconto chega a ≈ 65% das importações brasileiras; em maio de 2023 a Petrobras encerra o PPI puro e, em novembro, o Brasil é convidado à Carta de Cooperação da OPEP+.|@2023;116.4,39.9,2",
-        "o.P.B|**2023–2024**: Bacia de Pelotas e fusão da Brava Energia. Leilões da Oferta Permanente concedem dezenas de blocos em Pelotas (dez. 2023) por afinidade geológica com a Namíbia; em 2024, 3R e Enauta se unem na Brava Energia.|@2023;b:Pelotas",
-        "f.G.B|**2024**: Rota 3, Complexo Boaventura e novos terminais de GNL. Em setembro, a UPGN de Itaboraí passa a receber gás do Pré-Sal pela Rota 3 (capacidade de ≈ 21 Mm³/d); entram em operação o TRSP em Santos e Barcarena no Pará.|@2024;p:Rota 3 (Pré-Sal–Itaboraí)",
-        "o.OM.B|**2025**: Búzios atinge 1 milhão de barris por dia e exportação bate recorde. Em outubro, Búzios torna-se o segundo campo brasileiro (após Tupi) a atingir 1.000 kbpd, reforçado pela P-78 em dezembro; o país supera 720 milhões de barris exportados no ano.|@2025;f:Búzios",
-        "f.G.BW|**2025–2026**: Novas frentes de gás e integração sul-americana. Projetos como Sergipe Águas Profundas (SEAP) e Raia (BM-C-33) buscam destravar oferta doméstica de gás não associado, enquanto acordos buscam trazer gás argentino de Vaca Muerta.|@2025;f:Raia (BM-C-33)",
-        "o.OP.BW|**2026**: Poço Morpho abre a fronteira da Foz do Amazonas. Após a entrada da P-79 em Búzios (maio), a Petrobras confirma em agosto e outubro múltiplas camadas de óleo leve no poço Morpho (FZA-M-59), aproximando a Margem Equatorial dos polos da Guiana e do Suriname.|@2026;f:Poço Morpho (Foz do Amazonas)"
+        "m.PM.BW|2023–2024: **Óleo para a China e diesel da Rússia**. Com sanções ocidentais, o diesel russo supre ≈ 60%–65% das compras externas do combustível, enquanto a China absorve metade do óleo exportado; fim do PPI estrito e convite à OPEP+.|@2023;116.4,39.9,2",
+        "o.P.B|2023–2024: **Leilão de Pelotas e fusão da Brava Energia**. A semelhança geológica com a Namíbia atrai Petrobras, Shell, Chevron e CNOOC a 44 blocos no Sul; 3R e Enauta formam a Brava Energia.|@2023;b:Pelotas",
+        "f.G.B|2024: **Rota 3, Boaventura e novos terminais de GNL**. A UPGN de Itaboraí (RJ) adiciona até ≈ 21 Mm³/d de processamento ao Pré-Sal; estreiam os terminais TRSP (Santos) e Barcarena (PA).|@2024;p:Rota 3 (Pré-Sal–Itaboraí)",
+        "o.OM.B|2025: **Búzios lidera acima de 1 milhão bpd**. Búzios supera Tupi em agosto na liderança nacional e rompe 1.000 kbpd em outubro; no mesmo mês a Equinor inicia Bacalhau e o país bate recorde de exportação.|@2025;f:Búzios",
+        "f.G.BW|2025–2026: **Gás de Raia, SEAP e integração com Vaca Muerta**. Avançam os projetos de gás não associado em Campos e Sergipe e os acordos para importar gás argentino via Bolívia/GASBOL.|@2025;f:Raia (BM-C-33)",
+        "o.OP.BW|2026: **Poço Morpho confirma petróleo na Foz do Amazonas**. Enquanto a P-79 e a P-78 elevam Búzios acima de 1,1 Mbpd, a Petrobras identifica óleo leve em três intervalos no bloco FZA-M-59, na costa do Amapá.|@2026;f:Poço Morpho (Foz do Amazonas)"
       ]
     ]
   ],
@@ -120,132 +120,132 @@
       "n": "Camamu / Maraú (BA)",
       "y": 1858,
       "c": [-39.02, -13.94],
-      "t": "Primeira concessão imperial de hidrocarbonetos no Brasil (Decreto nº 2.266/1858), outorgada a José de Barros Pimentel para extrair betume às margens do rio Maraú, na Baía de Camamu."
+      "t": "Primeira concessão imperial de hidrocarbonetos no Brasil (Decreto nº 2.266/1858), outorgada a José de Barros Pimentel para extrair betume às margens do rio Maraú."
     },
     {
       "n": "Bofete (SP)",
       "y": 1892,
       "c": [-48.26, -23.10],
-      "t": "Eugênio Ferreira de Camargo importa sonda mecânica dos EUA e perfura até ≈ 488 m na Bacia do Paraná (1892–1897), realizando a primeira perfuração profunda em busca de petróleo no Brasil."
+      "t": "Eugênio Ferreira de Camargo importa sonda dos EUA e perfura até ≈ 488 m na Bacia do Paraná (1892–1897), primeira sondagem profunda em busca de petróleo no país."
     },
     {
       "n": "Lobato (Salvador, BA)",
       "y": 1939,
       "c": [-38.49, -12.92],
-      "t": "Em 21 de janeiro de 1939, o poço DNPM-163 em Lobato revela o primeiro petróleo jorrando em território brasileiro, após a criação do CNP em 1938."
+      "t": "Em 21 de janeiro de 1939, o poço DNPM-163 revela o primeiro petróleo jorrando no Brasil, encerrando décadas de ceticismo geológico."
     },
     {
       "n": "Candeias (Recôncavo, BA)",
       "y": 1941,
       "c": [-38.55, -12.67],
-      "t": "Descoberto em 1941 na Bacia do Recôncavo, Candeias torna-se o primeiro campo comercial de petróleo do Brasil."
+      "t": "Descoberto pelo CNP em 1941, Candeias torna-se o primeiro campo comercial de petróleo do Brasil e berço da indústria baiana."
     },
     {
       "n": "Cubatão e Mataripe (refino)",
       "y": 1953,
       "c": [-46.42, -23.88],
-      "t": "Com a Lei nº 2.004/1953, a Petrobras assume o monopólio estatal apoiada na Refinaria de Mataripe (BA, 1950) e na construção da Refinaria Presidente Bernardes em Cubatão (SP, 1955)."
+      "t": "Criada pela Lei nº 2.004/1953, a Petrobras prioriza o refino nacional apoiada em Mataripe (BA, 1950) e na Refinaria Presidente Bernardes em Cubatão (SP, 1955)."
     },
     {
       "n": "Carmópolis (SE)",
       "y": 1963,
       "c": [-36.96, -10.65],
-      "t": "Maior campo terrestre brasileiro descoberto até então (≈ 1,15 bilhão de barris in place), comprovando o potencial das bacias marginais do Nordeste."
+      "t": "Maior campo terrestre brasileiro em volume original de óleo (≈ 1,15 bilhão de barris), abrindo a província costeira de Sergipe-Alagoas."
     },
     {
       "n": "Guaricema (mar, SE)",
       "y": 1968,
       "c": [-36.79, -11.11],
-      "t": "Primeira descoberta comercial de petróleo no mar do Brasil, em águas rasas de Sergipe, inaugurando a era offshore nacional."
+      "t": "Primeira descoberta comercial no mar do Brasil (≈ 30 m de lâmina d'água), inaugurando a engenharia offshore da Petrobras."
     },
     {
       "n": "Garoupa (Bacia de Campos, RJ)",
       "y": 1974,
       "c": [-40.23, -22.38],
-      "t": "Descoberta pioneira da Bacia de Campos, que deslocaria o centro da produção brasileira do Nordeste para o litoral fluminense."
+      "t": "Descoberta pioneira da Bacia de Campos em novembro de 1974, deslocando o eixo petrolífero nacional do Nordeste para o Sudeste."
     },
     {
       "n": "Albacora e Marlim (águas profundas)",
       "y": 1984,
       "c": [-40.02, -22.25],
-      "t": "Campos gigantes descobertos em 1984 e 1985 além dos 400 m de profundidade, impulsionando o PROCAP e a liderança da Petrobras em águas profundas."
+      "t": "Gigantes descobertos em 1984 e 1985 além de 400 m de profundidade, origem do programa tecnológico PROCAP e da liderança em sistemas submarinos."
     },
     {
       "n": "Urucu (Amazônia, AM)",
       "y": 1986,
       "c": [-65.31, -4.87],
-      "t": "Maior reserva terrestre provada de petróleo e gás natural do Brasil, no coração da Bacia do Solimões."
+      "t": "Maior reserva terrestre provada de óleo leve e gás natural do Brasil, descoberta em 1986 na Bacia do Solimões."
     },
     {
       "n": "GASBOL (Corumbá–Sudeste/Sul)",
       "y": 1999,
       "c": [-57.65, -19.01],
-      "t": "Gasoduto de ≈ 3.150 km inaugurado em 1999 conectando os campos bolivianos de Santa Cruz de la Sierra aos centros industriais do Sudeste e Sul."
+      "t": "Gasoduto de ≈ 3.150 km inaugurado em 1999 ligando os campos bolivianos de Santa Cruz de la Sierra à indústria do Sudeste e do Sul."
     },
     {
       "n": "Tupi / Pré-Sal (Bacia de Santos)",
       "y": 2006,
       "c": [-42.83, -25.43],
-      "t": "Perfuração pioneira em 2006 e anúncio em 2007 do campo gigante de Tupi (Lula), inaugurando a província do Pré-Sal sob ≈ 2.000 m de lâmina d'água e ≈ 2.000 m de sal."
+      "t": "Poço pioneiro de 2006 (anunciado em 2007) que revelou Tupi (Lula) sob ≈ 2.000 m de mar e ≈ 2.000 m de sal, inaugurando a província do Pré-Sal."
     },
     {
       "n": "Búzios (Cessão Onerosa, Santos)",
       "y": 2010,
       "c": [-42.45, -24.67],
-      "t": "Incorporado à Cessão Onerosa em 2010, Búzios torna-se o maior campo de águas profundas do mundo em produção, atingindo 1.000 kbpd em 2025."
+      "t": "Descoberto em 2010 e incluído na Cessão Onerosa, Búzios superou Tupi em 2025 como maior produtor do país e do mundo em águas profundas, acima de 1.000 kbpd."
     },
     {
       "n": "Gavião Real (Bacia do Parnaíba, MA)",
       "y": 2013,
       "c": [-44.54, -4.65],
-      "t": "Início da produção comercial no Parque dos Gaviões, consolidando o modelo integrado reservoir-to-wire de gás não associado no interior do Maranhão."
+      "t": "Início comercial do Parque dos Gaviões em 2013, firmando o modelo integrado reservoir-to-wire de gás terrestre ligado a termelétricas."
     },
     {
-      "n": "Pelotas e novas fronteiras marítimas",
+      "n": "Pelotas (fronteira sul)",
       "y": 2023,
       "c": [-50.5, -32.2],
-      "t": "Rodadas da Oferta Permanente em 2023 abrem a Bacia de Pelotas a grandes operadoras em busca de análogos geológicos das descobertas da Namíbia."
+      "t": "Arremate de 44 blocos na Oferta Permanente de 2023 abre campanha exploratória no extremo sul em busca de análogos das descobertas da Namíbia."
     },
     {
       "n": "Poço Morpho (Foz do Amazonas, AP)",
       "y": 2026,
       "c": [-49.45, 3.15],
-      "t": "Descoberta de óleo leve em três camadas no bloco FZA-M-59 (2.886 m de lâmina d'água), confirmando o potencial da Margem Equatorial brasileira."
+      "t": "Identificação de três intervalos de óleo leve no bloco FZA-M-59 (2.886 m de lâmina d'água) em 2026 abre a avaliação da Margem Equatorial."
     }
   ],
   "EVENTS": {
     "1858": "**1858**: Primeira concessão imperial de betume para Barros Pimentel em Camamu/Maraú (BA)",
-    "1897": "**1897**: Encerramento da perfuração pioneira de Eugênio Ferreira de Camargo em Bofete (SP), aos ≈ 488 m",
+    "1897": "**1897**: Primeira perfuração profunda do país encerra-se aos ≈ 488 m em Bofete (SP)",
     "1938": "**1938**: Criação do Conselho Nacional do Petróleo (CNP) e nacionalização do refino",
-    "1939": "**1939**: Descoberta de petróleo em Lobato (Salvador, BA), primeiro poço produtor do Brasil",
+    "1939": "**1939**: Petróleo jorra pela primeira vez no Brasil em Lobato (Salvador, BA)",
     "1941": "**1941**: Descoberta de Candeias (BA), primeiro campo comercial de petróleo do país",
-    "1953": "**1953**: Lei nº 2.004 institui a Petrobras e o monopólio estatal do petróleo",
+    "1953": "**1953**: Lei nº 2.004 cria a Petrobras e institui o monopólio estatal do petróleo",
     "1955": "**1955**: Inauguração da Refinaria de Cubatão (RPBC) e início da Missão Walter Link",
-    "1960": "**1960**: Publicação do Relatório Link; fundação da OPEP em Bagdá",
-    "1963": "**1963**: Descoberta de Carmópolis (SE), maior campo terrestre até então",
-    "1968": "**1968**: Descoberta de Guaricema (SE), primeiro petróleo comercial no mar do Brasil",
-    "1973": "**1973**: Primeiro Choque do Petróleo atinge o Brasil, que importava ≈ 80% do consumo",
-    "1974": "**1974**: Descoberta de Garoupa abre a província offshore da Bacia de Campos",
-    "1975": "**1975**: Lançamento do Programa Proálcool e autorização dos contratos de risco",
-    "1976": "**1976**: Braspetro descobre o campo gigante de Majnoon no Iraque",
-    "1979": "**1979**: Segundo Choque do Petróleo e expansão do Proálcool com carros 100% a etanol",
-    "1984": "**1984**: Descoberta de Albacora inaugura a exploração em águas profundas em Campos",
-    "1985": "**1985**: Descoberta do megacampo de Marlim na Bacia de Campos",
-    "1986": "**1986**: Descoberta de Urucu no Amazonas e criação do PROCAP; queda global do preço do óleo",
-    "1995": "**1995**: Emenda Constitucional nº 9 encerra a exclusividade do monopólio da Petrobras",
-    "1997": "**1997**: Lei do Petróleo institui o regime de concessão e cria a ANP e o CNPE",
-    "1999": "**1999**: Inauguração do GASBOL ligando a Bolívia ao Sudeste e Sul do Brasil",
-    "2001": "**2001**: Explosões e naufrágio da plataforma P-36 em Roncador",
-    "2006": "**2006**: P-50 em Albacora Leste alcança autossuficiência em óleo bruto; Bolívia nacionaliza gás",
-    "2007": "**2007**: Anúncio da descoberta de Tupi (Lula) confirma megajazidas do Pré-Sal em Santos",
-    "2010": "**2010**: Capitalização de US$ 70 bilhões (Cessão Onerosa) e aprovação da Lei de Partilha",
-    "2014": "**2014**: Deflagração da Operação Lava Jato e colapso internacional dos preços do petróleo",
-    "2016": "**2016**: Abertura da operação do Pré-Sal (Lei 13.365), adoção do PPI e 1ª carga de GNL dos EUA",
-    "2019": "**2019**: Leilão do excedente da Cessão Onerosa e venda da transportadora TAG",
-    "2021": "**2021**: Nova Lei do Gás e venda da primeira grande refinaria estatal (RLAM/Mataripe)",
-    "2023": "**2023**: Rússia torna-se principal fornecedora de diesel; fim do PPI puro e leilão de Pelotas",
-    "2025": "**2025**: Búzios atinge 1.000 kbpd; entrada da P-78 e recorde histórico de exportações",
-    "2026": "**2026**: Entrada da P-79 em Búzios e descoberta do poço Morpho na Foz do Amazonas"
+    "1960": "**1960**: Relatório Link recomenda foco no mar; fundação da OPEP em Bagdá",
+    "1963": "**1963**: Descoberta de Carmópolis (SE), maior campo terrestre brasileiro",
+    "1968": "**1968**: Descoberta de Guaricema (SE), primeiro campo de petróleo no mar do Brasil",
+    "1973": "**1973**: Primeiro choque do petróleo atinge o Brasil, dependente em ≈ 80% de importações",
+    "1974": "**1974**: Descoberta de Garoupa inaugura a província offshore da Bacia de Campos",
+    "1975": "**1975**: Criação do Proálcool e abertura dos contratos de risco com estrangeiras",
+    "1976": "**1976**: Braspetro descobre o supergigante de Majnoon no sul do Iraque",
+    "1979": "**1979**: Segundo choque do petróleo e expansão do carro 100% movido a etanol",
+    "1984": "**1984**: Descoberta de Albacora abre a fronteira das águas profundas em Campos",
+    "1985": "**1985**: Descoberta do supergigante de Marlim na Bacia de Campos",
+    "1986": "**1986**: Descoberta de Urucu na Amazônia, lançamento do PROCAP e contrachoque de preços",
+    "1995": "**1995**: Emenda Constitucional nº 9 flexibiliza o monopólio estatal da Petrobras",
+    "1997": "**1997**: Lei do Petróleo cria a ANP e o CNPE e institui os leilões de concessão",
+    "1999": "**1999**: Inauguração do gasoduto GASBOL entre a Bolívia e o Sudeste e Sul do Brasil",
+    "2001": "**2001**: Explosões e naufrágio da plataforma P-36 no campo de Roncador",
+    "2006": "**2006**: P-50 alcança autossuficiência volumétrica em óleo bruto; Bolívia nacionaliza gás",
+    "2007": "**2007**: Anúncio de Tupi (Lula) confirma megajazidas do Pré-Sal na Bacia de Santos",
+    "2010": "**2010**: Descoberta de Búzios, Cessão Onerosa (US$ 70 bi) e aprovação da Lei de Partilha",
+    "2014": "**2014**: Operação Lava Jato e queda abrupta das cotações internacionais do petróleo",
+    "2016": "**2016**: Fim da operação obrigatória da Petrobras na partilha, adoção do PPI e 1º GNL dos EUA",
+    "2019": "**2019**: Megaleilão do excedente de Búzios e venda da transportadora de gás TAG",
+    "2021": "**2021**: Nova Lei do Gás e privatização da refinaria RLAM/Mataripe na Bahia",
+    "2023": "**2023**: Salto do diesel russo no Brasil, fim do PPI estrito e leilão da Bacia de Pelotas",
+    "2025": "**2025**: Búzios supera Tupi e passa de 1 milhão bpd; início de Bacalhau e recorde exportador",
+    "2026": "**2026**: Búzios supera 1,1 milhão bpd com P-79 e poço Morpho confirma óleo na Foz do Amazonas"
   },
   "EVTAG": {
     "1858": "P.B",
@@ -327,249 +327,249 @@
     {
       "k": "cnp",
       "n": "Conselho Nacional do Petróleo (CNP)",
-      "sc": "Órgão regulador e executor da política petrolífera estatal antes da Petrobras.",
+      "sc": "Órgão estatal que conduziu a pesquisa e o refino antes da Petrobras.",
       "tp": "órgão estatal brasileiro",
-      "pz": "monopólio da pesquisa e refino (1938–1953); regulador até 1990",
+      "pz": "pesquisa e refino estatais (1938–1953); órgão normativo até 1990",
       "re": "CNP|Conselho Nacional do Petróleo|DNPM",
       "s": "1938–1990",
       "t": [
-        "Criado pelo Decreto-Lei nº 395, de 29 de abril de 1938, no governo Getúlio Vargas, para centralizar a política de abastecimento, nacionalizar o refino e conduzir as perfurações no Brasil.",
-        "Sob sua tutela foram descobertos Lobato (1939), Candeias (1941) e Dom João (1947) e iniciada a Refinaria de Mataripe (BA). Com a criação da Petrobras em 1953, transferiu ativos operacionais à estatal e permaneceu como órgão normativo até ser extinto em 1990."
+        "Criado pelo Decreto-Lei nº 395, de 29 de abril de 1938, no governo Getúlio Vargas, para regular o abastecimento, nacionalizar o refino e executar sondagens estatais.",
+        "Descobriu Lobato (1939), Candeias (1941), Dom João (1947) e Água Grande (1951) e ergueu a Refinaria de Mataripe (BA). Em 1953 transferiu os ativos operacionais à Petrobras, permanecendo na regulação tarifária até ser extinto em 1990."
       ]
     },
     {
       "k": "petrobras",
       "n": "Petrobras",
-      "sc": "Maior empresa de energia do Brasil; economia mista sob controle da União.",
-      "tp": "estatal (sociedade de economia mista)",
-      "pz": "≈ 65% da produção operada e ≈ 80% do refino no Brasil",
+      "sc": "Maior empresa de energia do Brasil e líder mundial em produção em águas profundas.",
+      "tp": "sociedade de economia mista (controle da União)",
+      "pz": "≈ 65% da produção própria (mais de 85% da operada) e ≈ 80% do refino",
       "re": "Petrobras|PETROBRAS|Braspetro",
       "s": "Criada em 1953 (Lei nº 2.004)",
       "t": [
-        "Fundada pela Lei nº 2.004/1953 sob o lema 'O Petróleo é Nosso', exerceu o monopólio estatal da exploração, produção e refino até a Emenda Constitucional nº 9/1995.",
-        "Liderou a descoberta de Carmópolis (1963), o salto offshore de Guaricema (1968) e Bacia de Campos (1974), a conquista das águas profundas com Albacora, Marlim e Roncador (PROCAP) e a revelação do Pré-Sal em Tupi (2007) e Búzios (2010).",
-        "Após a Lava Jato e a crise de 2014–2016, desinvestiu em gasodutos (NTS, TAG), refinarias (RLAM, REMAN) e campos maduros para concentrar capital no Pré-Sal de Santos e na nova fronteira da Margem Equatorial."
+        "Fundada pela Lei nº 2.004/1953, exerceu por mais de quatro décadas o monopólio da exploração, produção, refino e transporte marítimo, construindo o parque nacional de refinarias e a fronteira marítima de Sergipe (1968) à Bacia de Campos (1974).",
+        "Desenvolveu engenharia submarina própria para águas profundas e ultraprofundas (Albacora, Marlim e Roncador) e revelou o Pré-Sal em Tupi (2006–2007) e Búzios (2010), hoje seu maior ativo produtivo (acima de 1 milhão bpd desde 2025).",
+        "Após a crise de 2014–2016, vendeu transportadoras de gás (NTS, TAG), refinarias (RLAM, REMAN) e campos maduros para concentrar investimentos no Pré-Sal de Santos, na Rota 3 / Complexo Boaventura e na Margem Equatorial (poço Morpho)."
       ]
     },
     {
       "k": "shell",
       "n": "Shell",
-      "sc": "Major anglo-holandesa; maior produtora privada no Pré-Sal brasileiro.",
+      "sc": "Major europeia; segunda maior produtora de petróleo e gás do Brasil.",
       "tp": "privada (Reino Unido)",
-      "pz": "≈ 10–12% da produção nacional (participação)",
-      "re": "Shell|BG Group|BG Brasil",
-      "s": "No Brasil desde 1913; E&P pós-1997",
+      "pz": "≈ 11%–12% da produção nacional (sócia em Tupi, Mero, Sapinhoá e Atapu)",
+      "re": "Shell|BG Group|BG Brasil|Pecten",
+      "s": "No Brasil desde 1913; E&P pós-1997 (e Merluza nos anos 1970)",
       "t": [
-        "Presente na distribuição de combustíveis desde 1913 (como Anglo-Mexican), retornou ao upstream nos contratos de risco (1976) e após a abertura de 1997, operando o Parque das Conchas (BC-10) em Campos.",
-        "Ao adquirir o BG Group em 2016, assumiu participações estratégicas em Tupi, Sapinhoá e Berbigão/Sururu, além de integrar o consórcio de Mero (20%) e blocos na Bacia de Pelotas."
+        "Presente na distribuição brasileira desde 1913, descobriu o campo de gás de Merluza via subsidiária Pecten nos contratos de risco (1979) e operou o Parque das Conchas (BC-10) após a Lei do Petróleo.",
+        "Com a compra global do BG Group em 2016, herdou fatias nos maiores campos do Pré-Sal de Santos — Tupi (23%), Sapinhoá (30%) e Berbigão/Sururu —, além de deter 19,3% de Mero, 16,7% de Atapu e blocos exploratórios em Pelotas."
       ]
     },
     {
       "k": "equinor",
       "n": "Equinor",
-      "sc": "Estatal norueguesa de energia; principal operadora estrangeira de projetos offshore no Brasil.",
+      "sc": "Estatal norueguesa; primeira estrangeira a operar um megacampo em produção no Pré-Sal.",
       "tp": "estatal norueguesa (listada em bolsa)",
-      "pz": "operadora de Peregrino, Bacalhau e Raia (BM-C-33)",
+      "pz": "operadora de Bacalhau e Raia (BM-C-33); sócia de Roncador (25%)",
       "re": "Equinor|Statoil",
       "s": "Noruega; no Brasil desde 2001",
       "t": [
-        "Assumiu a operação do campo pesado de Peregrino (Bacia de Campos) em 2011 e adquiriu 25% de Roncador em parceria tecnológica com a Petrobras.",
-        "Lidera o desenvolvimento do campo gigante de Bacalhau (Pré-Sal de Santos) e do projeto de gás e condensado Raia (BM-C-33) em Campos, consolidando o Brasil como sua principal área de crescimento fora da Noruega."
+        "Operou o campo de óleo pesado de Peregrino (Bacia de Campos) entre 2011 e 2025 — quando concluiu sua venda à PRIO — e firmou aliança estratégica com a Petrobras em Roncador (25%) para recuperação avançada de óleo.",
+        "Em outubro de 2025 iniciou a produção comercial de Bacalhau (220 kbpd de capacidade, Pré-Sal de Santos) e lidera o projeto de gás não associado Raia (BM-C-33, até 16 Mm³/d), tendo o Brasil como seu principal polo fora da Noruega."
       ]
     },
     {
       "k": "total",
       "n": "TotalEnergies",
-      "sc": "Major francesa com forte presença no Pré-Sal de Santos.",
+      "sc": "Major francesa com participações nos gigantes do Pré-Sal de Santos.",
       "tp": "privada (França)",
-      "pz": "sócia em Mero, Lapa, Atapu e Sépia",
+      "pz": "sócia em Mero, Atapu, Sépia e operadora de Lapa",
       "re": "TotalEnergies|Total",
       "s": "França; no Brasil desde os anos 1970",
       "t": [
-        "Integrou o consórcio pioneiro de Libra/Mero (20%) no primeiro leilão de partilha (2013) e assumiu a operação de Lapa (2018) em parceria estratégica com a Petrobras.",
-        "Ampliou sua carteira no Pré-Sal nos leilões dos excedentes da Cessão Onerosa em Atapu e Sépia (2021) e atua na geração renovável e comercialização de gás."
+        "Entrou no primeiro contrato de partilha do país em Mero/Libra (2013, hoje com 19,3%) e assumiu em 2018 a operação do campo de Lapa, tornando-se a primeira privada a operar um campo em produção no Pré-Sal.",
+        "Nos leilões dos excedentes da Cessão Onerosa (2021), adquiriu participações relevantes em Atapu (15%) e Sépia (16,9%)."
       ]
     },
     {
       "k": "galp",
       "n": "Galp (Petrogal Brasil)",
-      "sc": "Grupo energético português; sócio histórico dos maiores campos do Pré-Sal.",
-      "tp": "privada (Portugal; Sinopec com 30% na Petrogal Brasil)",
-      "pz": "participação relevante em Tupi, Berbigão/Sururu, Sépia e Bacalhau",
+      "sc": "Grupo energético português; sócio fundador dos blocos pioneiros do Pré-Sal.",
+      "tp": "privada (Portugal; joint venture com Sinopec 30% no Brasil)",
+      "pz": "sócia em Tupi, Berbigão/Sururu, Bacalhau, Sépia e Atapu",
       "re": "Galp|Petrogal",
-      "s": "Portugal; entrada no Brasil em 1999",
+      "s": "Portugal; E&P no Brasil desde 1999",
       "t": [
-        "Entrou cedo nos blocos exploratórios da Bacia de Santos após a Lei do Petróleo e tornou-se sócia fundadora do consórcio de Tupi/Lula (10%) e de Berbigão/Sururu.",
-        "Em 2011, a chinesa Sinopec capitalizou a Petrogal Brasil com 30%. A empresa também é sócia de Bacalhau e Sépia, respondendo por parcela expressiva do petróleo brasileiro exportado."
+        "Ingressou nas primeiras rodadas da ANP na Bacia de Santos e integrou desde a origem o bloco BM-S-11, onde foram descobertos Tupi/Lula e Berbigão/Sururu.",
+        "Capitalizada em 30% pela chinesa Sinopec (2011), a Petrogal Brasil participa também de Bacalhau (20%), Sépia e Atapu."
       ]
     },
     {
       "k": "cnooc",
       "n": "CNOOC",
-      "sc": "Estatal chinesa especializada em águas profundas; sócia de Búzios e Mero.",
+      "sc": "Estatal chinesa de petróleo offshore; sócia de Búzios e Mero.",
       "tp": "estatal chinesa",
-      "pz": "sócia em Búzios e Mero (Libra)",
+      "pz": "7,34% em Búzios e 9,65% em Mero (Libra)",
       "re": "CNOOC",
-      "s": "China; entrada no Brasil em 2013",
+      "s": "China; no Pré-Sal desde 2013",
       "t": [
-        "Ingressou no Brasil no primeiro leilão de partilha em 2013 com 10% do megacampo de Mero (Libra).",
-        "Em 2019 entrou no consórcio do excedente da Cessão Onerosa de Búzios e ampliou participação ao adquirir fatia adicional da Petrobras, além de arrematar blocos exploratórios na Bacia de Pelotas."
+        "Estreou no Brasil em 2013 com 10% no consórcio de partilha de Mero (Libra), na Bacia de Santos.",
+        "Em 2019 ingressou no excedente da Cessão Onerosa de Búzios e, em 2022, comprou fatia adicional de 5% da Petrobras, elevando sua participação unificada em Búzios a 7,34%, além de arrematar blocos em Pelotas."
       ]
     },
     {
       "k": "cnpc",
       "n": "CNPC",
-      "sc": "Maior estatal petrolífera da China; sócia de Búzios, Mero e Aram.",
+      "sc": "Maior corporação estatal de energia da China; sócia em Mero e Búzios.",
       "tp": "estatal chinesa",
-      "pz": "sócia em Búzios, Mero e blocos de partilha",
-      "re": "CNPC",
-      "s": "China; parceria no Pré-Sal desde 2013",
+      "pz": "9,65% em Mero e 3,67% em Búzios",
+      "re": "CNPC|CNODC",
+      "s": "China; no Pré-Sal desde 2013",
       "t": [
-        "Estreou no Pré-Sal brasileiro no consórcio de Mero (10%) em 2013, aprofundando os laços iniciados com os financiamentos do Banco de Desenvolvimento da China à Petrobras em 2009.",
-        "Também adquiriu participação em Búzios (excedente da Cessão Onerosa, 2019) e no bloco exploratório de Aram, garantindo escoamento estratégico de óleo pesado e médio do Pré-Sal para refinarias chinesas."
+        "Após os acordos de financiamento sino-brasileiros de 2009, entrou diretamente na produção do Pré-Sal no leilão de Mero (Libra) em 2013.",
+        "Em novembro de 2019 integrou com Petrobras e CNOOC o consórcio vencedor do excedente da Cessão Onerosa de Búzios (via subsidiária CNODC) e participa de blocos exploratórios como Aram."
       ]
     },
     {
       "k": "exxon",
       "n": "ExxonMobil",
-      "sc": "Major americana; presença histórica no downstream e sócia em Bacalhau.",
+      "sc": "Maior petroleira privada americana; sócia de 40% em Bacalhau.",
       "tp": "privada (EUA)",
-      "pz": "40% em Bacalhau e blocos exploratórios offshore",
+      "pz": "40% em Bacalhau e blocos exploratórios em Campos e Sergipe",
       "re": "ExxonMobil|Exxon|Esso",
-      "s": "EUA; no Brasil desde 1912 (Esso)",
+      "s": "EUA; distribuição desde 1912 (Esso) e retorno ao E&P em 2017",
       "t": [
-        "Atuou por quase um século na distribuição brasileira sob a marca Esso (vendida à Cosan em 2008) e participou dos contratos de risco nos anos 1970.",
-        "Após o fim da exclusividade da Petrobras em 2016, retornou com força ao upstream: detém 40% do campo de Bacalhau (Santos) e adquiriu áreas em Campos, Sergipe-Alagoas e na Margem Equatorial."
+        "Operou por quase um século a rede de postos Esso no Brasil (vendida à Cosan em 2008) e perfurou nos contratos de risco dos anos 1970.",
+        "Após a reforma da Lei de Partilha em 2016, retomou investimentos pesados no mar brasileiro, adquirindo 40% do megacampo de Bacalhau (iniciado em 2025) ao lado de Equinor e Galp."
       ]
     },
     {
       "k": "chevron",
       "n": "Chevron",
-      "sc": "Major americana; operou Frade em Campos e explora Pelotas.",
+      "sc": "Major americana; pioneira na operação privada em Campos e ativa em Pelotas.",
       "tp": "privada (EUA)",
-      "pz": "blocos exploratórios em Pelotas e Santos",
+      "pz": "blocos exploratórios na Bacia de Pelotas e Santos",
       "re": "Chevron|Texaco",
-      "s": "EUA; E&P pós-1997 (Texaco desde 1915)",
+      "s": "EUA; Texaco desde 1915 e E&P pós-1997",
       "t": [
-        "Foi a primeira estrangeira a operar um grande campo offshore pós-monopólio no Brasil ao desenvolver Frade (Bacia de Campos), em 2009.",
-        "Após incidente ambiental em 2011 e venda de Frade à PRIO (2019), redirecionou investimentos para fronteiras exploratórias, liderando blocos na Bacia de Pelotas nos leilões de 2023."
+        "Desenvolveu em 2009 o campo de Frade (Bacia de Campos), primeiro grande projeto offshore operado por estrangeira após a Lei do Petróleo.",
+        "Após vazamento em 2011 e venda de Frade (2019) e Papa-Terra, voltou à linha de frente exploratória em dezembro de 2023 ao arrematar quinze blocos na Bacia de Pelotas."
       ]
     },
     {
       "k": "prio",
       "n": "PRIO",
-      "sc": "Maior petroleira independente brasileira; especialista em campos maduros offshore.",
+      "sc": "Maior petroleira independente brasileira; líder na revitalização da Bacia de Campos.",
       "tp": "privada (Brasil)",
-      "pz": "≈ 90–100 kbpd (Polvo/Tubarão Martelo, Frade, Albacora Leste)",
+      "pz": "operadora de Peregrino, Albacora Leste, Frade e Polvo/Tubarão Martelo",
       "re": "PRIO|PetroRio",
-      "s": "Fundada em 2008 (HRT); reestruturada em 2015",
+      "s": "Fundada em 2008 (HRT); reposicionada em 2015",
       "t": [
-        "Criada originalmente como HRT e reposicionada em 2015 como PetroRio (hoje PRIO), consolidou a estratégia de adquirir campos maduros em declínio na Bacia de Campos e estender sua vida útil por redesenvolvimento e tiebacks.",
-        "Opera Polvo/Tubarão Martelo, Frade e Albacora Leste (adquirido da Petrobras em 2023), tornando-se o símbolo da revitalização de campos pós-sal."
+        "Reestruturada em 2015 a partir da antiga HRT como PetroRio (hoje PRIO), especializou-se em comprar campos pós-sal maduros, cortar custos operacionais e perfurar novos poços interligados (*tiebacks*).",
+        "Unificou o polo Polvo/Tubarão Martelo, revitalizou Frade, comprou Albacora Leste da Petrobras (2023) e adquiriu 100% de Peregrino da Sinochem e da Equinor (2024–2025)."
       ]
     },
     {
       "k": "brava",
       "n": "Brava Energia",
-      "sc": "Grande independente formada em 2024 pela fusão de 3R Petroleum e Enauta.",
+      "sc": "Independente brasileira nascida em 2024 da fusão entre 3R Petroleum e Enauta.",
       "tp": "privada (Brasil)",
-      "pz": "campos offshore e terrestres (Papa-Terra, Peroá, Potiguar, Recôncavo)",
+      "pz": "operadora em Potiguar (inclusive Guamaré), Recôncavo, Papa-Terra, Atlanta e Peroá",
       "re": "Brava|3R|Enauta|Queiroz Galvão",
       "s": "Fusão 3R Petroleum + Enauta em 2024",
       "t": [
-        "Resultou da união da Enauta (antiga Queiroz Galvão Exploração e Produção, operadora de Atlanta e sócia de Manati) com a 3R Petroleum (compradora de polos terrestres e marítimos desinvestidos pela Petrobras).",
-        "Opera Papa-Terra em Campos, Peroá/Cangoá no Espírito Santo, Atlanta em Santos e polos terrestres no Recôncavo e na Bacia Potiguar."
+        "Uniu a carteira marítima da Enauta (antiga Queiroz Galvão E&P, operadora de Atlanta em Santos e sócia de Manati) aos polos terrestres e marítimos comprados pela 3R Petroleum nos desinvestimentos da Petrobras.",
+        "Opera dezenas de campos maduros no Rio Grande do Norte (inclusive a refinaria de Clara Camarão/Guamaré), Bahia, Espírito Santo (Peroá) e Bacia de Campos (Papa-Terra)."
       ]
     },
     {
       "k": "eneva",
       "n": "Eneva",
-      "sc": "Maior operadora privada de gás natural terrestre no modelo reservoir-to-wire.",
+      "sc": "Principal operadora privada de gás natural em terra integrada a termelétricas.",
       "tp": "privada (Brasil)",
-      "pz": "Parque dos Gaviões (Parnaíba) e Azulão (Amazonas)",
-      "re": "Eneva|OGX Maranhão",
-      "s": "Reestruturada em 2016 a partir de ativos MPX/OGX",
+      "pz": "Parque dos Gaviões (MA), Azulão (AM) e Hub Sergipe (GNL)",
+      "re": "Eneva|OGX Maranhão|Parnaíba Gás",
+      "s": "Reestruturada em 2016",
       "t": [
-        "Consolidou na Bacia do Parnaíba (MA) o modelo reservoir-to-wire: produz gás não associado no Parque dos Gaviões (Gavião Real e campos satélites) para alimentar diretamente termelétricas na boca do poço.",
-        "Adquiriu da Petrobras o campo de Azulão (Bacia do Amazonas), monetizando gás isolado para gerar eletricidade a Roraima e ao sistema norte."
+        "Desenvolveu na Bacia do Parnaíba (MA) o maior complexo *reservoir-to-wire* do país, convertendo o gás de Gavião Real e campos vizinhos diretamente em energia elétrica.",
+        "No Amazonas, extrai gás em Azulão e o transporta liquefeito por carretas criogênicas até Boa Vista (RR); em Sergipe, opera o terminal privado de GNL e a termelétrica Porto de Sergipe I."
       ]
     },
     {
       "k": "repsol",
       "n": "Repsol Sinopec Brasil",
-      "sc": "Joint venture hispano-chinesa; sócia de Sapinhoá, Albacora Leste e Raia.",
-      "tp": "privada (Espanha 60% / China Sinopec 40%)",
-      "pz": "sócia em Sapinhoá e Raia (BM-C-33)",
+      "sc": "Joint venture hispano-chinesa com ativos em Santos e Campos.",
+      "tp": "privada (Repsol 60% / Sinopec 40%)",
+      "pz": "25% em Sapinhoá, 35% em Raia (BM-C-33) e 10% em Albacora Leste",
       "re": "Repsol|Repsol Sinopec",
       "s": "Espanha/China; no Brasil desde 1997",
       "t": [
-        "Entrou no Brasil logo após a Lei do Petróleo e participou de grandes descobertas em Santos (Sapinhoá) e Campos (Raia/BM-C-33, antigo Pão de Açúcar).",
-        "Em 2010 recebeu aporte de US$ 7,1 bilhões da chinesa Sinopec para formar a joint venture Repsol Sinopec Brasil."
+        "Ingressou logo após a abertura regulatória e descobriu como operadora o bloco BM-C-33 (hoje Raia) na Bacia de Campos, além de integrar o consórcio de Sapinhoá em Santos.",
+        "Em 2010 recebeu aporte de US$ 7,1 bilhões da estatal chinesa Sinopec para financiar o desenvolvimento de seus projetos no Pré-Sal."
       ]
     },
     {
       "k": "karoon",
       "n": "Karoon Energy",
-      "sc": "Independente australiana operadora na Bacia de Santos.",
+      "sc": "Independente australiana operadora do campo pós-sal de Baúna, em Santos.",
       "tp": "privada (Austrália)",
-      "pz": "operadora de Baúna/Patola (Santos)",
+      "pz": "operadora de Baúna/Patola (Bacia de Santos)",
       "re": "Karoon",
       "s": "Austrália; produção no Brasil desde 2020",
       "t": [
-        "Adquiriu o polo de Baúna (Bacia de Santos) dentro do programa de desinvestimentos da Petrobras, assumindo a operação em 2020.",
-        "Ampliou a produção pós-sal com a interligação de Patola e avalia o desenvolvimento de Neon na mesma bacia."
+        "Assumiu em novembro de 2020 a operação do campo de óleo leve de Baúna (pós-sal da Bacia de Santos), adquirido da Petrobras.",
+        "Executou campanha de revitalização e conexão do reservatório adjacente de Patola, além de deter descobertas como Neon na mesma bacia."
       ]
     },
     {
       "k": "transpetro",
       "n": "Transpetro",
-      "sc": "Maior empresa de logística de petróleo, derivados e terminais do Brasil.",
+      "sc": "Braço logístico da Petrobras em oleodutos, polidutos, terminais e navios.",
       "tp": "estatal (subsidiária integral da Petrobras)",
-      "pz": "≈ 8.500 km de oleodutos e dezenas de terminais aquaviários",
+      "pz": "≈ 8.500 km de dutos e mais de 45 terminais aquaviários e terrestres",
       "re": "Transpetro",
-      "s": "Criada em 1998",
+      "s": "Criada em 1998 (Lei nº 9.478)",
       "t": [
-        "Criada em 1998 pela Lei do Petróleo para operar a frota de navios petroleiros, terminais marítimos (como TEBAR, TEBIG e TEMADRE) e dutos de petróleo e derivados (como OSBRA, ORBEL e OSBAT).",
-        "Operou também a rede nacional de gasodutos até a criação e venda das transportadoras regionais NTS e TAG."
+        "Constituída em 1998 para gerir a frota de petroleiros, os terminais marítimos de importação e exportação (TEBAR, TEBIG, TEMADRE) e a malha de oleodutos e polidutos (OSBRA, ORBEL, OSBAT, ORBIG).",
+        "Operou também os gasodutos de transporte da Petrobras até a alienação das redes da NTS (2017) e da TAG (2019)."
       ]
     },
     {
       "k": "tag",
       "n": "TAG (Transportadora Associada de Gás)",
-      "sc": "Maior malha de gasodutos do Brasil, conectando Sudeste, Bahia e Nordeste.",
+      "sc": "Detentora da maior rede de gasodutos de transporte do país (Norte, Nordeste e GASENE).",
       "tp": "privada (Engie e fundo canadense CDPQ desde 2019)",
       "pz": "≈ 4.500 km de gasodutos (GASENE, Nordestão, GASFOR, Urucu–Manaus)",
       "re": "TAG|Transportadora Associada de Gás",
-      "s": "Vendida pela Petrobras em 2019",
+      "s": "Privatizada em 2019",
       "t": [
-        "Reúne ≈ 4.500 km de gasodutos de transporte no Norte e Nordeste, além do GASENE (Cacimbas–Catu) e da linha Urucu–Coari–Manaus.",
-        "Foi privatizada pela Petrobras em junho de 2019 por US$ 8,6 bilhões ao consórcio liderado pela francesa Engie e pelo fundo CDPQ, tornando-se peça-chave do acesso de terceiros pós-Nova Lei do Gás."
+        "Controla ≈ 4.500 km de gasodutos costeiros entre o Rio de Janeiro/Espírito Santo e o Ceará (GASCAV, GASENE, GASEB/GASALP, Nordestão, GASFOR), além do duto amazônico Urucu–Coari–Manaus.",
+        "Vendida pela Petrobras em 2019 por US$ 8,6 bilhões ao grupo Engie e ao fundo CDPQ, abriu o acesso contratual de terceiros e de terminais privados de GNL à malha."
       ]
     },
     {
       "k": "nts",
       "n": "NTS (Nova Transportadora do Sudeste)",
-      "sc": "Transportadora de gás do eixo Rio–São Paulo–Minas Gerais.",
+      "sc": "Operadora da malha de gasodutos do núcleo industrial Rio–São Paulo–Minas.",
       "tp": "privada (Brookfield e Itaúsa desde 2017)",
       "pz": "≈ 2.000 km de gasodutos (GASCAR, GASBEL, GASPAL)",
       "re": "NTS|Nova Transportadora do Sudeste",
-      "s": "Vendida pela Petrobras em 2017",
+      "s": "Privatizada em 2017",
       "t": [
-        "Controla a malha de transporte de alta pressão que atende o núcleo industrial e termelétrico de Rio de Janeiro, São Paulo e Minas Gerais.",
-        "Teve 90% vendidos pela Petrobras em 2017 para consórcio liderado pela Brookfield (com os 10% restantes alienados em 2021), iniciando a desverticalização do mercado brasileiro de gás."
+        "Opera os troncos de alta pressão que recebem o gás da Bacia de Campos, das Rotas 1, 2 e 3 do Pré-Sal e da interconexão com o GASBOL, distribuindo-o aos maiores centros consumidores do Sudeste.",
+        "Teve 90% vendidos pela Petrobras em 2017 à Brookfield e à Itaúsa (e os 10% restantes em 2021), inaugurando a abertura patrimonial do transporte de gás."
       ]
     },
     {
       "k": "tbg",
       "n": "TBG (GASBOL)",
-      "sc": "Transportadora do trecho brasileiro do Gasoduto Bolívia–Brasil.",
-      "tp": "economía mista (Petrobras 51% e sócios privados/estrangeiros)",
-      "pz": "2.593 km em território brasileiro (capacidade ≈ 30 Mm³/d)",
+      "sc": "Operadora do trecho brasileiro do Gasoduto Bolívia–Brasil.",
+      "tp": "sociedade mista (Petrobras 51% e sócios internacionais)",
+      "pz": "2.593 km em território brasileiro (capacidade de ≈ 30 Mm³/d)",
       "re": "TBG|Transportadora Brasileira Gasoduto",
       "s": "Em operação desde 1999",
       "t": [
-        "Constituída para construir e operar os 2.593 km do GASBOL entre a fronteira de Corumbá (MS) e Canoas (RS), passando por Paulínia (SP).",
-        "Com o declínio das exportações bolivianas e a Nova Lei do Gás, passou a oferecer contratos flexíveis de entrada e saída para integrar gás do Pré-Sal, GNL e futuro gás argentino."
+        "Construiu e opera os 2.593 km brasileiros do GASBOL entre Corumbá (MS), Paulínia (SP) e Canoas (RS), eixo que introduziu o gás natural em escala na indústria do Centro-Sul.",
+        "Com a retração da oferta boliviana nos anos 2020, adaptou-se a contratos multiusuário de entrada e saída, recebendo GNL do terminal TRSP (Santos) e preparando o trânsito de gás argentino."
       ]
     }
   ],
@@ -577,91 +577,91 @@
     "imp": {
       "n": "Concessões imperiais e Código de Minas (1858–1937)",
       "c": "#8d6e63",
-      "dono": "Proprietário do solo até 1934; a União a partir do Código de Minas de 1934.",
-      "risco": "O concessionário privado (nacional ou estrangeiro).",
-      "renda": "Taxas contratuais e tributos aduaneiros sobre equipamentos.",
-      "pro": "Permitiu iniciativas pioneiras em Camamu (1858) e Bofete (1892) sem ônus direto ao Tesouro.",
-      "contra": "Falta de capital, escala e conhecimento geológico manteve a produção comercial nula até 1939.",
-      "onde": "Concessões na Bahia (1858–1864), Bofete (SP, 1892–1897) e perfurações privadas dos anos 1930.",
+      "dono": "Proprietário da terra (1891–1934); a União antes de 1891 e a partir do Código de Minas de 1934.",
+      "risco": "Integralmente do particular ou concessionário.",
+      "renda": "Taxas de lavra e impostos de importação sobre equipamentos e derivados.",
+      "pro": "Viabilizou sondagens pioneiras (Camamu, Bofete, São Pedro) sem gasto direto do Tesouro.",
+      "contra": "Escala financeira e técnica insuficiente manteve a produção comercial zerada.",
+      "onde": "Camamu/Maraú (BA, 1858–1864), Bofete (SP, 1892–1897) e Riacho Doce (AL, anos 1930).",
       "ler": "Dias & Quaglino, A Questão do Petróleo no Brasil, cap. 1"
     },
     "cnp": {
-      "n": "Conselho Nacional do Petróleo — tutela estatal (1938–1953)",
+      "n": "Tutela estatal do CNP (1938–1953)",
       "c": "#f57c00",
-      "dono": "A União (subsolo inalienável).",
-      "risco": "O Estado federal, via orçamento do CNP.",
-      "renda": "Receita direta da venda de óleo e derivados refinados estatais.",
-      "pro": "Estruturou a pesquisa sistemática, descobriu Lobato (1939) e Candeias (1941) e nacionalizou o refino.",
-      "contra": "Restrições orçamentárias e falta de capacidade de investimento retardaram a escala industrial.",
-      "onde": "Lobato, Candeias, Dom João e Refinaria de Mataripe (BA).",
+      "dono": "A União (subsolo público inalienável).",
+      "risco": "O Tesouro Nacional, por meio das dotações do Conselho Nacional do Petróleo.",
+      "renda": "Receita direta dos campos estatais e da Refinaria de Mataripe.",
+      "pro": "Profissionalizou as sondagens, descobriu Lobato (1939) e Candeias (1941) e nacionalizou o refino.",
+      "contra": "Dependência de verbas públicas limitadas travava a expansão em escala nacional.",
+      "onde": "Lobato, Candeias, Dom João, Água Grande e Mataripe (Recôncavo Baiano).",
       "ler": "Dias & Quaglino, A Questão do Petróleo no Brasil, cap. 2 e 3"
     },
     "mono": {
-      "n": "Monopólio estatal — Petrobras (1953–1997)",
+      "n": "Monopólio estatal da Petrobras (1953–1997)",
       "c": "#d81b60",
-      "dono": "A União, com exercício exclusivo da Petrobras (Lei nº 2.004/1953).",
-      "risco": "A Petrobras (financiada por capital estatal, mercado de capitais e tributos setoriais).",
-      "renda": "Impostos sobre combustíveis, dividendos à União e substituição de importações.",
-      "pro": "Construiu parque de refino nacional, formou geólogos e criou tecnologia líder mundial em águas profundas (Campos).",
-      "contra": "Concentração de risco financeiro em uma única empresa e vulnerabilidade a restrições fiscais e cambiais.",
-      "onde": "Recôncavo, Sergipe-Alagoas, Potiguar, Bacia de Campos (Garoupa, Albacora, Marlim) e Solimões (Urucu).",
+      "dono": "A União, com execução exclusiva da Petrobras (Lei nº 2.004/1953).",
+      "risco": "A Petrobras, financiada por geração própria, impostos vinculados sobre combustíveis e crédito.",
+      "renda": "Tributos, dividendos à União e economia cambial pela substituição de importações.",
+      "pro": "Ergueu o parque nacional de refino e conquistou as águas profundas na Bacia de Campos.",
+      "contra": "Concentrava todo o esforço de investimento em uma única empresa sujeita a crises fiscais e controle tarifário.",
+      "onde": "Recôncavo, Sergipe-Alagoas, Potiguar, Solimões (Urucu) e Bacia de Campos (Garoupa, Albacora, Marlim, Roncador).",
       "ler": "Cohn, Petróleo e Nacionalismo; Dias & Quaglino, cap. 4 a 7"
     },
     "risco": {
-      "n": "Contratos de risco com estrangeiras (1975–1988)",
+      "n": "Contratos de risco (1975–1988)",
       "c": "#6a1b9a",
-      "dono": "A União (monopólio jurídico preservado pela Petrobras).",
-      "risco": "As petroleiras estrangeiras contratadas; só recebiam remuneração se houvesse descoberta comercial.",
-      "renda": "Óleo descoberto pertenceria à Petrobras, que reembolsaria custos e pagaria taxa de serviço.",
-      "pro": "Trouxe capital de risco e sísmica estrangeira no auge do choque de 1973 sem revogar o monopólio.",
-      "contra": "Poucas descobertas comerciais (como Merluza pela Pecten/Shell) e forte resistência política; proibidos pela Constituição de 1988.",
-      "onde": "Blocos em Santos (Merluza), foz do Amazonas e costa nordestina (1975–1988).",
+      "dono": "A União, preservado o monopólio legal da Petrobras.",
+      "risco": "As petroleiras contratadas, reembolsadas apenas em caso de descoberta comercial.",
+      "renda": "Jazida sob titularidade da Petrobras, com remuneração contratual em dinheiro ou óleo.",
+      "pro": "Atraiu sísmica e capital externo após o choque de 1973 sem alterar a Lei nº 2.004.",
+      "contra": "Baixo índice de sucesso comercial (apenas Merluza, em Santos); vedados pela Constituição de 1988.",
+      "onde": "Bacia de Santos (Merluza), Foz do Amazonas e margem nordestina.",
       "ler": "Dias & Quaglino, cap. 6; ANP, séries históricas"
     },
     "conc": {
-      "n": "Concessão — Lei do Petróleo e ANP (1997–hoje)",
+      "n": "Concessão regulada pela ANP (1997–hoje)",
       "c": "#3949ab",
-      "dono": "A União; o concessionário torna-se dono do óleo e gás extraídos na boca do poço.",
+      "dono": "Subsolo da União; o óleo e o gás extraídos passam a pertencer ao concessionário na boca do poço.",
       "risco": "Integralmente da empresa ou consórcio vencedor do leilão da ANP.",
-      "renda": "Bônus de assinatura, royalties (5%–10%), participação especial em campos de alta produtividade e tributos corporativos.",
-      "pro": "Atraiu majors e independentes, profissionalizou a regulação (ANP) e multiplicou investimentos exploratórios.",
-      "contra": "Quando surgiram megajazidas de baixíssimo risco geológico no Pré-Sal, considerou-se que o Estado capturava fatia menor da renda.",
-      "onde": "Campos pós-sal (Peregrino, Frade, Parque das Baleias), blocos iniciais de Santos (Tupi, Sapinhoá), Parnaíba e Pelotas.",
-      "ler": "Pinto Jr. et al., Economia da Energia (2007); Lei nº 9.478/1997"
+      "renda": "Bônus de assinatura, royalties (5%–10%), participação especial em grandes campos e impostos.",
+      "pro": "Multiplicou investimentos, criou regulação independente (ANP) e levou à descoberta inicial do Pré-Sal (Tupi).",
+      "contra": "Em reservatórios gigantes de baixíssimo risco geológico, captura menor parcela direta em óleo para o Estado.",
+      "onde": "Campos pós-sal, primeiros blocos de Santos (Tupi, Sapinhoá), Parnaíba, Pelotas e Foz do Amazonas.",
+      "ler": "Pinto Jr. et al., Economia da Energia; Lei nº 9.478/1997"
     },
     "partilha": {
-      "n": "Partilha de Produção e Cessão Onerosa — Pré-Sal (2010–hoje)",
+      "n": "Partilha e Cessão Onerosa no Pré-Sal (2010–hoje)",
       "c": "#00897b",
-      "dono": "A União (mantém propriedade do óleo até a entrega da parcela de excedente em óleo pela PPSA).",
-      "risco": "O consórcio contratado, que recupera o custo em óleo antes de repartir o lucro em óleo com a União.",
-      "renda": "Excedente em óleo da União (comercializado pela PPSA para o Fundo Social), royalties de 15% e bônus de assinatura.",
-      "pro": "Garantiu alta captura de renda estatal nas megajazidas de baixo risco do Polígono do Pré-Sal.",
-      "contra": "Exigência inicial de Petrobras operadora única (30% mínimos) sobrecarregou o balanço da estatal durante a crise de 2014–2016.",
-      "onde": "Mero (Libra), Búzios, Atapu, Sépia, Itapu (Cessão Onerosa) e blocos do Polígono do Pré-Sal em Santos e Campos.",
+      "dono": "A União; após descontar o custo em óleo, o excedente físico é repartido entre União (PPSA) e consórcio.",
+      "risco": "Do consórcio nos leilões de partilha (e da Petrobras nos 5 bi boe originais da Cessão Onerosa).",
+      "renda": "Parcela estatal do excedente em óleo, royalties fixos de 15%, bônus de assinatura e recursos ao Fundo Social.",
+      "pro": "Eleva a apropriação pública da renda nos reservatórios gigantes do Polígono do Pré-Sal.",
+      "contra": "A exigência inicial (2010–2016) de Petrobras operadora única com 30% mínimos pressionou o caixa da estatal.",
+      "onde": "Mero (Libra), Búzios, Atapu, Sépia, Itapu e demais blocos do Polígono do Pré-Sal.",
       "ler": "Lei nº 12.351/2010; relatórios anuais da PPSA"
     },
     "abert": {
-      "n": "Abertura do Pré-Sal, Nova Lei do Gás e desinvestimentos (2016–hoje)",
+      "n": "Partilha flexível, abertura do gás e independentes (2016–hoje)",
       "c": "#7cb342",
-      "dono": "A União (concessão fora do Polígono e partilha flexível dentro do Polígono).",
-      "risco": "Diversificado entre Petrobras, majors (Shell, Equinor, Total, Exxon, chinesas) e independentes.",
-      "renda": "Royalties, participação especial, excedente em óleo (partilha) e tributos sobre lucro e exportação.",
-      "pro": "Destravou leilões do Pré-Sal (fim da operação única obrigatória), abriu a malha de gás (NTS, TAG, Nova Lei do Gás) e revitalizou campos maduros.",
-      "contra": "Venda de refinarias (RLAM, REMAN) e exposição a preços internacionais (PPI, 2016–2023) geraram intenso debate sobre segurança do refino e preços domésticos.",
-      "onde": "Excedentes da Cessão Onerosa, Búzios, Bacalhau, Raia, campos maduros de Campos/Potiguar e Margem Equatorial.",
-      "ler": "Lei nº 13.365/2016; Lei nº 14.134/2021; ANP Anuário Estatístico"
+      "dono": "A União, combinando partilha com preferência opcional no Polígono e concessão nas demais bacias.",
+      "risco": "Repartido entre Petrobras, majors globais (Shell, Equinor, Total, Exxon, chinesas) e independentes.",
+      "renda": "Royalties, participação especial, óleo da União (PPSA) e tributos corporativos.",
+      "pro": "Destravou leilões (Búzios, Bacalhau), abriu gasodutos (NTS, TAG, Nova Lei do Gás) e revitalizou campos maduros.",
+      "contra": "Privatização parcial do refino e paridade estrita de preços (PPI, 2016–2023) acirraram debates sobre abastecimento.",
+      "onde": "Excedentes de Búzios/Sépia/Atapu, Bacalhau, Raia, campos maduros (PRIO, Brava) e Parnaíba/Amazonas (Eneva).",
+      "ler": "Lei nº 13.365/2016; Lei nº 14.134/2021; ANP, Anuário Estatístico"
     }
   },
   "REGL": [
     [1858, 1933, "imp", "Concessões imperiais e republicanas sobre solo e subsolo (1858–1933)"],
     [1934, 1937, "imp", "Código de Minas (1934): subsolo passa ao domínio da União"],
-    [1938, 1952, "cnp", "Conselho Nacional do Petróleo (1938): nacionalização do refino e tutela estatal"],
+    [1938, 1952, "cnp", "Conselho Nacional do Petróleo (1938): refino nacionalizado e pesquisa estatal"],
     [1953, 1974, "mono", "Lei nº 2.004 (1953): monopólio estatal exercido pela Petrobras"],
-    [1975, 1988, "risco", "Monopólio da Petrobras com contratos de risco para estrangeiras (1975–1988)"],
-    [1989, 1996, "mono", "Constituição de 1988 veda novos contratos de risco; monopólio até EC nº 9/1995"],
-    [1997, 2009, "conc", "Lei do Petróleo (1997): criação da ANP e rodadas de concessão"],
+    [1975, 1988, "risco", "Monopólio mantido com contratos de risco para estrangeiras (1975–1988)"],
+    [1989, 1996, "mono", "Constituição de 1988 encerra novos contratos de risco; reforma pela EC nº 9/1995"],
+    [1997, 2009, "conc", "Lei do Petróleo (1997): criação da ANP e leilões de concessão"],
     [2010, 2015, "partilha", "Cessão Onerosa e Lei de Partilha (2010): Petrobras operadora única no Pré-Sal"],
-    [2016, 2026, "abert", "Lei nº 13.365 (2016) abre o Pré-Sal; Nova Lei do Gás (2021) e desinvestimentos"]
+    [2016, 2026, "abert", "Lei nº 13.365 (2016) flexibiliza partilha; Nova Lei do Gás (2021) e desinvestimentos"]
   ],
   "REL": [
     [
@@ -670,198 +670,200 @@
       1955,
       2026,
       "Tecnologia offshore, comércio de óleo e suprimento de GNL",
-      "**1955–2026**: parceria técnica e comercial contínua. Em 1955 a Petrobras recruta Walter Link (ex-Standard Oil of New Jersey) e forma geólogos com a Universidade Stanford; nos anos 1990–2020 os EUA compram óleo de Campos/Santos e, em fevereiro de 2016, enviam à Baía de Guanabara sua primeira carga histórica de GNL de shale."
+      "**1955–2026**: da Missão Walter Link (1955) à presença de ExxonMobil (Bacalhau) e Chevron (Pelotas), os EUA seguem entre os maiores compradores do petróleo brasileiro e principais fornecedores de derivados leves e de GNL para termelétricas (desde 2016)."
     ],
     [
       ["Iraque"],
       "a",
       1973,
       1979,
-      "Principal fornecedor e descoberta de Majnoon pela Braspetro",
-      "**1973–1979**: no auge da dependência de importações, o Iraque torna-se o maior fornecedor individual de petróleo ao Brasil em acordos de troca por manufaturados e serviços. Em 1976, a Braspetro descobre o megacampo de Majnoon no sul iraquiano."
+      "Maior fornecedor de óleo e descoberta de Majnoon",
+      "**1973–1979**: no auge da dependência externa, o Iraque torna-se o principal fornecedor de petróleo ao Brasil em trocas comerciais por bens e obras, enquanto a Braspetro descobre o supergigante de Majnoon (1976)."
     ],
     [
       ["Iraque"],
       "e",
       1980,
       1988,
-      "Guerra Irã-Iraque e interrupção de contratos",
-      "**1980–1988**: às vésperas da guerra, a Braspetro é forçada a renegociar Majnoon (1979) para contrato de serviços; o conflito entre Iraque e Irã interrompe entregas, agravando a crise cambial brasileira e acelerando a corrida pela Bacia de Campos e pelo Proálcool."
+      "Guerra Irã-Iraque e corte no fornecimento",
+      "**1980–1988**: após a renegociação de Majnoon (1979), a guerra no Golfo Pérsico interrompe embarques iraquianos ao Brasil, agravando a restrição cambial e acelerando a Bacia de Campos e o Proálcool."
     ],
     [
       ["Arábia Saudita"],
       "e",
       1973,
       1985,
-      "Embargo da OPEP e choque de importação",
-      "**1973–1985**: o embargo árabe de 1973 e a quadruplicação do barril atingem diretamente o Brasil, que importava ≈ 80% do petróleo consumido, disparando o déficit comercial e a dívida externa até a expansão de Campos e a queda de preços de 1986."
+      "Choque de preços da OPEP e peso na fatura externa",
+      "**1973–1985**: a quadruplicação do barril após o embargo árabe de 1973 atinge em cheio o Brasil (que importava ≈ 80% do consumo), multiplicando o déficit externo até a maturação de Campos e o contrachoque de 1986."
     ],
     [
       ["Irã"],
       "e",
       1979,
       1981,
-      "Revolução Iraniana e Segundo Choque do Petróleo",
-      "**1979–1981**: a queda do Xá e a paralisação das exportações iranianas dobram o preço do barril, forçando o Brasil a lançar a Fase II do Proálcool (carros 100% a etanol) e acelerar investimentos na Bacia de Campos."
+      "Revolução Iraniana e segundo choque do petróleo",
+      "**1979–1981**: a queda das exportações iranianas dobra novamente o preço internacional do barril e leva o Brasil a lançar a Fase II do Proálcool, com carros 100% a etanol hidratado."
     ],
     [
       ["Arábia Saudita"],
       "a",
       2016,
       2026,
-      "Diálogo de produtores e Carta de Cooperação da OPEP+",
-      "**2016–2026**: consolidado como grande exportador líquido, o Brasil intensifica o diálogo energético com Riad e, em novembro de 2023, é convidado à Carta de Cooperação da OPEP+ como fórum técnico, sem assumir cotas de corte de produção."
+      "Fornecimento a Mataripe e diálogo na OPEP+",
+      "**2016–2026**: o Brasil mantém importação seletiva de óleo árabe para lubrificantes e para a refinaria de Mataripe e, em novembro de 2023, ingressa na Carta de Cooperação da OPEP+ como fórum técnico, sem cotas de produção."
     ],
     [
       ["Bolívia"],
       "a",
       1999,
       2005,
-      "GASBOL e investimentos brasileiros nos campos andinos",
-      "**1999–2005**: a entrada em operação do GASBOL em 1999 integra o gás boliviano à matriz industrial e termelétrica do Sudeste e Sul do Brasil, com a Petrobras liderando reservas (San Alberto, San Antonio) e refino na Bolívia."
+      "Integração energética pelo gasoduto GASBOL",
+      "**1999–2005**: o GASBOL conecta Santa Cruz de la Sierra a São Paulo e ao Sul do Brasil, com fortes investimentos da Petrobras nos campos gigantes bolivianos de San Alberto e San Antonio."
     ],
     [
       ["Bolívia"],
       "e",
       2006,
       2007,
-      "Nacionalização dos hidrocarbonetos e crise das refinarias",
-      "**2006–2007**: em 1º de maio de 2006, o presidente Evo Morales nacionaliza os hidrocarbonetos e ocupa instalações da Petrobras, forçando a venda de refinarias bolivianas e a renegociação de tarifas de gás, o que leva o Brasil a construir terminais de GNL."
+      "Nacionalização do gás e ocupação de refinarias",
+      "**2006–2007**: o decreto de 1º de maio de 2006 de Evo Morales nacionaliza os hidrocarbonetos, impõe venda de refinarias da Petrobras e eleva preços no GASBOL, levando o Brasil a construir terminais de GNL."
     ],
     [
       ["Bolívia"],
       "a",
       2008,
       2026,
-      "Suprimento declinante e contratos flexíveis do GASBOL",
-      "**2008–2026**: embora o GASBOL permaneça ativo, o declínio das reservas bolivianas reduz gradualmente os volumes entregues de ≈ 30 Mm³/d para abaixo de 15 Mm³/d nos anos 2020, abrindo o duto à reversão e a novas origens de gás."
+      "Declínio produtivo boliviano e trânsito regional",
+      "**2008–2026**: com a queda natural dos campos bolivianos nos anos 2020 (entregas caindo de ≈ 30 Mm³/d para cerca de 13 Mm³/d), o GASBOL passa a operar com contratos flexíveis e negociações de trânsito para o gás argentino."
     ],
     [
       ["China"],
       "a",
       2009,
       2026,
-      "Financiamento do Pré-Sal, sócias estatais e maior compradora",
-      "**2009–2026**: empréstimos chineses de US$ 10 bilhões (2009) em troca de petróleo financiam o início do Pré-Sal; Sinopec, CNOOC e CNPC tornam-se sócias em Mero, Búzios, Tupi e Sapinhoá, e a China passa a absorver ≈ metade de todo o petróleo bruto exportado pelo Brasil."
+      "Financiamento, sócias em Búzios/Mero e maior cliente",
+      "**2009–2026**: financiamentos chineses abriram o ciclo do Pré-Sal (2009); CNOOC, CNPC e Sinopec tornaram-se sócias em Búzios, Mero, Tupi e Sapinhoá, e a China consolidou-se como destino de cerca de metade do petróleo exportado pelo Brasil."
     ],
     [
       ["Noruega"],
       "a",
       2008,
       2026,
-      "Equinor e parceria em águas profundas e gás",
-      "**2008–2026**: a estatal norueguesa Equinor consolida-se como a principal operadora estrangeira no Brasil, operando Peregrino, liderando Bacalhau e o projeto de gás Raia (BM-C-33), além de deter 25% de Roncador."
+      "Equinor lidera Bacalhau e projeto de gás Raia",
+      "**2008–2026**: após operar Peregrino (2011–2025) e tornar-se sócia de Roncador (25%), a estatal norueguesa Equinor colocou em produção em 2025 o campo de Bacalhau — primeiro Pré-Sal operado por estrangeira — e desenvolve Raia (BM-C-33)."
     ],
     [
       ["Portugal"],
       "a",
       2007,
       2026,
-      "Galp no Pré-Sal e destino europeu do óleo brasileiro",
-      "**2007–2026**: a portuguesa Galp (Petrogal Brasil) integra desde o início os grandes consórcios de Santos — Tupi, Berbigão/Sururu, Sépia e Bacalhau — e Portugal figura entre os principais destinos europeus do óleo exportado pelo Brasil."
+      "Galp no Pré-Sal e destino europeu",
+      "**2007–2026**: a portuguesa Galp (Petrogal Brasil) integra os consórcios pioneiros de Santos — Tupi, Berbigão/Sururu, Bacalhau, Sépia e Atapu — e a refinaria de Sines figura entre os compradores regulares na Europa."
     ],
     [
       ["Rússia"],
       "a",
       2023,
       2026,
-      "Importação recorde de óleo diesel após sanções ocidentais",
-      "**2023–2026**: após o embargo da União Europeia e o teto de preço do G7 ao diesel russo em 2023, o Brasil amplia fortemente as compras de diesel russo com desconto, que passa a responder por ≈ 60%–65% das importações nacionais do combustível."
+      "Principal fornecedora externa de óleo diesel",
+      "**2023–2026**: redirecionado após o embargo da União Europeia, o óleo diesel russo com desconto passou a responder por cerca de 60% das importações brasileiras do derivado, abastecendo o agronegócio e o transporte rodoviário."
     ],
     [
       ["Argentina"],
       "a",
       2022,
       2026,
-      "Integração do gás de Vaca Muerta",
-      "**2022–2026**: Brasil e Argentina negociam rotas de escoamento para o gás não convencional de Vaca Muerta até o mercado industrial brasileiro via Bolívia (GASBOL), Uruguai ou Uruguaiana, buscando substituir a queda do gás boliviano."
+      "Articulação para importar gás de Vaca Muerta",
+      "**2022–2026**: Brasil, Argentina e Bolívia avançam em acordos e testes operacionais para escoar o gás de xisto de Vaca Muerta até o mercado industrial brasileiro aproveitando a capacidade ociosa do GASBOL."
     ],
     [
       ["Guiana"],
       "a",
       2020,
       2026,
-      "Espelho geológico na fronteira atlântica equatorial",
-      "**2020–2026**: as megadescobertas offshore no bloco Stabroek da Guiana transformam o norte da América do Sul em polo global e aceleram o interesse exploratório brasileiro na Bacia da Foz do Amazonas."
+      "Referência geológica para a Margem Equatorial",
+      "**2020–2026**: o salto produtivo das megadescobertas do bloco Stabroek na Guiana comprovou o sistema petrolífero cretáceo do Atlântico Equatorial, impulsionando a campanha brasileira na Foz do Amazonas."
     ],
     [
       ["Suriname"],
       "a",
       2020,
       2026,
-      "Corredor exploratório das Guianas até a Foz do Amazonas",
-      "**2020–2026**: as descobertas offshore no Bloco 58 do Suriname confirmam a continuidade do sistema petrolífero atlântico que fundamenta a campanha exploratória e o poço Morpho na Foz do Amazonas (2026)."
+      "Continuidade da província atlântica equatorial",
+      "**2020–2026**: os achados de óleo leve em águas profundas do Suriname reforçam o corredor geológico vizinho ao bloco FZA-M-59 (poço Morpho, 2026), na costa do Amapá."
     ],
     [
       ["Catar"],
       "a",
       2009,
       2026,
-      "Suprimento estratégico de GNL nos picos termelétricos",
-      "**2009–2026**: o Catar atua como fornecedor relevante de cargas spot e contratuais de GNL para os terminais brasileiros de Pecém e Baía de Guanabara durante períodos de estiagem hidrelétrica."
+      "Suprimento de GNL e participação em Sépia",
+      "**2009–2026**: além de fornecer cargas de GNL em períodos de estiagem hidrelétrica, o Catar ingressou no Pré-Sal brasileiro via QatarEnergy no consórcio de Sépia (2021)."
     ],
     [
       ["Trinidad e Tobago"],
       "a",
       2009,
       2026,
-      "Fornecedor atlântico de GNL para o litoral brasileiro",
-      "**2009–2026**: pela proximidade geográfica no Atlântico, Trinidad e Tobago destaca-se entre os primeiros exportadores regulares de GNL para os terminais brasileiros de regaseificação."
+      "Fornecedor atlântico de cargas de GNL",
+      "**2009–2026**: favorecido pela curta distância marítima até o Nordeste e o Sudeste, Trinidad e Tobago atuou desde 2009 como supridor recorrente dos regaseificadores brasileiros."
     ]
   ],
   "GLOSS": [
-    ["proalcool", "Proálcool", "Proálcool", "Programa Nacional do Álcool, criado pelo Decreto nº 76.593 (novembro de 1975) em resposta ao primeiro choque do petróleo. Subsidiou usinas de cana-de-açúcar e, a partir de 1979, a fabricação de carros movidos 100% a etanol hidratado, reduzindo a dependência de gasolina importada."],
-    ["presal", "Pré-Sal", "Pré-Sal|pré-sal", "Província petrolífera localizada abaixo de uma espessa camada de sal (até ≈ 2.000 m) e sob ≈ 2.000 m de lâmina d'água nas bacias de Santos e Campos. Descoberta em Tupi (2006–2007), abriga reservatórios carbonáticos gigantes de alta produtividade."],
-    ["possal", "Pós-Sal", "Pós-Sal|pós-sal", "Reservatórios situados acima da camada de sal nas bacias costeiras brasileiras (como Marlim, Albacora, Roncador e Peregrino em Campos), responsáveis pelo crescimento da produção nacional entre 1977 e meados dos anos 2010."],
-    ["cessao", "Cessão Onerosa", "Cessão Onerosa", "Contrato firmado em 2010 pelo qual a União cedeu diretamente à Petrobras o direito de produzir até 5 bilhões de barris equivalentes no Pré-Sal de Santos (Búzios, Atapu, Sépia, Itapu) por US$ 42,5 bilhões durante a capitalização de US$ 70 bilhões."],
-    ["partilha", "Partilha de Produção", "Partilha de Produção|regime de partilha|partilha", "Regime contratual instituído pela Lei nº 12.351/2010 para o Polígono do Pré-Sal. A União mantém a propriedade das reservas; o consórcio assume o risco, recupera o custo em óleo e divide o excedente em óleo com o Estado."],
-    ["concessao", "Concessão", "concess(?:ão|ões)|regime de concessão", "Regime estabelecido pela Lei do Petróleo de 1997: o vencedor do leilão da ANP assume todo o risco exploratório, torna-se proprietário do óleo e gás extraídos na boca do poço e paga bônus, royalties e participação especial."],
-    ["risco", "Contrato de risco", "contratos? de risco", "Modelo adotado entre 1975 e 1988 em que empresas estrangeiras investiam na exploração por conta própria e só eram ressarcidas e remuneradas em serviço caso descobrissem jazidas comerciais pertencentes à Petrobras."],
-    ["anp", "ANP", "ANP", "Agência Nacional do Petróleo, Gás Natural e Biocombustíveis, criada pela Lei nº 9.478/1997 para regular o setor após o fim do monopólio estatal, organizar leilões de blocos e fiscalizar a produção e o abastecimento."],
-    ["cnpe", "CNPE", "CNPE", "Conselho Nacional de Política Energética, órgão interministerial criado em 1997 para propor diretrizes energéticas ao presidente da República e autorizar rodadas de licitação de petróleo e gás."],
-    ["ppsa", "PPSA", "PPSA", "Pré-Sal Petróleo S.A., empresa pública criada em 2013 para representar a União nos contratos de partilha de produção e comercializar a parcela estatal do excedente em óleo."],
-    ["cnp", "CNP", "CNP|Conselho Nacional do Petróleo", "Conselho Nacional do Petróleo, criado por Getúlio Vargas em abril de 1938 para tutelar o subsolo, nacionalizar o refino e executar as pesquisas antes da fundação da Petrobras (1953)."],
-    ["petroenosso", "O Petróleo é Nosso", "O Petróleo é Nosso", "Campanha cívica e nacionalista (1947–1953) que mobilizou militares, estudantes e imprensa pela criação de uma empresa estatal monopolista, culminando na Lei nº 2.004/1953 que fundou a Petrobras."],
-    ["link", "Relatório Link", "Relatório Link", "Diagnóstico apresentado em 1960 pelo geólogo americano Walter Link (chefe de exploração da Petrobras desde 1955), que considerou pouco promissoras as bacias terrestres interiores e recomendou investir na plataforma continental e no exterior."],
-    ["fpso", "FPSO", "FPSOs?", "Floating Production, Storage and Offloading: navio-plataforma flutuante que produz, processa, armazena petróleo e transfere a carga para navios aliviadores, dispensando oleodutos em águas ultraprofundas."],
-    ["lamina", "Lâmina d'água", "lâminas? d'água", "Profundidade do mar entre a superfície e o leito oceânico. No Brasil, classificam-se águas profundas (300–1.500 m) e ultraprofundas (acima de 1.500 m, como Roncador, Tupi, Búzios e Morpho)."],
-    ["gasbol", "GASBOL", "GASBOL", "Gasoduto Bolívia–Brasil (≈ 3.150 km no total, sendo 2.593 km operados pela TBG no Brasil), inaugurado em 1999 para transportar gás natural de Santa Cruz de la Sierra ao Sudeste e Sul do Brasil."],
-    ["meq", "Margem Equatorial", "Margem Equatorial", "Faixa marítima do norte-nordeste brasileiro (da Foz do Amazonas à Bacia Potiguar) com potencial geológico análogo às megadescobertas da Guiana e do Suriname."],
-    ["ppi", "PPI (Preço de Paridade de Importação)", "PPI|Preço de Paridade de Importação", "Política de preços adotada pela Petrobras entre outubro de 2016 e maio de 2023 que alinhava o valor interno de gasolina e diesel às cotações internacionais (Brent/derivados), dólar e custos de frete portuário."],
-    ["gnl", "GNL", "GNL", "Gás natural liquefeito: gás resfriado a −162 °C para redução de volume e transporte marítimo em navios metaneiros, permitindo importação flexível sem gasodutos internacionais."],
-    ["regaseif", "Regaseificação", "regaseificaç(?:ão|dor)|regaseificadores", "Processo de aquecimento do GNL líquido de volta ao estado gasoso para injeção na malha de gasodutos ou alimentação direta de termelétricas."],
-    ["fsru", "FSRU", "FSRUs?", "Floating Storage and Regasification Unit: navio atracado que armazena e regaseifica GNL diretamente no porto, modelo usado no Brasil desde Pecém e Baía de Guanabara (2009)."],
-    ["upgn", "UPGN", "UPGNs?", "Unidade de Processamento de Gás Natural: planta industrial (como Cabiúnas, Caraguatatuba e Complexo Boaventura) que separa metano seco, GLP e condensados do gás bruto vindo dos campos."],
-    ["procap", "PROCAP", "PROCAP", "Programa de Capacitação Tecnológica em Sistemas de Exploração para Águas Profundas, lançado pela Petrobras em 1986 para desenvolver engenharia submarina própria após as descobertas de Albacora e Marlim."],
-    ["rtw", "Reservoir-to-wire", "reservoir-to-wire", "Modelo integrado no qual o gás natural produzido em terra (como no Parque dos Gaviões, no Maranhão, e em Azulão, no Amazonas) abastece diretamente usinas termelétricas próximas sem depender de gasodutos de longa distância."],
-    ["maduros", "Campos maduros", "campos? maduros?", "Jazidas em fase avançada de declínio produtivo, nas quais operadoras independentes (como PRIO e Brava) aplicam técnicas de revitalização e redução de custos para estender a vida útil."],
-    ["associado", "Gás associado", "gás associado", "Gás natural dissolvido no petróleo ou presente em capa sobre o reservatório de óleo, extraído simultaneamente à produção petrolífera (caso predominante em Campos e no Pré-Sal de Santos)."],
-    ["naoassoc", "Gás não associado", "gás não associado", "Jazida composta essencialmente de gás natural livre, com pouca ou nenhuma fração de petróleo bruto, como Merluza, Manati, Mexilhão, Parque dos Gaviões e Raia."],
-    ["reinjecao", "Reinjeção de gás", "reinjec[aã]o|reinjetad[ao]", "Injeção de gás natural de volta ao reservatório para manter a pressão e aumentar a recuperação de petróleo (fator de recuperação) e evitar a queima em flare; absorve parcela relevante do gás bruto do Pré-Sal."],
-    ["royalty", "Royalty", "royalt(?:y|ies)", "Compensação financeira paga pelos produtores à União, estados e municípios sobre o valor da produção de petróleo e gás natural."],
-    ["partesp", "Participação especial", "participação especial", "Tributo extraordinário previsto na Lei do Petróleo de 1997, cobrado sobre a receita líquida de campos de grande volume ou alta rentabilidade sob regime de concessão."],
-    ["contlocal", "Conteúdo local", "conteúdo local", "Exigência contratual de aquisição de percentual mínimo de bens, equipamentos e serviços produzidos no Brasil nos projetos de exploração e produção."],
-    ["fsocial", "Fundo Social", "Fundo Social", "Fundo público instituído pela Lei nº 12.351/2010 para receber recursos da União oriundos da partilha de produção e da Cessão Onerosa, destinados a investimentos de longo prazo em educação, saúde e ciência."],
-    ["brent", "Brent", "Brent", "Referência internacional de preço do petróleo bruto originada no Mar do Norte, utilizada nos contratos de exportação brasileiros e na formação de preços de derivados."],
-    ["kbpd", "kbpd", "kbpd", "Mil barris por dia (1 barril ≈ 159 litros); unidade padrão deste atlas para produção e comércio de petróleo."],
-    ["mm3d", "Mm³/d", "Mm³/d", "Milhões de metros cúbicos por dia; unidade padrão deste atlas para produção, escoamento e transporte de gás natural."],
-    ["boe", "boe", "boe", "Barril de óleo equivalente: unidade de energia que converte volumes de gás natural para equivalente energético em barris de petróleo (≈ 1.000 m³ de gás ≈ 6,29 boe)."],
-    ["mtep", "Mtep", "Mtep", "Milhões de toneladas equivalentes de petróleo: unidade usada em balanços energéticos nacionais (EPE/BEN) para comparar petróleo, gás natural e etanol."],
-    ["opep", "OPEP", "OPEP", "Organização dos Países Exportadores de Petróleo, fundada em 1960; coordenou os choques de oferta e preços de 1973 e 1979 que impactaram severamente a economia brasileira."],
-    ["opepp", "OPEP+", "OPEP\\+", "Aliança ampliada formada em 2016 entre a OPEP e produtores liderados pela Rússia; em 2023 convidou o Brasil à Carta de Cooperação como observador sem cotas de produção."],
-    ["majors", "Majors", "majors", "Grandes companhias petrolíferas privadas multinacionais (como Shell, ExxonMobil, Chevron e TotalEnergies) com atuação integrada global."],
-    ["braspetro", "Braspetro", "Braspetro", "Subsidiária internacional criada pela Petrobras em 1972 para buscar reservas no exterior diante da crise de abastecimento; descobriu Majnoon no Iraque (1976) e foi incorporada à Petrobras em 2002."],
-    ["shale", "Gás e óleo de xisto (shale)", "shale", "Hidrocarbonetos não convencionais extraídos de folhelhos nos EUA via fraturamento hidráulico e perfuração horizontal, transformando os EUA em grandes exportadores de petróleo e GNL a partir de 2015–2016."],
-    ["flex", "Carro flex fuel", "flex(?: fuel)?", "Automóvel lançado no Brasil em 2003 capaz de operar com gasolina, etanol hidratado ou qualquer mistura dos dois, consolidando o legado industrial do Proálcool."],
-    ["subsolo", "Subsolo da União", "subsolo", "Princípio constitucional inaugurado pelo Código de Minas de 1934 e consolidado na Constituição de 1988 pelo qual jazidas minerais e petrolíferas pertencem à União, independentemente do dono da superfície."],
-    ["desvert", "Desverticalização", "desverticaliza(?:ção|r)", "Separação societária entre produtores/comercializadores de gás e transportadores donos de gasodutos (eixo da Nova Lei do Gás de 2021), garantindo acesso não discriminatório de terceiros à malha."]
+    ["proalcool", "Proálcool", "Proálcool", "Programa Nacional do Álcool, criado em novembro de 1975 após o primeiro choque do petróleo. Financiou destilarias para misturar etanol anidro à gasolina e, após 1979, massificou o automóvel 100% a etanol hidratado."],
+    ["presal", "Pré-Sal", "Pré-Sal|pré-sal", "Conjunto de reservatórios carbonáticos situados abaixo de uma espessa camada de sal (até ≈ 2.000 m) e sob ≈ 2.000 m de mar nas bacias de Santos e Campos. Revelado em Tupi (2006–2007) e liderado hoje por Búzios, responde por cerca de 80% do óleo brasileiro."],
+    ["possal", "Pós-Sal", "Pós-Sal|pós-sal", "Reservatórios formados acima da camada subterrânea de sal (como Albacora, Marlim, Roncador e Peregrino na Bacia de Campos), base do crescimento offshore brasileiro entre 1977 e meados dos anos 2010."],
+    ["cessao", "Cessão Onerosa", "Cessão Onerosa", "Contrato de 2010 pelo qual a União cedeu diretamente à Petrobras o direito de extrair 5 bilhões de boe no Pré-Sal de Santos (Búzios, Atapu, Sépia e Itapu) por US$ 42,5 bilhões; os volumes excedentes foram leiloados sob partilha em 2019 e 2021."],
+    ["partilha", "Partilha de Produção", "Partilha de Produção|regime de partilha|partilha", "Regime criado pela Lei nº 12.351/2010 para o Polígono do Pré-Sal: o consórcio assume o risco exploratório, recupera em óleo o custo investido e reparte o excedente físico de petróleo com a União (representada pela PPSA)."],
+    ["concessao", "Concessão", "concess(?:ão|ões)|regime de concessão", "Regime instituído pela Lei do Petróleo de 1997: a empresa vencedora do leilão da ANP assume todo o risco, torna-se dona do óleo e gás extraídos e paga bônus, royalties e, nos grandes campos, participação especial."],
+    ["risco", "Contrato de risco", "contratos? de risco", "Modalidade aberta entre 1975 e 1988 pela qual companhias privadas prospectavam por conta própria e só eram reembolsadas se descobrissem jazida comercial sob titularidade da Petrobras (caso de Merluza)."],
+    ["anp", "ANP", "ANP", "Agência Nacional do Petróleo, Gás Natural e Biocombustíveis, autarquia criada em 1997 para regular o mercado aberto, conduzir os leilões de blocos e fiscalizar produção, dutos e combustíveis."],
+    ["cnpe", "CNPE", "CNPE", "Conselho Nacional de Política Energética, colegiado ministerial criado em 1997 que define diretrizes estratégicas e autoriza as rodadas de licitação de concessão e partilha."],
+    ["ppsa", "PPSA", "PPSA", "Pré-Sal Petróleo S.A., estatal criada em 2013 para representar a União nos consórcios de partilha, auditar custos e comercializar a parcela estatal de petróleo e gás."],
+    ["cnp", "CNP", "CNP|Conselho Nacional do Petróleo", "Conselho Nacional do Petróleo, criado em abril de 1938 para nacionalizar o refino e conduzir a pesquisa estatal antes da Petrobras, descobrindo Lobato (1939) e Candeias (1941)."],
+    ["petroenosso", "O Petróleo é Nosso", "O Petróleo é Nosso", "Campanha cívica (1947–1953) em defesa do monopólio estatal, que resultou na aprovação da Lei nº 2.004/1953 e na fundação da Petrobras."],
+    ["link", "Relatório Link", "Relatório Link", "Parecer de 1960 do geólogo americano Walter Link (chefe de exploração da Petrobras desde 1955) apontando baixo potencial nas bacias terrestres interiores e recomendando investir na plataforma marítima."],
+    ["fpso", "FPSO", "FPSOs?", "Floating Production, Storage and Offloading: navio-plataforma ancorado em águas profundas que produz, separa água e gás, armazena o óleo no casco e o transfere a navios aliviadores."],
+    ["lamina", "Lâmina d'água", "lâminas? d'água", "Profundidade vertical do mar entre a superfície e o fundo oceânico (antes das camadas de rocha e sal). Acima de 300 m considera-se água profunda; acima de 1.500 m, ultraprofunda."],
+    ["gasbol", "GASBOL", "GASBOL", "Gasoduto Bolívia–Brasil (≈ 3.150 km no total; 2.593 km operados pela TBG no Brasil), inaugurado em 1999 entre Santa Cruz de la Sierra, São Paulo e Canoas (RS)."],
+    ["meq", "Margem Equatorial", "Margem Equatorial", "Cinco bacias marítimas do norte-nordeste brasileiro (da Foz do Amazonas à Potiguar), na mesma faixa geológica das megadescobertas da Guiana e do Suriname."],
+    ["ppi", "PPI (Preço de Paridade de Importação)", "PPI|Preço de Paridade de Importação", "Política vigente na Petrobras entre outubro de 2016 e maio de 2023 que alinhava preços de gasolina e diesel nas refinarias à cotação internacional, ao câmbio e aos custos logísticos de importação."],
+    ["gnl", "GNL", "GNL", "Gás natural liquefeito: gás resfriado a −162 °C (reduzindo 600 vezes seu volume) para transporte marítimo em navios metaneiros, essencial no Brasil para acionar termelétricas em secas."],
+    ["regaseif", "Regaseificação", "regaseificaç(?:ão|dor)|regaseificadores", "Reaquecimento do GNL líquido em terminais portuários para devolvê-lo ao estado gasoso e injetá-lo em gasodutos ou usinas termelétricas."],
+    ["fsru", "FSRU", "FSRUs?", "Floating Storage and Regasification Unit: navio estacionado em porto que estoca e regaseifica cargas de GNL, padrão adotado nos terminais costeiros brasileiros desde 2009."],
+    ["upgn", "UPGN", "UPGNs?", "Unidade de Processamento de Gás Natural: planta terrestre (como Cabiúnas, Caraguatatuba e Complexo Boaventura) que separa gás seco comercial, GLP (gás de cozinha) e condensados."],
+    ["procap", "PROCAP", "PROCAP", "Programa de Capacitação Tecnológica em Águas Profundas, criado pelo CENPES/Petrobras em 1986 para viabilizar a produção submarina de Albacora, Marlim e Roncador."],
+    ["rtw", "Reservoir-to-wire", "reservoir-to-wire", "Geração termelétrica instalada junto aos campos terrestres de gás (como no Parque dos Gaviões/MA), transmitindo energia por linhas elétricas sem precisar de longos gasodutos."],
+    ["maduros", "Campos maduros", "campos? maduros?", "Campos que já superaram o pico produtivo e nos quais operadoras especializadas (como PRIO e Brava) aplicam redesenvolvimento e corte de custos para ampliar o fator de recuperação."],
+    ["associado", "Gás associado", "gás associado", "Gás natural dissolvido no petróleo dentro do reservatório e extraído obrigatoriamente junto com o óleo (predominante em Campos e no Pré-Sal de Santos)."],
+    ["naoassoc", "Gás não associado", "gás não associado", "Reservatório que contém quase exclusivamente gás natural livre, permitindo modular a extração conforme a demanda (como Mexilhão, Manati, Parnaíba e Raia)."],
+    ["reinjecao", "Reinjeção de gás", "reinjec[aã]o|reinjetad[ao]", "Devolução sob alta pressão de parte do gás extraído e do CO₂ ao reservatório submarino para manter a pressão e extrair mais petróleo; responde por cerca de metade do gás bruto do Pré-Sal."],
+    ["royalty", "Royalty", "royalt(?:y|ies)", "Compensação financeira mensal sobre o valor bruto da produção de óleo e gás, distribuída entre União, estados e municípios (5%–10% na concessão; 15% na partilha)."],
+    ["partesp", "Participação especial", "participação especial", "Compensação trimestral progressiva cobrada na concessão apenas sobre campos de grande volume e alta rentabilidade (como Tupi e Marlim)."],
+    ["contlocal", "Conteúdo local", "conteúdo local", "Percentual mínimo contratual de bens, engenharia e serviços contratados no Brasil na exploração e no desenvolvimento dos campos."],
+    ["fsocial", "Fundo Social", "Fundo Social", "Fundo soberano criado pela Lei de Partilha (2010) para aplicar receitas da União vindas do Pré-Sal em educação, saúde, ciência, cultura e mitigação climática."],
+    ["brent", "Brent", "Brent", "Principal referência internacional de preço do petróleo no Atlântico, formada por óleos do Mar do Norte e, desde 2023, também pelo WTI Midland dos EUA."],
+    ["ttf", "TTF", "TTF", "Title Transfer Facility (Países Baixos): principal índice de referência do preço do gás natural na Europa, cotado aqui em US$/MMBtu."],
+    ["jkm", "JKM", "JKM", "Japan Korea Marker (Platts): referência de preço das cargas à vista de GNL entregues no Nordeste Asiático (Japão, Coreia do Sul, China e Taiwan), em US$/MMBtu."],
+    ["kbpd", "kbpd", "kbpd", "Mil barris por dia (1 barril ≈ 159 litros); unidade padrão deste atlas para produção e comércio de petróleo e derivados."],
+    ["mm3d", "Mm³/d", "Mm³/d", "Milhões de metros cúbicos por dia; unidade padrão deste atlas para produção comercializada, transporte e comércio de gás natural."],
+    ["boe", "boe", "boe", "Barril de óleo equivalente: unidade que soma petróleo e gás natural pela energia contida (≈ 1.000 m³ de gás ≈ 6,29 boe)."],
+    ["mtep", "Mtep", "Mtep", "Milhões de toneladas equivalentes de petróleo: unidade energética usada em comparações internacionais (1 Mtep/ano ≈ 20,08 kbpd de óleo)."],
+    ["opep", "OPEP", "OPEP", "Organização dos Países Exportadores de Petróleo, fundada em Bagdá em 1960; protagonizou os choques de preços de 1973 e 1979."],
+    ["opepp", "OPEP+", "OPEP\\+", "Coordenação criada em 2016 entre a OPEP e dez produtores liderados pela Rússia; o Brasil aderiu em 2023 apenas à Carta de Cooperação técnica, sem cotas."],
+    ["majors", "Majors", "majors", "Grandes petroleiras multinacionais integradas de capital aberto (como Shell, ExxonMobil, Chevron, TotalEnergies e BP)."],
+    ["braspetro", "Braspetro", "Braspetro", "Braço internacional criado pela Petrobras em 1972 para prospectar fora do país durante a dependência externa; descobriu Majnoon no Iraque (1976)."],
+    ["shale", "Gás e óleo de xisto (shale)", "shale", "Óleo e gás extraídos de folhelhos pouco permeáveis via fraturamento hidráulico (como nos EUA e em Vaca Muerta, na Argentina)."],
+    ["flex", "Carro flex fuel", "flex(?: fuel)?", "Tecnologia lançada no Brasil em 2003 que permite abastecer o motor com gasolina, etanol hidratado ou qualquer mistura de ambos."],
+    ["subsolo", "Subsolo da União", "subsolo", "Regra jurídica firmada desde 1934 segundo a qual as jazidas minerais e petrolíferas pertencem à União, separadas da propriedade da superfície."],
+    ["desvert", "Desverticalização", "desverticaliza(?:ção|r)", "Separação societária entre quem produz/vende gás e quem opera os gasodutos de transporte, pilar da Nova Lei do Gás (2021) para livre acesso à rede."]
   ],
   "TRAILS": [
     {
       "id": "imp-exp",
-      "t": "Do importador vulnerável ao exportador global",
-      "sub": "1953–2026 · da dependência de 80% ao posto de Top 8 produtor e exportador mundial",
-      "ideia": "O Brasil atravessa sete décadas de dependência estrutural de óleo importado até transformar o offshore profundo e o Pré-Sal em superávit exportador para a Ásia.",
+      "t": "De importador vulnerável a grande exportador",
+      "sub": "1953–2026 · da dependência de 80% ao posto entre os oito maiores produtores globais",
+      "ideia": "Em sete décadas, o Brasil passou de importador estrangulado pelos choques de 1973 e 1979 a grande exportador líquido de óleo bruto para a Ásia, embora ainda importe derivados como o diesel.",
       "L": {
         "p": "a",
         "on": ["lFld", "lPip", "lHub", "lBas", "lCtry", "lNames", "lFlow"]
@@ -870,48 +872,48 @@
         {
           "y": 1960,
           "v": [-46, -15, 3.2],
-          "t": "Um país dependente e o Relatório Link",
+          "t": "Consumo crescente e limites em terra",
           "x": [
-            "**1953–1960**: embora o Recôncavo Baiano sustente as primeiras refinarias (Mataripe e Cubatão), a produção nacional cobre menos de um quarto da demanda em rápida expansão.",
-            "**1960**: o **Relatório Link** aponta limites em terra e recomenda buscar óleo no mar e no exterior."
+            "**1953–1960**: a Petrobras ergue refinarias para poupar divisas, mas o Recôncavo Baiano cobre menos de um quarto de uma demanda puxada pela urbanização e pelas rodovias.",
+            "**1960**: o **Relatório Link** alerta que a autossuficiência não virá das bacias terrestres interiores, apontando para a plataforma marítima."
           ],
-          "o": "a produção está concentrada apenas na Bahia, enquanto o consumo industrial dispara no Sudeste.",
+          "o": "toda a extração nacional concentra-se na Bahia, enquanto o consumo dispara no eixo Rio–São Paulo.",
           "hl": { "b": ["Recôncavo"], "f": ["Candeias", "Água Grande"], "h": ["RLAM / Mataripe (BA)", "RPBC (Cubatão, SP)"] },
           "ch": { "m": "", "r": [1953, 1975], "a": [[1960, "Relatório Link"]] }
         },
         {
           "y": 1973,
           "v": [20, 10, 1.5],
-          "t": "O choque de 1973 encontra 80% de dependência",
+          "t": "Choque de 1973 com 80% de importação",
           "x": [
-            "**1973**: o embargo da OPEP quadruplica o preço do barril quando o Brasil importava ≈ 80% do petróleo consumido, sobretudo do Oriente Médio (Arábia Saudita e Iraque).",
-            "**1976**: a **Braspetro** chega a descobrir o gigante de Majnoon no Iraque, mas a escalada regional até a guerra Irã-Iraque (1980) reforça a urgência de produzir em casa."
+            "**1973–1979**: os dois choques da OPEP multiplicam o preço do barril quando o Brasil comprava no exterior ≈ 80% do óleo consumido, sobretudo de **Arábia Saudita** e **Iraque**.",
+            "Mesmo descobrindo **Majnoon** no Iraque via **Braspetro** (1976), a Guerra Irã-Iraque (1980) comprova que a segurança energética exigia reservas dentro do território nacional."
           ],
-          "o": "no gráfico, a linha de preço salta em 1973 e 1979 enquanto a produção nacional ainda começa a subir.",
+          "o": "no gráfico, os dois saltos do barril (1973 e 1979) ocorrem antes de a curva doméstica ganhar escala.",
           "hl": { "c": ["Arábia Saudita", "Iraque", "Irã"] },
           "ch": { "m": "", "r": [1965, 1988], "b": [1973, 1980], "a": [[1973, "1º choque OPEP"], [1979, "2º choque"]], "big": 1 }
         },
         {
           "y": 1975,
           "v": [-47.5, -21.8, 4.4],
-          "t": "A dupla resposta: Proálcool e Bacia de Campos",
+          "t": "Resposta dupla: Proálcool e Campos",
           "x": [
-            "**1975**: o governo lança o **Proálcool** para substituir gasolina por etanol de cana e abre **contratos de risco** para acelerar a busca petrolífera.",
-            "**1974–1985**: Garoupa (1974), Albacora (1984) e Marlim (1985) na Bacia de Campos lançam a escalada offshore que reduzirá a dependência externa."
+            "**1975**: o país ataca os dois lados da balança — substitui gasolina por etanol de cana com o **Proálcool** e acelera investimentos offshore após a descoberta de **Garoupa** (1974).",
+            "**1984–1985**: os gigantes **Albacora** e **Marlim**, na Bacia de Campos, derrubam a fatura externa para menos da metade do consumo nos anos 1990."
           ],
-          "o": "a Bacia de Campos passa a concentrar o esforço nacional no litoral fluminense.",
+          "o": "no gráfico de bacias, a escalada da Bacia de Campos sustenta trinta anos seguidos de substituição de importações.",
           "hl": { "b": ["Campos"], "f": ["Garoupa", "Albacora", "Marlim"], "h": ["REPLAN (Paulínia, SP)"] },
           "ch": { "m": "b", "f": "o", "r": [1970, 1995], "k": "Campos" }
         },
         {
           "y": 2006,
           "v": [-39.9, -22.1, 5.5],
-          "t": "P-50 e a virada da autossuficiência em óleo bruto",
+          "t": "P-50 e autossuficiência volumétrica",
           "x": [
-            "**Abril de 2006**: com a entrada da plataforma **P-50** em Albacora Leste, o volume produzido de petróleo bruto iguala o consumo agregado nacional.",
-            "Mesmo assim, o parque de refino brasileiro ainda exige importações de petróleo leve e de derivados como o **óleo diesel**."
+            "**Abril de 2006**: o FPSO **P-50** em **Albacora Leste** leva a extração brasileira a igualar o volume total refinado e consumido no país.",
+            "Como o óleo pós-sal de Campos era majoritariamente pesado, o Brasil passa a exportar óleo pesado e seguir importando óleo leve e **diesel**."
           ],
-          "o": "no gráfico de comércio, as exportações brasileiras começam a ganhar corpo, ainda equilibradas por importações de derivados.",
+          "o": "no gráfico de comércio, as barras de exportação (acima de zero) empatam pela primeira vez com as de importação.",
           "hl": { "f": ["Albacora Leste", "Marlim", "Roncador"], "h": ["REDUC (Duque de Caxias, RJ)", "REPLAN (Paulínia, SP)"] },
           "ch": { "m": "t", "f": "o", "r": [1995, 2015], "a": [[2006, "P-50 autossuficiência"]] },
           "tr": 1
@@ -919,12 +921,12 @@
         {
           "y": 2016,
           "v": [-42.6, -24.8, 4.8],
-          "t": "O Pré-Sal consolida o superávit exportador",
+          "t": "Pré-Sal abre o superávit exportador",
           "x": [
-            "**2007–2016**: Tupi, Sapinhoá e Búzios elevam rapidamente a produção em águas ultraprofundas, transformando o Brasil em exportador líquido consistente de petróleo bruto a partir de meados da década.",
-            "Financiamentos chineses (2009) e a entrada de CNOOC, CNPC, Shell e Galp ancoram o fluxo rumo à Ásia."
+            "**2010–2018**: o óleo de melhor qualidade e altíssima vazão por poço em **Tupi**, **Sapinhoá** e **Búzios** faz a oferta superar com folga a capacidade das refinarias brasileiras.",
+            "Ancorado nos empréstimos de 2009 e nas sócias chinesas e europeias, o excedente desloca-se para a Ásia."
           ],
-          "o": "a produção da Bacia de Santos dispara e supera a de Campos no gráfico de bacias.",
+          "o": "no gráfico de bacias, Santos ultrapassa Campos em meados da década de 2010 e puxa toda a expansão nacional.",
           "hl": { "b": ["Santos"], "f": ["Tupi (Lula)", "Búzios", "Sapinhoá"], "c": ["China", "Estados Unidos", "Portugal"] },
           "ch": { "m": "b", "f": "o", "r": [2005, 2025], "k": "Santos", "big": 1 },
           "tr": 1
@@ -932,13 +934,13 @@
         {
           "y": 2025,
           "v": [-20, 5, 1.2],
-          "t": "Top 8 mundial: óleo bruto para a China, diesel da Rússia",
+          "t": "Óleo para a China e diesel da Rússia",
           "x": [
-            "**2023–2025**: com Búzios atingindo 1.000 kbpd em 2025, o Brasil consolida-se entre os 8 maiores produtores mundiais e bate recorde de exportação (≈ 2.000 kbpd), com cerca de metade destinada à **China**.",
-            "No sentido inverso, o país importa volumes recordes de diesel da **Rússia** desde 2023, refletindo o redesenho das rotas após as sanções europeias."
+            "**2023–2025**: com **Búzios** assumindo a liderança nacional acima de 1.000 kbpd e **Bacalhau** entrando em operação em 2025, o Brasil firma-se entre os oito maiores produtores do planeta e exporta quase 2 milhões de barris/dia — metade para a **China**.",
+            "Sem ter expandido o refino no mesmo ritmo, o país segue importador de diesel, comprando da **Rússia** mais de 60% do derivado trazido de fora desde 2023."
           ],
-          "o": "no gráfico de comércio, compare a fatia chinesa nas exportações de óleo bruto e o salto russo no fornecimento de diesel.",
-          "hl": { "f": ["Búzios", "Tupi (Lula)", "Mero (Libra)"], "c": ["China", "Rússia", "Estados Unidos", "Países Baixos"], "h": ["Porto do Açu (T-OIL, RJ)", "TEBAR (São Sebastião, SP)"] },
+          "o": "no gráfico de comércio, compare a barra chinesa nas exportações de óleo bruto com a fatia russa nas importações.",
+          "hl": { "f": ["Búzios", "Tupi (Lula)", "Mero (Libra)", "Bacalhau"], "c": ["China", "Rússia", "Estados Unidos", "Países Baixos"], "h": ["Porto do Açu (T-OIL, RJ)", "TEBAR (São Sebastião, SP)"] },
           "ch": { "m": "t", "f": "o", "r": [2015, 2025], "k": ["China", "Rússia"], "a": [[2023, "diesel russo"], [2025, "Búzios 1 Mbpd"]], "big": 1 },
           "tr": 1
         }
@@ -946,9 +948,9 @@
     },
     {
       "id": "marcha-mar",
-      "t": "A marcha para o mar: de Lobato ao Pré-Sal e à Foz do Amazonas",
-      "sub": "1939–2026 · do Recôncavo às águas ultraprofundas e à Margem Equatorial",
-      "ideia": "A geografia petrolífera brasileira deslocou-se da terra rasa na Bahia para águas rasas em Sergipe, águas profundas em Campos, Pré-Sal em Santos e a nova fronteira equatorial.",
+      "t": "Da terra rasa às águas ultraprofundas",
+      "sub": "1939–2026 · Recôncavo, Sergipe, Campos, Pré-Sal de Santos e Foz do Amazonas",
+      "ideia": "Cada salto da produção brasileira exigiu dominar uma fronteira física mais profunda: da terra baiana ao mar raso de Sergipe, ao talude de Campos, ao sal de Santos e à Margem Equatorial.",
       "L": {
         "p": "o",
         "on": ["lFld", "lBas", "lCtry", "lNames"]
@@ -957,25 +959,25 @@
         {
           "y": 1939,
           "v": [-38.49, -12.8, 6.0],
-          "t": "O berço terrestre no Recôncavo",
+          "t": "Berço terrestre no Recôncavo e Sergipe",
           "x": [
-            "**1939–1957**: Lobato (1939), Candeias (1941), Dom João (1947) e Água Grande (1951) provam a existência de petróleo em terra no Recôncavo Baiano.",
-            "Em 1963, **Carmópolis** em Sergipe mostra que bacias marginais terrestres guardam volumes relevantes."
+            "**1939–1963**: **Lobato** (1939), **Candeias** (1941), **Dom João** (1947) e **Água Grande** (1951) inauguram o ciclo terrestre na Bahia, ampliado em 1963 por **Carmópolis** em Sergipe.",
+            "São campos rasos, de escala regional, mas decisivos para formar as primeiras equipes de perfuração e geologia do país."
           ],
-          "o": "os campos surgem agrupados no Recôncavo e em Sergipe-Alagoas, em terra firme.",
+          "o": "os primeiros pontos produtores alinham-se ao longo do litoral nordestino, ainda em terra firme.",
           "hl": { "b": ["Recôncavo", "Sergipe-Alagoas"], "f": ["Lobato", "Candeias", "Dom João", "Água Grande", "Carmópolis"] },
           "ch": { "m": "b", "f": "o", "r": [1939, 1975], "k": "Recôncavo" }
         },
         {
           "y": 1968,
           "v": [-36.8, -11.1, 6.0],
-          "t": "Guaricema: o primeiro passo no mar",
+          "t": "Guaricema: estreia no mar raso",
           "x": [
-            "**Junho de 1968**: a Petrobras descobre **Guaricema**, na plataforma rasa de Sergipe (≈ 30 m de lâmina d'água).",
-            "A descoberta confirma na prática o potencial marítimo previsto anos antes e abre o caminho para o litoral do Sudeste."
+            "**Setembro de 1968**: a ≈ 30 m de lâmina d'água na costa de Sergipe, **Guaricema** torna-se a primeira descoberta comercial marítima brasileira.",
+            "Com plataformas autoelevatórias apoiadas no fundo do mar, a Petrobras adquire experiência para prospectar toda a margem continental."
           ],
-          "o": "pela primeira vez um ponto de produção acende fora da linha costeira.",
-          "hl": { "b": ["Sergipe-Alagoas"], "f": ["Guaricema"] },
+          "o": "Guaricema projeta para o oceano a tendência geológica descoberta em terra em Carmópolis.",
+          "hl": { "b": ["Sergipe-Alagoas"], "f": ["Guaricema", "Carmópolis"] },
           "ch": { "m": "b", "f": "o", "r": [1960, 1985], "k": "Sergipe-Alagoas" }
         },
         {
@@ -983,58 +985,58 @@
           "v": [-40.2, -22.3, 5.5],
           "t": "Garoupa inaugura a Bacia de Campos",
           "x": [
-            "**1974–1977**: a descoberta de **Garoupa** (1974), seguida por Namorado e Enchova, revela a Bacia de Campos no litoral do Rio de Janeiro.",
-            "Sistemas flutuantes antecipados permitem iniciar a produção em 1977 sem esperar plataformas fixas gigantes."
+            "**1974–1977**: **Garoupa** (1974), **Namorado** (1975) e **Enchova** (1976), entre 100 m e 200 m de água, abrem a grande província fluminense.",
+            "Sistemas flutuantes antecipados colocam Enchova em produção já em 1977, encurtando em anos o retorno dos investimentos."
           ],
-          "o": "o foco do mapa desce do Nordeste para a costa norte fluminense.",
+          "o": "o centro de gravidade do mapa desloca-se em definitivo do Nordeste para a costa do Rio de Janeiro.",
           "hl": { "b": ["Campos"], "f": ["Garoupa", "Enchova", "Namorado"] },
           "ch": { "m": "b", "f": "o", "r": [1970, 1990], "k": "Campos", "a": [[1974, "Garoupa"]] }
         },
         {
           "y": 1985,
           "v": [-40.0, -22.3, 5.6],
-          "t": "Albacora, Marlim e Roncador: águas ultraprofundas",
+          "t": "Albacora, Marlim e Roncador no mar profundo",
           "x": [
-            "**1984–1996**: **Albacora** (1984), **Marlim** (1985) e **Roncador** (1996) empurram a fronteira de 400 m para além de 1.800 m de profundidade.",
-            "Com o **PROCAP** (1986), a engenharia submarina brasileira torna-se referência mundial."
+            "**1984–1996**: **Albacora** (1984), **Marlim** (1985) e **Roncador** (1996) levam a fronteira de 400 m a quase 1.900 m de lâmina d'água.",
+            "Por meio do **PROCAP**, equipamentos no leito marinho operados por robôs e navios **FPSO** tornam o Brasil referência mundial em águas profundas."
           ],
-          "o": "no gráfico de bacias, Campos explode em produção ao longo dos anos 1990 e 2000.",
+          "o": "no gráfico de bacias, Campos responde sozinha por mais de 80% do petróleo brasileiro na virada do século.",
           "hl": { "b": ["Campos"], "f": ["Albacora", "Marlim", "Marlim Sul", "Roncador", "Barracuda / Caratinga"] },
           "ch": { "m": "b", "f": "o", "r": [1980, 2010], "k": "Campos", "big": 1 }
         },
         {
           "y": 2007,
           "v": [-42.6, -25.0, 5.1],
-          "t": "O Pré-Sal na Bacia de Santos",
+          "t": "Tupi abre a fronteira sob o sal",
           "x": [
-            "**2006–2010**: a perfuração de **Tupi (Lula)** atravessa ≈ 2.000 m de mar e ≈ 2.000 m de sal, revelando uma nova província geológica de escala mundial.",
-            "Logo surgem **Mero (Libra)**, **Sapinhoá**, **Búzios**, **Atapu** e **Sépia** em Santos, estendendo-se também ao sul de Campos."
+            "**2006–2010**: a até 300 km do litoral paulista e fluminense, poços vencem ≈ 2.000 m de água e ≈ 2.000 m de sal para alcançar **Tupi (Lula)**, **Sapinhoá**, **Mero** e **Búzios**.",
+            "Os carbonatos do Pré-Sal entregam poços individuais capazes de produzir 30 a 50 kbpd — múltiplas vezes a média pós-sal."
           ],
-          "o": "a mancha de produção migra mais ao sul e para longe da costa, na Bacia de Santos.",
+          "o": "os campos de Santos formam um arco distante da costa dentro do Polígono do Pré-Sal.",
           "hl": { "b": ["Santos"], "f": ["Tupi (Lula)", "Búzios", "Mero (Libra)", "Sapinhoá", "Atapu", "Sépia"] },
           "ch": { "m": "b", "f": "o", "r": [2005, 2025], "k": "Santos", "big": 1 }
         },
         {
           "y": 2025,
           "v": [-42.4, -24.7, 5.4],
-          "t": "Búzios e o auge de Santos",
+          "t": "Búzios e a liderança da Bacia de Santos",
           "x": [
-            "**2025**: em outubro, **Búzios** atinge 1.000 kbpd — segundo campo brasileiro a superar essa marca após Tupi — e recebe a plataforma P-78 em dezembro.",
-            "A Bacia de Santos responde por mais de três quartos da produção petrolífera nacional."
+            "**2025**: em agosto, **Búzios** ultrapassa Tupi como maior campo produtor do país; em outubro, supera **1.000 kbpd** com FPSOs de até 225–270 kbpd, no mesmo mês em que **Bacalhau** estreia sob operação da Equinor.",
+            "Somados a **Mero**, **Atapu** e **Sépia**, os campos de Santos concentram mais de quatro quintos do petróleo nacional."
           ],
-          "o": "no gráfico de bacias, a curva de Santos domina com folga sobre Campos já madura.",
+          "o": "no gráfico de bacias, Santos sustenta novo recorde nacional enquanto Campos estabiliza-se com projetos de revitalização.",
           "hl": { "b": ["Santos", "Campos"], "f": ["Búzios", "Tupi (Lula)", "Mero (Libra)", "Bacalhau"] },
           "ch": { "m": "b", "f": "o", "r": [2010, 2025], "k": "Santos" }
         },
         {
           "y": 2026,
           "v": [-49.5, 2.0, 4.4],
-          "t": "Pelotas e Poço Morpho na Foz do Amazonas",
+          "t": "Pelotas e Foz do Amazonas",
           "x": [
-            "**2023–2026**: enquanto a Bacia de **Pelotas** atrai consórcios no extremo sul, a Petrobras perfura o poço pioneiro **Morpho (FZA-M-59)** em 2.886 m de água na Foz do Amazonas.",
-            "**Agosto–outubro de 2026**: confirmação de três camadas de óleo leve inaugura a **Margem Equatorial** como nova fronteira offshore do país."
+            "**2023–2026**: visando repor reservas para a década de 2030, a indústria abre duas frentes opostas: **Pelotas** no extremo sul e a **Margem Equatorial** no norte.",
+            "**2026**: a 2.886 m de lâmina d'água na costa do Amapá, o poço pioneiro **Morpho (FZA-M-59)** confirma três intervalos de óleo leve, em etapa de avaliação."
           ],
-          "o": "compare a posição do Poço Morpho com as províncias vizinhas da Guiana e do Suriname.",
+          "o": "a posição do Poço Morpho alinha-se ao corredor petrolífero vizinho da Guiana e do Suriname.",
           "hl": { "b": ["Margem Equatorial", "Pelotas"], "f": ["Poço Morpho (Foz do Amazonas)"], "c": ["Guiana", "Suriname"] },
           "ch": { "m": "b", "f": "o", "r": [2015, 2025] }
         }
@@ -1042,9 +1044,9 @@
     },
     {
       "id": "gas-brasil",
-      "t": "O dilema do gás: GASBOL, GNL e as Rotas do Pré-Sal",
-      "sub": "1993–2026 · importação andina, reinjeção offshore, terminais de GNL e Rota 3",
-      "ideia": "O Brasil passou da dependência do gás boliviano ao paradoxo do Pré-Sal: produção bruta recorde de gás associado, mas metade reinjetada e escoamento limitado até a Rota 3.",
+      "t": "O dilema do gás: importação, reinjeção e malha",
+      "sub": "1999–2026 · GASBOL, terminais de GNL, reinjeção no Pré-Sal e Rota 3",
+      "ideia": "Da dependência do gás boliviano ao paradoxo do Pré-Sal: o Brasil produz volumes recordes de gás associado, mas reinjeta cerca de metade e ainda complementa a malha com GNL e gás do Cone Sul.",
       "L": {
         "p": "g",
         "on": ["lFld", "lPip", "lHub", "lLng", "lBas", "lCtry", "lNames", "lFlow"]
@@ -1053,24 +1055,24 @@
         {
           "y": 1999,
           "v": [-53.0, -21.0, 3.5],
-          "t": "GASBOL cria o mercado integrado no Sudeste e Sul",
+          "t": "GASBOL cria o mercado no Centro-Sul",
           "x": [
-            "**1999**: até o fim dos anos 1990 o gás brasileiro restringia-se a sistemas locais (Recôncavo, Campos, Merluza). O **GASBOL** traz até ≈ 30 Mm³/d da Bolívia até São Paulo e Rio Grande do Sul.",
-            "A infraestrutura de gás passa a sustentar indústrias e termelétricas despacháveis nos momentos de seca."
+            "**1999**: até o fim dos anos 1990 o gás natural restringia-se a redes regionais costeiras. O **GASBOL** (≈ 30 Mm³/d de capacidade) liga a Bolívia a São Paulo e ao Sul.",
+            "Após o apagão hidrelétrico de 2001, o gás passa a ancorar tanto o parque industrial quanto usinas termelétricas de segurança."
           ],
-          "o": "o traçado do GASBOL atravessa o Centro-Oeste rumo a Paulínia e Canoas.",
+          "o": "o traçado do GASBOL corta Mato Grosso do Sul e São Paulo até o Rio Grande do Sul, longe do litoral.",
           "hl": { "p": ["GASBOL (Bolívia–Brasil)", "Lateral Cuiabá"], "c": ["Bolívia"], "h": ["REPLAN (Paulínia, SP)", "REFAP (Canoas, RS)"] },
           "ch": { "m": "", "f": "g", "r": [1990, 2010], "a": [[1999, "GASBOL"]] }
         },
         {
           "y": 2006,
           "v": [-60.0, -18.0, 3.8],
-          "t": "Crise boliviana expõe o risco de duto único",
+          "t": "Crise boliviana expõe dependência de duto único",
           "x": [
-            "**Maio de 2006**: a nacionalização dos hidrocarbonetos na Bolívia pressiona contratos e preços do GASBOL.",
-            "Para não depender de um único fornecedor por duto, o Brasil decide construir terminais flutuantes de **GNL** e o **GASENE**."
+            "**Maio de 2006**: a nacionalização decretada na **Bolívia** eleva o preço do gás importado e evidencia o risco de depender de uma única rota terrestre.",
+            "O Brasil decide diversificar fontes contratando navios regaseificadores de **GNL** e concluindo a ligação costeira **GASENE**."
           ],
-          "o": "observe a distância entre os campos bolivianos e os mercados costeiros brasileiros.",
+          "o": "no gráfico de comércio de gás, toda a barra de importação dependia exclusivamente da Bolívia até 2008.",
           "hl": { "p": ["GASBOL (Bolívia–Brasil)", "GASENE (Cacimbas–Catu)"], "c": ["Bolívia"] },
           "ch": { "m": "t", "f": "g", "r": [1999, 2015], "a": [[2006, "crise Bolívia"]] },
           "tr": 1
@@ -1078,48 +1080,48 @@
         {
           "y": 2009,
           "v": [-46.0, -13.0, 3.1],
-          "t": "GNL, Urucu–Manaus e GASENE fecham a malha",
+          "t": "GNL e malha integrada Norte-Nordeste-Sudeste",
           "x": [
-            "**2009–2010**: entram em operação os terminais de **GNL Pecém** e **GNL Baía de Guanabara**, além do gasoduto **Urucu–Coari–Manaus** (Amazônia) e do **GASENE** (ligando Sudeste ao Nordeste).",
-            "Os navios regaseificadores (FSRUs) passam a atuar como seguro térmico nas estiagens de 2013–2015 e 2021."
+            "**2009–2010**: estreiam os terminais de **GNL Pecém (CE)** e **Baía de Guanabara (RJ)**, o gasoduto amazônico **Urucu–Coari–Manaus** e o **GASENE** (Espírito Santo–Bahia).",
+            "Nas secas severas de 2014 e 2021, as cargas marítimas de GNL sustentam a geração térmica do país."
           ],
-          "o": "os terminais de GNL pontilham a costa enquanto Urucu–Manaus e GASENE costuram regiões antes isoladas.",
+          "o": "no gráfico, a linha de gás comercializado sobe junto à costura entre as malhas do Sudeste e do Nordeste.",
           "hl": { "p": ["Urucu–Coari–Manaus", "GASENE (Cacimbas–Catu)", "Nordestão (Guamaré–Cabo)", "GASFOR (Guamaré–Pecém)"], "l": ["GNL Baía de Guanabara (RJ)", "GNL Pecém (CE)"], "f": ["Urucu (Rio Urucu / Leste)", "Manati"] },
           "ch": { "m": "", "f": "g", "r": [2005, 2020], "a": [[2009, "GNL e Urucu"]] }
         },
         {
           "y": 2011,
           "v": [-43.5, -24.2, 4.9],
-          "t": "O paradoxo do Pré-Sal: gás abundante e reinjeção",
+          "t": "Paradoxo do Pré-Sal: oferta recorde e reinjeção",
           "x": [
-            "**2011–2016**: entram o **Gasoduto Mexilhão**, a **Rota 1** (Caraguatatuba) e a **Rota 2** (Cabiúnas), mas o volume de gás associado do Pré-Sal cresce mais rápido que a capacidade de escoamento e demanda.",
-            "Cerca de metade da produção bruta passa a ser reinjetada nos poços para aumentar a recuperação de petróleo."
+            "**2011–2016**: **Mexilhão**, **Rota 1** (Caraguatatuba) e **Rota 2** (Cabiúnas) trazem gás de Santos à costa, mas a extração bruta cresce muito acima da capacidade de dutos e UPGNs.",
+            "Por razões técnicas (manter pressão e separar CO₂) e econômicas, cerca de metade do gás bruto do Pré-Sal é **reinjetada** nos poços."
           ],
-          "o": "compare os traçados submarinos de Mexilhão, Rota 1 e Rota 2 saindo de Santos para a costa de SP e RJ.",
+          "o": "no gráfico de bacias em gás, Santos assume a dianteira, embora mostre apenas a fração líquida comercializada.",
           "hl": { "p": ["Gasoduto Mexilhão", "Rota 1 (Pré-Sal–Caraguatatuba)", "Rota 2 (Pré-Sal–Cabiúnas)"], "f": ["Mexilhão", "Tupi (Lula)", "Sapinhoá"], "h": ["Terminal de Cabiúnas (Macaé, RJ)"] },
           "ch": { "m": "b", "f": "g", "r": [2008, 2025], "k": "Santos", "big": 1 }
         },
         {
           "y": 2021,
           "v": [-42.0, -17.0, 3.4],
-          "t": "Nova Lei do Gás, Parnaíba e terminais privados de GNL",
+          "t": "Nova Lei do Gás, Parnaíba e GNL privado",
           "x": [
-            "**2013–2021**: no interior, o **Parque dos Gaviões** (Parnaíba) e **Azulão** (Amazonas) consolidam geração térmica na boca do poço via Eneva; no litoral, entram terminais privados de GNL em **Porto de Sergipe** (2020) e **Porto do Açu** (2021).",
-            "**Abril de 2021**: a **Nova Lei do Gás** (Lei nº 14.134) desverticaliza transporte (NTS e TAG já vendidas) e abre o mercado a novos comercializadores."
+            "**2013–2021**: em terra, **Parque dos Gaviões** (MA) e **Azulão** (AM) geram eletricidade sem depender da malha nacional; na costa, grupos privados abrem terminais de GNL em **Sergipe** (2020) e no **Porto do Açu** (2021).",
+            "**2021**: com **NTS** e **TAG** já privatizadas, a **Nova Lei do Gás** institui livre acesso às tubulações de transporte."
           ],
-          "o": "o mapa ganha polos terrestres isolados (Parnaíba, Solimões) e vários terminais costeiros privados de GNL.",
+          "o": "terminais privados de GNL espalham-se do Pará a Santos como porta de entrada flexível à rede.",
           "hl": { "f": ["Parque dos Gaviões (Gavião Real)", "Azulão"], "l": ["GNL Porto de Sergipe (SE)", "GNL Porto do Açu (RJ)", "GNL Baía de Todos os Santos (BA)"], "p": ["GASCAR (Campinas–Rio)", "GASBEL (Rio–Belo Horizonte)", "GASPAL (Volta Redonda–SP)"] },
           "ch": { "m": "", "f": "g", "r": [2012, 2025], "a": [[2021, "Nova Lei do Gás"]] }
         },
         {
           "y": 2024,
           "v": [-43.0, -23.3, 5.2],
-          "t": "Rota 3, Boaventura, Raia e gás argentino",
+          "t": "Rota 3, Raia e integração com a Argentina",
           "x": [
-            "**Setembro de 2024**: inauguram-se o gasoduto **Rota 3** e o **Complexo Boaventura** (Itaboraí, RJ), adicionando até ≈ 21 Mm³/d de processamento de gás do Pré-Sal.",
-            "No mesmo ciclo entram os terminais de GNL **TRSP (Santos)** e **Barcarena (PA)**, avançam os projetos **Raia (BM-C-33)** e **SEAP** e negocia-se a importação de gás argentino de Vaca Muerta."
+            "**2024–2026**: a inauguração da **Rota 3** e do **Complexo Boaventura** (Itaboraí, RJ, até ≈ 21 Mm³/d) amplia a entrega doméstica do Pré-Sal, somada aos futuros projetos de gás livre de **Raia (BM-C-33)** e **SEAP**.",
+            "No oeste, o declínio boliviano leva Brasil e **Argentina** a viabilizar o envio de gás de **Vaca Muerta** pela infraestrutura já amortizada do GASBOL."
           ],
-          "o": "a Rota 3 chega a Itaboraí no fundo da Baía de Guanabara, complementando Rota 1 e Rota 2 e reduzindo o déficit de escoamento.",
+          "o": "no gráfico, a entrada da Rota 3 eleva o gás comercializado nacional ao seu maior patamar histórico.",
           "hl": { "p": ["Rota 3 (Pré-Sal–Itaboraí)", "Raia (BM-C-33–Cabiúnas)"], "h": ["Complexo Boaventura / Itaboraí (RJ)"], "l": ["TRSP (Santos, SP)", "GNL Barcarena (PA)"], "f": ["Raia (BM-C-33)", "Sergipe Águas Profundas (SEAP)"], "c": ["Argentina"] },
           "ch": { "m": "", "f": "g", "r": [2015, 2025], "a": [[2024, "Rota 3 e Boaventura"]], "big": 1 }
         }
@@ -1127,9 +1129,9 @@
     },
     {
       "id": "empresas-regimes",
-      "t": "Do monopólio ao mercado aberto: Petrobras, ANP e operadoras",
-      "sub": "1938–2026 · do CNP à Petrobras, contratos de risco, ANP, Partilha e independentes",
-      "ideia": "O modelo institucional brasileiro alternou tutela estatal, monopólio integral, abertura regulada por concessões, partilha estatal no Pré-Sal e novo ciclo de desinvestimentos e múltiplos operadores.",
+      "t": "Do monopólio estatal ao mercado plural",
+      "sub": "1938–2026 · CNP, Petrobras, concessão, partilha e novas operadoras",
+      "ideia": "A regulação brasileira oscilou entre centralização estatal e abertura competitiva, chegando hoje a um arranjo misto com liderança da Petrobras no Pré-Sal, majors globais e independentes.",
       "L": {
         "p": "o",
         "on": ["lFld", "lPip", "lBas", "lCtry", "lNames"]
@@ -1138,11 +1140,11 @@
         {
           "y": 1938,
           "v": [-38.5, -12.8, 5.8],
-          "t": "CNP: a tutela estatal do subsolo",
+          "t": "CNP: tutela estatal do subsolo",
           "x": [
-            "**1938–1952**: após o Código de Minas (1934), Getúlio Vargas cria o **CNP** (1938), que descobre Lobato (1939) e Candeias (1941) e ergue a primeira refinaria estatal em Mataripe."
+            "**1934–1952**: após o Código de Minas atribuir o subsolo à União (1934), o **CNP** (1938) nacionaliza o refino, descobre Lobato e Candeias e inaugura Mataripe na Bahia."
           ],
-          "o": "toda a atividade nasce sob o selo estatal do CNP no Recôncavo Baiano.",
+          "o": "no gráfico de empresas, os primeiros barris comerciais nascem diretamente sob gestão estatal do CNP.",
           "hl": { "f": ["Lobato", "Candeias", "Dom João"], "h": ["RLAM / Mataripe (BA)"] },
           "hc": "cnp",
           "ch": { "m": "e", "f": "o", "r": [1939, 1960], "k": "cnp" }
@@ -1150,12 +1152,12 @@
         {
           "y": 1953,
           "v": [-43.0, -18.0, 3.6],
-          "t": "Lei 2.004: o monopólio da Petrobras",
+          "t": "Lei 2.004: monopólio da Petrobras",
           "x": [
-            "**1953**: após a campanha 'O Petróleo é Nosso', a Lei nº 2.004 cria a **Petrobras** com monopólio da pesquisa, lavra, refino e transporte marítimo.",
-            "Por mais de quarenta anos, quase todo o gráfico de empresas tem uma única cor."
+            "**1953–1995**: a Lei nº 2.004 entrega à **Petrobras** a exclusividade da exploração, lavra, refino e transporte marítimo.",
+            "Sob o monopólio, a empresa constrói escala industrial e lidera sozinha a abertura da Bacia de Campos."
           ],
-          "o": "no gráfico de empresas, a Petrobras responde pela totalidade da produção nacional.",
+          "o": "no gráfico de empresas, por mais de quatro décadas toda a curva nacional pertence a uma única operadora.",
           "hl": { "b": ["Recôncavo", "Sergipe-Alagoas"], "h": ["RPBC (Cubatão, SP)", "RLAM / Mataripe (BA)"] },
           "hc": "petrobras",
           "ch": { "m": "e", "f": "o", "r": [1953, 1995], "k": "petrobras", "big": 1 }
@@ -1163,12 +1165,12 @@
         {
           "y": 1975,
           "v": [-45.5, -24.5, 4.8],
-          "t": "Contratos de risco na crise do petróleo",
+          "t": "Contratos de risco nos choques externos",
           "x": [
-            "**1975–1988**: sem revogar o monopólio, o governo Geisel permite **contratos de risco** com estrangeiras (Shell, Exxon, BP, Elf) para ampliar a sísmica.",
-            "O único grande achado comercial estrangeiro foi o gás de **Merluza** (Pecten/Shell, 1979/1984); a Constituição de 1988 proibiu novos contratos desse tipo."
+            "**1975–1988**: pressionado pela conta externa, o governo Geisel permite **contratos de risco** com multinacionais (Shell/Pecten, Exxon, BP) sem alterar a titularidade estatal.",
+            "Apenas **Merluza** (gás em Santos) resulta em campo comercial; a Constituição de 1988 encerra novas contratações desse formato."
           ],
-          "o": "Merluza em Santos destaca-se como legado dos contratos de risco antes da abertura dos anos 1990.",
+          "o": "Merluza permanece na Bacia de Santos como único campo comercial herdado dos contratos de risco.",
           "hl": { "f": ["Merluza", "Garoupa"], "b": ["Santos", "Campos"] },
           "hc": "shell",
           "ch": { "m": "", "r": [1970, 1995], "b": [1975, 1988], "a": [[1975, "contratos de risco"]] }
@@ -1178,10 +1180,10 @@
           "v": [-41.0, -21.5, 4.4],
           "t": "Lei do Petróleo, ANP e concessões",
           "x": [
-            "**1995–1997**: a Emenda Constitucional nº 9 e a Lei nº 9.478 criam a **ANP**, o **CNPE** e o regime de **concessão**, atraindo Shell, Chevron, Equinor, Repsol e Galp.",
-            "Em 1998 nasce a **Transpetro** para operar dutos e terminais, e em 1999 a **TBG** inaugura o GASBOL."
+            "**1995–1997**: a EC nº 9 e a Lei nº 9.478 criam a **ANP** e o regime de **concessão**, permitindo consórcios e operação 100% privada.",
+            "A Petrobras forma parcerias com BG/Shell, Galp e Repsol em Santos — onde descobre Tupi — enquanto Chevron e Equinor desenvolvem campos pesados em Campos."
           ],
-          "o": "no gráfico de empresas, começam a surgir fatias de operadoras estrangeiras em Campos e no Espírito Santo.",
+          "o": "no gráfico de empresas, fatias privadas começam a aparecer a partir dos anos 2000.",
           "hl": { "f": ["Frade", "Peregrino", "Jubarte (Parque das Baleias)"], "p": ["GASBOL (Bolívia–Brasil)"] },
           "hc": "equinor",
           "ch": { "m": "e", "f": "o", "r": [1995, 2015], "a": [[1997, "Lei do Petróleo"]] }
@@ -1189,12 +1191,12 @@
         {
           "y": 2010,
           "v": [-42.6, -24.9, 5.1],
-          "t": "Pré-Sal: Cessão Onerosa e Lei de Partilha",
+          "t": "Partilha e Cessão Onerosa no Pré-Sal",
           "x": [
-            "**2010**: diante do baixo risco geológico e megavolumes do Pré-Sal, o Brasil cria o regime de **Partilha de Produção** (Lei nº 12.351) e a estatal **PPSA**.",
-            "No mesmo ano, a **Cessão Onerosa** transfere 5 bilhões de barris (Búzios, Atapu, Sépia, Itapu) para a Petrobras em capitalização recorde de US$ 70 bilhões."
+            "**2010**: para capturar maior renda estatal nas megajazidas de baixo risco do Pré-Sal, a Lei nº 12.351 cria a **Partilha de Produção** e a **PPSA**, enquanto a **Cessão Onerosa** aloca 5 bilhões de barris (com **Búzios**) à Petrobras.",
+            "**2013**: o consórcio de **Mero (Libra)** une Petrobras, Shell, TotalEnergies, CNOOC e CNPC."
           ],
-          "o": "o Polígono do Pré-Sal concentra consórcios com Petrobras, Shell, TotalEnergies, Galp, CNOOC e CNPC.",
+          "o": "no gráfico de empresas, a entrada de Tupi e Sapinhoá impulsiona tanto a Petrobras quanto sócias como Shell e Galp.",
           "hl": { "b": ["Santos"], "f": ["Tupi (Lula)", "Búzios", "Mero (Libra)", "Sapinhoá"] },
           "hc": "cnooc",
           "ch": { "m": "e", "f": "o", "r": [2007, 2020], "a": [[2010, "Partilha e Cessão"]], "big": 1 }
@@ -1202,26 +1204,26 @@
         {
           "y": 2016,
           "v": [-42.2, -23.6, 4.7],
-          "t": "Abertura do Pré-Sal e desinvestimentos pós-Lava Jato",
+          "t": "Fim da operação única e venda de ativos",
           "x": [
-            "**2016–2021**: a Lei nº 13.365/2016 encerra a exclusividade de operação da Petrobras na Partilha, atraindo ExxonMobil e Equinor (Bacalhau).",
-            "Pressionada pela dívida, a Petrobras vende **NTS** (2017), **TAG** (2019), refinarias (**RLAM/Mataripe**, **REMAN**) e dezenas de campos maduros."
+            "**2016–2021**: a Lei nº 13.365 torna opcional a operação da Petrobras na partilha, viabilizando projetos liderados por estrangeiras como **Bacalhau** (Equinor/ExxonMobil/Galp).",
+            "Para reduzir dívidas, a estatal vende gasodutos (**NTS**, **TAG**), refinarias (**RLAM**, **REMAN**) e dezenas de campos em terra e águas rasas."
           ],
-          "o": "no gráfico de empresas, a participação privada e estrangeira na produção brasileira cresce de forma contínua.",
+          "o": "no gráfico de empresas, a parcela somada das parceiras privadas e estrangeiras supera um quarto do total nacional.",
           "hl": { "f": ["Bacalhau", "Raia (BM-C-33)"], "h": ["RLAM / Mataripe (BA)", "REMAN (Manaus, AM)"] },
           "hc": "shell",
-          "ch": { "m": "e", "f": "o", "r": [2012, 2025], "k": "shell", "a": [[2016, "abertura Pré-Sal"], [2021, "venda RLAM"]] }
+          "ch": { "m": "e", "f": "o", "r": [2012, 2025], "k": "shell", "a": [[2016, "Lei 13.365"], [2021, "venda RLAM"]] }
         },
         {
-          "y": 2022,
+          "y": 2025,
           "v": [-41.5, -19.0, 3.8],
-          "t": "Ecossistema plural: Petrobras, majors e independentes",
+          "t": "Mercado plural: Petrobras, majors e independentes",
           "x": [
-            "**2022–2026**: enquanto a Petrobras concentra investimentos no Pré-Sal (Búzios 1.000 kbpd em 2025) e na Foz do Amazonas (Morpho, 2026), operadoras independentes (**PRIO**, **Brava Energia**, **Eneva**, **Karoon**) assumem campos maduros e gás terrestre.",
-            "O Brasil combina Partilha, Concessão e desverticalização do gás sob regulação da ANP."
+            "**2022–2026**: o país consolida divisão clara de papéis: a **Petrobras** foca em megaprojetos ultraprofundos (**Búzios** acima de 1 Mbpd, Mero e **Morpho** na Foz do Amazonas) ao lado de **Shell**, **Equinor**, **TotalEnergies**, **ExxonMobil**, **CNOOC** e **CNPC**.",
+            "Nas bacias maduras e terrestres, **PRIO** (Peregrino, Albacora Leste, Frade), **Brava Energia**, **Eneva** e **Karoon** sustentam emprego e produção."
           ],
-          "o": "o mapa reúne estatais, majors europeias, americanas e chinesas e independentes brasileiras operando lado a lado.",
-          "hl": { "f": ["Búzios", "Albacora Leste", "Frade", "Papa-Terra", "Parque dos Gaviões (Gavião Real)", "Poço Morpho (Foz do Amazonas)"] },
+          "o": "no gráfico de empresas, convive a liderança da Petrobras com mais de uma dezena de produtores relevantes.",
+          "hl": { "f": ["Búzios", "Bacalhau", "Peregrino", "Albacora Leste", "Papa-Terra", "Parque dos Gaviões (Gavião Real)", "Poço Morpho (Foz do Amazonas)"] },
           "hc": "prio",
           "ch": { "m": "e", "f": "o", "r": [2015, 2025], "k": ["petrobras", "shell", "prio", "equinor"], "big": 1 }
         }
@@ -1230,44 +1232,44 @@
   ],
   "READ": [
     [
-      ["José Luciano de Mattos Dias & Maria Ana Quaglino, *A Questão do Petróleo no Brasil: uma história da Petrobras* (FGV/CPDOC, 1993)", "das concessões imperiais e de Monteiro Lobato ao CNP e à criação da Petrobras"],
-      ["Gabriel Cohn, *Petróleo e Nacionalismo* (1968)", "o debate político e econômico em torno da Lei nº 2.004/1953"],
-      ["Maria Augusta Tibiriçá Miranda, *O Petróleo é Nosso* (1983)", "a mobilização social pela criação da estatal"]
+      ["José Luciano de Mattos Dias & Maria Ana Quaglino, *A Questão do Petróleo no Brasil: uma história da Petrobras* (FGV/CPDOC, 1993)", "das concessões imperiais e de Monteiro Lobato ao CNP e à Lei nº 2.004"],
+      ["Gabriel Cohn, *Petróleo e Nacionalismo* (1968)", "o embate político e econômico na formação do monopólio estatal"],
+      ["Maria Augusta Tibiriçá Miranda, *O Petróleo é Nosso* (1983)", "a campanha popular pela criação da Petrobras"]
     ],
     [
-      ["Dias & Quaglino, *A Questão do Petróleo no Brasil* (1993), cap. 4 e 5", "os anos iniciais da Petrobras, a Refinaria de Cubatão e o Recôncavo Baiano"],
-      ["Walter K. Link, *Relatório sobre as Bacias Sedimentares Brasileiras* (1960) e debates no Congresso", "o diagnóstico sobre as bacias terrestres e a antecipação do potencial offshore"],
-      ["Daniel Yergin, *O Petróleo* (*The Prize*, 1991), cap. 25 e 26", "o petróleo barato do Oriente Médio e a fundação da OPEP em 1960"]
+      ["Dias & Quaglino, *A Questão do Petróleo no Brasil* (1993), cap. 4 e 5", "a construção das refinarias, o Recôncavo Baiano e o CENAP"],
+      ["Walter K. Link, *Relatório sobre as Bacias Sedimentares Brasileiras* (1960)", "os limites terrestres e a recomendação de ir para a plataforma continental"],
+      ["Daniel Yergin, *O Petróleo* (*The Prize*, 1991), cap. 25 e 26", "o mercado mundial nos anos 1950 e a fundação da OPEP em Bagdá"]
     ],
     [
-      ["Daniel Yergin, *O Petróleo* (*The Prize*, 1991), cap. 29 e 33", "os choques do petróleo de 1973 e 1979 e a revolução de preços da OPEP"],
-      ["Dias & Quaglino, *A Questão do Petróleo no Brasil* (1993), cap. 6", "os contratos de risco, a Braspetro no Iraque e os primeiros campos da Bacia de Campos"],
-      ["Tamás Szmrecsányi & Eduardo Moreira, *O Proálcool e a economia canavieira* (estudos FEA/Unicamp)", "a resposta energética brasileira pelo etanol após 1975"]
+      ["Daniel Yergin, *O Petróleo* (*The Prize*, 1991), cap. 29 e 33", "o embargo de 1973, a Revolução Iraniana e os dois choques do barril"],
+      ["Dias & Quaglino, *A Questão do Petróleo no Brasil* (1993), cap. 6", "Garoupa, contratos de risco e a atuação da Braspetro em Majnoon"],
+      ["Tamás Szmrecsányi & Eduardo Moreira, estudos sobre o *Proálcool* (Unicamp)", "a substituição da gasolina pelo etanol de cana após 1975"]
     ],
     [
-      ["Mauro Rochlin & Petrobras/CENPES, *PROCAP: A Conquista das Águas Profundas* (memória técnica)", "o salto tecnológico de Albacora, Marlim e Roncador em lâminas d'água profundas"],
-      ["Helder Queiroz Pinto Jr. et al., *Economia da Energia* (2007)", "fundamentos da transição regulatória do monopólio à abertura constitucional de 1995"],
-      ["ANP, *Anuário Estatístico Brasileiro do Petróleo, Gás Natural e Biocombustíveis*", "séries históricas da consolidação da Bacia de Campos e descoberta de Urucu"]
+      ["Carlos Alberto Oliveira & CENPES/Petrobras, memória técnica do *PROCAP*", "o desenvolvimento submarino para Albacora, Marlim e Roncador"],
+      ["Helder Queiroz Pinto Jr. et al., *Economia da Energia* (2007)", "do monopólio constitucional de 1988 à Emenda Constitucional nº 9/1995"],
+      ["ANP, *Anuário Estatístico Brasileiro do Petróleo, Gás Natural e Biocombustíveis*", "séries históricas da escalada da Bacia de Campos e de Urucu"]
     ],
     [
-      ["Helder Queiroz Pinto Jr. et al., *Economia da Energia* (2007)", "a Lei do Petróleo de 1997, criação da ANP e introdução do regime de concessão"],
-      ["Eloísa F. S. Dutra & estudos IEE/USP sobre o *GASBOL*", "a integração gasífera Bolívia–Brasil (1999) e a nacionalização boliviana de 2006"],
-      ["IBP / Petrobras, relatórios sobre o Programa Pégaso e a plataforma P-50", "o aprendizado após o naufrágio da P-36 e a autossuficiência volumétrica de 2006"]
+      ["Helder Queiroz Pinto Jr. et al., *Economia da Energia* (2007)", "a Lei nº 9.478/1997, a regulação da ANP e as rodadas de concessão"],
+      ["Edmar Almeida, *Economia do Gás Natural* (2015)", "a estruturação do GASBOL, a crise boliviana de 2006 e o mercado termelétrico"],
+      ["Relatórios da ANP sobre o acidente da P-36 (2001) e marcos da P-50 (2006)", "segurança offshore e a chegada à autossuficiência volumétrica"]
     ],
     [
-      ["Fábio Giambiagi & Paulo César Ribeiro, *Pré-Sal: o desafio da renda petrolífera* (2009–2011)", "Cessão Onerosa, capitalização recorde de 2010, Lei de Partilha e Fundo Social"],
-      ["Pré-Sal Petróleo S.A. (PPSA), relatórios anuais dos contratos de partilha", "governança de Libra/Mero, Búzios e dos campos do Polígono do Pré-Sal"],
-      ["EPE, *Balanço Energético Nacional (BEN)*", "crescimento da produção de óleo e gás no Pré-Sal e entrada dos primeiros terminais de GNL"]
+      ["Fábio Giambiagi & Lucas Pedreira, *Pré-Sal: a oportunidade e o risco* (2011–2013)", "Tupi, Cessão Onerosa (Búzios), capitalização de 2010 e Lei de Partilha"],
+      ["Pré-Sal Petróleo S.A. (PPSA), relatórios anuais de gestão dos contratos de partilha", "excedente em óleo da União em Mero, Búzios, Sépia e Atapu"],
+      ["EPE, *Balanço Energético Nacional (BEN)*", "evolução da produção bruta, reinjeção de gás e terminais de GNL"]
     ],
     [
-      ["Rodrigo Leão & estudos INEEP / FGV Energia (2016–2022)", "impactos da Lava Jato, desinvestimentos da Petrobras, venda de NTS/TAG e RLAM"],
-      ["ANP & EPE, análises sobre a Nova Lei do Gás (Lei nº 14.134/2021)", "desverticalização do transporte, terminais privados de GNL e independentes em campos maduros"],
-      ["Daniel Yergin, *The New Map* (2020)", "o impacto global da revolução do shale americano e a nova geografia do GNL"]
+      ["Estudos FGV Energia e IBP sobre desinvestimentos e abertura (2016–2022)", "reforma da partilha (Lei 13.365), venda de NTS/TAG/RLAM e ascensão das independentes"],
+      ["ANP & EPE, cadernos sobre a *Nova Lei do Gás* (Lei nº 14.134/2021)", "desverticalização do transporte, livre acesso e terminais privados de GNL"],
+      ["Daniel Yergin, *O Novo Mapa* (*The New Map*, 2020)", "o impacto global do shale dos EUA sobre preços e fluxos de GNL"]
     ],
     [
-      ["ANP, *Boletim Mensal da Produção de Petróleo e Gás Natural* e *Anuário Estatístico* (2023–2026)", "recordes de Búzios, superávit de exportação de óleo bruto e importação de diesel russo"],
-      ["EPE, *Plano Decenal de Expansão de Energia (PDE)*", "Rota 3 / Boaventura, Raia (BM-C-33), SEAP e integração sul-americana com Vaca Muerta"],
-      ["IEA, *Oil Market Report* e *World Energy Outlook* (2024–2026)", "inserção do Brasil no Top 8 mundial, diálogo com a OPEP+ e novas fronteiras atlânticas"]
+      ["ANP, *Boletim Mensal da Produção de Petróleo e Gás Natural* (2024–2026)", "liderança de Búzios acima de 1 milhão bpd, estreia de Bacalhau e bacias maduras"],
+      ["EPE, *Plano Decenal de Expansão de Energia (PDE)*", "Rota 3 / Complexo Boaventura, Raia (BM-C-33), SEAP e integração com Vaca Muerta"],
+      ["MDIC / Comex Stat e IEA, *Oil Market Report* (2023–2026)", "exportações recordes para a China, compras de diesel russo e fronteira da Margem Equatorial"]
     ]
   ]
 }

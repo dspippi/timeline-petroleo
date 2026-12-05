@@ -9,10 +9,10 @@
   function lsGet(){try{return localStorage.getItem(KEY);}catch(e){return null;}}
   function lsSet(v){try{localStorage.setItem(KEY,v);}catch(e){}}
   var root=null,prevFocus=null;
-  var TXT_D=[["Estudar","Oito capítulos e quatro trilhas temáticas, em ordem. O mapa vai ao ano e ao lugar certos e mostra só o que importa."],
-   ["Explorar","O atlas completo: campos, dutos, Polígono do Pré-Sal, comércio, resumo do ano e gráfico. Em Mapa você troca a visão e a projeção."],
-   ["Linha do tempo","Na base da tela: de 1858 ao Pré-Sal e à Margem Equatorial, com eras, governantes e regimes. As setas ← e → pulam de marco em marco."],
-   ["Gráfico e fontes","Produção, preços, câmbio (R$/US$), bacias, comércio, empresas e mundo. O botão Fontes e a tabela de dados mostram a origem de cada número."]];
+  var TXT_D=[["Estudar","Oito capítulos cronológicos e quatro trilhas temáticas. Em cada parada, o mapa e o gráfico destacam apenas o essencial."],
+   ["Explorar","O painel completo: bacias, Polígono do Pré-Sal, campos (como Tupi e Búzios), dutos, refinarias, comércio e resumo anual."],
+   ["Linha do tempo","Na base da tela, de 1858 a hoje: eras, presidentes da República e da Petrobras e regimes regulatórios. Use ← e → para avançar."],
+   ["Gráfico e fontes","Produção, Brent, câmbio (R$/US$), bacias, comércio, empresas, fluxos e mundo. O botão Fontes abre as notas e a tabela anual."]];
   var TXT_M=[["Linha do tempo","Arraste o ano ou use ‹ e › para pular de marco em marco, de 1858 a hoje."],
    ["Mapa ou gráfico","Alterne no alto. Petróleo em kbpd, gás em Mm³/d."],
    ["Toque nas marcas","Campos, dutos e países abrem uma ficha com o texto e as fontes."]];

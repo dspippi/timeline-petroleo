@@ -153,20 +153,20 @@
     "TRSP (Santos, SP)"
   ],
   "chapters": [
-    { "id": "c1", "t": "Antes da Petrobras", "sub": "1858–1953 · concessões, CNP, Lobato e a campanha do monopólio" },
-    { "id": "c2", "t": "Recôncavo, refino e Relatório Link", "sub": "1953–1968 · o petróleo baiano, as refinarias e o salto para o mar" },
-    { "id": "c3", "t": "Choques do petróleo, Campos e Proálcool", "sub": "1968–1984 · a crise externa, Garoupa e a resposta energética" },
-    { "id": "c4", "t": "A conquista das águas profundas", "sub": "1984–1997 · Albacora, Marlim, Roncador e liderança tecnológica" },
-    { "id": "c5", "t": "Fim do monopólio, ANP e GASBOL", "sub": "1997–2006 · abertura, gás boliviano e autossuficiência" },
-    { "id": "c6", "t": "A revolução do Pré-Sal", "sub": "2006–2014 · Tupi, Búzios, Lei de Partilha e capitalização" },
-    { "id": "c7", "t": "Crise, Lava Jato e novas operadoras", "sub": "2014–2022 · choque de preços, desinvestimentos e independentes" },
-    { "id": "c8", "t": "Potência exportadora, gás e Margem Equatorial", "sub": "2022–hoje · Top 8 mundial, Rota 3 e Foz do Amazonas" }
+    { "id": "c1", "t": "Das concessões à Petrobras", "sub": "1858–1953 · buscas pioneiras, Lobato e monopólio estatal" },
+    { "id": "c2", "t": "Petróleo baiano, refino e ida ao mar", "sub": "1953–1968 · Recôncavo, refinarias, Relatório Link e Guaricema" },
+    { "id": "c3", "t": "Choques externos, Campos e Proálcool", "sub": "1968–1984 · crise de importação, Garoupa e etanol" },
+    { "id": "c4", "t": "Salto para águas profundas", "sub": "1984–1997 · Albacora, Marlim, Urucu e Roncador" },
+    { "id": "c5", "t": "Abertura, gás boliviano e autossuficiência", "sub": "1997–2006 · Lei do Petróleo, GASBOL e plataforma P-50" },
+    { "id": "c6", "t": "Descoberta e partilha do Pré-Sal", "sub": "2006–2014 · Tupi, Cessão Onerosa (Búzios) e regime de partilha" },
+    { "id": "c7", "t": "Crise, venda de ativos e novos atores", "sub": "2014–2022 · Lava Jato, desinvestimentos, majors e independentes" },
+    { "id": "c8", "t": "Exportação recorde, Búzios e novas fronteiras", "sub": "2022–hoje · China e Rússia, Rota 3 e Foz do Amazonas" }
   ],
   "trails": [
-    { "id": "imp-exp", "t": "Do importador vulnerável ao exportador global" },
-    { "id": "marcha-mar", "t": "A marcha para o mar: de Lobato ao Pré-Sal e à Foz do Amazonas" },
-    { "id": "gas-brasil", "t": "O dilema do gás: GASBOL, GNL e as Rotas do Pré-Sal" },
-    { "id": "empresas-regimes", "t": "Do monopólio ao mercado aberto: Petrobras, ANP e operadoras" }
+    { "id": "imp-exp", "t": "De importador vulnerável a grande exportador" },
+    { "id": "marcha-mar", "t": "Da terra rasa às águas ultraprofundas" },
+    { "id": "gas-brasil", "t": "O dilema do gás: importação, reinjeção e malha" },
+    { "id": "empresas-regimes", "t": "Do monopólio estatal ao mercado plural" }
   ],
   "countries": [
     "China",

@@ -802,7 +802,7 @@ const TRADE = [
     oi: { "Estados Unidos": 260, "Arábia Saudita": 95, "Argélia": 45, "Nigéria": 25 },
     oe: { "China": 740, "Estados Unidos": 150, "Países Baixos": 65, "Espanha": 55, "Chile": 50, "Portugal": 40, "Singapura": 40, "Índia": 35, "Coreia do Sul": 25, "Uruguai": 10 },
     gi: { "Bolívia": 6.43, "Estados Unidos": 2.2, "Catar": 0.5, "Trinidad e Tobago": 0.52 },
-    n: "Pré-Sal consolida o Brasil entre os maiores exportadores globais; China absorve ~60%"
+    n: "Pré-Sal consolida o Brasil entre os maiores exportadores globais; China absorve ≈ 60%"
   },
   {
     y: 2021,
@@ -830,7 +830,7 @@ const TRADE = [
     oi: { "Estados Unidos": 180, "Rússia": 150, "Arábia Saudita": 75, "Argélia": 35, "Guiana": 35 },
     oe: { "China": 850, "Estados Unidos": 275, "Espanha": 175, "Países Baixos": 155, "Portugal": 90, "Chile": 85, "Singapura": 80, "Índia": 65, "Coreia do Sul": 55, "Uruguai": 20 },
     gi: { "Bolívia": 4.80, "Estados Unidos": 2.50, "Nigéria": 0.15 },
-    n: "Recorde exportador com Búzios a 1 Mbpd e menor dependência do gás boliviano após a Rota 3"
+    n: "Recorde exportador com Búzios na liderança acima de 1 Mbpd, estreia de Bacalhau e menor peso boliviano após a Rota 3"
   }
 ];
 

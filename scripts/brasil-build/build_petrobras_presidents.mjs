@@ -76,7 +76,7 @@ async function fetchJson(url) {
 
 async function fetchPageImage(wikiPage) {
   if (!wikiPage) return null;
-  const url = `https://pt.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(decodeURIComponent(wikiPage))}&prop=pageimages&pithumbsize=160&format=json`;
+  const url = `https://pt.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(decodeURIComponent(wikiPage))}&prop=pageimages&pithumbsize=330&format=json`;
   const data = await fetchJson(url);
   const pages = Object.values(data?.query?.pages || {});
   const th = pages[0]?.thumbnail?.source;
@@ -90,6 +90,9 @@ async function fetchPageImage(wikiPage) {
 async function downloadImage(cand, slug) {
   const urls = [];
   if (cand.src) urls.push(cand.src);
+  if (cand.src && /\/330px-([^/]+)$/.test(cand.src)) {
+    urls.push(cand.src.replace(/\/330px-([^/]+)$/, "/250px-$1"));
+  }
   if (cand.origSrc && cand.origSrc !== cand.src) urls.push(cand.origSrc);
 
   let lastErr = null;
@@ -185,8 +188,10 @@ for (const table of tables) {
       const fname = decodeURIComponent((origSrc.split("/").pop() || "").replace(/^\d+px-/, ""));
       if (!PLACEHOLDER_RE.test(fname) && !PLACEHOLDER_RE.test(origSrc)) {
         let src = origSrc;
-        if (!/lossy-page1-/i.test(origSrc)) {
-          src = origSrc.replace(/\/(\d+)px-([^/]+)$/, "/160px-$2");
+        if (/lossy-page1-\d+px-/i.test(origSrc)) {
+          src = origSrc.replace(/lossy-page1-\d+px-/i, "lossy-page1-330px-");
+        } else {
+          src = origSrc.replace(/\/(\d+)px-([^/]+)$/, "/330px-$2");
         }
         tableImg = { src, origSrc, file: fname };
       }

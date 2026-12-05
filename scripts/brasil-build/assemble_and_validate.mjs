@@ -19,6 +19,7 @@ const BASINS = geo.BASINS.map((b) => ({
   y: b.y,
   grp: b.grp || groupByBasin.get(b.n) || "Outros",
   l: b.l,
+  d: b.d,
   g: b.g,
 }));
 
@@ -71,9 +72,9 @@ const lines = [
   `const WMK_EV=${JSON.stringify(stats.WMK_EV)};`,
   `const EVENTS=${JSON.stringify(editorial.EVENTS)};`,
   `const DISC=${JSON.stringify(geo.DISC)};`,
-  `const DISC_EST={};`,
+  `const DISC_EST=new Set();`,
   `const FPROD=${JSON.stringify(stats.FPROD)};`,
-  `const FADJ_GZ={};`,
+  `const FADJ_GZ=new Set();`,
   `const TRADE=${JSON.stringify(stats.TRADE)};`,
   `const BPROD=${JSON.stringify(stats.BPROD)};`,
   `const TTOT=${JSON.stringify(stats.TTOT)};`,
@@ -120,7 +121,10 @@ const lngSet = new Set(ctx.LNG.map((l) => l.n));
 const seaSet = new Set(ctx.SEA.map((s) => s.n));
 
 for (const b of contract.basins) assert(basinSet.has(b.n), `Missing basin: ${b.n}`);
-for (const b of ctx.BASINS) assert(Boolean(b.grp), `Basin ${b.n} missing grp`);
+for (const b of ctx.BASINS) {
+  assert(Boolean(b.grp), `Basin ${b.n} missing grp`);
+  assert(typeof b.d === "string" && b.d.length > 20, `Basin ${b.n} missing description d`);
+}
 
 for (const f of ctx.FIELDS) {
   assert(basinSet.has(f.b), `Field ${f.n} references unknown basin ${f.b}`);
@@ -128,6 +132,7 @@ for (const f of ctx.FIELDS) {
   assert(f.c[0] >= -180 && f.c[0] <= 180 && f.c[1] >= -90 && f.c[1] <= 90, `Out-of-bounds coords on field ${f.n}`);
   assert(ctx.DISC[f.n] != null, `Field ${f.n} missing in DISC`);
   assert(ctx.FPROD[f.n] != null, `Field ${f.n} missing in FPROD`);
+  assert(Array.isArray(f.note) && f.note.length > 0 && f.note.every((p) => typeof p === "string" && p.length > 20), `Field ${f.n} missing didactic note array`);
 }
 for (const fn of Object.keys(ctx.FPROD)) assert(fieldSet.has(fn), `FPROD entry ${fn} missing from FIELDS`);
 for (const dn of Object.keys(ctx.DISC)) assert(fieldSet.has(dn), `DISC entry ${dn} missing from FIELDS`);
@@ -187,21 +192,22 @@ for (const y of [1960, 1970, 1980, 1990, 2000, 2010, 2015, 2020, 2024, 2025]) {
 const caps = ctx.CAPITULOS || ctx.window.CAPITULOS || [];
 assert(caps.length === 8, `Expected 8 chapters, got ${caps.length}`);
 const fotos = ctx.window.FOTOS || {};
-for (const c of caps) {
+const allTrails = [...caps, ...(ctx.TRAILS || []).filter((t) => !t.cap)];
+for (const c of allTrails) {
   let prevY = -Infinity;
   for (const st of c.s || []) {
-    assert(st.y >= prevY, `Chapter ${c.id} step "${st.t}" (${st.y}) goes backwards after ${prevY}`);
+    assert(st.y >= prevY, `Trail/Chapter ${c.id} step "${st.t}" (${st.y}) goes backwards after ${prevY}`);
     prevY = st.y;
     if (st.hl) {
-      for (const fn of st.hl.f || []) assert(fieldSet.has(fn), `Chapter ${c.id} "${st.t}" hl.f unknown field: ${fn}`);
-      for (const pn of st.hl.p || []) assert(pipeSet.has(pn), `Chapter ${c.id} "${st.t}" hl.p unknown pipe: ${pn}`);
-      for (const bn of st.hl.b || []) assert(basinSet.has(bn), `Chapter ${c.id} "${st.t}" hl.b unknown basin: ${bn}`);
-      for (const hn of st.hl.h || []) assert(hubSet.has(hn), `Chapter ${c.id} "${st.t}" hl.h unknown hub: ${hn}`);
-      for (const ln of st.hl.l || []) assert(lngSet.has(ln), `Chapter ${c.id} "${st.t}" hl.l unknown lng: ${ln}`);
-      for (const sn of st.hl.s || []) assert(seaSet.has(sn), `Chapter ${c.id} "${st.t}" hl.s unknown sea: ${sn}`);
+      for (const fn of st.hl.f || []) assert(fieldSet.has(fn), `${c.id} "${st.t}" hl.f unknown field: ${fn}`);
+      for (const pn of st.hl.p || []) assert(pipeSet.has(pn), `${c.id} "${st.t}" hl.p unknown pipe: ${pn}`);
+      for (const bn of st.hl.b || []) assert(basinSet.has(bn), `${c.id} "${st.t}" hl.b unknown basin: ${bn}`);
+      for (const hn of st.hl.h || []) assert(hubSet.has(hn), `${c.id} "${st.t}" hl.h unknown hub: ${hn}`);
+      for (const ln of st.hl.l || []) assert(lngSet.has(ln), `${c.id} "${st.t}" hl.l unknown lng: ${ln}`);
+      for (const sn of st.hl.s || []) assert(seaSet.has(sn), `${c.id} "${st.t}" hl.s unknown sea: ${sn}`);
     }
-    if (!fotos[`${c.id}:${st.t}`]) {
-      // informational only
+    if (!c.cap) {
+      assert(Boolean(fotos[`${c.id}:${st.t}`]), `Thematic trail ${c.id} step "${st.t}" missing mapped photo in fotos.js`);
     }
   }
 }

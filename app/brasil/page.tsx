@@ -3,7 +3,7 @@ import BrasilFrame from "@/components/BrasilFrame";
 
 const titulo = "Atlas Geopolítico do Brasil";
 const descricao =
-  "Atlas interativo da geopolítica do petróleo, do gás natural e do Proálcool no Brasil, de 1858 a hoje: mapa, dutos, campos, Pré-Sal, empresas, comércio exterior e capítulos guiados.";
+  "Atlas interativo do petróleo, do gás natural e dos biocombustíveis no Brasil (1858–hoje): bacias, Pré-Sal, Búzios, dutos, refinarias, empresas, comércio exterior e capítulos guiados.";
 
 export const metadata: Metadata = {
   title: titulo,

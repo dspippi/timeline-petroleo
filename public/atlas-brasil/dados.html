@@ -238,7 +238,9 @@ $("#csv").addEventListener("click",()=>{if(CUR.src)return;const q=v=>`"${String(
  const lines=[["Ano",...COLS.map(c=>`${c.label} (${c.unit})`)].map(q).join(";")];
  ROWS.forEach(([y,cells])=>lines.push([y,...cells.map((c,i)=>!c?"":COLS[i].text?c.t:(Math.round(c.v*100)/100).toString().replace(".",",")+(c.a||COLS[i].sum?"":" (interp.)"))].map(q).join(";")));
  const b=new Blob(["\uFEFF"+lines.join("\n")],{type:"text/csv"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`atlas_brasil_${CUR.id}.csv`;a.click();});
-{const th=$("#thBtn"),mq=matchMedia("(prefers-color-scheme:dark)");
+{const back=$("#backAtlas"),fromMob=/[?&]from=mobile/.test(location.search)||/atlas-brasil-mobile/.test(document.referrer||"")||matchMedia("(max-width:700px)").matches;
+ if(back&&fromMob)back.href="../atlas-brasil-mobile/index.html";
+ const th=$("#thBtn"),mq=matchMedia("(prefers-color-scheme:dark)");
  const isD=()=>{const t=document.documentElement.getAttribute("data-theme");return t?t==="dark":mq.matches;};
  const sync=()=>{if(!th)return;const d=isD();th.textContent=d?"☀":"☾";th.title=d?"Tema claro":"Tema escuro";};
  if(th)th.addEventListener("click",()=>{const t=isD()?"light":"dark";document.documentElement.setAttribute("data-theme",t);store.set("atlasTheme",t);store.set("mTheme",t);sync();});

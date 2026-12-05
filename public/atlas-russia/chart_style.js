@@ -1,6 +1,22 @@
 /* Hierarquia visual do gráfico, compartilhada pelos atlas da Rússia e do Brasil:
    produção (petróleo e gás) em destaque; Brent e câmbio como contexto.
    Para ajustar a aparência, mude apenas CFG. */
+// Cor de cada país, igual em todos os gráficos dos dois atlas. Brasil é sempre amarelo.
+window.CountryColors=(function(){
+ "use strict";
+ var MAP={
+  "Brasil":"#e0a100","Estados Unidos":"#2f6fd6","Rússia":"#d32f2f","URSS":"#d32f2f","Imp. Russo":"#d32f2f","Arábia Saudita":"#1b7f3b",
+  "China":"#c2185b","Canadá":"#00838f","Irã":"#8e24aa","Iraque":"#6d4c41","Emirados Árabes":"#5c6bc0","Emirados Árabes Unidos":"#5c6bc0",
+  "Venezuela":"#ef6c00","Kuwait":"#827717","México":"#26a69a","Noruega":"#37474f","Líbia":"#9e9d24","Nigéria":"#7cb342",
+  "Catar":"#880e4f","Argélia":"#a1887f"
+ };
+ return {
+  OTHER:"#64748b",
+  has:function(n){return Object.prototype.hasOwnProperty.call(MAP,n);},
+  get:function(n,fallback){return this.has(n)?MAP[n]:(fallback||this.OTHER);}
+ };
+})();
+
 window.ChartStyle=(function(){
  "use strict";
  var CFG={

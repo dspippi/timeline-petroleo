@@ -4,8 +4,8 @@
 (function(){
  "use strict";
  var $=function(s){return document.querySelector(s);};
- var ON=["lPip","lCtry","lFlow","lMove","lCtryHov","lBas","lPresal","lSea"];
- var OFF=["lFld","lReg","lHub","lHubN","lTrade","lTv","lRel","lNames","lOps","lFsz","lPname","bLine","lPlan"];
+ var ON=["lPip","lCtry","lFlow","lMove","lCtryHov","lBas","lSea"];
+ var OFF=["lFld","lReg","lHub","lHubN","lTrade","lTv","lRel","lNames","lOps","lFsz","lPname","bLine","lPlan","lPresal"];
  var SEL={bd:"auto",lCity:"off"};
  function setBox(id,v){var e=$("#"+id);if(e&&e.checked!==v){e.checked=v;e.dispatchEvent(new Event("change",{bubbles:true}));}}
  function setSel(id,v){var e=$("#"+id);if(e&&e.value!==v&&[].some.call(e.options||[],function(o){return o.value===v;})){e.value=v;e.dispatchEvent(new Event("change",{bubbles:true}));}}
@@ -215,7 +215,16 @@
  var CAPS=(typeof CAPITULOS!=="undefined"&&Array.isArray(CAPITULOS))?CAPITULOS:ALL_TR.filter(function(t){return t.cap;});
  var LIST=CAPS.concat(ALL_TR.filter(function(t){return !t.cap;}));
  var modo=window.PERSIST_UI?LS.get("atlasBrModo","estudar"):"estudar";
- var ORDEM_ANTIGA={c1:[],c2:[],c3:[],c4:[],c5:[],c6:[],c7:[],c8:[]};
+ var ORDEM_ANTIGA={
+  c1:["Primeiras concessões na Bahia","Primeira perfuração profunda em SP","Subsolo da União e Monteiro Lobato","CNP assume pesquisa e refino","Primeiro petróleo na Bahia","Nasce a Petrobras e o monopólio"],
+  c2:["Parque estatal de refino","Formação técnica e Missão Link","Limites em terra e criação da OPEP","Carmópolis: maior campo terrestre","Guaricema: primeiro petróleo no mar"],
+  c3:["Choque de 1973 e dependência externa","Garoupa abre a Bacia de Campos","Proálcool e contratos de risco","Braspetro descobre Majnoon no Iraque","Segundo choque e carro a álcool","Campos supera a produção baiana"],
+  c4:["Albacora abre as águas profundas","Marlim e engenharia submarina própria","Urucu: óleo e gás na Amazônia","Gás em Santos e quebra do monopólio","Roncador chega às águas ultraprofundas"],
+  c5:["Lei do Petróleo, ANP e concessões","GASBOL traz o gás da Bolívia","Naufrágio da P-36 muda a segurança","Espírito Santo, privadas e carro flex","Crise na Bolívia e aposta no GNL","P-50: autossuficiência em óleo bruto"],
+  c6:["Tupi revela o Pré-Sal em Santos","Primeiros terminais de GNL e malha unificada","Cessão Onerosa, Búzios e capitalização","Regime de partilha e Fundo Social","Rota 1 e reinjeção do gás","Leilão de Mero e gás no Maranhão"],
+  c7:["Lava Jato e queda do barril","Fim da operação única e paridade de preços","Venda dos gasodutos e Rota 2","Megaleilão de Búzios e avanço estrangeiro","Nova Lei do Gás e venda de refinarias","Independentes revitalizam campos maduros"],
+  c8:["Óleo para a China e diesel da Rússia","Leilão de Pelotas no extremo sul","Rota 3 amplia escoamento do gás","Búzios lidera produção acima de 1 milhão bpd","Novos projetos de gás e conexão argentina","Poço Morpho abre a Foz do Amazonas"]
+ };
  function trilha(id){return ALL_TR.find(function(t){return t.id===id;})||CAPS.find(function(t){return t.id===id;});}
  function chavePasso(t,i){var s=t&&t.s[i];return s?s.y+"|"+s.t:null;}
  function achaIdx(t,k,titulo){

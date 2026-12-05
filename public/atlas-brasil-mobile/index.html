@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Atlas Geopolítico do Brasil — celular</title>
+<link rel="stylesheet" href="m.css">
+<link rel="stylesheet" href="/atlas-brasil/boas_vindas.css">
+<script>try{var q=new URLSearchParams(location.search).get("theme");var t=(q==="light"||q==="dark")?q:(localStorage.getItem("mTheme")||localStorage.getItem("atlasTheme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header>
+  <a id="homeLink" class="homeb" href="/" target="_top" aria-label="Voltar ao início" title="Voltar ao início">←</a>
+  <div class="ttl"><b>Atlas Geopolítico do Brasil</b><small id="era"></small></div>
+  <div class="yr" id="yr">2026</div>
+  <button class="th" id="theme" aria-label="Alternar modo dia/noite">☾</button>
+  <div class="seg" id="view" role="tablist"><button data-v="map" class="on">Mapa</button><button data-v="chart">Gráfico</button></div>
+</header>
+<main>
+  <section id="mapv">
+    <svg id="map"></svg>
+    <div class="chips" id="mapchips">
+      <button data-k="oil" class="on oil">Petróleo</button><button data-k="gas" class="on gas">Gás</button><button data-k="pipe" class="on">Dutos</button><button type="button" id="capBtn" class="capb">📖 Capítulos</button>
+    </div>
+    <button id="reset" class="fab" aria-label="Centralizar">⌖</button>
+    <div id="mleg" class="mleg" aria-label="Legenda do mapa">
+      <span><i class="mdot" style="background:var(--oil)"></i>Petróleo</span>
+      <span><i class="mdot" style="background:var(--gas);border-color:var(--gasEdge)"></i>Gás</span>
+      <span><i class="mln"></i>Duto</span>
+      <span><i class="mln dash"></i>Parado/mar</span>
+      <span><i class="mtri"></i>GNL</span>
+      <span id="legPresal"><i class="mps"></i>Pré-Sal</span>
+    </div>
+    <div id="mapnote" class="note"></div>
+  </section>
+  <section id="chartv" hidden>
+    <div class="chips" id="chips1">
+      <button data-m="s" class="on">Séries</button><button data-m="b">Bacias</button><button data-m="t">Comércio</button><button data-m="f">Fluxos</button><button data-m="e">Empresas</button><button data-m="w">Mundo</button><button id="csrc" class="info" aria-label="Fonte e notas">ⓘ</button>
+    </div>
+    <div class="chips" id="chips2"></div>
+    <div id="lg"></div>
+    <div id="zc"><span id="zr"></span><button data-z="in" aria-label="Aproximar">＋</button><button data-z="out" aria-label="Afastar">－</button><button data-z="reset" aria-label="Período inteiro">⟲</button></div>
+    <svg id="chart"></svg>
+    <div id="skBox" hidden><svg id="skSvg" role="img" aria-label="Fluxos de bacias, rotas e destinos do Brasil"></svg><div id="skMsg" class="sk-msg" hidden></div></div>
+    <div id="readout"></div>
+  </section>
+</main>
+<div id="sheet" hidden><button id="sx" aria-label="Fechar">×</button><div id="sbody"></div></div>
+<footer>
+  <div id="cap"></div>
+  <div class="bar">
+    <button id="prev" aria-label="Marco anterior">‹</button>
+    <div class="sl"><input type="range" id="slider" min="0" max="1000" step="1" value="1000" aria-label="Ano"><div id="ticks"></div></div>
+    <button id="next" aria-label="Próximo marco">›</button>
+    <button id="play" aria-label="Reproduzir">▶</button>
+  </div>
+</footer>
+<script>window.D="/atlas-brasil/";window.DR="/atlas-russia/";</script>
+<script src="/atlas-russia/vendor/d3.min.js"></script>
+<script src="/atlas-russia/vendor/topojson-client.min.js"></script>
+<script src="/atlas-brasil/data.js?v=br4"></script>
+<script src="/atlas-brasil/capitulos.js?v=br2"></script>
+<script src="m.js?v=br2"></script>
+<script src="/atlas-brasil/boas_vindas.js?v=br2" data-variant="mobile"></script>
+</body>
+</html>

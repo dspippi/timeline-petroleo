@@ -409,7 +409,7 @@ function tipNode(n,v){const u=MODEL?MODEL.unit:"";let t=n.lab+": ≈ "+fmt(v)+" 
  if(n.items&&n.items.length>1)t+="\n"+n.items.slice().sort((a,b)=>b[1]-a[1]).map(r=>"· "+r[0]+": "+fmt(r[1])).join("\n");
  return t;}
 function tipLink(g){const u=MODEL?MODEL.unit:"";const a=cur.nodes[g.s],b=cur.nodes[g.t];const an=a?a.node.lab:"",bn=b?b.node.lab:"";
- const note=MODEL&&MODEL.f==="o"?"Divisão estimada a partir dos totais ANP/EI/ComexStat e perfis por bacia (Santos ~55% export., Campos ~65% refino interno)":"Divisão estimada a partir das capacidades de escoamento (ANP/Petrobras)";
+ const note=MODEL&&MODEL.f==="o"?"Divisão estimada a partir dos totais ANP/EI/ComexStat e perfis por bacia (Santos ≈ 55% export., Campos ≈ 65% refino interno)":"Divisão estimada a partir das capacidades de escoamento (ANP/Petrobras)";
  return an+" → "+bn+": ≈ "+fmt(g.v)+" "+u+"\n"+note;}
 function hover(id,lk){
  if(!id&&!lk){linkEls.forEach(e=>e.classList.remove("hi","lo"));nodeEls.forEach(e=>e.rect.classList.remove("lo"));return;}
@@ -466,7 +466,7 @@ window.fluxosRender=render;
 function foot(){
  const g=FUEL==="g";
  const base=g?"Produção nacional comercializada: Energy Institute (Statistical Review 2026) e ANP; distribuição por corredores internos estimada pelas capacidades de escoamento (Rotas 1/2/3, TAG/NTS, Urucu–Manaus)."
-  :"Produção por bacia e exportações totais: ANP, Energy Institute (Statistical Review 2026) e MDIC/ComexStat; divisão interno × exportação por bacia calibrada com perfis estruturais da ANP/Petrobras (ex.: Santos ~55% exportação, Campos ~65% refino interno).";
+  :"Produção por bacia e exportações totais: ANP, Energy Institute (Statistical Review 2026) e MDIC/ComexStat; divisão interno × exportação por bacia calibrada com perfis estruturais da ANP/Petrobras (ex.: Santos ≈ 55% exportação, Campos ≈ 65% refino interno).";
  return "<b>Fontes e premissas.</b> "+base+" Valores anuais interpolados entre anos de referência. "+(g?"1 bcm/ano = 2,74 Mm³/d. ":"1 Mt/ano ≈ 20,08 kbpd. ")+"Bandeiras: flag-icons (MIT).";}
 window.fluxosFonte=()=>"<b>Fluxos.</b> "+foot();
 

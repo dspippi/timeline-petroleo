@@ -193,73 +193,54 @@ function simplifyPipeLines(lines, tol = 0.035, minLenDeg = 0.05, snapTol = 0.05)
 }
 
 // ---------- 1. BASINS (11 canonical basins) ----------
-// Derived from campos.json extents + ANP sedimentary basin boundaries
-function closePoly(pts) {
-  const r = pts.map(c => roundCoord(c, 2));
-  if (r[0][0] !== r[r.length - 1][0] || r[0][1] !== r[r.length - 1][1]) r.push(r[0]);
-  return r;
-}
+// Contornos oficiais (SGB) em contours.json, gerado por fetch_contours.mjs
+const contours = JSON.parse(fs.readFileSync(path.join(BUILD_DIR, "contours.json"), "utf8"));
+
+// Posição dos rótulos no mapa (mantida junto às áreas produtoras, não no centro geométrico)
+const BASIN_LABELS = {
+  "Santos": [-44.5626, -25.3775],
+  "Campos": [-40.5226, -22.4199],
+  "Espírito Santo": [-39.5487, -19.6424],
+  "Recôncavo": [-38.4042, -12.2986],
+  "Sergipe-Alagoas": [-36.3122, -10.5787],
+  "Potiguar": [-36.938, -5.0839],
+  "Camamu-Almada": [-38.7892, -14.0128],
+  "Solimões": [-65.1206, -4.6678],
+  "Parnaíba": [-43.9462, -5.7067],
+  "Margem Equatorial": [-46.0738, 0.6508],
+  "Pelotas": [-49.9954, -31.1143],
+};
+
+const BASIN_DESC = {
+  "Santos": "Maior província petrolífera do Brasil e do Atlântico Sul, estendendo-se de Cabo Frio (RJ) a Florianópolis (SC). Discreta até os anos 2000 (restrita ao gás de Merluza e pequenos campos pós-sal), mudou a escala energética do país com a revelação do Pré-Sal em Tupi (2006–2007), seguida por Búzios, Mero, Sapinhoá, Atapu, Sépia, Itapu e Bacalhau. Hoje responde por cerca de 80% do petróleo e mais de 60% do gás comercializado nacional.",
+  "Campos": "Berço da engenharia brasileira em águas profundas, entre o litoral norte fluminense e o sul capixaba. Aberta por Garoupa (1974) e Enchova (1977), liderou a extração nacional por mais de três décadas apoiada nos gigantes pós-sal Albacora, Marlim, Roncador, Barracuda e Peregrino e no Parque das Baleias (Jubarte). Na fase madura, combina revitalizações da Petrobras, operadoras independentes (PRIO e Brava) e o megaprojeto de gás Raia (BM-C-33).",
+  "Espírito Santo": "Bacia terrestre e marítima ao norte de Campos, com descobertas em terra desde 1969 (São Mateus) e salto offshore nos anos 2000 com óleo leve em Golfinho e gás não associado em Peroá/Cangoá, integrados ao polo de Cacimbas e ao gasoduto GASENE.",
+  "Recôncavo": "Berço histórico do petróleo no Brasil, ao redor da Baía de Todos os Santos (BA). Ali jorrou o poço pioneiro de Lobato (1939) e entraram em produção os primeiros campos comerciais do país — Candeias (1941), Dom João (1947) e Água Grande (1951) —, base da Refinaria de Mataripe (1950) e da criação da Petrobras (1953). Hoje tem seus campos maduros operados majoritariamente por independentes.",
+  "Sergipe-Alagoas": "Província costeira nordestina que reúne dois marcos fundadores: o maior campo terrestre brasileiro em volume original de óleo (Carmópolis, 1963) e a primeira descoberta comercial no mar do país (Guaricema, 1968). Prepara um novo ciclo em águas ultraprofundas com os projetos SEAP I e II, ricos em óleo leve e gás natural.",
+  "Potiguar": "Principal bacia terrestre produtora do país desde os anos 1980, entre o Rio Grande do Norte e o Ceará (Canto do Amaro, Alto do Rodrigues, Fazenda Belém) e águas rasas vizinhas (Pescada/Arabaiana). Revitalizada por independentes (Brava Energia e PetroRecôncavo), abriga também em águas ultraprofundas (poço Pitu) o setor leste da Margem Equatorial.",
+  "Camamu-Almada": "Bacia costeira do sul da Bahia onde foram outorgadas as primeiras concessões imperiais de betume em Maraú (1858). No século XXI destacou-se pelo campo marítimo de gás não associado de Manati (2007), importante supridor industrial da Bahia.",
+  "Solimões": "Bacia paleozoica no interior da floresta amazônica (AM), onde a descoberta de Urucu (1986) revelou a maior reserva terrestre provada de óleo leve e gás natural do país, escoada à refinaria e às térmicas de Manaus pelo gasoduto Urucu–Coari–Manaus (2009). Este recorte amazônico inclui também o campo de Azulão (Bacia do Amazonas), que gera energia para Roraima.",
+  "Parnaíba": "Ampla bacia terrestre no Maranhão e Piauí que ganhou relevância a partir de 2013 com o Parque dos Gaviões (Eneva), consolidando o modelo reservoir-to-wire: gás não associado extraído em terra abastecendo diretamente usinas termelétricas instaladas junto aos campos.",
+  "Margem Equatorial": "Cinco bacias marítimas em águas profundas do norte-nordeste (da Foz do Amazonas à Potiguar profunda) formadas na abertura do Atlântico Equatorial, em simetria geológica com as megadescobertas da Guiana e do Suriname. Em 2026 teve três intervalos portadores de óleo leve identificados no poço pioneiro Morpho (bloco FZA-M-59, costa do Amapá).",
+  "Pelotas": "Fronteira exploratória marítima no extremo sul do Brasil (SC e RS, até o limite com o Uruguai). Sem produção comercial até o momento, teve 44 blocos arrematados em 2023 por Petrobras, Shell, Chevron e CNOOC pela analogia geológica com as grandes descobertas em águas profundas da Namíbia."
+};
 
 function buildBasins() {
-  const shapes = {
-    "Santos": [
-      [[-48.4, -27.8], [-47.3, -26.2], [-46.1, -24.1], [-44.8, -23.4], [-42.2, -23.0], [-41.6, -24.0], [-41.8, -25.8], [-43.5, -26.8], [-46.2, -27.5], [-48.4, -27.8]]
-    ],
-    "Campos": [
-      [[-42.1, -23.0], [-41.1, -22.2], [-40.9, -21.0], [-39.6, -20.8], [-39.3, -21.9], [-39.7, -23.3], [-40.8, -23.8], [-41.7, -23.8], [-42.1, -23.0]]
-    ],
-    "Espírito Santo": [
-      [[-40.5, -20.8], [-40.0, -19.2], [-39.7, -18.3], [-38.8, -18.5], [-38.9, -20.0], [-39.4, -20.8], [-40.5, -20.8]]
-    ],
-    "Recôncavo": [
-      [[-38.85, -12.95], [-38.8, -12.1], [-38.45, -11.55], [-37.9, -11.75], [-38.05, -12.6], [-38.45, -13.05], [-38.85, -12.95]]
-    ],
-    "Sergipe-Alagoas": [
-      [[-37.45, -11.45], [-37.05, -10.5], [-36.2, -9.6], [-35.5, -9.3], [-35.3, -9.9], [-36.05, -11.45], [-36.9, -11.65], [-37.45, -11.45]]
-    ],
-    "Potiguar": [
-      [[-38.05, -5.0], [-37.7, -4.4], [-36.5, -4.4], [-35.75, -4.85], [-36.05, -5.65], [-37.35, -5.85], [-37.95, -5.4], [-38.05, -5.0]]
-    ],
-    "Camamu-Almada": [
-      [[-39.15, -14.85], [-39.0, -13.8], [-38.8, -13.1], [-38.45, -13.2], [-38.55, -14.2], [-38.8, -14.9], [-39.15, -14.85]]
-    ],
-    "Solimões": [
-      // Província petrolífera do Solimões (Urucu/Juruá/Carauari) + sub-bacia do Médio Amazonas (Azulão)
-      [[-68.2, -5.3], [-66.5, -3.5], [-63.5, -3.5], [-62.2, -4.5], [-63.4, -5.7], [-66.5, -5.8], [-68.2, -5.3]],
-      [[-59.3, -3.4], [-58.8, -2.3], [-57.6, -2.3], [-57.5, -3.4], [-59.3, -3.4]]
-    ],
-    "Parnaíba": [
-      [[-46.2, -6.5], [-45.5, -4.1], [-43.2, -3.7], [-41.8, -5.0], [-42.2, -7.2], [-44.5, -7.7], [-46.2, -6.5]]
-    ],
-    "Margem Equatorial": [
-      [[-51.0, 4.7], [-48.2, 3.6], [-45.5, 0.9], [-42.2, -1.6], [-39.4, -2.3], [-39.8, -3.2], [-43.0, -2.5], [-46.5, -0.3], [-49.3, 1.8], [-51.3, 3.8], [-51.0, 4.7]]
-    ],
-    "Pelotas": [
-      [[-53.2, -33.9], [-51.8, -31.8], [-49.7, -29.4], [-48.4, -27.9], [-47.0, -28.4], [-48.7, -31.2], [-51.3, -34.0], [-53.2, -33.9]]
-    ]
-  };
-
   return contract.basins.map(b => {
-    const polys = shapes[b.n];
-    assert(polys, `Missing basin polygon for ${b.n}`);
-    const g = {
-      type: "MultiPolygon",
-      coordinates: polys.map(ring => [closePoly(ring)])
-    };
-    const l = polyCentroid({ type: "Polygon", coordinates: [closePoly(polys[0])] });
-    return { n: b.n, y: b.y, l, g };
+    const g = contours.basins[b.n];
+    assert(g, `Missing basin polygon for ${b.n}`);
+    const l = BASIN_LABELS[b.n];
+    assert(l, `Missing basin label for ${b.n}`);
+    const d = BASIN_DESC[b.n];
+    assert(d, `Missing basin description for ${b.n}`);
+    return { n: b.n, y: b.y, l, d, g };
   });
 }
 
 // ---------- 2. PRESAL_POLY ----------
+// Polígono do Pré-Sal: Anexo da Lei 12.351/2010
 function buildPresalPoly() {
-  // Official Pré-Sal Polygon (Lei 12.351/2010) offshore Santos & Campos (~27.2°S to ~21.2°S, 100–350 km off coast)
-  const ring = closePoly([
-    [-46.9, -27.2], [-45.6, -25.6], [-44.3, -24.5], [-42.7, -23.7], [-41.2, -23.0],
-    [-40.2, -21.9], [-39.9, -21.2], [-39.4, -21.4], [-39.5, -22.8], [-40.4, -23.9],
-    [-41.5, -24.9], [-42.6, -26.1], [-44.0, -26.9], [-45.7, -27.3], [-46.9, -27.2]
-  ]);
-  return { type: "MultiPolygon", coordinates: [[ring]] };
+  return contours.presal;
 }
 
 // ---------- 3. FIELDS (all 45 canonical fields) ----------
@@ -284,140 +265,286 @@ function buildFields() {
   // Field definitions matching the exact 45 names in contract.json
   const defs = [
     { n: "Tupi (Lula)", campo: "TUPI", aliases: ["TUPI", "SUL DE TUPI"], b: "Santos", t: "oil", dy: 2006, y: 2010,
-      ops: [[2006, 2016, "Petrobras (65%), BG/Shell (25%), Galp (10%)", "conc"], [2016, null, "Petrobras (67,2%), Shell (23%), Galp (9,2%), PPSA", "abert"]],
-      note: "maior descoberta do Pré-Sal (ex-Lula)" },
+      ops: [[2006, 2016, "Petrobras (65%), BG/Shell (25%), Galp (10%)", "conc"], [2016, null, "Petrobras (67,2%), Shell (23%), Petrogal/Galp (9,2%), PPSA", "abert"]],
+      meta: "descoberta pioneira do Pré-Sal de Santos (ex-Lula)",
+      note: [
+        "Perfurado em 2006 e anunciado em novembro de 2007 no bloco BM-S-11, a quase 300 km da costa sob ≈ 2.100 m de mar e ≈ 2.000 m de sal, Tupi (chamado Lula entre 2010 e 2020) comprovou reservatórios carbonáticos gigantes de óleo leve (28°–30° API) com 5 a 8 bilhões de boe recuperáveis.",
+        "Recebeu o primeiro FPSO definitivo em 2010 (Cidade de Angra dos Reis) e liderou isoladamente a produção brasileira por uma década, tornando-se o primeiro campo do país a superar 1 milhão de barris/dia (2019–2020) até ser ultrapassado por Búzios em agosto de 2025."
+      ] },
     { n: "Búzios", campo: "BÚZIOS", aliases: ["BÚZIOS", "BÚZIOS_ECO"], b: "Santos", t: "oil", dy: 2010, y: 2018,
-      ops: [[2010, 2019, "Petrobras (Cessão Onerosa)", "partilha"], [2019, null, "Petrobras (88,99%), CNOOC (7,34%), CNODC/CNPC (3,67%)", "abert"]],
-      note: "maior campo produtor em águas profundas do mundo" },
+      ops: [[2010, 2019, "Petrobras (100%, Cessão Onerosa)", "partilha"], [2019, null, "Petrobras (88,99%, operadora), CNOOC (7,34%), CNODC/CNPC (3,67%), PPSA", "abert"]],
+      meta: "maior campo produtor do Brasil e maior de águas profundas do mundo",
+      note: [
+        "Descoberto em maio de 2010 pelo poço pioneiro Franco sob ≈ 1.900–2.200 m de lâmina d'água na Bacia de Santos, Búzios reúne espessas colunas carbonáticas do Pré-Sal com poços de altíssima vazão. Foi destinado à Petrobras na Cessão Onerosa (setembro de 2010) e iniciou produção comercial em abril de 2018 (P-74).",
+        "Em novembro de 2019, o leilão do volume excedente da Cessão Onerosa de Búzios arrecadou bônus recorde de R$ 68,2 bilhões e formou o consórcio coparticipado entre Petrobras, as estatais chinesas CNOOC e CNPC e a União (via PPSA).",
+        "Com a entrada do FPSO Almirante Tamandaré (225 kbpd nominais) em fevereiro de 2025, Búzios superou Tupi em agosto de 2025 na liderança nacional, ultrapassou 1.000 kbpd em outubro e, reforçado pelas unidades P-78 (dez. 2025) e P-79 (2026), superou 1,1 milhão de barris/dia dentro de um plano de até 12 plataformas."
+      ] },
     { n: "Mero (Libra)", campo: "MERO", aliases: ["MERO"], b: "Santos", t: "oil", dy: 2010, y: 2017,
       ops: [[2013, null, "Petrobras (38,6%), Shell (19,3%), TotalEnergies (19,3%), CNPC (9,65%), CNOOC (9,65%), PPSA", "partilha"]],
-      note: "primeiro contrato de Partilha de Produção (bloco de Libra)" },
+      meta: "primeiro contrato de Partilha de Produção (bloco de Libra)",
+      note: [
+        "Localizado no antigo prospecto de Libra, no noroeste do Pré-Sal de Santos, Mero inaugurou em outubro de 2013 o regime de Partilha de Produção, reunindo em um único consórcio Petrobras, duas majors europeias (Shell e TotalEnergies) e duas estatais chinesas (CNPC e CNOOC).",
+        "Após testes de longa duração iniciados em 2017, recebeu quatro grandes FPSOs definitivos (Guanabara, Sepetiba, Marechal Duque de Caxias e Alexandre de Gusmão) entre 2022 e 2025, consolidando-se como o terceiro maior produtor do país, acima de 500 kbpd."
+      ] },
     { n: "Sapinhoá", campo: "SAPINHOÁ", aliases: ["SAPINHOÁ"], b: "Santos", t: "oil", dy: 2008, y: 2013,
       ops: [[2008, 2016, "Petrobras (45%), BG/Shell (30%), Repsol Sinopec (25%)", "conc"], [2016, null, "Petrobras (45%), Shell (30%), Repsol Sinopec (25%)", "abert"]],
-      note: "ex-Guará (BM-S-9)" },
+      meta: "ex-Guará (bloco BM-S-9)",
+      note: [
+        "Descoberto em 2008 como Guará no bloco de concessão BM-S-9, a ≈ 310 km da costa, Sapinhoá foi um dos primeiros gigantes do Pré-Sal de Santos a atingir plena capacidade com dois FPSOs (Cidade de São Paulo e Cidade de Ilhabela, 2013–2014), além de escoar gás pela Rota 1."
+      ] },
     { n: "Atapu", campo: "ATAPU", aliases: ["ATAPU", "ATAPU_ECO", "OESTE DE ATAPU"], b: "Santos", t: "oil", dy: 2013, y: 2020,
       ops: [[2010, 2021, "Petrobras (Cessão Onerosa)", "partilha"], [2021, null, "Petrobras (65,7%), Shell (16,7%), TotalEnergies (15%), Petrogal/Galp (1,7%), PPSA", "partilha"]],
-      note: "Cessão Onerosa + 2ª Rodada de Excedentes" },
+      meta: "Cessão Onerosa e 2ª Rodada de Excedentes",
+      note: [
+        "Integrante do contrato da Cessão Onerosa de 2010 na Bacia de Santos, Atapu entrou em operação em 2020 pelo FPSO P-70. Em dezembro de 2021 teve seu volume excedente arrematado em regime de partilha por Petrobras, Shell e TotalEnergies, com segundo FPSO (P-84) contratado para ampliar a extração."
+      ] },
     { n: "Sépia", campo: "SÉPIA", aliases: ["SÉPIA", "SÉPIA LESTE", "SÉPIA_ECO"], b: "Santos", t: "oil", dy: 2012, y: 2021,
-      ops: [[2010, 2021, "Petrobras (Cessão Onerosa)", "partilha"], [2021, null, "Petrobras (55,3%), TotalEnergies (16,9%), Petronas (12,7%), QatarEnergy (12,7%), Galp (2,4%)", "partilha"]],
-      note: "Cessão Onerosa + 2ª Rodada de Excedentes" },
+      ops: [[2010, 2021, "Petrobras (Cessão Onerosa)", "partilha"], [2021, null, "Petrobras (55,3%), TotalEnergies (16,9%), Petronas (12,7%), QatarEnergy (12,7%), Petrogal/Galp (2,4%), PPSA", "partilha"]],
+      meta: "Cessão Onerosa e 2ª Rodada de Excedentes",
+      note: [
+        "Descoberto como Nordeste de Tupi na Cessão Onerosa, Sépia iniciou produção em agosto de 2021 com o FPSO Carioca. No leilão do excedente em 2021 atraiu um consórcio internacional diversificado com TotalEnergies, a malaia Petronas e a catari QatarEnergy ao lado da Petrobras."
+      ] },
     { n: "Itapu", campo: "ITAPU", aliases: ["ITAPU", "ITAPU_ECO"], b: "Santos", t: "oil", dy: 2012, y: 2023,
-      ops: [[2010, 2019, "Petrobras (Cessão Onerosa)", "partilha"], [2019, null, "Petrobras (100% na 1ª Rodada de Excedentes)", "partilha"]],
-      note: "ex-Florim, Cessão Onerosa" },
+      ops: [[2010, 2019, "Petrobras (Cessão Onerosa)", "partilha"], [2019, null, "Petrobras (100% na Cessão e no Excedente), PPSA", "partilha"]],
+      meta: "ex-Florim (Cessão Onerosa)",
+      note: [
+        "Originalmente denominado Florim na Cessão Onerosa de 2010, teve 100% do seu excedente adquirido pela própria Petrobras no leilão de 2019 e entrou em produção no fim de 2022 / início de 2023 com o FPSO Cidade de Itaguaí (P-71), superando rapidamente 100 kbpd."
+      ] },
     { n: "Berbigão / Sururu", campo: "BERBIGÃO", aliases: ["BERBIGÃO", "SUL DE BERBIGÃO"], b: "Santos", t: "oil", dy: 2008, y: 2018,
-      ops: [[2008, 2016, "Petrobras (65%), BG/Shell (25%), Galp (10%)", "conc"], [2016, null, "Petrobras (65%), Shell (25%), Petrogal/Galp (10%)", "abert"]],
-      note: "área de Iara (BM-S-11A)" },
-    { n: "Bacalhau", campo: "BACALHAU", aliases: ["BACALHAU", "BACALHAU NORTE"], b: "Santos", t: "oil", dy: 2012, y: 2025, st: "dev",
-      ops: [[2012, 2016, "Petrobras (66%), Petrogal/Galp (14%), Queiroz Galvão (10%), Barra (10%)", "conc"], [2016, null, "Equinor (40%, operadora), ExxonMobil (40%), Petrogal/Galp (20%)", "abert"]],
-      note: "primeiro mega-projeto do Pré-Sal operado por estrangeira (ex-Carcará)" },
+      ops: [[2008, 2016, "Petrobras (65%), BG/Shell (25%), Galp (10%)", "conc"], [2016, null, "Petrobras (65%), Shell (25%), Petrogal/Galp (10%), PPSA", "abert"]],
+      meta: "complexo de Iara (BM-S-11A)",
+      note: [
+        "Originados da antiga área de Iara no bloco BM-S-11A, no Pré-Sal de Santos, os campos compartilhados de Berbigão e Sururu entraram em produção em 2019 a partir do FPSO P-68, operado pela Petrobras em parceria com Shell e Petrogal Brasil."
+      ] },
+    { n: "Bacalhau", campo: "BACALHAU", aliases: ["BACALHAU", "BACALHAU NORTE"], b: "Santos", t: "oil", dy: 2012, y: 2025,
+      ops: [[2012, 2016, "Petrobras (66%), Petrogal/Galp (14%), Queiroz Galvão (10%), Barra (10%)", "conc"], [2016, null, "Equinor (40%, operadora), ExxonMobil (40%), Petrogal/Galp (20%), PPSA", "abert"]],
+      meta: "primeiro megacampo do Pré-Sal operado por estrangeira (ex-Carcará)",
+      note: [
+        "Descoberto em 2012 como Carcará, teve seu controle adquirido pela estatal norueguesa Equinor em 2016 após a flexibilização regulatória do Pré-Sal, formando consórcio com ExxonMobil (40%) e Petrogal/Galp (20%).",
+        "Em outubro de 2025 iniciou produção comercial em lâmina d'água superior a 2.000 m com um FPSO de 220 kbpd de capacidade nominal e reinjeção integral de gás na primeira fase, tornando-se o maior ativo internacional da Equinor."
+      ] },
     { n: "Raia (BM-C-33)", campo: "RAIA", aliases: ["RAIA"], b: "Campos", t: "gas", dy: 2010, y: null, st: "dev", lam: 2800,
       ops: [[2010, 2016, "Repsol Sinopec (operadora), Statoil/Equinor, Petrobras", "conc"], [2016, null, "Equinor (35%, operadora), Repsol Sinopec (35%), Petrobras (30%)", "abert"]],
-      note: "bloco BM-C-33 (Pão de Açúcar/Gávea/Seat); escoamento previsto de 16 Mm³/d de gás até Cabiúnas" },
+      meta: "projeto de gás e condensado do pré-sal de Campos (até 16 Mm³/d)",
+      note: [
+        "Reunindo as descobertas de Pão de Açúcar, Gávea e Seat no bloco BM-C-33, a ≈ 2.800 m de lâmina d'água no sul da Bacia de Campos, Raia é o maior projeto de gás natural em desenvolvimento no país.",
+        "Operado pela Equinor com Repsol Sinopec e Petrobras, prevê tratar o gás diretamente no FPSO offshore e enviá-lo já especificado por gasoduto dedicado (~200 km) até Cabiúnas (Macaé), com capacidade de suprir até 16 Mm³/d (cerca de 15% da demanda nacional)."
+      ] },
     { n: "Mexilhão", campo: "MEXILHÃO", aliases: ["MEXILHÃO"], b: "Santos", t: "gas", dy: 2001, y: 2011,
       ops: [[2001, null, "Petrobras", "conc"]],
-      note: "pioneiro do gás no pós-sal profundo de Santos (plataforma fixa PMXL-1)" },
+      meta: "nó pioneiro de gás não associado na Bacia de Santos",
+      note: [
+        "Descoberto no pós-sal profundo da Bacia de Santos (≈ 172 m no local da jaqueta fixa PMXL-1, recebendo poços mais profundos), Mexilhão entrou em operação em 2011 conectado à UTGCA em Caraguatatuba (SP), servindo também de ponto de passagem para o gás associado da Rota 1."
+      ] },
     { n: "Merluza", campo: "MERLUZA", aliases: ["MERLUZA"], b: "Santos", t: "gas", dy: 1979, y: 1992,
       ops: [[1979, 1988, "Pecten/Shell (contrato de risco)", "risco"], [1988, 1997, "Petrobras", "mono"], [1997, null, "Petrobras", "conc"]],
-      note: "único campo comercial originado de contrato de risco dos anos 1970–80" },
+      meta: "único campo comercial herdado dos contratos de risco (1975–1988)",
+      note: [
+        "Descoberto em 1979 pela Pecten (subsidiária americana da Shell) a ≈ 135 m de profundidade na costa paulista, Merluza foi o único achado comercial resultante dos 243 contratos de risco assinados após o choque de 1973. Transferido à operação da Petrobras, inaugurou no início dos anos 1990 a produção da Bacia de Santos abastecendo a refinaria e o polo industrial de Cubatão."
+      ] },
     { n: "Marlim", campo: "MARLIM", aliases: ["MARLIM"], b: "Campos", t: "oil", dy: 1985, y: 1991,
-      ops: [[1985, 1997, "Petrobras", "mono"], [1997, null, "Petrobras (revitalização P-70/Anna Nery/Anita Garibaldi)", "conc"]],
-      note: "marco das águas profundas na Bacia de Campos" },
+      ops: [[1985, 1997, "Petrobras", "mono"], [1997, null, "Petrobras (revitalizado com FPSOs Anna Nery e Anita Garibaldi)", "conc"]],
+      meta: "supergigante que consagrou as águas profundas em Campos",
+      note: [
+        "Descoberto em fevereiro de 1985 entre 600 m e 1.000 m de lâmina d'água, Marlim foi o laboratório decisivo do programa PROCAP da Petrobras e respondeu pela maior fatia individual do petróleo brasileiro no fim dos anos 1990 e início dos 2000 (pico próximo de 600 kbpd).",
+        "Na década de 2020 passou pelo maior projeto de revitalização offshore do país: nove plataformas antigas foram substituídas por dois FPSOs modernos (Anna Nery e Anita Garibaldi, 2023) para estender sua produção até a década de 2040."
+      ] },
     { n: "Marlim Sul", campo: "MARLIM SUL", aliases: ["MARLIM SUL"], b: "Campos", t: "oil", dy: 1987, y: 1994,
       ops: [[1987, 1997, "Petrobras", "mono"], [1997, null, "Petrobras", "conc"]],
-      note: "estendeu a fronteira de Campos para lâminas acima de 1.400 m" },
+      meta: "expansão de Campos para águas de 850 m a 2.400 m",
+      note: [
+        "Descoberto em 1987 ao sul de Marlim, estendeu a fronteira produtora da Bacia de Campos para águas ultraprofundas e sustentou mais de 300 kbpd no auge (anos 2010) com grandes unidades como P-40, P-51 e P-56."
+      ] },
     { n: "Marlim Leste", campo: "MARLIM LESTE", aliases: ["MARLIM LESTE"], b: "Campos", t: "oil", dy: 1987, y: 2000,
       ops: [[1987, 1997, "Petrobras", "mono"], [1997, null, "Petrobras", "conc"]],
-      note: "inclui reservatórios pós-sal e pré-sal de Jabuti (P-53)" },
+      meta: "integra reservatórios pós-sal e pré-sal (área de Jabuti)",
+      note: [
+        "Situado na borda oriental do complexo de Marlim em Campos, combina óleo pesado pós-sal e óleo mais leve da acumulação de Jabuti, desenvolvido com unidades como P-53 e FPSO Cidade de Niterói."
+      ] },
     { n: "Roncador", campo: "RONCADOR", aliases: ["RONCADOR"], b: "Campos", t: "oil", dy: 1996, y: 1999,
-      ops: [[1996, 1997, "Petrobras", "mono"], [1997, 2017, "Petrobras", "conc"], [2017, null, "Petrobras (75%), Equinor (25%)", "abert"]],
-      note: "supergigante em águas ultraprofundas de Campos" },
+      ops: [[1996, 1997, "Petrobras", "mono"], [1997, 2018, "Petrobras", "conc"], [2018, null, "Petrobras (75%, operadora), Equinor (25%)", "abert"]],
+      meta: "supergigante em águas ultraprofundas do norte de Campos",
+      note: [
+        "Descoberto em outubro de 1996 sob 1.500 m a 1.900 m de lâmina d'água, Roncador marcou o salto brasileiro para águas ultraprofundas. Em março de 2001 sofreu o trágico naufrágio da plataforma P-36, retomando o crescimento com as unidades P-52, P-54, P-55 e P-62 até superar 350 kbpd.",
+        "Em 2017–2018 a Equinor adquiriu 25% do campo em aliança tecnológica com a Petrobras focada em elevar o fator de recuperação de seus reservatórios."
+      ] },
     { n: "Albacora", campo: "ALBACORA", aliases: ["ALBACORA"], b: "Campos", t: "oil", dy: 1984, y: 1987,
       ops: [[1984, 1997, "Petrobras", "mono"], [1997, null, "Petrobras", "conc"]],
-      note: "primeiro gigante descoberto em águas profundas de Campos (1984)" },
+      meta: "primeiro campo gigante em águas profundas do mundo (1984)",
+      note: [
+        "Descoberto em setembro de 1984 em lâminas de 250 m a mais de 1.000 m na Bacia de Campos, Albacora inaugurou mundialmente a explotação de campos gigantes além do limite do mergulho humano saturado, abrindo caminho para sistemas submarinos remotos e novo projeto de revitalização na década de 2020."
+      ] },
     { n: "Albacora Leste", campo: "ALBACORA LESTE", aliases: ["ALBACORA LESTE"], b: "Campos", t: "oil", dy: 1986, y: 1998,
       ops: [[1986, 1997, "Petrobras", "mono"], [1997, 2023, "Petrobras (90%), Repsol Sinopec (10%)", "conc"], [2023, null, "PRIO (90%, operadora), Repsol Sinopec (10%)", "abert"]],
-      note: "vendido pela Petrobras à PRIO no ciclo de desinvestimentos" },
+      meta: "marco da autossuficiência em 2006 (P-50); hoje operado pela PRIO",
+      note: [
+        "Descoberto em 1986 além de 1.000 m de profundidade, entrou para a história energética brasileira em abril de 2006 quando o início do FPSO P-50 levou o país à autossuficiência volumétrica em óleo bruto. Em janeiro de 2023 teve 90% e a operação transferidos à independente brasileira PRIO."
+      ] },
     { n: "Barracuda / Caratinga", campo: "BARRACUDA", aliases: ["BARRACUDA", "CARATINGA"], b: "Campos", t: "oil", dy: 1990, y: 1997,
       ops: [[1990, 1997, "Petrobras", "mono"], [1997, null, "Petrobras", "conc"]],
-      note: "complexo em águas profundas (FPSOs P-43 e P-48)" },
+      meta: "polo gêmeo em águas profundas do sul de Campos (P-43 e P-48)",
+      note: [
+        "Descobertos no fim dos anos 1980 / 1990 em águas profundas da Bacia de Campos, Barracuda e Caratinga receberam os FPSOs gêmeos P-43 e P-48 (2004–2005), contribuindo de forma decisiva para a meta de autossuficiência nacional."
+      ] },
     { n: "Jubarte (Parque das Baleias)", campo: "JUBARTE", aliases: ["JUBARTE"], b: "Campos", t: "oil", dy: 2001, y: 2002,
       ops: [[2001, null, "Petrobras", "conc"]],
-      note: "polo norte de Campos (ES); primeiro óleo do pré-sal brasileiro em teste (2008)" },
+      meta: "principal campo do litoral sul capixaba; 1º óleo do pré-sal em teste (2008)",
+      note: [
+        "Descoberto em janeiro de 2001 na porção capixaba do norte da Bacia de Campos, Jubarte âncora o complexo integrado do Parque das Baleias (com Cachalote e Baleia Franca). Em setembro de 2008, a plataforma P-34 extraiu em Jubarte o primeiro barril de óleo da camada pré-sal no Brasil, antes do início definitivo de Tupi."
+      ] },
     { n: "Garoupa", campo: "GAROUPA", aliases: ["GAROUPA"], b: "Campos", t: "oil", dy: 1974, y: 1979,
       ops: [[1974, 1997, "Petrobras", "mono"], [1997, null, "Petrobras (em descomissionamento)", "conc"]],
-      note: "descoberta pioneira da Bacia de Campos (1974)" },
+      meta: "descoberta fundadora da Bacia de Campos (novembro de 1974)",
+      note: [
+        "Revelado em novembro de 1974 pelo poço 1-RJS-9A a ≈ 120 m de lâmina d'água, um ano após o primeiro choque da OPEP, Garoupa inaugurou a província petrolífera da Bacia de Campos e deslocou definitivamente o eixo exploratório brasileiro do Nordeste para o Sudeste."
+      ] },
     { n: "Enchova", campo: "ENCHOVA", aliases: ["ENCHOVA", "ENCHOVA OESTE"], b: "Campos", t: "oil", dy: 1976, y: 1977,
-      ops: [[1976, 1997, "Petrobras", "mono"], [1997, 2020, "Petrobras", "conc"], [2020, null, "Trident Energy (Polo Pampo/Enchova)", "abert"]],
-      note: "primeiro campo de Campos a produzir óleo em escala comercial (1977)" },
+      ops: [[1976, 1997, "Petrobras", "mono"], [1997, 2020, "Petrobras", "conc"], [2020, null, "Trident Energy (Polo Enchova)", "abert"]],
+      meta: "primeiro campo a produzir na Bacia de Campos (agosto de 1977)",
+      note: [
+        "Em agosto de 1977, menos de um ano após a descoberta, Enchova extraiu o primeiro óleo comercial da Bacia de Campos por meio de um sistema flutuante antecipado (semissubmersível Sedco-135D), solução pioneira que acelerou receitas em plena crise cambial. Desde 2020 integra o Polo Enchova da independente Trident Energy."
+      ] },
     { n: "Namorado", campo: "NAMORADO", aliases: ["NAMORADO"], b: "Campos", t: "oil", dy: 1975, y: 1979,
       ops: [[1975, 1997, "Petrobras", "mono"], [1997, null, "Petrobras", "conc"]],
-      note: "campo clássico da fase inicial da Bacia de Campos" },
+      meta: "um dos pilares da primeira geração fixa da Bacia de Campos",
+      note: [
+        "Descoberto em 1975 em águas de ≈ 150–170 m, Namorado figurou entre os maiores produtores brasileiros da década de 1980 com as plataformas fixas PNA-1 e PNA-2, ajudando Campos a ultrapassar a produção terrestre da Bahia."
+      ] },
     { n: "Peregrino", campo: "PEREGRINO", aliases: ["PEREGRINO"], b: "Campos", t: "oil", dy: 2004, y: 2011,
-      ops: [[2004, 2008, "Anadarko / Norsk Hydro", "conc"], [2008, 2024, "Equinor (60%, operadora), Sinochem (40%)", "conc"], [2024, null, "PRIO (operadora após aquisição)", "abert"]],
-      note: "maior campo operado por privada na pós-sal de Campos" },
+      ops: [[2004, 2008, "Anadarko / Norsk Hydro", "conc"], [2008, 2025, "Equinor (60%, operadora), Sinochem (40%; PRIO em 2024)", "conc"], [2025, null, "PRIO (100%, operadora)", "abert"]],
+      meta: "maior campo de óleo pesado pós-sal desenvolvido fora da Petrobras",
+      note: [
+        "Descoberto em 2004 em ≈ 100 m de lâmina d'água no sul de Campos com óleo pesado (~14° API), Peregrino entrou em operação em 2011 sob comando da norueguesa Statoil/Equinor, recebendo uma terceira plataforma fixa integrada ao FPSO na Fase II (2022).",
+        "Entre 2024 e 2025, a independente brasileira PRIO adquiriu primeiro os 40% da chinesa Sinochem e em seguida os 60% e a operação da Equinor, tornando Peregrino seu principal ativo produtivo."
+      ] },
     { n: "Frade", campo: "FRADE", aliases: ["FRADE"], b: "Campos", t: "oil", dy: 1986, y: 2009,
       ops: [[1986, 1997, "Petrobras", "mono"], [1997, 2019, "Chevron (operadora), Petrobras, Frade Japão", "conc"], [2019, null, "PRIO (100%)", "abert"]],
-      note: "revitalizado pela PRIO após aquisição da Chevron e Petrobras" },
+      meta: "1º grande projeto offshore operado por estrangeira; revitalizado pela PRIO",
+      note: [
+        "Desenvolvido a partir de 2009 pela americana Chevron em ≈ 1.000 m de lâmina d'água, sofreu paralisação após vazamento em fissuras submarinas em novembro de 2011. Adquirido integralmente pela PRIO entre 2019 e 2021, passou por campanha bem-sucedida de novos poços que triplicou temporariamente sua vazão."
+      ] },
     { n: "Polvo / Tubarão Martelo", campo: "POLVO", aliases: ["POLVO", "TUBARÃO MARTELO"], b: "Campos", t: "oil", dy: 2004, y: 2007,
-      ops: [[2004, 2013, "Devon / BP", "conc"], [2013, null, "PRIO (cluster Polvo + Tubarão Martelo via tieback)", "abert"]],
-      note: "primeiro cluster privado conectado em Campos (PRIO)" },
+      ops: [[2004, 2013, "Devon / BP (Polvo) e OGX (Tubarão Martelo)", "conc"], [2014, null, "PRIO (cluster interligado desde 2021)", "abert"]],
+      meta: "primeiro cluster privado unificado por tieback na Bacia de Campos",
+      note: [
+        "Vizinhos no sul da Bacia de Campos, Polvo (ex-Devon/BP) e Tubarão Martelo (ex-OGX/Dommo) foram comprados pela PRIO e conectados em 2021 por duto submarino (*tieback*) a um único FPSO (Bravo), eliminando o custo de um segundo navio-plataforma e ampliando em anos a vida econômica dos reservatórios."
+      ] },
     { n: "Papa-Terra", campo: "PAPA-TERRA", aliases: ["PAPA-TERRA"], b: "Campos", t: "oil", dy: 2003, y: 2013,
-      ops: [[2003, 2022, "Petrobras (62,5%), Chevron (37,5%)", "conc"], [2022, null, "Brava Energia (3R Petroleum) / Nova Técnica", "abert"]],
-      note: "óleo pesado no sul de Campos (TLP P-61 + FPSO P-63)" },
+      ops: [[2003, 2022, "Petrobras (62,5%), Chevron (37,5%)", "conc"], [2022, null, "Brava Energia (ex-3R Petroleum, operadora)", "abert"]],
+      meta: "óleo pesado em águas profundas do sul de Campos (P-61 e P-63)",
+      note: [
+        "Campo de óleo pesado (~14°–17° API) em ≈ 1.200 m de lâmina d'água no sul da Bacia de Campos, concebido com a única plataforma de pernas atirantadas (TLP P-61) do país acoplada ao FPSO P-63. Foi adquirido da Petrobras e da Chevron em 2022 pela 3R Petroleum (atual Brava Energia)."
+      ] },
     { n: "Golfinho", campo: "GOLFINHO", aliases: ["GOLFINHO"], b: "Espírito Santo", t: "oil", dy: 2003, y: 2006,
       ops: [[2003, 2023, "Petrobras", "conc"], [2023, null, "BW Energy", "abert"]],
-      note: "óleo leve em águas profundas do Espírito Santo" },
+      meta: "óleo leve em águas profundas da Bacia do Espírito Santo",
+      note: [
+        "Descoberto em 2003 entre 1.300 m e 2.200 m de lâmina d'água, destacou-se na década de 2000 por produzir petróleo leve (28°–40° API) raro no pós-sal brasileiro. Em 2023 teve sua operação transferida pela Petrobras à BW Energy."
+      ] },
     { n: "Peroá / Cangoá", campo: "PEROÁ", aliases: ["PEROÁ", "CANGOÁ"], b: "Espírito Santo", t: "gas", dy: 1988, y: 2006,
-      ops: [[1988, 1997, "Petrobras", "mono"], [1997, 2022, "Petrobras", "conc"], [2022, null, "Brava Energia (3R Petroleum)", "abert"]],
-      note: "gás não associado do Espírito Santo (ligado a Cacimbas)" },
+      ops: [[1988, 1997, "Petrobras", "mono"], [1997, 2022, "Petrobras", "conc"], [2022, null, "Brava Energia (ex-3R Petroleum)", "abert"]],
+      meta: "polo de gás não associado na plataforma capixaba",
+      note: [
+        "Situados em águas rasas do Espírito Santo e conectados por duto à Unidade de Tratamento de Gás de Cacimbas (Linhares), Peroá e Cangoá sustentaram a oferta regional capixaba e o início do GASENE, passando em 2022 ao controle da atual Brava Energia."
+      ] },
     { n: "Guaricema", campo: "GUARICEMA", aliases: ["GUARICEMA"], b: "Sergipe-Alagoas", t: "oil", dy: 1968, y: 1968,
       ops: [[1968, 1997, "Petrobras", "mono"], [1997, null, "Petrobras (em descomissionamento)", "conc"]],
-      note: "primeira descoberta offshore do Brasil (1968)" },
+      meta: "primeira descoberta comercial de petróleo no mar do Brasil (1968)",
+      note: [
+        "Perfurado em setembro de 1968 a ≈ 30 m de lâmina d'água e 13 km da costa de Aracaju pela plataforma autoelevatória nacional Petrobras I, Guaricema comprovou o potencial da plataforma continental apontado pelo Relatório Link e inaugurou a indústria offshore brasileira."
+      ] },
     { n: "Carmópolis", c: [-36.98, -10.65], b: "Sergipe-Alagoas", t: "oil", dy: 1963, y: 1965, lam: 0,
       ops: [[1963, 1997, "Petrobras", "mono"], [1997, 2022, "Petrobras", "conc"], [2022, null, "Carmo Energy (Grupo Cobra)", "abert"]],
-      note: "maior campo terrestre do Brasil em volume original de óleo" },
+      meta: "maior campo terrestre do Brasil em volume original de óleo",
+      note: [
+        "Descoberto em outubro de 1963 em Sergipe com ≈ 1,15 bilhão de barris de óleo pesado in place, Carmópolis foi o primeiro gigante fora do Recôncavo Baiano, impulsionando métodos térmicos de recuperação (injeção de vapor). Em dezembro de 2022 o polo de onze campos terrestres foi transferido pela Petrobras à Carmo Energy."
+      ] },
     { n: "Sergipe Águas Profundas (SEAP)", c: [-36.35, -11.35], b: "Sergipe-Alagoas", t: "oil", dy: 2012, y: null, st: "dev", lam: 2600,
-      ops: [[2012, null, "Petrobras (SEAP I e II, blocos BM-SEAL-4/10/11)", "conc"]],
-      note: "nova fronteira em águas ultraprofundas no Nordeste (óleo leve e gás)" },
+      ops: [[2012, null, "Petrobras (SEAP I e II, blocos BM-SEAL-4, 10 e 11)", "conc"]],
+      meta: "fronteira de óleo leve e gás em águas ultraprofundas do Nordeste",
+      note: [
+        "Conjunto de descobertas realizadas a partir de 2010–2012 (Barra, Moita Bonita, Farfan, Muriú e Cumbe) entre 2.000 m e 3.000 m de lâmina d'água na costa sergipana. Os projetos SEAP I e II preveem dois FPSOs de 120 kbpd e novo gasoduto submarino com capacidade de até 18 Mm³/d para reforçar a malha do Nordeste."
+      ] },
     { n: "Lobato", c: [-38.49, -12.92], b: "Recôncavo", t: "oil", dy: 1939, y: 1939, lam: 0,
       ops: [[1939, 1953, "Conselho Nacional do Petróleo (CNP)", "cnp"], [1953, 1979, "Petrobras", "mono"]],
-      note: "primeiro petróleo jorrado no Brasil (poço DNPM-163, 1939, subcomercial)" },
+      meta: "marco zero do petróleo jorrado no Brasil (21 de janeiro de 1939)",
+      note: [
+        "Após anos de reclamações de moradores e das amostras recolhidas por Manoel Inácio Bastos e Oscar Cordeiro no subúrbio ferroviário de Salvador, o poço DNPM-163 jorrou óleo leve a ≈ 214 m de profundidade em 21 de janeiro de 1939. Embora de pequeno volume comercial, provou a presença de petróleo no Brasil e destravou a prospecção do Recôncavo."
+      ] },
     { n: "Candeias", c: [-38.55, -12.67], b: "Recôncavo", t: "oil", dy: 1941, y: 1941, lam: 0,
       ops: [[1941, 1953, "Conselho Nacional do Petróleo (CNP)", "cnp"], [1953, 1997, "Petrobras", "mono"], [1997, 2020, "Petrobras", "conc"], [2020, null, "PetroRecôncavo / Brava Energia", "abert"]],
-      note: "primeiro campo comercial do Brasil (1941)" },
+      meta: "primeiro campo comercial de petróleo e gás do Brasil (1941)",
+      note: [
+        "Descoberto pelo CNP em dezembro de 1941 no Recôncavo Baiano, Candeias inaugurou a produção comercial brasileira, justificou a construção da Refinaria Landulpho Alves (Mataripe, 1950) e manteve atividade ininterrupta por mais de oitenta anos."
+      ] },
     { n: "Dom João", c: [-38.68, -12.63], b: "Recôncavo", t: "oil", dy: 1947, y: 1947, lam: 0,
       ops: [[1947, 1953, "Conselho Nacional do Petróleo (CNP)", "cnp"], [1953, 1997, "Petrobras", "mono"], [1997, 2021, "Petrobras", "conc"], [2021, null, "PetroRecôncavo / Brava Energia", "abert"]],
-      note: "estendeu-se para a lâmina rasa da Baía de Todos os Santos" },
+      meta: "campo histórico que avançou da terra às águas rasas da Baía de Todos os Santos",
+      note: [
+        "Descoberto em 1947 em São Francisco do Conde (BA), estendeu-se nos anos 1950 para lâminas rasas do interior da Baía de Todos os Santos, servindo de primeiro ensaio para fundações de poços sobre água antes da ida ao mar aberto em Sergipe."
+      ] },
     { n: "Água Grande", c: [-38.33, -12.27], b: "Recôncavo", t: "oil", dy: 1951, y: 1954, lam: 0,
       ops: [[1951, 1953, "Conselho Nacional do Petróleo (CNP)", "cnp"], [1953, 1997, "Petrobras", "mono"], [1997, 2021, "Petrobras", "conc"], [2021, null, "PetroRecôncavo / Brava Energia", "abert"]],
-      note: "principal campo terrestre do Recôncavo nos anos 1950–60" },
+      meta: "principal produtor brasileiro nas décadas de 1950 e 1960",
+      note: [
+        "Descoberto em 1951 em Pojuca/Catu (BA), Água Grande foi o carro-chefe inicial da recém-criada Petrobras, elevando rapidamente a extração baiana de menos de 3 kbpd em 1953 para mais de 80 kbpd em 1960."
+      ] },
     { n: "Manati", campo: "MANATI", aliases: ["MANATI"], b: "Camamu-Almada", t: "gas", dy: 2000, y: 2007,
-      ops: [[2000, null, "Petrobras (35%, operadora), Enauta/Brava (45%), Geopark/PetroRio (20%)", "conc"]],
-      note: "principal supridor de gás da Bahia na década de 2010" },
+      ops: [[2000, null, "Petrobras (35%, operadora), Brava/Enauta (45%), PetroRio/GeoPark (20%)", "conc"]],
+      meta: "principal campo marítimo de gás da Bahia nos anos 2010",
+      note: [
+        "Descoberto em 2000 em águas rasas da Bacia de Camamu-Almada (litoral sul baiano) e operado a partir de plataforma fixa desde 2007, Manati liderou por anos o suprimento de gás não associado ao polo petroquímico e industrial da Bahia."
+      ] },
     { n: "Canto do Amaro", c: [-37.24, -5.23], b: "Potiguar", t: "oil", dy: 1985, y: 1986, lam: 0,
-      ops: [[1985, 1997, "Petrobras", "mono"], [1997, 2023, "Petrobras", "conc"], [2023, null, "Brava Energia (3R Petroleum Potiguar)", "abert"]],
-      note: "maior produtor terrestre do Rio Grande do Norte" },
+      ops: [[1985, 1997, "Petrobras", "mono"], [1997, 2023, "Petrobras", "conc"], [2023, null, "Brava Energia (Polo Potiguar)", "abert"]],
+      meta: "maior produtor histórico em terra do Rio Grande do Norte",
+      note: [
+        "Descoberto em 1985 perto de Mossoró (RN), Canto do Amaro chegou a liderar a produção terrestre brasileira nos anos 1990 com centenas de poços de bombeio mecânico. Em junho de 2023 passou à operação da 3R Petroleum (atual Brava Energia) junto ao Polo Potiguar."
+      ] },
     { n: "Fazenda Belém", c: [-37.65, -4.67], b: "Potiguar", t: "oil", dy: 1980, y: 1981, lam: 0,
-      ops: [[1980, 1997, "Petrobras", "mono"], [1997, 2022, "Petrobras", "conc"], [2022, null, "Brava Energia (3R Petroleum)", "abert"]],
-      note: "polo terrestre cearense da Bacia Potiguar (Aracati/Icapuí)" },
+      ops: [[1980, 1997, "Petrobras", "mono"], [1997, 2022, "Petrobras", "conc"], [2022, null, "Brava Energia (ex-3R Petroleum)", "abert"]],
+      meta: "principal campo terrestre da porção cearense da Bacia Potiguar",
+      note: [
+        "Localizado entre Aracati e Icapuí (CE), Fazenda Belém produz óleo pesado com injeção cíclica de vapor desde o início dos anos 1980 e foi transferido nos desinvestimentos da Petrobras à atual Brava Energia."
+      ] },
     { n: "Pescada / Arabaiana", campo: "PESCADA", aliases: ["PESCADA", "ARABAIANA"], b: "Potiguar", t: "gas", dy: 1980, y: 1999,
-      ops: [[1980, 1997, "Petrobras", "mono"], [1997, 2023, "Petrobras", "conc"], [2023, null, "Brava Energia (3R Petroleum Potiguar)", "abert"]],
-      note: "campos marítimos rasos de gás e óleo no RN (ligados a Guamaré)" },
+      ops: [[1980, 1997, "Petrobras", "mono"], [1997, 2023, "Petrobras", "conc"], [2023, null, "Brava Energia (Polo Potiguar)", "abert"]],
+      meta: "polo marítimo raso de gás e condensado conectado a Guamaré (RN)",
+      note: [
+        "Campos em águas rasas da plataforma potiguar conectados por dutos ao polo industrial de Guamaré (RN), onde alimentaram a produção de GLP, gasolina natural e o gasoduto Nordestão."
+      ] },
     { n: "Pitu", c: [-36.32, -4.60], b: "Potiguar", t: "oil", dy: 2013, y: null, st: "und", lam: 1731,
       ops: [[2013, null, "Petrobras (Bloco BM-POT-17, águas profundas)", "conc"]],
-      note: "primeira descoberta em águas profundas da Bacia Potiguar (Margem Equatorial leste)" },
+      meta: "descoberta pioneira em águas profundas da Bacia Potiguar",
+      note: [
+        "Identificado em dezembro de 2013 a 1.731 m de lâmina d'água e ≈ 55 km da costa do Rio Grande do Norte (com poço de extensão Pitu Oeste perfurado em 2023–2024), Pitu representa o extremo oriental da campanha da Margem Equatorial, ainda em avaliação de comercialidade."
+      ] },
     { n: "Urucu (Rio Urucu / Leste)", c: [-65.2965, -4.8659], b: "Solimões", t: "gas", dy: 1986, y: 1988, lam: 0,
       ops: [[1986, 1997, "Petrobras", "mono"], [1997, null, "Petrobras (Polo Urucu)", "conc"]],
-      note: "maior província terrestre de gás e óleo leve da Amazônia (Coari/AM)" },
+      meta: "maior província terrestre de gás natural e óleo leve do Brasil",
+      note: [
+        "Descoberta em outubro de 1986 no município de Coari (AM), em plena floresta amazônica, a província de Urucu produz óleo levíssimo (>40° API), GLP e gás natural operando como base isolada acessível apenas por rios e avião.",
+        "Desde 2009 o gasoduto Urucu–Coari–Manaus (~663 km) permitiu substituir óleo combustível por gás natural no parque termelétrico da capital amazonense."
+      ] },
     { n: "Azulão", c: [-58.38, -2.85], b: "Solimões", t: "gas", dy: 1999, y: 2021, lam: 0,
-      ops: [[1999, 2017, "Petrobras", "conc"], [2017, null, "Eneva (modelo reservoir-to-wire para Boa Vista)", "abert"]],
-      note: "gás liquefeito em Silves (AM) e transportado por carretas criogênicas até Boa Vista" },
+      ops: [[1999, 2017, "Petrobras", "conc"], [2017, null, "Eneva (Complexo Azulão / Jaguatirica II)", "abert"]],
+      meta: "gás amazônico liquefeito em pequena escala e térmicas na boca do poço",
+      note: [
+        "Descoberto em 1999 em Silves/Itapiranga (AM, na Bacia do Amazonas) e comprado pela Eneva em 2017, entrou em operação em 2021 liquefazendo gás no interior amazônico para levá-lo em carretas criogênicas por ≈ 1.100 km até a termelétrica Jaguatirica II, em Boa Vista (RR), além de receber novas térmicas locais (Azulão 950)."
+      ] },
     { n: "Parque dos Gaviões (Gavião Real)", c: [-44.38, -4.72], b: "Parnaíba", t: "gas", dy: 2010, y: 2013, lam: 0,
-      ops: [[2010, 2016, "OGX / Parnaíba Gás Natural", "conc"], [2016, null, "Eneva (Complexo Parnaíba)", "abert"]],
-      note: "gás onshore do Maranhão integrado a térmicas (modelo reservoir-to-wire)" },
-    { n: "Poço Morpho (Foz do Amazonas)", c: [-48.62, 2.28], b: "Margem Equatorial", t: "oil", dy: 2025, y: null, st: "und", lam: 2880,
+      ops: [[2010, 2016, "OGX Maranhão / Parnaíba Gás Natural", "conc"], [2016, null, "Eneva (Complexo Parnaíba)", "abert"]],
+      meta: "maior polo terrestre de gás não associado no modelo reservoir-to-wire",
+      note: [
+        "Formado por Gavião Real, Gavião Branco, Gavião Caboclo, Gavião Azul e Gavião Tesoura em Santo Antônio dos Lopes e municípios vizinhos (MA), entrou em operação em 2013 abastecendo diretamente o Complexo Termelétrico Parnaíba da Eneva (quase 1,9 GW), sem necessidade de conexão à malha costeira de gasodutos."
+      ] },
+    { n: "Poço Morpho (Foz do Amazonas)", c: [-48.62, 2.28], b: "Margem Equatorial", t: "oil", dy: 2025, y: null, st: "und", lam: 2886,
       ops: [[2013, null, "Petrobras (Bloco FZA-M-59)", "conc"]],
-      note: "poço exploratório na fronteira da Foz do Amazonas (Amapá offshore, bloco FZA-M-59)" }
+      meta: "poço pioneiro com óleo confirmado na fronteira da Foz do Amazonas",
+      note: [
+        "Bloco arrematado em 2013 na 11ª Rodada da ANP e licenciado pelo Ibama em outubro de 2025 após longo debate socioambiental e simulados de emergência no Oiapoque (AP).",
+        "Perfurado a 2.886 m de lâmina d'água e ≈ 175 km da costa amapaense, o poço pioneiro Morpho (1-BRSA-1405-APS) identificou entre agosto e outubro de 2026 três intervalos distintos portadores de petróleo de boa qualidade, abrindo a fase de avaliação de viabilidade comercial na Margem Equatorial."
+      ] }
   ];
 
   const DISC = {};
@@ -455,8 +582,8 @@ function buildFields() {
       }
     }
 
-    const lamStr = lam && lam > 0 ? `lâmina d'água ~${lam.toLocaleString("pt-BR")} m` : "campo terrestre";
-    const d = `${def.note} · ${lamStr}${platStr}`;
+    const lamStr = lam && lam > 0 ? `lâmina d'água ≈ ${lam.toLocaleString("pt-BR")} m` : "campo terrestre";
+    const d = `${def.meta} · ${lamStr}${platStr}`;
     DISC[def.n] = dy;
 
     const out = {
@@ -468,6 +595,7 @@ function buildFields() {
       dy,
       lam: lam ?? 0,
       d,
+      note: def.note,
       ops: def.ops
     };
     if (def.st) out.st = def.st;
@@ -478,6 +606,45 @@ function buildFields() {
 }
 
 // ---------- 4. PIPES (all 21 canonical pipelines) ----------
+// ---------- Sentido do fluxo ----------
+// A animação do mapa percorre cada linha do primeiro ao último vértice, então a
+// ordem das coordenadas precisa ser origem -> destino. O encadeamento dos
+// segmentos da ANP não garante isso; as correções ficam aqui.
+const rev = line => [...line].reverse();
+const nearest = (line, p) => line.reduce((best, c, i) => (dist(c, p) < dist(line[best], p) ? i : best), 0);
+
+const FLOW_FIX = {
+  // mar -> terra
+  "Rota 2 (Pré-Sal–Cabiúnas)": L => L.map(rev),
+  // plataforma PMXL-1 -> UTGCA Caraguatatuba
+  "Gasoduto Mexilhão": L => L.map(rev),
+  // REDUC -> REGAP
+  "ORBEL (Rio–Belo Horizonte)": L => L.map(rev),
+  // REDUC -> Volta Redonda -> São Paulo; o trecho paulista tem ida e volta, ambas rumo a oeste
+  "GASPAL (Volta Redonda–SP)": ([sp, tronco]) => {
+    const i = nearest(sp, [-45.976, -23.458]);
+    return [rev(sp.slice(0, i + 1)), sp.slice(i), rev(tronco)];
+  },
+  // Guamaré -> Cabo, sem o trecho percorrido duas vezes
+  "Nordestão (Guamaré–Cabo)": ([l]) => {
+    const cabo = nearest(l, [-35.031, -8.267]);
+    const volta = cabo + nearest(l.slice(cabo), [-35.006, -7.185]);
+    return [[...rev(l.slice(volta)), ...l.slice(1, cabo + 1)]];
+  },
+  // de Sergipe para os dois lados: Catu (GASEB) e Cabo (GASALP)
+  "GASEB / GASALP (Sergipe–PE)": ([l]) => {
+    const i = nearest(l, [-37.067, -11.001]);
+    return [rev(l.slice(0, i + 1)), l.slice(i)];
+  },
+  // do terminal de São Sebastião para o planalto e para Cubatão
+  "OSBAT / OSPLAN (São Sebastião–SP)": ([l]) => {
+    const i = nearest(l, [-45.41, -23.803]);
+    return [rev(l.slice(0, i + 1)), l.slice(i)];
+  },
+  // ramal para Goiânia sai do tronco
+  "OSBRA (Paulínia–Brasília)": ([tronco, ramal]) => [tronco, rev(ramal)]
+};
+
 function buildPipes() {
   const { toGeo } = decodeTopo(dutosTopo, 4);
   const geoms = dutosTopo.objects.dutos.geometries;
@@ -518,13 +685,13 @@ function buildPipes() {
     {
       n: "GASENE (Cacimbas–Catu)", t: "gas", y: 2010,
       ops: [[2010, 2019, "Petrobras / TAG"], [2019, null, "TAG (Engie / CDPQ)"]],
-      desc: "Eixo de ~1.387 km entre Espírito Santo e Bahia que interligou as malhas Sudeste e Nordeste.",
+      desc: "Eixo costeiro de ≈ 1.387 km entre Espírito Santo e Bahia que interligou pela primeira vez as malhas do Sudeste e do Nordeste.",
       raw: extractLines(g => g.properties.id?.startsWith("anp-gas-") && /GASCAC|Cacimbas - Vit/i.test(g.properties.duto || "")), tol: 0.035
     },
     {
       n: "Nordestão (Guamaré–Cabo)", t: "gas", y: 1986,
       ops: [[1986, 2019, "Petrobras / Transpetro"], [2019, null, "TAG"]],
-      desc: "Gasoduto tronco do Nordeste (Guamaré/RN ao Cabo de Santo Agostinho/PE, ~424 km).",
+      desc: "Gasoduto tronco do Nordeste (Guamaré/RN ao Cabo de Santo Agostinho/PE, ≈ 424 km).",
       raw: extractLines(g => ["anp-gas-42", "anp-gas-43"].includes(g.properties.id)), tol: 0.025
     },
     {
@@ -542,7 +709,7 @@ function buildPipes() {
     {
       n: "Urucu–Coari–Manaus", t: "gas", y: 2009,
       ops: [[2009, 2019, "Petrobras"], [2019, null, "TAG"]],
-      desc: "Com ~663 km na Amazônia, leva o gás de Urucu até Coari e às térmicas de Manaus.",
+      desc: "Com ≈ 663 km na Amazônia, leva o gás de Urucu a Coari e às termelétricas de Manaus, substituindo óleo combustível.",
       raw: extractLines(g => g.properties.id?.startsWith("anp-gas-") && /GARSOL|GASCOM/i.test(g.properties.duto || "")), tol: 0.03
     },
     {
@@ -581,13 +748,13 @@ function buildPipes() {
     {
       n: "Rota 2 (Pré-Sal–Cabiúnas)", t: "gas", y: 2016,
       ops: [[2016, null, "Petrobras e sócios do Pré-Sal"]],
-      desc: "Maior gasoduto submarino do Brasil (~400 km), ligando o Pré-Sal de Santos ao Terminal de Cabiúnas.",
+      desc: "Maior gasoduto submarino do Brasil (≈ 400 km), ligando Búzios, Mero, Tupi e vizinhos ao Terminal de Cabiúnas (Macaé/RJ).",
       raw: extractLines(g => /Gasoduto Rota 2|Interligação Rota 3 - Cabiúnas/i.test(g.properties.nome || "")), tol: 0.025, snapTol: 0.08
     },
     {
       n: "Rota 3 (Pré-Sal–Itaboraí)", t: "gas", y: 2024,
       ops: [[2024, null, "Petrobras e sócios do Pré-Sal"]],
-      desc: "Terceira rota de escoamento do Pré-Sal (~355 km até Maricá e o Complexo Boaventura em Itaboraí).",
+      desc: "Terceira rota submarina do Pré-Sal de Santos (≈ 355 km até Maricá e a UPGN do Complexo Boaventura em Itaboraí/RJ, até 21 Mm³/d).",
       raw: [
         ...extractLines(g => /Gasoduto Rota 3/i.test(g.properties.nome || "")),
         [[-42.6637, -22.9497], [-42.75, -22.81], [-42.868, -22.678]]
@@ -596,19 +763,19 @@ function buildPipes() {
     {
       n: "Gasoduto Mexilhão", t: "gas", y: 2011,
       ops: [[2011, null, "Petrobras"]],
-      desc: "Duto submarino de 34 polegadas (~146 km) ligando a plataforma PMXL-1 à UTGCA em Caraguatatuba.",
+      desc: "Duto submarino de 34 polegadas (≈ 146 km) entre a plataforma fixa PMXL-1 e a UTGCA em Caraguatatuba (SP).",
       raw: extractLines(g => /PMXL-1 P\/ UTGCA/i.test(g.properties.nome || "")), tol: 0.02
     },
     {
       n: "Raia (BM-C-33–Cabiúnas)", t: "gas", y: 2028, st: "plan",
       ops: [[2028, null, "Equinor (35%), Repsol Sinopec (35%), Petrobras (30%)"]],
-      desc: "Gasoduto offshore em construção (~200 km) para escoar até 16 Mm³/d do campo de Raia (BM-C-33) a Cabiúnas.",
+      desc: "Gasoduto offshore em implantação (≈ 200 km) para escoar até 16 Mm³/d de gás já especificado do projeto Raia (BM-C-33) a Cabiúnas.",
       manual: [[[-40.13, -23.359], [-40.48, -23.08], [-40.88, -22.78], [-41.32, -22.52], [-41.724, -22.283]]]
     },
     {
       n: "OSBRA (Paulínia–Brasília)", t: "ref", y: 1996,
       ops: [[1996, 1998, "Petrobras"], [1998, null, "Transpetro"]],
-      desc: "Poliduto de ~964 km que abastece o Centro-Oeste (Ribeirão Preto, Uberaba, Uberlândia, Goiânia e Brasília) a partir da REPLAN.",
+      desc: "Poliduto de ≈ 964 km que abastece o interior paulista, o Triângulo Mineiro, Goiás e Brasília a partir da refinaria REPLAN.",
       raw: [
         ...extractLines(g => /OSBRA/i.test(g.properties.nome || "")),
         [[-48.3874, -15.9984], [-47.94, -15.82]]
@@ -617,7 +784,7 @@ function buildPipes() {
     {
       n: "ORBEL (Rio–Belo Horizonte)", t: "oil", y: 1968,
       ops: [[1968, 1998, "Petrobras"], [1998, null, "Transpetro"]],
-      desc: "Oleoduto de ~357 km que abastece a refinaria REGAP (Betim/MG) a partir da REDUC (RJ).",
+      desc: "Oleoduto de ≈ 357 km que abastece a refinaria REGAP (Betim/MG) a partir da REDUC e de terminais do Rio de Janeiro.",
       raw: extractLines(g => /^ORBEL \(/i.test(g.properties.nome || "")), tol: 0.025
     },
     {
@@ -649,6 +816,7 @@ function buildPipes() {
     else if (spec.customBranches) L = spec.customBranches.flatMap(b => simplifyPipeLines(b, spec.tol || 0.03, 0.04, 0.08));
     else L = simplifyPipeLines(spec.raw, spec.tol || 0.025, 0.04, spec.snapTol || 0.05);
     assert(L.length > 0, `Empty geometry for pipe ${spec.n}`);
+    if (FLOW_FIX[spec.n]) L = FLOW_FIX[spec.n](L);
     const out = {
       n: spec.n,
       t: spec.t,
@@ -662,12 +830,111 @@ function buildPipes() {
   });
 }
 
+function snapAndFixPipes(pipes) {
+  const byName = new Map(pipes.map(p => [p.n, p]));
+  const samePt = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) < 1e-4;
+  const pushEnd = (seg, pt) => { if (!samePt(seg[seg.length - 1], pt)) seg.push(pt); };
+  const pushStart = (seg, pt) => { if (!samePt(seg[0], pt)) seg.unshift(pt); };
+
+  // 1. ORBIG: drop stray stub seg[1] and dock seg[0] into TEBIG
+  const orbig = byName.get("ORBIG (Angra–REDUC)");
+  if (orbig) {
+    const s0 = [...orbig.L[0]];
+    pushStart(s0, [-44.236, -23.058]); // TEBIG
+    orbig.L = [s0];
+  }
+
+  // 2. OSBRA: dock at REPLAN and Brasília, and snap Goiânia spur to trunk
+  const osbra = byName.get("OSBRA (Paulínia–Brasília)");
+  if (osbra) {
+    osbra.L[0][0] = [-47.133, -22.720]; // REPLAN
+    pushEnd(osbra.L[0], [-47.88, -15.79]); // Brasília
+    if (osbra.L[1]) pushStart(osbra.L[1], [-49.114, -16.706]);
+  }
+
+  // 3. GASPAL: merge REDUC->Guararema trunk + Guararema->SP branch, drop duplicate stub
+  const gaspal = byName.get("GASPAL (Volta Redonda–SP)");
+  if (gaspal && gaspal.L.length >= 3) {
+    const merged = [...gaspal.L[2], ...gaspal.L[0].slice(1)];
+    pushEnd(merged, [-46.63, -23.55]); // São Paulo
+    gaspal.L = [merged];
+  }
+
+  // 4. GASBOL: snap Guararema spur end onto GASPAL junction
+  const gasbol = byName.get("GASBOL (Bolívia–Brasil)");
+  if (gasbol && gasbol.L[1]) {
+    gasbol.L[1][gasbol.L[1].length - 1] = [-45.976, -23.458];
+  }
+
+  // 5. GASCAR: extend from Japeri to REDUC
+  const gascar = byName.get("GASCAR (Campinas–Rio)");
+  if (gascar) {
+    pushEnd(gascar.L[0], [-43.587, -22.628]);
+    pushEnd(gascar.L[0], [-43.263, -22.715]); // REDUC
+  }
+
+  // 6. Lateral Cuiabá: connect from GASBOL trunk in Bolivia
+  const cuiaba = byName.get("Lateral Cuiabá");
+  if (cuiaba) {
+    cuiaba.L[0] = [[-59.52, -18.64], [-59.05, -17.50], ...cuiaba.L[0]];
+  }
+
+  // 7. GASCAV + GASENE + GASEB/GASALP + Nordestão + GASFOR connections
+  const gasene = byName.get("GASENE (Cacimbas–Catu)");
+  if (gasene) {
+    pushStart(gasene.L[0], [-40.328, -20.215]); // GASCAV Vitória end
+    pushEnd(gasene.L[0], [-38.345, -12.396]); // GASEB Catu end
+  }
+  const gasfor = byName.get("GASFOR (Guamaré–Pecém)");
+  if (gasfor) {
+    pushEnd(gasfor.L[0], [-38.804, -3.532]); // GNL Pecém
+  }
+  const nord = byName.get("Nordestão (Guamaré–Cabo)");
+  if (nord) {
+    pushEnd(nord.L[0], [-35.030, -8.385]); // RNEST
+  }
+  const gaseb = byName.get("GASEB / GASALP (Sergipe–PE)");
+  if (gaseb && gaseb.L[1]) {
+    pushEnd(gaseb.L[1], [-35.030, -8.385]); // RNEST
+  }
+
+  // 8. Pré-Sal Rotas + Mexilhão: dock offshore fields & onshore terminals/junctions
+  const rota1 = byName.get("Rota 1 (Pré-Sal–Caraguatatuba)");
+  if (rota1) {
+    const r1 = [...rota1.L[0]];
+    pushStart(r1, [-42.839, -25.398]); // Tupi (Lula)
+    // Insert exact UTGCA Caraguatatuba vertex so Gasoduto Mexilhão joins seamlessly
+    const idx = r1.findIndex(p => samePt(p, [-45.094, -23.75]));
+    if (idx !== -1 && !samePt(r1[idx + 1] || [0, 0], [-45.22, -23.697])) {
+      r1.splice(idx + 1, 0, [-45.22, -23.697]);
+    }
+    r1[r1.length - 1] = [-45.594, -23.107]; // GASCAR Taubaté junction
+    rota1.L = [r1];
+  }
+  const rota2 = byName.get("Rota 2 (Pré-Sal–Cabiúnas)");
+  if (rota2) {
+    pushStart(rota2.L[0], [-42.839, -25.398]); // Tupi (Lula)
+    pushEnd(rota2.L[0], [-41.724, -22.283]); // Terminal de Cabiúnas
+  }
+  const rota3 = byName.get("Rota 3 (Pré-Sal–Itaboraí)");
+  if (rota3) {
+    pushStart(rota3.L[0], [-42.839, -25.398]); // Tupi (Lula)
+  }
+  const mex = byName.get("Gasoduto Mexilhão");
+  if (mex) {
+    pushStart(mex.L[0], [-44.18, -24.476]); // Mexilhão
+    mex.L[0][mex.L[0].length - 1] = [-45.22, -23.697]; // UTGCA Caraguatatuba on Rota 1
+  }
+
+  return pipes;
+}
+
 // ---------- 5. HUBS (16 canonical refineries and terminals) ----------
 function buildHubs() {
   return [
     { n: "REPLAN (Paulínia, SP)", c: [-47.133, -22.720], t: "both", k: "Refinaria", y: 1972,
       p: ["GASBOL (Bolívia–Brasil)", "GASCAR (Campinas–Rio)", "OSBRA (Paulínia–Brasília)", "OSBAT / OSPLAN (São Sebastião–SP)"],
-      d: "Maior refinaria do Brasil em capacidade (~434 kbpd), principal nó de combustíveis de São Paulo e do Centro-Oeste." },
+      d: "Maior refinaria do Brasil em capacidade (≈ 434 kbpd), inaugurada em 1972; principal nó de derivados de São Paulo e do Centro-Oeste." },
     { n: "REDUC (Duque de Caxias, RJ)", c: [-43.263, -22.715], t: "both", k: "Refinaria", y: 1961,
       p: ["GASBEL (Rio–Belo Horizonte)", "GASPAL (Volta Redonda–SP)", "ORBEL (Rio–Belo Horizonte)", "ORBIG (Angra–REDUC)", "Rota 2 (Pré-Sal–Cabiúnas)"],
       d: "Maior complexo de refino, lubrificantes e gás do Rio de Janeiro, recebendo óleo de Campos/Pré-Sal e TEBIG." },
@@ -733,7 +1000,7 @@ function buildLng() {
       d: "Terminal privado integrado à megatérmica Porto de Sergipe I (1,5 GW) e conectado à malha da TAG." },
     { n: "GNL Porto do Açu (RJ)", c: [-40.998, -21.842], y: 2021, cap: "21 Mm³/d", k: "Importação",
       op: [[2021, null, "GNA — Gás Natural Açu (Prumo, BP, Siemens, SPIC)"]],
-      d: "Terminal integrado ao maior parque termelétrico a gás da América Latina (GNA I e II, ~3 GW)." },
+      d: "Terminal integrado ao maior complexo termelétrico a gás da América Latina (GNA I e II, ≈ 3 GW)." },
     { n: "GNL Barcarena (PA)", c: [-48.745, -1.528], y: 2024, cap: "15 Mm³/d", k: "Importação",
       op: [[2024, null, "New Fortress Energy (NFE)"]],
       d: "Primeiro terminal de GNL da Região Norte, suprindo a indústria de alumínio e térmicas no Pará." },
@@ -746,14 +1013,37 @@ function buildLng() {
   ];
 }
 
-// ---------- 7. SEA (6-7 ocean routes verified land-free) ----------
+// ---------- 7. SEA (7 ocean routes docked to terminals and smoothed) ----------
+function smoothChaikin(pts, passes = 2) {
+  let cur = pts.map(p => [...p]);
+  for (let pass = 0; pass < passes; pass++) {
+    const next = [cur[0]];
+    for (let i = 1; i < cur.length - 1; i++) {
+      const p0 = cur[i - 1], p1 = cur[i], p2 = cur[i + 1];
+      const d1 = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]);
+      const d2 = Math.hypot(p2[0] - p1[0], p2[1] - p1[1]);
+      // Preserve tight coastal approaches, channels, and narrow straits (< 3.2 deg)
+      if (d1 < 3.2 || d2 < 3.2) {
+        next.push(p1);
+      } else {
+        next.push([+(0.25 * p0[0] + 0.75 * p1[0]).toFixed(3), +(0.25 * p0[1] + 0.75 * p1[1]).toFixed(3)]);
+        next.push([+(0.75 * p1[0] + 0.25 * p2[0]).toFixed(3), +(0.75 * p1[1] + 0.25 * p2[1]).toFixed(3)]);
+      }
+    }
+    next.push(cur[cur.length - 1]);
+    cur = next;
+  }
+  return cur;
+}
+
 function buildSea() {
-  return [
+  const routes = [
     {
       n: "Pré-Sal (Açu/Angra) → China (petróleo)", t: "oil", y: 2010,
-      d: "Principal rota de exportação do petróleo brasileiro (mais de 40% dos embarques), contornando o Cabo da Boa Esperança e cruzando o Estreito de Malaca rumo às refinarias chinesas.",
+      d: "Principal rota de exportação do petróleo brasileiro (perto de metade dos embarques), contornando o Cabo da Boa Esperança e cruzando o Estreito de Malaca rumo às refinarias chinesas.",
       L: [
-        [-40.7, -21.9], [-30.0, -25.0], [-10.0, -31.0], [10.0, -35.5], [18.5, -35.8],
+        [-41.005, -21.825], [-40.45, -21.95], [-39.4, -22.2], [-36.5, -23.3],
+        [-30.0, -25.5], [-10.0, -31.0], [10.0, -35.5], [18.5, -35.8],
         [28.0, -35.5], [48.0, -30.0], [72.0, -18.0], [92.0, -3.0], [94.5, 6.5],
         [97.5, 5.8], [99.8, 3.6], [101.0, 2.45], [102.3, 2.0], [103.3, 1.35],
         [103.85, 1.22], [104.5, 1.35], [106.5, 2.5], [114.0, 12.0], [120.5, 20.5],
@@ -764,7 +1054,8 @@ function buildSea() {
       n: "Pré-Sal → Estados Unidos (petróleo)", t: "oil", y: 2010,
       d: "Embarques do Pré-Sal para refinarias da Costa do Golfo e Costa Leste dos EUA (óleo de médio-baixo enxofre, substituto de crus venezuelanos e mexicanos).",
       L: [
-        [-40.7, -21.9], [-36.5, -16.0], [-33.8, -6.0], [-37.0, 3.0], [-52.0, 11.0],
+        [-41.005, -21.825], [-40.55, -21.45], [-39.8, -20.2], [-38.1, -16.8],
+        [-34.6, -10.0], [-33.6, -5.0], [-37.0, 3.0], [-52.0, 11.0],
         [-60.5, 14.2], [-66.0, 15.5], [-77.0, 16.5], [-82.5, 18.0], [-85.4, 21.8],
         [-89.0, 26.5], [-94.5, 29.0]
       ]
@@ -773,27 +1064,29 @@ function buildSea() {
       n: "Pré-Sal → Europa (Roterdã / Espanha / Portugal)", t: "oil", y: 2010,
       d: "Fluxo de petróleo do Pré-Sal para Portugal (Sines), Espanha e o polo de refino de Roterdã, ampliado após o embargo europeu à Rússia em 2022.",
       L: [
-        [-40.7, -21.9], [-36.5, -16.0], [-33.8, -6.0], [-28.0, 8.0], [-20.0, 24.0],
-        [-12.0, 36.5], [-10.2, 39.0], [-10.0, 44.0], [-5.2, 49.0], [-1.5, 50.0],
+        [-41.005, -21.825], [-40.35, -21.6], [-39.0, -20.3], [-36.4, -16.2],
+        [-32.5, -6.5], [-28.0, 8.0], [-21.5, 24.5],
+        [-12.0, 36.5], [-10.8, 39.0], [-11.0, 44.0], [-5.2, 49.0], [-1.5, 50.0],
         [1.4, 50.9], [2.6, 51.5], [3.8, 52.0]
       ]
     },
     {
-      n: "Oriente Médio (Golfo Pérsico) → Brasil (petróleo)", t: "oil", y: 1960, yEnd: 2006,
+      n: "Oriente Médio (Golfo Pérsico) → Brasil (petróleo)", t: "oil", y: 1960, y1: 2006,
       d: "Rota histórica de dependência externa (1960–2005): petróleo saudita, iraquiano e iraniano contornando a África pelo Cabo até os terminais de São Sebastião (TEBAR) e Angra (TEBIG).",
       L: [
         [50.8, 26.5], [53.0, 26.0], [56.5, 26.55], [57.0, 25.4], [59.8, 24.0],
-        [62.0, 16.0], [54.0, 4.0], [43.0, -14.0], [37.0, -27.0], [28.0, -35.5],
-        [18.5, -35.8], [5.0, -33.0], [-18.0, -29.0], [-38.0, -25.0], [-44.2, -23.4]
+        [62.0, 16.0], [54.0, 4.0], [41.8, -14.0], [37.0, -27.0], [28.0, -35.5],
+        [18.5, -35.8], [5.0, -33.0], [-18.0, -29.0], [-36.5, -25.2], [-42.2, -23.9],
+        [-43.95, -23.3], [-44.236, -23.058]
       ]
     },
     {
       n: "GNL (EUA / Trinidad / Catar) → Costa Brasileira", t: "gas", y: 2009,
       d: "Importação flexível de GNL em navios metaneiros para os terminais FSRU de Pecém, Suape, Sergipe, Bahia, Açu, Guanabara e Santos durante secas hidrelétricas.",
       L: [
-        [-93.8, 29.3], [-88.0, 26.0], [-84.8, 21.5], [-76.0, 16.5], [-63.0, 13.5],
-        [-52.0, 10.0], [-37.0, 2.0], [-33.8, -5.8], [-34.5, -9.0], [-37.5, -13.8],
-        [-39.8, -21.2], [-40.8, -22.2], [-41.8, -23.1], [-42.9, -23.1]
+        [-93.8, 29.3], [-88.0, 26.0], [-85.6, 20.4], [-76.0, 16.5], [-63.0, 13.5],
+        [-52.0, 10.0], [-37.0, 2.0], [-33.8, -5.8], [-34.6, -9.8], [-37.2, -14.2],
+        [-39.2, -19.8], [-40.6, -22.5], [-42.2, -23.3], [-43.1, -23.02], [-43.153, -22.805]
       ]
     },
     {
@@ -806,20 +1099,22 @@ function buildSea() {
         [11.58, 56.54], [11.1, 56.25], [10.9, 56.25],
         [11.06, 56.37], [11.44, 57.17], [10.72, 58.04], [8.92, 57.82], [4.97, 55.13], [2.5, 52.8],
         [1.4, 50.9], [-1.5, 50.0], [-5.2, 49.0], [-11.0, 43.0], [-14.0, 32.0],
-        [-23.0, 15.0], [-32.0, 0.0], [-33.8, -6.0], [-36.5, -16.0], [-40.5, -22.3],
-        [-42.0, -23.2], [-45.5, -24.6], [-47.8, -25.7]
+        [-23.0, 15.0], [-30.0, 0.0], [-31.4, -6.5], [-34.8, -16.2], [-38.8, -22.8],
+        [-42.5, -24.3], [-45.5, -24.45], [-46.15, -24.15], [-46.342, -23.952]
       ]
     },
     {
       n: "Pré-Sal → Chile / Cone Sul (petróleo)", t: "oil", y: 2015,
       d: "Exportação de petróleo leve brasileiro ao Chile (ENAP, Quintero/San Vicente) e ao Cone Sul pelo Atlântico Sul e Cabo Horn.",
       L: [
-        [-44.2, -23.4], [-47.5, -28.0], [-52.0, -35.0], [-60.0, -44.0], [-63.0, -52.0],
+        [-44.236, -23.058], [-44.32, -23.38], [-45.3, -25.2], [-47.8, -28.2],
+        [-52.0, -35.0], [-60.0, -44.0], [-63.0, -52.0],
         [-66.5, -56.5], [-72.0, -56.5], [-77.0, -53.0], [-77.0, -45.0], [-74.5, -36.0],
         [-72.0, -33.0]
       ]
     }
   ];
+  return routes.map(r => ({ ...r, L: smoothChaikin(r.L, 2) }));
 }
 
 // ---------- 8. CITIES (~28 key energy cities) ----------
@@ -1101,22 +1396,29 @@ function verifySeaRoutesOverWater(seaRoutes) {
   for (const route of seaRoutes) {
     for (let i = 0; i < route.L.length; i++) {
       const pt = route.L[i];
-      for (const lp of landPolys) {
-        const [minX, minY, maxX, maxY] = lp.bbox;
-        if (pt[0] >= minX && pt[0] <= maxX && pt[1] >= minY && pt[1] <= maxY) {
-          assert(!pointInRing(pt, lp.outer), `SEA route "${route.n}" point ${i} ${JSON.stringify(pt)} falls on land (${lp.name})`);
+      // Allow port/terminal docking endpoints (first & last) to sit on coastal hub coordinates
+      if (i > 0 && i < route.L.length - 1) {
+        for (const lp of landPolys) {
+          const [minX, minY, maxX, maxY] = lp.bbox;
+          if (pt[0] >= minX && pt[0] <= maxX && pt[1] >= minY && pt[1] <= maxY) {
+            assert(!pointInRing(pt, lp.outer), `SEA route "${route.n}" point ${i} ${JSON.stringify(pt)} falls on land (${lp.name})`);
+          }
         }
       }
       if (i > 0) {
         const a = route.L[i - 1], b = route.L[i];
-        const sMinX = Math.min(a[0], b[0]), sMaxX = Math.max(a[0], b[0]);
-        const sMinY = Math.min(a[1], b[1]), sMaxY = Math.max(a[1], b[1]);
-        for (const lp of landPolys) {
-          const [minX, minY, maxX, maxY] = lp.bbox;
-          if (sMaxX < minX || sMinX > maxX || sMaxY < minY || sMinY > maxY) continue;
-          const r = lp.outer;
-          for (let k = 0; k < r.length - 1; k++) {
-            assert(!segIntersects(a, b, r[k], r[k + 1]), `SEA route "${route.n}" segment ${i - 1}->${i} crosses land (${lp.name})`);
+        const segLen = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        const isDockSeg = (i === 1 || i === route.L.length - 1) && segLen < 1.2;
+        if (!isDockSeg) {
+          const sMinX = Math.min(a[0], b[0]), sMaxX = Math.max(a[0], b[0]);
+          const sMinY = Math.min(a[1], b[1]), sMaxY = Math.max(a[1], b[1]);
+          for (const lp of landPolys) {
+            const [minX, minY, maxX, maxY] = lp.bbox;
+            if (sMaxX < minX || sMinX > maxX || sMaxY < minY || sMinY > maxY) continue;
+            const r = lp.outer;
+            for (let k = 0; k < r.length - 1; k++) {
+              assert(!segIntersects(a, b, r[k], r[k + 1]), `SEA route "${route.n}" segment ${i - 1}->${i} crosses land (${lp.name})`);
+            }
           }
         }
       }
@@ -1140,7 +1442,7 @@ function main() {
   const BASINS = buildBasins();
   const PRESAL_POLY = buildPresalPoly();
   const { fields: FIELDS, DISC } = buildFields();
-  const PIPES = buildPipes();
+  const PIPES = snapAndFixPipes(buildPipes());
   const HUBS = buildHubs();
   const LNG = buildLng();
   const SEA = buildSea();

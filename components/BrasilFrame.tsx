@@ -5,20 +5,31 @@ import Link from "next/link";
 
 const PREFIX = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const DESKTOP_BASE = `${PREFIX}/atlas-brasil/index.html`;
+const MOBILE_BASE = `${PREFIX}/atlas-brasil-mobile/index.html`;
 const VALID_HASH = /^(?:#[\w-]+-\d+)?$/;
 
 /**
- * Atlas do Brasil em iframe (versão desktop), com links diretos por capítulo e passo (#c1-2).
- * Versão mobile (/brasil/mobile) planejada para etapa futura.
+ * Atlas do Brasil em iframe, com links diretos por capítulo e passo (#c1-2)
+ * e roteamento automático para a versão celular em telas estreitas (≤ 700 px).
  */
 export default function BrasilFrame() {
   const ref = useRef<HTMLIFrameElement>(null);
   const [src, setSrc] = useState<string | null>(null);
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const forceDesktop = params.get("desktop") === "1";
+    const isNarrow = window.matchMedia(
+      "(max-width: 700px), ((pointer: coarse) and (max-height: 520px))"
+    ).matches;
     const rawHash = window.location.hash;
     const safeHash = VALID_HASH.test(rawHash) ? rawHash : "";
-    setSrc(DESKTOP_BASE + safeHash);
+
+    if (isNarrow && !forceDesktop) {
+      setSrc(MOBILE_BASE + safeHash);
+    } else {
+      setSrc(DESKTOP_BASE + safeHash);
+    }
 
     function onMessage(e: MessageEvent) {
       if (e.origin !== window.location.origin) return;
