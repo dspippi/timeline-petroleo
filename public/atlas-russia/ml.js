@@ -349,7 +349,7 @@ function addLayers(){
   const big=(id,src,vis,flt)=>A({id,type:"symbol",source:src,...(flt?{filter:flt}:{}),layout:{"text-field":["get","n"],"text-font":FBOLD,"text-size":22,"text-allow-overlap":true,...(vis?{visibility:"none"}:{})},paint:{"text-opacity":.45,"text-halo-width":2}},{"text-color":()=>col("--ink"),"text-halo-color":()=>col("--sea")});
   big("c-ru","ctrlab");big("h-emp-t","h-lab",true,["has","emp"]);
   A({id:"bas-t",type:"symbol",source:"basl",layout:{"text-field":["get","n"],"text-font":FBOLD,"text-size":13.5,"text-max-width":7,"text-letter-spacing":.02,"text-optional":true},paint:{"text-color":["get","col"],"text-halo-width":2.6}},{"text-halo-color":()=>col("light-dark(#ffffff,#0f172a)")});
-  A({id:"fld-t",type:"symbol",source:"fields",layout:{"text-field":["format",["get","n2"],{"text-font":["literal",FBOLD]},["get","ops"],{"text-font":["literal",FONT],"font-scale":.875}],"text-font":FONT,"text-size":12,"text-anchor":"top-left","text-offset":[.67,-.55],"text-optional":true,"symbol-sort-key":["get","z"]},paint:{"text-halo-width":1.5,"text-opacity":["coalesce",["get","to"],1]}},{"text-color":()=>col("--ink"),"text-halo-color":()=>col("--sea")});
+  A({id:"fld-t",type:"symbol",source:"fields",layout:{"text-field":["format",["get","n2"],{"text-font":["literal",FBOLD]},["get","ops"],{"text-font":["literal",FONT],"font-scale":.875}],"text-font":FONT,"text-size":12,"text-variable-anchor-offset":["top-left",[.67,-.55],"top-right",[-.67,-.55],"bottom",[0,-.8],"top",[0,.8]],"text-justify":"auto","text-optional":true,"symbol-sort-key":["get","tk"]},paint:{"text-halo-width":1.5,"text-opacity":["coalesce",["get","to"],1]}},{"text-color":()=>col("--ink"),"text-halo-color":()=>col("--sea")});
   A({id:"lng-t",type:"symbol",source:"lng",layout:lay({"text-field":["get","nm"],"text-font":FBOLD,"text-size":10.5,"text-anchor":"left","text-offset":[1,0]}),paint:{"text-halo-width":1.5,"text-opacity":["coalesce",["get","op"],1]}},{"text-color":()=>col("--ink"),"text-halo-color":()=>col("--sea")});
   A({id:"c-tv",type:"symbol",source:"tv",layout:lay({"text-field":["get","txt"],"text-size":10.5,"text-allow-overlap":true,"text-ignore-placement":true,"text-offset":["case",["==",["get","tz"],1.5],["literal",[0,1.7]],["==",["get","tz"],1.25],["literal",[0,1.45]],["literal",[0,1.15]]]}),paint:{"text-halo-width":1.5}},{"text-color":()=>col("--mute"),"text-halo-color":()=>col("--sea")});
   // etiqueta de duto / rota destacada em pílula branca sobre os demais rótulos
@@ -743,6 +743,8 @@ function refresh(){
     const r=(fsz&&pr?((b?2.6+.26*Math.sqrt(b):3)+(s||(TR&&tn)?2:0)):(s||(TR&&tn)?7.5:5))*sq;
     F.push(feat({type:"Point",coordinates:d.c},{i,n:d.n,n2:names?d.n+(d.st==="und"?" (não desenvolvido)":d.st==="dev"?" (previsto)":""):"",ops:names&&showOps&&o?"\n"+o[2].split(" (")[0]:"",
       r,fill:hollow?sea:cl,stk:hollow?cl:(d.t==="gas"?ge:sea),op:(ac?1:.15)*(tn?1:.1),to:tn?1:.1,tg:TR&&tn?1:0,sel:s?1:0,fo:fsz?.82:1,hl:hl?1:0,z:fsz&&pr?-b:0,
+      // prioridade do nome quando há sobreposição: maior produção no ano
+      tk:-b,
       tp:d.n+(d.st==="und"?" · não desenvolvido":d.st==="dev"?` · previsto ≈${d.y}`:` · produção desde ${d.e?"≈":""}${d.y}`)+(pr&&C.fprodTxt(d,Y)?` · ${Yp}: ${C.fprodTxt(d,Y)}`:"")}));});
   C.PIPES.forEach((d,i)=>{if(!d.L)return;const s=C.pipeStatus(d,Y);if(s==="hide"||!(d.t==="ref"?pr2:d.t==="oil"?po:pg))return;
     const se=sD===d,fl=C.flowAt&&C.flowAt(d,Math.min(Y,2025)),hasFlow=!!(fl&&fl.v>=0.5);
