@@ -332,14 +332,14 @@ function addLayers(){
   A({id:"sea-l",type:"line",source:"sea",layout:{"line-cap":"round","line-join":"round"},paint:{"line-width":["get","w"],"line-opacity":["get","op"],"line-dasharray":[4.2,3.0],"line-color":["get","c"]}});
   const pl=(id,st,dash)=>A({id,type:"line",source:"pipes",filter:["==",["get","s"],st],layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":["get","c"],"line-width":["get","w"],"line-opacity":["get","op"],...(dash?{"line-dasharray":dash}:{})}});
   A({id:"pipe-dead-bg",type:"line",source:"pipes",filter:["==",["get","s"],"dead"],layout:{"line-cap":"round","line-join":"round"},paint:{"line-width":["+",["get","w"],1.6],"line-opacity":["*",.32,["get","op"]],"line-dasharray":[0,2.5]}},{"line-color":()=>col("light-dark(#7a1c1c,#ff6b6b)")});
-  A({id:"esc-l",type:"line",source:"esc",layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":["get","c"],"line-width":["interpolate",["linear"],["zoom"],4,.7,9,1.8],"line-opacity":.75}});
+  A({id:"esc-l",type:"line",source:"esc",layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":["get","c"],"line-width":["interpolate",["linear"],["zoom"],4,.9,9,2.2],"line-opacity":.85,"line-dasharray":[3,1.5]}});
   pl("pipe-dead","dead",[0,2.5]);pl("pipe-plan","plan",[2.8,2.1]);pl("pipe-on","on",null);
   A({id:"pipe-dr",type:"line",source:"pdr",layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":["get","c"],"line-width":["get","w"],"line-opacity":["get","op"]}});
   A({id:"pipe-t",type:"symbol",source:"pipes",filter:["!=",["get","nm"],""],layout:lay({"symbol-placement":"line","text-field":["get","nm"],"text-size":11.5,"symbol-spacing":380,"text-max-angle":60}),paint:{"text-halo-width":1.5}},{"text-color":()=>col("--mute"),"text-halo-color":()=>col("--sea")});
   // nós, GNL, campos
   A({id:"flow-i",type:"symbol",source:"flow",layout:{"icon-image":["get","ic"],"icon-rotate":["get","rot"],"icon-rotation-alignment":"map","icon-allow-overlap":true,"icon-ignore-placement":true,"icon-size":["get","sz"]},paint:{"icon-opacity":["get","op"]}});
   A({id:"plat-i",type:"symbol",source:"plat",layout:{"icon-image":"hub-ink","icon-size":["interpolate",["linear"],["zoom"],4,.45,8,.9],"icon-allow-overlap":true,"icon-ignore-placement":true}});
-  A({id:"plat-t",type:"symbol",source:"plat",minzoom:8,layout:lay({"text-field":["get","n"],"text-size":10.5,"text-anchor":"top","text-offset":[0,.7]}),paint:{"text-halo-width":1.4}},{"text-color":()=>col("--ink"),"text-halo-color":()=>col("--sea")});
+  A({id:"plat-t",type:"symbol",source:"plat",minzoom:7.5,layout:lay({"text-field":["get","n"],"text-size":10.5,"text-anchor":"top","text-offset":[0,.7]}),paint:{"text-halo-width":1.4}},{"text-color":()=>col("--ink"),"text-halo-color":()=>col("--sea")});
   {const pop=new maplibregl.Popup({closeButton:false,closeOnClick:true,offset:8});
    map.on("mousemove","plat-i",e=>{map.getCanvas().style.cursor="pointer";pop.setLngLat(e.features[0].geometry.coordinates).setText(e.features[0].properties.tp).addTo(map);});
    map.on("mouseleave","plat-i",()=>{map.getCanvas().style.cursor="";pop.remove();});}
