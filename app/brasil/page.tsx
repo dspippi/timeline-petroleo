@@ -1,0 +1,31 @@
+import type { Metadata, Viewport } from "next";
+import BrasilFrame from "@/components/BrasilFrame";
+
+const titulo = "Atlas Geopolítico do Brasil";
+const descricao =
+  "Atlas interativo da geopolítica do petróleo, do gás natural e do Proálcool no Brasil, de 1858 a hoje: mapa, dutos, campos, Pré-Sal, empresas, comércio exterior e capítulos guiados.";
+
+export const metadata: Metadata = {
+  title: titulo,
+  description: descricao,
+  openGraph: {
+    title: titulo,
+    description: descricao,
+    type: "website",
+    locale: "pt_BR",
+    url: "/brasil",
+  },
+  twitter: { card: "summary", title: titulo, description: descricao },
+};
+
+// Permite ampliar a página (WCAG 1.4.4); o layout raiz fixa maximumScale 1 para a timeline.
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  userScalable: true,
+};
+
+export default function BrasilPage() {
+  return <BrasilFrame />;
+}

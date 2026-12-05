@@ -8,7 +8,7 @@ export default function HomePage() {
   return (
     <main className="min-h-[100dvh] flex flex-col bg-app text-content-primary">
       {/* Top bar */}
-      <header className="max-w-5xl w-full mx-auto px-6 pt-6 flex items-center justify-between">
+      <header className="max-w-6xl w-full mx-auto px-6 pt-6 flex items-center justify-between">
         <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-content-tertiary">
           Geopolítica da Energia
         </span>
@@ -17,17 +17,17 @@ export default function HomePage() {
 
       {/* Center content */}
       <section className="flex-1 flex items-center justify-center px-6 py-10 md:py-16">
-        <div className="max-w-5xl w-full mx-auto">
+        <div className="max-w-6xl w-full mx-auto">
           <div className="max-w-2xl mb-10 md:mb-12">
             <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-content-primary leading-tight dark:drop-shadow-text-glow">
               Geopolítica da Energia
             </h1>
             <p className="mt-3 text-sm sm:text-base text-content-secondary leading-relaxed">
-              Escolha um dos estudos interativos abaixo para explorar a cronologia histórica do petróleo ou o atlas cartográfico da Rússia.
+              Escolha um dos estudos interativos abaixo para explorar a cronologia histórica do petróleo ou os atlas cartográficos da Rússia e do Brasil.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6">
             {/* Card 1: Timeline do Petróleo */}
             <Link
               href="/timeline"
@@ -125,12 +125,62 @@ export default function HomePage() {
                 </span>
               </div>
             </Link>
+
+            {/* Card 3: Atlas Geopolítico do Brasil */}
+            <Link
+              href="/brasil"
+              className="group relative flex flex-col justify-between rounded-2xl border border-line bg-surface p-6 sm:p-8 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-line-strong hover:shadow-panel focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008542]"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-4 mb-6">
+                  <span className="h-1 w-12 rounded-full bg-[#008542]" aria-hidden="true" />
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="w-5 h-5 text-[#008542] dark:text-[#34d399]"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 3c-2.6 3-2.6 15 0 18" />
+                    <path d="M12 3c2.6 3 2.6 15 0 18" />
+                    <path d="M3.5 9.5h17" />
+                    <path d="M3.5 14.5h17" />
+                  </svg>
+                </div>
+
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-content-tertiary">
+                  Atlas Cartográfico · 1858–Hoje
+                </p>
+                <h2 className="mt-2 text-xl sm:text-2xl font-bold tracking-tight text-content-primary">
+                  Atlas Geopolítico do Brasil
+                </h2>
+                <p className="mt-3 text-sm text-content-secondary leading-relaxed">
+                  Mapa interativo das bacias, campos, Pré-Sal, dutos, refinarias, Proálcool, empresas e comércio exterior de petróleo e gás do Brasil, com capítulos guiados.
+                </p>
+              </div>
+
+              <div className="mt-8 pt-5 border-t border-line-subtle flex items-center justify-between">
+                <span className="text-sm font-semibold text-[#008542] dark:text-[#34d399] inline-flex items-center gap-1.5">
+                  Acessar Atlas
+                  <span className="transition-transform group-hover:translate-x-1" aria-hidden="true">
+                    →
+                  </span>
+                </span>
+                <span className="text-xs text-content-tertiary">
+                  Mapa &amp; Capítulos
+                </span>
+              </div>
+            </Link>
           </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="max-w-5xl w-full mx-auto px-6 pb-6 pt-2 text-xs text-content-tertiary">
+      <footer className="max-w-6xl w-full mx-auto px-6 pb-6 pt-2 text-xs text-content-tertiary">
         Criado e revisado por{" "}
         <a
           href="https://www.linkedin.com/in/calegaribr/"

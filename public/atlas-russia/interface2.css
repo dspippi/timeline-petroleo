@@ -21,6 +21,12 @@ body.mh .mhdr .by .fzb .tb:first-child{border-radius:8px 0 0 8px}
 body.mh .mhdr .by .fzb .tb:last-child{border-radius:0 8px 8px 0;margin-left:-1px}
 body.mh .mhdr .by .fzb .tb:hover{position:relative;z-index:1}
 body.mh .mhdr .by .thb[aria-pressed="true"]{color:var(--amarelo);border-color:color-mix(in srgb,var(--amarelo) 45%,var(--bdr))}
+body.mh .mhdr .by .prodbar{display:inline-flex;align-items:center;gap:4px;margin-left:4px;padding-left:8px;border-left:1px solid var(--bdr)}
+body.mh .mhdr .by .pb-i{display:inline-flex;align-items:center;gap:4px;height:calc(28px*var(--fz));padding:0 7px;border-radius:7px;border:1px solid var(--bdr);background:var(--bg);color:var(--ink);font-size:calc(12px*var(--fz));font-weight:600;cursor:pointer;user-select:none;white-space:nowrap;transition:background .14s ease,border-color .14s ease,opacity .14s ease}
+body.mh .mhdr .by .pb-i:hover{background:var(--surf2);border-color:var(--verde)}
+body.mh .mhdr .by .pb-i input{width:13px;height:13px;margin:0;accent-color:var(--verde);cursor:pointer}
+body.mh .mhdr .by .pb-i .dot{width:8px;height:8px;border-radius:50%;flex:none}
+body.mh .mhdr .by .pb-i:has(input:not(:checked)){opacity:.52}
 body.mh .mhdr #q{border:1px solid var(--bdr);border-radius:8px;background-color:var(--bg)}
 body.mh .mhdr #q:focus{border-color:var(--verde);box-shadow:0 4px 16px rgba(0,0,0,.16)}
 body.mh .pop{border:1px solid var(--bdr);border-top:3px solid var(--verde);border-radius:var(--rad);box-shadow:var(--sh);background:var(--bg)}
@@ -159,16 +165,22 @@ body.ws3 #wsRHsplit:hover,body.ws3 #wsRHsplit.drag{background:color-mix(in srgb,
 body.ws3 #wsRBot{flex:1 1 0;min-height:115px;display:flex;flex-direction:column;overflow:hidden;background:var(--bg)}
 
 /* Gráfico de colunas mundial (#worldColBox) */
-body.ws3 #worldColBox{flex:1 1 0;min-height:0;display:flex;flex-direction:column;padding:6px 10px 4px;overflow:hidden}
+body.ws3 #worldColBox{flex:1 1 0;min-height:0;display:flex;flex-direction:column;padding:8px 10px 6px;overflow:hidden}
 body.ws3 #worldColBox[hidden]{display:none!important}
-body.ws3 .wc-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:2px}
-body.ws3 .wc-tit{min-width:0;display:flex;flex-direction:column}
-body.ws3 .wc-tit b{font-size:calc(13px*var(--fz));color:var(--ink);line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-body.ws3 .wc-tit span{font-size:calc(10.5px*var(--fz));color:var(--mute);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-body.ws3 .wc-fuel{flex:none}
-body.ws3 .wc-fuel button{min-height:calc(22px*var(--fz));padding:1px 7px;font-size:calc(10.5px*var(--fz))}
+body.ws3 .wc-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;padding-bottom:5px;border-bottom:1px solid color-mix(in srgb,var(--line) 75%,transparent)}
+body.ws3 .wc-tit{min-width:0;display:flex;flex-direction:column;gap:1px}
+body.ws3 .wc-tit b{font-size:calc(13.5px*var(--fz));letter-spacing:-0.01em;color:var(--ink);line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.ws3 .wc-tit span{font-size:calc(11.5px*var(--fz));color:var(--mute);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.ws3 .wc-tit span b{color:var(--ink);font-weight:700}
+body.ws3 .wc-fuel{flex:none;display:inline-flex;align-items:center;background:var(--surf2,var(--line));padding:2px;border-radius:8px;gap:2px;border:1px solid var(--bdr)}
+body.ws3 .wc-fuel button{min-height:calc(22px*var(--fz));padding:2px 9px;font-size:calc(10.5px*var(--fz));border:0!important;background:transparent;color:var(--mute);border-radius:6px;font-weight:600;transition:background .15s,color .15s}
+body.ws3 .wc-fuel button:hover:not(.on){color:var(--ink)}
+body.ws3 .wc-fuel button.on{background:var(--verde);color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15)}
 body.ws3 .wc-body{position:relative;flex:1 1 0;min-height:70px}
 body.ws3 #wcSvg{width:100%;height:100%;display:block}
+body.ws3 #wcSvg text{font-variant-numeric:tabular-nums}
+body.ws3 #wcSvg .wc-bar{transition:opacity .15s ease}
+body.ws3 #wcSvg:has(.wc-bar:hover) .wc-bar:not(:hover){opacity:.45}
 body.ws3 .wc-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mute);font-size:calc(12px*var(--fz));padding:8px}
 body.ws3 .wc-msg[hidden]{display:none!important}
 

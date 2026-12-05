@@ -1,0 +1,224 @@
+/* modo_simples.css — ajustes de layout só para telas grandes.
+   Escala tipográfica: --fz (1 a 1.3 conforme a largura, ajustável em A+/A−) multiplica fontes E larguras dos painéis,
+   para que o número de linhas de cada texto não mude com o tamanho da fonte.
+   --big cresce com a largura da tela; os blocos de texto ganham largura e altura (a fonte não muda). */
+:root{--big:var(--fz,1)}
+@media (min-width:1400px){
+ body:not(.ws3) #era{width:min(calc(320px*var(--big)),36%);max-height:calc(100% - 24px)}
+ body:not(.ws3) #trade{width:min(calc(270px*var(--big)),30%);max-height:55%}
+ body:not(.ws3) #info{width:min(calc(360px*var(--big)),36%)}
+ body:not(.ws3) #ruler{max-width:min(calc(300px*var(--big)),40%)}
+ body:not(.ws3) #cpanel{width:min(calc(250px*var(--big)),34%)}
+}
+
+/* ---------- painel de eventos como janela (mover e redimensionar) ---------- */
+@media (min-width:701px){
+ body:not(.ws3) #era{resize:both;overflow:auto;min-width:240px;min-height:90px;max-width:calc(100% - 24px)}
+ body:not(.ws3) #era.min{height:auto!important;resize:horizontal}
+ body:not(.ws3) #era>b{cursor:move;touch-action:none;user-select:none}
+ body:not(.ws3) #era.arrastando{opacity:.92;box-shadow:0 6px 22px rgba(0,0,0,.28)}
+ body:not(.ws3) #era.arrastando>b{cursor:grabbing}
+}
+
+/* botão de escala completa do gráfico: só durante as trilhas */
+#cFull{display:none}
+body.trailon #cFull{display:inline-block}
+
+/* =====================================================================
+   Cabeçalho em uma faixa + modo Estudar/Explorar (classe body.mh, posta pelo modo_simples.js; só ≥ 701 px)
+   ===================================================================== */
+body.mh .mhdr{display:flex;align-items:center;gap:6px 12px;flex:none;position:relative;z-index:30;
+ padding:5px max(1.5vw,12px) 3px;background:var(--bg);border-bottom:2px solid var(--verde)}
+body.mh .mhdr header.top,body.mh .mhdr #bar,body.mh .mhdr .yrbox,body.mh .mhdr .row2{display:contents}
+body.mh .mhdr .tl{order:1;display:block;flex:none;padding:0}
+body.mh .mhdr .tl .rot{display:none}
+body.mh .mhdr h1{margin:0;font-size:calc(17px*var(--fz));line-height:1.1;white-space:nowrap}
+body.mh .mhdr h1::after{display:none}
+body.mh .mhdr .h1s{display:none}
+@media (min-width:1750px){body.mh .mhdr .h1s{display:inline;font-weight:400;color:var(--mute)}}
+body.mh .mhdr .yrbox>.small{display:none}
+body.mh .mhdr #yLab{order:2;font-size:calc(22px*var(--fz));min-width:2.3em;text-align:center;flex:none}
+body.mh .mhdr .evb{order:3;flex:none}
+body.mh .mhdr .evb button{min-height:calc(28px*var(--fz));min-width:30px;padding:0 6px}
+body.mh .mhdr #play{order:4;flex:none;min-height:calc(28px*var(--fz));padding:0 9px;margin:0}
+body.mh .mhdr #trBtn{display:none!important}
+body.mh .mhdr .mcnav{order:3;flex:0 1 auto;min-width:0}
+body.mh .mhdr .yrtrack{order:5;flex:1 1 300px;min-width:240px;margin:0 4px}
+body.mh .mhdr .mseg{order:6;flex:none}
+body.mh .mhdr #anaBtn{order:7;display:inline-flex;align-items:center;flex:none;min-height:calc(28px*var(--fz));padding:0 10px;border:1px solid var(--verde);color:var(--verde);background:var(--bg);border-radius:14px;font-weight:700;font-size:calc(12.5px*var(--fz))}
+body.mh .mhdr #compChip{order:8}
+body.mh .mhdr .by{order:9;flex:none;display:flex;align-items:center;gap:6px}
+body.mh .mhdr .by>.small{display:none}
+/* busca: ícone que abre por cima ao clicar (ou tecla /) */
+body.mh .mhdr .srch{position:relative;width:calc(32px*var(--fz));height:calc(30px*var(--fz));display:inline-block}
+body.mh .mhdr #q{position:absolute;right:0;top:0;width:calc(32px*var(--fz));height:calc(30px*var(--fz));padding:0 0 0 calc(28px*var(--fz));cursor:pointer;color:transparent;transition:width .18s ease}
+body.mh .mhdr #q::placeholder{color:transparent}
+body.mh .mhdr #q:focus{width:min(340px,70vw);padding-right:8px;cursor:text;color:var(--ink);z-index:70;background-color:var(--bg)}
+body.mh .mhdr #q:focus::placeholder{color:var(--mute)}
+body.mh .mhdr #qres{left:auto;right:0}
+body.mh .mhdr .pop{top:100%}
+body.mh .pop .mcred{margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+/* filtros: janela sob o botão */
+body.mh .mhdr #ana{display:none;position:absolute;top:calc(100% + 4px);right:max(1.5vw,12px);z-index:45;width:min(560px,92vw);flex-wrap:wrap;gap:6px;
+ padding:10px 12px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--verde);box-shadow:0 6px 18px #0002}
+body.mh .mhdr #ana.open{display:flex}
+/* linha do tempo: com faixas de eras, governantes e regimes */
+body.mh .mhdr .yrtrack{padding-bottom:calc(62px*var(--fz))}
+body.mh .mhdr .eraband{height:calc(62px*var(--fz))}
+/* modo */
+body.mh .mseg{display:inline-flex;border:1px solid var(--verde);border-radius:6px;overflow:hidden}
+body.mh .mseg button{border:0;border-radius:0;min-height:calc(28px*var(--fz));padding:0 11px;background:var(--bg);color:var(--verde);font-weight:700}
+body.mh .mseg button+button{border-left:1px solid var(--verde)}
+body.mh .mseg button.on{background:var(--verde);color:#fff}
+/* navegação entre capítulos (durante um capítulo) */
+body.mh .mcnav{display:flex;align-items:center;border:1px solid var(--verde);border-radius:6px;overflow:hidden;max-width:360px}
+body.mh .mcnav[hidden]{display:none}
+body.mh .mcnav button{border:0;border-radius:0;min-height:calc(28px*var(--fz));background:var(--bg);color:var(--verde);font-weight:700;padding:0 9px}
+body.mh .mcnav button:disabled{opacity:.35}
+body.mh .mcnav .mcn{color:var(--ink);font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+body.mh .mcnav .mcn span{color:var(--mute)}
+/* durante um capítulo: o cabeçalho continua, sem a navegação por evento */
+body.mh.trailon .mhdr header.top{display:contents!important}
+body.mh.trailon .mhdr .evb,body.mh.trailon .mhdr #play,body.mh.trailon .mhdr #anaBtn{display:none!important}
+/* modo Estudar: menos coisa de uma vez */
+body.mh.estudar .mhdr .evb,body.mh.estudar .mhdr #play,body.mh.estudar .mhdr #anaBtn,body.mh.estudar .mhdr #compChip{display:none!important}
+body.mh.estudar #era,body.mh.estudar #rcol,body.mh.estudar #trade,body.mh.estudar .mev{display:none!important}
+/* botões do mapa: coluna no canto direito, embaixo */
+body.mh .mzoom{position:absolute;right:12px;bottom:34px;left:auto;top:auto;z-index:6;display:flex;flex-direction:column;align-items:stretch;gap:5px;margin:0}
+body.mh .mzoom>*{box-shadow:0 2px 10px rgba(0,0,0,.14)}
+body.mh .mzoom button{min-width:calc(34px*var(--fz));min-height:calc(30px*var(--fz));padding:0 8px;font-size:calc(13px*var(--fz));border-radius:8px;background:var(--glass,var(--card));border:1px solid var(--bdr,var(--line));color:var(--ink);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+body.mh .mzoom button:hover{background:var(--surf2,var(--card));border-color:var(--verde)}
+body.mh .mzoom button.on,body.mh .mzoom #zLeg[aria-expanded=true]{background:var(--verde);color:#fff;border-color:var(--verde)}
+body.mh .mzoom .seg{display:flex;flex-direction:column;border-radius:8px;overflow:hidden}
+body.mh .mzoom .seg button{border-radius:0}
+body.mh .mzoom .seg button+button{border-left:1px solid var(--bdr,var(--line));border-top:0}
+body.mh .mzoom .seg.zpm{flex-direction:row}
+body.mh .mzoom .seg.zpm button{flex:1;min-width:0;padding:0;font-size:calc(16px*var(--fz));font-weight:700;line-height:1}
+body.mh .mzoom .seg.zpm button+button{border-top:1px solid var(--bdr,var(--line));border-left:0}
+/* eventos do ano: legenda no alto do mapa */
+body.mh .mev{position:absolute;left:50%;top:8px;transform:translateX(-50%);z-index:5;max-width:min(52%,640px);margin:0;padding:3px 10px;
+ background:var(--card);border:1px solid var(--line);box-shadow:0 1px 4px #0002;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:auto!important}
+body.mh .mev:empty{display:none}
+/* lista de capítulos */
+body.mh .mcap{position:absolute;left:12px;top:12px;z-index:7;width:min(calc(430px*var(--fz)),calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;
+ padding:12px 14px;box-shadow:0 8px 24px #0003;font-size:calc(14px*var(--fz));line-height:1.4}
+body.mh .mcap[hidden]{display:none}
+body.mh .mcap .mch{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 14px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+body.mh .mcap .mch .small{white-space:nowrap}
+body.mh .mcap h3{margin:0;font-size:calc(19px*var(--fz));color:var(--verde)}
+body.mh .mcap h4{margin:12px 0 4px;font-size:calc(11.5px*var(--fz));letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+body.mh .mcap .mcl{margin:8px 0 4px;color:var(--mute);font-size:calc(13px*var(--fz));line-height:1.4}
+body.mh .mcap .mcg{display:flex;flex-direction:column;gap:2px}
+body.mh .mcap .mci{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-left:3px solid transparent;background:none;padding:5px 8px;min-height:0;cursor:pointer;border-radius:0}
+body.mh .mcap .mci:hover,body.mh .mcap .mci:focus-visible{background:light-dark(#00854212,#00854226);border-left-color:var(--verde)}
+body.mh .mcap .mct{flex:1;min-width:0;display:flex;flex-direction:column}
+body.mh .mcap .mct b{font-weight:700;color:var(--ink);font-size:calc(14px*var(--fz));line-height:1.25}
+body.mh .mcap .mct small{color:var(--mute);font-size:calc(12px*var(--fz));line-height:1.3;margin-top:1px}
+body.mh .mcap .mci.ok .mct b{color:var(--mute)}
+body.mh .mcap .mok{color:var(--verde);font-weight:700}
+body.mh .mcap .mpr{color:var(--mute);font-size:calc(11.5px*var(--fz));white-space:nowrap;align-self:center}
+body.mh .mcap .mcont{display:block;width:100%;text-align:left;margin:8px 0 2px;padding:8px 10px;background:var(--verde);color:#fff;border:0;border-radius:4px;cursor:pointer}
+body.mh .mcap .mcont small{opacity:.85}
+body.mh .mcap .mlink{border:0;background:none;padding:0;min-height:0;color:var(--verde);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+/* dentro do capítulo: ideia central e botão do próximo capítulo */
+body.mh #trail .mideia{margin:8px 0 4px;padding:7px 10px;background:light-dark(#00854214,#0085422e);border-radius:4px}
+body.mh #trail .mideia b{display:block;font-size:.78em;letter-spacing:.05em;text-transform:uppercase;color:var(--verde)}
+body.mh #trail .mqnext{flex-basis:100%;background:var(--verde);color:#fff;border-color:var(--verde);font-weight:700}
+body.mh #trail .trn{flex-wrap:wrap}
+/* a janela de valores do gráfico não aparece com o gráfico oculto */
+body:has(#chartSec[hidden])>.ctip{display:none!important}
+body.mh #trail .trh button{white-space:nowrap}
+body.mh #trail .trh span{min-width:0}
+@media (max-width:1499px){
+ body.mh.explorar:not(.trailon) .mhdr{flex-wrap:wrap}
+ body.mh.explorar:not(.trailon) .mhdr .yrtrack{order:20;flex:1 1 100%;margin:0}
+ body.mh.explorar:not(.trailon) .mhdr .by{margin-left:auto}
+}
+@media (max-width:1379px){
+ body.mh .mhdr{flex-wrap:wrap}
+ body.mh .mhdr .yrtrack{order:20;flex:1 1 100%;margin:0}
+ body.mh .mhdr .by{margin-left:auto}
+}
+
+/* ---------- todas as janelas suspensas: mover pela barra de cima e redimensionar pelo canto ---------- */
+@media (min-width:701px){
+ body .mwin{resize:both;overflow:auto;min-width:200px;min-height:60px}
+ body .mwin.mwin-alca{cursor:move}
+ body .mwin.arrastando{opacity:.94;box-shadow:0 6px 22px rgba(0,0,0,.28);user-select:none;cursor:grabbing}
+ body:not(.ws3) #rcol.mwin{max-height:calc(100% - 24px)}
+ body:not(.ws3) #ana.mwin{min-height:0}
+ body:not(.ws3) #ana.mwin:not(.open){resize:none}
+}
+
+/* ---------- gráfico flutuante: faixa de cima para arrastar ---------- */
+@media (min-width:701px){
+ body.chart-float #chartSec{padding-top:14px}
+ body.chart-float #chartSec::before{content:"";position:absolute;top:4px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:var(--line);pointer-events:none}
+ body.chart-float #chartSec.cf-alca{cursor:move}
+ body.chart-float #chartSec.arrastando{opacity:.94;user-select:none;cursor:grabbing}
+}
+
+/* foco visível nos botões do mapa */
+.maplibregl-ctrl-group button:focus-visible{outline:2px solid #C9A227!important;outline-offset:-2px}
+
+/* texto só para leitores de tela */
+.sr-only{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* tabela de dados do gráfico */
+#chartTab{position:fixed;right:12px;bottom:12px;z-index:60;max-height:60vh;max-width:min(94vw,520px);overflow:auto;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;box-shadow:0 4px 18px #0004;padding:8px 10px;font-size:calc(13px*var(--fz,1))}
+#chartTab[hidden]{display:none}
+#chartTab .ctb{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+#chartTab .ctx{background:none;border:1px solid var(--line);color:var(--ink);cursor:pointer;border-radius:4px;padding:2px 8px;font-size:calc(13px*var(--fz,1))}
+#chartTab table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+#chartTab th,#chartTab td{padding:2px 8px;text-align:right;border-bottom:1px solid var(--line);font-size:calc(12.5px*var(--fz,1))}
+#chartTab thead th{position:sticky;top:0;background:var(--bg)}
+#chartTab tbody th{text-align:left}
+
+/* ---------- larguras de janelas acompanham a escala da fonte (≥ 701 px) ---------- */
+@media (min-width:701px){
+ body .trailp{width:min(calc(390px*var(--fz)),calc(100% - 24px))}
+ body #lineLeg{width:min(calc(330px*var(--fz)),calc(100% - 24px))}
+ body #glpop{max-width:calc(340px*var(--fz))}
+}
+@media (min-width:701px){
+ body #rcol{width:min(calc(250px*var(--fz)),34%)}
+ body #rcol #ruler{font-size:calc(13px*var(--fz))}
+ body #rcol #cpanel{font-size:calc(13px*var(--fz))}
+}
+
+/* ---------- menu Mapa: colunas que quebram em vez de espremer; seletores ao lado do rótulo sem cortar ---------- */
+@media (min-width:701px){
+ body:not(.ws3) #mapPanel{width:min(calc(1180px*var(--fz)),calc(100% - 24px))}
+ body #mapPanel .mcols{grid-template-columns:repeat(auto-fit,minmax(calc(215px*var(--fz)),1fr));gap:4px calc(20px*var(--fz))}
+ body #mapPanel .mtop{gap:4px calc(24px*var(--fz));align-items:center}
+ body #mapPanel .mrow{flex-wrap:wrap}
+ body #mapPanel .mrow .gl{white-space:nowrap}
+ body #mapPanel .mrow>select{flex:0 1 auto;width:auto;min-width:0}
+ body #mapPanel .mrow .seg{flex-wrap:wrap}
+ body #mapPanel label.opt{line-height:1.25;align-items:center}
+ body #mapPanel label.opt.sel{flex-wrap:wrap;gap:2px 8px}
+ body #mapPanel label.opt.sel select{flex:1 1 auto;width:auto;min-width:min(100%,8.5em);max-width:100%}
+ body #mapPanel label.opt input[type=checkbox]{flex:none;width:calc(14px*var(--fz));height:calc(14px*var(--fz));margin:0}
+ body #mapPanel label.opt>.small{font-size:.85em}
+}
+
+/* ---------- alinhamento do cabeçalho e dos painéis ---------- */
+@media (min-width:701px){
+ body.mh .mhdr .mseg button,body.mh .mhdr .mcnav button,body.mh .mhdr .evb button,body.mh .mhdr #play,body.mh .mhdr #anaBtn,body.mh .mhdr .by .tb,body.mh .mhdr #q{min-height:calc(30px*var(--fz));height:calc(30px*var(--fz));box-sizing:border-box;line-height:1}
+ body.mh .mhdr .mseg,body.mh .mhdr .mcnav,body.mh .mhdr .by .tb,body.mh .mhdr #q,body.mh .mhdr #anaBtn,body.mh .mhdr #play{border-radius:6px}
+ body.mh .mhdr .by .tb{display:inline-flex;align-items:center;justify-content:center;padding:0 11px}
+ body.mh .mhdr .by .qhelp,body.mh .mhdr .by .thb{width:calc(30px*var(--fz));padding:0;font-size:calc(15px*var(--fz))}
+ body.mh .mhdr .srch{width:calc(30px*var(--fz));height:calc(30px*var(--fz))}
+ body.mh .mhdr #q{width:calc(30px*var(--fz));padding-left:calc(26px*var(--fz))}
+ body.mh .mhdr .by{gap:6px}
+ body.mh .mhdr .mseg button{display:inline-flex;align-items:center}
+ body.mh .mhdr h1{font-size:calc(18px*var(--fz));line-height:1.2}
+ body.mh .mhdr #yLab{line-height:1.2}
+ body.mh .mzoom{width:calc(86px*var(--fz));gap:6px}
+ body.mh .mzoom button{width:100%;box-sizing:border-box;text-align:center;justify-content:center}
+ body.mh .mzoom .seg{width:100%}
+ body.mh .mzoom .seg.zpm button{width:50%}
+ body.mh .mcap .mcg{margin:0 -8px 0 -11px}
+ body.mh .mcap .mch{align-items:baseline}
+ body.mh .mcap .mpr{min-width:4.2em;text-align:right}
+}

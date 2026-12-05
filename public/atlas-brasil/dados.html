@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Dados do atlas — Atlas Geopolítico do Brasil</title>
+<script>try{var _t=localStorage.getItem("atlasTheme")||localStorage.getItem("mTheme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
+<style>
+:root{color-scheme:light dark;--bg:#f6f7f9;--card:#ffffff;--ink:#14181f;--mute:#5a6270;--line:#e2e6ed;--head:#eef1f5;--acc:#008542;--oil:#8a4b0f;--gas:#1f6f8b;--bad:#b42318;--badbg:#fdecea;--est:#9a6700;--conf:#6b7280}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1320;--card:#141a28;--ink:#f1f3f7;--mute:#9fa7b4;--line:#2a3346;--head:#1c2436;--acc:#00a854;--oil:#e0a060;--gas:#6cb6d1;--bad:#ff8a80;--badbg:#3a1f1d;--est:#e3b341;--conf:#9fa7b4}}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1320;--card:#141a28;--ink:#f1f3f7;--mute:#9fa7b4;--line:#2a3346;--head:#1c2436;--acc:#00a854;--oil:#e0a060;--gas:#6cb6d1;--bad:#ff8a80;--badbg:#3a1f1d;--est:#e3b341;--conf:#9fa7b4}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 "Trebuchet MS",sans-serif;display:flex;flex-direction:column;overflow:hidden}
+header{flex:none;padding:10px 16px 6px;background:var(--card);border-bottom:1px solid var(--line)}
+.htop{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;max-width:1440px;margin:0 auto}
+.htop h1{font-size:18px;margin:0;padding-left:10px;border-left:3px solid var(--acc);white-space:nowrap}
+.htop .back{margin-left:auto;font-weight:700;text-decoration:none;padding:4px 10px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:var(--bg)}
+.htop .back:hover{border-color:var(--acc);color:var(--acc)}
+.htop .thb{width:32px;height:30px;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer;font-size:15px;line-height:1}
+.htop .thb:hover{border-color:var(--acc);color:var(--acc)}
+.hrow{max-width:1440px;margin:6px auto 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+a{color:var(--acc)}
+nav{display:flex;flex-wrap:wrap;gap:5px}
+nav button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:4px 11px;font:inherit;font-size:13px;cursor:pointer}
+nav button:hover{border-color:var(--acc)}
+nav button[aria-selected="true"]{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-left:auto;color:var(--mute);font-size:12.5px}
+.bar input[type=number]{width:66px;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:2px 6px}
+.bar button{font:inherit;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:7px;padding:3px 10px;cursor:pointer;font-weight:600}
+.bar button:hover{border-color:var(--acc);color:var(--acc)}
+main{flex:1;min-height:0;display:flex;flex-direction:column;padding:8px 16px 10px;max-width:1440px;width:100%;margin:0 auto}
+.dmeta{flex:none;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 14px;margin-bottom:6px;font-size:12px;color:var(--mute)}
+.dmeta details{flex:1 1 320px;min-width:0}
+.dmeta summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.dmeta .note{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0 2px;font-size:12.5px;color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;color:var(--mute)}
+#out{flex:1;min-height:0;display:flex;flex-direction:column}
+.wrap{flex:1;min-height:0;overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.srcwrap{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px;padding-right:4px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px}
+table{border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums;font-size:12.5px;width:max-content;min-width:100%}
+th,td{padding:4px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+thead th{position:sticky;top:0;background:var(--head);z-index:2;vertical-align:bottom;font-weight:600;text-align:center;white-space:normal;min-width:84px;max-width:140px;line-height:1.25}
+thead th small{display:block;font-weight:400;color:var(--mute);font-size:11px}
+tbody th,thead th:first-child{position:sticky;left:0;background:var(--head);z-index:1;text-align:left}
+thead th:first-child{z-index:3}
+td.i{color:var(--mute);font-style:italic}
+td.a{font-weight:600}
+td.sum{background:var(--head)}
+td.neg{color:var(--bad);background:var(--badbg);font-weight:600}
+td.over{color:var(--bad);font-weight:600}
+sup{font-size:9.5px;color:var(--mute);margin-left:2px;font-style:normal;font-weight:400}
+sup.est{color:var(--est)}sup.conf{color:var(--conf)}
+.k{display:inline-block;min-width:38px;font-weight:600}
+.srcl{list-style:none;padding:0;margin:0}.srcl li{padding:6px 0;border-bottom:1px solid var(--line)}
+.tag{font-size:11px;border:1px solid var(--line);border-radius:4px;padding:0 4px;margin-left:4px;color:var(--mute)}
+.footstat{flex:none;margin:5px 2px 0;font-size:11.5px;color:var(--mute)}
+@media (max-width:760px){
+ html,body{height:auto;overflow:auto}
+ body{display:block}
+ header,main{padding-left:10px;padding-right:10px}
+ .bar{margin-left:0}
+ .wrap{max-height:76dvh}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="htop">
+  <h1>Dados do atlas, ano a ano · Brasil</h1>
+  <a id="backAtlas" class="back" href="index.html">← Voltar ao atlas</a>
+  <button type="button" id="thBtn" class="thb" aria-label="Alternar tema claro/escuro" title="Alternar tema claro/escuro">☾</button>
+ </div>
+ <div class="hrow">
+  <nav id="tabs" role="tablist"></nav>
+  <div class="bar">
+   <label>De <input type="number" id="y0"></label><label>até <input type="number" id="y1"></label>
+   <label><input type="checkbox" id="onlyA"> Só lançados</label>
+   <button id="csv">Baixar CSV</button>
+  </div>
+ </div>
+</header>
+<main>
+ <div class="dmeta">
+  <details id="descDet"><summary>Sobre esta tabela e fontes</summary><div id="desc" class="note"></div></details>
+  <div class="legend"><span><b>123</b> lançado</span><span><i>123</i> interpolado</span><span><sup>ANP</sup> fonte</span><span><sup class="est">≈</sup> estimativa</span><span><sup class="conf">?</sup> a registrar</span><span style="color:var(--bad)">vermelho: parte &gt; total</span></div>
+ </div>
+ <div id="out"></div>
+</main>
+<script src="data.js"></script>
+<script src="fontes.js"></script>
+<script>
+"use strict";
+const KO=20.08,KG=1000/365,WKO=20.08,WKG=3.1863;
+const interp=(T,y)=>{if(!T||T[y]!=null)return T&&T[y]!=null?{v:T[y],i:false}:null;const ks=Object.keys(T).map(Number);const lo=ks.filter(k=>k<y),hi=ks.filter(k=>k>y);if(!lo.length||!hi.length)return null;const a=Math.max(...lo),b=Math.min(...hi);return{v:T[a]+(T[b]-T[a])*(y-a)/(b-a),i:true}};
+const arrAt=(A,y)=>{if(!A||!A.length||y<A[0][0])return 0;y=Math.min(y,2026);for(let i=1;i<A.length;i++)if(y<=A[i][0]){const [a,va]=A[i-1],[b,vb]=A[i];return va+(vb-va)*(y-a)/(b-a);}return A[A.length-1][1];};
+const cpAt=(A,y)=>{if(!A||!A.length||y<A[0][0])return 0;for(let i=1;i<A.length;i++)if(y<=A[i][0]){const[a,va]=A[i-1],[b,vb]=A[i];return va+(vb-va)*(y-a)/(b-a);}return A[A.length-1][1];};
+function flowAt(n,Y){const F=typeof FLOW!=="undefined"&&FLOW[n];if(!F)return null;const ks=Object.keys(F.p).map(Number).sort((a,b)=>a-b);if(!ks.length||Y<ks[0])return null;let v;if(Y>=ks[ks.length-1])v=F.p[ks[ks.length-1]];else{const a=ks.filter(k=>k<=Y).pop(),b=ks.find(k=>k>Y);v=F.p[a]+(F.p[b]-F.p[a])*(Y-a)/(b-a);}return F.u==="bcm"?v*KG:v*KO;}
+function tradeAt(y){const T=typeof TRADE!=="undefined"?TRADE:[];y=Math.min(y,2025);let i=-1;T.forEach((b,j)=>{if(b.y<=y)i=j;});if(i<0)return null;
+ let s0=0;for(let j=i;j>=0;j--)if(T[j].brk){s0=j;break;}
+ const out={y,ref:T[i].y,ref2:null};
+ ["oe","ge","oi","gi"].forEach(k=>{let p=-1;for(let j=i;j>=s0;j--)if(T[j][k]){p=j;break;}if(p<0){out[k]=[];return;}
+  let q=-1;for(let j=i+1;j<T.length;j++){if(T[j].brk)break;if(T[j][k]){q=j;break;}}
+  const A=T[p][k],B=q>=0?T[q][k]:null,t=B?(y-T[p].y)/(T[q].y-T[p].y):0;if(B&&t>0)out.ref2=T[q].y;
+  const names=new Set([...Object.keys(A),...Object.keys(B||{})]);
+  out[k]=[...names].map(n=>{const v0=A[n]||0,v1=B?(B[n]||0):v0;return [n,v0+(v1-v0)*t];}).filter(r=>r[1]>0.05).sort((a,b)=>b[1]-a[1]);});
+ return out;}
+const ttot=(k,y)=>{const T=typeof TTOT!=="undefined"&&TTOT[k];const v=T?interp(T,y):null;return v?v.v:null;};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=v=>v==null||!isFinite(v)?"":(Math.abs(v)>=100?Math.round(v):Math.abs(v)>=10?Math.round(v*10)/10:Math.round(v*100)/100).toLocaleString("pt-BR");
+const FTS=typeof FONTES!=="undefined"?FONTES:{};
+const SSRC=typeof SERIES_SRC!=="undefined"?SERIES_SRC:{};
+const sAt=(k,y)=>typeof srcAt==="function"?srcAt(k,y):null;
+const supOf=s=>s?`<sup class="${s.t==="est"?"est":s.t==="conf"?"conf":""}" title="${esc((FTS[s.k]||{}).n||s.k)}">${s.k}${s.t==="est"?" ≈":s.t==="conf"?" ?":""}</sup>`:"";
+const anchors=A=>new Set((A||[]).map(r=>r[0]));
+const dictCol=(id,label,unit,T,k,src,opt={})=>({id,label,unit,src:y=>sAt(src,y),get:y=>{const r=interp(T,y);return r?{v:r.v*k,a:!r.i,raw:`${fmt(r.v)} ${opt.raw||""}`}:null;},cls:opt.cls});
+let WPD=null;
+fetch("../atlas-russia/world_prod.json").then(r=>r.json()).then(d=>{WPD=d;if(CUR&&CUR.id==="wld")render();}).catch(()=>{});
+const wv=(c,k,y)=>{const d=WPD&&WPD.c&&WPD.c[c]&&WPD.c[c][k];if(!d)return null;const i=y-d[0];const v=i>=0&&i<d[1].length?d[1][i]:null;return v==null?null:v*(k==="o"?WKO:WKG);};
+
+const TABS=[];
+TABS.push({id:"nac",t:"Séries nacionais",y0:1858,y1:2025,showSup:true,
+ d:"Totais nacionais do Brasil usados nos gráficos de linha e no comércio exterior. Petróleo guardado em Mt/ano e mostrado em kbpd (× 20,08); gás natural guardado em bcm/ano e mostrado em Mm³/d (× 1000/365). Preços internacionais (Brent, gás Europa/TTF, JKM) em dólares; taxa de câmbio em R$/US$ (Banco Central do Brasil; períodos anteriores a 1994 convertidos/indicados conforme fontes.js).",
+ cols:()=>{
+  const oilD=typeof OIL!=="undefined"?OIL:{},gasD=typeof GAS!=="undefined"?GAS:{},toD=typeof TTOT!=="undefined"&&TTOT.o?TTOT.o:{},tgD=typeof TTOT!=="undefined"&&TTOT.g?TTOT.g:{};
+  const prD=typeof PRICE!=="undefined"?PRICE:{},gpD=typeof GASP!=="undefined"?GASP:{eu:{},jkm:{}},fxD=typeof FX!=="undefined"?FX:{};
+  return [
+   dictCol("oil","Petróleo, Brasil","kbpd",oilD,KO,"OIL",{raw:"Mt/ano"}),
+   dictCol("gas","Gás, Brasil","Mm³/d",gasD,KG,"GAS",{raw:"bcm/ano"}),
+   dictCol("eo","Exportação de petróleo e derivados","kbpd",toD,1,"TTOTO",{raw:"kbpd"}),
+   dictCol("eg","Exportação de gás","Mm³/d",tgD,KG,"TTOTG",{raw:"bcm/ano"}),
+   {id:"br",label:"Petróleo, preço (Brent emendado)",unit:"US$/barril",src:y=>sAt("PRICE",y),get:y=>prD[y]!=null?{v:prD[y],a:true,raw:prD[y]+" US$/bbl"}:null},
+   {id:"eu",label:"Gás Europa (fronteira alemã até 2015; TTF depois)",unit:"US$/MMBtu",src:y=>sAt("GASEU",y),get:y=>gpD.eu&&gpD.eu[y]!=null?{v:gpD.eu[y],a:true,raw:gpD.eu[y]+" US$/MMBtu"}:null},
+   {id:"jkm",label:"JKM, GNL Ásia",unit:"US$/MMBtu",src:y=>sAt("JKM",y),get:y=>gpD.jkm&&gpD.jkm[y]!=null?{v:gpD.jkm[y],a:true,raw:gpD.jkm[y]+" US$/MMBtu"}:null},
+   {id:"fx",label:"Câmbio",unit:"R$/US$",src:y=>sAt("FX",y),get:y=>fxD[y]!=null?{v:fxD[y],a:true,raw:fxD[y]+" R$/US$"}:null}
+  ];
+ }});
+function fieldTab(id,t,kind,unit,y0){TABS.push({id,t,y0,y1:2025,
+ d:`Produção de cada campo brasileiro como o atlas mostra no mapa e nas fichas (${unit}). Valores interpolados entre anos de referência a partir da ANP, Petrobras e relatórios das operadoras; colunas cinza comparam a soma dos campos selecionados com o total nacional.`,
+ cols:()=>{const FL=typeof FIELDS!=="undefined"?FIELDS:[],FP=typeof FPROD!=="undefined"?FPROD:{};
+  const F=FL.filter(f=>f.t===kind&&FP[f.n]).sort((a,b)=>(FP[a.n][0]?FP[a.n][0][0]:9999)-(FP[b.n][0]?FP[b.n][0][0]:9999));
+  const cs=F.map(f=>{const A=anchors(FP[f.n]);return {id:f.n,label:f.n,unit:(f.e?"≈ ":"")+unit,head:f.b,get:y=>{const v=arrAt(FP[f.n],y);return v>0?{v,a:A.has(y),raw:fmt(v)+" "+unit}:null;},src:y=>sAt("FLD",y)||{k:"ANP",t:"est"}};});
+  const k=kind==="oil"?KO:KG,N=kind==="oil"?(typeof OIL!=="undefined"?OIL:{}):(typeof GAS!=="undefined"?GAS:{});
+  const sumR=y=>cs.reduce((s,c)=>s+((c.get(y)||{}).v||0),0);
+  const nat=y=>{const r=interp(N,y);return r?r.v*k:null;};
+  return [{id:"sr",label:"Soma dos campos do atlas",unit,sum:1,get:y=>({v:sumR(y),a:false,over:nat(y)!=null&&sumR(y)>nat(y)*1.02})},
+   {id:"nat",label:"Total do Brasil (série nacional)",unit,sum:1,get:y=>{const v=nat(y);return v==null?null:{v,a:false};}},
+   {id:"pc",label:"Campos / Brasil",unit:"%",sum:1,get:y=>{const n=nat(y);return n?{v:100*sumR(y)/n,a:false,over:sumR(y)>n*1.02}:null;}},...cs];}});}
+fieldTab("fo","Campos de petróleo","oil","kbpd",1939);
+fieldTab("fg","Campos de gás","gas","Mm³/d",1941);
+function basTab(id,t,f,unit,y0){TABS.push({id,t,y0,y1:2025,
+ d:`Produção por bacia sedimentar brasileira (${unit}), baseada em boletins da ANP e relatórios operacionais.`,
+ cols:()=>{const BP=typeof BPROD!=="undefined"?BPROD:{};const B=Object.keys(BP);const k=f==="o"?KO:KG,N=f==="o"?(typeof OIL!=="undefined"?OIL:{}):(typeof GAS!=="undefined"?GAS:{});
+  const cs=B.map(b=>{const A=anchors(BP[b][f]);return {id:b,label:b,unit,src:y=>sAt("BAS",y)||{k:"ANP",t:"est"},get:y=>{const v=arrAt(BP[b][f],y);return v>0?{v,a:A.has(y),raw:fmt(v)+" "+unit}:null;}};});
+  const sR=y=>cs.reduce((s,c)=>s+((c.get(y)||{}).v||0),0);
+  const nat=y=>{const r=interp(N,y);return r?r.v*k:null;};
+  return [{id:"sr",label:"Soma das bacias",unit,sum:1,get:y=>({v:sR(y),a:false,over:nat(y)!=null&&sR(y)>nat(y)*1.02})},
+   {id:"nat",label:"Total do Brasil",unit,sum:1,get:y=>{const v=nat(y);return v==null?null:{v,a:false};}},...cs];}});}
+basTab("bo","Bacias, petróleo","o","kbpd",1939);
+basTab("bg","Bacias, gás","g","Mm³/d",1941);
+TABS.push({id:"emp",t:"Empresas",y0:1939,y1:2025,
+ d:"Petróleo e condensado por empresa operadora no Brasil: guardado em Mt/ano e mostrado em kbpd (× 20,08). “Outras” é a diferença entre o total nacional e a soma das empresas listadas.",
+ cols:()=>{const CP=typeof COMPPROD!=="undefined"?COMPPROD:{},CM=typeof COMP!=="undefined"?COMP:[];
+  const K=Object.keys(CP),nm=k=>{const c=CM.find(c=>c.k===k);return c?c.n:k;};
+  const cs=K.map(k=>{const A=anchors(CP[k]);return {id:k,label:nm(k),unit:"kbpd",src:y=>sAt("COMP",y)||{k:"ANP",t:"est"},get:y=>{const v=cpAt(CP[k],y)*KO;return v>0.1?{v,a:A.has(y),raw:fmt(v/KO)+" Mt/ano"}:null;}};});
+  const oilD=typeof OIL!=="undefined"?OIL:{};
+  const s=y=>cs.reduce((t,c)=>t+((c.get(y)||{}).v||0),0),nat=y=>{const r=interp(oilD,y);return r?r.v*KO:null;};
+  return [{id:"s",label:"Soma das empresas",unit:"kbpd",sum:1,get:y=>({v:s(y),a:false})},
+   {id:"n",label:"Total do Brasil",unit:"kbpd",sum:1,get:y=>{const v=nat(y);return v==null?null:{v,a:false};}},
+   {id:"o",label:"Outras (total − soma)",unit:"kbpd",sum:1,get:y=>{const v=nat(y);if(v==null)return null;const d=v-s(y);return {v:d,a:false,neg:d<-0.5};}},...cs];}});
+function tradeTab(id,t,k,dir,unit,y0){const fk=k+dir;TABS.push({id,t,y0,y1:2025,showSrcCol:true,
+ d:`Comércio exterior brasileiro por país parceiro (${unit}). Anos sem referência própria são interpolados entre os anos lançados; a coluna “Fonte do ano” repete o quadro TSRC de data.js.`,
+ cols:()=>{const TR=typeof TRADE!=="undefined"?TRADE:[];const cv=k==="g"?KG:1;const names=new Set();TR.forEach(r=>Object.keys(r[fk]||{}).forEach(n=>names.add(n)));
+  const tot={};[...names].forEach(n=>tot[n]=0);TR.forEach(r=>Object.entries(r[fk]||{}).forEach(([n,v])=>tot[n]+=v));
+  const ord=[...names].sort((a,b)=>tot[b]-tot[a]);const ref=new Set(TR.map(r=>r.y));
+  const cache=new Map(),at=y=>{if(!cache.has(y))cache.set(y,tradeAt(y));return cache.get(y);};
+  const val=(y,n)=>{const t=at(y);if(!t)return null;const r=(t[fk]||[]).find(r=>r[0]===n);return r?r[1]*cv:null;};
+  const s=y=>{const t=at(y);return t?(t[fk]||[]).reduce((a,r)=>a+r[1]*cv,0):0;},T=y=>{const v=dir==="e"?ttot(k,y):null;return v==null?null:v*cv;};
+  const ts=typeof TSRC!=="undefined"?TSRC:[];
+  const srcY=y=>{const r=ts.find(r=>y<=r[0]);return r?(k==="o"?r[1]:r[2]):"";};
+  const cols=[{id:"f",label:"Fonte do ano",unit:"",text:1,get:y=>({t:srcY(y)})},
+   {id:"s",label:"Soma dos países",unit,sum:1,get:y=>({v:s(y),a:false})}];
+  if(dir==="e"){
+   cols.push({id:"tt",label:"Total exportado",unit,sum:1,perCell:1,src:y=>sAt(k==="o"?"TTOTO":"TTOTG",y),get:y=>{const v=T(y);return v==null?null:{v,a:false};}});
+   cols.push({id:"ou",label:"Outros (total − soma)",unit,sum:1,get:y=>{const v=T(y);if(v==null)return null;const d=v-s(y);return {v:d,a:false,neg:d<-0.05};}});
+  }
+  return cols.concat(ord.map(n=>({id:n,label:n,unit,get:y=>{const v=val(y,n);return v?{v,a:ref.has(y),raw:fmt(v/cv)+(k==="g"?" bcm/ano":" kbpd")}:null;}})));}});}
+tradeTab("co","Comércio, petróleo (exp.)","o","e","kbpd",1990);
+tradeTab("coi","Comércio, petróleo (imp.)","o","i","kbpd",1953);
+tradeTab("cg","Comércio, gás (imp.)","g","i","Mm³/d",1999);
+TABS.push({id:"dut",t:"Dutos",y0:1960,y1:2025,
+ d:"Fluxo médio anual de cada duto, como a espessura no mapa e a ficha do duto: gás em Mm³/d, petróleo em kbpd. “dado” = série publicada; “≈” = estimativa.",
+ cols:()=>{const FL=typeof FLOW!=="undefined"?FLOW:{};return Object.keys(FL).map(n=>{const F=FL[n];return {id:n,label:n,unit:(F.u==="bcm"?"Mm³/d":"kbpd")+(F.m==="d"?" · dado":" · ≈"),src:()=>F.m==="d"?{k:"OPD",t:"of"}:{k:"CAP",t:"est"},get:y=>{const v=flowAt(n,y);return v!=null&&v>0?{v,a:F.p[y]!=null,raw:fmt(F.p[y]!=null?F.p[y]:null)+(F.u==="bcm"?" bcm/ano":" Mt/ano")}:null;}};});}});
+TABS.push({id:"wld",t:"Mundo (EI)",y0:1900,y1:2024,
+ d:"Comparação do Brasil com os maiores produtores mundiais e o total do planeta (Energy Institute via Our World in Data, convertido de Mtep: 1 Mtep ≈ 20,08 kbpd petróleo; ≈ 3,19 Mm³/d gás).",
+ cols:()=>{if(!WPD)return [];
+  const mk=(id,label,c,k,unit)=>({id,label,unit,src:y=>sAt("WORLD",y)||{k:"OWID",t:"of"},get:y=>{const v=wv(c,k,y);return v!=null?{v,a:true}:null;}});
+  return [
+   mk("br_o","Brasil · petróleo","Brasil","o","kbpd"),
+   mk("wd_o","Mundo · petróleo","Mundo","o","kbpd"),
+   {id:"pc_o",label:"Brasil / Mundo (petróleo)",unit:"%",sum:1,get:y=>{const b=wv("Brasil","o",y),w=wv("Mundo","o",y);return b!=null&&w?{v:100*b/w,a:true}:null;}},
+   mk("br_g","Brasil · gás","Brasil","g","Mm³/d"),
+   mk("wd_g","Mundo · gás","Mundo","g","Mm³/d"),
+   {id:"pc_g",label:"Brasil / Mundo (gás)",unit:"%",sum:1,get:y=>{const b=wv("Brasil","g",y),w=wv("Mundo","g",y);return b!=null&&w?{v:100*b/w,a:true}:null;}},
+   mk("us_o","EUA · petróleo","Estados Unidos","o","kbpd"),
+   mk("sa_o","Arábia Saudita · petróleo","Arábia Saudita","o","kbpd"),
+   mk("ru_o","Rússia · petróleo","Rússia","o","kbpd")
+  ];}});
+TABS.push({id:"src",t:"Fontes",src:1});
+
+let CUR=TABS[0],ROWS=[],COLS=[];
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+function tabs(){$("#tabs").innerHTML=TABS.map(t=>`<button role="tab" data-t="${t.id}" aria-selected="${t===CUR}">${esc(t.t)}</button>`).join("");}
+function srcPage(){
+ const ts=typeof TSRC!=="undefined"?TSRC:[];
+ $("#desc").innerHTML="Cada código aparece nas tabelas ao lado do número ou no cabeçalho. “?” marca valores oficiais cuja edição ou página ainda não foi anotada; “≈” marca estimativas.";
+ $("#out").innerHTML=`<div class="srcwrap"><div class="note"><ul class="srcl">${Object.entries(FTS).map(([k,f])=>`<li><span class="k">${esc(k)}</span> ${esc(f.n)}<br><span style="color:var(--mute)">${esc(f.d)}</span></li>`).join("")}</ul></div>
+ ${ts.length?`<div class="note"><b>Comércio por país, fonte de cada período</b><ul class="srcl">${ts.map((r,i)=>`<li>${i?ts[i-1][0]+1:"…"}–${r[0]}: <b>petróleo</b> ${esc(r[1])}; <b>gás</b> ${esc(r[2])}</li>`).join("")}</ul></div>`:""}</div>`;}
+function render(){tabs();store.set("atlasBrDadosTab",CUR.id);if(CUR.src){srcPage();return;}
+ $("#desc").textContent=CUR.d;COLS=CUR.cols();
+ if(CUR.id==="wld"&&!WPD){$("#out").innerHTML='<p class="note">Carregando dados mundiais…</p>';return;}
+ const y0=+$("#y0").value||CUR.y0,y1=+$("#y1").value||CUR.y1,only=$("#onlyA").checked;
+ ROWS=[];for(let y=y0;y<=y1;y++){const cells=COLS.map(c=>c.get(y));if(cells.every((c,i)=>!c||COLS[i].sum||COLS[i].text||c.v===0))continue;if(only&&!cells.some((c,i)=>c&&c.a&&!COLS[i].sum))continue;ROWS.push([y,cells]);}
+ const head=`<tr><th>Ano</th>${COLS.map(c=>{const fixed=c.src&&!CUR.showSup&&!c.perCell?supOf(c.src(y1)):"";return `<th title="${esc(c.head||"")}">${esc(c.label)}${fixed}<small>${esc(c.unit)}</small></th>`;}).join("")}</tr>`;
+ const body=ROWS.map(([y,cells])=>`<tr><th>${y}</th>${cells.map((c,i)=>{const col=COLS[i];if(!c)return `<td${col.sum?' class="sum"':""}></td>`;if(col.text)return `<td style="text-align:left;white-space:normal;min-width:260px;font-size:11.5px;color:var(--mute)">${esc(c.t)}</td>`;
+  const cl=[c.a?"a":col.sum?"":"i",col.sum?"sum":"",c.neg?"neg":"",c.over?"over":""].filter(Boolean).join(" ");const s=(CUR.showSup||col.perCell)&&col.src?col.src(y):null;
+  const tip=(c.raw?"Guardado em data.js: "+c.raw+". ":"")+(c.a?"Valor lançado.":col.sum?"Calculado.":"Interpolado pelo atlas.")+(s?" Fonte: "+((FTS[s.k]||{}).n||s.k):"");
+  return `<td class="${cl}" title="${esc(tip)}">${fmt(c.v)}${s?supOf(s):""}</td>`;}).join("")}</tr>`).join("");
+ $("#out").innerHTML=ROWS.length?`<div class="wrap"><table><thead>${head}</thead><tbody>${body}</tbody></table></div><p class="footstat">${ROWS.length} anos · ${COLS.length} colunas · lê diretamente <code>data.js</code> com as mesmas regras do mapa e dos gráficos.</p>`:`<p class="note">Nenhum ano com dados neste intervalo.</p>`;}
+function setTab(id){CUR=TABS.find(t=>t.id===id)||TABS[0];$("#y0").value=CUR.y0||"";$("#y1").value=CUR.y1||"";render();}
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(b)setTab(b.dataset.t);});
+["#y0","#y1","#onlyA"].forEach(s=>$(s).addEventListener("change",render));
+$("#csv").addEventListener("click",()=>{if(CUR.src)return;const q=v=>`"${String(v).replace(/"/g,'""')}"`;
+ const lines=[["Ano",...COLS.map(c=>`${c.label} (${c.unit})`)].map(q).join(";")];
+ ROWS.forEach(([y,cells])=>lines.push([y,...cells.map((c,i)=>!c?"":COLS[i].text?c.t:(Math.round(c.v*100)/100).toString().replace(".",",")+(c.a||COLS[i].sum?"":" (interp.)"))].map(q).join(";")));
+ const b=new Blob(["\uFEFF"+lines.join("\n")],{type:"text/csv"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`atlas_brasil_${CUR.id}.csv`;a.click();});
+{const th=$("#thBtn"),mq=matchMedia("(prefers-color-scheme:dark)");
+ const isD=()=>{const t=document.documentElement.getAttribute("data-theme");return t?t==="dark":mq.matches;};
+ const sync=()=>{if(!th)return;const d=isD();th.textContent=d?"☀":"☾";th.title=d?"Tema claro":"Tema escuro";};
+ if(th)th.addEventListener("click",()=>{const t=isD()?"light":"dark";document.documentElement.setAttribute("data-theme",t);store.set("atlasTheme",t);store.set("mTheme",t);sync();});
+ mq.addEventListener("change",sync);sync();}
+setTab(store.get("atlasBrDadosTab")||"nac");
+</script>
+</body>
+</html>

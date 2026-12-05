@@ -15,7 +15,7 @@
   ON.forEach(function(k){var e=$("#"+k);if(e)e.checked=true;});
   OFF.forEach(function(k){var e=$("#"+k);if(e)e.checked=false;});
   for(var k in SEL){var e=$("#"+k);if(e&&[].some.call(e.options||[],function(o){return o.value===SEL[k];}))e.value=SEL[k];}
-  var p=document.querySelector('#prod button[data-p="a"]');if(p)p.click();
+  if(window.__atlasSetProd)window.__atlasSetProd("a");
   if(!document.body.classList.contains("ws3"))setSel("chartMode","off");
   setFimp(true);
   mark(true);
