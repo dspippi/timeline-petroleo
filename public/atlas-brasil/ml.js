@@ -282,7 +282,7 @@ function restyle(){
 const SZ=()=>13.2*Math.sqrt(C.FZ());
 function addLayers(){
   const lay=(extra)=>({"text-font":FONT,"text-optional":true,...extra});
-  ["grat","seamask","ctry","ctryl","hcoast","br","emp","empl","hbase","bas","basl","presal","presallab","rivers","trb","sea","pipes","hubs","lng","fields","cities","clab","ctrlab","seal","br-l","h-lab","flow","hinner","rel","exp","tv","trp","fxp","fxl","fxc","pdr","ptl","boom"].forEach(n=>map.addSource(n,{type:"geojson",data:EMPTY}));
+  ["grat","seamask","ctry","ctryl","hcoast","br","emp","empl","hbase","bas","basl","presal","presallab","rivers","trb","sea","pipes","hubs","lng","fields","cities","clab","ctrlab","seal","br-l","h-lab","flow","hinner","rel","exp","tv","trp","fxp","fxl","fxc","pdr","ptl","boom","esc","plat"].forEach(n=>map.addSource(n,{type:"geojson",data:EMPTY}));
   map.addSource("dem",{type:"raster-dem",tiles:["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],encoding:"terrarium",tileSize:256,maxzoom:10,attribution:"Relevo: Mapzen / NASA SRTM"});
   A({id:"ctry-f",type:"fill",source:"ctry",paint:{}},{"fill-color":()=>col("--land")});
   A({id:"h-base",type:"line",source:"hbase",layout:{visibility:"none","line-join":"round"},paint:{}},{"line-color":()=>col("--cbord"),"line-width":()=>night()?.95:1.15});
@@ -332,11 +332,17 @@ function addLayers(){
   A({id:"sea-l",type:"line",source:"sea",layout:{"line-cap":"round","line-join":"round"},paint:{"line-width":["get","w"],"line-opacity":["get","op"],"line-dasharray":[4.2,3.0],"line-color":["get","c"]}});
   const pl=(id,st,dash)=>A({id,type:"line",source:"pipes",filter:["==",["get","s"],st],layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":["get","c"],"line-width":["get","w"],"line-opacity":["get","op"],...(dash?{"line-dasharray":dash}:{})}});
   A({id:"pipe-dead-bg",type:"line",source:"pipes",filter:["==",["get","s"],"dead"],layout:{"line-cap":"round","line-join":"round"},paint:{"line-width":["+",["get","w"],1.6],"line-opacity":["*",.32,["get","op"]],"line-dasharray":[0,2.5]}},{"line-color":()=>col("light-dark(#7a1c1c,#ff6b6b)")});
+  A({id:"esc-l",type:"line",source:"esc",layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":["get","c"],"line-width":["interpolate",["linear"],["zoom"],4,.7,9,1.8],"line-opacity":.75}});
   pl("pipe-dead","dead",[0,2.5]);pl("pipe-plan","plan",[2.8,2.1]);pl("pipe-on","on",null);
   A({id:"pipe-dr",type:"line",source:"pdr",layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":["get","c"],"line-width":["get","w"],"line-opacity":["get","op"]}});
   A({id:"pipe-t",type:"symbol",source:"pipes",filter:["!=",["get","nm"],""],layout:lay({"symbol-placement":"line","text-field":["get","nm"],"text-size":11.5,"symbol-spacing":380,"text-max-angle":60}),paint:{"text-halo-width":1.5}},{"text-color":()=>col("--mute"),"text-halo-color":()=>col("--sea")});
   // nós, GNL, campos
   A({id:"flow-i",type:"symbol",source:"flow",layout:{"icon-image":["get","ic"],"icon-rotate":["get","rot"],"icon-rotation-alignment":"map","icon-allow-overlap":true,"icon-ignore-placement":true,"icon-size":["get","sz"]},paint:{"icon-opacity":["get","op"]}});
+  A({id:"plat-i",type:"symbol",source:"plat",layout:{"icon-image":"hub-ink","icon-size":["interpolate",["linear"],["zoom"],4,.45,8,.9],"icon-allow-overlap":true,"icon-ignore-placement":true}});
+  A({id:"plat-t",type:"symbol",source:"plat",minzoom:8,layout:lay({"text-field":["get","n"],"text-size":10.5,"text-anchor":"top","text-offset":[0,.7]}),paint:{"text-halo-width":1.4}},{"text-color":()=>col("--ink"),"text-halo-color":()=>col("--sea")});
+  {const pop=new maplibregl.Popup({closeButton:false,closeOnClick:true,offset:8});
+   map.on("mousemove","plat-i",e=>{map.getCanvas().style.cursor="pointer";pop.setLngLat(e.features[0].geometry.coordinates).setText(e.features[0].properties.tp).addTo(map);});
+   map.on("mouseleave","plat-i",()=>{map.getCanvas().style.cursor="";pop.remove();});}
   A({id:"hub-pu",type:"circle",source:"hubs",filter:HI,paint:{"circle-radius":14,"circle-color":"#008542","circle-opacity":.34,"circle-blur":.55}});
   A({id:"hub-ring",type:"circle",source:"hubs",filter:HI,paint:{"circle-radius":12,"circle-color":"rgba(0,133,66,0)","circle-stroke-color":"#008542","circle-stroke-width":2.4,"circle-stroke-opacity":.85}});
   A({id:"hub-case",type:"circle",source:"hubs",filter:HI,paint:{"circle-radius":["case",["==",["get","rf"],1],17,9.5],"circle-color":"#ffffff","circle-stroke-color":"#008542","circle-stroke-width":2.2}});
@@ -822,6 +828,11 @@ function refresh(){
   setSrc("fields",F,F.map(f=>{const p=f.properties;return p.i+","+p.r.toFixed(2)+","+p.fill+","+p.stk+","+p.op+","+p.to+","+p.tg+","+p.sel+","+p.fo+","+p.hl+","+p.z+","+p.n2+","+p.ops+","+p.tp;}).join(";"));
   setSrc("pipes",Pp,Pp.map(f=>{const p=f.properties;return p.i+","+p.s+","+p.w+","+p.c+","+p.op+","+p.sel+","+p.hl+","+p.tg+","+p.nm+","+p.tp;}).join(";"));
   setSrc("ptl",ptlFeats,ptlSig(ptlFeats));
+
+  {const on=g("lPlat",false),o2=g("pOil",true),g2=g("pGas",true),dim=TR?.25:1;
+   const PF=!on?[]:(C.PLATS||[]).filter(p=>Y>=p.y).map(p=>feat(pt(p.c),{n:p.n,tp:`${p.n} · ${p.tp} · ${p.f} · ${p.op} · desde ${p.y} · lâmina d'água ${p.la} m`}));
+   const EF=!on||TR?[]:(C.ESC||[]).filter(e=>(e.t==="oil"?o2:g2)&&Y>=(e.y??2025)).map(e=>feat({type:"LineString",coordinates:e.L},{c:e.t==="oil"?oil:gas}));
+   setSrc("plat",PF,"p"+PF.length+"|"+dim);setSrc("esc",EF,"e"+EF.length+"|"+oil+gas+o2+g2);}
   setSrc("sea",S,S.map(f=>{const p=f.properties;return p.i+","+p.w+","+p.op+","+p.tg+","+p.c+","+p.sel;}).join(";"));
   setSrc("lng",L,L.map(f=>{const p=f.properties;return p.i+","+p.pl+","+p.op+","+p.tg+","+p.sel+","+p.nm;}).join(";"));
   setSrc("hubs",H,H.map(f=>{const p=f.properties;return p.i+","+p.rf+","+p.op+","+p.tg+","+p.sel+","+p.k+","+p.nm;}).join(";"));

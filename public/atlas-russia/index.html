@@ -1469,7 +1469,9 @@ document.querySelectorAll("#bar input").forEach(i=>{if(i.id!=="year"&&i.id!=="pC
 $("#basLeg").innerHTML=GRPK.map(g=>`<span style="display:inline-flex;align-items:center;gap:4px"><i style="display:inline-block;width:10px;height:10px;border:1.5px solid ${GRPC[g]};background:color-mix(in srgb,${GRPC[g]} 22%,transparent);box-shadow:inset 0 0 0 3px color-mix(in srgb,${GRPC[g]} 55%,transparent)"></i>${g}</span>`).join("");
 // produto (óleo, gás, derivados) × campos/dutos -> as chaves internas
 function prodState(){return {o:$("#pOil")?$("#pOil").checked:true,g:$("#pGas")?$("#pGas").checked:true,r:$("#pRef")?$("#pRef").checked:true};}
-function setProdMode(p){const o=p==="a"||p==="o",g=p==="a"||p==="g",r=p==="a"||p==="r";if($("#pOil"))$("#pOil").checked=o;if($("#pGas"))$("#pGas").checked=g;if($("#pRef"))$("#pRef").checked=r;syncProd();}
+function setProdMode(p){const o=p==="a"||p==="o",g=p==="a"||p==="g";if($("#pOil"))$("#pOil").checked=o;if($("#pGas"))$("#pGas").checked=g;if(p==="r"&&$("#pRef"))$("#pRef").checked=true;syncProd();}
+// parada que destaca um duto, rota ou nó de derivados liga a caixa enquanto está na tela
+function trNeedsRef(st){const h=st.hl||{},N=new Set([].concat(h.p||[],h.s||[],h.h||[]));return [typeof PIPES!=="undefined"?PIPES:[],typeof SEA!=="undefined"?SEA:[],typeof HUBS!=="undefined"?HUBS:[]].some(L=>L.some(d=>d.t==="ref"&&N.has(d.n)));}
 window.__atlasSetProd=setProdMode;
 function syncProd(){const f=$("#lFld").checked,p=$("#lPip").checked||$("#lPlan").checked,{o,g,r}=prodState();
  $("#lOil").checked=f&&o;$("#lGas").checked=f&&g;$("#lPo").checked=p&&o;$("#lPg").checked=p&&g;if($("#lPr"))$("#lPr").checked=p&&r;}
@@ -1483,7 +1485,7 @@ const VIEWS={geral:{p:"a",on:["lFld","lPip","lHub","lSea","lBas","lCtry","lTrade
 let VIEW=PERSIST_UI?(store.get("atlasView")||"geral"):"geral";
 function markView(){document.querySelectorAll("#views button").forEach(b=>b.classList.toggle("on",b.dataset.v===VIEW));}
 function saveUI(){const o={v:VIEW};UIK.forEach(k=>o[k]=$("#"+k).checked);UIS.forEach(k=>o[k]=$("#"+k).value);store.set("atlasUI",JSON.stringify(o));}
-function applyView(v){const s=VIEWS[v];if(!s)return;VIEW=v;UIK.forEach(k=>$("#"+k).checked=s.on.includes(k));UIS.forEach(k=>{if(s[k]!=null)$("#"+k).value=s[k];});if($("#lFimp"))$("#lFimp").checked=(v==="geral"||v==="oil"||v==="gas");$("#bOpV").textContent=$("#bOp").value+"%";setProdMode(s.p);markView();saveUI();update();}
+function applyView(v){const s=VIEWS[v];if(!s)return;VIEW=v;const ref=$("#pRef")&&$("#pRef").checked;UIK.forEach(k=>$("#"+k).checked=s.on.includes(k));UIS.forEach(k=>{if(s[k]!=null)$("#"+k).value=s[k];});if($("#lFimp"))$("#lFimp").checked=(v==="geral"||v==="oil"||v==="gas");$("#bOpV").textContent=$("#bOp").value+"%";if($("#pRef"))$("#pRef").checked=ref;setProdMode(s.p);markView();saveUI();update();}
 document.querySelectorAll("#views button").forEach(b=>b.addEventListener("click",()=>applyView(b.dataset.v)));
 // filtro de análise → camadas do mapa (só as camadas ligadas a cada tipo; nomes, volumes e contornos ficam como o usuário deixou)
 const ANA_LAY=["lFld","lPip","lPlan","lHub","lSea","lBas","lTrade","lRel"];
@@ -1584,7 +1586,7 @@ function trPanel(){const el=$("#trail");if(!TRL){el.hidden=true;return;}const T=
  <div class="trd">${T.s.map((z,j)=>`<button type="button" data-ti="${j}" class="${j===i?"on":j<i?"done":""}" aria-label="Parada ${j+1}: ${esc(z.t)}" title="${z.y} · ${esc(z.t)}"></button>`).join("")}</div>
  <h3 aria-level="2">${esc(st.t)}</h3>${trFoto(T,st)}${paras(st.x)}${trDestaques(st)}${st.o?trObs(st.o):""}
  <div class="trn"><button type="button" data-tp="1" ${i?"":"disabled"}>◀ Anterior</button>${isMob()&&st.ch?`<button type="button" data-tg="1" title="Ver o gráfico desta parada">📈</button>`:""}<button type="button" data-tn="1" class="on">${i<n-1?"Próxima ▶":"Concluir ✓"}</button></div>`;el.scrollTop=0;}
-function trGo(i){if(!TRL)return;const T=TRL.T;i=Math.max(0,Math.min(T.s.length-1,i));const prev=TRL.i>=0?T.s[TRL.i].y:null;TRL.i=i;const st=T.s[i];{const pp=st.p||(T.L||{}).p||"a";setProdMode(pp);markView();}
+function trGo(i){if(!TRL)return;const T=TRL.T;i=Math.max(0,Math.min(T.s.length-1,i));const prev=TRL.i>=0?T.s[TRL.i].y:null;TRL.i=i;const st=T.s[i];{const pp=st.p||(T.L||{}).p||"a";if($("#pRef"))$("#pRef").checked=!!JSON.parse(TRL.S.ui).pRef||trNeedsRef(st);setProdMode(pp);markView();}
  stopPlay();lockYear=null;state.hl=st.hc?COMP.find(c=>c.k===st.hc)||null:null;TRL.va=prev!=null&&prev<st.y?prev:null;
  {const big=!!(st.ch&&st.ch.big),de=document.documentElement.style;de.setProperty("--chartH",big?"46vh":"min(24vh,210px)");}
  // filtra séries apenas desmarcando/marcando checkboxes (sempre liberados para o usuário religar)

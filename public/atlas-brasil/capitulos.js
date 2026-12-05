@@ -576,7 +576,7 @@ var CAPITULOS = [
           "**2023**: em maio a Petrobras substitui o PPI estrito por política comercial própria; em novembro, o país adere à Carta de Cooperação da **OPEP+** como observador, sem cotas de corte."
         ],
         o: "no gráfico de comércio, destaca-se o duplo movimento: superávit crescente de óleo bruto rumo à Ásia e entrada de diesel russo.",
-        hl: { c: ["China", "Rússia", "Estados Unidos", "Países Baixos"], h: ["Porto do Açu (T-OIL, RJ)", "TEBAR (São Sebastião, SP)"] },
+        hl: { c: ["China", "Rússia", "Estados Unidos", "Países Baixos"], h: ["Porto do Açu (T-OIL, RJ)", "TEBAR (São Sebastião, SP)"], s: ["Diesel (Rússia / Báltico) → Brasil (2023+)"] },
         ch: { m: "t", f: "o", r: [2018, 2025], k: ["China", "Rússia"], a: [[2023, "diesel russo / fim PPI"]], big: 1 },
         tr: 1
       },

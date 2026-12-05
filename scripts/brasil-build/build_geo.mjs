@@ -1442,7 +1442,9 @@ function main() {
   const BASINS = buildBasins();
   const PRESAL_POLY = buildPresalPoly();
   const { fields: FIELDS, DISC } = buildFields();
-  const PIPES = snapAndFixPipes(buildPipes());
+  // traçados revisados (refinamento ANP, ligações e dutos incluídos à mão): pipes.json é a fonte
+  // buildPipes() fica como registro de como os primeiros traçados foram extraídos
+  const PIPES = JSON.parse(fs.readFileSync(path.join(BUILD_DIR, "pipes.json"), "utf8"));
   const HUBS = buildHubs();
   const LNG = buildLng();
   const SEA = buildSea();

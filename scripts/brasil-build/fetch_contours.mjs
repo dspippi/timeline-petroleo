@@ -29,6 +29,43 @@ const GROUPS = {
   "Pelotas": ["Bacia de Pelotas"]
 };
 
+// Bacias só marítimas: a borda interna deve coincidir com a costa do mapa do atlas
+// (world_hi.json, mais simplificada que a do SGB). A faixa abaixo vai de dentro da
+// bacia até bem dentro do continente; o resultado é (bacia + faixa) - terra do mapa.
+const COAST_FIT = {
+  "Santos": {
+    strip: [[-48.1, -27.8], [-47.9, -26.4], [-47.2, -25.5], [-46.0, -24.6], [-45.0, -24.1], [-43.5, -23.6], [-42.2, -23.3],
+      [-41.9, -22.5], [-45.0, -22.4], [-47.5, -23.8], [-49.5, -25.5], [-49.5, -27.8]],
+    neighbors: ["Campos", "Pelotas"]
+  },
+  "Margem Equatorial": {
+    strip: [[-50.9, 4.4], [-50.2, 2.8], [-49.2, 1.2], [-47.8, 0.2], [-46.0, -0.4], [-44.0, -1.4], [-42.0, -2.2], [-40.0, -2.2], [-38.5, -3.0], [-37.4, -4.0],
+      [-37.4, -6.0], [-42.0, -5.0], [-48.0, -3.0], [-52.5, 1.0], [-53.0, 4.4]],
+    neighbors: ["Potiguar", "Solimões", "Parnaíba"],
+    // estuários do Amazonas e do Pará: a bacia marítima termina na boca, sem subir pelos canais
+    exclude: [[-52.5, -3], [-47.8, -3], [-47.8, -1], [-48.9, -0.45], [-49.7, -0.25], [-50.4, 0.95], [-52.5, 0.95]]
+  }
+};
+
+// polígonos de terra do mesmo mapa que o atlas desenha
+function mapLand() {
+  const topo = JSON.parse(fs.readFileSync(path.join(path.dirname(OUT), "../../public/atlas-russia/world_hi.json"), "utf8"));
+  const { scale, translate } = topo.transform || { scale: [1, 1], translate: [0, 0] };
+  const arcs = topo.arcs.map(arc => {
+    let x = 0, y = 0;
+    return arc.map(([dx, dy]) => {
+      if (!topo.transform) return [dx, dy];
+      x += dx; y += dy;
+      return [x * scale[0] + translate[0], y * scale[1] + translate[1]];
+    });
+  });
+  const ring = refs => refs.flatMap((i, k) => (i < 0 ? [...arcs[~i]].reverse() : arcs[i]).slice(k ? 1 : 0));
+  const ids = new Set([76, 858, 254, 250, 740, 328]); // Brasil, Uruguai, Guiana Francesa/França, Suriname, Guiana
+  return topo.objects.countries.geometries
+    .filter(g => ids.has(Number(g.id)))
+    .flatMap(g => (g.type === "Polygon" ? [g.arcs] : g.arcs).map(poly => poly.map(ring)));
+}
+
 const round = v => Math.round(v * 1000) / 1000;
 
 // área com sinal (positiva = anti-horário)
@@ -97,6 +134,15 @@ for (const [name, sources] of Object.entries(GROUPS)) {
     return found.map(f => f.geometry.coordinates);
   });
   basins[name] = { type: "MultiPolygon", coordinates: clean(polygonClipping.union(...parts)) };
+}
+
+const land = mapLand();
+for (const [name, { strip, neighbors, exclude }] of Object.entries(COAST_FIT)) {
+  const filled = polygonClipping.union(basins[name].coordinates, [[...strip, strip[0]]]);
+  const fitted = polygonClipping.difference(filled, land, ...neighbors.map(n => basins[n].coordinates),
+    ...(exclude ? [[[...exclude, exclude[0]]]] : []));
+  // sobras soltas (lagoas, vãos junto à divisa) ficam de fora
+  basins[name] = { type: "MultiPolygon", coordinates: clean(fitted).filter(p => Math.abs(area(p[0])) > 0.5) };
 }
 
 const PRESAL = { type: "MultiPolygon", coordinates: [[wind(presal.map(([x, y]) => [round(x), round(y)]), false)]] };

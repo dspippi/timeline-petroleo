@@ -7,22 +7,87 @@
     "yearMax": 2026,
     "chartMax": 2025,
     "currency": "R$",
-    "homeBounds": [[-75, -35], [-28, 7]],
-    "mercatorBounds": [[-82, -38], [-22, 12]],
-    "center": [-52, -14]
+    "homeBounds": [
+      [
+        -75,
+        -35
+      ],
+      [
+        -28,
+        7
+      ]
+    ],
+    "mercatorBounds": [
+      [
+        -82,
+        -38
+      ],
+      [
+        -22,
+        12
+      ]
+    ],
+    "center": [
+      -52,
+      -14
+    ]
   },
   "basins": [
-    { "n": "Santos", "group": "Sudeste (Pré-Sal e Pós-Sal)", "y": 1991 },
-    { "n": "Campos", "group": "Sudeste (Pré-Sal e Pós-Sal)", "y": 1974 },
-    { "n": "Espírito Santo", "group": "Sudeste (Pré-Sal e Pós-Sal)", "y": 1969 },
-    { "n": "Recôncavo", "group": "Nordeste", "y": 1939 },
-    { "n": "Sergipe-Alagoas", "group": "Nordeste", "y": 1957 },
-    { "n": "Potiguar", "group": "Nordeste", "y": 1973 },
-    { "n": "Camamu-Almada", "group": "Nordeste", "y": 2000 },
-    { "n": "Solimões", "group": "Interior (Amazônia e Parnaíba)", "y": 1986 },
-    { "n": "Parnaíba", "group": "Interior (Amazônia e Parnaíba)", "y": 2010 },
-    { "n": "Margem Equatorial", "group": "Novas Fronteiras", "y": 2023 },
-    { "n": "Pelotas", "group": "Novas Fronteiras", "y": 2024 }
+    {
+      "n": "Santos",
+      "group": "Sudeste (Pré-Sal e Pós-Sal)",
+      "y": 1991
+    },
+    {
+      "n": "Campos",
+      "group": "Sudeste (Pré-Sal e Pós-Sal)",
+      "y": 1974
+    },
+    {
+      "n": "Espírito Santo",
+      "group": "Sudeste (Pré-Sal e Pós-Sal)",
+      "y": 1969
+    },
+    {
+      "n": "Recôncavo",
+      "group": "Nordeste",
+      "y": 1939
+    },
+    {
+      "n": "Sergipe-Alagoas",
+      "group": "Nordeste",
+      "y": 1957
+    },
+    {
+      "n": "Potiguar",
+      "group": "Nordeste",
+      "y": 1973
+    },
+    {
+      "n": "Camamu-Almada",
+      "group": "Nordeste",
+      "y": 2000
+    },
+    {
+      "n": "Solimões",
+      "group": "Interior (Amazônia e Parnaíba)",
+      "y": 1986
+    },
+    {
+      "n": "Parnaíba",
+      "group": "Interior (Amazônia e Parnaíba)",
+      "y": 2010
+    },
+    {
+      "n": "Margem Equatorial",
+      "group": "Novas Fronteiras",
+      "y": 2023
+    },
+    {
+      "n": "Pelotas",
+      "group": "Novas Fronteiras",
+      "y": 2024
+    }
   ],
   "regimes": {
     "imp": "Concessões imperiais e Código de Minas (1858–1937)",
@@ -122,7 +187,15 @@
     "ORBEL (Rio–Belo Horizonte)",
     "OSBAT / OSPLAN (São Sebastião–SP)",
     "ORBIG (Angra–REDUC)",
-    "ORSUB (Madre de Deus–BA)"
+    "ORSUB (Madre de Deus–BA)",
+    "GASDUC (Cabiúnas–REDUC)",
+    "GASAN (Cubatão–São Bernardo)",
+    "GASPAJ (Paulínia–Jacutinga)",
+    "Uruguaiana–Porto Alegre (trechos 1 e 3)",
+    "Merluza–Cubatão",
+    "OSVAT (Guararema–REVAP)",
+    "OPASA (Paulínia–Barueri)",
+    "OLAPA (Araucária–Paranaguá)"
   ],
   "hubs": [
     "REPLAN (Paulínia, SP)",
@@ -153,20 +226,64 @@
     "TRSP (Santos, SP)"
   ],
   "chapters": [
-    { "id": "c1", "t": "Das concessões à Petrobras", "sub": "1858–1953 · buscas pioneiras, Lobato e monopólio estatal" },
-    { "id": "c2", "t": "Petróleo baiano, refino e ida ao mar", "sub": "1953–1968 · Recôncavo, refinarias, Relatório Link e Guaricema" },
-    { "id": "c3", "t": "Choques externos, Campos e Proálcool", "sub": "1968–1984 · crise de importação, Garoupa e etanol" },
-    { "id": "c4", "t": "Salto para águas profundas", "sub": "1984–1997 · Albacora, Marlim, Urucu e Roncador" },
-    { "id": "c5", "t": "Abertura, gás boliviano e autossuficiência", "sub": "1997–2006 · Lei do Petróleo, GASBOL e plataforma P-50" },
-    { "id": "c6", "t": "Descoberta e partilha do Pré-Sal", "sub": "2006–2014 · Tupi, Cessão Onerosa (Búzios) e regime de partilha" },
-    { "id": "c7", "t": "Crise, venda de ativos e novos atores", "sub": "2014–2022 · Lava Jato, desinvestimentos, majors e independentes" },
-    { "id": "c8", "t": "Exportação recorde, Búzios e novas fronteiras", "sub": "2022–hoje · China e Rússia, Rota 3 e Foz do Amazonas" }
+    {
+      "id": "c1",
+      "t": "Das concessões à Petrobras",
+      "sub": "1858–1953 · buscas pioneiras, Lobato e monopólio estatal"
+    },
+    {
+      "id": "c2",
+      "t": "Petróleo baiano, refino e ida ao mar",
+      "sub": "1953–1968 · Recôncavo, refinarias, Relatório Link e Guaricema"
+    },
+    {
+      "id": "c3",
+      "t": "Choques externos, Campos e Proálcool",
+      "sub": "1968–1984 · crise de importação, Garoupa e etanol"
+    },
+    {
+      "id": "c4",
+      "t": "Salto para águas profundas",
+      "sub": "1984–1997 · Albacora, Marlim, Urucu e Roncador"
+    },
+    {
+      "id": "c5",
+      "t": "Abertura, gás boliviano e autossuficiência",
+      "sub": "1997–2006 · Lei do Petróleo, GASBOL e plataforma P-50"
+    },
+    {
+      "id": "c6",
+      "t": "Descoberta e partilha do Pré-Sal",
+      "sub": "2006–2014 · Tupi, Cessão Onerosa (Búzios) e regime de partilha"
+    },
+    {
+      "id": "c7",
+      "t": "Crise, venda de ativos e novos atores",
+      "sub": "2014–2022 · Lava Jato, desinvestimentos, majors e independentes"
+    },
+    {
+      "id": "c8",
+      "t": "Exportação recorde, Búzios e novas fronteiras",
+      "sub": "2022–hoje · China e Rússia, Rota 3 e Foz do Amazonas"
+    }
   ],
   "trails": [
-    { "id": "imp-exp", "t": "De importador vulnerável a grande exportador" },
-    { "id": "marcha-mar", "t": "Da terra rasa às águas ultraprofundas" },
-    { "id": "gas-brasil", "t": "O dilema do gás: importação, reinjeção e malha" },
-    { "id": "empresas-regimes", "t": "Do monopólio estatal ao mercado plural" }
+    {
+      "id": "imp-exp",
+      "t": "De importador vulnerável a grande exportador"
+    },
+    {
+      "id": "marcha-mar",
+      "t": "Da terra rasa às águas ultraprofundas"
+    },
+    {
+      "id": "gas-brasil",
+      "t": "O dilema do gás: importação, reinjeção e malha"
+    },
+    {
+      "id": "empresas-regimes",
+      "t": "Do monopólio estatal ao mercado plural"
+    }
   ],
   "countries": [
     "China",
