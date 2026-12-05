@@ -1,0 +1,36 @@
+/* Hierarquia visual do gráfico, compartilhada pelos atlas da Rússia e do Brasil:
+   produção (petróleo e gás) em destaque; Brent e câmbio como contexto.
+   Para ajustar a aparência, mude apenas CFG. */
+window.ChartStyle=(function(){
+ "use strict";
+ var CFG={
+  prod:{oil:3.8,oilTotal:2,gas:3.2,halo:2.5,areaOpacity:.07,dot:5},
+  ctx:{cPrice:{color:"--chBrent",width:1.25,dash:null},cFx:{color:"--fx",width:1.2,dash:"1.5 3.5"},
+       opacity:.5,hoverWidth:2.4,overAreaScale:.65,dot:2.8,dotOpacity:.7,labelOpacity:.65},
+  axis:{color:"--mute",opacity:.75}
+ };
+ var hover="";
+ function path(g,d,color,w){return g.append("path").attr("d",d).attr("fill","none").attr("stroke",color).attr("stroke-width",w).attr("stroke-linejoin","round").attr("stroke-linecap","round");}
+ return {
+  CFG:CFG,
+  // preço e câmbio na visão geral (realçam com o mouse sobre a legenda)
+  context:function(g,d,id,C){if(!d)return;var s=CFG.ctx[id],hi=hover===id;
+   path(g,d,C(s.color),hi?CFG.ctx.hoverWidth:s.width).attr("stroke-opacity",hi?1:CFG.ctx.opacity).attr("stroke-dasharray",s.dash);},
+  // largura das linhas de contexto quando passam sobre áreas empilhadas
+  overWidth:function(w){return w*CFG.ctx.overAreaScale;},
+  // área leve sob a série principal
+  area:function(g,rng,def,x,y0,y1,color){g.append("path").attr("d",d3.area().defined(def).x(function(v){return x(v);}).y0(y0).y1(y1)(rng)).attr("fill",color).attr("fill-opacity",CFG.prod.areaOpacity).attr("pointer-events","none");},
+  // produção: halo na cor do fundo + linha cheia; kind = "oil" | "gas" | "oilTotal" (tracejada)
+  production:function(g,d,kind,C){if(!d)return;var w=CFG.prod[kind],color=C(kind==="gas"?"--chGas":"--chOil");
+   if(kind==="oilTotal"){path(g,d,color,w).attr("stroke-dasharray","5 3");return;}
+   path(g,d,C("--bg"),w+CFG.prod.halo);path(g,d,color,w);},
+  mutedText:function(sel,C){return sel.attr("fill",C(CFG.axis.color)).attr("fill-opacity",CFG.axis.opacity);},
+  endLabel:function(sel,name){var ctx=name==="Brent"||name==="Câmbio";return sel.attr("font-weight",ctx?400:700).attr("fill-opacity",ctx?CFG.ctx.labelOpacity:1);},
+  // marcadores do ano: cls = classe do círculo (cP e cF são contexto)
+  dot:function(sel,cls){var ctx=cls==="cP"||cls==="cF";return sel.attr("r",ctx?CFG.ctx.dot:CFG.prod.dot).attr("fill-opacity",ctx?CFG.ctx.dotOpacity:1);},
+  // trechos do rodapé
+  readContext:function(text){return '<span style="color:var(--mute)">'+text+"</span>";},
+  bindHover:function(redraw){Object.keys(CFG.ctx).forEach(function(id){var i=document.getElementById(id),l=i&&i.closest("label");if(!l)return;
+   l.addEventListener("mouseenter",function(){hover=id;redraw();});l.addEventListener("mouseleave",function(){hover="";redraw();});});}
+ };
+})();

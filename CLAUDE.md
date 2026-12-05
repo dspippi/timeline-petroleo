@@ -87,6 +87,6 @@ new Date("2023-05-15");
 
 ## Atlas da Rússia e Atlas do Brasil (independentes)
 
-`public/atlas-russia/` é um painel estático separado, sem relação com o código da timeline. Ele é gerado a partir da pasta local "Geopolítica da Rússia" (via `scripts/sync-russia.sh`). Não leia nem edite essa pasta ao trabalhar na timeline ou no Atlas do Brasil. Pontos de contato: `app/russia/page.tsx` e um link em `app/page.tsx`.
+`public/atlas-russia/` é um painel estático separado, sem relação com o código da timeline. **Esta pasta do repositório é a referência**: edite os arquivos diretamente nela (não há pasta externa nem script de sincronização). Não leia nem edite o painel da Rússia ao trabalhar apenas na timeline ou no Atlas do Brasil, salvo o que for compartilhado. A exceção compartilhada com o Atlas do Brasil é `public/atlas-russia/chart_style.js`, que define a aparência do gráfico dos dois atlas (ajustes no bloco `CFG`). Pontos de contato: `app/russia/page.tsx` e um link em `app/page.tsx`.
 
 `public/atlas-brasil/` é o painel estático desktop do **Atlas Geopolítico do Brasil** (`/brasil`, `app/brasil/page.tsx` + `components/BrasilFrame.tsx`). Reutiliza diretamente de `../atlas-russia/` os ativos globais pesados (`vendor/`, `world_hi.json`, `world_prod.json`, `sea_mask.json`, `ml_fonts.js`, `base_*.json`) sem duplicá-los, e tem seus dados gerados por `scripts/brasil-build/`. **Pendência registrada:** a versão mobile (`/brasil/mobile`) foi intencionalmente adiada para etapa futura.

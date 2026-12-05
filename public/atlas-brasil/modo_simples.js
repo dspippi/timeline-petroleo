@@ -5,7 +5,7 @@
  "use strict";
  var $=function(s){return document.querySelector(s);};
  var ON=["lPip","lCtry","lFlow","lMove","lCtryHov","lBas","lPresal","lSea"];
- var OFF=["lFld","lReg","lHub","lTrade","lTv","lRel","lNames","lOps","lFsz","lPname","bLine","lPlan"];
+ var OFF=["lFld","lReg","lHub","lHubN","lTrade","lTv","lRel","lNames","lOps","lFsz","lPname","bLine","lPlan"];
  var SEL={bd:"auto",lCity:"off"};
  function setBox(id,v){var e=$("#"+id);if(e&&e.checked!==v){e.checked=v;e.dispatchEvent(new Event("change",{bubbles:true}));}}
  function setSel(id,v){var e=$("#"+id);if(e&&e.value!==v&&[].some.call(e.options||[],function(o){return o.value===v;})){e.value=v;e.dispatchEvent(new Event("change",{bubbles:true}));}}
