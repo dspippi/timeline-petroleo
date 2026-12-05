@@ -336,10 +336,10 @@ label.opt input{width:16px;height:16px}
 #rcol{position:absolute;right:12px;top:12px;z-index:4;width:min(230px,34%);display:flex;flex-direction:column;box-shadow:0 2px 8px #0001}
 #rcol #ruler[hidden]{display:none}#rcol #ruler{position:static;max-width:none;border:1px solid var(--line);border-top:3px solid var(--amarelo);padding:6px 10px;font-size:calc(12px*var(--fz))}
 #rcol #ruler b{font-size:calc(15px*var(--fz))}
-#ruler.ph{display:flex;gap:10px;align-items:center}#ruler img{width:calc(56px*var(--fz));height:calc(56px*var(--fz));border-radius:50%;object-fit:cover;object-position:center 20%;flex:none;border:0;box-shadow:0 0 0 2px var(--amarelo),0 1px 3px #0002;cursor:zoom-in}
+#ruler.ph{display:flex;gap:10px;align-items:center}#ruler img{width:calc(60px*var(--fz));height:calc(60px*var(--fz));border-radius:50%;object-fit:cover;object-position:center;flex:none;border:0;box-shadow:0 0 0 2px var(--amarelo),0 1px 3px #0002;cursor:zoom-in}
 #rcol #pbRuler[hidden]{display:none}#rcol #pbRuler{position:static;max-width:none;border:1px solid var(--line);border-top:3px solid var(--verde);padding:6px 10px;font-size:calc(12px*var(--fz));display:flex;gap:10px;align-items:center}
 #rcol #pbRuler b{font-size:calc(14px*var(--fz));display:block;line-height:1.2}
-#pbRuler img{width:calc(52px*var(--fz));height:calc(52px*var(--fz));border-radius:50%;object-fit:cover;object-position:center 20%;flex:none;border:0;box-shadow:0 0 0 2px var(--verde),0 1px 3px #0002;cursor:zoom-in}
+#pbRuler img{width:calc(52px*var(--fz));height:calc(52px*var(--fz));border-radius:50%;object-fit:cover;object-position:center;flex:none;border:0;box-shadow:0 0 0 2px var(--verde),0 1px 3px #0002;cursor:zoom-in}
 #pbRuler .pb-init{width:calc(52px*var(--fz));height:calc(52px*var(--fz));border-radius:50%;flex:none;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:calc(14px*var(--fz));color:var(--verde);background:color-mix(in srgb,var(--verde) 12%,transparent);border:2px solid var(--verde)}
 #rcol #cpanel{position:static;width:auto;border-top:0;padding:6px 10px 8px;font-size:calc(12.5px*var(--fz))}
 #cshow{align-self:flex-end;min-height:22px;padding:1px 8px;font-size:calc(11.5px*var(--fz));color:var(--verde);background:var(--card);border:1px solid var(--line);border-top:0}#cshow[hidden]{display:none}
@@ -1072,7 +1072,7 @@ function update(light){
  flushPanels();
 }
 const fy=v=>Math.floor(v);
-const avSrc=p=>p?p.replace(/^portraits\//,"portraits/av/").replace(/\.(png|webp|jpeg)$/i,".jpg"):"";
+const avSrc=p=>p?p.replace(/^portraits\//,"portraits/av/").replace(/\.(png|webp|jpeg)$/i,".jpg")+"?v=2":"";
 let _rulerKey=null,_pbRulerKey=null;
 function rulerBadge(){
  const on=$("#pRuler").checked,Y=Math.min(YEAR,2026),yrTxt=YEAR>=2026?"2026":String(YEAR);
