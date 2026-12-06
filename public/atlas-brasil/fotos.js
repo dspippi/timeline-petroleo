@@ -80,18 +80,23 @@ window.FOTOS = {
     "u": "https://commons.wikimedia.org/wiki/File:O_Petr%C3%B3leo_%C3%A9_nosso!_Belo_Horizonte_Brazil.JPG"
   },
   "c2:Guaricema: primeiro petróleo no mar": {
-    "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Oil_platform_%28Brazil%29_1.jpg/960px-Oil_platform_%28Brazil%29_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "c": "Plataforma marítima operando na plataforma continental brasileira",
-    "a": "Arquivo ABr",
-    "l": "CC BY 3.0 br",
-    "u": "https://commons.wikimedia.org/wiki/File:Oil_platform_(Brazil)_1.jpg"
+    "f": "/atlas-brasil/fotos/petrobras-p1.jpg",
+    "c": "Plataforma autoelevatória Petrobras I (P-1), primeira plataforma móvel brasileira de perfuração marítima, que descobriu Guaricema em 1968",
+    "a": "Acervo Petrobras",
+    "l": "via Click Petróleo e Gás",
+    "src": "",
+    "u": "https://clickpetroleoegas.com.br/p-1-primeira-plataforma-movel-brasileira-de-perfuracao-para-extracao-de-petroleo-perfurou-242-mil-metros-em-26-anos/",
+    "fit": "cover",
+    "pos": "50% 62%"
   },
   "c3:Choque de 1973 e dependência externa": {
-    "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/REPLAN_-_Refinaria_de_Paul%C3%ADnia_-_panoramio.jpg/960px-REPLAN_-_Refinaria_de_Paul%C3%ADnia_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "c": "Refinaria de Paulínia (REPLAN), em São Paulo, a maior do país, inaugurada às vésperas do choque de 1973",
-    "a": "Marco Aurélio Esparza",
-    "l": "CC BY-SA 3.0",
-    "u": "https://commons.wikimedia.org/wiki/File:REPLAN_-_Refinaria_de_Paul%C3%ADnia_-_panoramio.jpg"
+    "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Gas_station_attendants_peer_over_their_%22out_of_gas%22_sign_in_Portland_-_NARA_-_555434.jpg/960px-Gas_station_attendants_peer_over_their_%22out_of_gas%22_sign_in_Portland_-_NARA_-_555434.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Placa “Sorry, No Gasoline” em posto de combustível durante o choque do petróleo de 1973, após o embargo árabe na Guerra do Yom Kippur",
+    "a": "David Falconer (EPA / NARA)",
+    "l": "domínio público",
+    "u": "https://commons.wikimedia.org/wiki/File:Gas_station_attendants_peer_over_their_%22out_of_gas%22_sign_in_Portland_-_NARA_-_555434.jpg",
+    "fit": "cover",
+    "pos": "50% 45%"
   },
   "c3:Garoupa abre a Bacia de Campos": {
     "f": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Bacia_de_campos%2C_RJ.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",

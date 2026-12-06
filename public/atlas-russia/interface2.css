@@ -108,6 +108,7 @@ body.ws3 .mzoom{right:calc(var(--ws-r-occ,0px) + 12px);bottom:14px}
 /* Cortina esquerda: Textos (Estudar ou Explorar) */
 body.ws3 #wsLeftWrap{position:absolute;left:0;top:0;bottom:0;z-index:10;display:flex;flex-direction:row;align-items:stretch;box-shadow:6px 0 24px rgba(0,0,0,.16)}
 body.ws3 #wsLeft{flex:none;width:var(--ws-leftW,clamp(245px,21vw,320px));height:100%;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:8px 10px 12px;background:color-mix(in srgb,var(--surf) 94%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-right:1px solid var(--bdr)}
+body.ws3.estudar #wsLeft{width:var(--ws-leftW,clamp(282px,24.15vw,368px))}
 body.ws3.ws-lcol #wsLeftWrap{display:none!important}
 body.ws3 #wsLeft #mcap,body.ws3 #wsLeft #trail,body.ws3 #wsLeft #rcol,body.ws3 #wsLeft #era{
  position:static!important;inset:auto!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important;
@@ -246,5 +247,6 @@ body.ws3 #rpFilters #mapPanel .mcols{display:grid!important;grid-template-column
  body.mh .pdock .yrtrack{min-width:160px}
  body.mh .pdock .eraband .eseg i,body.mh .pdock .eraband .tk i{font-size:11px}
  body.ws3 #wsLeft{width:var(--ws-leftW,220px)}
+ body.ws3.estudar #wsLeft{width:var(--ws-leftW,253px)}
  body.ws3 #wsRight{width:var(--ws-rightW,305px)}
 }

@@ -200,7 +200,7 @@ const contours = JSON.parse(fs.readFileSync(path.join(BUILD_DIR, "contours.json"
 const BASIN_LABELS = {
   "Santos": [-44.5626, -25.3775],
   "Campos": [-40.5226, -22.4199],
-  "Espírito Santo": [-39.5487, -19.6424],
+  "Espírito Santo": [-38.6, -19.6],
   "Recôncavo": [-38.4042, -12.2986],
   "Sergipe-Alagoas": [-36.3122, -10.5787],
   "Potiguar": [-36.938, -5.0839],

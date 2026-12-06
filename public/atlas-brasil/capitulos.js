@@ -38,7 +38,7 @@ var CAPITULOS = [
       },
       {
         y: 1934,
-        v: [-44.5, -16.5, 3.6],
+        v: [-41.6, -16.2, 3.0],
         t: "Subsolo da União e Monteiro Lobato",
         x: [
           "**1932–1936**: o escritor **Monteiro Lobato** abre empresas de prospecção, perfura em São Paulo e em Riacho Doce (AL) e publica *O Escândalo do Petróleo* (1936), acusando burocracia oficial e grupos estrangeiros de travarem a descoberta nacional.",
@@ -49,14 +49,21 @@ var CAPITULOS = [
       },
       {
         y: 1938,
-        v: [-43.2, -22.9, 5.0],
+        v: [-50.1, -27.5, 2.9],
         t: "CNP assume pesquisa e refino",
         x: [
-          "**29 de abril de 1938**: no Estado Novo, Getúlio Vargas edita o Decreto-Lei nº 395, declara de utilidade pública o abastecimento de petróleo, nacionaliza o refino e cria o **Conselho Nacional do Petróleo (CNP)**.",
-          "Presidido pelo general Júlio Caetano Horta Barbosa, o CNP centraliza o controle de preços, as importações e as campanhas estatais de perfuração."
+          "**29 de abril de 1938**: no Estado Novo, Getúlio Vargas edita o Decreto-Lei nº 395, declara de utilidade pública o abastecimento de petróleo, cria o **Conselho Nacional do Petróleo (CNP)** e **nacionaliza o refino** — não estatizando usinas, mas restringindo o capital e a direção de refinarias a brasileiros natos (barrando multinacionais como Standard Oil e Shell).",
+          "Naquele momento só existiam **três pequenas refinarias privadas** operando com óleo importado — **Destilaria Rio-Grandense** (Uruguaiana, RS, 1933), **Matarazzo** (São Caetano do Sul, SP, 1936) e **Ipiranga** (Rio Grande, RS, 1937) —, que continuaram privadas, porém submetidas a autorização, cotas e controle de preços do CNP, presidido pelo general Júlio Caetano Horta Barbosa."
         ],
-        o: "o Estado assume diretamente a exploração antes mesmo de existir produção comercial no país.",
-        hl: { m: [[-43.2, -22.9, "Rio de Janeiro (sede do CNP)"]] },
+        o: "em 1938 o refino no Brasil resumia-se a três pequenas unidades privadas no Sul e em São Paulo, antes mesmo de existir produção comercial de petróleo no país.",
+        hl: {
+          m: [
+            [-43.2, -22.9, "Rio de Janeiro (sede do CNP)"],
+            [-46.55, -23.62, "Refinaria Matarazzo (SP, 1936)"],
+            [-52.10, -32.03, "Refinaria Ipiranga (RS, 1937)"],
+            [-57.09, -29.75, "Destilaria Rio-Grandense (RS, 1933)"]
+          ]
+        },
         hc: "cnp"
       },
       {
@@ -96,16 +103,25 @@ var CAPITULOS = [
     L: { p: "o", on: ["lCtry", "lNames", "lFld", "lHub", "lPip", "lBas"] },
     s: [
       {
-        y: 1955,
-        v: [-46.4, -23.88, 5.2],
+        y: 1968,
+        v: [-44.8, -21.3, 2.8],
         t: "Parque estatal de refino",
         x: [
           "**1950–1955**: como importar petróleo bruto custava bem menos divisas do que importar gasolina e diesel prontos, a prioridade inicial foi refinar no país: após **Mataripe (BA, 1950)**, entra em operação em 1955 a **Refinaria Presidente Bernardes (RPBC)**, em Cubatão (SP).",
           "**1961–1968**: a Petrobras inaugura **REDUC** (RJ, 1961), **REGAP** (MG, 1968) e **REFAP** (RS, 1968), acompanhando a industrialização e a expansão rodoviária."
         ],
-        o: "as refinarias instalam-se perto dos grandes centros consumidores e portos do Sudeste e Sul, supridas por petroleiros.",
-        hl: { h: ["RPBC (Cubatão, SP)", "RLAM / Mataripe (BA)", "REDUC (Duque de Caxias, RJ)"] },
-        hc: "petrobras"
+        o: "as refinarias instalam-se perto dos grandes centros consumidores e portos do Sudeste e Sul; no gráfico de comércio, veja o salto das importações de petróleo bruto (sobretudo da Venezuela, Arábia Saudita e Iraque) para abastecê-las.",
+        hl: {
+          h: [
+            "RLAM / Mataripe (BA)",
+            "RPBC (Cubatão, SP)",
+            "REDUC (Duque de Caxias, RJ)",
+            "REGAP (Betim, MG)",
+            "REFAP (Canoas, RS)"
+          ]
+        },
+        hc: "petrobras",
+        ch: { m: "t", f: "o", r: [1953, 1970], b: [1955, 1968], a: [[1955, "RPBC"], [1961, "REDUC"], [1968, "REGAP / REFAP"]] }
       },
       {
         y: 1955,
@@ -124,10 +140,10 @@ var CAPITULOS = [
         v: [-46.0, -14.0, 3.0],
         t: "Limites em terra e criação da OPEP",
         x: [
-          "**Agosto de 1960**: após cinco anos de sondagens na Amazônia e no Paraná, o **Relatório Link** avalia como baixo o potencial das bacias terrestres interiores e recomenda focar nas bacias costeiras, na **plataforma continental** e no exterior — gerando forte polêmica nacionalista.",
+          "**Agosto de 1960**: após cinco anos de sondagens na Amazônia e no Paraná, o [**Relatório Link**](https://pt.wikipedia.org/wiki/Relat%C3%B3rio_Link) avalia como baixo o potencial das bacias terrestres interiores e recomenda focar nas bacias costeiras, na **plataforma continental** e no exterior — gerando forte polêmica nacionalista.",
           "**Setembro de 1960**: em Bagdá, Arábia Saudita, Irã, Iraque, Kuwait e Venezuela fundam a **OPEP** para defender a renda dos países exportadores frente às grandes petroleiras."
         ],
-        o: "no gráfico, a produção doméstica estaciona abaixo de 100 kbpd enquanto o país depende cada vez mais do óleo do Oriente Médio e da Venezuela.",
+        o: "no gráfico, a produção doméstica estaciona abaixo de 100 kbpd após 1961 enquanto o país depende cada vez mais do óleo do Oriente Médio e da Venezuela.",
         hl: { b: ["Recôncavo"], m: [[44.4, 33.3, "Bagdá (fundação da OPEP, 1960)"]] },
         ch: { m: "", r: [1953, 1973], a: [[1960, "Relatório Link / OPEP"]] }
       },
@@ -167,14 +183,21 @@ var CAPITULOS = [
     s: [
       {
         y: 1973,
-        v: [20.0, 10.0, 1.5],
+        v: [41.5, 28.5, 3.0],
         t: "Choque de 1973 e dependência externa",
         x: [
           "**Outubro de 1973**: na Guerra do Yom Kippur, o embargo árabe e os cortes da OPEP quadruplicam o barril (de ≈ US$ 3 para US$ 12). Em pleno “Milagre Econômico” e com a **REPLAN** recém-inaugurada (1972), o Brasil importava **≈ 80%** do petróleo que consumia.",
           "A fatura de óleo vindo da **Arábia Saudita** e do **Iraque** pressiona severamente as reservas cambiais e o endividamento externo."
         ],
         o: "no gráfico, o preço internacional dispara em 1973 enquanto a produção brasileira mal chegava a 170 kbpd.",
-        hl: { c: ["Arábia Saudita", "Iraque"], h: ["REPLAN (Paulínia, SP)"] },
+        hl: {
+          c: ["Israel", "Arábia Saudita", "Iraque"],
+          m: [
+            [34.85, 31.2, "Israel (Guerra do Yom Kippur, 1973)"],
+            [45.0, 24.5, "Arábia Saudita (OPEP)"],
+            [44.4, 33.3, "Iraque (fornecedor do Brasil)"]
+          ]
+        },
         ch: { m: "", r: [1965, 1986], b: [1973, 1974], a: [[1973, "1º choque OPEP"]], big: 1 }
       },
       {

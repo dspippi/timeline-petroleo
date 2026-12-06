@@ -17,8 +17,8 @@ const SGB = "https://geoportal.sgb.gov.br/server/rest/services/geologia/bacias_s
 // bacia do atlas -> nomes no SGB (partes terrestres e marítimas são unidas)
 const GROUPS = {
   "Santos": ["Bacia de Santos"],
-  "Campos": ["Bacia de Campos"],
-  "Espírito Santo": ["Bacia do Espírito Santo"],
+  "Campos": ["Bacia de Campos/Marítima"],
+  "Espírito Santo": ["Bacia do Espírito Santo/Marítima"],
   "Recôncavo": ["Bacia do Recôncavo"],
   "Sergipe-Alagoas": ["Bacia de Sergipe", "Bacia de Alagoas", "Bacia de SEAL"],
   "Potiguar": ["Bacia Potiguar"],
@@ -33,6 +33,15 @@ const GROUPS = {
 // (world_hi.json, mais simplificada que a do SGB). A faixa abaixo vai de dentro da
 // bacia até bem dentro do continente; o resultado é (bacia + faixa) - terra do mapa.
 const COAST_FIT = {
+  // a ordem importa: cada bacia desconta as vizinhas já ajustadas
+  "Espírito Santo": {
+    strip: [[-39.67, -18.35], [-40.5, -18.1], [-41.5, -19.88], [-40.34, -20.45], [-39.6, -19.7], [-39.4, -18.6]],
+    neighbors: ["Campos"]
+  },
+  "Campos": {
+    strip: [[-40.34, -20.45], [-41.5, -19.88], [-43.0, -22.4], [-42.04, -22.96], [-41.5, -22.8], [-40.4, -22.1], [-40.1, -20.9]],
+    neighbors: ["Espírito Santo", "Santos"]
+  },
   "Santos": {
     strip: [[-48.1, -27.8], [-47.9, -26.4], [-47.2, -25.5], [-46.0, -24.6], [-45.0, -24.1], [-43.5, -23.6], [-42.2, -23.3],
       [-41.9, -22.5], [-45.0, -22.4], [-47.5, -23.8], [-49.5, -25.5], [-49.5, -27.8]],

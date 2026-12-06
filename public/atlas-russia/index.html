@@ -1921,7 +1921,7 @@ function chartDraw(){const s=ch.node(),cleg=$("#chartLeg");if(!s)return;ch.selec
  const m={t:unitH,r:(!WM&&(showGasPx||showBrent))?Math.max(30,Math.round(5.2*cw)+10):10,b:tinyH?Math.round(12+8*Ef):Math.round((compactWs3?13:16)+(compactWs3?10:13)*Ef),l:Math.max(30,6+gW+(gW&&oW?8:2)+oW+2)};const oX=m.l-6-gW-(gW?8:0);
  if(H<44||W-m.l-m.r<24)return;
  if(m.t+m.b>H-18)m.t=Math.max(Math.round(fs+4),H-m.b-18);
- const ph=Math.max(18,H-m.t-m.b);
+ const ph=Math.max(18,H-m.t-m.b),canLab=W>=260&&ph>=72,lfs=small?Math.max(8.5,fs*0.88):fs*0.92;
  const x=d3.scaleLinear([FROM,TO],[m.l,W-m.r]);
  // escalas ajustadas ao período visível (zoom): 5 divisões "redondas" para petróleo e gás; preço e câmbio em escalas próprias
  const nstep=v=>{if(!(v>0))return 1;const p=10**Math.floor(Math.log10(v)),r=v/p;return p*(r<=1?1:r<=2?2:r<=2.5?2.5:r<=3?3:r<=5?5:10);};
@@ -1975,7 +1975,7 @@ function chartDraw(){const s=ch.node(),cleg=$("#chartLeg");if(!s)return;ch.selec
   gD.append("g").selectAll("path").data(st).join("path").attr("class","barea").attr("d",ar2).attr("fill",d=>BCOL[d.key]||"#999").attr("fill-opacity",.85).attr("stroke","#fff").attr("stroke-width",.5).style("cursor","pointer")
    .on("click",(e,d)=>{e.stopPropagation();const b=BASINS.find(z=>z.n===d.key);if(b){if(!$("#lBas").checked){$("#lBas").checked=true;}select({k:"b",d:b});}}).append("title").text(d=>d.key);
   legHtml=ord.filter(b=>st.find(s1=>s1.key===b.n).some(v=>v[1]-v[0]>0.2)).map(b=>`<button type="button" class="cl-i" data-clb="${esc(b.n)}" title="Abrir ficha da bacia"><i class="cl-sw" style="background:${BCOL[b.n]||"#999"}"></i>${esc(b.n.replace(/ \(.*\)$/,""))}</button>`).join("");
-  if(!small){const yl=TO;st.forEach(s1=>{const v=s1[s1.length-1];if(sc(v[0])-sc(v[1])>fs+2)g.append("text").attr("x",x(yl)-4).attr("y",(sc(v[0])+sc(v[1]))/2+fs*0.35).attr("text-anchor","end").attr("font-size",fs*0.92).attr("font-weight",700).attr("fill","#fff").attr("paint-order","stroke").attr("stroke","#0006").attr("stroke-width",2).text(s1.key.replace(/ \(.*\)$/,""));});}}
+  if(canLab){const yl=TO,minH=small?lfs+4:fs+2,used=[];st.map(s1=>{const v=s1[s1.length-1],h=sc(v[0])-sc(v[1]),ym=(sc(v[0])+sc(v[1]))/2;return{nm:s1.key.replace(/ \(.*\)$/,""),h,ym};}).filter(d=>d.h>minH).sort((a,b)=>b.h-a.h).slice(0,small?4:12).forEach(d=>{if(used.some(u=>Math.abs(u-d.ym)<lfs+2))return;used.push(d.ym);g.append("text").attr("x",x(yl)-4).attr("y",d.ym+lfs*0.35).attr("text-anchor","end").attr("font-size",lfs).attr("font-weight",700).attr("fill","#fff").attr("paint-order","stroke").attr("stroke","#0006").attr("stroke-width",2).attr("pointer-events","none").text(d.nm);});}}
  if(EM){const sc=EM==="o"?yO:yG,ks=new Set();rng.forEach(y=>eprod(y,EM).M.forEach((v,k)=>{if(v>0.5)ks.add(k);}));
   const first=k=>rng.find(y=>(eprod(y,EM).M.get(k)||0)>0.5)??9999;const ord=[...ks].filter(k=>k!=="outras").sort((a,b)=>first(a)-first(b));if(ks.has("outras"))ord.push("outras");
   const st=d3.stack().keys(ord).value((y,k)=>eprod(y,EM).M.get(k)||0)(rng);const nm=k=>k==="outras"?(EM==="o"?"Outras (associações estatais até 1995; depois Slavneft, Gazprom, PSAs e menores; antes de 1918, outras privadas)":"Outras e campos fora do atlas"):(COMP.find(c=>c.k===k)||{n:k}).n;
@@ -1985,7 +1985,7 @@ function chartDraw(){const s=ch.node(),cleg=$("#chartLeg");if(!s)return;ch.selec
    .on("mouseleave",()=>{cancelAnimationFrame(hT);hT=requestAnimationFrame(()=>{state.hl=null;update();});})
    .on("click",(e,d)=>{e.stopPropagation();const c=COMP.find(z=>z.k===d.key);if(c){state.prev=null;select({k:"c",d:c});}}).append("title").text(d=>nm(d.key));
   legHtml=ord.slice(0,12).map(k=>{const lb=k==="outras"?"Outras":nm(k).replace(/ \(.*\)$/,"").replace(/ \/ .*/,"");return k==="outras"?`<span class="cl-i"><i class="cl-sw" style="background:${CCOL[k]||"#999"}"></i>${esc(lb)}</span>`:`<button type="button" class="cl-i" data-clc="${esc(k)}" title="Abrir ficha da empresa"><i class="cl-sw" style="background:${CCOL[k]||"#999"}"></i>${esc(lb)}</button>`;}).join("");
-  if(!small){st.forEach(s1=>{let bi=-1,bh=0;s1.forEach((v,i)=>{const h=sc(v[0])-sc(v[1]);if(h>bh){bh=h;bi=i;}});if(bh>fs+3&&bi>=0){const v=s1[bi],xx=Math.min(Math.max(x(v.data),m.l+40),W-m.r-40);g.append("text").attr("x",xx).attr("y",(sc(v[0])+sc(v[1]))/2+fs*0.35).attr("text-anchor","middle").attr("font-size",fs*0.92).attr("font-weight",700).attr("fill","#fff").attr("paint-order","stroke").attr("stroke","#0006").attr("stroke-width",2).attr("pointer-events","none").text(s1.key==="outras"?"outras":nm(s1.key).replace(/ \(.*\)$/,"").replace(/ \/ .*/,""));}});}}
+  if(canLab){const minH=small?lfs+5:fs+3,used=[];st.map(s1=>{let bi=-1,bh=0;s1.forEach((v,i)=>{const h=sc(v[0])-sc(v[1]);if(h>bh){bh=h;bi=i;}});if(bi<0||bh<=minH)return null;const v=s1[bi],xx=Math.min(Math.max(x(v.data),m.l+34),W-m.r-34),ym=(sc(v[0])+sc(v[1]))/2;return{nm:s1.key==="outras"?"outras":nm(s1.key).replace(/ \(.*\)$/,"").replace(/ \/ .*/,""),bh,xx,ym};}).filter(Boolean).sort((a,b)=>b.bh-a.bh).slice(0,small?4:12).forEach(d=>{if(used.some(u=>Math.abs(u.ym-d.ym)<lfs+3&&Math.abs(u.xx-d.xx)<70))return;used.push(d);g.append("text").attr("x",d.xx).attr("y",d.ym+lfs*0.35).attr("text-anchor","middle").attr("font-size",lfs).attr("font-weight",700).attr("fill","#fff").attr("paint-order","stroke").attr("stroke","#0006").attr("stroke-width",2).attr("pointer-events","none").text(d.nm);});}}
  if(TR){const sc=TM==="o"?yO:yG,R=TR.rows,kE=[...TR.topE,"Outros"],kI=[...TR.topI,"Outros "],TC=TR.TC;
   const vE=(r,c)=>c==="Outros"?Math.max(0,r.eTot-d3.sum(TR.topE,z=>r.E.get(z)||0)):(r.E.get(c)||0),vI=(r,c)=>c==="Outros "?Math.max(0,r.iTot-d3.sum(TR.topI,z=>r.I.get(z)||0)):(r.I.get(c)||0);
   const col=c=>TC.get(c)||"#a3a7ab",sE=d3.stack().keys(kE).value(vE)(R),sI=d3.stack().keys(kI).value(vI)(R);
@@ -1997,7 +1997,7 @@ function chartDraw(){const s=ch.node(),cleg=$("#chartLeg");if(!s)return;ch.selec
   g.append("text").attr("x",m.l+4).attr("y",sc(0)-5).attr("font-size",fs*0.92).attr("font-weight",700).attr("fill",C("--mute")).attr("paint-order","stroke").attr("stroke",C("--bg")).attr("stroke-width",3).text("▲ exporta para");
   if(nI>0){const room=(H-m.b)-sc(0)>fs+8;g.append("text").attr("x",room?m.l+4:W-m.r-4).attr("y",room?sc(0)+fs+2:sc(0)-5).attr("text-anchor",room?"start":"end").attr("font-size",fs*0.92).attr("font-weight",700).attr("fill",C("--mute")).attr("paint-order","stroke").attr("stroke",C("--bg")).attr("stroke-width",3).text("▼ importa de");}
   legHtml=TR.topE.slice(0,10).map(c=>`<span class="cl-i"><i class="cl-sw" style="background:${col(c)}"></i>${esc(c.replace(/ \(.*\)$/,""))}</span>`).join("")+`<span class="cl-i"><i class="cl-sw" style="background:#a3a7ab"></i>Outros</span>`;
-  if(!small){const lab=(S,neg)=>S.forEach(s1=>{const v=s1[s1.length-1],a=sc(neg?-v[0]:v[0]),b=sc(neg?-v[1]:v[1]);if(Math.abs(a-b)>fs+2)g.append("text").attr("x",x(TO)-4).attr("y",(a+b)/2+fs*0.35).attr("text-anchor","end").attr("font-size",fs*0.92).attr("font-weight",700).attr("fill","#fff").attr("paint-order","stroke").attr("stroke","#0007").attr("stroke-width",2).attr("pointer-events","none").text(s1.key.trim().replace(/ \(.*\)$/,""));});lab(sE,false);lab(sI,true);}}
+  if(canLab){const minH=small?lfs+4:fs+2,lab=(S,neg)=>{const used=[];S.map(s1=>{const v=s1[s1.length-1],a=sc(neg?-v[0]:v[0]),b=sc(neg?-v[1]:v[1]),h=Math.abs(a-b),ym=(a+b)/2;return{nm:s1.key.trim().replace(/ \(.*\)$/,""),h,ym};}).filter(d=>d.h>minH).sort((a,b)=>b.h-a.h).slice(0,small?3:10).forEach(d=>{if(used.some(u=>Math.abs(u-d.ym)<lfs+2))return;used.push(d.ym);g.append("text").attr("x",x(TO)-4).attr("y",d.ym+lfs*0.35).attr("text-anchor","end").attr("font-size",lfs).attr("font-weight",700).attr("fill","#fff").attr("paint-order","stroke").attr("stroke","#0007").attr("stroke-width",2).attr("pointer-events","none").text(d.nm);});};lab(sE,false);lab(sI,true);}}
  if(FU){const cas=(d,col,w,da)=>{if(!d)return;gD.append("path").attr("d",d).attr("fill","none").attr("stroke",C("--bg")).attr("stroke-width",w+3.5).attr("stroke-opacity",.85).attr("stroke-linejoin","round").attr("pointer-events","none");gD.append("path").attr("d",d).attr("fill","none").attr("stroke",col).attr("stroke-width",w).attr("stroke-dasharray",da||null).attr("stroke-linecap","round").attr("pointer-events","none");};
   if(WM||(PG&&trNoPx())){}else if(PG){if($("#cEu").checked)cas(line(GASP.eu,y$),C("--gEu"),2.4);if($("#cJkm").checked)cas(line(GASP.jkm,y$),C("--gJkm"),2.2,"6 3");}
   else{if(showBrent)cas(line(PRICE,y$),C("--chBrent"),ChartStyle.overWidth(2.4));if(showFx)cas(line(FX,yFx),C("--fx"),ChartStyle.overWidth(2.2),"2 3");}}
@@ -2008,7 +2008,7 @@ function chartDraw(){const s=ch.node(),cleg=$("#chartLeg");if(!s)return;ch.selec
  if(!FU&&$("#cGas").checked)ChartStyle.production(gD,line(GAS,yG,KG),"gas",C);
  if(!FU&&$("#cOilT").checked)ChartStyle.production(gD,line(OILT,yO,KO),"oilTotal",C);
  if(!FU&&$("#cOil").checked)ChartStyle.production(gD,line(OIL,yO,KO),"oil",C);
- if(!small&&!FU){
+ if(canLab&&!FU){
   const elab=[],lastY=(T)=>([...rng].reverse().find(y=>interp(T,y)!=null));
   if($("#cGas").checked){const ly=lastY(GAS);if(ly!=null)elab.push(["Gás",C("--chGasTx"),yG(interp(GAS,ly).v*KG)-5,x(ly)-4]);}
   if($("#cOil").checked){const ly=lastY(OIL);if(ly!=null)elab.push(["Petróleo",C("--chOil"),yO(interp(OIL,ly).v*KO)+fs,x(ly)-4]);}
@@ -2017,7 +2017,7 @@ function chartDraw(){const s=ch.node(),cleg=$("#chartLeg");if(!s)return;ch.selec
   elab.sort((a,b)=>a[2]-b[2]);
   for(let i=1;i<elab.length;i++)if(elab[i][2]-elab[i-1][2]<fs+2)elab[i][2]=elab[i-1][2]+fs+2;
   for(let i=elab.length-1;i>=0;i--){const mxY=i===elab.length-1?H-m.b-3:elab[i+1][2]-(fs+2);if(elab[i][2]>mxY)elab[i][2]=mxY;if(elab[i][2]<m.t+fs)elab[i][2]=m.t+fs;}
-  elab.forEach(([tx,cl,yy,xx])=>ChartStyle.endLabel(g.append("text"),tx).attr("x",xx).attr("y",yy).attr("text-anchor","end").attr("font-size",fs).attr("fill",cl).attr("paint-order","stroke").attr("stroke",C("--bg")).attr("stroke-width",3).attr("pointer-events","none").text(tx));
+  if(elab.length*(lfs+2)<=ph)elab.forEach(([tx,cl,yy,xx])=>ChartStyle.endLabel(g.append("text"),tx).attr("x",xx).attr("y",yy).attr("text-anchor","end").attr("font-size",lfs).attr("fill",cl).attr("paint-order","stroke").attr("stroke",C("--bg")).attr("stroke-width",3).attr("pointer-events","none").text(tx));
   if($("#cOilT").checked&&inD(1988))g.append("text").attr("x",x(1988)).attr("y",Math.max(m.t+fs,yO(624*KO)-6)).attr("text-anchor","middle").attr("font-size",fs).attr("font-weight",700).attr("fill",C("--chOil")).attr("paint-order","stroke").attr("stroke",C("--bg")).attr("stroke-width",3).attr("pointer-events","none").text("Império/URSS");}
  if(WM){
   legHtml=(WB?[...WBL,["Rússia","#d32f2f"]]:WHL).map(([n,col])=>`<span class="cl-i"><i class="cl-sw" style="background:${col}"></i>${esc(n)}</span>`).join("");
@@ -2033,15 +2033,15 @@ function chartDraw(){const s=ch.node(),cleg=$("#chartLeg");if(!s)return;ch.selec
     else gD.append("path").attr("d",L2(y=>bsh(n,WM,y),y=>n!=="OPEP"||y>=1960)).attr("fill","none").attr("stroke",col).attr("stroke-width",3).append("title").text(n);});
    gD.append("path").attr("d",L2(y=>wRu(WM,y).u,y=>y<=1991)).attr("fill","none").attr("stroke","#d32f2f").attr("stroke-width",2.4).attr("stroke-dasharray","6 3").append("title").text("URSS");
    gD.append("path").attr("d",L2(y=>wRu(WM,y).r,()=>true)).attr("fill","none").attr("stroke","#d32f2f").attr("stroke-width",3).append("title").text("Rússia");
-   if(!small){const ye=Math.min(Math.floor(TO),2024),lab=[];[...WBL,["Rússia","#d32f2f"]].forEach(([n,col])=>{const v=n==="Rússia"?wRu(WM,ye).r:bsh(n,WM,ye);if(v!=null)lab.push([n,col,sc(v)]);});
+   if(canLab){const ye=Math.min(Math.floor(TO),2024),lab=[];[...WBL,["Rússia","#d32f2f"]].forEach(([n,col])=>{const v=n==="Rússia"?wRu(WM,ye).r:bsh(n,WM,ye);if(v!=null)lab.push([n,col,sc(v)]);});
     lab.sort((a,b)=>a[2]-b[2]);for(let i=1;i<lab.length;i++)if(lab[i][2]-lab[i-1][2]<fs+1)lab[i][2]=lab[i-1][2]+fs+1;
-    lab.forEach(([c,col,yy])=>g.append("text").attr("x",x(ye)-4).attr("y",yy-5).attr("text-anchor","end").attr("font-size",fs).attr("font-weight",700).attr("fill",col).attr("paint-order","stroke").attr("stroke",C("--bg")).attr("stroke-width",3).text(c));}}
+    if(lab.length*(lfs+1)<=ph)lab.forEach(([c,col,yy])=>g.append("text").attr("x",x(ye)-4).attr("y",yy-5).attr("text-anchor","end").attr("font-size",lfs).attr("font-weight",700).attr("fill",col).attr("paint-order","stroke").attr("stroke",C("--bg")).attr("stroke-width",3).attr("pointer-events","none").text(c));}}
   else{const ln=c=>d3.line().defined(y=>wv(c,WM,y)!=null).x(y=>x(y)).y(y=>sc(wv(c,WM,y))).curve(d3.curveMonotoneX)(rng);
   gD.append("path").attr("d",d3.line().defined(y=>wv("URSS",WM,y)!=null&&y<=1991).x(y=>x(y)).y(y=>sc(wv("URSS",WM,y))).curve(d3.curveMonotoneX)(rng)).attr("fill","none").attr("stroke","#d32f2f").attr("stroke-width",2.4).attr("stroke-dasharray","6 3").append("title").text("URSS");
   WHL.forEach(([c,col])=>gD.append("path").attr("d",ln(c)).attr("fill","none").attr("stroke",col).attr("stroke-width",c==="Brasil"?2.6:3).append("title").text(c));
-  if(!small){const ye=Math.min(Math.floor(TO),2024);const lab=[];WHL.forEach(([c,col])=>{const v=wv(c,WM,ye);if(v!=null)lab.push([c,col,sc(v)]);});
+  if(canLab){const ye=Math.min(Math.floor(TO),2024);const lab=[];WHL.forEach(([c,col])=>{const v=wv(c,WM,ye);if(v!=null)lab.push([c,col,sc(v)]);});
    lab.sort((a,b)=>a[2]-b[2]);for(let i=1;i<lab.length;i++)if(lab[i][2]-lab[i-1][2]<fs+1)lab[i][2]=lab[i-1][2]+fs+1;
-   lab.forEach(([c,col,yy])=>g.append("text").attr("x",x(ye)-4).attr("y",yy-5).attr("text-anchor","end").attr("font-size",fs).attr("font-weight",700).attr("fill",col).attr("paint-order","stroke").attr("stroke",C("--bg")).attr("stroke-width",3).text(c));}}}
+   if(lab.length*(lfs+1)<=ph)lab.forEach(([c,col,yy])=>g.append("text").attr("x",x(ye)-4).attr("y",yy-5).attr("text-anchor","end").attr("font-size",lfs).attr("font-weight",700).attr("fill",col).attr("paint-order","stroke").attr("stroke",C("--bg")).attr("stroke-width",3).attr("pointer-events","none").text(c));}}}
  if(TRL&&TRL.i>=0)trDeco(g,x,m,W,H,fs,TRL.T.s[TRL.i],inD);
  if(FROM<=1991.9&&TO>=1991.9){
   const ux=x(1991.9),rt=ux>W-m.r-(small?96:140);

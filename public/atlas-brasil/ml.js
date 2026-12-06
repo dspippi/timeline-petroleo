@@ -282,7 +282,7 @@ function restyle(){
 const SZ=()=>13.2*Math.sqrt(C.FZ());
 function addLayers(){
   const lay=(extra)=>({"text-font":FONT,"text-optional":true,...extra});
-  ["grat","seamask","ctry","ctryl","hcoast","br","emp","empl","hbase","bas","basl","presal","presallab","rivers","trb","sea","pipes","hubs","lng","fields","cities","clab","ctrlab","seal","br-l","h-lab","flow","hinner","rel","exp","tv","trp","fxp","fxl","fxc","pdr","ptl","boom","esc","plat"].forEach(n=>map.addSource(n,{type:"geojson",data:EMPTY}));
+  ["grat","seamask","ctry","ctryl","hcoast","br","emp","empl","hbase","bas","basl","presal","presallab","rivers","trb","sea","pipes","hubs","lng","fields","cities","clab","ctrlab","seal","br-uf","br-l","h-lab","flow","hinner","rel","exp","tv","trp","fxp","fxl","fxc","pdr","ptl","boom","esc","plat"].forEach(n=>map.addSource(n,{type:"geojson",data:EMPTY}));
   map.addSource("dem",{type:"raster-dem",tiles:["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],encoding:"terrarium",tileSize:256,maxzoom:10,attribution:"Relevo: Mapzen / NASA SRTM"});
   A({id:"ctry-f",type:"fill",source:"ctry",paint:{}},{"fill-color":()=>col("--land")});
   A({id:"h-base",type:"line",source:"hbase",layout:{visibility:"none","line-join":"round"},paint:{}},{"line-color":()=>col("--cbord"),"line-width":()=>night()?.95:1.15});
@@ -297,6 +297,7 @@ function addLayers(){
   A({id:"ctry-l",type:"line",source:"ctryl",layout:{"line-join":"round"},paint:{}},{"line-color":()=>col("--cbord"),"line-width":()=>night()?.85:1.1});
   A({id:"h-empl",type:"line",source:"empl",layout:{visibility:"none","line-join":"round"},paint:{"line-width":1.4,"line-opacity":.9}},{"line-color":()=>col("--brEdge")});
   A({id:"h-inner",type:"line",source:"hinner",layout:{visibility:"none","line-join":"round"},paint:{"line-width":.7,"line-dasharray":[2.9,4.3]}},{"line-color":()=>col("--mute")});
+  A({id:"br-uf",type:"line",source:"br-uf",layout:{"line-join":"round","line-cap":"round"},paint:{"line-width":["interpolate",["linear"],["zoom"],2,0.55,5,0.9,8,1.2],"line-opacity":0.55}},{"line-color":()=>col("--brEdge")});
   A({id:"br-l",type:"line",source:"br-l",layout:{"line-join":"round"},paint:{"line-width":1.1,"line-opacity":.9}},{"line-color":()=>col("--brEdge")});
   // bacias e Polígono do Pré-Sal
   A({id:"bas-f",type:"fill",source:"bas",paint:{"fill-color":["get","col"],"fill-opacity":["get","op"]}});
@@ -1000,13 +1001,16 @@ E.start=async function(){
         map.getSource("grat").setData(d3.geoGraticule().step([10,10])());
         {const bg=topojson.feature(wtopo,{type:"GeometryCollection",geometries:wtopo.objects.countries.geometries.filter(x=>String(x.id)==="076"||Number(x.id)===76)}).features;
          const br=fc(bg);map.getSource("br").setData(br);map.getSource("br-l").setData(fc(bg.map(f=>feat(lines(rings(f.geometry)),{}))));}
+        {const setUf=uf=>{if(uf&&map&&map.getSource("br-uf"))map.getSource("br-uf").setData(feat(lines(uf),{}));};
+         if(C.BR_STATES)setUf(C.BR_STATES);
+         else fetchJson("br_states.json").then(st=>{if(st&&st.objects&&st.objects.BRUF)setUf(topojson.mesh(st,st.objects.BRUF,(a,b)=>a!==b));}).catch(()=>{});}
         if(C.PRESAL_POLY){
           map.getSource("presal").setData(feat(C.PRESAL_POLY,{n:"Polígono do Pré-Sal"}));
           // rótulo no setor sul, abaixo dos campos de Bacalhau e Merluza, para não disputar espaço
           const c0=[-44.6,-26.3];
           if(c0&&isFinite(c0[0])&&isFinite(c0[1]))map.getSource("presallab").setData(feat(pt(c0),{n:"Polígono do Pré-Sal"}));
         }
-        CL=fc((C.COUNTRIES||[]).map(d=>feat({type:"Point",coordinates:d[1]},{n:d[0],s:d[2]||1})));map.getSource("clab").setData(CL);
+        CL=fc((C.COUNTRIES||[]).filter(d=>d[0]!=="Brasil").map(d=>feat({type:"Point",coordinates:d[1]},{n:d[0],s:d[2]||1})));map.getSource("clab").setData(CL);
         map.getSource("ctrlab").setData(feat({type:"Point",coordinates:[-52,-12]},{n:"Brasil"}));
         map.getSource("seal").setData(fc(SEAN.map(d=>feat({type:"Point",coordinates:[d[1],d[2]]},{n:d[0],t:d[3]}))));
         wire();map.on("render",shade);map.on("moveend",relayoutStudy);map.keyboard.disable();midDrag();

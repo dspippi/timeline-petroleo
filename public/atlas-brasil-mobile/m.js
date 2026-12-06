@@ -8,7 +8,7 @@ const QS=new URLSearchParams(location.search);
 const EMBEDDED=window.self!==window.top||QS.get("embed")==="1";
 if(EMBEDDED)document.body.classList.add("embedded");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*([^*]+?)\*/g,"<i>$1</i>");
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*([^*]+?)\*/g,"<i>$1</i>").replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const KO=20.08,KG=1000/365,YMIN=1858,YMAX=2026;
 const nf=v=>Math.round(v).toLocaleString("pt-BR");
@@ -57,6 +57,7 @@ const path=d3.geoPath(proj);
 const svg=d3.select("#map"),gz=svg.append("g");
 const gLand=gz.append("path").attr("fill","var(--land)").attr("stroke","none");
 const gBr=gz.append("path").attr("fill","var(--br)").attr("stroke","var(--brEdge)").attr("stroke-width",1.3).attr("vector-effect","non-scaling-stroke");
+const gStates=gz.append("path").attr("fill","none").attr("stroke","var(--brEdge)").attr("stroke-opacity",.48).attr("stroke-width",.75).attr("vector-effect","non-scaling-stroke");
 const gBord=gz.append("path").attr("fill","none").attr("stroke","var(--cbord)").attr("stroke-width",.7).attr("vector-effect","non-scaling-stroke");
 const gPresal=gz.append("path").attr("fill","var(--presalFill)").attr("stroke","var(--presal)").attr("stroke-width",1.3).attr("stroke-dasharray","4 3").attr("vector-effect","non-scaling-stroke").style("cursor","pointer").on("click",ev=>{ev.stopPropagation();showPresal();});
 const gSea=gz.append("g");
@@ -78,11 +79,15 @@ function presalGeom(){
  return PRESAL_POLY;
 }
 async function initGeo(){
- const r=await fetch(DR+"world_hi.json");
+ const [r,st]=await Promise.all([
+  fetch(DR+"world_hi.json"),
+  fetch(D+"br_states.json").then(x=>x.ok?x.json():null).catch(()=>null)
+ ]);
  if(!r.ok)throw new Error("world_hi.json HTTP "+r.status);
  const t=await r.json();
  const gs=t.objects.countries.geometries;
  G={t,land:topojson.merge(t,gs),br:topojson.merge(t,gs.filter(g=>String(g.id)==="076"||Number(g.id)===76)),
+  brStates:st&&st.objects&&st.objects.BRUF?topojson.mesh(st,st.objects.BRUF,(a,b)=>a!==b):null,
   mesh:topojson.mesh(t,t.objects.countries,(a,b)=>a!==b),countries:topojson.feature(t,t.objects.countries).features};
  gLand.datum(G.land);fit();}
 const BR_LBL=[-53,-12];
@@ -91,6 +96,7 @@ function draw(){
  if(!G||!W)return;
  gLand.attr("d",path);
  gBr.attr("d",path(G.br));
+ gStates.attr("d",G.brStates?path(G.brStates):null);
  gBord.attr("d",path(G.mesh));
  const ps=YEAR>=2006?presalGeom():null;
  gPresal.attr("d",ps?path(ps):null).style("display",ps?null:"none");

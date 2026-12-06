@@ -694,7 +694,7 @@ body.chart-fs #chartSec .fig{flex:1 1 auto!important;min-height:180px!important;
 <script>window.ML_BASE="../atlas-russia/vendor/";</script>
 <script src="../atlas-russia/vendor/d3.min.js"></script>
 <script src="../atlas-russia/vendor/topojson-client.min.js"></script>
-<script src="data.js?v=br11"></script>
+<script src="data.js?v=br8"></script>
 <script src="plataformas.js?v=br1"></script>
 <script src="portraits.js?v=br1"></script>
 <script src="petrobras_presidents.js?v=br2"></script>
@@ -770,9 +770,14 @@ function prepGeo(t,h){
  const br=topojson.merge(t,gs.filter(g=>String(g.id)==="076"||Number(g.id)===76));
  return {t,countries:c,br,hist:h};
 }
-let GEOK=false,GEOW=null;
-Promise.all([fetch("../atlas-russia/world_hi.json").then(r=>r.json())]).then(([t])=>{
- const G=prepGeo(t,null);GEOW=t;countries=G.countries;brShape=G.br;HIST=G.hist;TST=null;GEOK=true;if(typeof tStops==="function")tStops();
+let GEOK=false,GEOW=null,brStates=null;
+Promise.all([
+ fetch("../atlas-russia/world_hi.json").then(r=>r.json()),
+ fetch("br_states.json").then(r=>r.ok?r.json():null).catch(()=>null)
+]).then(([t,st])=>{
+ const G=prepGeo(t,null);GEOW=t;countries=G.countries;brShape=G.br;HIST=G.hist;TST=null;
+ brStates=st&&st.objects&&st.objects.BRUF?topojson.mesh(st,st.objects.BRUF,(a,b)=>a!==b):null;
+ GEOK=true;if(typeof tStops==="function")tStops();
  update();loadML();}).catch(()=>{$("#mapbox").insertAdjacentHTML("beforeend",'<p class="panel" style="left:12px;top:12px">Não foi possível carregar as fronteiras.</p>')});
 
 const FXRM=matchMedia("(prefers-reduced-motion: reduce)");
@@ -871,6 +876,10 @@ function drawSvgMap(){
   .attr("fill",d=>String(d.id)==="076"||Number(d.id)===76?C("--br"):C("--land"))
   .attr("stroke",d=>String(d.id)==="076"||Number(d.id)===76?C("--brEdge"):C("--cbord"))
   .attr("stroke-width",d=>String(d.id)==="076"||Number(d.id)===76?1.3:.7);
+ if(brStates){
+  g.append("path").datum(brStates).attr("d",P).attr("fill","none")
+   .attr("stroke",C("--brEdge")).attr("stroke-opacity",.48).attr("stroke-width",.75);
+ }
  if($("#lBas").checked&&typeof BASINS!=="undefined"){
   const op=(+$("#bOp").value||45)*.4/100;
   g.append("g").selectAll("path").data(BASINS.filter(b=>b.g&&basOn(b,Y))).join("path")
@@ -1199,7 +1208,7 @@ let READO=PERSIST_UI?store.get("atlasBrRead")==="1":false;
 function readList(i){const L=typeof READ!=="undefined"&&READ[i];if(!L||!L.length)return "";const it=s=>esc(s).replace(/\*(.+?)\*/g,"<i>$1</i>");
  return `<details class="pia"${READO?" open":""}><summary>📚 Para ir além</summary><ul>${L.map(r=>`<li>${it(r[0])}${r[1]?`<span class="small"> · ${esc(r[1])}</span>`:""}</li>`).join("")}</ul></details>`;}
 document.addEventListener("toggle",e=>{if(e.target.classList&&e.target.classList.contains("pia")){READO=e.target.open;store.set("atlasBrRead",READO?"1":"");}},true);
-const eHtml=t=>esc(t).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>");
+const eHtml=t=>esc(t).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/\*([^*]+?)\*/g,"<i>$1</i>");
 const ePlain=t=>t.replace(/\*\*/g,"");
 const isExt=k=>k==="g"||k==="m";
 let ERAFLT="all";
@@ -1279,7 +1288,7 @@ function closeInfo(){state.sel=null;state.prev=null;state.pin=null;state.eraGo=n
 const rgChip=k=>(typeof REG!=="undefined"&&REG[k])?`<button type="button" class="rgb" data-rg="${k}" title="Ver o regime"><i style="background:${REG[k].c}"></i>${esc(REG[k].n)}</button>`:"";
 function opsList(ops){const cur=opAt(ops,Math.min(YEAR,2026));return '<ol class="ops">'+ops.map(o=>`<li class="${o===cur?"now":""}">${o[0]??""}${o[1]?"–"+o[1]:"–hoje"}: ${esc(o[2])} ${rgChip(o[3])}</li>`).join("")+"</ol>";}
 function compChips(ops){const cs=compsIn(ops);return cs.length?`<b style="font-size:13px">Sobre as empresas</b><div class="chips">${cs.map(c=>`<button data-c="${c.k}">${esc(c.n)}</button>`).join("")}</div>`:"";}
-const paras=a=>(Array.isArray(a)?a:[a]).map(p=>`<p>${glossify(esc(p).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>"))}</p>`).join("");
+const paras=a=>(Array.isArray(a)?a:[a]).map(p=>`<p>${glossify(esc(p).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*([^*]+?)\*/g,"<i>$1</i>").replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>'))}</p>`).join("");
 {const pop=document.createElement("div");pop.id="glpop";pop.hidden=true;pop.setAttribute("role","tooltip");document.body.appendChild(pop);let cur=null;
  let shT=0;const show=el=>{const g=GLM.get(el.dataset.g);if(!g)return;cur=el;shT=performance.now();pop.innerHTML=`<b>${esc(g.t)}</b><br>${esc(g.d)}`;pop.hidden=false;const r=el.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;
   pop.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left))+"px";pop.style.top=(r.bottom+h+8>innerHeight?r.top-h-6:r.bottom+6)+"px";};
@@ -1751,8 +1760,8 @@ function trDeco(g,x,m,W,H,fs,st,inD){const c=st.ch||{},top=m.t,bot=H-m.b;
   try{const bb=tx.node().getBBox();g.insert("rect",()=>tx.node()).attr("x",bb.x-4).attr("y",bb.y-1.5).attr("width",bb.width+8).attr("height",bb.height+3).attr("rx",3).attr("fill",C("--bg")).attr("fill-opacity",.92).attr("stroke","#d98a00").attr("stroke-opacity",.55).attr("stroke-width",1).attr("pointer-events","none");}catch(_){}});
 }
 function trFoto(T,st){const F=window.FOTOS&&FOTOS[T.id+":"+st.t];if(!F)return"";
- const fit=F.fit||"cover",pos=F.pos||"50% 35%";
- return `<figure class="trf"><img src="${esc(F.f)}" alt="${esc(F.c)}" loading="lazy" data-zoom="1" data-cap="${esc(F.c+" · "+F.a+" ("+F.l+", Wikimedia Commons)")}" style="object-fit:${fit};object-position:${pos}" title="Clique para ampliar" onerror="var f=this.closest('figure');if(f)f.style.display='none';"><button type="button" class="trf-z" data-zoom="1" aria-label="Ampliar imagem">⤢</button><figcaption>${esc(F.c)} <span>· ${esc(F.a)}, <a href="${esc(F.u)}" target="_blank" rel="noopener">${esc(F.l)}</a>, via Wikimedia Commons</span></figcaption></figure>`;}
+ const fit=F.fit||"cover",pos=F.pos||"50% 35%",via=F.src===undefined?"Wikimedia Commons":F.src;
+ return `<figure class="trf"><img src="${esc(F.f)}" alt="${esc(F.c)}" loading="lazy" data-zoom="1" data-cap="${esc(F.c+" · "+F.a+" ("+F.l+(via?", "+via:"")+")")}" style="object-fit:${fit};object-position:${pos}" title="Clique para ampliar" onerror="var f=this.closest('figure');if(f)f.style.display='none';"><button type="button" class="trf-z" data-zoom="1" aria-label="Ampliar imagem">⤢</button><figcaption>${esc(F.c)} <span>· ${esc(F.a)}, <a href="${esc(F.u)}" target="_blank" rel="noopener">${esc(F.l)}</a>${via?", via "+esc(via):""}</span></figcaption></figure>`;}
 {const iz=document.createElement("div");iz.id="imgZoom";iz.hidden=true;iz.setAttribute("role","dialog");
  iz.innerHTML='<div class="iz-box"><button type="button" class="iz-x" aria-label="Fechar">×</button><img src="" alt=""><div class="iz-cap"></div></div>';
  document.body.appendChild(iz);
@@ -1802,11 +1811,11 @@ document.querySelectorAll("#mapPanel input,#mapPanel select").forEach(i=>i.addEv
  if(o){UIK.forEach(k=>{const e=$("#"+k);if(e&&typeof o[k]==="boolean")e.checked=o[k];});UIS.forEach(k=>{const el=$("#"+k);if(el&&o[k]&&(!el.options||[...el.options].some(x=>x.value===o[k])))el.value=o[k];});$("#bOpV").textContent=$("#bOp").value+"%";VIEW=o.v||"";}
  syncProd();markView();update();}
 
-window.__mlCtx={get PLATS(){return typeof PLATS!=="undefined"?PLATS:[]},get ESC(){return typeof ESC!=="undefined"?ESC:[]},get FIELDS(){return typeof FIELDS!=="undefined"?FIELDS:[]},get PIPES(){return typeof PIPES!=="undefined"?PIPES:[]},get LNG(){return typeof LNG!=="undefined"?LNG:[]},get BASINS(){return typeof BASINS!=="undefined"?BASINS:[]},get HUBS(){return typeof HUBS!=="undefined"?HUBS:[]},get SEA(){return typeof SEA!=="undefined"?SEA:[]},get PRESAL_POLY(){return presalGeom()},fprodAt,select,setYear,YE,get LX(){return LX},get CITIES(){return typeof CITIES!=="undefined"?CITIES:[]},get GRPC(){return GRPC},get REG(){return typeof REG!=="undefined"?REG:{}},get brShape(){return brShape},get ruShape(){return brShape},FZ:()=>FZ,tip,untip,closeInfo,producing,fieldVisible,fieldActive,pipeStatus,flowAt,flowWidth,flowText,activeBy,hlOn,opAt,basOn,pL,fprodTxt,fBoe,get COUNTRIES(){return typeof COUNTRIES!=="undefined"?COUNTRIES:[]},get KEEPIN(){return KEEPIN},decH,getYear:()=>YEAR,getSel:()=>state.sel,getPin:()=>state.pin,
+window.__mlCtx={get PLATS(){return typeof PLATS!=="undefined"?PLATS:[]},get ESC(){return typeof ESC!=="undefined"?ESC:[]},get FIELDS(){return typeof FIELDS!=="undefined"?FIELDS:[]},get PIPES(){return typeof PIPES!=="undefined"?PIPES:[]},get LNG(){return typeof LNG!=="undefined"?LNG:[]},get BASINS(){return typeof BASINS!=="undefined"?BASINS:[]},get HUBS(){return typeof HUBS!=="undefined"?HUBS:[]},get SEA(){return typeof SEA!=="undefined"?SEA:[]},get PRESAL_POLY(){return presalGeom()},fprodAt,select,setYear,YE,get LX(){return LX},get CITIES(){return typeof CITIES!=="undefined"?CITIES:[]},get GRPC(){return GRPC},get REG(){return typeof REG!=="undefined"?REG:{}},get brShape(){return brShape},get ruShape(){return brShape},get BR_STATES(){return brStates},FZ:()=>FZ,tip,untip,closeInfo,producing,fieldVisible,fieldActive,pipeStatus,flowAt,flowWidth,flowText,activeBy,hlOn,opAt,basOn,pL,fprodTxt,fBoe,get COUNTRIES(){return typeof COUNTRIES!=="undefined"?COUNTRIES:[]},get KEEPIN(){return KEEPIN},decH,getYear:()=>YEAR,getSel:()=>state.sel,getPin:()=>state.pin,
  get EXP(){return typeof EXP!=="undefined"?EXP:[]},get REL(){return typeof REL!=="undefined"?REL:[]},tradeAt,tNorm,BCMD,expVisible,bprod,fmtN,trNm,
  get relMap(){return RELNOW},get BASEK(){return BASEK||""},get TRL(){return TRL},relUpdate,
  get FXRM(){return FXRM.matches},infoOpen:()=>!$("#info").hidden,borderMode,histKey,baseKey,get LR(){return LR},get LBLY(){return LBLY},get WT(){return GEOW},get HIST(){return HIST}};
-function loadML(){if(window.mlEngine&&mlEngine.start)return mlEngine.start();const sc=document.createElement("script");sc.src="ml.js?v=br8";sc.onload=()=>mlEngine.start();document.head.appendChild(sc);}
+function loadML(){if(window.mlEngine&&mlEngine.start)return mlEngine.start();const sc=document.createElement("script");sc.src="ml.js?v=br9";sc.onload=()=>mlEngine.start();document.head.appendChild(sc);}
 $("#bd").addEventListener("change",update);
 document.querySelectorAll("[data-pop]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();const el=$("#"+b.dataset.pop);const open=el.hidden;
  document.querySelectorAll(".pop").forEach(x=>x.hidden=true);document.querySelectorAll("[data-pop]").forEach(x=>x.setAttribute("aria-expanded","false"));
@@ -2092,7 +2101,7 @@ function chartDraw(){lastHoverY=null;if(hovChartRaf){cancelAnimationFrame(hovCha
  const m={t:unitH,r:(!WM&&(showGasPx||showBrent))?Math.max(30,Math.round(5.2*cw)+10):10,b:tinyH?Math.round(12+8*Ef):Math.round((compactWs3?13:16)+(compactWs3?10:13)*Ef),l:Math.max(30,6+gW+(gW&&oW?8:2)+oW+2)};const oX=m.l-6-gW-(gW?8:0);
  if(H<44||W-m.l-m.r<24)return;
  if(m.t+m.b>H-18)m.t=Math.max(Math.round(fs+4),H-m.b-18);
- const ph=Math.max(18,H-m.t-m.b);
+ const ph=Math.max(18,H-m.t-m.b),canLab=W>=260&&ph>=72,lfs=small?Math.max(8.5,fs*0.88):fs*0.92;
  const x=d3.scaleLinear([FROM,TO],[m.l,W-m.r]);
  const nstep=v=>{if(!(v>0))return 1;const p=10**Math.floor(Math.log10(v)),r=v/p;return p*(r<=1?1:r<=2?2:r<=2.5?2.5:r<=3?3:r<=5?5:10);};
  const sO=nstep(((WM==="o"?wMax:oMax)||4000)*1.06/5),sG=nstep(((WM==="g"?wMax:gMax)||200)*1.06/5);
@@ -2145,7 +2154,7 @@ function chartDraw(){lastHoverY=null;if(hovChartRaf){cancelAnimationFrame(hovCha
   gD.append("g").selectAll("path").data(st).join("path").attr("class","barea").attr("d",ar2).attr("fill",d=>bColor(d.key)).attr("fill-opacity",.85).attr("stroke","#fff").attr("stroke-width",.5).style("cursor","pointer")
    .on("click",(e,d)=>{e.stopPropagation();const b=BASINS.find(z=>z.n===d.key);if(b){if(!$("#lBas").checked){$("#lBas").checked=true;}select({k:"b",d:b});}}).append("title").text(d=>d.key);
   legHtml=ord.filter(b=>st.find(s1=>s1.key===b.n).some(v=>v[1]-v[0]>0.2)).map(b=>`<button type="button" class="cl-i" data-clb="${esc(b.n)}" title="Abrir ficha da bacia"><i class="cl-sw" style="background:${bColor(b.n)}"></i>${esc(b.n.replace(/ \(.*\)$/,""))}</button>`).join("");
-  if(!small){const yl=TO;st.forEach(s1=>{const v=s1[s1.length-1];if(sc(v[0])-sc(v[1])>fs+2)g.append("text").attr("x",x(yl)-4).attr("y",(sc(v[0])+sc(v[1]))/2+fs*0.35).attr("text-anchor","end").attr("font-size",fs*0.92).attr("font-weight",700).attr("fill","#fff").attr("paint-order","stroke").attr("stroke","#0006").attr("stroke-width",2).text(s1.key.replace(/ \(.*\)$/,""));});}}
+  if(canLab){const yl=TO,minH=small?lfs+4:fs+2,used=[];st.map(s1=>{const v=s1[s1.length-1],h=sc(v[0])-sc(v[1]),ym=(sc(v[0])+sc(v[1]))/2;return{nm:s1.key.replace(/ \(.*\)$/,""),h,ym};}).filter(d=>d.h>minH).sort((a,b)=>b.h-a.h).slice(0,small?4:12).forEach(d=>{if(used.some(u=>Math.abs(u-d.ym)<lfs+2))return;used.push(d.ym);g.append("text").attr("x",x(yl)-4).attr("y",d.ym+lfs*0.35).attr("text-anchor","end").attr("font-size",lfs).attr("font-weight",700).attr("fill","#fff").attr("paint-order","stroke").attr("stroke","#0006").attr("stroke-width",2).attr("pointer-events","none").text(d.nm);});}}
  if(EM){const sc=EM==="o"?yO:yG,ks=new Set();rng.forEach(y=>eprod(y,EM).M.forEach((v,k)=>{if(v>0.1)ks.add(k);}));
   const first=k=>rng.find(y=>(eprod(y,EM).M.get(k)||0)>0.1)??9999;const ord=[...ks].filter(k=>k!=="outras").sort((a,b)=>first(a)-first(b));if(ks.has("outras"))ord.push("outras");
   const st=d3.stack().keys(ord).value((y,k)=>eprod(y,EM).M.get(k)||0)(rng);const nm=k=>k==="outras"?"Outras":(COMP.find(c=>c.k===k)||{n:k}).n;
@@ -2155,7 +2164,7 @@ function chartDraw(){lastHoverY=null;if(hovChartRaf){cancelAnimationFrame(hovCha
    .on("mouseleave",()=>{cancelAnimationFrame(hT);hT=requestAnimationFrame(()=>{state.hl=null;update();});})
    .on("click",(e,d)=>{e.stopPropagation();const c=COMP.find(z=>z.k===d.key);if(c){state.prev=null;select({k:"c",d:c});}}).append("title").text(d=>nm(d.key));
   legHtml=ord.slice(0,12).map(k=>{const lb=k==="outras"?"Outras":nm(k).replace(/ \(.*\)$/,"").replace(/ \/ .*/,"");return k==="outras"?`<span class="cl-i"><i class="cl-sw" style="background:${CCOL[k]||"#999"}"></i>${esc(lb)}</span>`:`<button type="button" class="cl-i" data-clc="${esc(k)}" title="Abrir ficha da empresa"><i class="cl-sw" style="background:${CCOL[k]||"#999"}"></i>${esc(lb)}</button>`;}).join("");
-  if(!small){st.forEach(s1=>{let bi=-1,bh=0;s1.forEach((v,i)=>{const h=sc(v[0])-sc(v[1]);if(h>bh){bh=h;bi=i;}});if(bh>fs+3&&bi>=0){const v=s1[bi],xx=Math.min(Math.max(x(v.data),m.l+40),W-m.r-40);g.append("text").attr("x",xx).attr("y",(sc(v[0])+sc(v[1]))/2+fs*0.35).attr("text-anchor","middle").attr("font-size",fs*0.92).attr("font-weight",700).attr("fill","#fff").attr("paint-order","stroke").attr("stroke","#0006").attr("stroke-width",2).attr("pointer-events","none").text(s1.key==="outras"?"outras":nm(s1.key).replace(/ \(.*\)$/,"").replace(/ \/ .*/,""));}});}}
+  if(canLab){const minH=small?lfs+5:fs+3,used=[];st.map(s1=>{let bi=-1,bh=0;s1.forEach((v,i)=>{const h=sc(v[0])-sc(v[1]);if(h>bh){bh=h;bi=i;}});if(bi<0||bh<=minH)return null;const v=s1[bi],xx=Math.min(Math.max(x(v.data),m.l+34),W-m.r-34),ym=(sc(v[0])+sc(v[1]))/2;return{nm:s1.key==="outras"?"outras":nm(s1.key).replace(/ \(.*\)$/,"").replace(/ \/ .*/,""),bh,xx,ym};}).filter(Boolean).sort((a,b)=>b.bh-a.bh).slice(0,small?4:12).forEach(d=>{if(used.some(u=>Math.abs(u.ym-d.ym)<lfs+3&&Math.abs(u.xx-d.xx)<70))return;used.push(d);g.append("text").attr("x",d.xx).attr("y",d.ym+lfs*0.35).attr("text-anchor","middle").attr("font-size",lfs).attr("font-weight",700).attr("fill","#fff").attr("paint-order","stroke").attr("stroke","#0006").attr("stroke-width",2).attr("pointer-events","none").text(d.nm);});}}
  if(TR){const sc=TM==="o"?yO:yG,R=TR.rows,kE=[...TR.topE,"Outros"],kI=[...TR.topI,"Outros "],TC=TR.TC;
   const vE=(r,c)=>c==="Outros"?Math.max(0,r.eTot-d3.sum(TR.topE,z=>r.E.get(z)||0)):(r.E.get(c)||0),vI=(r,c)=>c==="Outros "?Math.max(0,r.iTot-d3.sum(TR.topI,z=>r.I.get(z)||0)):(r.I.get(c)||0);
   const col=c=>TC.get(c)||"#a3a7ab",sE=d3.stack().keys(kE).value(vE)(R),sI=d3.stack().keys(kI).value(vI)(R);
@@ -2166,8 +2175,9 @@ function chartDraw(){lastHoverY=null;if(hovChartRaf){cancelAnimationFrame(hovCha
   g.append("line").attr("x1",m.l).attr("x2",W-m.r).attr("y1",sc(0)).attr("y2",sc(0)).attr("stroke",C("--ink")).attr("stroke-width",1.2);
   g.append("text").attr("x",m.l+4).attr("y",sc(0)-5).attr("font-size",fs*0.92).attr("font-weight",700).attr("fill",C("--mute")).attr("paint-order","stroke").attr("stroke",C("--bg")).attr("stroke-width",3).text("▲ exporta para");
   if(nI>0){const room=(H-m.b)-sc(0)>fs+8;g.append("text").attr("x",room?m.l+4:W-m.r-4).attr("y",room?sc(0)+fs+2:sc(0)-5).attr("text-anchor",room?"start":"end").attr("font-size",fs*0.92).attr("font-weight",700).attr("fill",C("--mute")).attr("paint-order","stroke").attr("stroke",C("--bg")).attr("stroke-width",3).text("▼ importa de");}
-  legHtml=TR.topE.slice(0,10).map(c=>`<span class="cl-i"><i class="cl-sw" style="background:${col(c)}"></i>${esc(c.replace(/ \(.*\)$/,""))}</span>`).join("")+`<span class="cl-i"><i class="cl-sw" style="background:#a3a7ab"></i>Outros</span>`;
-  if(!small){const lab=(S,neg)=>S.forEach(s1=>{const v=s1[s1.length-1],a=sc(neg?-v[0]:v[0]),b=sc(neg?-v[1]:v[1]);if(Math.abs(a-b)>fs+2)g.append("text").attr("x",x(TO)-4).attr("y",(a+b)/2+fs*0.35).attr("text-anchor","end").attr("font-size",fs*0.92).attr("font-weight",700).attr("fill","#fff").attr("paint-order","stroke").attr("stroke","#0007").attr("stroke-width",2).attr("pointer-events","none").text(s1.key.trim().replace(/ \(.*\)$/,""));});lab(sE,false);lab(sI,true);}}
+  const legC=[...new Set([...TR.topE,...TR.topI])].slice(0,10);
+  legHtml=legC.map(c=>`<span class="cl-i"><i class="cl-sw" style="background:${col(c)}"></i>${esc(c.replace(/ \(.*\)$/,""))}</span>`).join("")+`<span class="cl-i"><i class="cl-sw" style="background:#a3a7ab"></i>Outros</span>`;
+  if(canLab){const minH=small?lfs+4:fs+2,lab=(S,neg)=>{const used=[];S.map(s1=>{const v=s1[s1.length-1],a=sc(neg?-v[0]:v[0]),b=sc(neg?-v[1]:v[1]),h=Math.abs(a-b),ym=(a+b)/2;return{nm:s1.key.trim().replace(/ \(.*\)$/,""),h,ym};}).filter(d=>d.h>minH).sort((a,b)=>b.h-a.h).slice(0,small?3:10).forEach(d=>{if(used.some(u=>Math.abs(u-d.ym)<lfs+2))return;used.push(d.ym);g.append("text").attr("x",x(TO)-4).attr("y",d.ym+lfs*0.35).attr("text-anchor","end").attr("font-size",lfs).attr("font-weight",700).attr("fill","#fff").attr("paint-order","stroke").attr("stroke","#0007").attr("stroke-width",2).attr("pointer-events","none").text(d.nm);});};lab(sE,false);lab(sI,true);}}
  if(FU){const cas=(d,col,w,da)=>{if(!d)return;gD.append("path").attr("d",d).attr("fill","none").attr("stroke",C("--bg")).attr("stroke-width",w+3.5).attr("stroke-opacity",.85).attr("stroke-linejoin","round").attr("pointer-events","none");gD.append("path").attr("d",d).attr("fill","none").attr("stroke",col).attr("stroke-width",w).attr("stroke-dasharray",da||null).attr("stroke-linecap","round").attr("pointer-events","none");};
   if(WM||(PG&&trNoPx())){}else if(PG){if($("#cEu").checked)cas(line(gpD.eu,y$),C("--gEu"),2.4);if($("#cJkm").checked)cas(line(gpD.jkm,y$),C("--gJkm"),2.2,"6 3");}
   else{if(showBrent)cas(line(prD,y$),C("--chBrent"),ChartStyle.overWidth(2.4));if(showFx)cas(line(fxD,yFx),C("--fx"),ChartStyle.overWidth(2.2),"2 3");}}
@@ -2177,16 +2187,16 @@ function chartDraw(){lastHoverY=null;if(hovChartRaf){cancelAnimationFrame(hovCha
  if(!FU&&$("#cOil").checked)ChartStyle.area(gD,rng,y=>interp(oilD,y)!=null,x,yO(0),y=>yO(interp(oilD,y).v*KO),C("--chOil"));
  if(!FU&&$("#cGas").checked)ChartStyle.production(gD,line(gasD,yG,KG),"gas",C);
  if(!FU&&$("#cOil").checked)ChartStyle.production(gD,line(oilD,yO,KO),"oil",C);
- if(!small&&!FU){
+ if(canLab&&!FU){
   const elab=[],lastY=(T)=>T&&([...rng].reverse().find(y=>interp(T,y)!=null));
   if($("#cGas").checked){const ly=lastY(gasD);if(ly!=null)elab.push(["Gás",C("--chGasTx"),yG(interp(gasD,ly).v*KG)-5,x(ly)-4]);}
-  if($("#cOil").checked){const ly=lastY(oilD);if(ly!=null)elab.push(["Petróleo",C("--chOil"),yO(interp(oilD,ly).v*KO)+fs,x(ly)-4]);}
+  if($("#cOil").checked){const ly=lastY(oilD);if(ly!=null)elab.push(["Petróleo",C("--chOil"),yO(interp(oilD,ly).v*KO)+lfs,x(ly)-4]);}
   if(showBrent){const ly=lastY(prD);if(ly!=null)elab.push(["Brent",C("--chBrent"),y$(interp(prD,ly).v)-5,x(ly)-4]);}
-  if(showFx){const ly=lastY(fxD);if(ly!=null)elab.push(["Câmbio",C("--fx"),yFx(interp(fxD,ly).v)+fs,x(ly)-4]);}
+  if(showFx){const ly=lastY(fxD);if(ly!=null)elab.push(["Câmbio",C("--fx"),yFx(interp(fxD,ly).v)+lfs,x(ly)-4]);}
   elab.sort((a,b)=>a[2]-b[2]);
-  for(let i=1;i<elab.length;i++)if(elab[i][2]-elab[i-1][2]<fs+2)elab[i][2]=elab[i-1][2]+fs+2;
-  for(let i=elab.length-1;i>=0;i--){const mxY=i===elab.length-1?H-m.b-3:elab[i+1][2]-(fs+2);if(elab[i][2]>mxY)elab[i][2]=mxY;if(elab[i][2]<m.t+fs)elab[i][2]=m.t+fs;}
-  elab.forEach(([tx,cl,yy,xx])=>ChartStyle.endLabel(g.append("text"),tx).attr("x",xx).attr("y",yy).attr("text-anchor","end").attr("font-size",fs).attr("fill",cl).attr("paint-order","stroke").attr("stroke",C("--bg")).attr("stroke-width",3).attr("pointer-events","none").text(tx));}
+  for(let i=1;i<elab.length;i++)if(elab[i][2]-elab[i-1][2]<lfs+2)elab[i][2]=elab[i-1][2]+lfs+2;
+  for(let i=elab.length-1;i>=0;i--){const mxY=i===elab.length-1?H-m.b-3:elab[i+1][2]-(lfs+2);if(elab[i][2]>mxY)elab[i][2]=mxY;if(elab[i][2]<m.t+lfs)elab[i][2]=m.t+lfs;}
+  if(elab.length*(lfs+2)<=ph)elab.forEach(([tx,cl,yy,xx])=>ChartStyle.endLabel(g.append("text"),tx).attr("x",xx).attr("y",yy).attr("text-anchor","end").attr("font-size",lfs).attr("fill",cl).attr("paint-order","stroke").attr("stroke",C("--bg")).attr("stroke-width",3).attr("pointer-events","none").text(tx));}
  if(WM){
   legHtml=(WB?[...WBL,["Brasil",CountryColors.get("Brasil")]]:WHL).map(([n,col])=>`<span class="cl-i"><i class="cl-sw" style="background:${col}"></i>${n==="Brasil"?"<b>Brasil</b>":esc(n)}</span>`).join("")
    +(WB?"":`<span class="cl-i"><i class="cl-sw" style="width:14px;height:0;border-radius:0;border-top:2px dashed ${CountryColors.get("Rússia","#d32f2f")}"></i>URSS (até 1991)</span>`);
@@ -2200,15 +2210,15 @@ function chartDraw(){lastHoverY=null;if(hovChartRaf){cancelAnimationFrame(hovCha
      gD.append("path").attr("d",L2(y=>bsh(n,WM,y),y=>y>=2017)).attr("fill","none").attr("stroke",col).attr("stroke-width",3).append("title").text(n);}
     else gD.append("path").attr("d",L2(y=>bsh(n,WM,y),y=>n!=="OPEP"||y>=1960)).attr("fill","none").attr("stroke",col).attr("stroke-width",3).append("title").text(n);});
    gD.append("path").attr("d",L2(y=>wBr(WM,y).b,()=>true)).attr("fill","none").attr("stroke",CountryColors.get("Brasil")).attr("stroke-width",3.2).append("title").text("Brasil");
-   if(!small){const ye=Math.min(Math.floor(TO),2024),lab=[];[...WBL,["Brasil",CountryColors.get("Brasil")]].forEach(([n,col])=>{const v=n==="Brasil"?wBr(WM,ye).b:bsh(n,WM,ye);if(v!=null)lab.push([n,col,sc(v)]);});
-    lab.sort((a,b)=>a[2]-b[2]);for(let i=1;i<lab.length;i++)if(lab[i][2]-lab[i-1][2]<fs+1)lab[i][2]=lab[i-1][2]+fs+1;
-    lab.forEach(([c,col,yy])=>g.append("text").attr("x",x(ye)-4).attr("y",yy-5).attr("text-anchor","end").attr("font-size",fs).attr("font-weight",700).attr("fill",col).attr("paint-order","stroke").attr("stroke",C("--bg")).attr("stroke-width",3).text(c));}}
+   if(canLab){const ye=Math.min(Math.floor(TO),2024),lab=[];[...WBL,["Brasil",CountryColors.get("Brasil")]].forEach(([n,col])=>{const v=n==="Brasil"?wBr(WM,ye).b:bsh(n,WM,ye);if(v!=null)lab.push([n,col,sc(v)]);});
+    lab.sort((a,b)=>a[2]-b[2]);for(let i=1;i<lab.length;i++)if(lab[i][2]-lab[i-1][2]<lfs+1)lab[i][2]=lab[i-1][2]+lfs+1;
+    if(lab.length*(lfs+1)<=ph)lab.forEach(([c,col,yy])=>g.append("text").attr("x",x(ye)-4).attr("y",yy-5).attr("text-anchor","end").attr("font-size",lfs).attr("font-weight",700).attr("fill",col).attr("paint-order","stroke").attr("stroke",C("--bg")).attr("stroke-width",3).attr("pointer-events","none").text(c));}}
   else{const ln=c=>d3.line().defined(y=>wv(c,WM,y)!=null).x(y=>x(y)).y(y=>sc(wv(c,WM,y))).curve(d3.curveMonotoneX)(rng);
    gD.append("path").attr("d",d3.line().defined(y=>wv("URSS",WM,y)!=null&&y<=1991).x(y=>x(y)).y(y=>sc(wv("URSS",WM,y))).curve(d3.curveMonotoneX)(rng)).attr("fill","none").attr("stroke",CountryColors.get("Rússia","#d32f2f")).attr("stroke-width",2.4).attr("stroke-dasharray","6 3").append("title").text("URSS");
    WHL.forEach(([c,col])=>gD.append("path").attr("d",ln(c)).attr("fill","none").attr("stroke",col).attr("stroke-width",c==="Brasil"?3.2:2.4).append("title").text(c));
-   if(!small){const ye=Math.min(Math.floor(TO),2024);const lab=[];WHL.forEach(([c,col])=>{const v=wv(c,WM,ye);if(v!=null)lab.push([c,col,sc(v)]);});
-    lab.sort((a,b)=>a[2]-b[2]);for(let i=1;i<lab.length;i++)if(lab[i][2]-lab[i-1][2]<fs+1)lab[i][2]=lab[i-1][2]+fs+1;
-    lab.forEach(([c,col,yy])=>g.append("text").attr("x",x(ye)-4).attr("y",yy-5).attr("text-anchor","end").attr("font-size",fs).attr("font-weight",700).attr("fill",col).attr("paint-order","stroke").attr("stroke",C("--bg")).attr("stroke-width",3).text(c));}
+   if(canLab){const ye=Math.min(Math.floor(TO),2024);const lab=[];WHL.forEach(([c,col])=>{const v=wv(c,WM,ye);if(v!=null)lab.push([c,col,sc(v)]);});
+    lab.sort((a,b)=>a[2]-b[2]);for(let i=1;i<lab.length;i++)if(lab[i][2]-lab[i-1][2]<lfs+1)lab[i][2]=lab[i-1][2]+lfs+1;
+    if(lab.length*(lfs+1)<=ph)lab.forEach(([c,col,yy])=>g.append("text").attr("x",x(ye)-4).attr("y",yy-5).attr("text-anchor","end").attr("font-size",lfs).attr("font-weight",700).attr("fill",col).attr("paint-order","stroke").attr("stroke",C("--bg")).attr("stroke-width",3).attr("pointer-events","none").text(c));}
    if(FROM<=1991.9&&TO>=1991.9){
     const ux=x(1991.9),rt=ux>W-m.r-(small?96:140);
     const gu=g.append("g").attr("class","ussr-mk").attr("pointer-events","none");
@@ -2298,9 +2308,9 @@ function ctip(yv,e){const fig=$("#fig");let t=_ctipEl||document.querySelector("b
  else if(s.BM){const R=BASINS.filter(b=>BPROD[b.n]).map(b=>[b,bprod(b,yv)[s.BM]]).filter(r=>r[1]>0.05).sort((a,b)=>b[1]-a[1]);const tot=d3.sum(R,r=>r[1]),u=s.BM==="o"?" kbpd":" Mm³/d";
   (compact?R.slice(0,4):R).forEach(([b,v])=>row(bColor(b.n),b.n.replace(/ \(.*\)$/,""),"≈ "+fmtN(v)+u));row("transparent","<b>Total</b>","≈ "+fmtN(tot)+u);pr();}
  else if(s.TM){const r=s.TR.rows.find(z=>z.y===yv),u=s.TM==="o"?" kbpd":" Mm³/d",f=v=>"≈ "+fmtN(v)+u,cz=c=>s.TR.TC.get(c)||"#a3a7ab";
-  if(r){const E=[...r.E].sort((a,b)=>b[1]-a[1]),I=[...r.I].sort((a,b)=>b[1]-a[1]),eT=E.slice(0,compact?3:8),iT=I.slice(0,compact?0:3);
+  if(r){const E=[...r.E].sort((a,b)=>b[1]-a[1]),I=[...r.I].sort((a,b)=>b[1]-a[1]),eT=E.slice(0,compact?3:8),iT=I.slice(0,compact?(E.length?2:4):4);
    if(E.length){rows.push(`<div class="cs">▲ Exporta${compact?"":" para"} · ${compact?f(r.eTot):"total "+f(r.eTot)}</div>`);eT.forEach(([c,v])=>row(cz(c),esc(c),f(v)));const ro=r.eTot-d3.sum(eT,d=>d[1]);if(!compact&&ro>0.5)row("#a3a7ab","outros",f(ro));}
-   if(I.length){rows.push(`<div class="cs">▼ Importa${compact?"":" de"} · ${compact?f(r.iTot):"total "+f(r.iTot)}</div>`);iT.forEach(([c,v])=>row(cz(c),esc(c),f(v)));const ri=r.iTot-d3.sum(iT,d=>d[1]);if(!compact&&ri>0.5)row("#a3a7ab","outros",f(ri));}
+   if(I.length){rows.push(`<div class="cs">▼ Importa${compact?"":" de"} · ${compact?f(r.iTot):"total "+f(r.iTot)}</div>`);iT.forEach(([c,v])=>row(cz(c),esc(c),f(v)));const ri=r.iTot-d3.sum(iT,d=>d[1]);if((!compact||!E.length)&&ri>0.5)row("#a3a7ab","outros",f(ri));}
    if(!E.length&&!I.length)rows.push('<div class="cs">Sem comércio registrado</div>');}
   pr();}
  else{
@@ -2325,7 +2335,7 @@ function readout(yv){const el=$("#readout");if(yv==null||yv<CH_MIN||yv>2025){el.
   parts.push(R.length?`Total <b>≈ ${nf(E.tot)} ${u}</b> · `+R.slice(0,4).map(([k,v])=>`<span style="color:${CCOL[k]||"#999"}">●</span> ${esc(k==="outras"?"Outras":(COMP.find(c=>c.k===k)||{n:k}).n.replace(/ \(.*\)$/,"").replace(/ \/ .*/,""))} ${nf(v)}`).join(" · "):'<span class="small">Sem produção registrada neste ano</span>');}
  else if(CMODE==="t"){const t=yv>=1950?tradeAt(yv):null,cv=CF==="g"?BCMD:1;
   if(t){const E=(t[CF+"e"]||[]),I=(t[CF+"i"]||[]),se=d3.sum(E,r=>r[1])*cv,tt=se>0?ttot(CF,yv):null,eTot=tt!=null?Math.max(se,tt*cv):se,si=d3.sum(I,r=>r[1])*cv,TC=s&&s.TR?s.TR.TC:null;
-   parts.push(eTot||si?(eTot?`Exporta <b>≈ ${nf(eTot)} ${u}</b>`+(E.length?" · "+E.slice(0,4).map(([c,v])=>`${TC&&TC.get(c)?`<span style="color:${TC.get(c)}">●</span> `:""}${esc(c.replace(/ \(.*\)$/,""))} ${nf(v*cv)}`).join(" · "):""):"")+(eTot&&si?" · ":"")+(si?`Importa <b>≈ ${nf(si)} ${u}</b>`:""):'<span class="small">Sem comércio registrado neste ano</span>');}
+   parts.push(eTot||si?(eTot?`Exporta <b>≈ ${nf(eTot)} ${u}</b>`+(E.length?" · "+E.slice(0,4).map(([c,v])=>`${TC&&TC.get(c)?`<span style="color:${TC.get(c)}">●</span> `:""}${esc(c.replace(/ \(.*\)$/,""))} ${nf(v*cv)}`).join(" · "):""):"")+(eTot&&si?" · ":"")+(si?`Importa <b>≈ ${nf(si)} ${u}</b>`+(!eTot&&I.length?" · "+I.slice(0,4).map(([c,v])=>`${TC&&TC.get(c)?`<span style="color:${TC.get(c)}">●</span> `:""}${esc(c.replace(/ \(.*\)$/,""))} ${nf(v*cv)}`).join(" · "):""):""):'<span class="small">Sem comércio registrado neste ano</span>');}
   else parts.push('<span class="small">Sem dados de comércio neste ano</span>');}
  else if(CMODE==="w"&&WPD){const k=CF,z=wBr(k,yv),pc=v=>v.toFixed(1).replace(".",",")+"%";if(z.w){const F=k==="g"?"gás":"petróleo";
   if(z.b!=null)parts.push(`<span style="color:${CountryColors.get("Brasil")}"><b>Brasil: ${pc(z.b)}</b> do ${F} mundial</span>`);
