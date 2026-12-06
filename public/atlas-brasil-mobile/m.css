@@ -56,6 +56,7 @@ footer{flex:none;background:var(--pn);border-top:1px solid var(--line);padding:6
 #ticks i{position:absolute;top:30px;transform:translateX(-50%);font-style:normal;font-size:9.5px;color:var(--mute)}
 #sheet{position:fixed;left:0;right:0;bottom:0;max-height:62dvh;overflow:auto;background:var(--pn);border-top:3px solid var(--verde);border-radius:16px 16px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom));z-index:10;box-shadow:0 -8px 30px #0003}
 #sheet[hidden]{display:none}
+#sheet.step{max-height:50dvh}
 #sx{position:absolute;right:8px;top:4px;font-size:28px;width:40px;height:40px;color:var(--mute)}
 #sbody h3{margin:0 40px 2px 0;font-size:17px}
 #sbody .sub{color:var(--mute);font-size:12.5px;margin-bottom:8px}
@@ -94,7 +95,8 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
  #chartv #skBox{flex:1 1 100%;height:calc(100% - 56px)}
  #chartv #skSvg{flex:1;height:100%}
  #readout{position:absolute;left:8px;right:8px;bottom:0;padding:2px 4px;min-height:0;font-size:12px;background:var(--card)}
- #sheet{max-height:86dvh;left:auto;width:min(60vw,520px);right:0;border-radius:16px 0 0 0}
+ #sheet,#sheet.step{max-height:86dvh;left:auto;width:min(60vw,520px);right:0;border-radius:16px 0 0 0}
+ #sheet.step{width:min(50vw,440px)}
 }
 
 .homeb{width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--pn);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:16px;flex:none}

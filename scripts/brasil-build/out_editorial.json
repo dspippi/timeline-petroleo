@@ -7,9 +7,9 @@
       [
         "p.P.B|1858–1864: **Primeiras concessões na Bahia**. O Decreto nº 2.266 (1858) autoriza José de Barros Pimentel a extrair betume no rio Maraú, e Thomas Denny Sargent obtém concessão em Camamu e Ilhéus (1864) para fabricar querosene.|@1858;-39.02,-13.94,6",
         "o.O.B|1892–1897: **Primeira perfuração profunda em Bofete (SP)**. Eugênio Ferreira de Camargo importa sonda a vapor dos EUA e atinge ≈ 488 m na Bacia do Paraná, encontrando apenas água sulfurosa e vestígios de óleo.|@1897;-48.26,-23.10,6",
-        "p.P.B|1907–1934: **Subsolo passa ao domínio da União**. O Serviço Geológico (1907) inicia o mapeamento sedimentar e o Código de Minas (1934) separa a propriedade do solo da do subsolo.|@1934;-44.5,-16.5,4",
+        "p.P.B|1907–1934: **Subsolo separado do solo**. O Serviço Geológico (1907) inicia o mapeamento sedimentar e, em 1934, a Constituição e o Código de Minas separam a propriedade do solo da do subsolo, cuja lavra passa a depender de autorização federal.|@1934;-44.5,-16.5,4",
         "o.PM.B|1932–1936: **Campanha e perfurações de Monteiro Lobato**. O escritor cria empresas privadas, perfura em Alagoas e São Paulo e lança *O Escândalo do Petróleo* (1936), levando o tema ao debate nacional.|@1936;-35.7,-9.6,5.5",
-        "p.PO.B|1938: **Criação do CNP e nacionalização do refino**. Pelo Decreto-Lei nº 395 (29 de abril), Getúlio Vargas declara o abastecimento utilidade pública e centraliza pesquisa e refino no Conselho Nacional do Petróleo.|@1938;-43.2,-22.9,5",
+        "p.PO.B|1938: **Criação do CNP e nacionalização do refino**. Pelo Decreto-Lei nº 395 (29 de abril), Getúlio Vargas declara o abastecimento utilidade pública e centraliza a pesquisa no Conselho Nacional do Petróleo e submete o refino, que segue privado, ao seu controle.|@1938;-43.2,-22.9,5",
         "o.OP.B|1939: **Primeiro petróleo jorra em Lobato (BA)**. Em 21 de janeiro, o poço DNPM-163 encontra óleo leve em Salvador; embora subcomercial, comprova a existência de petróleo no país.|@1939;f:Lobato",
         "o.O.B|1941–1947: **Candeias abre a produção comercial**. O CNP descobre Candeias (1941) e Dom João (1947), estruturando a Bacia do Recôncavo e a Refinaria de Mataripe (1950).|@1941;f:Candeias",
         "p.PO.B|1947–1953: **“O Petróleo é Nosso” e criação da Petrobras**. Em 3 de outubro de 1953, a Lei nº 2.004 institui o monopólio da União e cria a Petrobras para explorar, produzir, refinar e transportar petróleo.|@1953;-43.2,-22.9,4.5"
@@ -93,10 +93,10 @@
       "Crise, venda de ativos e novos atores",
       [
         "p.PM.B|2014–2015: **Lava Jato e tombo internacional do barril**. Escândalos em contratos e queda do Brent abaixo de US$ 40 expõem o endividamento da Petrobras e paralisam obras de refino.|@2014;-43.2,-22.9,4.5",
-        "g.GM.BW|2016: **Primeira carga de GNL de shale dos EUA chega ao Rio**. Carregamento inaugural de Sabine Pass aporta na Baía de Guanabara, ampliando fornecedores no Atlântico.|@2016;-43.15,-22.8,5.5",
+        "g.GM.BW|2016: **Primeira carga de GNL de shale dos EUA chega ao Brasil**. Embarcada em Sabine Pass em fevereiro, a carga inaugural chega ao país em março, ampliando fornecedores no Atlântico.|@2016;-43.15,-22.8,5.5",
         "p.PM.B|2016: **Fim da operação única no Pré-Sal e adoção do PPI**. A Lei nº 13.365 torna opcional a liderança da Petrobras na partilha, e a estatal alinha derivados à paridade de importação.|@2016;b:Santos",
         "f.PG.B|2016–2019: **Rota 2 e venda das transportadoras NTS e TAG**. Entra em operação o maior gasoduto submarino do país (Rota 2) e a Petrobras vende NTS (Brookfield) e TAG (Engie/CDPQ).|@2019;p:GASENE (Cacimbas–Catu)",
-        "o.PO.BW|2019–2021: **Megaleilão de Búzios e avanço estrangeiro**. Excedentes da Cessão Onerosa em Búzios, Sépia e Atapu atraem CNOOC, CNPC, TotalEnergies, Shell e Galp; Equinor desenvolve Bacalhau.|@2019;f:Búzios",
+        "o.PO.BW|2019–2021: **Megaleilão de Búzios e avanço estrangeiro**. Excedentes da Cessão Onerosa em Búzios, Sépia e Atapu atraem CNOOC, CNPC, TotalEnergies, Shell, Petronas e QatarEnergy; Equinor desenvolve Bacalhau.|@2019;f:Búzios",
         "p.GP.B|2021–2022: **Nova Lei do Gás e venda de refinarias**. A Lei nº 14.134/2021 abre o transporte de gás e terminais privados de GNL; RLAM/Mataripe (Acelen) e REMAN (Atem) são privatizadas.|@2021;-38.57,-12.71,5.5",
         "o.PO.B|2019–2022: **Independentes assumem campos maduros**. PRIO revitaliza polos em Campos, enquanto 3R e Enauta (futura Brava Energia) compram ativos terrestres e marítimos.|@2022;f:Albacora Leste"
       ]
@@ -111,7 +111,7 @@
         "f.G.B|2024: **Rota 3, Boaventura e novos terminais de GNL**. A UPGN de Itaboraí (RJ) adiciona até ≈ 21 Mm³/d de processamento ao Pré-Sal; estreiam os terminais TRSP (Santos) e Barcarena (PA).|@2024;p:Rota 3 (Pré-Sal–Itaboraí)",
         "o.OM.B|2025: **Búzios lidera acima de 1 milhão bpd**. Búzios supera Tupi em agosto na liderança nacional e rompe 1.000 kbpd em outubro; no mesmo mês a Equinor inicia Bacalhau e o país bate recorde de exportação.|@2025;f:Búzios",
         "f.G.BW|2025–2026: **Gás de Raia, SEAP e integração com Vaca Muerta**. Avançam os projetos de gás não associado em Campos e Sergipe e os acordos para importar gás argentino via Bolívia/GASBOL.|@2025;f:Raia (BM-C-33)",
-        "o.OP.BW|2026: **Poço Morpho confirma petróleo na Foz do Amazonas**. Enquanto a P-79 e a P-78 elevam Búzios acima de 1,1 Mbpd, a Petrobras identifica óleo leve em três intervalos no bloco FZA-M-59, na costa do Amapá.|@2026;f:Poço Morpho (Foz do Amazonas)"
+        "o.OP.BW|2026: **Poço Morpho confirma petróleo na Foz do Amazonas**. Enquanto a P-79 e a P-78 elevam Búzios acima de 1,1 Mbpd, a Petrobras identifica petróleo de boa qualidade em três intervalos no bloco FZA-M-59, na costa do Amapá.|@2026;f:Poço Morpho (Foz do Amazonas)"
       ]
     ]
   ],
@@ -258,7 +258,7 @@
         -49.45,
         3.15
       ],
-      "t": "Identificação de três intervalos de óleo leve no bloco FZA-M-59 (2.886 m de lâmina d'água) em 2026 abre a avaliação da Margem Equatorial."
+      "t": "Identificação de três intervalos com petróleo de boa qualidade no bloco FZA-M-59 (2.886 m de lâmina d'água) em 2026 abre a avaliação da Margem Equatorial."
     }
   ],
   "EVENTS": {
@@ -337,82 +337,10 @@
       "Imperador"
     ],
     [
-      "Deodoro da Fonseca",
+      "República Velha",
       1889.87,
-      1891.9,
-      "Presidente"
-    ],
-    [
-      "Floriano Peixoto",
-      1891.9,
-      1894.87,
-      "Presidente"
-    ],
-    [
-      "Prudente de Morais",
-      1894.87,
-      1898.87,
-      "Presidente"
-    ],
-    [
-      "Campos Sales",
-      1898.87,
-      1902.87,
-      "Presidente"
-    ],
-    [
-      "Rodrigues Alves",
-      1902.87,
-      1906.87,
-      "Presidente"
-    ],
-    [
-      "Afonso Pena",
-      1906.87,
-      1909.45,
-      "Presidente"
-    ],
-    [
-      "Nilo Peçanha",
-      1909.45,
-      1910.87,
-      "Presidente"
-    ],
-    [
-      "Hermes da Fonseca",
-      1910.87,
-      1914.87,
-      "Presidente"
-    ],
-    [
-      "Wenceslau Braz",
-      1914.87,
-      1918.87,
-      "Presidente"
-    ],
-    [
-      "Delfim Moreira",
-      1918.87,
-      1919.57,
-      "Presidente em exercício"
-    ],
-    [
-      "Epitácio Pessoa",
-      1919.57,
-      1922.87,
-      "Presidente"
-    ],
-    [
-      "Artur Bernardes",
-      1922.87,
-      1926.87,
-      "Presidente"
-    ],
-    [
-      "Washington Luís",
-      1926.87,
       1930.81,
-      "Presidente"
+      "Primeira República (13 presidentes); buscas pioneiras em Bofete/SP e criação do SGMB"
     ],
     [
       "Getúlio Vargas",
@@ -575,9 +503,9 @@
     {
       "k": "cnp",
       "n": "Conselho Nacional do Petróleo (CNP)",
-      "sc": "Órgão estatal que conduziu a pesquisa e o refino antes da Petrobras.",
+      "sc": "Órgão estatal que conduziu a pesquisa e controlou o refino antes da Petrobras.",
       "tp": "órgão estatal brasileiro",
-      "pz": "pesquisa e refino estatais (1938–1953); órgão normativo até 1990",
+      "pz": "pesquisa estatal e controle do refino (1938–1953); órgão normativo até 1990",
       "re": "CNP|Conselho Nacional do Petróleo|DNPM",
       "s": "1938–1990",
       "t": [
@@ -594,7 +522,7 @@
       "re": "Petrobras|PETROBRAS|Braspetro",
       "s": "Criada em 1953 (Lei nº 2.004)",
       "t": [
-        "Fundada pela Lei nº 2.004/1953, exerceu por mais de quatro décadas o monopólio da exploração, produção, refino e transporte marítimo, construindo o parque nacional de refinarias e a fronteira marítima de Sergipe (1968) à Bacia de Campos (1974).",
+        "Fundada pela Lei nº 2.004/1953, exerceu por mais de quatro décadas o monopólio da exploração, produção, refino e transporte marítimo e por dutos, construindo o parque nacional de refinarias e a fronteira marítima de Sergipe (1968) à Bacia de Campos (1974).",
         "Desenvolveu engenharia submarina própria para águas profundas e ultraprofundas (Albacora, Marlim e Roncador) e revelou o Pré-Sal em Tupi (2006–2007) e Búzios (2010), hoje seu maior ativo produtivo (acima de 1 milhão bpd desde 2025).",
         "Após a crise de 2014–2016, vendeu transportadoras de gás (NTS, TAG), refinarias (RLAM, REMAN) e campos maduros para concentrar investimentos no Pré-Sal de Santos, na Rota 3 / Complexo Boaventura e na Margem Equatorial (poço Morpho)."
       ]
@@ -825,7 +753,7 @@
     "imp": {
       "n": "Concessões imperiais e Código de Minas (1858–1937)",
       "c": "#8d6e63",
-      "dono": "Proprietário da terra (1891–1934); a União antes de 1891 e a partir do Código de Minas de 1934.",
+      "dono": "Proprietário da terra (1891–1934); a União antes de 1891. A partir de 1934 o subsolo é propriedade separada do solo e, no caso do petróleo, passa à União em 1941.",
       "risco": "Integralmente do particular ou concessionário.",
       "renda": "Taxas de lavra e impostos de importação sobre equipamentos e derivados.",
       "pro": "Viabilizou sondagens pioneiras (Camamu, Bofete, São Pedro) sem gasto direto do Tesouro.",
@@ -903,15 +831,9 @@
   "REGL": [
     [
       1858,
-      1933,
-      "imp",
-      "Concessões imperiais e republicanas sobre solo e subsolo (1858–1933)"
-    ],
-    [
-      1934,
       1937,
       "imp",
-      "Código de Minas (1934): subsolo passa ao domínio da União"
+      "Concessões imperiais e republicanas (1858–1933) e Código de Minas (1934): subsolo separado da propriedade do solo"
     ],
     [
       1938,
@@ -991,11 +913,11 @@
       [
         "Arábia Saudita"
       ],
-      "e",
+      "a",
       1973,
       1985,
-      "Choque de preços da OPEP e peso na fatura externa",
-      "**1973–1985**: a quadruplicação do barril após o embargo árabe de 1973 atinge em cheio o Brasil (que importava ≈ 80% do consumo), multiplicando o déficit externo até a maturação de Campos e o contrachoque de 1986."
+      "Grande fornecedor de petróleo no choque da OPEP",
+      "**1973–1985**: um dos maiores fornecedores de óleo bruto ao Brasil no auge da dependência externa (≈ 80% do consumo). Embora o Brasil não tenha sido alvo do embargo árabe de 1973, a quadruplicação do barril pela OPEP multiplicou a fatura externa até a maturação de Campos e o contrachoque de 1986."
     ],
     [
       [
@@ -1015,7 +937,7 @@
       2016,
       2026,
       "Fornecimento a Mataripe e diálogo na OPEP+",
-      "**2016–2026**: o Brasil mantém importação seletiva de óleo árabe para lubrificantes e para a refinaria de Mataripe e, em novembro de 2023, ingressa na Carta de Cooperação da OPEP+ como fórum técnico, sem cotas de produção."
+      "**2016–2026**: o Brasil mantém importação seletiva de óleo árabe para lubrificantes e para a refinaria de Mataripe e, em novembro de 2023, é convidado para a Carta de Cooperação da OPEP+, cuja adesão o CNPE aprova em fevereiro de 2025, como fórum técnico, sem cotas de produção."
     ],
     [
       [
@@ -1161,25 +1083,25 @@
       "cessao",
       "Cessão Onerosa",
       "Cessão Onerosa",
-      "Contrato de 2010 pelo qual a União cedeu diretamente à Petrobras o direito de extrair 5 bilhões de boe no Pré-Sal de Santos (Búzios, Atapu, Sépia e Itapu) por US$ 42,5 bilhões; os volumes excedentes foram leiloados sob partilha em 2019 e 2021."
+      "Contrato excepcional de 2010 (Lei nº 12.276) pelo qual a União cedeu diretamente à Petrobras, sem leilão, o direito de explorar e produzir até 5 bilhões de boe em áreas do Pré-Sal de Santos (Búzios, Atapu, Sépia e Itapu). A estatal pagou US$ 42,5 bilhões antecipadamente (com parte da capitalização de US$ 70 bi) e recolhe royalties de 10%, ficando com o óleo até esse teto. Como as reservas reais superaram muito o limite, os volumes excedentes foram leiloados sob regime de partilha em 2019 e 2021."
     ],
     [
       "partilha",
       "Partilha de Produção",
       "Partilha de Produção|regime de partilha|partilha",
-      "Regime criado pela Lei nº 12.351/2010 para o Polígono do Pré-Sal: o consórcio assume o risco exploratório, recupera em óleo o custo investido e reparte o excedente físico de petróleo com a União (representada pela PPSA)."
+      "Regime criado pela Lei nº 12.351/2010 para áreas ainda não licitadas do Polígono do Pré-Sal (onde o risco exploratório é muito baixo). O consórcio banca pesquisa e produção por sua conta; em caso de descoberta comercial, paga royalties (15%), recupera em barris o custo investido (custo em óleo) e divide fisicamente o restante (excedente em óleo) com a União — vencendo o leilão quem oferecer a maior parcela ao Estado. A estatal PPSA representa a União e comercializa seu óleo para o Fundo Social (ex.: Mero/Libra e excedentes de Búzios)."
     ],
     [
       "concessao",
       "Concessão",
       "concess(?:ão|ões)|regime de concessão",
-      "Regime instituído pela Lei do Petróleo de 1997: a empresa vencedora do leilão da ANP assume todo o risco, torna-se dona do óleo e gás extraídos e paga bônus, royalties e, nos grandes campos, participação especial."
+      "Regime geral criado pela Lei do Petróleo (1997) para a maior parte do território e do mar fora da partilha do Pré-Sal. A empresa vencedora do leilão da ANP assume 100% do risco e dos custos: se não achar nada, fica com o prejuízo; se produzir, torna-se dona de todo o petróleo e gás extraídos e remunera o Estado em dinheiro via bônus de assinatura, royalties (5% a 10%) e, nos grandes campos mais rentáveis, participação especial (ex.: Marlim, Roncador e Tupi)."
     ],
     [
       "risco",
       "Contrato de risco",
       "contratos? de risco",
-      "Modalidade aberta entre 1975 e 1988 pela qual companhias privadas prospectavam por conta própria e só eram reembolsadas se descobrissem jazida comercial sob titularidade da Petrobras (caso de Merluza)."
+      "Acordo usado entre 1975 e 1988 para atrair capital externo sem revogar o monopólio da Petrobras: a petroleira contratada pagava toda a pesquisa e as perfurações por sua conta. Se não achasse nada, arcava com o prejuízo; se descobrisse óleo ou gás comercial, o campo ficava com a Petrobras e a empresa recebia reembolso dos custos mais remuneração. Proibidos na Constituição de 1988, geraram apenas uma descoberta comercial: o campo de gás de Merluza (Santos, Pecten/Shell)."
     ],
     [
       "anp",
@@ -1323,7 +1245,7 @@
       "partesp",
       "Participação especial",
       "participação especial",
-      "Compensação trimestral progressiva cobrada na concessão apenas sobre campos de grande volume e alta rentabilidade (como Tupi e Marlim)."
+      "Compensação trimestral progressiva cobrada na concessão apenas sobre campos de grande volume e alta rentabilidade (como Roncador e Marlim)."
     ],
     [
       "contlocal",
@@ -1389,7 +1311,7 @@
       "opepp",
       "OPEP+",
       "OPEP\\+",
-      "Coordenação criada em 2016 entre a OPEP e dez produtores liderados pela Rússia; o Brasil aderiu em 2023 apenas à Carta de Cooperação técnica, sem cotas."
+      "Coordenação criada em 2016 entre a OPEP e onze produtores liderados pela Rússia; o Brasil foi convidado em 2023 e teve a adesão aprovada em 2025, apenas à Carta de Cooperação técnica, sem cotas."
     ],
     [
       "majors",
@@ -1419,13 +1341,19 @@
       "subsolo",
       "Subsolo da União",
       "subsolo",
-      "Regra jurídica firmada desde 1934 segundo a qual as jazidas minerais e petrolíferas pertencem à União, separadas da propriedade da superfície."
+      "Regra segundo a qual as jazidas pertencem à União, separadas da propriedade da superfície: o subsolo foi separado do solo em 1934 e as jazidas de petróleo e gás passaram à União em 1941 (Decreto-Lei nº 3.236)."
     ],
     [
       "desvert",
       "Desverticalização",
       "desverticaliza(?:ção|r)",
       "Separação societária entre quem produz/vende gás e quem opera os gasodutos de transporte, pilar da Nova Lei do Gás (2021) para livre acesso à rede."
+    ],
+    [
+      "contrachoque",
+      "Contrachoque do petróleo (1986)",
+      "contrachoque",
+      "Queda brusca do preço do petróleo entre o fim de 1985 e 1986, quando o Brent desabou de cerca de US$ 30 para menos de US$ 15/barril. Cansada de cortar sozinha a própria produção para sustentar as cotações enquanto outros produtores (Mar do Norte, México e membros da OPEP que furavam cotas) ganhavam mercado, a Arábia Saudita abriu as torneiras para recuperar participação — aliviando importadores como o Brasil (mas enfraquecendo o Proálcool) e sufocando exportadores como a URSS."
     ]
   ],
   "TRAILS": [
@@ -1497,7 +1425,7 @@
           "t": "Choque de 1973 com 80% de importação",
           "x": [
             "**1973–1979**: os dois choques da OPEP multiplicam o preço do barril quando o Brasil comprava no exterior ≈ 80% do óleo consumido, sobretudo de **Arábia Saudita** e **Iraque**.",
-            "Mesmo descobrindo **Majnoon** no Iraque via **Braspetro** (1976), a Guerra Irã-Iraque (1980) comprova que a segurança energética exigia reservas dentro do território nacional."
+            "A descoberta de **Majnoon**, no Iraque, pela **Braspetro** (1976) não resolve o problema: a Guerra Irã-Iraque (1980) comprova que a segurança energética exigia reservas dentro do território nacional."
           ],
           "o": "no gráfico, os dois saltos do barril (1973 e 1979) ocorrem antes de a curva doméstica ganhar escala.",
           "hl": {
@@ -1540,7 +1468,7 @@
           "t": "Resposta dupla: Proálcool e Campos",
           "x": [
             "**1975**: o país ataca os dois lados da balança — substitui gasolina por etanol de cana com o **Proálcool** e acelera investimentos offshore após a descoberta de **Garoupa** (1974).",
-            "**1984–1985**: os gigantes **Albacora** e **Marlim**, na Bacia de Campos, derrubam a fatura externa para menos da metade do consumo nos anos 1990."
+            "**1984–1985**: descobrem-se os gigantes **Albacora** e **Marlim**, na Bacia de Campos; ao longo dos anos 1990, a parcela do consumo atendida por importações cai para menos da metade."
           ],
           "o": "no gráfico de bacias, a escalada da Bacia de Campos sustenta trinta anos seguidos de substituição de importações.",
           "hl": {
@@ -1656,7 +1584,7 @@
           "t": "Óleo para a China e diesel da Rússia",
           "x": [
             "**2023–2025**: com **Búzios** assumindo a liderança nacional acima de 1.000 kbpd e **Bacalhau** entrando em operação em 2025, o Brasil firma-se entre os oito maiores produtores do planeta e exporta quase 2 milhões de barris/dia — metade para a **China**.",
-            "Sem ter expandido o refino no mesmo ritmo, o país segue importador de diesel, comprando da **Rússia** mais de 60% do derivado trazido de fora desde 2023."
+            "Sem ter expandido o refino no mesmo ritmo, o país segue importador de diesel, comprando da **Rússia** cerca de 60% do derivado trazido de fora em 2024 (perto de metade em 2023)."
           ],
           "o": "no gráfico de comércio, compare a barra chinesa nas exportações de óleo bruto com a fatia russa nas importações.",
           "hl": {
@@ -1947,7 +1875,7 @@
           "t": "Pelotas e Foz do Amazonas",
           "x": [
             "**2023–2026**: visando repor reservas para a década de 2030, a indústria abre duas frentes opostas: **Pelotas** no extremo sul e a **Margem Equatorial** no norte.",
-            "**2026**: a 2.886 m de lâmina d'água na costa do Amapá, o poço pioneiro **Morpho (FZA-M-59)** confirma três intervalos de óleo leve, em etapa de avaliação."
+            "**2026**: a 2.886 m de lâmina d'água na costa do Amapá, o poço pioneiro **Morpho (FZA-M-59)** confirma três intervalos com petróleo de boa qualidade, em etapa de avaliação."
           ],
           "o": "a posição do Poço Morpho alinha-se ao corredor petrolífero vizinho da Guiana e do Suriname.",
           "hl": {
@@ -2005,7 +1933,7 @@
             "**1999**: até o fim dos anos 1990 o gás natural restringia-se a redes regionais costeiras. O **GASBOL** (≈ 30 Mm³/d de capacidade) liga a Bolívia a São Paulo e ao Sul.",
             "Após o apagão hidrelétrico de 2001, o gás passa a ancorar tanto o parque industrial quanto usinas termelétricas de segurança."
           ],
-          "o": "o traçado do GASBOL corta Mato Grosso do Sul e São Paulo até o Rio Grande do Sul, longe do litoral.",
+          "o": "o traçado do GASBOL entra por Corumbá (MS), cruza o interior até São Paulo e desce pelo Paraná e por Santa Catarina até Canoas (RS).",
           "hl": {
             "p": [
               "GASBOL (Bolívia–Brasil)",
@@ -2084,7 +2012,7 @@
             "**2009–2010**: estreiam os terminais de **GNL Pecém (CE)** e **Baía de Guanabara (RJ)**, o gasoduto amazônico **Urucu–Coari–Manaus** e o **GASENE** (Espírito Santo–Bahia).",
             "Nas secas severas de 2014 e 2021, as cargas marítimas de GNL sustentam a geração térmica do país."
           ],
-          "o": "no gráfico, a linha de gás comercializado sobe junto à costura entre as malhas do Sudeste e do Nordeste.",
+          "o": "no mapa, o GASENE (concluído em 2010) liga as malhas do Sudeste e do Nordeste, enquanto Urucu–Manaus segue como um sistema isolado na Amazônia.",
           "hl": {
             "p": [
               "Urucu–Coari–Manaus",
@@ -2167,7 +2095,7 @@
             "**2013–2021**: em terra, **Parque dos Gaviões** (MA) e **Azulão** (AM) geram eletricidade sem depender da malha nacional; na costa, grupos privados abrem terminais de GNL em **Sergipe** (2020) e no **Porto do Açu** (2021).",
             "**2021**: com **NTS** e **TAG** já privatizadas, a **Nova Lei do Gás** institui livre acesso às tubulações de transporte."
           ],
-          "o": "terminais privados de GNL espalham-se do Pará a Santos como porta de entrada flexível à rede.",
+          "o": "terminais privados de GNL em Sergipe e no Porto do Açu somam-se ao da Baía de Todos os Santos como portas de entrada flexíveis à rede.",
           "hl": {
             "f": [
               "Parque dos Gaviões (Gavião Real)",
@@ -2211,7 +2139,7 @@
             "**2024–2026**: a inauguração da **Rota 3** e do **Complexo Boaventura** (Itaboraí, RJ, até ≈ 21 Mm³/d) amplia a entrega doméstica do Pré-Sal, somada aos futuros projetos de gás livre de **Raia (BM-C-33)** e **SEAP**.",
             "No oeste, o declínio boliviano leva Brasil e **Argentina** a viabilizar o envio de gás de **Vaca Muerta** pela infraestrutura já amortizada do GASBOL."
           ],
-          "o": "no gráfico, a entrada da Rota 3 eleva o gás comercializado nacional ao seu maior patamar histórico.",
+          "o": "no gráfico, o gás comercializado volta a subir em 2025, já com a Rota 3, mas ainda não supera o patamar de 2019.",
           "hl": {
             "p": [
               "Rota 3 (Pré-Sal–Itaboraí)",
@@ -2275,7 +2203,7 @@
           ],
           "t": "CNP: tutela estatal do subsolo",
           "x": [
-            "**1934–1952**: após o Código de Minas atribuir o subsolo à União (1934), o **CNP** (1938) nacionaliza o refino, descobre Lobato e Candeias e inaugura Mataripe na Bahia."
+            "**1934–1952**: o Código de Minas separa o subsolo do solo (1934), o **CNP** (1938) nacionaliza o refino e, em 1941, as jazidas de petróleo passam à União; o Conselho descobre Lobato e Candeias e inaugura Mataripe na Bahia."
           ],
           "o": "no gráfico de empresas, os primeiros barris comerciais nascem diretamente sob gestão estatal do CNP.",
           "hl": {
@@ -2308,7 +2236,7 @@
           ],
           "t": "Lei 2.004: monopólio da Petrobras",
           "x": [
-            "**1953–1995**: a Lei nº 2.004 entrega à **Petrobras** a exclusividade da exploração, lavra, refino e transporte marítimo.",
+            "**1953–1995**: a Lei nº 2.004 entrega à **Petrobras** a exclusividade da exploração, lavra, refino e transporte marítimo e por dutos.",
             "Sob o monopólio, a empresa constrói escala industrial e lidera sozinha a abertura da Bacia de Campos."
           ],
           "o": "no gráfico de empresas, por mais de quatro décadas toda a curva nacional pertence a uma única operadora.",

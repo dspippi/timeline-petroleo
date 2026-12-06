@@ -49,7 +49,10 @@ body.mh .pdock{flex:none;position:relative;z-index:30;display:flex;align-items:c
  --dk-ink:#e8ecf3;--dk-mut:#98a2b3;--dk-sep:#0f131d;--dk-yr:#ffffff;--dk-ysh:0 0 18px #00854266;
  box-shadow:0 -6px 20px rgba(0,0,0,.4)}
 body.mh .pdock::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--verde);opacity:.85}
-body.mh .pdock .dk-ctl{display:flex;align-items:center;justify-content:center;gap:6px;flex:none}
+body.mh .pdock .dk-ctl{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:5px;flex:none}
+/* Narrar fica embaixo dos botões de navegação, no mesmo canto, para liberar largura à barra do tempo */
+body.mh .pdock .dk-ctl #play{width:100%;box-sizing:border-box;text-align:center;justify-content:center}
+body.mh .pdock .dk-ctl .evb{align-self:center}
 body.mh .pdock .evb{display:inline-flex;gap:0;flex:none}
 body.mh .pdock .evb button{height:calc(24px*var(--fz));min-height:0;min-width:26px;padding:0 7px;font-size:calc(11.5px*var(--fz));background:transparent;color:var(--dk-mut);border:1px solid var(--dk-bdr);font-weight:600;border-radius:0;transition:background .12s ease,color .12s ease,border-color .12s ease}
 body.mh .pdock .evb button:first-child{border-radius:12px 0 0 12px}
@@ -205,17 +208,17 @@ body.ws3:not(.chart-fs) #chartSec.chart-empty{flex:0 0 auto!important;min-height
 body.ws3:not(.chart-fs) .chead{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:3px 5px}
 body.ws3:not(.chart-fs) .chead #cmode{order:1;flex:1 1 100%;display:flex;flex-wrap:wrap}
 body.ws3:not(.chart-fs) .chead #cmode button{flex:1 1 auto}
-body.ws3:not(.chart-fs) .chead #cfuel,body.ws3:not(.chart-fs) .chead #cwv,body.ws3:not(.chart-fs) .chead #chartSrc,body.ws3:not(.chart-fs) .chead #chartTabBtn,body.ws3:not(.chart-fs) .chead #chartFsBtn{order:2;flex:0 0 auto}
-body.ws3:not(.chart-fs) .chead #chartFsBtn{margin-left:auto}
-body.ws3:not(.chart-fs) #chartSec .chead .chartbar{order:3;flex:1 1 100%;width:100%;justify-content:flex-start;gap:2px 9px;margin:2px 0 3px}
+body.ws3:not(.chart-fs) .chead #cfuel,body.ws3:not(.chart-fs) .chead #cwv,body.ws3:not(.chart-fs) .chead #chartSrc,body.ws3:not(.chart-fs) .chead #chartTabBtn{order:2;flex:0 0 auto}
+body.ws3:not(.chart-fs) .chead #chartFsBtn{order:3;flex:0 0 auto;margin-left:auto}
+body.ws3:not(.chart-fs) #chartSec .chead .chartbar{order:2;flex:1 1 auto;width:auto;min-width:0;justify-content:flex-start;gap:2px 8px;margin:0}
 body.ws3:not(.chart-fs) #chartSec .chead .chartbar .lt{display:none}
 body.ws3:not(.chart-fs) #chartSec .chead .chartbar .ls{display:inline}
-body.ws3:not(.chart-fs) #chartSec .chead .chartbar label.opt{min-height:calc(17px*var(--fz));font-size:calc(10.5px*var(--fz));line-height:1.2;gap:4px}
+body.ws3:not(.chart-fs) #chartSec .chead .chartbar label.opt{min-height:calc(18px*var(--fz));font-size:calc(11.5px*var(--fz));line-height:1.2;gap:4px}
 body.ws3:not(.chart-fs) #chartSec .chead .chartbar label.opt input{width:calc(12px*var(--fz));height:calc(12px*var(--fz))}
-body.ws3:not(.chart-fs) #chartSec .chead .chartbar .sw{width:14px;border-top-width:2.5px}
-body.ws3:not(.chart-fs) #cmode button,body.ws3:not(.chart-fs) #cfuel button,body.ws3:not(.chart-fs) #cwv button,body.ws3:not(.chart-fs) #chartTabBtn,body.ws3:not(.chart-fs) #chartFsBtn{min-height:calc(21px*var(--fz));padding:1px 5px;font-size:calc(10.5px*var(--fz))}
-body.ws3:not(.chart-fs) #chartLeg{font-size:calc(10px*var(--fz));gap:1px 7px;padding:1px 2px 0;line-height:1.25}
-body.ws3:not(.chart-fs) #readout{font-size:calc(10.5px*var(--fz));height:1.35em}
+body.ws3:not(.chart-fs) #chartSec .chead .chartbar .sw{width:13px;border-top-width:2.5px}
+body.ws3:not(.chart-fs) #cmode button,body.ws3:not(.chart-fs) #cfuel button,body.ws3:not(.chart-fs) #cwv button,body.ws3:not(.chart-fs) #chartTabBtn,body.ws3:not(.chart-fs) #chartFsBtn{min-height:calc(21px*var(--fz));padding:1px 5px;font-size:calc(11px*var(--fz))}
+body.ws3:not(.chart-fs) #chartLeg{font-size:calc(11px*var(--fz));gap:1px 7px;padding:1px 2px 0;line-height:1.25}
+body.ws3:not(.chart-fs) #readout{font-size:calc(11.5px*var(--fz));height:1.35em}
 
 body.ws3 #rSplit{flex:none;height:5px;background:var(--surf2,var(--line));border-top:1px solid var(--bdr);border-bottom:1px solid var(--bdr);cursor:row-resize;position:relative;user-select:none;touch-action:none}
 body.ws3 #rSplit::before{content:"";position:absolute;left:50%;top:1px;width:38px;height:2px;margin-left:-19px;border-radius:2px;background:var(--mute);opacity:.4}
@@ -231,6 +234,7 @@ body.ws3 .ws-rpane{flex:1 1 0;min-height:0;display:flex;flex-direction:column;ov
 body.ws3 .ws-rpane[hidden]{display:none!important}
 body.ws3 #rpFilters{overflow:auto;padding:8px 10px 14px;gap:8px;background:var(--surf)}
 body.ws3 .ws-fsec{background:var(--bg);border:1px solid var(--bdr);border-radius:10px;padding:8px 10px}
+body.ws3 .ws-fnote{margin:-2px 0 6px;font-size:calc(11px*var(--fz));color:var(--mute)}
 body.ws3 .ws-fsec h4{margin:0 0 6px;font-size:calc(11px*var(--fz));letter-spacing:.05em;text-transform:uppercase;color:var(--verde)}
 body.ws3 #rpFilters #ana{display:flex!important;position:static!important;flex-wrap:wrap;gap:5px;width:auto!important;max-width:none!important;padding:0!important;margin:0!important;border:0!important;background:none!important;box-shadow:none!important;font-size:calc(12px*var(--fz))}
 body.ws3 #rpFilters #mapPanel{position:static!important;inset:auto!important;display:block!important;width:100%!important;max-width:none!important;max-height:none!important;overflow:visible!important;box-shadow:none!important;padding:8px 10px!important;margin:0!important;resize:none!important;border:1px solid var(--bdr);border-top:3px solid var(--verde);border-radius:10px;background:var(--bg);font-size:calc(12.5px*var(--fz))}

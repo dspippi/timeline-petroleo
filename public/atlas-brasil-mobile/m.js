@@ -66,11 +66,23 @@ const gLbl=svg.append("g");
 const gMk=svg.append("g");
 const gLng=svg.append("g");
 let TR=d3.zoomIdentity,W=0,H=0;
-const zoom=d3.zoom().scaleExtent([0.6,16]).on("zoom",e=>{TR=e.transform;gz.attr("transform",TR);placeMarkers();labels();});
+const zoom=d3.zoom().scaleExtent([0.12,16]).on("zoom",e=>{if(e.sourceEvent)CURQ=null;TR=e.transform;gz.attr("transform",TR);placeMarkers();labels();});
 svg.call(zoom).on("dblclick.zoom",null);
 function fit(){const r=$("#mapv").getBoundingClientRect();W=r.width;H=r.height;if(!W||!G)return;
- proj.fitExtent([[14,56],[W-14,H-64]],G.br);zoom.extent([[0,0],[W,H]]).translateExtent([[-W*.8,-H*.8],[W*1.8,H*1.8]]);draw();}
-$("#reset").onclick=()=>svg.transition().duration(350).call(zoom.transform,d3.zoomIdentity);
+ proj.fitExtent([[14,56],[W-14,H-64]],G.br);const a=proj([-180,80]),b=proj([180,-70]);
+ zoom.extent([[0,0],[W,H]]).translateExtent([[Math.min(a[0],-W*.8),Math.min(a[1],-H*.8)],[Math.max(b[0],W*1.8),Math.max(b[1],H*1.8)]]);draw();if(CURQ)frameQ(0);}
+// enquadra a parada atual (quadros.js: [oeste,sul,leste,norte]) na parte do mapa que o painel não cobre
+let CURQ=null;
+function frameQ(ms){
+ if(!CURQ||!G||!W||VIEW!=="map")return;
+ const m=$("#mapv").getBoundingClientRect(),el=$("#sheet");let w=W,h=H;
+ // offsetWidth/Height ignoram rolagem e transformações do painel
+ if(!el.hidden){if(el.offsetWidth<innerWidth*.9)w=Math.min(W,innerWidth-el.offsetWidth-m.left);else h=Math.min(H,innerHeight-el.offsetHeight-m.top);}
+ const top=46,bot=8,side=10,a=proj([CURQ[0],CURQ[3]]),b=proj([CURQ[2],CURQ[1]]);
+ const k=Math.max(.12,Math.min(16,Math.min(Math.max(80,w-2*side)/(b[0]-a[0]),Math.max(80,h-top-bot)/(b[1]-a[1]))));
+ const t=d3.zoomIdentity.translate(w/2-k*(a[0]+b[0])/2,(top+h-bot)/2-k*(a[1]+b[1])/2).scale(k);
+ svg.interrupt();(ms?svg.transition().duration(ms):svg).call(zoom.transform,t);}
+$("#reset").onclick=()=>(CURQ=null,svg).transition().duration(350).call(zoom.transform,d3.zoomIdentity);
 
 function presalGeom(){
  if(typeof PRESAL_POLY==="undefined"||!PRESAL_POLY)return null;
@@ -184,7 +196,8 @@ function showChapterStep(id,idx,silent){
  if(!silent)emitHash("#"+T.id+"-"+(i+1));
  const body=Array.isArray(st.x)?st.x.map(p=>`<p>${md(p)}</p>`).join(""):(st.b?`<p>${md(st.b)}</p>`:"");
  const obsHtml=(()=>{if(!st.o)return"";const m=/^(no gráfico[^,]*),\s*/i.exec(st.o);const rot=m?"Observe "+m[1]:"Observe no mapa";const txt=m?st.o.slice(m[0].length):st.o;return `<div class="capobs"><b>${esc(rot)}:</b> ${md(txt)}</div>`;})();
- openSheet(`<div class="caphead"><button type="button" data-caplist="1">← Capítulos</button><span>${esc(T.t)} · passo ${i+1} de ${T.s.length}</span></div><h3>${esc(st.t)}</h3><div class="sub">Ano ${st.y}</div>${i===0&&T.ideia?`<div class="capobs"><b>Ideia central:</b> ${md(T.ideia)}</div>`:""}${body}${obsHtml}<div class="capnav"><button type="button" data-step="${esc(T.id)}:${i-1}"${i<=0?" disabled":""}>‹ Anterior</button><button type="button" class="pri" data-step="${esc(T.id)}:${i+1}"${i>=T.s.length-1?" disabled":""}>Próximo ›</button></div>`);}
+ openSheet(`<div class="caphead"><button type="button" data-caplist="1">← Capítulos</button><span>${esc(T.t)} · passo ${i+1} de ${T.s.length}</span></div><h3>${esc(st.t)}</h3><div class="sub">Ano ${st.y}</div>${i===0&&T.ideia?`<div class="capobs"><b>Ideia central:</b> ${md(T.ideia)}</div>`:""}${body}${obsHtml}<div class="capnav"><button type="button" data-step="${esc(T.id)}:${i-1}"${i<=0?" disabled":""}>‹ Anterior</button><button type="button" class="pri" data-step="${esc(T.id)}:${i+1}"${i>=T.s.length-1?" disabled":""}>Próximo ›</button></div>`);
+ $("#sheet").classList.add("step");CURQ=st.q||null;frameQ(900);}
 function gotoHash(h){
  const m=/^#([\w-]+)-(\d+)$/.exec(h||"");
  if(!m)return;
@@ -195,8 +208,8 @@ $("#sbody").addEventListener("click",e=>{
  if(e.target.closest("[data-caplist]")){showChapters();return;}
  const st=e.target.closest("[data-step]");if(st&&!st.disabled){const[id,n]=st.dataset.step.split(":");showChapterStep(id,+n);}
 });
-function openSheet(h){$("#sbody").innerHTML=h;$("#sheet").hidden=false;$("#sheet").scrollTop=0;}
-function closeSheet(){$("#sheet").hidden=true;}
+function openSheet(h){CURQ=null;$("#sheet").classList.remove("step");$("#sbody").innerHTML=h;$("#sheet").hidden=false;$("#sheet").scrollTop=0;}
+function closeSheet(){CURQ=null;$("#sheet").hidden=true;}
 $("#sx").onclick=closeSheet;
 
 // ---------- legenda do ano ----------

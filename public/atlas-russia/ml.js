@@ -24,7 +24,7 @@ const BORDERS={
   aigun_pequim:{n:"Nova fronteira (1858–1860)",c:[[117.7,49.5],[119.1,50.37],[120.7,52.7],[121.48,53.33],[124.09,53.38],[126.6,52.5],[127.53,50.26],[130.7,48.88],[134.1,48.35],[135.02,48.44],[134.25,46.81],[133.4,45.48],[131.6,44.4],[130.65,42.42]]}
 };
 const PERSIST_UI=false;
-let sov=false,fxPrev=null,fxY=null,fxItems=[],fxRaf=0,drawSet=new Set(),drawT=null,PDl=[],pulseRaf=0,RELG=null,relLoad=false,baseMode="relief",relAmt=0.4,map=null,busy=false,wtopo=null,CL=null,curY=null,reqY=null,mode="now",HD={},HD_IN={},hovN="",hovRaf=0,STY=[],pickL=[];
+let sov=false,fxPrev=null,fxY=null,fxItems=[],fxRaf=0,drawSet=new Set(),drawT=null,PDl=[],pulseRaf=0,RELG=null,relLoad=false,baseMode="flat",relAmt=0.4,map=null,busy=false,wtopo=null,CL=null,curY=null,reqY=null,mode="now",HD={},HD_IN={},hovN="",hovRaf=0,STY=[],pickL=[];
 const fetchJson=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+" HTTP "+r.status);return r.json();});
 
 /* ---------- cores: resolve as variáveis do tema (inclusive light-dark) ---------- */
@@ -359,10 +359,10 @@ function addLayers(){
   A({id:"trp-ring",type:"circle",source:"trp",filter:PIN_K,paint:{"circle-radius":14,"circle-color":"rgba(213,43,30,0)","circle-stroke-color":"#d52b1e","circle-stroke-width":2.6,"circle-stroke-opacity":.85}});
   A({id:"trp-case",type:"circle",source:"trp",filter:PIN_K,paint:{"circle-radius":9.5,"circle-color":"#ffffff","circle-stroke-color":"rgba(0,0,0,0.45)","circle-stroke-width":1.2}});
   A({id:"trp-c",type:"circle",source:"trp",filter:PIN_K,paint:{"circle-radius":6.5,"circle-color":"#d52b1e","circle-stroke-color":"#ffffff","circle-stroke-width":2}});
-  A({id:"trp-t-pin",type:"symbol",source:"trp",filter:["all",PIN_K,["!=",["get","t"],""]],layout:{"icon-image":"pill-red","icon-text-fit":"both","icon-text-fit-padding":[3,8,3,8],"icon-allow-overlap":true,"icon-ignore-placement":true,"text-field":["get","t"],"text-font":FBOLD,"text-size":13.5,"text-anchor":["coalesce",["get","anc"],"left"],"text-offset":["coalesce",["get","off"],["literal",[1.15,0]]],"text-allow-overlap":true,"text-ignore-placement":true},paint:{"text-color":"#ffffff"}});
-  A({id:"trp-t-sub",type:"symbol",source:"trp",filter:["all",["in",K_,["literal",["p","h"]]],["!=",["get","t"],""]],layout:{"icon-image":"pill-light","icon-text-fit":"both","icon-text-fit-padding":[2,6,2,6],"icon-allow-overlap":true,"icon-ignore-placement":true,"text-field":["get","t"],"text-font":FBOLD,"text-size":12,"text-anchor":["coalesce",["get","anc"],["case",["==",K_,"p"],"top-left","left"]],"text-offset":["coalesce",["get","off"],["case",["==",K_,"p"],["literal",[.85,.45]],["literal",[.95,-.55]]]],"text-allow-overlap":true,"text-ignore-placement":true}},{"text-color":()=>col("--ink")});
-  A({id:"trp-t-riv",type:"symbol",source:"trp",filter:["all",["==",K_,"riv"],["!=",["get","t"],""]],layout:{"icon-image":"pill-light","icon-text-fit":"both","icon-text-fit-padding":[2,6,2,6],"icon-allow-overlap":true,"icon-ignore-placement":true,"text-field":["get","t"],"text-font":FBOLD,"text-size":12,"text-anchor":["coalesce",["get","anc"],"bottom"],"text-offset":["coalesce",["get","off"],["literal",[0,-.65]]],"text-allow-overlap":true,"text-ignore-placement":true}},{"text-color":()=>col("light-dark(#1552a3,#60a5fa)")});
-  A({id:"trp-t-br",type:"symbol",source:"trp",filter:["all",["==",K_,"br"],["!=",["get","t"],""]],layout:{"icon-image":"pill-light","icon-text-fit":"both","icon-text-fit-padding":[2,6,2,6],"icon-allow-overlap":true,"icon-ignore-placement":true,"text-field":["get","t"],"text-font":FBOLD,"text-size":11.5,"text-anchor":["coalesce",["get","anc"],"bottom"],"text-offset":["coalesce",["get","off"],["literal",[0,-.65]]],"text-allow-overlap":true,"text-ignore-placement":true}},{"text-color":()=>col("light-dark(#b91c1c,#ff7b72)")});
+  A({id:"trp-t-pin",type:"symbol",source:"trp",filter:["all",PIN_K,["!=",["get","t"],""]],layout:{"icon-image":"pill-red","icon-text-fit":"both","icon-text-fit-padding":[3,8,3,8],"icon-allow-overlap":true,"text-field":["get","t"],"text-font":FBOLD,"text-size":13.5,"text-anchor":["coalesce",["get","anc"],"left"],"text-offset":["coalesce",["get","off"],["literal",[1.35,0]]],"text-allow-overlap":true},paint:{"text-color":"#ffffff"}});
+  A({id:"trp-t-sub",type:"symbol",source:"trp",filter:["all",["in",K_,["literal",["p","h"]]],["!=",["get","t"],""]],layout:{"icon-image":"pill-light","icon-text-fit":"both","icon-text-fit-padding":[2,6,2,6],"icon-allow-overlap":true,"text-field":["get","t"],"text-font":FBOLD,"text-size":12,"text-anchor":["coalesce",["get","anc"],["case",["==",K_,"p"],"top-left","left"]],"text-offset":["coalesce",["get","off"],["case",["==",K_,"p"],["literal",[1.15,.55]],["literal",[1.45,0]]]],"text-allow-overlap":true}},{"text-color":()=>col("--ink")});
+  A({id:"trp-t-riv",type:"symbol",source:"trp",filter:["all",["==",K_,"riv"],["!=",["get","t"],""]],layout:{"icon-image":"pill-light","icon-text-fit":"both","icon-text-fit-padding":[2,6,2,6],"icon-allow-overlap":true,"text-field":["get","t"],"text-font":FBOLD,"text-size":12,"text-anchor":["coalesce",["get","anc"],"bottom"],"text-offset":["coalesce",["get","off"],["literal",[0,-.75]]],"text-allow-overlap":true}},{"text-color":()=>col("light-dark(#1552a3,#60a5fa)")});
+  A({id:"trp-t-br",type:"symbol",source:"trp",filter:["all",["==",K_,"br"],["!=",["get","t"],""]],layout:{"icon-image":"pill-light","icon-text-fit":"both","icon-text-fit-padding":[2,6,2,6],"icon-allow-overlap":true,"text-field":["get","t"],"text-font":FBOLD,"text-size":11.5,"text-anchor":["coalesce",["get","anc"],"bottom"],"text-offset":["coalesce",["get","off"],["literal",[0,-.75]]],"text-allow-overlap":true}},{"text-color":()=>col("light-dark(#b91c1c,#ff7b72)")});
   A({id:"trp-t-c",type:"symbol",source:"trp",filter:["all",["==",K_,"c"],["!=",["get","t"],""]],layout:{"text-field":["get","t"],"text-font":FBOLD,"text-size":17.5,"text-anchor":"center","text-letter-spacing":.08,"text-allow-overlap":true},paint:{"text-halo-width":3.2}},{"text-color":()=>col("light-dark(#c81e1e,#ff6b5e)"),"text-halo-color":()=>col("light-dark(#ffffff,#0f172a)")});
   A({id:"trp-t-subreg",type:"symbol",source:"trp",filter:["all",["==",K_,"sub"],["!=",["get","t"],""]],layout:{"text-field":["get","t"],"text-font":FBOLD,"text-size":11.5,"text-anchor":["coalesce",["get","anc"],"center"],"text-offset":["coalesce",["get","off"],["literal",[0,0]]],"text-letter-spacing":.05,"text-optional":true},paint:{"text-opacity":.82,"text-halo-width":2.4}},{"text-color":()=>col("light-dark(#475569,#cbd5e1)"),"text-halo-color":()=>col("light-dark(#ffffff,#0f172a)")});
   A({id:"fx-p",type:"fill",source:"fxp",paint:{"fill-color":["get","c"],"fill-opacity":["get","fo"]}});
@@ -445,7 +445,7 @@ function pins(TR,sel,pin,Y){const o=[];
     // campos da trilha: todos exibem nome + produção (o posicionador layoutStudyLabels evita sobreposições)
     (h.f||[]).forEach(n=>{const f=C.FIELDS.find(x=>x.n===n);if(!f)return;const v=C.fprodAt(f,Math.min(st.y,2026)),nm=f.n.replace(/ \(.*\)$/,""),pr=v>=1?"≈ "+C.fmtN(Math.round(v))+(f.t==="gas"?" Mm³/d":" kbpd"):"";
       o.push(feat(pt(f.c),{t:glyph(pr?nm+" · "+pr:nm),k:"p"}));});
-    (h.h||[]).forEach(n=>{const b=C.HUBS.find(x=>x.n===n);if(b)o.push(feat(pt(b.c),{t:glyph(b.n),k:"h"}));});
+    (h.h||[]).forEach(n=>{const b=C.HUBS.find(x=>x.n===n);if(b)o.push(feat(pt(b.c),{t:glyph(b.n),k:"h",rf:b.k==="Refinaria"?1:0}));});
     (h.l||[]).forEach(n=>{const b=(C.LNG||[]).find(x=>x.n===n);if(b&&b.c)o.push(feat(pt(b.c),{t:glyph(b.n.replace(/ \(.*\)$/,"")),k:"h"}));});
     return o;}
   if(pin&&pin.c)o.push(feat(pt(pin.c),{t:glyph(pin.t||""),k:"pin"}));
@@ -663,35 +663,38 @@ function placePipeLabels(items,seedPlaced){
 }
 // distribui todos os rótulos do modo Estudar (pinos, campos/portos, rios e fronteiras) sem sobreposição em pixels de tela
 let lastStudy=null;
-function layoutStudyLabels(pinFeats,rivList,brList){
+function layoutStudyLabels(pinFeats,rivList,brList,basLabs){
   const placed=[],out=[];
   const prj=c=>map?map.project(c):{x:c[0]*8,y:-c[1]*8};
   const overlapArea=(cx,cy,hw,hh)=>{let a=0;for(const b of placed){const dx=Math.min(cx+hw,b.cx+b.hw)-Math.max(cx-hw,b.cx-b.hw),dy=Math.min(cy+hh,b.cy+b.hh)-Math.max(cy-hh,b.cy-b.hh);if(dx>0&&dy>0)a+=dx*dy;}return a;};
+  (basLabs||[]).forEach(f=>{const p=prj(f.geometry.coordinates),n=f.properties.n||"";if(n)placed.push({cx:p.x,cy:p.y,hw:Math.max(30,n.length*4.2+8),hh:11});});
   // reserva espaço para os círculos dos pinos e para grandes rótulos de região (k==="c")
   pinFeats.forEach(f=>{
     const p=prj(f.geometry.coordinates),k=f.properties.k,t=f.properties.t||"";
-    if(k==="m"||k==="pin"||k==="p"||k==="h")placed.push({cx:p.x,cy:p.y,hw:11,hh:11});
+    if(k==="m"||k==="pin"||k==="p"||k==="h"){const rad=f.properties.rf?22:14;placed.push({cx:p.x,cy:p.y,hw:rad,hh:rad});}
     else if(k==="c"&&t)placed.push({cx:p.x,cy:p.y,hw:Math.max(46,t.length*5.2),hh:16});
   });
   const PIN_OPTS=[
-    ["left",[1.15,0],(hw,hh)=>[15+hw,0]],
-    ["right",[-1.15,0],(hw,hh)=>[-15-hw,0]],
-    ["bottom",[0,-1.15],(hw,hh)=>[0,-15-hh]],
-    ["top",[0,1.15],(hw,hh)=>[0,15+hh]],
-    ["bottom-left",[0.95,-0.95],(hw,hh)=>[12+hw,-12-hh]],
-    ["top-left",[0.95,0.95],(hw,hh)=>[12+hw,12+hh]],
-    ["bottom-right",[-0.95,-0.95],(hw,hh)=>[-12-hw,-12-hh]],
-    ["top-right",[-0.95,0.95],(hw,hh)=>[-12-hw,12+hh]],
-    ["bottom",[0,-2.35],(hw,hh)=>[0,-30-hh]],
-    ["top",[0,2.35],(hw,hh)=>[0,30+hh]]
+    ["left",[1.15,0],(hw,hh,r)=>[r+hw,0]],
+    ["right",[-1.15,0],(hw,hh,r)=>[-r-hw,0]],
+    ["bottom",[0,-1.15],(hw,hh,r)=>[0,-r-hh]],
+    ["top",[0,1.15],(hw,hh,r)=>[0,r+hh]],
+    ["bottom-left",[0.95,-0.95],(hw,hh,r)=>[r*0.85+hw,-r*0.85-hh]],
+    ["top-left",[0.95,0.95],(hw,hh,r)=>[r*0.85+hw,r*0.85+hh]],
+    ["bottom-right",[-0.95,-0.95],(hw,hh,r)=>[-r*0.85-hw,-r*0.85-hh]],
+    ["top-right",[-0.95,0.95],(hw,hh,r)=>[-r*0.85-hw,r*0.85+hh]],
+    ["bottom",[0,-2.35],(hw,hh,r)=>[0,-r*2-hh]],
+    ["top",[0,2.35],(hw,hh,r)=>[0,r*2+hh]]
   ];
   pinFeats.forEach(f=>{
     const k=f.properties.k,t=f.properties.t||"";
     if(!t||k==="c"){out.push(f);return;}
+    const isRef=!!f.properties.rf,mul=isRef?1.95:1.25,rad=isRef?24:16;
     const p=prj(f.geometry.coordinates),hw=Math.max(28,t.length*(k==="m"||k==="pin"?4.1:3.7)+14),hh=k==="m"||k==="pin"?13.5:12;
     let best=null,bestA=Infinity;
-    for(const [anc,off,fn] of PIN_OPTS){
-      const [dx,dy]=fn(hw,hh),cx=p.x+dx,cy=p.y+dy,ov=overlapArea(cx,cy,hw,hh);
+    for(const [anc,off0,fn] of PIN_OPTS){
+      const off=[+(off0[0]*mul).toFixed(2),+(off0[1]*mul).toFixed(2)];
+      const [dx,dy]=fn(hw,hh,rad),cx=p.x+dx,cy=p.y+dy,ov=overlapArea(cx,cy,hw,hh);
       if(ov===0){best={anc,off,cx,cy,hw,hh};break;}
       if(ov<bestA){bestA=ov;best={anc,off,cx,cy,hw,hh};}
     }
@@ -725,7 +728,7 @@ function layoutStudyLabels(pinFeats,rivList,brList){
 }
 function relayoutStudy(){
   if(!map||!E.on||!lastStudy||!map.getSource("trp"))return;
-  const lay=layoutStudyLabels(lastStudy.pins,lastStudy.rivs,lastStudy.brs);
+  const lay=layoutStudyLabels(lastStudy.pins,lastStudy.rivs,lastStudy.brs,lastStudy.bl);
   map.getSource("trp").setData(fc(lay.feats));
   if(map.getSource("ptl"))map.getSource("ptl").setData(fc(placePipeLabels(lastStudy.pt||[],lay.placed)));
 }
@@ -736,7 +739,7 @@ function refresh(){
   const po=g("lPo",true),pr2=g("lPr",true),pg=g("lPg",true),pl=g("lPlan",true);
   const F=[],Pp=[],PT=[],S=[],L=[],H=[],B=[],BL=[],CT=[],EX=[],V=[],PD=[],TR=trSets();
   const fsz=g("lFsz",false),showOps=g("lOps",true),lreg=g("lReg",false),names=g("lNames",true);
-  C.FIELDS.forEach((d,i)=>{if(!d.c||!C.fieldVisible(d,Y))return;
+  C.FIELDS.forEach((d,i)=>{if(!d.c)return;const vis0=C.fieldVisible(d,Y),early=!vis0&&!!TR&&TR.F.has(d.n);if(!vis0&&!early)return;
     const ac=C.fieldActive(d),hl=ac&&C.hlOn(),s=sD===d,pr=C.producing(d,Y),b=C.fBoe(d,Yp),o=d.ops&&C.opAt(d.ops,Yp);
     const rg=lreg&&o&&o[3]&&C.REG[o[3]]?col(C.REG[o[3]].c):null,cl=rg||(d.t==="oil"?oil:gas),hollow=!pr;
     const tn=!TR||TR.F.has(d.n)||hl;V.push({d,k:"pt",c:d.c,col:d.t==="oil"?oil:gas,t:d.t});
@@ -745,25 +748,25 @@ function refresh(){
       r,fill:hollow?sea:cl,stk:hollow?cl:(d.t==="gas"?ge:sea),op:(ac?1:.15)*(tn?1:.1),to:tn?1:.1,tg:TR&&tn?1:0,sel:s?1:0,fo:fsz?.82:1,hl:hl?1:0,z:fsz&&pr?-b:0,
       // prioridade do nome quando há sobreposição: maior produção no ano
       tk:-b,
-      tp:d.n+(d.st==="und"?" · não desenvolvido":d.st==="dev"?` · previsto ≈${d.y}`:` · produção desde ${d.e?"≈":""}${d.y}`)+(pr&&C.fprodTxt(d,Y)?` · ${Yp}: ${C.fprodTxt(d,Y)}`:"")}));});
-  C.PIPES.forEach((d,i)=>{if(!d.L)return;const s=C.pipeStatus(d,Y);if(s==="hide"||!(d.t==="ref"?pr2:d.t==="oil"?po:pg))return;
+      tp:d.n+(d.st==="und"?" · não desenvolvido":d.st==="dev"?` · previsto ≈${d.y}`:(early&&!(d.y<=Y)?` · ainda sem produção (início ≈${d.y||"indefinido"})`:` · produção desde ${d.e?"≈":""}${d.y}`))+(pr&&C.fprodTxt(d,Y)?` · ${Yp}: ${C.fprodTxt(d,Y)}`:"")}));});
+  C.PIPES.forEach((d,i)=>{if(!d.L)return;let s=C.pipeStatus(d,Y);const early=s==="hide"&&!!TR&&TR.P.has(d.n)&&!(d.yHide&&Y>=d.yHide);if(early)s="plan";if(s==="hide"||!(d.t==="ref"?pr2:d.t==="oil"?po:pg))return;
     const se=sD===d,fl=C.flowAt&&C.flowAt(d,Math.min(Y,2025)),hasFlow=!!(fl&&fl.v>=0.5);
-    if(s==="on"?!g("lPip",true):!(pl||se||(s==="dead"&&hasFlow&&g("lPip",true))))return;
+    if(s==="on"?!g("lPip",true):!(pl||se||early||(s==="dead"&&hasFlow&&g("lPip",true))))return;
     const ac=C.activeBy(d.ops),hl=ac&&C.hlOn(),fw=C.flowWidth(d,Y),tn=!TR||TR.P.has(d.n)||hl,w0=(s==="dead"?Math.max(fw??0,3.4):(fw??2.2))+(se?2.3:0),w=TR&&tn?Math.max(w0,4.0):w0,t=C.flowText(d,Y),co=C.pL(d).map(unw);
     const nm=g("lPname",false)&&tn?glyph(d.n.replace(/ \(.*\)$/,"")):"";if((nm&&TR)||(!TR&&se))PT.push({co,nm:glyph(d.n.replace(/ \(.*\)$/,""))});
     const pc=d.t==="ref"?rf:d.t==="oil"?oil:gas;
     const ft=feat({type:"MultiLineString",coordinates:co},{i,n:d.n,nm:TR?"":nm,s,w,c:pc,op:(s==="on"?.9:s==="plan"?.85:.7)*(ac?1:.12)*(tn?1:.1),sel:se?1:0,hl:hl?1:0,tg:TR&&tn?1:0,
-      tp:d.n+(t?` · ${Math.min(Y,2025)}: ${t}`:"")});
+      tp:d.n+(early?` · ainda não em operação (desde ${d.y||d.yp||"data indefinida"})`:"")+(t?` · ${Math.min(Y,2025)}: ${t}`:"")});
     V.push({d,k:"ln",co,col:pc});
     (drawSet.has(d)?PD:Pp).push(ft);});
   const on=g("lSea",true),po2=g("pOil",true),pg2=g("pGas",true),prS=g("pRef",true);
   C.SEA.forEach((d,i)=>{if(!d.L||!on||!(d.t==="ref"?prS:d.t==="oil"?po2:pg2)||!(Y>=d.y&&(d.y1==null||Y<=d.y1)))return;const se=sD===d;
     const sc=d.t==="ref"?rf:d.t==="oil"?oil:gas;
     const tn=!TR||TR.Sr.has(d.n);if((TR&&tn&&TR.Sr.has(d.n))||(!TR&&se))PT.push({co:[unw(d.L)],nm:glyph(d.n.replace(/ \(.*\)$/,""))});S.push(feat({type:"LineString",coordinates:unw(d.L)},{i,n:d.n,w:se?3.8:(TR&&tn?3.4:1.8),op:(se?1:.8)*(tn?1:.1),tg:TR&&tn?1:0,c:sc,sel:se?1:0,tp:d.n+" · clique para detalhes"}));});
-  C.LNG.forEach((d,i)=>{if(!d.c||!on||!pg2||!(d.st==="plan"?Y>=2026&&g("lPlan",true):Y>=d.y))return;
-    const tn=!TR||TR.Lg.has(d.n);L.push(feat({type:"Point",coordinates:d.c},{i,n:d.n,pl:d.st==="plan"?1:0,nm:names?d.n.replace(/ \(.*\)$/,""):"",op:tn?1:.1,tg:TR&&tn?1:0,sel:sD===d?1:0,tp:d.n+" · "+d.k+(d.y?" · desde "+d.y:" · previsto")}));});
-  if(g("lHub",true))C.HUBS.forEach((d,i)=>{if(!d.c||!(d.y<=Y))return;const hubOn=d.t==="oil"?po2:d.t==="gas"?pg2:d.t==="ref"?prS:(po2||pg2);if(!hubOn)return;const tn=!TR||TR.Hs.has(d.n);V.push({d,k:"pt",c:d.c,col:d.t==="oil"?oil:d.t==="gas"?gas:col("--verde"),t:d.t});H.push(feat({type:"Point",coordinates:d.c},{i,n:d.n,op:tn?1:.1,tg:TR&&TR.Hs.has(d.n)?1:0,sel:sD===d?1:0,k:d.t==="oil"?"oil":d.t==="gas"?"gas":"ink",tp:d.n+" · "+d.k}));});
-  if(g("lBas",true)){const o=(+($("#bOp")||{}).value||30)/100,bl=g("bLine",false);
+  C.LNG.forEach((d,i)=>{if(!d.c||!on||!pg2)return;const lEarly=!(d.st==="plan"?Y>=2026&&g("lPlan",true):Y>=d.y);if(lEarly&&!(TR&&TR.Lg.has(d.n)))return;
+    const tn=!TR||TR.Lg.has(d.n);L.push(feat({type:"Point",coordinates:d.c},{i,n:d.n,pl:d.st==="plan"||lEarly?1:0,nm:names?d.n.replace(/ \(.*\)$/,""):"",op:tn?1:.1,tg:TR&&tn?1:0,sel:sD===d?1:0,tp:d.n+" · "+d.k+(lEarly?" · ainda não em operação":"")+(d.y?" · desde "+d.y:" · previsto")}));});
+  if(g("lHub",true))C.HUBS.forEach((d,i)=>{const hEarly=!(d.y<=Y);if(!d.c||(hEarly&&!(TR&&TR.Hs.has(d.n))))return;const hubOn=d.t==="oil"?po2:d.t==="gas"?pg2:d.t==="ref"?prS:(po2||pg2);if(!hubOn)return;const tn=!TR||TR.Hs.has(d.n);V.push({d,k:"pt",c:d.c,col:d.t==="oil"?oil:d.t==="gas"?gas:col("--verde"),t:d.t});H.push(feat({type:"Point",coordinates:d.c},{i,n:d.n,op:tn?1:.1,tg:TR&&TR.Hs.has(d.n)?1:0,sel:sD===d?1:0,k:d.t==="oil"?"oil":d.t==="gas"?"gas":"ink",tp:d.n+" · "+d.k}));});
+  if(g("lBas",true)){const o=(+($("#bOp")||{}).value||30)/100,bl=false;
     const hasBs=!!(TR&&TR.Bs&&TR.Bs.size>0);
     C.BASINS.forEach((d,i)=>{if(!d.g||!C.basOn(d,Y))return;const s=sD===d,cl=col(C.GRPC[d.grp]);
       const hlB=!!(TR&&TR.Bs.has(d.n));
@@ -784,8 +787,8 @@ function refresh(){
   const rivList=((TR&&TR.h&&TR.h.r)||[]).map(k=>RIVERS[k]).filter(Boolean);
   const brList=((TR&&TR.h&&TR.h.br)||[]).map(k=>BORDERS[k]).filter(Boolean);
   const pinFeats=pins(TR,sel,pin,Y);
-  lastStudy=(TR||pinFeats.length||rivList.length||brList.length||PT.length)?{pins:pinFeats,rivs:rivList,brs:brList,pt:PT}:null;
-  const lay=layoutStudyLabels(pinFeats,rivList,brList);
+  lastStudy=(TR||pinFeats.length||rivList.length||brList.length||PT.length)?{pins:pinFeats,rivs:rivList,brs:brList,pt:PT,bl:BL}:null;
+  const lay=layoutStudyLabels(pinFeats,rivList,brList,BL);
   set("tv",fc(LC.tv));set("rel",fc(relPolys(Y,Yp)));set("exp",fc(EX));set("trp",fc(lay.feats));
   PDl=PD;drawFrame();
   const BM=((TR&&TR.h&&TR.h.boom)||[]).map(z=>feat(pt([z[0],z[1]]),{t:glyph(z[2]||"")}));
@@ -892,7 +895,7 @@ function ui(on){
   $("#mlmap").hidden=!on;const mb=$("#mlBase");if(mb)mb.hidden=!on;if(!on){const sh=$("#mlshade");if(sh)sh.hidden=true;}
   document.querySelectorAll("#engSeg button").forEach(b=>b.classList.toggle("on",b.dataset.en===(on?"ml":"d3")));
   const ps=$("#proj");if(ps)ps.value=E.globe?"ortho":"mercator";
-  const pq=$("#projQ");if(pq){pq.hidden=!on;pq.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.pj===(E.globe?"ortho":"mercator")));}
+  const pq=$("#projQ");if(pq){pq.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.pj===(E.globe?"ortho":"mercator")));}
 }
 E.start=async function(){
   if(E.on||busy)return;busy=true;

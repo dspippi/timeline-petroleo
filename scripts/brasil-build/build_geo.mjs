@@ -196,19 +196,20 @@ function simplifyPipeLines(lines, tol = 0.035, minLenDeg = 0.05, snapTol = 0.05)
 // Contornos oficiais (SGB) em contours.json, gerado por fetch_contours.mjs
 const contours = JSON.parse(fs.readFileSync(path.join(BUILD_DIR, "contours.json"), "utf8"));
 
-// Posição dos rótulos no mapa (mantida junto às áreas produtoras, não no centro geométrico)
+// Posição dos rótulos no mapa. Bacias terrestres: junto às áreas produtoras. Bacias marítimas: na parte
+// externa, em direção ao oceano, longe dos campos e do polígono do pré-sal para não se confundir com eles
 const BASIN_LABELS = {
-  "Santos": [-44.5626, -25.3775],
-  "Campos": [-40.5226, -22.4199],
-  "Espírito Santo": [-38.6, -19.6],
+  "Santos": [-45.15, -27.175],
+  "Campos": [-38.368, -23.523],
+  "Espírito Santo": [-36.433, -19.85],
   "Recôncavo": [-38.4042, -12.2986],
   "Sergipe-Alagoas": [-36.3122, -10.5787],
   "Potiguar": [-36.938, -5.0839],
-  "Camamu-Almada": [-38.7892, -14.0128],
+  "Camamu-Almada": [-35.591, -14.415],
   "Solimões": [-65.1206, -4.6678],
   "Parnaíba": [-43.9462, -5.7067],
-  "Margem Equatorial": [-46.0738, 0.6508],
-  "Pelotas": [-49.9954, -31.1143],
+  "Margem Equatorial": [-45.128, 1.723],
+  "Pelotas": [-47.614, -32.222],
 };
 
 const BASIN_DESC = {

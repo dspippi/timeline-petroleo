@@ -186,11 +186,11 @@ svg text{font-family:"Trebuchet MS",sans-serif}
 .eraband .tld.odd{background:var(--ldr2)}
 .eraband .tld:hover{filter:brightness(.94)}
 .eraband .tld.on{background:color-mix(in srgb,var(--verde) 16%,var(--ldr1))!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1.5px var(--verde)}
-.eraband .tld i{font-style:normal;font-size:max(12px,calc(12px*var(--fz)));line-height:1;font-weight:700;white-space:nowrap;padding:0 4px;pointer-events:none}
+.eraband .tld i{font-style:normal;font-size:max(11px,calc(11.5px*var(--fz)));line-height:1;font-weight:700;letter-spacing:-.015em;white-space:nowrap;padding:0 3px;pointer-events:none}
 .eraband .trg{position:absolute;top:calc(42px*var(--fz));height:calc(18px*var(--fz));min-height:0;padding:0;border:0;border-right:1px solid var(--bg);border-radius:0;overflow:hidden;display:flex;align-items:center;justify-content:center;opacity:.88;cursor:pointer;transition:opacity .12s,filter .12s,box-shadow .12s}
 .eraband .trg:hover{opacity:1;filter:brightness(1.08)}
 .eraband .trg.on{opacity:1;box-shadow:inset 0 0 0 1.5px #fff,0 0 0 1px var(--ink)}
-.eraband .trg i{font-style:normal;font-size:max(12px,calc(12px*var(--fz)));line-height:1;font-weight:700;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6);white-space:nowrap;padding:0 4px;pointer-events:none}
+.eraband .trg i{font-style:normal;font-size:max(11px,calc(11.5px*var(--fz)));line-height:1;font-weight:700;letter-spacing:-.015em;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6);white-space:nowrap;padding:0 3px;pointer-events:none}
 .eraband .tld.narrow i,.eraband .trg.narrow i{display:none}
 .eraband .tl-hdr{position:absolute;left:4px;font-size:max(11px,calc(11px*var(--fz)));line-height:1;color:var(--mute);white-space:nowrap;pointer-events:none;opacity:.85}
 .eraband .tl-hdr.tld-h{top:calc(24px*var(--fz))}
@@ -385,7 +385,7 @@ text.pn{font-style:italic;font-weight:700;paint-order:stroke;stroke:var(--sea);s
 body.chart-float .chead{flex-wrap:wrap;row-gap:2px}body.chart-float .chartbar{flex-wrap:wrap;gap:0 8px;flex:1 1 auto}body.chart-float .chartbar label.opt{min-height:24px;gap:4px}body.chart-float .chartbar .sw{width:12px}
 @media(max-width:700px){#rcol{position:absolute;right:8px;top:8px;width:auto;max-width:58%;margin:0}#rcol #ruler{position:static;margin:0;padding:4px 8px}#rcol #ruler b{font-size:calc(14px*var(--fz))}#rcol #cpanel{display:none}}
 /* painel "Mapa" (camadas, visões e legenda) e cabeçalho */
-#mapPanel{position:absolute;left:12px;top:8px;z-index:6;width:min(1180px,calc(100% - 24px));max-height:calc(100% - 16px);overflow:auto;padding:8px 12px 10px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--verde);box-shadow:0 6px 18px #0002;font-size:calc(13px*var(--fz))}
+#mapPanel{position:absolute;left:12px;top:8px;z-index:6;width:min(400px,calc(100% - 24px));max-height:calc(100% - 16px);overflow:auto;padding:8px 12px 10px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--verde);box-shadow:0 6px 18px #0002;font-size:calc(13px*var(--fz))}
 #mapPanel[hidden],#mlRelRow[hidden]{display:none!important}#legDet{margin-top:8px}#legDet summary{cursor:pointer;font-weight:700;font-size:.78em;letter-spacing:.06em;text-transform:uppercase;color:var(--verde);padding:4px 0}#mapPanel .mcols{display:grid;grid-template-columns:1.05fr 1.05fr .9fr 1.15fr;gap:0 20px}#mapPanel .mcols>div{min-width:0}#mapPanel .mrow{justify-content:flex-start}#mapPanel .mrow .gl{margin-right:4px}#mapPanel .mtop{display:flex;flex-wrap:wrap;gap:4px 28px}
 #mapPanel h3{display:flex;justify-content:space-between;align-items:center;margin:0 0 6px;font-size:1.1em}
 #mapPanel .pmin{min-width:26px;min-height:24px;padding:0 6px;border-color:var(--line)}
@@ -503,6 +503,41 @@ body.mh.explorar:not(.trailon) .mev{top:38px}
 #mapPanel .advdet>summary::-webkit-details-marker{display:none}
 #mapPanel .advdet>summary::before{content:"▸";display:inline-block;width:1.1em;color:var(--mute)}
 #mapPanel .advdet[open]>summary::before{content:"▾"}
+#mapPanel .lyhd{display:flex;align-items:center;gap:6px}
+#lyReset{min-height:24px;padding:0 9px;font-size:.78em;font-weight:600;border:1px solid var(--line);border-radius:999px;background:none;color:var(--verde);cursor:pointer}
+#lyReset:hover{border-color:var(--verde)}
+#mapPanel .vrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:2px 0 8px}
+#mapPanel .vrow .seg{flex-wrap:wrap}#mapPanel .vrow .seg button{min-height:26px;padding:1px 8px;font-size:.95em}
+#mapPanel .vcust{display:none;padding:1px 8px;border:1px dashed var(--mute);border-radius:999px;color:var(--mute)}
+#mapPanel .vrow:not(:has(#views button.on)) .vcust{display:inline-block}
+#mapPanel .lyl{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+#mapPanel .ly{display:grid;grid-template-columns:1fr auto;align-items:center;border-bottom:1px solid var(--line)}
+#mapPanel .lyh{display:flex;align-items:center;gap:8px;min-height:32px;padding:2px 4px;cursor:pointer;border-radius:6px}
+#mapPanel .lyh:hover{background:light-dark(#00854210,#00854222)}
+#mapPanel .lyh input{accent-color:var(--verde);margin:0;flex:none}
+#mapPanel .lyk{display:inline-flex;align-items:center;justify-content:center;gap:2px;width:36px;flex:none;font-size:.95em}
+#mapPanel .lyk .sw{width:15px}
+#mapPanel .lyn{flex:1;min-width:0;line-height:1.25}
+#mapPanel .ly:has(>.lyh input:not(:checked)) .lyn{color:var(--mute)}
+#mapPanel .lysel select{flex:none;max-width:9.5em}
+#mapPanel .lyx{min-width:28px;min-height:28px;padding:0;border:0;background:none;color:var(--mute);font-size:.95em;cursor:pointer;border-radius:6px}
+#mapPanel .lyx:hover{color:var(--verde);background:light-dark(#00854210,#00854222)}
+#mapPanel .lysub{display:none;grid-column:1/-1;margin:0 0 6px 30px;padding:2px 0 2px 12px;border-left:2px solid var(--verde)}
+#mapPanel .ly.open .lysub{display:block}
+#mapPanel .ly:has(>.lyh input:not(:checked))>.lyx,#mapPanel .ly:has(>.lyh input:not(:checked))>.lysub{display:none}
+#mapPanel .lysub .lnote{margin-left:0}
+#mapPanel .bask{display:inline-block;width:16px;height:11px;border-radius:3px;background:color-mix(in srgb,var(--verde) 25%,transparent);border:1px solid color-mix(in srgb,var(--verde) 60%,transparent)}
+#mapPanel .ctyk{display:inline-block;width:16px;height:11px;border:1px solid var(--cbord,var(--mute));border-radius:2px}
+#mapPanel .cityk{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ink)}
+#mapPanel #aparDet{margin-top:8px}
+#aparDet .opt.sel,#aparDet .aprow>label{display:grid!important;grid-template-columns:6.5em minmax(0,1fr);align-items:center;gap:8px;min-height:32px;margin:0;padding:0 0 0 18px}
+#aparDet .aprow>label{grid-template-columns:6.5em minmax(0,1fr) 2.8em}
+#aparDet .opt.sel select{width:100%;min-width:0;min-height:28px}
+#aparDet .aprow input[type=range]{width:100%;accent-color:var(--verde)}
+#aparDet .lnote{margin-left:18px}
+#lineLeg{left:50%!important;bottom:44px!important;transform:translateX(-50%);max-height:calc(100% - 70px);overflow:auto;z-index:7;box-shadow:0 6px 18px #0003;border-radius:10px}
+#lineLeg h3{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#lineLeg .pmin{min-width:24px;min-height:22px;padding:0 6px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
 #mobBanner{display:none}
 @media(max-width:700px){
  #mobBanner{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px;background:var(--surf,#f6f7f9);border-bottom:1px solid var(--line);font-size:13px}
@@ -554,7 +589,7 @@ body.chart-fs #chartSec .fig{flex:1 1 auto!important;min-height:180px!important;
 
 </style>
 <link rel="stylesheet" href="modo_simples.css?v=ws12">
-<link rel="stylesheet" href="interface2.css?v=ws17">
+<link rel="stylesheet" href="interface2.css?v=ws19">
 <link rel="stylesheet" href="fluxos.css?v=ws9">
 <link rel="stylesheet" href="boas_vindas.css?v=ws7">
 </head>
@@ -599,7 +634,7 @@ body.chart-fs #chartSec .fig{flex:1 1 auto!important;min-height:180px!important;
  </div>
  <div class="row2">
  <button type="button" id="anaBtn" class="mobonly" aria-expanded="false" aria-controls="ana">Filtros ▾</button>
- <div id="ana" class="ana" role="group" aria-label="Tipo de análise" title="Filtra os textos da era, os eventos da linha do tempo e as camadas do mapa">
+ <div id="ana" class="ana" role="group" aria-label="Tipo de análise" title="Filtra os textos da era e os eventos da linha do tempo (não altera o mapa)">
   <span class="small">Onde:</span>
   <label><input type="checkbox" data-sc value="R"> Rússia</label>
   <label><input type="checkbox" data-sc value="W"> 🌍 Mundo</label>
@@ -609,12 +644,13 @@ body.chart-fs #chartSec .fig{flex:1 1 auto!important;min-height:180px!important;
   <label><input type="checkbox" value="G"> 🔥 Gás</label>
   <label><input type="checkbox" value="M"> 📈 Preços e mercado</label>
  </div>
-<div class="zoom" role="toolbar" aria-label="Controles do mapa"><div class="seg zpm" role="group" aria-label="Zoom do mapa"><button type="button" id="zIn" aria-label="Aproximar mapa" title="Aproximar (+)">+</button><button type="button" id="zOut" aria-label="Afastar mapa" title="Afastar (−)">−</button></div><div class="seg" id="projQ" role="group" aria-label="Projeção do mapa" hidden><button type="button" data-pj="mercator" title="Mapa plano (Mercator)">Mercator</button><button type="button" data-pj="ortho" title="Globo 3D">Globo</button></div><button id="zLeg" aria-expanded="false" aria-controls="mapPanel" title="Camadas, visões e legenda do mapa">Mapa ▾</button><button id="zChart" hidden title="Mostrar o gráfico">Gráfico</button></div>
+<div class="zoom" role="toolbar" aria-label="Controles do mapa"><div class="seg zpm" role="group" aria-label="Zoom do mapa"><button type="button" id="zIn" aria-label="Aproximar mapa" title="Aproximar (+)">+</button><button type="button" id="zOut" aria-label="Afastar mapa" title="Afastar (−)">−</button></div><div class="seg" id="projQ" role="group" aria-label="Projeção do mapa"><button type="button" data-pj="mercator" title="Mapa plano (Mercator)">Mercator</button><button type="button" data-pj="ortho" title="Globo 3D">Globo</button></div><div class="seg" id="frameSeg" role="group" aria-label="Enquadramento"><button id="zReset" type="button" title="Voltar à Rússia (tecla R)">Rússia</button><button id="zWorld" type="button" title="Mundo inteiro (tecla M)">Mundo</button></div><button id="zLeg" aria-expanded="false" aria-controls="mapPanel" title="Visões e camadas do mapa">Filtros ▾</button><button id="zChart" hidden title="Mostrar o gráfico">Gráfico</button></div>
  </div>
  <div id="compChip" class="cchip" hidden></div>
  <div id="evTxt" class="small"></div>
  <div id="ctlHidden" hidden aria-hidden="true">
   <select id="comp"><option value="">Nenhuma</option></select>
+  <select id="proj" aria-label="Tipo de projeção do mapa"><option value="mercator" selected>Mercator (plana)</option><option value="ortho">Globo 3D</option></select>
   <select id="chartMode"><option value="below" selected>Abaixo do mapa</option><option value="float">Flutuante</option><option value="off">Oculto</option></select>
   <input type="checkbox" id="pEra" aria-label="Mostrar o painel de eras" checked><input type="checkbox" id="pRuler" aria-label="Mostrar a régua de regimes" checked><input type="checkbox" id="pComp" aria-label="Mostrar a composição por empresa" checked>
   <input type="checkbox" id="lOil" aria-label="Camada de petróleo" checked><input type="checkbox" id="lGas" aria-label="Camada de gás" checked><input type="checkbox" id="lPo" aria-label="Dutos de petróleo" checked><input type="checkbox" id="lPr" aria-label="Dutos de derivados" checked><input type="checkbox" id="lPg" aria-label="Dutos de gás" checked>
@@ -629,50 +665,55 @@ body.chart-fs #chartSec .fig{flex:1 1 auto!important;min-height:180px!important;
    <div id="lod" class="small" hidden style="position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:var(--card);border:1px solid var(--line);padding:4px 10px;z-index:5">Carregando fronteiras em detalhe…</div>
    <div id="kpiBar" aria-label="Resumo energético do ano" hidden></div>
    <div id="mapKey" aria-label="Legenda das camadas ativas"></div>
+   <div id="lineLeg" hidden aria-label="Legenda completa das linhas"></div>
    <div id="hint3d" class="small" hidden style="position:absolute;left:12px;bottom:12px;background:var(--card);border:1px solid var(--line);padding:3px 8px;z-index:3">Arraste para girar · roda do mouse para zoom</div>
    <div id="rcol"><div id="ruler" aria-live="polite"></div><div id="cpanel"></div><button type="button" id="cshow" hidden title="Mostrar empresas">+ Empresas</button></div>
   <div class="panel" id="mapPanel" hidden>
-   <h3 aria-level="2"><span>Mapa</span><button type="button" class="pmin" data-close-map aria-label="Fechar">–</button></h3>
-   <div class="mtop"><div class="mrow"><span class="gl">Visão</span><div class="seg" id="views" role="group" aria-label="Visões prontas"><button data-v="geral" title="Tudo o que importa ligado">Geral</button><button data-v="oil" title="Só petróleo: campos, oleodutos e bacias">Petróleo</button><button data-v="gas" title="Só gás: campos, gasodutos e bacias">Gás</button><button data-v="geo" title="Fronteiras, expansão, comércio e dutos; sem campos nem bacias">Geopolítica</button><button data-v="limpo" title="Só o território e os vizinhos">Limpo</button></div></div>
-    <div class="mrow"><span class="gl">Projeção</span><select id="proj" aria-label="Tipo de projeção do mapa"><option value="mercator" selected>Mercator (plana)</option><option value="ortho">Globo 3D</option></select><span class="gl" style="margin-left:14px">Enquadrar</span><div class="seg" id="frameSeg" role="group" aria-label="Enquadramento"><button id="zReset" type="button" title="Voltar à Rússia (tecla R)">Rússia</button><button id="zWorld" type="button" title="Mundo inteiro (tecla M)">Mundo</button></div><span class="small mut" style="margin-left:14px">Globo: botão do meio do mouse inclina e gira · zoom pela roda ou pinça</span></div></div>
-   <details id="advDet" class="advdet"><summary>Ajustes avançados <span class="small mut">· camadas, fronteiras, geologia e detalhes</span></summary><div class="mcols"><div>
-   <h4>Petróleo e gás</h4>
-   <label class="opt"><input type="checkbox" id="lFld" checked><span class="dot" style="background:var(--oil)"></span><span class="dot" style="background:var(--gas);margin-left:-4px"></span> Campos <span class="small mut">· vazado: não desenvolvido</span></label>
-   <label class="opt" title="Dono do recurso, risco e renda do Estado em cada regime"><input type="checkbox" id="lReg"> <span>Cor dos campos pelo <b>regime</b> <span class="small mut">· dono, risco e renda</span></span></label><div id="regLeg" class="small" hidden></div>
-   <label class="opt"><input type="checkbox" id="lPip" checked><span class="sw" style="color:var(--oil);border-top-style:solid;border-top-width:3px"></span><span class="sw" style="color:var(--gas);border-top-style:solid;border-top-width:3px"></span> Dutos em operação</label>
-   <label class="opt" title="Planejado: tracejado. Parado ou destruído: pontilhado. Sempre na cor do produto."><input type="checkbox" id="lPlan"><span class="sw" style="color:var(--oil);border-top-style:dashed;border-top-width:3px"></span><span class="sw" style="color:var(--gas);border-top-style:dotted;border-top-width:4px"></span> Planejados e parados</label>
-   <label class="opt"><input type="checkbox" id="lHub" checked><span class="hubk"></span> Nós e terminais</label>
-   <label class="opt" title="Terminais de GNL (triângulo) e principais rotas de navios-tanque (traço-ponto), na cor do produto"><input type="checkbox" id="lSea" checked><span class="lngk"></span><span class="sw" style="color:var(--gas);border-top-style:dashed;border-top-width:2px"></span> GNL e rotas marítimas</label>
-   </div><div>
-   <h4>Política e território</h4>
-   <label class="opt sel"><span>Fronteiras</span><select id="bd">
-   <option value="auto" selected>Histórica, pelo ano</option><option value="emp">Império (1914)</option><option value="ussr">URSS</option><option value="ru">Rússia atual</option></select></label>
-   <label class="opt sel"><span><span class="dia"></span>&nbsp; Expansão do Império</span><select id="lExp" aria-label="Quando mostrar os marcos da expansão do Império"><option value="imp" selected>Só até 1917</option><option value="all">Sempre</option><option value="off">Desligada</option></select></label>
-   <label class="opt"><input type="checkbox" id="lCtry" checked> Países e povos vizinhos</label>
-   <label class="opt" style="padding-left:24px" title="Os nomes dos outros países ficam ocultos e aparecem ao passar o mouse perto de cada um (Rússia e URSS ficam sempre)"><input type="checkbox" id="lCtryHov"> Nomes só ao passar o mouse</label>
-   <label class="opt" title="Quadro com os países que compravam e vendiam petróleo e gás da Rússia/URSS no ano; os nomes desses países ficam destacados no mapa"><input type="checkbox" id="lTrade" checked> Comércio exterior</label>
-   <label class="opt" style="padding-left:24px" title="Volume de petróleo e gás sob o nome dos 5 maiores parceiros do ano"><input type="checkbox" id="lTv"> Volume sob o nome dos parceiros</label>
-   <label class="opt" title="Aliados (🤝, azul claro) e inimigos em guerra, conflito ou Guerra Fria (⚔️, hachurado vermelho) da Rússia/URSS no ano; clique no nome para ler"><input type="checkbox" id="lRel"> 🤝 ⚔️ Alianças e guerras</label>
-   <label class="opt sel" title="Principais: a capital de cada época e as cidades russas com mais de 1 milhão de habitantes. Todas: também polos de petróleo e gás, portos e capitais vizinhas. Nomes mudam com a época."><span>Cidades</span><select id="lCity" aria-label="Quais cidades mostrar"><option value="off" selected>Nenhuma</option><option value="main">Principais</option><option value="all">Todas</option></select></label>
-   </div><div>
-   <h4>Geologia</h4>
-   <label class="opt"><input type="checkbox" id="lBas" checked> Bacias (províncias do USGS)</label>
-   <span class="small lnote" id="basLeg"></span>
-   <div class="opt" style="display:flex;align-items:center;gap:6px;padding-left:24px;min-height:25px"><label title="Opacidade do preenchimento das bacias" style="display:flex;align-items:center;gap:6px;flex:1">Cor <input type="range" id="bOp" aria-label="Opacidade das bacias" min="10" max="70" step="5" value="45" style="flex:1;height:18px;accent-color:var(--verde)"><span id="bOpV" class="small mut" style="width:2.6em">45%</span></label><label style="display:flex;align-items:center;gap:4px;cursor:pointer"><input type="checkbox" id="bLine" style="width:16px;height:16px;margin:0;accent-color:var(--verde)"> Contorno</label></div>
-   <div id="mlBase" hidden><h4>Base do mapa</h4>
-   <label class="opt sel"><span>Fundo</span><select id="mlBaseSel" aria-label="Fundo do mapa"><option value="flat">Plano</option><option value="relief" selected>Relevo</option><option value="night">Noturno</option></select></label>
-   <div class="opt" id="mlRelRow" style="display:flex;align-items:center;gap:6px;padding-left:24px;min-height:25px"><label title="Intensidade do sombreado do relevo" style="display:flex;align-items:center;gap:6px;flex:1">Relevo <input type="range" id="mlRelAmt" aria-label="Intensidade do relevo" min="0" max="100" value="40" style="flex:1"><span class="small mut" id="mlRelV">40%</span></label></div>
-   <span class="small lnote mut" id="mlBaseNote"></span></div>
-   </div><div>
-   <h4>Detalhes dos campos e dutos</h4>
-    <label class="opt"><input type="checkbox" id="lNames"> Nomes dos campos</label>
-    <label class="opt"><input type="checkbox" id="lOps"> Operadora no ano</label>
-    <label class="opt" title="Área do marcador proporcional à produção média aproximada do campo no ano (gás convertido em barris de óleo equivalente)"><input type="checkbox" id="lFsz" checked> Tamanho do campo pela produção do ano</label>
-    <label class="opt"><input type="checkbox" id="lFlow" checked> Espessura do duto pelo fluxo do ano</label>
-    <label class="opt"><input type="checkbox" id="lPname" checked> Nomes dos dutos</label>
-    <label class="opt" title="Barris, chamas e navios percorrendo dutos e rotas em operação, da origem ao destino"><input type="checkbox" id="lMove" checked> Movimento nos dutos e rotas</label>
-    </div></div></details>
-    <details id="legDet" class="legdet"><summary>Legenda do mapa</summary><div id="lineLeg"></div></details>
+   <h3 aria-level="2"><span>Camadas do mapa</span><span class="lyhd"><button type="button" id="lyReset" title="Voltar à visão padrão">↺ Restaurar</button><button type="button" class="pmin" data-close-map aria-label="Fechar">–</button></span></h3>
+   <div class="vrow"><div class="seg" id="views" role="group" aria-label="Visões prontas"><button data-v="geral" title="Tudo o que importa ligado">Geral</button><button data-v="oil" title="Só petróleo: campos, oleodutos e bacias">Petróleo</button><button data-v="gas" title="Só gás: campos, gasodutos e bacias">Gás</button><button data-v="geo" title="Fronteiras, expansão, comércio e dutos; sem campos nem bacias">Geopolítica</button><button data-v="limpo" title="Só o território e os vizinhos">Limpo</button></div><span class="vcust small" title="Você alterou camadas da visão escolhida. Use ↺ Restaurar para voltar ao padrão.">Personalizada</span></div>
+   <div class="lyl" id="lyList">
+    <div class="ly"><label class="lyh"><input type="checkbox" id="lFld" checked><span class="lyk"><span class="dot" style="background:var(--oil)"></span><span class="dot" style="background:var(--gas);margin-left:-4px"></span></span><span class="lyn">Campos de petróleo e gás <span class="small mut">· vazado: não desenvolvido</span></span></label><button type="button" class="lyx" aria-expanded="false" title="Detalhes dos campos">▸</button>
+     <div class="lysub">
+      <label class="opt" title="Esconde do mapa os campos de importância média e baixa. A produção deles continua nos gráficos e totais."><input type="checkbox" id="lFimp" checked> <span>Só campos principais <span class="small mut">· os demais seguem somados na produção</span></span></label>
+      <label class="opt" title="Dono do recurso, risco e renda do Estado em cada regime"><input type="checkbox" id="lReg"> <span>Cor pelo <b>regime</b> <span class="small mut">· dono, risco e renda</span></span></label><div id="regLeg" class="small" hidden></div>
+      <label class="opt"><input type="checkbox" id="lNames"> Nomes dos campos</label>
+      <label class="opt"><input type="checkbox" id="lOps"> Operadora no ano</label>
+      <label class="opt" title="Área do marcador proporcional à produção média aproximada do campo no ano (gás convertido em barris de óleo equivalente)"><input type="checkbox" id="lFsz" checked> Tamanho pela produção do ano</label>
+     </div></div>
+    <div class="ly"><label class="lyh"><input type="checkbox" id="lPip" checked><span class="lyk"><span class="sw" style="color:var(--oil);border-top-style:solid;border-top-width:3px"></span><span class="sw" style="color:var(--gas);border-top-style:solid;border-top-width:3px"></span></span><span class="lyn">Dutos em operação</span></label><button type="button" class="lyx" aria-expanded="false" title="Detalhes dos dutos">▸</button>
+     <div class="lysub">
+      <label class="opt"><input type="checkbox" id="lPname" checked> Nomes dos dutos</label>
+      <label class="opt"><input type="checkbox" id="lFlow" checked> Espessura pelo fluxo do ano</label>
+      <label class="opt" title="Barris, chamas e navios percorrendo dutos e rotas em operação, da origem ao destino"><input type="checkbox" id="lMove" checked> Movimento nos dutos e rotas</label>
+     </div></div>
+    <div class="ly"><label class="lyh" title="Planejado: tracejado. Parado ou destruído: pontilhado. Sempre na cor do produto."><input type="checkbox" id="lPlan"><span class="lyk"><span class="sw" style="color:var(--oil);border-top-style:dashed;border-top-width:3px"></span><span class="sw" style="color:var(--gas);border-top-style:dotted;border-top-width:4px"></span></span><span class="lyn">Projetos planejados e parados</span></label></div>
+    <div class="ly"><label class="lyh"><input type="checkbox" id="lHub" checked><span class="lyk"><span class="hubk"></span></span><span class="lyn">Nós e terminais</span></label></div>
+    <div class="ly"><label class="lyh" title="Terminais de GNL (triângulo) e principais rotas de navios-tanque (traço-ponto), na cor do produto"><input type="checkbox" id="lSea" checked><span class="lyk"><span class="lngk"></span><span class="sw" style="color:var(--gas);border-top-style:dashed;border-top-width:2px"></span></span><span class="lyn">GNL e rotas marítimas</span></label></div>
+    <div class="ly"><label class="lyh"><input type="checkbox" id="lBas" checked><span class="lyk"><span class="bask"></span></span><span class="lyn">Bacias sedimentares <span class="small mut">· províncias do USGS</span></span></label><button type="button" class="lyx" aria-expanded="false" title="Detalhes das bacias">▸</button>
+     <div class="lysub">
+      <span class="small lnote" id="basLeg"></span>
+      <div class="opt" style="display:flex;align-items:center;gap:6px;min-height:25px"><label title="Opacidade do preenchimento das bacias" style="display:flex;align-items:center;gap:6px;flex:1">Cor <input type="range" id="bOp" aria-label="Opacidade das bacias" min="10" max="70" step="5" value="20" style="flex:1;height:18px;accent-color:var(--verde)"><span id="bOpV" class="small mut" style="width:2.6em">20%</span></label></div>
+     </div></div>
+    <div class="ly"><label class="lyh lysel" title="Marcos da expansão territorial do Império Russo"><span class="lyk"><span class="dia"></span></span><span class="lyn">Expansão do Império</span><select id="lExp" aria-label="Quando mostrar os marcos da expansão do Império"><option value="imp" selected>Só até 1917</option><option value="all">Sempre</option><option value="off">Desligada</option></select></label></div>
+    <div class="ly"><label class="lyh"><input type="checkbox" id="lCtry" checked><span class="lyk"><span class="ctyk"></span></span><span class="lyn">Países e povos vizinhos</span></label><button type="button" class="lyx" aria-expanded="false" title="Detalhes dos países">▸</button>
+     <div class="lysub">
+      <label class="opt" title="Os nomes dos outros países ficam ocultos e aparecem ao passar o mouse perto de cada um (Rússia e URSS ficam sempre)"><input type="checkbox" id="lCtryHov"> Nomes só ao passar o mouse</label>
+     </div></div>
+    <div class="ly"><label class="lyh" title="Quadro com os países que compravam e vendiam petróleo e gás da Rússia/URSS no ano; os nomes desses países ficam destacados no mapa"><input type="checkbox" id="lTrade" checked><span class="lyk">⇄</span><span class="lyn">Comércio exterior</span></label><button type="button" class="lyx" aria-expanded="false" title="Detalhes do comércio">▸</button>
+     <div class="lysub">
+      <label class="opt" title="Volume de petróleo e gás sob o nome dos 5 maiores parceiros do ano"><input type="checkbox" id="lTv"> Volume sob o nome dos parceiros</label>
+     </div></div>
+    <div class="ly"><label class="lyh" title="Aliados (🤝, azul claro) e inimigos em guerra, conflito ou Guerra Fria (⚔️, hachurado vermelho) da Rússia/URSS no ano; clique no nome para ler"><input type="checkbox" id="lRel"><span class="lyk">🤝</span><span class="lyn">Alianças e guerras</span></label></div>
+    <div class="ly"><label class="lyh lysel" title="Principais: a capital de cada época e as cidades russas com mais de 1 milhão de habitantes. Todas: também polos de petróleo e gás, portos e capitais vizinhas. Nomes mudam com a época."><span class="lyk"><span class="cityk"></span></span><span class="lyn">Cidades</span><select id="lCity" aria-label="Quais cidades mostrar"><option value="off" selected>Nenhuma</option><option value="main">Principais</option><option value="all">Todas</option></select></label></div>
+   </div>
+   <details id="aparDet" class="advdet"><summary>Aparência <span class="small mut">· fronteiras, fundo e relevo</span></summary>
+    <label class="opt sel"><span>Fronteiras</span><select id="bd" aria-label="Fronteiras">
+    <option value="auto" selected>Histórica, pelo ano</option><option value="emp">Império (1914)</option><option value="ussr">URSS</option><option value="ru">Rússia atual</option></select></label>
+    <div id="mlBase" hidden>
+    <label class="opt sel"><span>Fundo</span><select id="mlBaseSel" aria-label="Fundo do mapa"><option value="flat" selected>Plano</option><option value="relief">Relevo</option><option value="night">Noturno</option></select></label>
+    <div class="opt aprow" id="mlRelRow"><label title="Intensidade do sombreado do relevo"><span>Relevo</span><input type="range" id="mlRelAmt" aria-label="Intensidade do relevo" min="0" max="100" value="40"><span class="small mut" id="mlRelV">40%</span></label></div>
+    <span class="small lnote mut" id="mlBaseNote"></span></div>
+   </details>
   </div>
   </div>
   <div class="panel" id="info" hidden></div>
@@ -685,13 +726,14 @@ body.chart-fs #chartSec .fig{flex:1 1 auto!important;min-height:180px!important;
   <div class="chead">
    <h2>Produção, preço, câmbio e governantes</h2>
    <div class="chartbar">
-    <label class="opt ser" title="Produção de petróleo da Rússia (kbpd)"><input type="checkbox" id="cOil" checked><span class="sw" style="color:var(--chOil)"></span> <span class="lt">Produção de petróleo — Rússia (kbpd)</span><span class="ls">Produção de petróleo</span></label>
-    <label class="opt ser" title="Produção de petróleo do Império Russo e da URSS (kbpd)"><input type="checkbox" id="cOilT" checked><span class="sw" style="color:var(--chOil);border-top-style:dashed"></span> <span class="lt">Produção de petróleo — Império/URSS (kbpd)</span><span class="ls">Petróleo Império/URSS</span></label>
-    <label class="opt ser" title="Produção de gás natural da Rússia (Mm³/d)"><input type="checkbox" id="cGas" checked><span class="sw" style="color:var(--chGas)"></span> <span class="lt">Produção de gás — Rússia (Mm³/d)</span><span class="ls">Produção de gás</span></label>
-    <label class="opt op" title="Preço do petróleo Brent (US$/barril)"><input type="checkbox" id="cPrice" checked><span class="sw" style="color:var(--chBrent)"></span> <span class="lt"><span class="gl" data-g="brent">Preço Brent</span> (US$/barril)</span><span class="ls">Preço Brent</span></label>
-    <label class="opt op" title="Taxa de câmbio (rublos por dólar)"><input type="checkbox" id="cFx" checked><span class="sw" style="color:var(--fx);border-top-style:dotted"></span> <span class="lt">Câmbio (₽ por US$)</span><span class="ls">Câmbio (₽/US$)</span></label>
+    <label class="opt ser" title="Produção de petróleo da Rússia (kbpd)"><input type="checkbox" id="cOil" checked><span class="sw" style="color:var(--chOil)"></span> <span class="lt">Produção de petróleo — Rússia (kbpd)</span><span class="ls">Petróleo</span></label>
+    <label class="opt ser" title="Produção de petróleo do Império Russo e da URSS (kbpd)"><input type="checkbox" id="cOilT" checked><span class="sw" style="color:var(--chOil);border-top-style:dashed"></span> <span class="lt">Produção de petróleo — Império/URSS (kbpd)</span><span class="ls">Império/URSS</span></label>
+    <label class="opt ser" title="Produção de gás natural da Rússia (Mm³/d)"><input type="checkbox" id="cGas" checked><span class="sw" style="color:var(--chGas)"></span> <span class="lt">Produção de gás — Rússia (Mm³/d)</span><span class="ls">Gás</span></label>
+    <label class="opt op" title="Preço do petróleo Brent (US$/barril)"><input type="checkbox" id="cPrice" checked><span class="sw" style="color:var(--chBrent)"></span> <span class="lt"><span class="gl" data-g="brent">Brent</span></span><span class="ls">Brent</span></label>
+    <label class="opt op" title="Taxa de câmbio (rublos por dólar)"><input type="checkbox" id="cFx" checked><span class="sw" style="color:var(--fx);border-top-style:dotted"></span> <span class="lt">Câmbio</span><span class="ls">Câmbio</span></label>
     <label class="opt gp" hidden title="Preço de importação na fronteira alemã até 2015; TTF (Países Baixos) desde 2016. Fonte: FMI"><input type="checkbox" id="cEu" checked><span class="sw" style="color:var(--gEu)"></span> <span class="lt">Preço gás Europa (<span class="gl" data-g="ttf">TTF</span>, US$/MMBtu)</span><span class="ls">Preço gás Europa (TTF)</span></label>
     <label class="opt gp" hidden title="Platts JKM: GNL à vista entregue no Japão, Coreia, Taiwan e China, desde 2009"><input type="checkbox" id="cJkm" checked><span class="sw" style="color:var(--gJkm);border-top-style:dashed"></span> <span class="lt">Preço GNL Ásia (<span class="gl" data-g="jkm">JKM</span>, US$/MMBtu)</span><span class="ls">Preço GNL Ásia (JKM)</span></label>
+    <label class="opt tp" hidden title="Saldo líquido comercial (exportação menos importação)"><input type="checkbox" id="cNet"><span class="sw" style="color:var(--ink);border-top-style:dashed"></span> <span class="lt">Saldo líquido</span><span class="ls">Saldo</span></label>
    </div>
    <button type="button" class="srcb" id="chartSrc" aria-label="Fontes e notas do gráfico" title="Fontes e notas">ⓘ</button>
    <div class="seg" id="cmode" role="group" aria-label="O que o gráfico mostra"><button data-m="" class="on">Geral</button><button data-m="b" title="Produção empilhada por bacia (toda a bacia, inclusive fora da Rússia depois de 1991)">Bacias</button><button data-m="t" title="Exportações por país de destino (acima do zero) e importações por país de origem (abaixo do zero)">Comércio</button><button data-m="e" title="Produção por empresa operadora (petróleo: produção total de cada empresa desde 1993; gás: campos do atlas; o restante do total nacional em “outras”). Passe o mouse para ver os ativos no mapa; clique para abrir a ficha">Empresas</button><button data-m="s" title="Fluxos: bacias, rotas e países de destino, no ano selecionado (petróleo em kbpd, gás em Mm³/d)">Fluxos</button><button data-m="w" title="Produção de cada país no mundo, com a participação da Rússia; EUA, Rússia, Arábia Saudita e Brasil em destaque">Mundo</button></div>
@@ -708,7 +750,7 @@ body.chart-fs #chartSec .fig{flex:1 1 auto!important;min-height:180px!important;
 <script>window.ML_BASE="vendor/";</script>
 <script src="vendor/d3.min.js"></script>
 <script src="vendor/topojson-client.min.js"></script>
-<script src="data.js?v=ws5"></script>
+<script src="data.js?v=ws6"></script>
 <script src="portraits.js?v=ws4"></script>
 <script src="chart_style.js?v=cores1"></script>
 <script>
@@ -850,7 +892,7 @@ function lineLeg(){const el=$("#lineLeg");if(el.hidden)return;const m=borderMode
  const it=(on,s1,t)=>`<li class="${on?"":"off"}">${s1}<span>${t}</span></li>`;
  // amostra de duto: metade preta (óleo), metade amarela (gás)
  const sp=(dash,w,cap)=>`<svg width="34" height="8" aria-hidden="true">${[[1,16,C("--oil")],[18,33,C("--gas")]].map(([a,b,c])=>`<line x1="${a}" y1="4" x2="${b}" y2="4" stroke="${c}" stroke-width="${w}"${dash?` stroke-dasharray="${dash}"`:""}${cap?' stroke-linecap="round"':""}/>`).join("")}</svg>`;
- el.innerHTML=`<ul>`+
+ el.innerHTML=`<h3><span>Legenda das linhas</span><button type="button" class="pmin" data-llx aria-label="Fechar legenda" title="Fechar (Esc)">×</button></h3><ul>`+
   it(imp,sw(C("--empInk"),"5 3",1.6),"<b>Império Russo</b> (até 1917), traçado aproximado")+
   it(m==="ussr"||(m==="emp"&&hk>=1918),sw(C("--suRed"),null,1.6),"<b>URSS</b> (1918–1991)")+
   it(m==="ussr",sw(C("--mute"),"2 3",1.2),"<b>Repúblicas soviéticas</b>, limites internos")+
@@ -865,10 +907,13 @@ function lineLeg(){const el=$("#lineLeg");if(el.hidden)return;const m=borderMode
   it(true,`<svg width="34" height="12" aria-hidden="true"><path d="M17,1L23,11L11,11Z" fill="${C("--gas")}" stroke="${C("--gasEdge")}" stroke-width="1.2"/></svg>`,"<b>Terminal de GNL</b>")+
   `</ul>`;}
 window.__atlasLineLeg=lineLeg;
+function lineLegShow(on){const el=$("#lineLeg");el.hidden=!on;const b=document.querySelector('#mapKey [data-mka="full"]');if(b)b.setAttribute("aria-expanded",String(on));if(on)lineLeg();}
+$("#lineLeg").addEventListener("click",e=>{if(e.target.closest("[data-llx]"))lineLegShow(false);});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#lineLeg").hidden)lineLegShow(false);});
 // painel "Mapa": camadas, visões e legenda num só lugar, junto dos botões do mapa
 function mapPanelShow(on){
  if(document.body.classList.contains("ws3")){if(window.__ws3Tab)window.__ws3Tab(on?"filters":"charts");return;}
- const el=$("#mapPanel");el.hidden=!on;$("#zLeg").setAttribute("aria-expanded",String(on));$("#zLeg").textContent=on?"Mapa ▴":"Mapa ▾";if(on)lineLeg();}
+ const el=$("#mapPanel");el.hidden=!on;$("#zLeg").setAttribute("aria-expanded",String(on));$("#zLeg").textContent=on?"Filtros ▴":"Filtros ▾";}
 $("#bOp").addEventListener("input",e=>{$("#bOpV").textContent=e.target.value+"%";update();});
 $("#zLeg").addEventListener("click",e=>{
  e.stopPropagation();
@@ -908,7 +953,7 @@ function mapKeyUpdate(){
 $("#mapKey").addEventListener("click",e=>{
  const b=e.target.closest("button[data-mka]");if(!b)return;
  if(b.dataset.mka==="toggle"){MKMIN=!MKMIN;store.set("atlasMapKey",MKMIN?"0":"1");mapKeyUpdate();}
- else if(b.dataset.mka==="full"){mapPanelShow(true);const d=$("#legDet");if(d){d.open=true;lineLeg();d.scrollIntoView({block:"nearest"});}}
+ else if(b.dataset.mka==="full")lineLegShow($("#lineLeg").hidden);
 });
 function kpiUpdate(){
  const el=$("#kpiBar");if(!el)return;
@@ -1379,10 +1424,22 @@ var COMMIT=null;// último ano escolhido por clique (linha do tempo, botões, gr
 function setYear(y,fromChart){if(state.pin&&state.pin.y!==Math.min(y,2026)){state.pin=null;state.eraGo=null;}YEAR=y;if(!fromChart)COMMIT=y;const el=$("#year");el.value=Math.round(yearToPos(y));el.setAttribute("aria-valuetext",y>=2026?"Hoje":String(y));update();evText();eraBtns();if(!fromChart){const yc=Math.min(y,2025);if(yc<FROM||yc>TO){const sp=TO-FROM,a=Math.round(Math.max(CH_MIN,yc)-sp/2);setRange(a,a+sp);}markChart(y);}if(typeof markTimelineLeader==="function")markTimelineLeader(y);}
 function fitBandLabels(){
  const eb=$("#eraband");if(!eb)return;
+ /* nomes mais curtos, do mais longo ao mais curto, para o texto continuar visível quando o trecho é estreito */
+ const ALT={"Partilha / Pré-Sal":["Partilha","Pré-Sal"],"Contratos de risco":["Risco"],"Concessão (ANP)":["Concessão","ANP"],"Mercado aberto":["Aberto"],"Império / Minas":["Império"],"Monopólio":["Monop."],
+  "Capitalismo de Estado":["Cap. de Estado","Estatal"],"Plano soviético":["Plano"],"Privatização":["Privat."],
+  "Castelo Branco":["Castelo"],"Costa e Silva":["Costa"],"Ranieri Mazzilli":["Mazzilli"],"Rep. Velha":["Rep."],"Getúlio":["GV"],"Pedro II":["P. II"],"Transição":["Trans."],"Sanções":["Sanç."]};
  eb.querySelectorAll(".tld,.trg").forEach(el=>{
   el.classList.remove("narrow");
   const sp=el.querySelector("i");if(!sp)return;
-  if(el.clientWidth<26||sp.scrollWidth>el.clientWidth-2)el.classList.add("narrow");
+  const full=sp.dataset.f||(sp.dataset.f=sp.textContent);sp.textContent=full;
+  const w=el.clientWidth;
+  if(w<22){el.classList.add("narrow");return;}
+  const fits=()=>sp.scrollWidth<=w-2;
+  if(fits())return;
+  for(const a of (ALT[full]||[])){sp.textContent=a;if(fits())return;}
+  const base=(ALT[full]||[]).slice(-1)[0]||full;
+  for(let n=base.length-1;n>=5;n--){sp.textContent=base.slice(0,n).trim()+".";if(fits())return;}
+  sp.textContent=full;el.classList.add("narrow");
  });
 }
 function markTimelineLeader(yv){
@@ -1430,7 +1487,7 @@ function markTimelineLeader(yv){
   const es=e.target.closest(".eseg");
   if(es){e.stopPropagation();stopPlay();lockYear=null;const a=+es.dataset.from,b=+es.dataset.to;if(isFinite(a)&&isFinite(b)){if(YEAR<a||YEAR>b)setYear(Math.min(YE,Math.max(Y0,a)));zoomChartPeriod(a,b);}}
  });
- TST=null;tStops();markTimelineLeader(YEAR);requestAnimationFrame(fitBandLabels);addEventListener("resize",fitBandLabels);}
+ TST=null;tStops();markTimelineLeader(YEAR);requestAnimationFrame(fitBandLabels);addEventListener("resize",fitBandLabels);if(window.ResizeObserver&&!window._fbRO&&$("#eraband")){window._fbRO=new ResizeObserver(()=>requestAnimationFrame(fitBandLabels));window._fbRO.observe($("#eraband"));}}
 let cRaf=0,cPend=null;function setYearSoon(y){cPend=y;if(!cRaf)cRaf=requestAnimationFrame(()=>{cRaf=0;if(cPend!==YEAR)setYear(cPend,true);});}
 let yRaf=0,yPend=null;
 // a barra de anos só para em anos com mudança de informação: eventos, eras, fronteiras, governantes, campos, dutos, operadoras e nomes de cidades
@@ -1476,10 +1533,10 @@ window.__atlasSetProd=setProdMode;
 function syncProd(){const f=$("#lFld").checked,p=$("#lPip").checked||$("#lPlan").checked,{o,g,r}=prodState();
  $("#lOil").checked=f&&o;$("#lGas").checked=f&&g;$("#lPo").checked=p&&o;$("#lPg").checked=p&&g;if($("#lPr"))$("#lPr").checked=p&&r;}
 // visões prontas: um clique ajusta todas as camadas
-const UIK=["pOil","pGas","pRef","lFld","lReg","lPip","lPlan","lHub","lSea","lBas","lCtry","lTrade","lTv","lRel","lNames","lOps","lFsz","lFlow","lPname","bLine","lCtryHov","lMove"],UIS=["bd","lExp","lCity","bOp"];
-const VIEWS={geral:{p:"a",on:["lFld","lPip","lHub","lSea","lBas","lCtry","lTrade","lFsz","lFlow","lPname","lMove"],bd:"auto",lExp:"imp",lCity:"off",bOp:"45"},
- oil:{p:"o",on:["lFld","lPip","lHub","lSea","lBas","lCtry","lFsz","lFlow","lPname","lMove"],bd:"auto",lExp:"off",lCity:"off",bOp:"45"},
- gas:{p:"g",on:["lFld","lPip","lHub","lSea","lBas","lCtry","lFsz","lFlow","lPname","lMove"],bd:"auto",lExp:"off",lCity:"off",bOp:"45"},
+const UIK=["pOil","pGas","pRef","lFld","lReg","lPip","lPlan","lHub","lSea","lBas","lCtry","lTrade","lTv","lRel","lNames","lOps","lFsz","lFlow","lPname","lCtryHov","lMove"],UIS=["bd","lExp","lCity","bOp"];
+const VIEWS={geral:{p:"a",on:["lFld","lPip","lHub","lSea","lBas","lCtry","lTrade","lFsz","lFlow","lPname","lMove"],bd:"auto",lExp:"imp",lCity:"off",bOp:"20"},
+ oil:{p:"o",on:["lFld","lPip","lHub","lSea","lBas","lCtry","lFsz","lFlow","lPname","lMove"],bd:"auto",lExp:"off",lCity:"off",bOp:"20"},
+ gas:{p:"g",on:["lFld","lPip","lHub","lSea","lBas","lCtry","lFsz","lFlow","lPname","lMove"],bd:"auto",lExp:"off",lCity:"off",bOp:"20"},
  geo:{p:"a",on:["lPip","lHub","lSea","lCtry","lTrade","lRel","lFlow"],bd:"auto",lExp:"all",lCity:"main"},
  limpo:{p:"a",on:["lCtry"],bd:"auto",lExp:"off",lCity:"off"}};
 let VIEW=PERSIST_UI?(store.get("atlasView")||"geral"):"geral";
@@ -1488,18 +1545,10 @@ function saveUI(){const o={v:VIEW};UIK.forEach(k=>o[k]=$("#"+k).checked);UIS.for
 function applyView(v){const s=VIEWS[v];if(!s)return;VIEW=v;const ref=$("#pRef")&&$("#pRef").checked;UIK.forEach(k=>$("#"+k).checked=s.on.includes(k));UIS.forEach(k=>{if(s[k]!=null)$("#"+k).value=s[k];});if($("#lFimp"))$("#lFimp").checked=(v==="geral"||v==="oil"||v==="gas");$("#bOpV").textContent=$("#bOp").value+"%";if($("#pRef"))$("#pRef").checked=ref;setProdMode(s.p);markView();saveUI();update();}
 document.querySelectorAll("#views button").forEach(b=>b.addEventListener("click",()=>applyView(b.dataset.v)));
 // filtro de análise → camadas do mapa (só as camadas ligadas a cada tipo; nomes, volumes e contornos ficam como o usuário deixou)
-const ANA_LAY=["lFld","lPip","lPlan","lHub","lSea","lBas","lTrade","lRel"];
-function anaLayers(){const O=ANA.has("O"),G=ANA.has("G"),M=ANA.has("M"),H=ANA.has("P"),on=new Set();
- if(O||G)["lFld","lPip","lHub","lBas"].forEach(k=>on.add(k));
- if((O||G)&&$("#lPlan").checked)on.add("lPlan");
- if(M)["lSea","lTrade"].forEach(k=>on.add(k));
- if(H)on.add("lRel");
- ANA_LAY.forEach(k=>{const el=$("#"+k);if(el)el.checked=on.has(k);});
- setProdMode(O&&!G?"o":G&&!O?"g":"a");$("#lExp").value=H?"imp":"off";VIEW="";markView();saveUI();}
 function setAna(){store.set("atlasAna",[...ANA].join("")||"-");store.set("atlasSco",[...SCO].join("")||"-");evyBuild();TST=null;}
 document.querySelectorAll("#ana input").forEach(i=>{const S=i.hasAttribute("data-sc")?SCO:ANA;i.checked=S.has(i.value);i.addEventListener("change",()=>{
  if(i.checked)S.add(i.value);else S.delete(i.value);
- setAna();if(S===ANA)anaLayers();eraPanel();evText();eraBtns();update();});});
+ setAna();eraPanel();evText();eraBtns();update();});});
 
 // ---------- celular: abas sob o mapa (História, Gráfico, Comércio, Governante), filtros recolhidos ----------
 const isMob=()=>matchMedia("(max-width:700px)").matches;
@@ -1529,7 +1578,7 @@ function trRestore(S){let o=null;try{o=JSON.parse(S.ui||"null");}catch(e){}
  $("#pEra").checked=S.pEra;$("#cOil").checked=S.oil!==false;$("#cOilT").checked=S.oilT!==false;$("#cGas").checked=S.gas!==false;$("#cFx").checked=!!S.fx;$("#cPrice").checked=S.pr!==false;trChart({m:S.cm,f:S.cf,wv:S.wv,r:[S.from,S.to]});syncProd();markView();saveUI();
  setYear(S.y);if(S.ml&&window.mlEngine&&mlEngine.on)mlEngine.setCam(S.ml);}
 function trChart(c){if(!c)return;const b=document.querySelector(`#cmode button[data-m="${c.m||""}"]`);CMODE=c.m||"";document.querySelectorAll("#cmode button").forEach(x=>x.classList.toggle("on",x===b));
- if(c.f){CF=c.f;document.querySelectorAll("#cfuel button").forEach(x=>x.classList.toggle("on",x.dataset.f===CF));}if(c.wv){WV=c.wv;document.querySelectorAll("#cwv button").forEach(x=>x.classList.toggle("on",x.dataset.v===WV));}if(CMODE==="w"&&!WPD)wpLoad();syncBar();if(c.r)setRange(c.r[0],c.r[1]);else chartDraw();}
+ if(c.f){CF=c.f;document.querySelectorAll("#cfuel button").forEach(x=>x.classList.toggle("on",x.dataset.f===CF));}if(c.wv){WV=c.wv;document.querySelectorAll("#cwv button").forEach(x=>x.classList.toggle("on",x.dataset.v===WV));}if($("#cNet"))$("#cNet").checked=!!c.net;if(CMODE==="w"&&!WPD)wpLoad();syncBar();if(c.r)setRange(c.r[0],c.r[1]);else chartDraw();}
 function trFly(v,h){if(window.mlEngine&&mlEngine.on&&mlEngine.flyTrail)mlEngine.flyTrail(v,h);}
 // janela do gráfico na trilha: aplica zoom focado na área de interesse da parada (ano, faixa e anotações)
 function trRange(st){const c=st.ch;if(!c||!c.r)return undefined;
@@ -1624,7 +1673,7 @@ window.__mlCtx={get FIELDS(){return FIELDS},get PIPES(){return PIPES},get LNG(){
  get EXP(){return EXP},get REL(){return REL},tradeAt,tNorm,BCMD,expVisible,bprod,fmtN,trNm,
  get relMap(){return RELNOW},get BASEK(){return BASEK||""},get TRL(){return TRL},relUpdate,
  get FXRM(){return FXRM.matches},infoOpen:()=>!$("#info").hidden,borderMode,histKey,baseKey,HNAME,get LR(){return LR},get LBLY(){return LBLY},USSR_IDS,get WT(){return GEOW},get HIST(){return HIST}};
-function loadML(){if(window.mlEngine&&mlEngine.start)return mlEngine.start();const sc=document.createElement("script");sc.src="ml.js?v=ws19";sc.onload=()=>mlEngine.start();document.head.appendChild(sc);}
+function loadML(){if(window.mlEngine&&mlEngine.start)return mlEngine.start();const sc=document.createElement("script");sc.src="ml.js?v=ws23";sc.onload=()=>mlEngine.start();document.head.appendChild(sc);}
 $("#bd").addEventListener("change",update);
 // menus suspensos (Camadas, Como usar, Fontes)
 document.querySelectorAll("[data-pop]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();const el=$("#"+b.dataset.pop);const open=el.hidden;
@@ -1635,7 +1684,13 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){document.querySelec
 // fechar dos menus suspensos (Como usar, Fontes) e memória dos ajustes avançados do menu Mapa
 document.querySelectorAll(".pop").forEach(p=>{if(p.querySelector(":scope>.popx"))return;const x=document.createElement("button");x.type="button";x.className="popx";x.setAttribute("aria-label","Fechar");x.title="Fechar (Esc)";x.textContent="×";
  x.addEventListener("click",e=>{e.stopPropagation();p.hidden=true;document.querySelectorAll("[data-pop]").forEach(b=>b.setAttribute("aria-expanded","false"));});p.insertBefore(x,p.firstChild);});
-{const ad=$("#advDet");if(ad){ad.open=document.body.classList.contains("ws3")?true:(PERSIST_UI&&store.get("atlasAdv")==="1");ad.addEventListener("toggle",()=>store.set("atlasAdv",ad.open?"1":"0"));}}
+{const ad=$("#aparDet");if(ad){ad.open=PERSIST_UI&&store.get("atlasApar")==="1";ad.addEventListener("toggle",()=>store.set("atlasApar",ad.open?"1":"0"));}}
+{let LYO=[];if(PERSIST_UI){try{LYO=JSON.parse(store.get("atlasLyOpen")||"[]");}catch(e){}}
+ document.querySelectorAll("#lyList .ly").forEach(ly=>{const x=ly.querySelector(".lyx"),k=ly.querySelector(".lyh input");if(!x||!k)return;
+  const set=on=>{ly.classList.toggle("open",on);x.setAttribute("aria-expanded",String(on));x.textContent=on?"▾":"▸";};
+  set(LYO.includes(k.id));
+  x.addEventListener("click",()=>{const on=!ly.classList.contains("open");set(on);LYO=LYO.filter(i=>i!==k.id);if(on)LYO.push(k.id);store.set("atlasLyOpen",JSON.stringify(LYO));});});
+ $("#lyReset").addEventListener("click",()=>{const v=document.body.classList.contains("estudar")&&$('#views button[data-v="simples"]')?"simples":"geral";const b=$(`#views button[data-v="${v}"]`);if(b)b.click();});}
 function setChartFs(on){const sec=$("#chartSec");if(sec){if(on){if(sec.parentNode!==document.body){sec.__fsParent=sec.parentNode;sec.__fsNext=sec.nextSibling;document.body.appendChild(sec);}}else if(sec.__fsParent){sec.__fsParent.insertBefore(sec,sec.__fsNext&&sec.__fsNext.parentNode===sec.__fsParent?sec.__fsNext:null);sec.__fsParent=null;sec.__fsNext=null;}}document.body.classList.toggle("chart-fs",!!on);const b=$("#chartFsBtn");if(b){b.textContent=on?"✕ Sair":"⤢ Tela cheia";b.title=on?"Sair da tela cheia (Esc)":"Abrir gráfico em tela cheia";}requestAnimationFrame(()=>{chartDraw();if(CMODE==="s"&&window.fluxosRender)window.fluxosRender(true);});}
 window.__atlasSetChartFs=setChartFs;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("chart-fs"))setChartFs(false);});
@@ -1717,7 +1772,7 @@ applyChartMode(PERSIST_UI?(store.get("atlasChartMode")||(store.get("atlasChart")
 const KO=20.08,KG=1000/365;
 const CH_MIN=1870,CH_SPAN=2025-CH_MIN;
 const ch=d3.select("#chart");let lockYear=null,FROM=1965,TO=2025,HOVER=false,DRAG=null;let CMODE="",CF="o";window.ATLAS_CH={fromTo:()=>[FROM,TO],setRange:(a,b)=>setRange(a,b),modo:()=>CMODE,interp:interp,KO:KO,KG:KG};
-function syncBar(){const FU=CMODE?CF:"";document.querySelectorAll("#chartSec .chartbar label.op,#chartSec .chartbar label.gp").forEach(l=>l.style.display=CMODE==="w"?"none":"");document.querySelectorAll("#chartSec .chartbar label.ser").forEach(l=>l.hidden=!!FU);document.querySelectorAll("#chartSec .chartbar label.op").forEach(l=>l.hidden=FU==="g");document.querySelectorAll("#chartSec .chartbar label.gp").forEach(l=>l.hidden=FU!=="g");$("#cfuel").hidden=!CMODE;$("#cwv").hidden=CMODE!=="w";$("#chartSec").classList.toggle("bmode",!!CMODE);}
+function syncBar(){const FU=CMODE?CF:"";document.querySelectorAll("#chartSec .chartbar label.op,#chartSec .chartbar label.gp").forEach(l=>l.style.display=CMODE==="w"?"none":"");document.querySelectorAll("#chartSec .chartbar label.ser").forEach(l=>l.hidden=!!FU);document.querySelectorAll("#chartSec .chartbar label.op").forEach(l=>l.hidden=FU==="g");document.querySelectorAll("#chartSec .chartbar label.gp").forEach(l=>l.hidden=FU!=="g");document.querySelectorAll("#chartSec .chartbar label.tp").forEach(l=>l.hidden=CMODE!=="t");$("#cfuel").hidden=!CMODE;$("#cwv").hidden=CMODE!=="w";$("#chartSec").classList.toggle("bmode",!!CMODE);}
 // produção mundial por país (Energy Institute via Our World in Data, em Mtep): pré-carregada para alimentar o gráfico de colunas
 let WPD=null,WPL=null;const wpLoad=()=>WPL||(WPL=fetch("world_prod.json").then(r=>r.json()).then(d=>{WPD=d;chartDraw();if(window.__atlasWorldColDraw)window.__atlasWorldColDraw();}).catch(()=>{WPL=null;}));
 wpLoad();
@@ -1915,13 +1970,13 @@ function chartDraw(){const s=ch.node(),cleg=$("#chartLeg");if(!s)return;ch.selec
  setChartEmpty(false);
  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
  const compactWs3=document.body.classList.contains("ws3")&&!document.body.classList.contains("chart-fs");
- const small=W<620,tinyH=H<145;const F=FZ,Ef=Math.min(F,Math.max(0.68,W/(compactWs3?500:560)));const fs=compactWs3?Math.max(8.5,Math.min(10.5,10*Ef)):Math.max(9.5,11.5*Ef);const cw=fs*0.58;
+ const small=W<620,tinyH=H<145;const F=FZ,Ef=Math.min(F,Math.max(0.68,W/(compactWs3?500:560)));const fs=compactWs3?Math.max(9.5,Math.min(11.5,11*Ef)):Math.max(10.5,12.5*Ef);const cw=fs*0.58;
  const unitH=tinyH?Math.round(fs+8):Math.round(fs+12);
  const oW=FU==="g"?0:5.4*cw,gW=(gMax>0||WM==="g")?5.0*cw:0;
  const m={t:unitH,r:(!WM&&(showGasPx||showBrent))?Math.max(30,Math.round(5.2*cw)+10):10,b:tinyH?Math.round(12+8*Ef):Math.round((compactWs3?13:16)+(compactWs3?10:13)*Ef),l:Math.max(30,6+gW+(gW&&oW?8:2)+oW+2)};const oX=m.l-6-gW-(gW?8:0);
  if(H<44||W-m.l-m.r<24)return;
  if(m.t+m.b>H-18)m.t=Math.max(Math.round(fs+4),H-m.b-18);
- const ph=Math.max(18,H-m.t-m.b),canLab=W>=260&&ph>=72,lfs=small?Math.max(8.5,fs*0.88):fs*0.92;
+ const ph=Math.max(18,H-m.t-m.b),canLab=W>=260&&ph>=72,lfs=small?Math.max(9.5,fs*0.9):fs*0.92;
  const x=d3.scaleLinear([FROM,TO],[m.l,W-m.r]);
  // escalas ajustadas ao período visível (zoom): 5 divisões "redondas" para petróleo e gás; preço e câmbio em escalas próprias
  const nstep=v=>{if(!(v>0))return 1;const p=10**Math.floor(Math.log10(v)),r=v/p;return p*(r<=1?1:r<=2?2:r<=2.5?2.5:r<=3?3:r<=5?5:10);};
@@ -1994,9 +2049,14 @@ function chartDraw(){const s=ch.node(),cleg=$("#chartLeg");if(!s)return;ch.selec
   gT.selectAll("path.te").data(sE).join("path").attr("class","tarea te").attr("d",aE).attr("fill",d=>col(d.key)).attr("fill-opacity",.88).attr("stroke",C("--bg")).attr("stroke-width",.5);
   gT.selectAll("path.ti").data(sI).join("path").attr("class","tarea ti").attr("d",aI).attr("fill",d=>col(d.key.trim()==="Outros"?"":d.key)).attr("fill-opacity",.55).attr("stroke",C("--bg")).attr("stroke-width",.5);
   g.append("line").attr("x1",m.l).attr("x2",W-m.r).attr("y1",sc(0)).attr("y2",sc(0)).attr("stroke",C("--ink")).attr("stroke-width",1.2);
+  const showNet=!!($("#cNet")&&$("#cNet").checked);
+  if(showNet){const netL=d3.line().x(d=>x(d.y)).y(d=>sc(d.eTot-d.iTot)).curve(d3.curveMonotoneX)(R);
+   gD.append("path").attr("d",netL).attr("fill","none").attr("stroke",C("--bg")).attr("stroke-width",4.4).attr("stroke-opacity",.85).attr("pointer-events","none");
+   gD.append("path").attr("d",netL).attr("fill","none").attr("stroke",C("--ink")).attr("stroke-width",2).attr("stroke-dasharray","5 3").attr("pointer-events","none");}
   g.append("text").attr("x",m.l+4).attr("y",sc(0)-5).attr("font-size",fs*0.92).attr("font-weight",700).attr("fill",C("--mute")).attr("paint-order","stroke").attr("stroke",C("--bg")).attr("stroke-width",3).text("▲ exporta para");
   if(nI>0){const room=(H-m.b)-sc(0)>fs+8;g.append("text").attr("x",room?m.l+4:W-m.r-4).attr("y",room?sc(0)+fs+2:sc(0)-5).attr("text-anchor",room?"start":"end").attr("font-size",fs*0.92).attr("font-weight",700).attr("fill",C("--mute")).attr("paint-order","stroke").attr("stroke",C("--bg")).attr("stroke-width",3).text("▼ importa de");}
-  legHtml=TR.topE.slice(0,10).map(c=>`<span class="cl-i"><i class="cl-sw" style="background:${col(c)}"></i>${esc(c.replace(/ \(.*\)$/,""))}</span>`).join("")+`<span class="cl-i"><i class="cl-sw" style="background:#a3a7ab"></i>Outros</span>`;
+  const legC=[...new Set([...TR.topE,...TR.topI])].slice(0,10);
+  legHtml=legC.map(c=>`<span class="cl-i"><i class="cl-sw" style="background:${col(c)}"></i>${esc(c.replace(/ \(.*\)$/,""))}</span>`).join("")+`<span class="cl-i"><i class="cl-sw" style="background:#a3a7ab"></i>Outros</span>`+(showNet?`<span class="cl-i"><i class="cl-sw" style="width:14px;height:0;border-radius:0;border-top:2px dashed var(--ink)"></i>Saldo líquido</span>`:"");
   if(canLab){const minH=small?lfs+4:fs+2,lab=(S,neg)=>{const used=[];S.map(s1=>{const v=s1[s1.length-1],a=sc(neg?-v[0]:v[0]),b=sc(neg?-v[1]:v[1]),h=Math.abs(a-b),ym=(a+b)/2;return{nm:s1.key.trim().replace(/ \(.*\)$/,""),h,ym};}).filter(d=>d.h>minH).sort((a,b)=>b.h-a.h).slice(0,small?3:10).forEach(d=>{if(used.some(u=>Math.abs(u-d.ym)<lfs+2))return;used.push(d.ym);g.append("text").attr("x",x(TO)-4).attr("y",d.ym+lfs*0.35).attr("text-anchor","end").attr("font-size",lfs).attr("font-weight",700).attr("fill","#fff").attr("paint-order","stroke").attr("stroke","#0007").attr("stroke-width",2).attr("pointer-events","none").text(d.nm);});};lab(sE,false);lab(sI,true);}}
  if(FU){const cas=(d,col,w,da)=>{if(!d)return;gD.append("path").attr("d",d).attr("fill","none").attr("stroke",C("--bg")).attr("stroke-width",w+3.5).attr("stroke-opacity",.85).attr("stroke-linejoin","round").attr("pointer-events","none");gD.append("path").attr("d",d).attr("fill","none").attr("stroke",col).attr("stroke-width",w).attr("stroke-dasharray",da||null).attr("stroke-linecap","round").attr("pointer-events","none");};
   if(WM||(PG&&trNoPx())){}else if(PG){if($("#cEu").checked)cas(line(GASP.eu,y$),C("--gEu"),2.4);if($("#cJkm").checked)cas(line(GASP.jkm,y$),C("--gJkm"),2.2,"6 3");}
@@ -2120,9 +2180,10 @@ function ctip(yv,e){const fig=$("#fig");let t=document.querySelector("body>.ctip
  else if(s.BM){const R=BASINS.filter(b=>BPROD[b.n]).map(b=>[b,bprod(b,yv)[s.BM]]).filter(r=>r[1]>0.05).sort((a,b)=>b[1]-a[1]);const tot=d3.sum(R,r=>r[1]),u=s.BM==="o"?" kbpd":" Mm³/d";
   (compact?R.slice(0,4):R).forEach(([b,v])=>row(BCOL[b.n]||"#999",b.n.replace(/ \(.*\)$/,""),"≈ "+fmtN(v)+u));row("transparent","<b>Total</b>","≈ "+fmtN(tot)+u);pr();}
  else if(s.TM){const r=s.TR.rows.find(z=>z.y===yv),u=s.TM==="o"?" kbpd":" Mm³/d",f=v=>"≈ "+fmtN(v)+u,cz=c=>s.TR.TC.get(c)||"#a3a7ab";
-  if(r){const E=[...r.E].sort((a,b)=>b[1]-a[1]),I=[...r.I].sort((a,b)=>b[1]-a[1]),eT=E.slice(0,compact?3:8),iT=I.slice(0,compact?0:3);
+  if(r){const E=[...r.E].sort((a,b)=>b[1]-a[1]),I=[...r.I].sort((a,b)=>b[1]-a[1]),eT=E.slice(0,compact?3:8),iT=I.slice(0,compact?(E.length?2:4):4);
    if(E.length){rows.push(`<div class="cs">▲ Exporta${compact?"":" para"} · ${compact?f(r.eTot):"total "+f(r.eTot)}</div>`);eT.forEach(([c,v])=>row(cz(c),esc(c),f(v)));const ro=r.eTot-d3.sum(eT,d=>d[1]);if(!compact&&ro>0.5)row("#a3a7ab","outros",f(ro));}
-   if(I.length){rows.push(`<div class="cs">▼ Importa${compact?"":" de"} · ${compact?f(r.iTot):"total "+f(r.iTot)}</div>`);iT.forEach(([c,v])=>row(cz(c),esc(c),f(v)));const ri=r.iTot-d3.sum(iT,d=>d[1]);if(!compact&&ri>0.5)row("#a3a7ab","outros",f(ri));}
+   if(I.length){rows.push(`<div class="cs">▼ Importa${compact?"":" de"} · ${compact?f(r.iTot):"total "+f(r.iTot)}</div>`);iT.forEach(([c,v])=>row(cz(c),esc(c),f(v)));const ri=r.iTot-d3.sum(iT,d=>d[1]);if((!compact||!E.length)&&ri>0.5)row("#a3a7ab","outros",f(ri));}
+   if($("#cNet")&&$("#cNet").checked&&(E.length||I.length)){const net=r.eTot-r.iTot;row("var(--ink)","<b>Saldo líquido</b>",(net>=0?"+":"−")+fmtN(Math.abs(net))+u,"dashed");}
    if(!E.length&&!I.length)rows.push('<div class="cs">Sem comércio registrado</div>');}
   pr();}
  else{
@@ -2149,7 +2210,7 @@ function readout(yv){const el=$("#readout");if(yv==null||yv<CH_MIN||yv>2025){el.
   parts.push(R.length?`Total <b>≈ ${nf(E.tot)} ${u}</b> · `+R.slice(0,4).map(([k,v])=>`<span style="color:${CCOL[k]||"#999"}">●</span> ${esc(k==="outras"?"Outras":(COMP.find(c=>c.k===k)||{n:k}).n.replace(/ \(.*\)$/,"").replace(/ \/ .*/,""))} ${nf(v)}`).join(" · "):'<span class="small">Sem produção registrada neste ano</span>');}
  else if(CMODE==="t"){const t=yv>=1900?tradeAt(yv):null,cv=CF==="g"?BCMD:1;
   if(t){const E=(t[CF+"e"]||[]),I=(t[CF+"i"]||[]),se=d3.sum(E,r=>r[1])*cv,tt=se>0?ttot(CF,yv):null,eTot=tt!=null?Math.max(se,tt*cv):se,si=d3.sum(I,r=>r[1])*cv,TC=s&&s.TR?s.TR.TC:null;
-   parts.push(eTot||si?(eTot?`Exporta <b>≈ ${nf(eTot)} ${u}</b>`+(E.length?" · "+E.slice(0,4).map(([c,v])=>`${TC&&TC.get(c)?`<span style="color:${TC.get(c)}">●</span> `:""}${esc(c.replace(/ \(.*\)$/,""))} ${nf(v*cv)}`).join(" · "):""):"")+(eTot&&si?" · ":"")+(si?`Importa <b>≈ ${nf(si)} ${u}</b>`:""):'<span class="small">Sem comércio registrado neste ano</span>');}
+   parts.push(eTot||si?(eTot?`Exporta <b>≈ ${nf(eTot)} ${u}</b>`+(E.length?" · "+E.slice(0,4).map(([c,v])=>`${TC&&TC.get(c)?`<span style="color:${TC.get(c)}">●</span> `:""}${esc(c.replace(/ \(.*\)$/,""))} ${nf(v*cv)}`).join(" · "):""):"")+(eTot&&si?" · ":"")+(si?`Importa <b>≈ ${nf(si)} ${u}</b>`+(!eTot&&I.length?" · "+I.slice(0,4).map(([c,v])=>`${TC&&TC.get(c)?`<span style="color:${TC.get(c)}">●</span> `:""}${esc(c.replace(/ \(.*\)$/,""))} ${nf(v*cv)}`).join(" · "):""):""):'<span class="small">Sem comércio registrado neste ano</span>');}
   else parts.push('<span class="small">Sem dados de comércio neste ano</span>');}
  else if(CMODE==="w"&&WPD){const k=CF,z=wRu(k,yv),pc=v=>v.toFixed(1).replace(".",",")+"%";if(z.w){const F=k==="g"?"gás":"petróleo";
   if(z.r!=null)parts.push(`<span style="color:#d32f2f">Rússia: <b>${pc(z.r)}</b> do ${F} mundial</span>`);if(z.u!=null&&yv<=1991)parts.push(`<span style="color:#d32f2f">URSS: <b>${pc(z.u)}</b></span>`);
@@ -2163,7 +2224,7 @@ function readout(yv){const el=$("#readout");if(yv==null||yv<CH_MIN||yv>2025){el.
   if(FX[yv]&&$("#cFx").checked&&!trNoFx())parts.push(ChartStyle.readContext(`Câmbio ${FX[yv].toFixed(2).replace(".",",")} ₽/US$`));}
  el.innerHTML=`<div class="rl"><b>${yv}</b>${L?" · "+esc(L[0]):""}${parts.length?" · "+parts.join(" · "):""}</div>`;el.title=el.textContent;}
 const cro=new ResizeObserver(()=>{chartDraw();fitCPanel();});cro.observe($("#fig"));const mro=new ResizeObserver(()=>fitCPanel());mro.observe($("#mapbox"));
-["#cOil","#cOilT","#cGas","#cPrice","#cFx","#cEu","#cJkm"].forEach(s=>$(s).addEventListener("change",chartDraw));
+["#cOil","#cOilT","#cGas","#cPrice","#cFx","#cEu","#cJkm","#cNet"].forEach(s=>$(s).addEventListener("change",chartDraw));
 ChartStyle.bindHover(chartDraw);
 // ---------- tema claro / escuro global (sincronizado com o mapa e gráficos) ----------
 {const btn=$("#themeBtn"),mqD=matchMedia("(prefers-color-scheme: dark)");
@@ -2180,10 +2241,10 @@ const mo=new MutationObserver(()=>{_CC.clear();update();chartDraw();});mo.observ
 readout(null);eraPanel();
 }
 </script>
-<script src="capitulos.js?v=ws8"></script>
-<script src="fotos.js?v=ws8"></script>
-<script src="modo_simples.js?v=ws16"></script>
-<script src="interface2.js?v=ws16"></script>
+<script src="capitulos.js?v=ws9"></script>
+<script src="fotos.js?v=ws9"></script>
+<script src="modo_simples.js?v=ws19"></script>
+<script src="interface2.js?v=ws17"></script>
 <script src="fluxos.js?v=ws11"></script>
 <script src="boas_vindas.js?v=ws7"></script>
 </body>

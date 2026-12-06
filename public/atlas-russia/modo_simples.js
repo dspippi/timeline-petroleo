@@ -7,7 +7,7 @@
  // O que fica ligado na visão Simples (também a abertura do primeiro acesso): países, bacias, dutos (gás e petróleo) e rotas marítimas, com os nomes dos países ao passar o mouse.
  // Campos e gráfico de séries ficam desligados (voltam pelo painel Mapa e pelo botão do gráfico).
  var ON=["lPip","lCtry","lFlow","lMove","lCtryHov","lBas","lSea"];
- var OFF=["lFld","lReg","lHub","lTrade","lTv","lRel","lNames","lOps","lFsz","lPname","bLine","lPlan"];
+ var OFF=["lFld","lReg","lHub","lTrade","lTv","lRel","lNames","lOps","lFsz","lPname","lPlan"];
  var SEL={bd:"auto",lExp:"off",lCity:"off"};
  function setBox(id,v){var e=$("#"+id);if(e&&e.checked!==v){e.checked=v;e.dispatchEvent(new Event("change",{bubbles:true}));}}
  function setSel(id,v){var e=$("#"+id);if(e&&e.value!==v&&[].some.call(e.options||[],function(o){return o.value===v;})){e.value=v;e.dispatchEvent(new Event("change",{bubbles:true}));}}
@@ -29,11 +29,13 @@
  function setFimp(on){if(!fimp)return;fimp.checked=on;try{localStorage.setItem(KFI,on?"1":"0");}catch(e){}
   var f=$("#lFld");if(f)f.dispatchEvent(new Event("change",{bubbles:true}));}
  (function(){
-  var fld=$("#lFld"),row=fld&&fld.closest("label");if(!row)return;
-  var lab=document.createElement("label");lab.className="opt";
-  lab.title="Esconde do mapa os campos de importância média e baixa. A produção deles continua nos gráficos e totais.";
-  lab.innerHTML='<input type="checkbox" id="lFimp"> <span>Só campos principais <span class="small mut">· os demais seguem somados na produção</span></span>';
-  row.insertAdjacentElement("afterend",lab);fimp=lab.querySelector("input");
+  // a caixa "Só campos principais" fica no HTML, dentro dos detalhes de Campos; só cria se faltar
+  fimp=$("#lFimp");
+  if(!fimp){var fld=$("#lFld"),ly=fld&&fld.closest(".ly"),sub=ly&&ly.querySelector(".lysub");if(!sub)return;
+   var lab=document.createElement("label");lab.className="opt";
+   lab.title="Esconde do mapa os campos de importância média e baixa. A produção deles continua nos gráficos e totais.";
+   lab.innerHTML='<input type="checkbox" id="lFimp"> <span>Só campos principais <span class="small mut">· os demais seguem somados na produção</span></span>';
+   sub.insertBefore(lab,sub.firstChild);fimp=lab.querySelector("input");}
   var v=null;try{if(window.PERSIST_UI)v=localStorage.getItem(KFI);}catch(e){}
   fimp.checked=v!=="0";// ligado por padrão
   fimp.addEventListener("change",function(){setFimp(fimp.checked);});
@@ -116,11 +118,6 @@
   // o gráfico precisa estar visível durante a trilha (a visão Simples o esconde); ao sair, volta como estava
   (function(){
    var ligou=false,sel=$("#chartMode");
-   // botão para voltar à escala completa (o duplo clique do gráfico faz o mesmo)
-   var bar=$("#chartFloatBtn"),full=document.createElement("button");
-   full.type="button";full.id="cFull";full.textContent="Escala completa";full.title="Mostrar todo o período no gráfico (duplo clique no gráfico faz o mesmo)";
-   if(bar&&bar.parentNode)bar.parentNode.insertBefore(full,bar);
-   full.addEventListener("click",function(){if(window.ATLAS_CH&&window.ATLAS_CH.setRange)window.ATLAS_CH.setRange(1900,2025);else{var c=$("#chart");if(c)c.dispatchEvent(new MouseEvent("dblclick",{bubbles:true}));}});
    document.addEventListener("atlas:trail-step",function(e){
     var T=e.detail&&e.detail.T;if(!T||T.cap)return;
     if(!ligou&&sel&&sel.value==="off"){ligou=true;var z=$("#zChart");if(z)z.click();}
@@ -236,7 +233,7 @@
  var ORDEM_ANTIGA={ // ordem dos passos antes de 30/11/2026, para migrar o progresso salvo só com o índice
   c5:["Hitler mira o Cáucaso","Começa o gás encanado","Reparações e Comecon","O Volga-Urais assume","O mundo se enche de óleo barato"],
   c6:["A maior bacia do país","Druzhba","O gás da Ásia Central","Gás por tubos","Petrodólares","O gás da Sibéria chega à Europa","O preço desaba"],
-  c8:["A regra do Kremlin","A recuperação","Rotas novas, sem trânsito","O caso Yukos","O gás como arma","Campeões nacionais e a Geórgia"],
+  c8:["A regra do Kremlin","A recuperação","Rotas novas, menos dependência do trânsito","O caso Yukos","O gás como arma","Campeões nacionais e a Geórgia"],
   c9:["O ESPO e a China","Sacalina: o primeiro GNL","Nord Stream: sem passar pela Ucrânia","Crimeia e sanções","OPEP+","Ártico e Power of Siberia"]};
  function trilha(id){return TRAILS.find(function(t){return t.id===id;});}
  function chavePasso(t,i){var s=t&&t.s[i];return s?s.y+"|"+s.t:null;}

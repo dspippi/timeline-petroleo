@@ -79,17 +79,16 @@
 
  // Painel de Filtros unificados (substitui toda a cortina direita quando acionado)
  var rpFilters=document.createElement("div");rpFilters.id="rpFilters";rpFilters.className="ws-rpane";rpFilters.hidden=true;
+ if(mapPanel){
+  clearFloatStyle(mapPanel);mapPanel.hidden=false;mapPanel.classList.remove("mwin");
+  rpFilters.appendChild(mapPanel);
+ }
  if(ana){
   clearFloatStyle(ana);ana.classList.remove("open","mwin");
   var fAna=document.createElement("div");fAna.className="ws-fsec";
-  fAna.innerHTML='<h4>Textos e eventos</h4>';
+  fAna.innerHTML='<h4>Assuntos da linha do tempo</h4><p class="ws-fnote">Filtra os textos das eras e os eventos. Não altera o mapa.</p>';
   fAna.appendChild(ana);
   rpFilters.appendChild(fAna);
- }
- if(mapPanel){
-  clearFloatStyle(mapPanel);mapPanel.hidden=false;mapPanel.classList.remove("mwin");
-  var adv=document.getElementById("advDet");if(adv)adv.open=true;
-  rpFilters.appendChild(mapPanel);
  }
 
  wsRight.appendChild(wsRSplitWrap);
@@ -181,7 +180,7 @@
  });
 
  // ---------- 4. controle de Filtros e alternância Topo (Produção mundial <-> Ficha) ----------
- var filtersOn=false,advInit=false;
+ var filtersOn=false;
  function updTopView(){
   var hasInfo=!!(info&&!info.hidden);
   worldColBox.hidden=hasInfo;
@@ -206,8 +205,6 @@
   wsRSplitWrap.hidden=filtersOn;
   if(filtersOn&&mapPanel){
    mapPanel.hidden=false;
-   if(!advInit){var adv=document.getElementById("advDet");if(adv)adv.open=true;advInit=true;}
-   if(typeof window.__atlasLineLeg==="function")window.__atlasLineLeg();
   }
   updTopView();
   if(!filtersOn)syncCharts();

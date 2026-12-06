@@ -17,14 +17,14 @@ window.FOTOS = {
     "l": "CC BY-SA 4.0",
     "u": "https://commons.wikimedia.org/wiki/File:Exuda%C3%A7%C3%B5es_de_%C3%B3leo_na_Bacia_do_Paran%C3%A1_no_estado_de_S%C3%A3o_Paulo.jpg"
   },
-  "c1:Subsolo da União e Monteiro Lobato": {
+  "c1:Subsolo separado do solo e Monteiro Lobato": {
     "f": "https://upload.wikimedia.org/wikipedia/commons/3/32/Monteiro_Lobato_searching_oil_1930s.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "c": "Monteiro Lobato em campanha privada de prospecção de petróleo nos anos 1930",
     "a": "autor desconhecido",
     "l": "domínio público",
     "u": "https://commons.wikimedia.org/wiki/File:Monteiro_Lobato_searching_oil_1930s.jpg"
   },
-  "c1:CNP assume pesquisa e refino": {
+  "c1:CNP assume a pesquisa e controla o refino": {
     "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Getulio_Vargas_%281930%29.jpg/960px-Getulio_Vargas_%281930%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "c": "Getúlio Vargas, que criou o Conselho Nacional do Petróleo em 1938 e sancionou a Petrobras em 1953",
     "a": "Governo do Brasil",
@@ -112,12 +112,24 @@ window.FOTOS = {
     "l": "CC BY 3.0",
     "u": "https://commons.wikimedia.org/wiki/File:Canaviais_Piracicaba_05_2009_5809.JPG"
   },
+  "c3:Braspetro descobre Majnoon no Iraque": {
+    "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/US_Navy_051111-N-8163B-032_An_oil_tanker_docked_to_the_Al_Basrah_Oil_Terminal_%28ABOT%29_takes_on_crude_oil_in_the_Persian_Gulf.jpg/960px-US_Navy_051111-N-8163B-032_An_oil_tanker_docked_to_the_Al_Basrah_Oil_Terminal_%28ABOT%29_takes_on_crude_oil_in_the_Persian_Gulf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Petroleiro carregando óleo bruto no Terminal de Al Basrah, no sul do Iraque — região de Basra onde a Braspetro descobriu o supergigante de Majnoon (1976) e de onde partiam os embarques para o Brasil",
+    "a": "U.S. Navy",
+    "l": "domínio público",
+    "u": "https://commons.wikimedia.org/wiki/File:US_Navy_051111-N-8163B-032_An_oil_tanker_docked_to_the_Al_Basrah_Oil_Terminal_(ABOT)_takes_on_crude_oil_in_the_Persian_Gulf.jpg",
+    "fit": "cover",
+    "pos": "50% 45%"
+  },
   "c3:Segundo choque e carro a álcool": {
-    "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Refinaria_de_Duque_de_Caxias.jpg/960px-Refinaria_de_Duque_de_Caxias.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "f": "/atlas-brasil/fotos/reduc.jpg",
     "c": "Refinaria Duque de Caxias (REDUC), no Rio de Janeiro, um dos pilares do refino no Sudeste",
-    "a": "Vitorperrut555",
-    "l": "CC BY-SA 4.0",
-    "u": "https://commons.wikimedia.org/wiki/File:Refinaria_de_Duque_de_Caxias.jpg"
+    "a": "Mário Nascimento",
+    "l": "Agência Petrobras",
+    "src": "",
+    "u": "https://agencia.petrobras.com.br/w/regionais/reduc-completa-65-anos-com-certifica%C3%A7%C3%A3o-internacional-para-produ%C3%A7%C3%A3o-de-combust%C3%ADvel-sustent%C3%A1vel-de-avia%C3%A7%C3%A3o",
+    "fit": "cover",
+    "pos": "50% 45%"
   },
   "c3:Campos supera a produção baiana": {
     "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/P%C3%B4r_do_Sol_Bacia_de_Campos_.jpg/960px-P%C3%B4r_do_Sol_Bacia_de_Campos_.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -132,6 +144,34 @@ window.FOTOS = {
     "a": "J.P. Engelbrecht",
     "l": "CC BY 2.0",
     "u": "https://commons.wikimedia.org/wiki/File:Cenpes_-_Petrobras_1_-_Cid_Univers_UFRJ.jpg"
+  },
+  "c4:Urucu: óleo e gás na Amazônia": {
+    "f": "/atlas-brasil/fotos/urucu.jpg",
+    "c": "Polo Arara, na província petrolífera de Urucu (Coari, AM), em meio à floresta amazônica",
+    "a": "Divulgação / Petrobras",
+    "l": "via G1 Amazonas",
+    "src": "",
+    "u": "https://g1.globo.com/am/amazonas/noticia/2025/11/25/reserva-de-petroleo-e-gas-no-amazonas-abastece-norte-e-nordeste.ghtml",
+    "fit": "cover",
+    "pos": "50% 62%"
+  },
+  "c4:Campos em produção e gás em Santos": {
+    "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Oil_platform_P-51_%28Brazil%29-2.jpg/960px-Oil_platform_P-51_%28Brazil%29-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Plataforma semissubmersível de águas profundas da Petrobras no polo de Marlim, na Bacia de Campos",
+    "a": "Divulgação Petrobras / ABr",
+    "l": "CC BY 3.0 br",
+    "u": "https://commons.wikimedia.org/wiki/File:Oil_platform_P-51_(Brazil)-2.jpg",
+    "fit": "cover",
+    "pos": "50% 55%"
+  },
+  "c4:Quebra do monopólio (EC nº 9)": {
+    "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Fachada_do_Congresso_Nacional_%2848079560916%29.jpg/960px-Fachada_do_Congresso_Nacional_%2848079560916%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Congresso Nacional, em Brasília, que promulgou a Emenda Constitucional nº 9 em novembro de 1995 encerrando o monopólio exclusivo da Petrobras",
+    "a": "Senado Federal",
+    "l": "CC BY 2.0",
+    "u": "https://commons.wikimedia.org/wiki/File:Fachada_do_Congresso_Nacional_(48079560916).jpg",
+    "fit": "cover",
+    "pos": "50% 72%"
   },
   "c4:Roncador chega às águas ultraprofundas": {
     "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Plataforma_P-52.jpg/960px-Plataforma_P-52.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -154,21 +194,34 @@ window.FOTOS = {
     "l": "domínio público",
     "u": "https://commons.wikimedia.org/wiki/File:Tbg_taquara.jpg"
   },
-  "c5:Espírito Santo, privadas e carro flex": {
-    "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Four_Brazilian_full_flex-fuel_automoviles_05_2008.jpg/960px-Four_Brazilian_full_flex-fuel_automoviles_05_2008.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "c": "Automóveis brasileiros equipados com motor flex fuel (gasolina/etanol), lançado em 2003",
-    "a": "Mariordo Mario Roberto Duran Ortiz",
-    "l": "CC BY-SA 3.0",
-    "u": "https://commons.wikimedia.org/wiki/File:Four_Brazilian_full_flex-fuel_automoviles_05_2008.jpg"
+  "c5:Naufrágio da P-36 muda a segurança": {
+    "f": "/atlas-brasil/fotos/p36.jpg",
+    "c": "Plataforma P-36 adernada na Bacia de Campos antes de naufragar, em março de 2001",
+    "a": "Divulgação",
+    "l": "via Galeria Estadão",
+    "src": "",
+    "u": "https://www.estadao.com.br/fotos/economia/acidente-na-plataforma-p-36-da-petrobras/",
+    "fit": "cover",
+    "pos": "50% 45%"
   },
-  "c5:Crise na Bolívia e aposta no GNL": {
-    "f": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Map_Gas_Brazil-Bolivia.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "c": "Traçado do Gasoduto Bolívia–Brasil (GASBOL) entre Santa Cruz de la Sierra e o Sul do país",
-    "a": "LeonardoG",
-    "l": "CC BY-SA 3.0",
-    "u": "https://commons.wikimedia.org/wiki/File:Map_Gas_Brazil-Bolivia.png",
+  "c5:Espírito Santo, privadas e carro flex": {
+    "f": "/atlas-brasil/fotos/motor-flex.webp",
+    "c": "Motor flex (gasolina/etanol), tecnologia consolidada no mercado brasileiro a partir de 2003",
+    "a": "Divulgação",
+    "l": "via Webmotors",
+    "src": "",
+    "u": "https://midiawm1.webmotors.com.br/wp-content/uploads/2023/07/31135836/MotorTurbo200Flex_2.webp",
     "fit": "contain",
     "pos": "50% 50%"
+  },
+  "c5:Crise na Bolívia e aposta no GNL": {
+    "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Shahamah_LNG_carrier.jpg/960px-Shahamah_LNG_carrier.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Navio metaneiro (gaseiro) de GNL — a crise boliviana de 2006 levou o Brasil a contratar terminais flutuantes de regaseificação para diversificar o suprimento de gás",
+    "a": "青空白帆",
+    "l": "CC BY 2.1 jp",
+    "u": "https://commons.wikimedia.org/wiki/File:Shahamah_LNG_carrier.jpg",
+    "fit": "cover",
+    "pos": "50% 52%"
   },
   "c5:P-50: autossuficiência em óleo bruto": {
     "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Oil_platform_P-51_%28Brazil%29.jpg/960px-Oil_platform_P-51_%28Brazil%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -178,25 +231,44 @@ window.FOTOS = {
     "u": "https://commons.wikimedia.org/wiki/File:Oil_platform_P-51_(Brazil).jpg"
   },
   "c6:Tupi revela o Pré-Sal em Santos": {
-    "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Tupi.jpg/960px-Tupi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "c": "Amostra do óleo leve de Tupi (Lula), descoberta pioneira do Pré-Sal anunciada em 2007",
-    "a": "Fdourado",
-    "l": "domínio público",
-    "u": "https://commons.wikimedia.org/wiki/File:Tupi.jpg"
+    "f": "/atlas-brasil/fotos/pre-sal-camadas.jpg",
+    "c": "Ilustração do perfil geológico do Pré-Sal: lâmina d'água profunda, camada de sedimentos do pós-sal, espessa barreira de sal e reservatórios de óleo abaixo dela",
+    "a": "Divulgação / Petrobras",
+    "l": "via Diário do Pré-Sal",
+    "src": "",
+    "u": "https://diariodopresal.wordpress.com/wp-content/uploads/2009/01/petrobras-ilustracao-pre-sal1.jpg",
+    "fit": "cover",
+    "pos": "50% 45%"
   },
   "c6:Primeiros terminais de GNL e malha unificada": {
-    "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Gasoduto_da_Integra%C3%A7%C3%A3o_Sudeste-Nordeste_%28Gasene%29_%284465146322%29.jpg/960px-Gasoduto_da_Integra%C3%A7%C3%A3o_Sudeste-Nordeste_%28Gasene%29_%284465146322%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "c": "Conclusão do gasoduto GASENE integrando as malhas do Sudeste e do Nordeste em 2010",
-    "a": "Jaques Wagner / Governo da Bahia",
-    "l": "CC BY 2.0",
-    "u": "https://commons.wikimedia.org/wiki/File:Gasoduto_da_Integra%C3%A7%C3%A3o_Sudeste-Nordeste_(Gasene)_(4465146322).jpg"
+    "f": "/atlas-brasil/fotos/tabg-gnl.jpg",
+    "c": "Terminal de Regaseificação de GNL da Baía de Guanabara (TRBG/RJ), operado pela Transpetro, em operação desde 2009",
+    "a": "Divulgação",
+    "l": "Transpetro",
+    "src": "",
+    "u": "https://transpetro.com.br/data/files/B5/B1/54/20/0F019610E0EFF09691AAF9C2/tabg-GNL.jpg",
+    "fit": "cover",
+    "pos": "50% 50%"
   },
   "c6:Cessão Onerosa, Búzios e capitalização": {
-    "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Plataforma_de_Petroleo_em_Constru%C3%A7%C3%A3o_%2818-09-2011%29_-_panoramio.jpg/960px-Plataforma_de_Petroleo_em_Constru%C3%A7%C3%A3o_%2818-09-2011%29_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "c": "Unidade marítima em construção para desenvolvimento dos campos do Pré-Sal (2011)",
-    "a": "Wanderson S. Dantas",
-    "l": "CC BY 3.0",
-    "u": "https://commons.wikimedia.org/wiki/File:Plataforma_de_Petroleo_em_Constru%C3%A7%C3%A3o_(18-09-2011)_-_panoramio.jpg"
+    "f": "/atlas-brasil/fotos/p74.jpg",
+    "c": "FPSO P-74 (Petrobras 74), primeira plataforma a entrar em operação no campo gigante de Búzios, área da Cessão Onerosa",
+    "a": "Divulgação / Petrobras",
+    "l": "via Portos e Navios",
+    "src": "",
+    "u": "https://www.portosenavios.com.br/images/180305-plataforma-p-74.jpg",
+    "fit": "cover",
+    "pos": "50% 55%"
+  },
+  "c6:Regime de partilha e Fundo Social": {
+    "f": "/atlas-brasil/fotos/ppsa-logo.png",
+    "c": "Pré-Sal Petróleo S.A. (PPSA), estatal criada para representar a União nos contratos de partilha de produção e comercializar o óleo destinado ao Fundo Social",
+    "a": "Pré-Sal Petróleo S.A.",
+    "l": "PPSA",
+    "src": "",
+    "u": "https://www.presalpetroleo.gov.br/",
+    "fit": "contain",
+    "pos": "50% 50%"
   },
   "c6:Rota 1 e reinjeção do gás": {
     "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Mexilh%C3%A3o_-_panoramio.jpg/960px-Mexilh%C3%A3o_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -204,6 +276,16 @@ window.FOTOS = {
     "a": "ronaldo canhada",
     "l": "CC BY-SA 3.0",
     "u": "https://commons.wikimedia.org/wiki/File:Mexilh%C3%A3o_-_panoramio.jpg"
+  },
+  "c6:Leilão de Mero e gás no Maranhão": {
+    "f": "/atlas-brasil/fotos/leilao-libra.jpg",
+    "c": "Consórcio vencedor (Petrobras, Shell, Total, CNOOC e CNPC) no primeiro leilão de partilha do Pré-Sal, para o bloco de Libra (Mero), em outubro de 2013",
+    "a": "Acervo O Globo",
+    "l": "O Globo",
+    "src": "",
+    "u": "https://oglobo.globo.com/economia/shell-total-petrobras-chineses-vencem-leilao-de-libra-sob-regime-de-partilha-10453474",
+    "fit": "cover",
+    "pos": "50% 35%"
   },
   "c7:Lava Jato e queda do barril": {
     "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Montagem_Lava_Jato.jpg/960px-Montagem_Lava_Jato.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -299,7 +381,7 @@ window.FOTOS = {
       ["Rota 3, Raia e integração com a Argentina", "c8:Rota 3 amplia escoamento do gás"]
     ],
     "empresas-regimes": [
-      ["CNP: tutela estatal do subsolo", "c1:CNP assume pesquisa e refino"],
+      ["CNP: tutela estatal do subsolo", "c1:CNP assume a pesquisa e controla o refino"],
       ["Lei 2.004: monopólio da Petrobras", "c1:Nasce a Petrobras e o monopólio"],
       ["Contratos de risco nos choques externos", "c3:Proálcool e contratos de risco"],
       ["Lei do Petróleo, ANP e concessões", "c5:Lei do Petróleo, ANP e concessões"],

@@ -5,7 +5,7 @@
  "use strict";
  var $=function(s){return document.querySelector(s);};
  var ON=["lPip","lCtry","lFlow","lMove","lCtryHov","lBas","lSea"];
- var OFF=["lFld","lReg","lHub","lHubN","lTrade","lTv","lRel","lNames","lOps","lFsz","lPname","bLine","lPlan","lPresal"];
+ var OFF=["lFld","lReg","lHub","lHubN","lTrade","lTv","lRel","lNames","lOps","lFsz","lPname","lPlan","lPresal"];
  var SEL={bd:"auto",lCity:"off"};
  function setBox(id,v){var e=$("#"+id);if(e&&e.checked!==v){e.checked=v;e.dispatchEvent(new Event("change",{bubbles:true}));}}
  function setSel(id,v){var e=$("#"+id);if(e&&e.value!==v&&[].some.call(e.options||[],function(o){return o.value===v;})){e.value=v;e.dispatchEvent(new Event("change",{bubbles:true}));}}
@@ -25,11 +25,13 @@
  function setFimp(on){if(!fimp)return;fimp.checked=on;try{localStorage.setItem(KFI,on?"1":"0");}catch(e){}
   var f=$("#lFld");if(f)f.dispatchEvent(new Event("change",{bubbles:true}));}
  (function(){
-  var fld=$("#lFld"),row=fld&&fld.closest("label");if(!row)return;
-  var lab=document.createElement("label");lab.className="opt";
-  lab.title="Esconde do mapa os campos de importância média e baixa. A produção deles continua nos gráficos e totais.";
-  lab.innerHTML='<input type="checkbox" id="lFimp"> <span>Só campos principais <span class="small mut">· os demais seguem somados na produção</span></span>';
-  row.insertAdjacentElement("afterend",lab);fimp=lab.querySelector("input");
+  // a caixa "Só campos principais" fica no HTML, dentro dos detalhes de Campos; só cria se faltar
+  fimp=$("#lFimp");
+  if(!fimp){var fld=$("#lFld"),ly=fld&&fld.closest(".ly"),sub=ly&&ly.querySelector(".lysub");if(!sub)return;
+   var lab=document.createElement("label");lab.className="opt";
+   lab.title="Esconde do mapa os campos de importância média e baixa. A produção deles continua nos gráficos e totais.";
+   lab.innerHTML='<input type="checkbox" id="lFimp"> <span>Só campos principais <span class="small mut">· os demais seguem somados na produção</span></span>';
+   sub.insertBefore(lab,sub.firstChild);fimp=lab.querySelector("input");}
   var v=null;try{if(window.PERSIST_UI)v=localStorage.getItem(KFI);}catch(e){}
   fimp.checked=v!=="0";
   fimp.addEventListener("change",function(){setFimp(fimp.checked);});
@@ -108,10 +110,6 @@
  }
  (function(){
   var ligou=false,sel=$("#chartMode");
-  var bar=$("#chartFloatBtn"),full=document.createElement("button");
-  full.type="button";full.id="cFull";full.textContent="Escala completa";full.title="Mostrar todo o período no gráfico (duplo clique no gráfico faz o mesmo)";
-  if(bar&&bar.parentNode)bar.parentNode.insertBefore(full,bar);
-  full.addEventListener("click",function(){if(window.ATLAS_CH&&window.ATLAS_CH.setRange)window.ATLAS_CH.setRange(1900,2025);else{var c=$("#chart");if(c)c.dispatchEvent(new MouseEvent("dblclick",{bubbles:true}));}});
   document.addEventListener("atlas:trail-step",function(e){
    var T=e.detail&&e.detail.T;if(!T||T.cap)return;
    if(!ligou&&sel&&sel.value==="off"){ligou=true;var z=$("#zChart");if(z)z.click();}
@@ -216,7 +214,7 @@
  var LIST=CAPS.concat(ALL_TR.filter(function(t){return !t.cap;}));
  var modo=window.PERSIST_UI?LS.get("atlasBrModo","estudar"):"estudar";
  var ORDEM_ANTIGA={
-  c1:["Primeiras concessões na Bahia","Primeira perfuração profunda em SP","Subsolo da União e Monteiro Lobato","CNP assume pesquisa e refino","Primeiro petróleo na Bahia","Nasce a Petrobras e o monopólio"],
+  c1:["Primeiras concessões na Bahia","Primeira perfuração profunda em SP","Subsolo separado do solo e Monteiro Lobato","CNP assume a pesquisa e controla o refino","Primeiro petróleo na Bahia","Nasce a Petrobras e o monopólio"],
   c2:["Parque estatal de refino","Formação técnica e Missão Link","Limites em terra e criação da OPEP","Carmópolis: maior campo terrestre","Guaricema: primeiro petróleo no mar"],
   c3:["Choque de 1973 e dependência externa","Garoupa abre a Bacia de Campos","Proálcool e contratos de risco","Braspetro descobre Majnoon no Iraque","Segundo choque e carro a álcool","Campos supera a produção baiana"],
   c4:["Albacora abre as águas profundas","Marlim e engenharia submarina própria","Urucu: óleo e gás na Amazônia","Gás em Santos e quebra do monopólio","Roncador chega às águas ultraprofundas"],

@@ -20,7 +20,7 @@ const RIVERS={
 };
 const BORDERS={};
 const PERSIST_UI=false;
-let fxPrev=null,fxY=null,fxItems=[],fxRaf=0,drawSet=new Set(),drawT=null,PDl=[],pulseRaf=0,RELG=null,relLoad=false,baseMode="relief",relAmt=0.4,map=null,busy=false,wtopo=null,CL=null,curY=null,reqY=null,mode="now",HD={},HD_IN={},hovN="",hovRaf=0,STY=[],pickL=[];
+let fxPrev=null,fxY=null,fxItems=[],fxRaf=0,drawSet=new Set(),drawT=null,PDl=[],pulseRaf=0,RELG=null,relLoad=false,baseMode="flat",relAmt=0.4,map=null,busy=false,wtopo=null,CL=null,curY=null,reqY=null,mode="now",HD={},HD_IN={},hovN="",hovRaf=0,STY=[],pickL=[];
 const srcSig=new Map();
 let scrubbing=false,lastV=[],lastPp=[],lastS=[],lastPulse=false;
 let pulseFlags={trp:false,fld:false,lng:false,hub:false,exp:false,pipe:false,sea:false,bas:false,boom:false};
@@ -282,7 +282,7 @@ function restyle(){
 const SZ=()=>13.2*Math.sqrt(C.FZ());
 function addLayers(){
   const lay=(extra)=>({"text-font":FONT,"text-optional":true,...extra});
-  ["grat","seamask","ctry","ctryl","hcoast","br","emp","empl","hbase","bas","basl","presal","presallab","rivers","trb","sea","pipes","hubs","lng","fields","cities","clab","ctrlab","seal","br-uf","br-l","h-lab","flow","hinner","rel","exp","tv","trp","fxp","fxl","fxc","pdr","ptl","boom","esc","plat"].forEach(n=>map.addSource(n,{type:"geojson",data:EMPTY}));
+  ["grat","seamask","ctry","ctryl","hcoast","br","emp","empl","hbase","bas","basl","presal","presallab","rivers","trb","sea","pipes","hubs","lng","fields","cities","clab","ctrlab","seal","br-uf","br-l","h-lab","flow","hinner","rel","subbas","subbasl","exp","tv","trp","fxp","fxl","fxc","pdr","ptl","boom","esc","plat"].forEach(n=>map.addSource(n,{type:"geojson",data:EMPTY}));
   map.addSource("dem",{type:"raster-dem",tiles:["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],encoding:"terrarium",tileSize:256,maxzoom:10,attribution:"Relevo: Mapzen / NASA SRTM"});
   A({id:"ctry-f",type:"fill",source:"ctry",paint:{}},{"fill-color":()=>col("--land")});
   A({id:"h-base",type:"line",source:"hbase",layout:{visibility:"none","line-join":"round"},paint:{}},{"line-color":()=>col("--cbord"),"line-width":()=>night()?.95:1.15});
@@ -379,6 +379,9 @@ function addLayers(){
   const big=(id,src,vis,flt)=>A({id,type:"symbol",source:src,...(flt?{filter:flt}:{}),layout:{"text-field":["get","n"],"text-font":FBOLD,"text-size":22,"text-allow-overlap":true,...(vis?{visibility:"none"}:{})},paint:{"text-opacity":.45,"text-halo-width":2}},{"text-color":()=>col("--ink"),"text-halo-color":()=>col("--sea")});
   big("c-br","ctrlab");big("h-emp-t","h-lab",true,["has","emp"]);
   A({id:"bas-t",type:"symbol",source:"basl",layout:{"text-field":["get","n"],"text-font":FBOLD,"text-size":13.5,"text-max-width":7,"text-letter-spacing":.02,"text-optional":true},paint:{"text-color":["get","col"],"text-halo-width":2.6}},{"text-halo-color":()=>col("light-dark(#ffffff,#0f172a)")});
+  // sub-bacias das bacias fundidas (divisas internas e nomes): só aparecem com zoom
+  A({id:"subbas-l",type:"line",source:"subbas",minzoom:4.4,layout:{"line-join":"round"},paint:{"line-color":["get","col"],"line-width":1,"line-dasharray":[3,2],"line-opacity":["interpolate",["linear"],["zoom"],4.4,0,5.4,.75]}});
+  A({id:"subbas-t",type:"symbol",source:"subbasl",minzoom:5.2,layout:lay({"text-field":["get","n"],"text-size":11.5,"text-max-width":6,"text-letter-spacing":.02}),paint:{"text-color":["get","col"],"text-halo-width":2,"text-opacity":["interpolate",["linear"],["zoom"],5.2,0,5.8,1]}},{"text-halo-color":()=>col("light-dark(#ffffff,#0f172a)")});
   A({id:"presal-t",type:"symbol",source:"presallab",layout:{visibility:"none","text-field":["get","n"],"text-font":FBOLD,"text-size":11.5,"text-letter-spacing":.03,"text-optional":true},paint:{"text-halo-width":2.4}},{"text-color":()=>col("light-dark(#8a6500,#ffffff)"),"text-halo-color":()=>col("light-dark(#ffffff,#0f172a)")});
   A({id:"fld-t",type:"symbol",source:"fields",layout:{"text-field":["format",["get","n2"],{"text-font":["literal",FBOLD]},["get","ops"],{"text-font":["literal",FONT],"font-scale":.875}],"text-font":FONT,"text-size":12,"text-variable-anchor-offset":["top-left",[.67,-.55],"top-right",[-.67,-.55],"bottom",[0,-.8],"top",[0,.8]],"text-justify":"auto","text-optional":true,"symbol-sort-key":["get","tk"]},paint:{"text-halo-width":1.5,"text-opacity":["coalesce",["get","to"],1]}},{"text-color":()=>col("--ink"),"text-halo-color":()=>col("--sea")});
   A({id:"lng-t",type:"symbol",source:"lng",layout:lay({"text-field":["get","nm"],"text-font":FBOLD,"text-size":10.5,"text-anchor":"left","text-offset":[1,0]}),paint:{"text-halo-width":1.5,"text-opacity":["coalesce",["get","op"],1]}},{"text-color":()=>col("--ink"),"text-halo-color":()=>col("--sea")});
@@ -390,10 +393,10 @@ function addLayers(){
   A({id:"trp-ring",type:"circle",source:"trp",filter:PIN_K,paint:{"circle-radius":14,"circle-color":"rgba(0,133,66,0)","circle-stroke-color":"#008542","circle-stroke-width":2.6,"circle-stroke-opacity":.85}});
   A({id:"trp-case",type:"circle",source:"trp",filter:PIN_K,paint:{"circle-radius":9.5,"circle-color":"#ffffff","circle-stroke-color":"rgba(0,0,0,0.45)","circle-stroke-width":1.2}});
   A({id:"trp-c",type:"circle",source:"trp",filter:PIN_K,paint:{"circle-radius":6.5,"circle-color":"#008542","circle-stroke-color":"#ffffff","circle-stroke-width":2}});
-  A({id:"trp-t-pin",type:"symbol",source:"trp",filter:["all",PIN_K,["!=",["get","t"],""]],layout:{"icon-image":"pill-acc","icon-text-fit":"both","icon-text-fit-padding":[3,8,3,8],"icon-allow-overlap":true,"icon-ignore-placement":true,"text-field":["get","t"],"text-font":FBOLD,"text-size":13.5,"text-anchor":["coalesce",["get","anc"],"left"],"text-offset":["coalesce",["get","off"],["literal",[1.15,0]]],"text-allow-overlap":true,"text-ignore-placement":true},paint:{"text-color":"#ffffff"}});
-  A({id:"trp-t-sub",type:"symbol",source:"trp",filter:["all",["in",K_,["literal",["p","h"]]],["!=",["get","t"],""]],layout:{"icon-image":"pill-light","icon-text-fit":"both","icon-text-fit-padding":[2,6,2,6],"icon-allow-overlap":true,"icon-ignore-placement":true,"text-field":["get","t"],"text-font":FBOLD,"text-size":12,"text-anchor":["coalesce",["get","anc"],["case",["==",K_,"p"],"top-left","left"]],"text-offset":["coalesce",["get","off"],["case",["==",K_,"p"],["literal",[.85,.45]],["literal",[.95,-.55]]]],"text-allow-overlap":true,"text-ignore-placement":true}},{"text-color":()=>col("--ink")});
-  A({id:"trp-t-riv",type:"symbol",source:"trp",filter:["all",["==",K_,"riv"],["!=",["get","t"],""]],layout:{"icon-image":"pill-light","icon-text-fit":"both","icon-text-fit-padding":[2,6,2,6],"icon-allow-overlap":true,"icon-ignore-placement":true,"text-field":["get","t"],"text-font":FBOLD,"text-size":12,"text-anchor":["coalesce",["get","anc"],"bottom"],"text-offset":["coalesce",["get","off"],["literal",[0,-.65]]],"text-allow-overlap":true,"text-ignore-placement":true}},{"text-color":()=>col("light-dark(#1552a3,#60a5fa)")});
-  A({id:"trp-t-br",type:"symbol",source:"trp",filter:["all",["==",K_,"br"],["!=",["get","t"],""]],layout:{"icon-image":"pill-light","icon-text-fit":"both","icon-text-fit-padding":[2,6,2,6],"icon-allow-overlap":true,"icon-ignore-placement":true,"text-field":["get","t"],"text-font":FBOLD,"text-size":11.5,"text-anchor":["coalesce",["get","anc"],"bottom"],"text-offset":["coalesce",["get","off"],["literal",[0,-.65]]],"text-allow-overlap":true,"text-ignore-placement":true}},{"text-color":()=>col("light-dark(#008542,#34d399)")});
+  A({id:"trp-t-pin",type:"symbol",source:"trp",filter:["all",PIN_K,["!=",["get","t"],""]],layout:{"icon-image":"pill-acc","icon-text-fit":"both","icon-text-fit-padding":[3,8,3,8],"icon-allow-overlap":true,"text-field":["get","t"],"text-font":FBOLD,"text-size":13.5,"text-anchor":["coalesce",["get","anc"],"left"],"text-offset":["coalesce",["get","off"],["literal",[1.35,0]]],"text-allow-overlap":true},paint:{"text-color":"#ffffff"}});
+  A({id:"trp-t-sub",type:"symbol",source:"trp",filter:["all",["in",K_,["literal",["p","h"]]],["!=",["get","t"],""]],layout:{"icon-image":"pill-light","icon-text-fit":"both","icon-text-fit-padding":[2,6,2,6],"icon-allow-overlap":true,"text-field":["get","t"],"text-font":FBOLD,"text-size":12,"text-anchor":["coalesce",["get","anc"],["case",["==",K_,"p"],"top-left","left"]],"text-offset":["coalesce",["get","off"],["case",["==",K_,"p"],["literal",[1.15,.55]],["literal",[1.45,0]]]],"text-allow-overlap":true}},{"text-color":()=>col("--ink")});
+  A({id:"trp-t-riv",type:"symbol",source:"trp",filter:["all",["==",K_,"riv"],["!=",["get","t"],""]],layout:{"icon-image":"pill-light","icon-text-fit":"both","icon-text-fit-padding":[2,6,2,6],"icon-allow-overlap":true,"text-field":["get","t"],"text-font":FBOLD,"text-size":12,"text-anchor":["coalesce",["get","anc"],"bottom"],"text-offset":["coalesce",["get","off"],["literal",[0,-.75]]],"text-allow-overlap":true}},{"text-color":()=>col("light-dark(#1552a3,#60a5fa)")});
+  A({id:"trp-t-br",type:"symbol",source:"trp",filter:["all",["==",K_,"br"],["!=",["get","t"],""]],layout:{"icon-image":"pill-light","icon-text-fit":"both","icon-text-fit-padding":[2,6,2,6],"icon-allow-overlap":true,"text-field":["get","t"],"text-font":FBOLD,"text-size":11.5,"text-anchor":["coalesce",["get","anc"],"bottom"],"text-offset":["coalesce",["get","off"],["literal",[0,-.75]]],"text-allow-overlap":true}},{"text-color":()=>col("light-dark(#008542,#34d399)")});
   A({id:"trp-t-c",type:"symbol",source:"trp",filter:["all",["==",K_,"c"],["!=",["get","t"],""]],layout:{"text-field":["get","t"],"text-font":FBOLD,"text-size":17.5,"text-anchor":"center","text-letter-spacing":.08,"text-allow-overlap":true},paint:{"text-halo-width":3.2}},{"text-color":()=>col("light-dark(#008542,#34d399)"),"text-halo-color":()=>col("light-dark(#ffffff,#0f172a)")});
   A({id:"trp-t-subreg",type:"symbol",source:"trp",filter:["all",["==",K_,"sub"],["!=",["get","t"],""]],layout:{"text-field":["get","t"],"text-font":FBOLD,"text-size":11.5,"text-anchor":["coalesce",["get","anc"],"center"],"text-offset":["coalesce",["get","off"],["literal",[0,0]]],"text-letter-spacing":.05,"text-optional":true},paint:{"text-opacity":.82,"text-halo-width":2.4}},{"text-color":()=>col("light-dark(#475569,#cbd5e1)"),"text-halo-color":()=>col("light-dark(#ffffff,#0f172a)")});
   A({id:"fx-p",type:"fill",source:"fxp",paint:{"fill-color":["get","c"],"fill-opacity":["get","fo"]}});
@@ -459,13 +462,13 @@ function pins(TR,sel,pin,Y){const o=[];
     (h.m||[]).forEach(z=>o.push(feat(pt([z[0],z[1]]),{t:glyph(z[2]),k:"m"})));(h.n||[]).forEach(z=>o.push(feat(pt([z[0],z[1]]),{t:glyph(z[2]),k:"c"})));(h.sub||[]).forEach(z=>o.push(feat(pt([z[0],z[1]]),{t:glyph(z[2]),k:"sub"})));
     (h.f||[]).forEach(n=>{const f=C.FIELDS.find(x=>x.n===n);if(!f)return;const v=C.fprodAt(f,Math.min(st.y,2026)),nm=f.n.replace(/ \(.*\)$/,""),pr=v>=1?"≈ "+C.fmtN(Math.round(v))+(f.t==="gas"?" Mm³/d":" kbpd"):"";
       o.push(feat(pt(f.c),{t:glyph(pr?nm+" · "+pr:nm),k:"p"}));});
-    (h.h||[]).forEach(n=>{const b=C.HUBS.find(x=>x.n===n);if(b)o.push(feat(pt(b.c),{t:glyph(b.n),k:"h"}));});
+    (h.h||[]).forEach(n=>{const b=C.HUBS.find(x=>x.n===n);if(b)o.push(feat(pt(b.c),{t:glyph(b.n),k:"h",rf:b.k==="Refinaria"?1:0}));});
     (h.l||[]).forEach(n=>{const b=(C.LNG||[]).find(x=>x.n===n);if(b&&b.c)o.push(feat(pt(b.c),{t:glyph(b.n.replace(/ \(.*\)$/,"")),k:"h"}));});
     return o;}
   if(pin&&pin.c)o.push(feat(pt(pin.c),{t:glyph(pin.t||""),k:"pin"}));
   if(sel&&sel.d){const d=sel.d;
     if(sel.k==="f"&&d.c){const v=C.fprodAt(d,Math.min(Y,2026)),nm=d.n.replace(/ \(.*\)$/,""),pr=v>=1?"≈ "+C.fmtN(Math.round(v))+(d.t==="gas"?" Mm³/d":" kbpd"):"";o.push(feat(pt(d.c),{t:glyph(pr?nm+" · "+pr:nm),k:"p"}));}
-    else if((sel.k==="h"||sel.k==="g")&&d.c){o.push(feat(pt(d.c),{t:glyph(d.n.replace(/ \(.*\)$/,"")),k:"h"}));}
+    else if((sel.k==="h"||sel.k==="g")&&d.c){o.push(feat(pt(d.c),{t:glyph(d.n.replace(/ \(.*\)$/,"")),k:"h",rf:d.k==="Refinaria"?1:0}));}
     else if(sel.k==="x"&&d.c){o.push(feat(pt(d.c),{t:glyph(d.n+" · "+d.y),k:"pin"}));}}
   return o;}
 function labCtx(Yp,TR){
@@ -575,7 +578,7 @@ function pulse(active){
   pulseRaf=requestAnimationFrame(step);
 }
 function fzApply(){
-  if(!map)return;const q=Math.sqrt(C.FZ()),T={"fld-t":12,"lng-t":10.5,"cit-t":11,"pipe-t":11,"pipe-tp":12.5,"exp-t":11.5,"c-tv":10.5,"bas-t":13.5,"presal-t":11.5,"c-br":22,"h-emp-t":22,"sea-n0":15,"sea-n1":12,"sea-n2":11,"trp-t-pin":13.5,"trp-t-sub":12,"trp-t-c":17.5};
+  if(!map)return;const q=Math.sqrt(C.FZ()),T={"fld-t":12,"lng-t":10.5,"cit-t":11,"pipe-t":11,"pipe-tp":12.5,"exp-t":11.5,"c-tv":10.5,"bas-t":13.5,"subbas-t":11.5,"presal-t":11.5,"c-br":22,"h-emp-t":22,"sea-n0":15,"sea-n1":12,"sea-n2":11,"trp-t-pin":13.5,"trp-t-sub":12,"trp-t-c":17.5};
   for(const id in T)if(map.getLayer(id))map.setLayoutProperty(id,"text-size",T[id]*q);
   const zs=f=>["interpolate",["linear"],["zoom"],1.5,f(.68),3.6,f(1)];
   ["c-lab","c-hov","h-lab","h-hov"].forEach(id=>map.getLayer(id)&&map.setLayoutProperty(id,"text-size",zs(k=>["*",["coalesce",["get","tz"],1],13.2*q*k])));
@@ -594,24 +597,34 @@ E.flyKz=function(ll,kz){if(!map)return;E.free&&E.free();const z0=map.cameraForBo
   map.easeTo({center:ll,zoom:Math.max(.6,Math.min(14,z0+Math.log2(kz))),padding:{left:padL,right:padR,top:0,bottom:0},duration:750});};
 E.test={fxStart,refresh,get V(){return fxPrev;},get map(){return map;}};
 E.trail=()=>{if(map&&E.on)refresh();};
+/* Enquadra a parada do modo Estudar: o quadro geográfico st.q=[oeste,sul,leste,norte] (capitulos.js) é ajustado
+   à área do mapa que sobra entre os painéis. O cálculo não depende da câmera nem do padding anteriores, e a
+   câmera é entregue com padding zero para não acumular margens de uma parada para outra. */
 E.flyTrail=function(v,h){
   E.free&&E.free();
-  if(!map)return;const z0=map.cameraForBounds(HOME,{padding:14}).zoom,mob=matchMedia("(max-width:700px)").matches,w=$("#mapbox").clientWidth;
-  let padL=0,padR=0,padT=16,padB=32;
+  if(!map)return;
+  const mob=matchMedia("(max-width:700px)").matches,box=$("#mapbox"),W=box.clientWidth,H=box.clientHeight;
+  let padL=0,padR=0;
   if(!mob&&document.body.classList.contains("ws3")){
     const wp=ws3Pad();padL=wp.left;padR=wp.right;
   }else if(!mob){
     const sc=document.body.classList.contains("sidecol"),tr=$("#trail");
-    padL=sc?24:Math.min(Math.round(w*.36),(tr&&!tr.hidden&&tr.offsetWidth?tr.offsetWidth+32:412));
-    const st=C.TRL&&C.TRL.T&&C.TRL.T.s[C.TRL.i],hasCtx=!!(st&&st.o);
-    padR=hasCtx?Math.min(Math.round(w*.26),316):20;
+    padL=sc?24:Math.min(Math.round(W*.36),(tr&&!tr.hidden&&tr.offsetWidth?tr.offsetWidth+32:412));
+    const st=C.TRL&&C.TRL.T&&C.TRL.T.s[C.TRL.i];
+    padR=st&&st.o?Math.min(Math.round(W*.26),316):20;
   }
-  const pad={left:padL,right:padR,top:padT,bottom:padB};
-  let center=[v[0],v[1]],zoom=Math.max(.6,Math.min(14,z0+Math.log2(mob?v[2]*.8:v[2])));
-  const P=trPts(h);if(P.length){let b=new maplibregl.LngLatBounds([center,center]);P.forEach(q=>b.extend(q));
-    const cam=map.cameraForBounds(b,{padding:{left:padL+36,right:padR+36,top:padT+28,bottom:padB+24}});
-    if(cam&&cam.zoom<zoom){zoom=Math.max(.6,cam.zoom);const c=cam.center;center=[c.lng!=null?c.lng:c[0],c.lat!=null?c.lat:c[1]];pad.left=pad.right=pad.top=pad.bottom=0;}}
-  map.easeTo({center,zoom,padding:pad,duration:C.FXRM?0:1500,easing:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2});
+  const st=C.TRL&&C.TRL.T&&C.TRL.T.s[C.TRL.i];
+  let q=st&&st.q;
+  if(!q){const P=trPts(h).concat([[v[0]-4,v[1]-3],[v[0]+4,v[1]+3]]),xs=P.map(p=>p[0]),ys=P.map(p=>p[1]);q=[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)];}
+  // coordenadas Mercator normalizadas (0–1)
+  const mx=lon=>(lon+180)/360,my=lat=>(1-Math.log(Math.tan(Math.PI/4+lat*Math.PI/360))/Math.PI)/2;
+  const x0=mx(q[0]),x1=mx(q[2]),y0=my(q[3]),y1=my(q[1]);
+  const mT=20,mB=36,mS=16;// folga para controles e legenda
+  const aw=Math.max(160,W-padL-padR-2*mS),ah=Math.max(160,H-mT-mB);
+  const zoom=Math.max(.6,Math.min(14,Math.log2(Math.min(aw/((x1-x0)*512),ah/((y1-y0)*512))))),ws=512*Math.pow(2,zoom);
+  const cx=(x0+x1)/2+(padR-padL)/2/ws,cy=(y0+y1)/2+(mB-mT)/2/ws;
+  const center=[cx*360-180,Math.atan(Math.sinh(Math.PI*(1-2*cy)))*180/Math.PI];
+  map.easeTo({center,zoom,bearing:0,pitch:0,padding:{left:0,right:0,top:0,bottom:0},duration:C.FXRM?0:1500,easing:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2});
 };
 function trPts(h){const o=[];if(!h)return o;
   (h.p||[]).forEach(n=>{const p=(C.PIPES||[]).find(x=>x.n===n);if(!p)return;const L=p.L||p.c;const walk=a=>{if(!Array.isArray(a))return;if(typeof a[0]==="number"&&a.length>=2)o.push([a[0],a[1]]);else a.forEach(walk);};walk(L);});
@@ -691,34 +704,37 @@ function placePipeLabels(items,seedPlaced){
   return out;
 }
 let lastStudy=null;
-function layoutStudyLabels(pinFeats,rivList,brList){
+function layoutStudyLabels(pinFeats,rivList,brList,basLabs){
   const placed=[],out=[];
   const prj=c=>map?map.project(c):{x:c[0]*8,y:-c[1]*8};
   const overlapArea=(cx,cy,hw,hh)=>{let a=0;for(const b of placed){const dx=Math.min(cx+hw,b.cx+b.hw)-Math.max(cx-hw,b.cx-b.hw),dy=Math.min(cy+hh,b.cy+b.hh)-Math.max(cy-hh,b.cy-b.hh);if(dx>0&&dy>0)a+=dx*dy;}return a;};
+  (basLabs||[]).forEach(f=>{const p=prj(f.geometry.coordinates),n=f.properties.n||"";if(n)placed.push({cx:p.x,cy:p.y,hw:Math.max(30,n.length*4.2+8),hh:11});});
   pinFeats.forEach(f=>{
     const p=prj(f.geometry.coordinates),k=f.properties.k,t=f.properties.t||"";
-    if(k==="m"||k==="pin"||k==="p"||k==="h")placed.push({cx:p.x,cy:p.y,hw:11,hh:11});
+    if(k==="m"||k==="pin"||k==="p"||k==="h"){const rad=f.properties.rf?22:14;placed.push({cx:p.x,cy:p.y,hw:rad,hh:rad});}
     else if(k==="c"&&t)placed.push({cx:p.x,cy:p.y,hw:Math.max(46,t.length*5.2),hh:16});
   });
   const PIN_OPTS=[
-    ["left",[1.15,0],(hw,hh)=>[15+hw,0]],
-    ["right",[-1.15,0],(hw,hh)=>[-15-hw,0]],
-    ["bottom",[0,-1.15],(hw,hh)=>[0,-15-hh]],
-    ["top",[0,1.15],(hw,hh)=>[0,15+hh]],
-    ["bottom-left",[0.95,-0.95],(hw,hh)=>[12+hw,-12-hh]],
-    ["top-left",[0.95,0.95],(hw,hh)=>[12+hw,12+hh]],
-    ["bottom-right",[-0.95,-0.95],(hw,hh)=>[-12-hw,-12-hh]],
-    ["top-right",[-0.95,0.95],(hw,hh)=>[-12-hw,12+hh]],
-    ["bottom",[0,-2.35],(hw,hh)=>[0,-30-hh]],
-    ["top",[0,2.35],(hw,hh)=>[0,30+hh]]
+    ["left",[1.15,0],(hw,hh,r)=>[r+hw,0]],
+    ["right",[-1.15,0],(hw,hh,r)=>[-r-hw,0]],
+    ["bottom",[0,-1.15],(hw,hh,r)=>[0,-r-hh]],
+    ["top",[0,1.15],(hw,hh,r)=>[0,r+hh]],
+    ["bottom-left",[0.95,-0.95],(hw,hh,r)=>[r*0.85+hw,-r*0.85-hh]],
+    ["top-left",[0.95,0.95],(hw,hh,r)=>[r*0.85+hw,r*0.85+hh]],
+    ["bottom-right",[-0.95,-0.95],(hw,hh,r)=>[-r*0.85-hw,-r*0.85-hh]],
+    ["top-right",[-0.95,0.95],(hw,hh,r)=>[-r*0.85-hw,r*0.85+hh]],
+    ["bottom",[0,-2.35],(hw,hh,r)=>[0,-r*2-hh]],
+    ["top",[0,2.35],(hw,hh,r)=>[0,r*2+hh]]
   ];
   pinFeats.forEach(f=>{
     const k=f.properties.k,t=f.properties.t||"";
     if(!t||k==="c"){out.push(f);return;}
+    const isRef=!!f.properties.rf,mul=isRef?1.95:1.25,rad=isRef?24:16;
     const p=prj(f.geometry.coordinates),hw=Math.max(28,t.length*(k==="m"||k==="pin"?4.1:3.7)+14),hh=k==="m"||k==="pin"?13.5:12;
     let best=null,bestA=Infinity;
-    for(const [anc,off,fn] of PIN_OPTS){
-      const [dx,dy]=fn(hw,hh),cx=p.x+dx,cy=p.y+dy,ov=overlapArea(cx,cy,hw,hh);
+    for(const [anc,off0,fn] of PIN_OPTS){
+      const off=[+(off0[0]*mul).toFixed(2),+(off0[1]*mul).toFixed(2)];
+      const [dx,dy]=fn(hw,hh,rad),cx=p.x+dx,cy=p.y+dy,ov=overlapArea(cx,cy,hw,hh);
       if(ov===0){best={anc,off,cx,cy,hw,hh};break;}
       if(ov<bestA){bestA=ov;best={anc,off,cx,cy,hw,hh};}
     }
@@ -752,7 +768,7 @@ function layoutStudyLabels(pinFeats,rivList,brList){
 }
 function relayoutStudy(){
   if(!map||!E.on||!lastStudy||!map.getSource("trp"))return;
-  const lay=layoutStudyLabels(lastStudy.pins,lastStudy.rivs,lastStudy.brs);
+  const lay=layoutStudyLabels(lastStudy.pins,lastStudy.rivs,lastStudy.brs,lastStudy.bl);
   setSrc("trp",lay.feats,trpSig(lay.feats));
   const ptlFeats=placePipeLabels(lastStudy.pt||[],lay.placed);
   setSrc("ptl",ptlFeats,ptlSig(ptlFeats));
@@ -764,7 +780,7 @@ function refresh(){
   const po=g("lPo",true),pr2=g("lPr",true),pg=g("lPg",true),pl=g("lPlan",true);
   const F=[],Pp=[],PT=[],S=[],L=[],H=[],B=[],BL=[],CT=[],EX=[],V=[],PD=[],TR=trSets();
   const fsz=g("lFsz",false),showOps=g("lOps",true),lreg=g("lReg",false),names=g("lNames",true);
-  (C.FIELDS||[]).forEach((d,i)=>{if(!d.c||!C.fieldVisible(d,Y))return;
+  (C.FIELDS||[]).forEach((d,i)=>{if(!d.c)return;const vis0=C.fieldVisible(d,Y),early=!vis0&&!!TR&&TR.F.has(d.n);if(!vis0&&!early)return;
     const ac=C.fieldActive(d),hl=ac&&C.hlOn(),s=sD===d,pr=C.producing(d,Y),b=C.fBoe(d,Yp),o=d.ops&&C.opAt(d.ops,Yp);
     const rg=lreg&&o&&o[3]&&C.REG[o[3]]?col(C.REG[o[3]].c):null,cl=rg||(d.t==="oil"?oil:gas),hollow=!pr;
     const tn=!TR||TR.F.has(d.n)||hl;V.push({d,k:"pt",c:d.c,col:d.t==="oil"?oil:gas,t:d.t});
@@ -773,27 +789,27 @@ function refresh(){
       r,fill:hollow?sea:cl,stk:hollow?cl:(d.t==="gas"?ge:sea),op:(ac?1:.15)*(tn?1:.1),to:tn?1:.1,tg:TR&&tn?1:0,sel:s?1:0,fo:fsz?.82:1,hl:hl?1:0,z:fsz&&pr?-b:0,
       // prioridade do nome quando há sobreposição: maior produção no ano (Tupi, Mero e Búzios sempre à frente)
       tk:/^(Tupi|Mero|Búzios)( \(|$)/.test(d.n)?-1e7-b:-b,
-      tp:d.n+(d.st==="und"?" · não desenvolvido":d.st==="dev"?` · previsto ≈${d.y}`:` · produção desde ${d.e?"≈":""}${d.y}`)+(pr&&C.fprodTxt(d,Y)?` · ${Yp}: ${C.fprodTxt(d,Y)}`:"")}));});
-  (C.PIPES||[]).forEach((d,i)=>{if(!d.L)return;const s=C.pipeStatus(d,Y);if(s==="hide"||!(d.t==="ref"?pr2:d.t==="oil"?po:pg))return;
+      tp:d.n+(d.st==="und"?" · não desenvolvido":d.st==="dev"?` · previsto ≈${d.y}`:(early&&!(d.y<=Y)?` · ainda sem produção (início ≈${d.y||"indefinido"})`:` · produção desde ${d.e?"≈":""}${d.y}`))+(pr&&C.fprodTxt(d,Y)?` · ${Yp}: ${C.fprodTxt(d,Y)}`:"")}));});
+  (C.PIPES||[]).forEach((d,i)=>{if(!d.L)return;let s=C.pipeStatus(d,Y);const early=s==="hide"&&!!TR&&TR.P.has(d.n)&&!(d.yHide&&Y>=d.yHide);if(early)s="plan";if(s==="hide"||!(d.t==="ref"?pr2:d.t==="oil"?po:pg))return;
     const se=sD===d,fl=C.flowAt&&C.flowAt(d,Math.min(Y,2025)),hasFlow=!!(fl&&fl.v>=0.5);
-    if(s==="on"?!g("lPip",true):!(pl||se||(s==="dead"&&hasFlow&&g("lPip",true))))return;
+    if(s==="on"?!g("lPip",true):!(pl||se||early||(s==="dead"&&hasFlow&&g("lPip",true))))return;
     const ac=C.activeBy(d.ops),hl=ac&&C.hlOn(),fw=C.flowWidth(d,Y),tn=!TR||TR.P.has(d.n)||hl,w0=(s==="dead"?Math.max(fw??0,3.4):(fw??2.2))+(se?2.3:0),w=TR&&tn?Math.max(w0,4.0):w0,t=C.flowText(d,Y),co=C.pL(d).map(unw);
     const nm=g("lPname",false)&&tn?glyph(d.n.replace(/ \(.*\)$/,"")):"";if((nm&&TR)||(!TR&&se))PT.push({co,nm:glyph(d.n.replace(/ \(.*\)$/,""))});
     const pc=d.t==="ref"?rf:d.t==="oil"?oil:gas;
     const ft=feat({type:"MultiLineString",coordinates:co},{i,n:d.n,nm:TR?"":nm,s,w,c:pc,op:(s==="on"?.9:s==="plan"?.85:.7)*(ac?1:.12)*(tn?1:.1),sel:se?1:0,hl:hl?1:0,tg:TR&&tn?1:0,
-      tp:d.n+(t?` · ${Math.min(Y,2025)}: ${t}`:"")});
+      tp:d.n+(early?` · ainda não em operação (desde ${d.y||d.yp||"data indefinida"})`:"")+(t?` · ${Math.min(Y,2025)}: ${t}`:"")});
     V.push({d,k:"ln",co,col:pc});
     (drawSet.has(d)?PD:Pp).push(ft);});
   const on=g("lSea",true),po2=g("pOil",true),pg2=g("pGas",true),prS=g("pRef",true);
   (C.SEA||[]).forEach((d,i)=>{const yEnd=d.y1??d.yEnd;if(!d.L||!on||!(d.t==="ref"?prS:d.t==="oil"?po2:pg2)||!(Y>=d.y&&(yEnd==null||Y<=yEnd)))return;const se=sD===d;
     const sc=d.t==="ref"?rf:d.t==="oil"?oil:gas;
     const tn=!TR||TR.Sr.has(d.n);if((TR&&tn&&TR.Sr.has(d.n))||(!TR&&se))PT.push({co:[unw(d.L)],nm:glyph(d.n.replace(/ \(.*\)$/,""))});S.push(feat({type:"LineString",coordinates:unw(d.L)},{i,n:d.n,w:se?3.6:(TR&&tn?3.2:1.5),op:(se?.98:(TR&&tn?.9:.56))*(tn?1:.1),tg:TR&&tn?1:0,c:sc,sel:se?1:0,tp:d.n+" · clique para detalhes"}));});
-  (C.LNG||[]).forEach((d,i)=>{if(!d.c||!on||!pg2||!(d.st==="plan"?Y>=2026&&g("lPlan",true):Y>=d.y))return;
-    const tn=!TR||TR.Lg.has(d.n);L.push(feat({type:"Point",coordinates:d.c},{i,n:d.n,pl:d.st==="plan"?1:0,nm:g("lHubN",true)?d.n.replace(/ \(.*\)$/,""):"",op:tn?1:.1,tg:TR&&tn?1:0,sel:sD===d?1:0,tp:d.n+" · "+d.k+(d.y?" · desde "+d.y:" · previsto")}));});
-  if(g("lHub",true))(C.HUBS||[]).forEach((d,i)=>{if(!d.c||!(d.y<=Y))return;const hubOn=d.t==="oil"?po2:d.t==="gas"?pg2:d.t==="ref"?prS:(po2||pg2);if(!hubOn)return;const tn=!TR||TR.Hs.has(d.n);V.push({d,k:"pt",c:d.c,col:d.t==="oil"?oil:d.t==="gas"?gas:col("--verde"),t:d.t});H.push(feat({type:"Point",coordinates:d.c},{i,n:d.n,rf:d.k==="Refinaria"?1:0,nm:g("lHubN",true)?d.n.replace(/ \(.*\)$/,""):"",op:tn?1:.1,tg:TR&&TR.Hs.has(d.n)?1:0,sel:sD===d?1:0,k:d.t==="oil"?"oil":d.t==="gas"?"gas":"ink",tp:d.n+" · "+d.k}));});
-  if(g("lBas",true)){const o=(+($("#bOp")||{}).value||45)*.4/100,bl=g("bLine",false);
+  (C.LNG||[]).forEach((d,i)=>{if(!d.c||!on||!pg2)return;const lEarly=!(d.st==="plan"?Y>=2026&&g("lPlan",true):Y>=d.y);if(lEarly&&!(TR&&TR.Lg.has(d.n)))return;
+    const tn=!TR||TR.Lg.has(d.n);L.push(feat({type:"Point",coordinates:d.c},{i,n:d.n,pl:d.st==="plan"||lEarly?1:0,nm:g("lHubN",true)?d.n.replace(/ \(.*\)$/,""):"",op:tn?1:.1,tg:TR&&tn?1:0,sel:sD===d?1:0,tp:d.n+" · "+d.k+(lEarly?" · ainda não em operação":"")+(d.y?" · desde "+d.y:" · previsto")}));});
+  if(g("lHub",true))(C.HUBS||[]).forEach((d,i)=>{const hEarly=!(d.y<=Y);if(!d.c||(hEarly&&!(TR&&TR.Hs.has(d.n))))return;const hubOn=d.t==="oil"?po2:d.t==="gas"?pg2:d.t==="ref"?prS:(po2||pg2);if(!hubOn)return;const tn=!TR||TR.Hs.has(d.n);V.push({d,k:"pt",c:d.c,col:d.t==="oil"?oil:d.t==="gas"?gas:col("--verde"),t:d.t});H.push(feat({type:"Point",coordinates:d.c},{i,n:d.n,rf:d.k==="Refinaria"?1:0,nm:g("lHubN",true)?d.n.replace(/ \(.*\)$/,""):"",op:tn?1:.1,tg:TR&&TR.Hs.has(d.n)?1:0,sel:sD===d?1:0,k:d.t==="oil"?"oil":d.t==="gas"?"gas":"ink",tp:d.n+" · "+d.k}));});
+  if(g("lBas",true)){const o=(+($("#bOp")||{}).value||45)*.4/100,bl=false;
     const hasBs=!!(TR&&TR.Bs&&TR.Bs.size>0);
-    (C.BASINS||[]).forEach((d,i)=>{if(!d.g||!C.basOn(d,Y))return;const s=sD===d,cl=col(C.GRPC[d.grp]||"--verde");
+    (C.BASINS||[]).forEach((d,i)=>{if(!d.g||!C.basOn(d,Y))return;const s=sD===d,cl=col(C.basCol(d));
       const hlB=!!(TR&&TR.Bs.has(d.n));
       const op=TR?(hlB?Math.max(.4,o):hasBs?.08:Math.max(.16,o*.8)):s?Math.min(.6,o+.14):o;
       const lw=s?2.4:hlB?1.8:TR?(hasBs?.8:1.25):bl?1.5:.8;
@@ -814,8 +830,8 @@ function refresh(){
   const rivList=((TR&&TR.h&&TR.h.r)||[]).map(k=>RIVERS[k]).filter(Boolean);
   const brList=((TR&&TR.h&&TR.h.br)||[]).map(k=>BORDERS[k]).filter(Boolean);
   const pinFeats=pins(TR,sel,pin,Y);
-  lastStudy=(TR||pinFeats.length||rivList.length||brList.length||PT.length)?{pins:pinFeats,rivs:rivList,brs:brList,pt:PT}:null;
-  const lay=layoutStudyLabels(pinFeats,rivList,brList);
+  lastStudy=(TR||pinFeats.length||rivList.length||brList.length||PT.length)?{pins:pinFeats,rivs:rivList,brs:brList,pt:PT,bl:BL}:null;
+  const lay=layoutStudyLabels(pinFeats,rivList,brList,BL);
   const relFeats=relPolys(Y,Yp);
   setSrc("tv",LC.tv,LC.tv.map(f=>f.geometry.coordinates[0]+","+f.geometry.coordinates[1]+","+f.properties.txt+","+f.properties.tz).join(";"));
   setSrc("rel",relFeats,(curP&&curP.base||"")+"|"+relFeats.map(f=>f.properties.tp+":"+f.properties.n).join(";"));
@@ -839,6 +855,10 @@ function refresh(){
   setSrc("hubs",H,H.map(f=>{const p=f.properties;return p.i+","+p.rf+","+p.op+","+p.tg+","+p.sel+","+p.k+","+p.nm;}).join(";"));
   setSrc("bas",B,B.map(f=>{const p=f.properties;return p.i+","+p.col+","+p.op+","+p.lw+","+p.lo+","+p.tg+","+p.sel;}).join(";"));
   setSrc("basl",BL,BL.map(f=>f.properties.n+","+f.properties.col).join(";"));
+  {const SB=typeof SUBBAS!=="undefined"?SUBBAS:{},SL=[],SN=[];
+   if(g("lBas",true))(C.BASINS||[]).forEach(d=>{const sb=SB[d.n];if(!sb||!d.g||!C.basOn(d,Y))return;const cl=col(C.basCol(d));
+    sb.L.forEach(l=>SL.push(feat({type:"LineString",coordinates:l},{col:cl})));sb.n.forEach(x=>SN.push(feat({type:"Point",coordinates:x.l},{n:x.n,col:cl})));});
+   setSrc("subbas",SL,SL.length+","+(SL[0]?SL[0].properties.col:""));setSrc("subbasl",SN,SN.map(f=>f.properties.n+","+f.properties.col).join(";"));}
   setSrc("rivers",RV,RV.map(f=>f.properties.n).join(";"));
   setSrc("trb",BR,BR.map(f=>f.properties.n).join(";"));
   setSrc("cities",CT,CT.map(f=>f.properties.n+","+f.properties.t).join(";"));
@@ -974,7 +994,7 @@ function ui(on){
   $("#mlmap").hidden=!on;const mb=$("#mlBase");if(mb)mb.hidden=!on;if(!on){const sh=$("#mlshade");if(sh)sh.hidden=true;}
   document.querySelectorAll("#engSeg button").forEach(b=>b.classList.toggle("on",b.dataset.en===(on?"ml":"d3")));
   const ps=$("#proj");if(ps)ps.value=E.globe?"ortho":"mercator";
-  const pq=$("#projQ");if(pq){pq.hidden=!on;pq.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.pj===(E.globe?"ortho":"mercator")));}
+  const pq=$("#projQ");if(pq){pq.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.pj===(E.globe?"ortho":"mercator")));}
 }
 E.start=async function(){
   if(E.on||busy)return;busy=true;
