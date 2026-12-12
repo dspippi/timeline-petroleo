@@ -361,7 +361,7 @@ function apply(){ // desenha o estado `cur` nos elementos SVG
   const narrow=SIZE.w<440;const labTxt=narrow&&n.lab.length>17?n.lab.slice(0,15)+"…":n.lab;
   e.tspan1.textContent=labTxt+" ";e.tspan2.textContent=fmt(g.v);
   e.tt.textContent=tipNode(n,g.v);
-  if(n.flag&&!e.flag){e.flag=el("image",{width:20,height:15,preserveAspectRatio:"xMidYMid slice",href:"vendor/flags/"+n.flag+".svg"},gt);}
+  if(n.flag&&!e.flag){e.flag=el("image",{width:20,height:15,preserveAspectRatio:"xMidYMid slice",href:"../atlas-shared/flags/"+n.flag+".svg"},gt);}
   else if(!n.flag&&e.flag){e.flag.remove();e.flag=null;}
   if(e.flag){e.flag.setAttribute("x",g.x-22);e.flag.setAttribute("y",g.ly-8);e.flag.setAttribute("opacity",(g.op==null?1:g.op)*.95);}
  });

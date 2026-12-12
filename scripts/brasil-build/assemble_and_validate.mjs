@@ -6,7 +6,7 @@ import vm from "node:vm";
 const ROOT = path.resolve("b:/Google Drive/1-PROJETOS/Atlas Geopolítico da Energia/timeline-petroleo");
 const BUILD_DIR = path.join(ROOT, "scripts/brasil-build");
 const OUT_DIR = path.join(ROOT, "public/atlas-brasil");
-const RUSSIA_FLAGS = path.join(ROOT, "public/atlas-russia/vendor/flags");
+const SHARED_FLAGS = path.join(ROOT, "public/atlas-shared/flags");
 
 const contract = JSON.parse(fs.readFileSync(path.join(BUILD_DIR, "contract.json"), "utf8"));
 const geo = JSON.parse(fs.readFileSync(path.join(BUILD_DIR, "out_geo.json"), "utf8"));
@@ -229,15 +229,14 @@ const FLAG_CODES = {
   "Rússia": "ru", "Reino Unido": "gb", "França": "fr", "Itália": "it",
   "Alemanha": "de", "Singapura": "sg", "Coreia do Sul": "kr", "Japão": "jp",
 };
-const localFlags = new Set(fs.readdirSync(path.join(OUT_DIR, "flags")).map((f) => f.replace(".svg", "")));
-const russiaFlags = new Set(fs.readdirSync(RUSSIA_FLAGS).map((f) => f.replace(".svg", "")));
+const sharedFlags = new Set(fs.readdirSync(SHARED_FLAGS).map((f) => f.replace(".svg", "")));
 for (const tr of ctx.TRADE) {
   for (const bucket of ["oe", "oi", "ge", "gi"]) {
     for (const cn of Object.keys(tr[bucket] || {})) {
       if (cn === "Outros") continue;
       const cc = FLAG_CODES[cn];
       assert(Boolean(cc), `TRADE country "${cn}" missing FLAG_CODES mapping`);
-      if (cc) assert(localFlags.has(cc) || russiaFlags.has(cc), `Missing SVG flag "${cc}.svg" for ${cn}`);
+      if (cc) assert(sharedFlags.has(cc), `Missing SVG flag "${cc}.svg" for ${cn}`);
     }
   }
 }

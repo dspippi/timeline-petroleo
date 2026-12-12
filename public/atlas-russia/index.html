@@ -361,6 +361,8 @@ label.opt input{width:16px;height:16px}
 #trade .tn{color:var(--mute);font-size:.9em;margin:0 0 4px;line-height:1.3}
 #trade h4{margin:6px 0 2px;font-size:.92em;display:flex;justify-content:space-between;gap:6px}#trade h4 small{font-weight:400;color:var(--mute)}
 #trade ul{list-style:none;margin:0;padding:0}#trade li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center;line-height:1.25;padding:1px 0}
+#trade li .tc-n{display:inline-flex;align-items:center;gap:5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#trade li .tc-fl{width:14px;height:10px;object-fit:cover;border-radius:1px;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
 #trade li i{grid-column:1/3;height:4px;border-radius:2px;background:var(--line)}#trade li i b{display:block;height:100%;border-radius:2px}
 #trade .o b{background:var(--chOil)}#trade .g b{background:var(--chGas)}#trade .v{font-variant-numeric:tabular-nums;color:var(--ink)}
 #trade.min .tb2{display:none}
@@ -589,16 +591,16 @@ body.chart-fs #chartSec .fig{flex:1 1 auto!important;min-height:180px!important;
 
 </style>
 <link rel="stylesheet" href="modo_simples.css?v=ws12">
-<link rel="stylesheet" href="interface2.css?v=ws19">
-<link rel="stylesheet" href="fluxos.css?v=ws9">
-<link rel="stylesheet" href="boas_vindas.css?v=ws7">
+<link rel="stylesheet" href="../atlas-shared/interface2.css?v=sh1">
+<link rel="stylesheet" href="../atlas-shared/fluxos.css?v=sh1">
+<link rel="stylesheet" href="../atlas-shared/boas_vindas.css?v=sh1">
 </head>
 <body>
 <div id="mobBanner"><span>No celular, a versão dedicada é mais leve e legível.</span><a href="../atlas-russia-mobile/index.html">📱 Abrir versão celular</a></div>
 <header class="top">
  <div class="tl"><p class="rot">GEOPOLÍTICA DA ENERGIA · RÚSSIA</p><h1>Atlas Geopolítico da Rússia</h1><span class="small cred">Criado e revisado por <a href="https://www.linkedin.com/in/calegaribr/" target="_blank" rel="noopener" style="color:var(--verde);font-weight:700">Diogo S. P. Calegari</a></span></div>
  <div class="by">
-  <span class="srch" id="srch"><input id="q" type="search" placeholder="Buscar campo, duto, empresa, ano…" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="qres" aria-label="Buscar no atlas (tecla /)" title="Buscar (tecla /)"><ul id="qres" role="listbox" hidden></ul></span><span class="fzb" role="group" aria-label="Tamanho do texto"><button type="button" class="tb" id="fzMinus" aria-label="Diminuir o texto" title="Diminuir todo o texto (Ctrl + −)">A−</button><button type="button" class="tb" id="fzPlus" aria-label="Aumentar o texto" title="Aumentar todo o texto (Ctrl + +)">A+</button></span><button type="button" class="tb thb" id="themeBtn" aria-label="Alternar tema claro/escuro" title="Alternar tema claro/escuro">☾</button><button class="tb qhelp" data-pop="popHelp" aria-expanded="false" aria-label="Como usar" title="Como usar">?</button><button class="tb" data-pop="popSrc" aria-expanded="false">Fontes</button><span class="prodbar" id="prodBar" role="group" aria-label="Filtrar produtos no mapa"><label class="pb-i" title="Petróleo bruto (campos, oleodutos e rotas)"><input type="checkbox" id="pOil" checked><span class="dot" style="background:var(--oil)"></span>Óleo</label><label class="pb-i" title="Gás natural e GNL (campos, gasodutos e rotas)"><input type="checkbox" id="pGas" checked><span class="dot" style="background:var(--gas)"></span>Gás</label><label class="pb-i" title="Derivados (diesel, gasolina e polidutos)"><input type="checkbox" id="pRef"><span class="dot" style="background:var(--ref)"></span>Derivados</label></span></div>
+  <span class="srch" id="srch"><input id="q" type="search" placeholder="Buscar campo, duto, empresa, ano…" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="qres" aria-label="Buscar no atlas (tecla /)" title="Buscar (tecla /)"><ul id="qres" role="listbox" hidden></ul></span><span class="fzb" role="group" aria-label="Tamanho do texto"><button type="button" class="tb" id="fzMinus" aria-label="Diminuir o texto" title="Diminuir todo o texto (Ctrl + −)">A−</button><button type="button" class="tb" id="fzPlus" aria-label="Aumentar o texto" title="Aumentar todo o texto (Ctrl + +)">A+</button></span><button type="button" class="tb thb" id="themeBtn" aria-label="Alternar tema claro/escuro" title="Alternar tema claro/escuro">☾</button><button class="tb qhelp" data-pop="popHelp" aria-expanded="false" aria-label="Como usar" title="Como usar">?</button><button class="tb" data-pop="popSrc" aria-expanded="false">Fontes</button><span class="prodbar" id="prodBar" role="group" aria-label="Filtrar produtos no mapa"><label class="pb-i" title="Petróleo bruto (campos, oleodutos e rotas)"><input type="checkbox" id="pOil" checked><span class="dot" style="background:var(--oil)"></span>Óleo</label><label class="pb-i" title="Gás natural e GNL (campos, gasodutos e rotas)"><input type="checkbox" id="pGas" checked><span class="dot" style="background:var(--gas)"></span>Gás</label><label class="pb-i" title="Derivados (diesel, gasolina e polidutos)" hidden><input type="checkbox" id="pRef"><span class="dot" style="background:var(--ref)"></span>Derivados</label></span></div>
  <div class="pop" id="popHelp" hidden>
    <h2 class="hh">Como usar o atlas</h2>
    <p class="hs">Comece por <b>Estudar</b> (história guiada) ou por <b>Explorar</b> (o atlas completo). Tudo o que você vê responde ao <b>ano</b> escolhido na linha do tempo, na base da tela.</p>
@@ -747,12 +749,13 @@ body.chart-fs #chartSec .fig{flex:1 1 auto!important;min-height:180px!important;
  </section>
 </main>
 
-<script>window.ML_BASE="vendor/";</script>
-<script src="vendor/d3.min.js"></script>
-<script src="vendor/topojson-client.min.js"></script>
+<script>window.ML_BASE="../atlas-shared/vendor/";window.ATLAS_SHARED="../atlas-shared/";</script>
+<script src="../atlas-shared/vendor/d3.min.js"></script>
+<script src="../atlas-shared/vendor/topojson-client.min.js"></script>
+<script src="../atlas-shared/flags.js?v=sh1"></script>
 <script src="data.js?v=ws6"></script>
 <script src="portraits.js?v=ws4"></script>
-<script src="chart_style.js?v=cores1"></script>
+<script src="../atlas-shared/chart_style.js?v=sh1"></script>
 <script>
 {
 const USSR_IDS=new Set(["643","804","112","498","440","428","233","268","051","031","398","860","795","417","762"]);
@@ -793,7 +796,7 @@ function prepGeo(t,h){h=decH(h);const c=topojson.feature(t,t.objects.countries).
  return{t,countries:c,ussr:topojson.merge(t,gs.filter(g=>USSR_IDS.has(g.id))),ru:topojson.merge(t,gs.filter(g=>g.id==="643")),crimea:cr,hist:h,
   inner:topojson.mesh(t,t.objects.countries,(a,b)=>a!==b&&USSR_IDS.has(a.id)&&USSR_IDS.has(b.id))};}
 let GEOK=false,GEOW=null;
-Promise.all([fetch("world_hi.json").then(r=>r.json()),fetch("hist_hi.json").then(r=>r.json())]).then(([t,h])=>{
+Promise.all([fetch("../atlas-shared/world_hi.json").then(r=>r.json()),fetch("hist_hi.json").then(r=>r.json())]).then(([t,h])=>{
  const G=prepGeo(t,h);GEOW=t;countries=G.countries;ussrShape=G.ussr;ruShape=G.ru;crimea=G.crimea;HIST=G.hist;HK=Object.keys(HIST).map(Number).sort((a,b)=>a-b);TST=null;GEOK=true;if(typeof tStops==="function")tStops();
  update();loadML();}).catch(()=>{$("#mapbox").insertAdjacentHTML("beforeend",'<p class="panel" style="left:12px;top:12px">Não foi possível carregar as fronteiras.</p>')});
 
@@ -1175,7 +1178,7 @@ function closeInfo(){state.sel=null;state.prev=null;state.pin=null;state.eraGo=n
 const rgChip=k=>REG[k]?`<button type="button" class="rgb" data-rg="${k}" title="Ver o regime"><i style="background:${REG[k].c}"></i>${esc(REG[k].n)}</button>`:"";
 function opsList(ops){const cur=opAt(ops,Math.min(YEAR,2026));return '<ol class="ops">'+ops.map(o=>`<li class="${o===cur?"now":""}">${o[0]??""}${o[1]?"–"+o[1]:"–hoje"}: ${esc(o[2])} ${rgChip(o[3])}</li>`).join("")+"</ol>";}
 function compChips(ops){const cs=compsIn(ops);return cs.length?`<b style="font-size:13px">Sobre as empresas</b><div class="chips">${cs.map(c=>`<button data-c="${c.k}">${esc(c.n)}</button>`).join("")}</div>`:"";}
-const paras=a=>(Array.isArray(a)?a:[a]).map(p=>`<p>${glossify(esc(p).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>"))}</p>`).join("");
+const paras=a=>(Array.isArray(a)?a:[a]).map(p=>`<p>${glossify(esc(p).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*([^*]+?)\*/g,"<i>$1</i>").replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>'))}</p>`).join("");
 {const pop=document.createElement("div");pop.id="glpop";pop.hidden=true;pop.setAttribute("role","tooltip");document.body.appendChild(pop);let cur=null;
  let shT=0;const show=el=>{const g=GLM.get(el.dataset.g);if(!g)return;cur=el;shT=performance.now();pop.innerHTML=`<b>${esc(g.t)}</b><br>${esc(g.d)}`;pop.hidden=false;const r=el.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;
   pop.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left))+"px";pop.style.top=(r.bottom+h+8>innerHeight?r.top-h-6:r.bottom+6)+"px";};
@@ -1284,8 +1287,9 @@ function tradePanel(){const el=$("#trade");const on=$("#lTrade").checked;const i
  const head=`<h3><span>Comércio exterior em ${Y>=2026?"2025":Y}</span><button data-tmin="1" aria-label="${TRMIN?"Mostrar":"Recolher"}" title="${TRMIN?"Mostrar":"Recolher"}">${TRMIN?"+":"–"}</button></h3>`;
  if(!t){el.innerHTML=head+`<div class="tb2"><p class="tn">Antes de 1900 não há dados por país. Desde os anos 1880, o Império já exportava querosene de Baku pelo mar Negro.</p></div>`;return;}
  const fmt=v=>(v>=100?Math.round(v/10)*10:v>=10?Math.round(v):Math.round(v*10)/10).toLocaleString("pt-BR");
+ const flImg=n=>typeof window.flagImg==="function"?window.flagImg(n,"tc-fl"):"";
  const sec=(title,rows,unit,cls,conv=1,tt=null)=>{if(!rows.length)return"";const R=rows.map(r=>[r[0],r[1]*conv]),mx=R[0][1],top=R.slice(0,7),rest=R.slice(7);let tot=R.reduce((s,r)=>s+r[1],0);const res=tt!=null&&tt*conv>tot*1.01?tt*conv-tot:0;tot+=res;const ro=rest.reduce((s,r)=>s+r[1],0)+res;
-  return `<h4><span>${title}</span><small title="${res?"Total da fonte oficial; a diferença para os países listados está em outros":"Soma dos países listados"}">≈ ${fmt(tot)} ${unit}</small></h4><ul class="${cls}">${top.map(r=>`<li title="${esc(r[0])}: ≈ ${fmt(r[1])} ${unit} (${Math.round(r[1]/tot*100)}% do total)"><span>${esc(r[0])}</span><span class="v">${fmt(r[1])}</span><i><b style="width:${Math.max(3,r[1]/mx*100)}%"></b></i></li>`).join("")}${ro>0?`<li class="small" style="color:var(--mute)" title="${rest.length?rest.length+" países menores":""}${rest.length&&res?" e ":""}${res?"diferença entre o total oficial e os países listados":""}"><span>outros${rest.length?" "+rest.length:""}${res?" e não discriminado":""}</span><span class="v">${fmt(ro)}</span></li>`:""}</ul>`;};
+  return `<h4><span>${title}</span><small title="${res?"Total da fonte oficial; a diferença para os países listados está em outros":"Soma dos países listados"}">≈ ${fmt(tot)} ${unit}</small></h4><ul class="${cls}">${top.map(r=>`<li title="${esc(r[0])}: ≈ ${fmt(r[1])} ${unit} (${Math.round(r[1]/tot*100)}% do total)"><span class="tc-n">${flImg(r[0])}${esc(r[0])}</span><span class="v">${fmt(r[1])}</span><i><b style="width:${Math.max(3,r[1]/mx*100)}%"></b></i></li>`).join("")}${ro>0?`<li class="small" style="color:var(--mute)" title="${rest.length?rest.length+" países menores":""}${rest.length&&res?" e ":""}${res?"diferença entre o total oficial e os países listados":""}"><span>outros${rest.length?" "+rest.length:""}${res?" e não discriminado":""}</span><span class="v">${fmt(ro)}</span></li>`:""}</ul>`;};
  const body=sec("🛢️ Exporta petróleo para",t.oe,"kbpd","o",1,ttot("o",t.y))+sec("🔥 Exporta gás para",t.ge,"Mm³/d","g",BCMD,ttot("g",t.y))+sec("🛢️ Importa petróleo de",t.oi,"kbpd","o")+sec("🔥 Importa gás de",t.gi,"Mm³/d","g",BCMD);
  const ref=t.ref2?`interpolado entre ${t.ref} e ${t.ref2}`:`referência ${t.ref}`;
  requestAnimationFrame(placeTrade);const sr=tsrc(t.y);el.innerHTML=head+`<div class="tb2">${body||`<p class="tn">Exportações praticamente interrompidas.</p>`}</div>`;{const h=el.querySelector("h3 [data-tmin]");if(h)h.insertAdjacentHTML("beforebegin",srcBtn(`Médias anuais aproximadas (${ref}).${t.note?" "+esc(t.note)+".":""}<br><b>Fonte, petróleo:</b> ${esc(sr[1])}.${t.ge.length||t.gi.length?` <b>Gás:</b> ${esc(sr[2])}.`:""}`));}}
@@ -1442,17 +1446,27 @@ function fitBandLabels(){
   sp.textContent=full;el.classList.add("narrow");
  });
 }
+let _tlPrevL=null,_tlPrevR=null,_tlPrevLeft="",_tlGuide=null,_tlLMap=null,_tlRMap=null;
+function resetTimelineCache(){_tlPrevL=null;_tlPrevR=null;_tlPrevLeft="";_tlGuide=null;_tlLMap=null;_tlRMap=null;}
 function markTimelineLeader(yv){
  const eb=$("#eraband");
+ if(!eb)return;
+ if(!_tlLMap){
+  _tlLMap=new Map();eb.querySelectorAll(".tld").forEach(el=>_tlLMap.set(+el.dataset.i,el));
+  _tlRMap=new Map();eb.querySelectorAll(".trg").forEach(el=>_tlRMap.set(+el.dataset.ri,el));
+  _tlGuide=eb.querySelector(".yrguide");
+ }
  const y=Math.min(yv!=null?yv:YEAR,2026);
  const yClamped=Math.min(y,2025);
  const li=(yClamped>=1894)?LEADERS.indexOf(leaderAt(yClamped)):-1;
  const ri=REGL.findIndex(([a,b])=>y>=a&&y<=b);
- if(eb){
-  eb.querySelectorAll(".tld").forEach(el=>el.classList.toggle("on",+el.dataset.i===li));
-  eb.querySelectorAll(".trg").forEach(el=>el.classList.toggle("on",+el.dataset.ri===ri));
-  const g=eb.querySelector(".yrguide");
-  if(g)g.style.left=(yearToPos(Math.min(Math.max(y,Y0),YE))/PM*100).toFixed(2)+"%";
+ const nextL=_tlLMap.get(li)||null;
+ if(nextL!==_tlPrevL){if(_tlPrevL)_tlPrevL.classList.remove("on");if(nextL)nextL.classList.add("on");_tlPrevL=nextL;}
+ const nextR=_tlRMap.get(ri)||null;
+ if(nextR!==_tlPrevR){if(_tlPrevR)_tlPrevR.classList.remove("on");if(nextR)nextR.classList.add("on");_tlPrevR=nextR;}
+ if(_tlGuide){
+  const left=(yearToPos(Math.min(Math.max(y,Y0),YE))/PM*100).toFixed(2)+"%";
+  if(left!==_tlPrevLeft){_tlPrevLeft=left;_tlGuide.style.left=left;}
  }
 }
 {const pc=y=>(yearToPos(Math.min(Math.max(y,Y0),YE))/PM*100).toFixed(2)+"%";
@@ -1614,8 +1628,8 @@ function trDeco(g,x,m,W,H,fs,st,inD){const c=st.ch||{},top=m.t,bot=H-m.b,rm=matc
 }
 // foto livre da parada (fotos.js: chave "capítulo:título"), sempre com enquadramento ajustado + lightbox
 function trFoto(T,st){const F=window.FOTOS&&FOTOS[T.id+":"+st.t];if(!F)return"";
- const fit=F.fit||"cover",pos=F.pos||"50% 35%";
- return `<figure class="trf"><img src="${esc(F.f)}" alt="${esc(F.c)}" loading="lazy" data-zoom="1" data-cap="${esc(F.c+" · "+F.a+" ("+F.l+", Wikimedia Commons)")}" style="object-fit:${fit};object-position:${pos}" title="Clique para ampliar"><button type="button" class="trf-z" data-zoom="1" aria-label="Ampliar imagem">⤢</button><figcaption>${esc(F.c)} <span>· ${esc(F.a)}, <a href="${esc(F.u)}" target="_blank" rel="noopener">${esc(F.l)}</a>, via Wikimedia Commons</span></figcaption></figure>`;}
+ const fit=F.fit||"cover",pos=F.pos||"50% 35%",via=F.src===undefined?"Wikimedia Commons":F.src;
+ return `<figure class="trf"><img src="${esc(F.f)}" alt="${esc(F.c)}" loading="lazy" data-zoom="1" data-cap="${esc(F.c+" · "+F.a+" ("+F.l+(via?", "+via:"")+")")}" style="object-fit:${fit};object-position:${pos}" title="Clique para ampliar" onerror="var f=this.closest('figure');if(f)f.style.display='none';"><button type="button" class="trf-z" data-zoom="1" aria-label="Ampliar imagem">⤢</button><figcaption>${esc(F.c)} <span>· ${esc(F.a)}, <a href="${esc(F.u)}" target="_blank" rel="noopener">${esc(F.l)}</a>${via?", via "+esc(via):""}</span></figcaption></figure>`;}
 {const iz=document.createElement("div");iz.id="imgZoom";iz.hidden=true;iz.setAttribute("role","dialog");
  iz.innerHTML='<div class="iz-box"><button type="button" class="iz-x" aria-label="Fechar">×</button><img src="" alt=""><div class="iz-cap"></div></div>';
  document.body.appendChild(iz);
@@ -1774,7 +1788,7 @@ const CH_MIN=1870,CH_SPAN=2025-CH_MIN;
 const ch=d3.select("#chart");let lockYear=null,FROM=1965,TO=2025,HOVER=false,DRAG=null;let CMODE="",CF="o";window.ATLAS_CH={fromTo:()=>[FROM,TO],setRange:(a,b)=>setRange(a,b),modo:()=>CMODE,interp:interp,KO:KO,KG:KG};
 function syncBar(){const FU=CMODE?CF:"";document.querySelectorAll("#chartSec .chartbar label.op,#chartSec .chartbar label.gp").forEach(l=>l.style.display=CMODE==="w"?"none":"");document.querySelectorAll("#chartSec .chartbar label.ser").forEach(l=>l.hidden=!!FU);document.querySelectorAll("#chartSec .chartbar label.op").forEach(l=>l.hidden=FU==="g");document.querySelectorAll("#chartSec .chartbar label.gp").forEach(l=>l.hidden=FU!=="g");document.querySelectorAll("#chartSec .chartbar label.tp").forEach(l=>l.hidden=CMODE!=="t");$("#cfuel").hidden=!CMODE;$("#cwv").hidden=CMODE!=="w";$("#chartSec").classList.toggle("bmode",!!CMODE);}
 // produção mundial por país (Energy Institute via Our World in Data, em Mtep): pré-carregada para alimentar o gráfico de colunas
-let WPD=null,WPL=null;const wpLoad=()=>WPL||(WPL=fetch("world_prod.json").then(r=>r.json()).then(d=>{WPD=d;chartDraw();if(window.__atlasWorldColDraw)window.__atlasWorldColDraw();}).catch(()=>{WPL=null;}));
+let WPD=null,WPL=null;const wpLoad=()=>WPL||(WPL=fetch("../atlas-shared/world_prod.json").then(r=>r.json()).then(d=>{WPD=d;chartDraw();if(window.__atlasWorldColDraw)window.__atlasWorldColDraw();}).catch(()=>{WPL=null;}));
 wpLoad();
 // petróleo sempre em kbpd: a série vem em Mtep/ano e é convertida (1 Mtep/ano ≈ 20,08 kbpd); o gás em Mm³/d (1 Mtep/ano = 11,63 TWh ÷ 36 TWh por bcm × 1000/365 ≈ 3,186 Mm³/d, o mesmo fator do Energy Institute)
 const WKO=20.08,WKG=3.1863;
@@ -2242,9 +2256,10 @@ readout(null);eraPanel();
 }
 </script>
 <script src="capitulos.js?v=ws9"></script>
+<script src="quadros.js?v=sh1"></script>
 <script src="fotos.js?v=ws9"></script>
 <script src="modo_simples.js?v=ws19"></script>
-<script src="interface2.js?v=ws17"></script>
+<script src="../atlas-shared/interface2.js?v=sh1"></script>
 <script src="fluxos.js?v=ws11"></script>
 <script src="boas_vindas.js?v=ws7"></script>
 </body>

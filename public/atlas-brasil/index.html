@@ -575,9 +575,9 @@ body.chart-fs #chartSec .fig{flex:1 1 auto!important;min-height:180px!important;
 #popSrc p{margin:4px 0}
 </style>
 <link rel="stylesheet" href="modo_simples.css?v=br1">
-<link rel="stylesheet" href="interface2.css?v=br3">
-<link rel="stylesheet" href="fluxos.css?v=br1">
-<link rel="stylesheet" href="boas_vindas.css?v=br1">
+<link rel="stylesheet" href="../atlas-shared/interface2.css?v=sh1">
+<link rel="stylesheet" href="../atlas-shared/fluxos.css?v=sh1">
+<link rel="stylesheet" href="../atlas-shared/boas_vindas.css?v=sh1">
 </head>
 <body>
 <header class="top">
@@ -735,15 +735,16 @@ body.chart-fs #chartSec .fig{flex:1 1 auto!important;min-height:180px!important;
  </section>
 </main>
 
-<script>window.ML_BASE="../atlas-russia/vendor/";</script>
-<script src="../atlas-russia/vendor/d3.min.js"></script>
-<script src="../atlas-russia/vendor/topojson-client.min.js"></script>
+<script>window.ML_BASE="../atlas-shared/vendor/";window.ATLAS_SHARED="../atlas-shared/";</script>
+<script src="../atlas-shared/vendor/d3.min.js"></script>
+<script src="../atlas-shared/vendor/topojson-client.min.js"></script>
+<script src="../atlas-shared/flags.js?v=sh1"></script>
 <script src="data.js?v=br16"></script>
 <script src="subbacias.js?v=br1"></script>
 <script src="plataformas.js?v=br1"></script>
 <script src="portraits.js?v=br1"></script>
 <script src="petrobras_presidents.js?v=br2"></script>
-<script src="../atlas-russia/chart_style.js?v=cores1"></script>
+<script src="../atlas-shared/chart_style.js?v=sh1"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -782,11 +783,7 @@ document.addEventListener("keydown",e=>{if(!(e.ctrlKey||e.metaKey))return;
  else if(e.key==="-"||e.code==="NumpadSubtract"){e.preventDefault();setFZ(FZ-0.1);}
  else if(e.key==="0"||e.code==="Numpad0"){e.preventDefault();setFZ(autoFZ());}});
 
-// helper de bandeiras: usa flags/ local para novos países e ../atlas-russia/vendor/flags/ para os demais
-const FLAG_LOCAL=new Set(["ar","ao","bo","cl","co","dz","gy","iq","ng","no","pe","pt","py","qa","sr","tt","uy","ve"]);
-const flagSrc=cc=>FLAG_LOCAL.has(cc)?`flags/${cc}.svg`:`../atlas-russia/vendor/flags/${cc}.svg`;
-window.flagSrc=flagSrc;
-const FLAG_MAP={"Brasil":"br","Argentina":"ar","Angola":"ao","Bolívia":"bo","Chile":"cl","Colômbia":"co","Guiana":"gy","Nigéria":"ng","Noruega":"no","Peru":"pe","Portugal":"pt","Paraguai":"py","Catar":"qa","Suriname":"sr","Trinidad e Tobago":"tt","Uruguai":"uy","Venezuela":"ve","China":"cn","Estados Unidos":"us","Espanha":"es","Países Baixos":"nl","Índia":"in","Iraque":"iq","Arábia Saudita":"sa","Irã":"ir","Argélia":"dz","Rússia":"ru","Reino Unido":"gb","França":"fr","Itália":"it","Alemanha":"de","Singapura":"sg","Coreia do Sul":"kr","Japão":"jp","Malásia":"my","Emirados Árabes":"ae","Egito":"eg","Turquia":"tr","Canadá":"ca","México":"mx"};
+// bandeiras compartilhadas carregadas via /atlas-shared/flags.js (FLAG_MAP, flagSrc, flagImg)
 
 let YEAR=2026;
 const state={sel:null,comp:null,prev:null,hl:null,pin:null,eraGo:null};
@@ -820,7 +817,7 @@ function prepGeo(t,h){
 }
 let GEOK=false,GEOW=null,brStates=null;
 Promise.all([
- fetch("../atlas-russia/world_hi.json").then(r=>r.json()),
+ fetch("../atlas-shared/world_hi.json").then(r=>r.json()),
  fetch("br_states.json").then(r=>r.ok?r.json():null).catch(()=>null)
 ]).then(([t,st])=>{
  const G=prepGeo(t,null);GEOW=t;countries=G.countries;brShape=G.br;HIST=G.hist;TST=null;
@@ -1965,7 +1962,7 @@ const KO=20.08,KG=1000/365;
 const CH_MIN=1858,CH_SPAN=2025-CH_MIN;
 const ch=d3.select("#chart");let lockYear=null,FROM=1953,TO=2025,HOVER=false,DRAG=null,lastHoverY=null,hovChartRaf=0,hovChartEv=null,_ctipEl=null,_ctipKey=null,_ctipGeom=null;let CMODE="",CF="o";window.ATLAS_CH={fromTo:()=>[FROM,TO],setRange:(a,b)=>setRange(a,b),modo:()=>CMODE,interp:interp,KO:KO,KG:KG};
 function syncBar(){const FU=CMODE?CF:"";document.querySelectorAll("#chartSec .chartbar label.op,#chartSec .chartbar label.gp").forEach(l=>l.style.display=CMODE==="w"?"none":"");document.querySelectorAll("#chartSec .chartbar label.ser").forEach(l=>l.hidden=!!FU);document.querySelectorAll("#chartSec .chartbar label.op").forEach(l=>l.hidden=FU==="g");document.querySelectorAll("#chartSec .chartbar label.gp").forEach(l=>l.hidden=FU!=="g");document.querySelectorAll("#chartSec .chartbar label.tp").forEach(l=>l.hidden=CMODE!=="t");$("#cfuel").hidden=!CMODE;$("#cwv").hidden=CMODE!=="w";$("#chartSec").classList.toggle("bmode",!!CMODE);}
-let WPD=null,WPL=null;const wpLoad=()=>WPL||(WPL=fetch("../atlas-russia/world_prod.json").then(r=>r.json()).then(d=>{WPD=d;chartDraw();if(window.__atlasWorldColDraw)window.__atlasWorldColDraw();}).catch(()=>{WPL=null;}));
+let WPD=null,WPL=null;const wpLoad=()=>WPL||(WPL=fetch("../atlas-shared/world_prod.json").then(r=>r.json()).then(d=>{WPD=d;chartDraw();if(window.__atlasWorldColDraw)window.__atlasWorldColDraw();}).catch(()=>{WPL=null;}));
 wpLoad();
 const WKO=20.08,WKG=3.1863;
 const wv=(c,k,y)=>{const d=WPD&&WPD.c[c]&&WPD.c[c][k];if(!d)return null;const i=y-d[0];const v=i>=0&&i<d[1].length?d[1][i]:null;return v==null?null:v*(k==="o"?WKO:WKG);};
@@ -2436,7 +2433,7 @@ readout(null);eraPanel();
 <script src="quadros.js?v=br2"></script>
 <script src="fotos.js?v=br3"></script>
 <script src="modo_simples.js?v=br6"></script>
-<script src="interface2.js?v=br2"></script>
+<script src="../atlas-shared/interface2.js?v=sh1"></script>
 <script src="fluxos.js?v=br2"></script>
 <script src="boas_vindas.js?v=br2"></script>
 </body>

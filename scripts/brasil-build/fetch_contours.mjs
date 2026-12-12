@@ -55,7 +55,7 @@ const COAST_FIT = {
 
 // polígonos de terra do mesmo mapa que o atlas desenha
 function mapLand(ids = [76, 858, 254, 250, 740, 328]) { // Brasil, Uruguai, Guiana Francesa/França, Suriname, Guiana
-  const topo = JSON.parse(fs.readFileSync(path.join(path.dirname(OUT), "../../public/atlas-russia/world_hi.json"), "utf8"));
+  const topo = JSON.parse(fs.readFileSync(path.join(path.dirname(OUT), "../../public/atlas-shared/world_hi.json"), "utf8"));
   const { scale, translate } = topo.transform || { scale: [1, 1], translate: [0, 0] };
   const arcs = topo.arcs.map(arc => {
     let x = 0, y = 0;

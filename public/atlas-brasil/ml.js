@@ -1,9 +1,9 @@
 /* Atlas — motor MapLibre GL adaptado para o Atlas Geopolítico do Brasil.
-   Base = costa e fronteiras do Natural Earth (../atlas-russia/world_hi.json). Usa window.__mlCtx; expõe window.mlEngine. */
+   Base = costa e fronteiras do Natural Earth (/atlas-shared/world_hi.json). Usa window.__mlCtx; expõe window.mlEngine. */
 (()=>{
 "use strict";
-const C=window.__mlCtx,VER="5.6.0",BASE=window.ML_BASE||"../atlas-russia/vendor/";
-const SHARED="../atlas-russia/";
+const C=window.__mlCtx,VER="5.6.0",BASE=window.ML_BASE||"../atlas-shared/vendor/";
+const SHARED=window.ATLAS_SHARED||"../atlas-shared/";
 const GLYPHS="mlf://{fontstack}/{range}",FONT=["NotoSans-Regular"],FBOLD=["NotoSans-Bold"];
 const $=s=>document.querySelector(s),E=window.mlEngine=window.mlEngine||{on:false};
 const g=(id,d)=>{const e=document.getElementById(id);return e?e.checked:d;};

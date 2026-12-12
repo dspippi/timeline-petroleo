@@ -20,8 +20,8 @@
  dock.appendChild(yw);
  var trk=$(".yrtrack");if(trk)dock.appendChild(trk);
  stage.parentNode.insertBefore(dock,stage.nextSibling);
- var PAL_D={"pré-cnp":"#3f4236","cnp":"#4b4330","monopólio":"#214434","abertura":"#253c52","pré-sal":"#4c4226"},CIC_D=["#3a3f4b","#3b4a44","#4a3b4a","#3a4552","#4b4636"];
- var PAL_L={"pré-cnp":"#e7e7d8","cnp":"#efe5c8","monopólio":"#d5ebe0","abertura":"#d6e4f2","pré-sal":"#f5ecc8"},CIC_L=["#e1e5ec","#dbe8e2","#e8dfeb","#dbe5f0","#ebe6d6"];
+ var CFG=window.ATLAS_I2_CFG||{};var PFX=CFG.prefix||(/atlas-brasil/.test(location.pathname)?"atlasBr":"atlas");var PAL_D=Object.assign({"pré-cnp":"#3f4236","cnp":"#4b4330","monopólio":"#214434","abertura":"#253c52","pré-sal":"#4c4226","moscóvia":"#46403a","império":"#4b4330","urss":"#4f3135","rússia":"#2c3e55"},CFG.palD||{}),CIC_D=["#3a3f4b","#3b4a44","#4a3b4a","#3a4552","#4b4636"];
+ var PAL_L=Object.assign({"pré-cnp":"#e7e7d8","cnp":"#efe5c8","monopólio":"#d5ebe0","abertura":"#d6e4f2","pré-sal":"#f5ecc8","moscóvia":"#e6dfd7","império":"#efe5c8","urss":"#f0d6d8","rússia":"#d5e2f2"},CFG.palL||{}),CIC_L=["#e1e5ec","#dbe8e2","#e8dfeb","#dbe5f0","#ebe6d6"];
  var band=$("#eraband");
  function eras(){
   if(!band)return;var n=0;
@@ -165,12 +165,12 @@
   sideTab.textContent=lc?"› Textos":"‹";sideTab.title=lc?"Mostrar coluna de textos":"Recolher coluna de textos";sideTab.setAttribute("aria-expanded",String(!lc));
   rightTab.textContent=rc?"‹ Painel":"›";rightTab.title=rc?"Mostrar coluna de gráficos e fichas":"Recolher coluna direita";rightTab.setAttribute("aria-expanded",String(!rc));
  }
- function setLeftCol(c,keep){body.classList.toggle("ws-lcol",!!c);if(!keep)LS.set("atlasBrSide",!!c);updTabs();clampCurtains();syncCharts();}
- function setRightCol(c,keep){body.classList.toggle("ws-rcol",!!c);if(!keep)LS.set("atlasBrRightCol",!!c);updTabs();clampCurtains();syncCharts();}
+ function setLeftCol(c,keep){body.classList.toggle("ws-lcol",!!c);if(!keep)LS.set(PFX+"Side",!!c);updTabs();clampCurtains();syncCharts();}
+ function setRightCol(c,keep){body.classList.toggle("ws-rcol",!!c);if(!keep)LS.set(PFX+"RightCol",!!c);updTabs();clampCurtains();syncCharts();}
  sideTab.addEventListener("click",function(){setLeftCol(!body.classList.contains("ws-lcol"));});
  rightTab.addEventListener("click",function(){setRightCol(!body.classList.contains("ws-rcol"));});
- setLeftCol(!!LS.get("atlasBrSide",false),true);
- setRightCol(!!LS.get("atlasBrRightCol",false),true);
+ setLeftCol(!!LS.get(PFX+"Side",false),true);
+ setRightCol(!!LS.get(PFX+"RightCol",false),true);
 
  document.addEventListener("atlas:trail-step",function(){
   if(body.classList.contains("ws-lcol"))setLeftCol(false,true);
@@ -330,20 +330,27 @@
    }
    if(guard||!info.firstElementChild||info.querySelector(":scope>.cmore"))return;
    guard=true;
-   var full=!!LS.get("atlasBrFicha",false);
+   var full=!!LS.get(PFX+"Ficha",false);
    info.classList.toggle("cmp",!full);
    if(full||hasHidden(info)){
     var b=document.createElement("button");b.type="button";b.className="cmore";
     b.textContent=full?"Resumir ▴":"Ver ficha completa ▾";
     b.setAttribute("aria-expanded",String(full));
     b.addEventListener("click",function(ev){ev.stopPropagation();var f=info.classList.contains("cmp");
-     LS.set("atlasBrFicha",f);info.classList.toggle("cmp",!f);
+     LS.set(PFX+"Ficha",f);info.classList.toggle("cmp",!f);
      b.textContent=f?"Resumir ▴":"Ver ficha completa ▾";b.setAttribute("aria-expanded",String(f));});
     info.appendChild(b);
    }else{info.classList.remove("cmp");}
    guard=false;
   }).observe(info,{childList:true,attributes:true,attributeFilter:["hidden"]});
  }
+
+ // oculta o botão de Derivados automaticamente quando o país não tem dados com t==="ref"
+ (function(){
+  var cb=$("#pRef"),lbl=cb&&cb.closest(".pb-i");if(!lbl)return;
+  var hasRef=[typeof PIPES!=="undefined"?PIPES:[],typeof SEA!=="undefined"?SEA:[],typeof HUBS!=="undefined"?HUBS:[],typeof FIELDS!=="undefined"?FIELDS:[]].some(function(L){return Array.isArray(L)&&L.some(function(d){return d&&d.t==="ref";});});
+  lbl.hidden=!hasRef;if(!hasRef)cb.checked=false;
+ })();
 
  updTopView();
  requestAnimationFrame(function(){updOcc();syncCharts();});

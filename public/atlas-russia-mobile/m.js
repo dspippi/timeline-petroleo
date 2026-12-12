@@ -1,11 +1,15 @@
-// Atlas móvel: só modo Explorar, mapa OU gráfico. Reusa os dados de /atlas-russia/ (data.js, world_hi, hist_hi, base_*.json).
+// Atlas móvel da Rússia: modo Explorar (mapa OU gráfico) + capítulos guiados.
+// Reusa os dados de /atlas-russia/ (data.js, capitulos.js, fotos.js, quadros.js, hist_hi, base_*.json) e ativos compartilhados de /atlas-shared/.
 (()=>{
 const $=s=>document.querySelector(s);
+const D=window.D||"/atlas-russia/";
+const DS=window.DS||"../atlas-shared/";
 const QS=new URLSearchParams(location.search);
 const EMBEDDED=window.self!==window.top||QS.get("embed")==="1";
 if(EMBEDDED)document.body.classList.add("embedded");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*([^*]+?)\*/g,"<i>$1</i>").replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+const flagSrc=cc=>window.flagSrc?window.flagSrc(cc):(DS+"flags/"+cc+".svg");
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const KO=20.08,KG=1000/365,YMAX=2026;
 const nf=v=>Math.round(v).toLocaleString("pt-BR");
@@ -62,17 +66,27 @@ const gLbl=svg.append("g");
 const gMk=svg.append("g");
 const gLng=svg.append("g");
 let TR=d3.zoomIdentity,W=0,H=0;
-const zoom=d3.zoom().scaleExtent([1,14]).on("zoom",e=>{TR=e.transform;gz.attr("transform",TR);placeMarkers();labels();});
+const zoom=d3.zoom().scaleExtent([0.5,14]).on("zoom",e=>{if(e.sourceEvent)CURQ=null;TR=e.transform;gz.attr("transform",TR);placeMarkers();labels();});
 svg.call(zoom).on("dblclick.zoom",null);
 function fit(){const r=$("#mapv").getBoundingClientRect();W=r.width;H=r.height;if(!W||!G)return;
-proj.fitExtent([[6,56],[W-6,H-56]],G.ru);zoom.extent([[0,0],[W,H]]).translateExtent([[-W*.6,-H*.6],[W*1.6,H*1.6]]);draw(true);}
-$("#reset").onclick=()=>svg.transition().duration(350).call(zoom.transform,d3.zoomIdentity);
+proj.fitExtent([[6,56],[W-6,H-56]],G.ru);zoom.extent([[0,0],[W,H]]).translateExtent([[-W*.6,-H*.6],[W*1.6,H*1.6]]);draw(true);if(CURQ)frameQ(0);}
+let CURQ=null;
+function frameQ(ms){
+ if(!CURQ||!G||!W||VIEW!=="map")return;
+ const m=$("#mapv").getBoundingClientRect(),el=$("#sheet");let w=W,h=H;
+ if(!el.hidden){if(el.offsetWidth<innerWidth*.9)w=Math.min(W,innerWidth-el.offsetWidth-m.left);else h=Math.min(H,innerHeight-el.offsetHeight-m.top);}
+ const top=46,bot=8,side=10,a=proj([CURQ[0],CURQ[3]]),b=proj([CURQ[2],CURQ[1]]);
+ const dx=Math.max(1,Math.abs(b[0]-a[0])),dy=Math.max(1,Math.abs(b[1]-a[1]));
+ const k=Math.max(.5,Math.min(14,Math.min(Math.max(80,w-2*side)/dx,Math.max(80,h-top-bot)/dy)));
+ const t=d3.zoomIdentity.translate(w/2-k*(a[0]+b[0])/2,(top+h-bot)/2-k*(a[1]+b[1])/2).scale(k);
+ svg.interrupt();(ms?svg.transition().duration(ms):svg).call(zoom.transform,t);}
+$("#reset").onclick=()=>(CURQ=null,svg).transition().duration(350).call(zoom.transform,d3.zoomIdentity);
 
 function baseKey(Y){if(Y<1946)return BASEY.filter(b=>b<=Math.min(Y,1945)).pop()||1500;return Y<1992?(Y<1948?1945:1960):null;}
 async function loadBase(k){if(BASE[k])return BASE[k];const p=fetch(D+"base_"+k+".json").then(r=>{if(!r.ok)throw new Error("base_"+k+" HTTP "+r.status);return r.json();}).catch(e=>{delete BASE[k];throw e;});return BASE[k]=p;}
 async function initGeo(){
  const fj=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+" HTTP "+r.status);return r.json();});
- const [t,h]=await Promise.all([fj(D+"world_hi.json"),fj(D+"hist_hi.json")]);
+ const [t,h]=await Promise.all([fj(DS+"world_hi.json"),fj(D+"hist_hi.json")]);
  const gs=t.objects.countries.geometries;
  G={t,land:topojson.merge(t,gs),ussr:topojson.merge(t,gs.filter(g=>USSR_IDS.has(g.id))),ru:topojson.merge(t,gs.filter(g=>g.id==="643")),
   mesh:topojson.mesh(t,t.objects.countries,(a,b)=>a!==b),countries:topojson.feature(t,t.objects.countries).features};
@@ -199,18 +213,40 @@ function showChapters(){
  const caps=TRAILS.filter(t=>t.cap),thems=TRAILS.filter(t=>!t.cap);
  const item=(t,idx)=>`<button type="button" class="capitem" data-tid="${esc(t.id)}"><span><b>${t.cap?(idx+1)+" · ":""}${esc(t.t)}</b><small>${esc(t.sub||"")}</small></span><span class="cnum">${t.s.length} passos</span></button>`;
  openSheet(`<h3>Capítulos guiados</h3><div class="sub">Toque em um capítulo para ler passo a passo e acompanhar no mapa.</div><b style="font-size:12px;color:var(--mute);text-transform:uppercase">A história, em ordem</b><div class="caplist">${caps.map(item).join("")}</div><b style="font-size:12px;color:var(--mute);text-transform:uppercase">Temas</b><div class="caplist">${thems.map(item).join("")}</div>`);}
-function showChapterStep(id,idx){
+function emitHash(h){
+ try{
+  if(EMBEDDED&&window.parent)window.parent.postMessage({atlas:"hash",h},window.location.origin);
+  else if(location.hash!==h)history.replaceState(null,"",location.pathname+location.search+h);
+ }catch(e){}
+}
+function trFoto(T,st){
+ const F=window.FOTOS&&window.FOTOS[T.id+":"+st.t];if(!F)return "";
+ const src=/^(?:https?:|\/)/.test(F.f)?F.f:(D+F.f);
+ const sty=(F.fit?`object-fit:${F.fit};`:"")+(F.pos?`object-position:${F.pos};`:"");
+ const cred=F.src?`${F.a?esc(F.a)+", ":""}${F.u?`<a href="${esc(F.u)}" target="_blank" rel="noopener">${esc(F.src)}</a>`:esc(F.src)}`:`${esc(F.a||"")}, ${F.u?`<a href="${esc(F.u)}" target="_blank" rel="noopener">${esc(F.l||"")}</a>`:esc(F.l||"")}, via Wikimedia Commons`;
+ return `<figure class="trf"><img src="${esc(src)}" alt="${esc(F.c||st.t)}" loading="lazy"${sty?` style="${sty}"`:""} onerror="this.closest('figure').remove()"><figcaption>${esc(F.c||"")} · ${cred}</figcaption></figure>`;}
+function showChapterStep(id,idx,silent){
  const T=typeof TRAILS!=="undefined"&&TRAILS.find(t=>t.id===id);if(!T)return;
  const i=Math.max(0,Math.min(T.s.length-1,idx)),st=T.s[i];
+ TG.net=!!(st.ch&&st.ch.net);
  setYear(st.y);
- openSheet(`<div class="caphead"><button type="button" data-caplist="1">← Capítulos</button><span>${esc(T.t)} · passo ${i+1} de ${T.s.length}</span></div><h3>${esc(st.t)}</h3><div class="sub">Ano ${st.y}</div>${i===0&&T.ideia?`<div class="capobs"><b>Ideia central:</b> ${md(T.ideia)}</div>`:""}<p>${md(st.b||"")}</p>${st.o?`<div class="capobs"><b>Observe no mapa:</b> ${md(st.o)}</div>`:""}<div class="capnav"><button type="button" data-step="${esc(T.id)}:${i-1}"${i<=0?" disabled":""}>‹ Anterior</button><button type="button" class="pri" data-step="${esc(T.id)}:${i+1}"${i>=T.s.length-1?" disabled":""}>Próximo ›</button></div>`);}
+ if(!silent)emitHash("#"+T.id+"-"+(i+1));
+ const body=Array.isArray(st.x)?st.x.map(p=>`<p>${md(p)}</p>`).join(""):(st.b?`<p>${md(st.b)}</p>`:"");
+ const obsHtml=(()=>{if(!st.o)return"";const m=/^(no gráfico[^,]*),\s*/i.exec(st.o);const rot=m?"Observe "+m[1]:"Observe no mapa";const txt=m?st.o.slice(m[0].length):st.o;return `<div class="capobs"><b>${esc(rot)}:</b> ${md(txt)}</div>`;})();
+ openSheet(`<div class="caphead"><button type="button" data-caplist="1">← Capítulos</button><span>${esc(T.t)} · passo ${i+1} de ${T.s.length}</span></div><h3>${esc(st.t)}</h3><div class="sub">Ano ${st.y}</div>${trFoto(T,st)}${i===0&&T.ideia?`<div class="capobs"><b>Ideia central:</b> ${md(T.ideia)}</div>`:""}${body}${obsHtml}<div class="capnav"><button type="button" data-step="${esc(T.id)}:${i-1}"${i<=0?" disabled":""}>‹ Anterior</button><button type="button" class="pri" data-step="${esc(T.id)}:${i+1}"${i>=T.s.length-1?" disabled":""}>Próximo ›</button></div>`);
+ $("#sheet").classList.add("step");CURQ=st.q||null;frameQ(900);}
+function gotoHash(h){
+ const m=/^#([\w-]+)-(\d+)$/.exec(h||"");
+ if(!m)return;
+ showChapterStep(m[1],Math.max(0,+m[2]-1),true);
+}
 $("#sbody").addEventListener("click",e=>{
  const it=e.target.closest("[data-tid]");if(it){showChapterStep(it.dataset.tid,0);return;}
  if(e.target.closest("[data-caplist]")){showChapters();return;}
  const st=e.target.closest("[data-step]");if(st&&!st.disabled){const[id,n]=st.dataset.step.split(":");showChapterStep(id,+n);}
 });
-function openSheet(h){$("#sbody").innerHTML=h;$("#sheet").hidden=false;$("#sheet").scrollTop=0;}
-function closeSheet(){$("#sheet").hidden=true;}
+function openSheet(h){CURQ=null;$("#sheet").classList.remove("step");$("#sbody").innerHTML=h;$("#sheet").hidden=false;$("#sheet").scrollTop=0;}
+function closeSheet(){CURQ=null;$("#sheet").hidden=true;}
 $("#sx").onclick=closeSheet;
 
 // ---------- legenda do ano ----------
@@ -225,11 +261,11 @@ $("#cap").onclick=()=>{const e=eraOf(YEAR),it=eraItems();openSheet(`<h3>${esc(e[
 const cs=$("#chart");
 const DMIN=1895,DMAX=2025,GKM=3.1863;// 1 Mtep/ano ≈ 11,63 TWh ÷ 36 TWh/bcm × 1000/365 ≈ 3,186 Mm³/d (fator do Energy Institute)
 let FROM=1900,TO=2025;
-const TG={o:true,g:true,p:false,fx:false,eu:true,jkm:false};
+const TG={o:true,g:true,p:false,fx:false,eu:true,jkm:false,net:false};
 let WV="p";
 const BCMD=1000/365;
 // produção mundial por país (Energy Institute via Our World in Data): baixa só ao abrir o modo Mundo
-let WPD=null,WPL=null;const wpLoad=()=>WPL||(WPL=fetch(D+"world_prod.json").then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(d=>{WPD=d;if(VIEW==="chart"&&CM==="w")chart();}).catch(()=>{WPL=null;}));
+let WPD=null,WPL=null;const wpLoad=()=>WPL||(WPL=fetch(DS+"world_prod.json").then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(d=>{WPD=d;if(VIEW==="chart"&&CM==="w")chart();}).catch(()=>{WPL=null;}));
 const wget=(root,c,k,y)=>{const d=WPD&&WPD[root]&&WPD[root][c]&&WPD[root][c][k];if(!d)return null;const i=y-d[0];const v=i>=0&&i<d[1].length?d[1][i]:null;return v==null?null:(k==="o"?v*KO:v*GKM);};
 const wv=(c,k,y)=>wget("c",c,k,y),bv=(n,k,y)=>wget("b",n,k,y);
 const bsh=(n,k,y)=>{const v=bv(n,k,y),w=wv("Mundo",k,y);return v!=null&&w?v/w*100:null;};
@@ -331,7 +367,11 @@ function chart(){if(VIEW!=="chart")return;
   g.append("line").attr("x1",m.l).attr("x2",W-m.r).attr("y1",yL(0)).attr("y2",yL(0)).attr("stroke","var(--ink)").attr("stroke-width",1.2);
   g.append("text").attr("x",m.l+4).attr("y",yL(0)-5).attr("font-size",10.5).attr("font-weight",700).attr("fill","var(--mute)").attr("paint-order","stroke").attr("stroke","var(--bg)").attr("stroke-width",3).text("▲ exporta para");
   if(TR.iMax>0&&yb-yL(0)>16)g.append("text").attr("x",m.l+4).attr("y",yL(0)+13).attr("font-size",10.5).attr("font-weight",700).attr("fill","var(--mute)").attr("paint-order","stroke").attr("stroke","var(--bg)").attr("stroke-width",3).text("▼ importa de");
+  if(TG.net){const ln=d3.line().x(d=>x(d.y)).y(d=>yL(d.eTot-d.iTot)).curve(d3.curveMonotoneX)(TR.rows);
+   g.append("path").attr("d",ln).attr("fill","none").attr("stroke","var(--bg)").attr("stroke-width",4.2).attr("stroke-opacity",.85).attr("pointer-events","none");
+   g.append("path").attr("d",ln).attr("fill","none").attr("stroke","var(--ink)").attr("stroke-width",2).attr("stroke-dasharray","5 3").attr("pointer-events","none");}
   legend=[...TR.topE,...TR.topI.filter(c=>!TR.topE.includes(c))].map(c=>[col(c),tNorm(c)]);
+  if(TG.net)legend.unshift(["var(--ink)","Saldo líquido","dash"]);
  }else if(CM==="w"){
   if(!WPD){wpLoad();g.append("text").attr("x",(m.l+W-m.r)/2).attr("y",(m.t+yb)/2).attr("text-anchor","middle").attr("font-size",12).attr("fill","var(--mute)").text("Carregando a produção mundial…");CHX=x;CHW=[FROM,TO];CHL=m.l;CHR=m.r;readout();return;}
   const k=CFUEL,col=k==="o"?"var(--chOil)":"var(--gasTx)",unit=k==="o"?"kbpd":"Mm³/d";
@@ -368,7 +408,7 @@ function chart(){if(VIEW!=="chart")return;
   g.append("text").attr("x",ux+(rt?-3:3)).attr("y",m.t+10).attr("text-anchor",rt?"end":"start").attr("font-size",9.5).attr("font-weight",700).attr("fill","var(--verde)").attr("paint-order","stroke").attr("stroke","var(--bg)").attr("stroke-width",3).style("pointer-events","none").text("Fim da URSS (1991)");}
  CHCUR=g.append("line").attr("y1",m.t-2).attr("y2",yb).attr("stroke","var(--verde)").attr("stroke-width",1.8).style("pointer-events","none");
  CHX=x;CHW=[FROM,TO];CHL=m.l;CHR=m.r;
- $("#lg").innerHTML=legend.map(([c,n])=>`<span class="lg"><i style="background:${c}"></i>${esc(n)}</span>`).join("");
+ $("#lg").innerHTML=legend.map(([c,n,k])=>`<span class="lg"><i${k==="dash"?' class="dash"':` style="background:${c}"`}></i>${esc(n)}</span>`).join("");
  $("#zr").textContent=FROM+"–"+TO;
  moveCursor();}
 const tNorm=n=>{n=n.replace(/\s*\(.*\)\s*$/,"").replace(/^Império (do |da )?/,"").trim();return n==="Alemão"?"Alemanha":n;};
@@ -386,8 +426,8 @@ function readout(){const y=Math.min(DMAX,YEAR);let h=`<b>${YEAR}</b> · `;const 
    P.push(rows.length?`total <b>${nf(d3.sum(rows,r=>r[1]))}</b> ${u} · ${rows.slice(0,2).map(r=>esc(r[0].replace(/ \(.*\)$/,""))+" "+nf(r[1])).join(", ")}`:"sem dado neste ano");}
   else if(CM==="e"){const e=eprod(y,k),rows=[...e.M].filter(r=>r[1]>0.5).sort((a,b)=>b[1]-a[1]);
    P.push(rows.length?`total <b>${nf(e.tot)}</b> ${u} · ${rows.slice(0,3).map(r=>cname(r[0])+" "+nf(r[1])).join(", ")}`:"sem dado neste ano");}
-  else if(CM==="t"){const t=y>=1900?tradeAt(y):null;if(t){const E=t[k+"e"],I=t[k+"i"],cv=k==="g"?BCMD:1;const se0=d3.sum(E,r=>r[1]),tt=se0>0?interp(TTOT[k],y):null,se=tt!=null?Math.max(se0*cv,tt*cv):se0*cv,si=d3.sum(I,r=>r[1])*cv;
-    P.push(se||si?`exporta <b>${nf(se)}</b> ${u}${E.length?" · "+E.slice(0,3).map(r=>tNorm(r[0])+" "+nf(r[1]*cv)).join(", "):""}${si?` · importa <b>${nf(si)}</b>`:""}`:"sem dado neste ano");}else P.push("sem dado neste ano");}
+  else if(CM==="t"){const t=y>=1900?tradeAt(y):null;if(t){const E=t[k+"e"],I=t[k+"i"],cv=k==="g"?BCMD:1;const se0=d3.sum(E,r=>r[1]),tt=se0>0?interp(TTOT[k],y):null,se=tt!=null?Math.max(se0*cv,tt*cv):se0*cv,si=d3.sum(I,r=>r[1])*cv,net=se-si;
+    P.push(se||si?`exporta <b>${nf(se)}</b> ${u}${E.length?" · "+E.slice(0,3).map(r=>tNorm(r[0])+" "+nf(r[1]*cv)).join(", "):""}${si?` · importa <b>${nf(si)}</b>`:""}${TG.net?` · saldo <b>${net>=0?"+":"−"}${nf(Math.abs(net))}</b> ${u}`:""}`:"sem dado neste ano");}else P.push("sem dado neste ano");}
   else if(CM==="w"){const y=Math.min(YEAR,2024);if(!WPD)P.push("carregando…");else if(WV==="b"){const parts=[...WBL.map(([n])=>[n,bsh(n,k,y)]),["Rússia",wRu(k,y).r],["URSS",y<=1991?wRu(k,y).u:null]].filter(r=>r[1]!=null);P.push(parts.length?parts.map(r=>`${r[0]} <b>${fmtN(r[1])}%</b>`).join(" · "):"sem dado neste ano");}
    else{const parts=WHL.map(([c])=>[c==="Rússia"&&y<=1991?"URSS":c,wv(c==="Rússia"&&y<=1991?"URSS":c,k,y)]).filter(r=>r[1]!=null);P.push(parts.length?parts.map(r=>`${r[0]} <b>${nf(r[1])}</b>`).join(" · ")+" "+u:"sem dado neste ano");}}
   if(!P.length)P.push("sem dado neste ano");}
@@ -729,7 +769,7 @@ function skApply(){
   e.lab.setAttribute("x",tx);e.lab.setAttribute("y",g.ly+3.5);e.lab.setAttribute("text-anchor",anchor);e.lab.setAttribute("opacity",g.op==null?1:g.op);
   const maxLen=SK_SIZE.w<380?13:16;const labTxt=n.lab.length>maxLen?n.lab.slice(0,maxLen-1)+"…":n.lab;
   e.tspan1.textContent=labTxt+" ";e.tspan2.textContent=skFmt(g.v);
-  if(n.flag&&!e.flag){e.flag=skMk("image",{width:18,height:13,preserveAspectRatio:"xMidYMid slice",href:D+"vendor/flags/"+n.flag+".svg"},skGt);}
+  if(n.flag&&!e.flag){e.flag=skMk("image",{width:18,height:13,preserveAspectRatio:"xMidYMid slice",href:flagSrc(n.flag)},skGt);}
   else if(!n.flag&&e.flag){e.flag.remove();e.flag=null;}
   if(e.flag){e.flag.setAttribute("x",g.x-20);e.flag.setAttribute("y",g.ly-7);e.flag.setAttribute("opacity",(g.op==null?1:g.op)*.95);}});
  skNodeEls.forEach((e,id)=>{if(!ids.has(id)){e.rect.remove();e.lab.remove();if(e.flag)e.flag.remove();skNodeEls.delete(id);}});
@@ -821,7 +861,7 @@ cs.addEventListener("pointerup",pend);cs.addEventListener("pointercancel",pend);
 function buildChips(){const el=$("#chips2");let h="";
  const tg=(k,t,cls="")=>`<button data-s="${k}" class="${cls} ${TG[k]?"on":""}">${t}</button>`;
  if(CM!=="s")h+=`<button data-f="o" class="oil ${CFUEL==="o"?"on":""}">Petróleo</button><button data-f="g" class="gas ${CFUEL==="g"?"on":""}">Gás</button>`;
- if(CM==="s")h+=tg("o","Prod. petróleo","oil")+tg("g","Prod. gás","gas")+tg("p","Preço Brent")+tg("fx","Câmbio");
+ if(CM==="s")h+=tg("o","Prod. petróleo","oil")+tg("g","Prod. gás","gas")+tg("p","Brent")+tg("fx","Câmbio");
  else if(CM==="f"){
   h+=`<button data-sk="mode" class="${SK_RESUMIDO?"on":""}">${SK_RESUMIDO?"Resumido":"Detalhado"}</button>`;
   h+=`<button data-sk="sea" class="${SK_SEA?"on":""}">Mar ${SK_SEA?"✓":"✕"}</button>`;
@@ -829,7 +869,7 @@ function buildChips(){const el=$("#chips2");let h="";
   h+=`<button data-sk="scale" class="${SK_FIXED?"on":""}">Escala: ${SK_FIXED?"fixa":"ano"}</button>`;
  }
  else if(CM==="w")h+=`<button data-w="p" class="${WV==="p"?"on":""}">Países</button><button data-w="b" class="${WV==="b"?"on":""}">Blocos</button>`;
- else if(CM==="t"){}
+ else if(CM==="t")h+=tg("net","Saldo");
  else if(CFUEL==="o")h+=tg("p","Brent")+tg("fx","Câmbio");
  else h+=tg("eu","Gás UE")+tg("jkm","GNL Ásia");
  el.innerHTML=h;
@@ -844,7 +884,7 @@ $("#chips2").onclick=e=>{const b=e.target.closest("button");if(!b)return;
   else if(k==="scale")SK_FIXED=!SK_FIXED;
   SK_SEL=null;buildChips();skRender(k==="mode");return;}
  if(b.dataset.s)TG[b.dataset.s]=!TG[b.dataset.s];if(b.dataset.f){CFUEL=b.dataset.f;if(CM==="f"){SK_CUR=null;SK_SEL=null;}}if(b.dataset.w)WV=b.dataset.w;buildChips();chart();};
-const lgStyle=document.createElement("style");lgStyle.textContent=".lg{font-size:11px;color:var(--mute);display:inline-flex;align-items:center;gap:4px;margin-right:8px}.lg i{width:9px;height:9px;border-radius:2px;display:inline-block}";document.head.appendChild(lgStyle);
+// .lg estilizado em /atlas-shared/mobile.css
 
 // ---------- tema (dia/noite, mesmas cores do desktop; padrão = sistema) ----------
 const mq=matchMedia("(prefers-color-scheme: dark)");
@@ -858,6 +898,8 @@ window.addEventListener("message",e=>{
  if(d&&d.atlas==="theme"&&(d.theme==="light"||d.theme==="dark")){
   document.documentElement.setAttribute("data-theme",d.theme);
   themeIcon();
+ }else if(d&&d.atlas==="goto"&&typeof d.h==="string"){
+  gotoHash(d.h);
  }
 });
 
@@ -880,6 +922,6 @@ addEventListener("orientationchange",()=>setTimeout(()=>VIEW==="map"?fit():chart
 
 VIEW=store.get("mView")==="chart"?"chart":"map";
 $("#slider").value=Math.round(y2p(YEAR)*1000);$("#yr").textContent=YEAR;caption();
-initGeo().then(()=>{if(VIEW==="map")fit();}).catch(e=>{$("#mapnote").textContent="Não foi possível carregar o mapa.";console.error(e);});
+initGeo().then(()=>{if(VIEW==="map")fit();if(location.hash)gotoHash(location.hash);}).catch(e=>{$("#mapnote").textContent="Não foi possível carregar o mapa.";console.error(e);});
 applyView();
 })();

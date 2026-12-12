@@ -8,13 +8,13 @@ const ROOT = path.resolve(__dirname, "../..");
 const BUILD_DIR = path.resolve(ROOT, "scripts/brasil-build");
 const OUT_GEO = path.join(BUILD_DIR, "out_geo.json");
 const OUT_REL = path.join(ROOT, "public/atlas-brasil/rel.json");
-const OUT_FLAGS_DIR = path.join(ROOT, "public/atlas-brasil/flags");
+const OUT_FLAGS_DIR = path.join(ROOT, "public/atlas-shared/flags");
 
 const contract = JSON.parse(fs.readFileSync(path.join(BUILD_DIR, "contract.json"), "utf8"));
 const campos = JSON.parse(fs.readFileSync(path.join(ROOT, "archive/mapa-offshore-brasil/public/data/fields/campos.json"), "utf8"));
 const platforms = JSON.parse(fs.readFileSync(path.join(ROOT, "archive/mapa-offshore-brasil/public/data/platforms.json"), "utf8"));
 const dutosTopo = JSON.parse(fs.readFileSync(path.join(ROOT, "archive/mapa-offshore-brasil/public/data/dutos_brasil_site_v3.topojson"), "utf8"));
-const worldHi = JSON.parse(fs.readFileSync(path.join(ROOT, "public/atlas-russia/world_hi.json"), "utf8"));
+const worldHi = JSON.parse(fs.readFileSync(path.join(ROOT, "public/atlas-shared/world_hi.json"), "utf8"));
 
 // ---------- Geometry Helpers ----------
 const roundCoord = ([lon, lat], dec = 4) => {

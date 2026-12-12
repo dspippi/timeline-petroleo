@@ -35,7 +35,7 @@ function legend(){
 /* ---------- bandeiras ---------- */
 const FLAG={"Brasil":"br","Argentina":"ar","Angola":"ao","Bolívia":"bo","Chile":"cl","Colômbia":"co","Guiana":"gy","Nigéria":"ng","Noruega":"no","Peru":"pe","Portugal":"pt","Paraguai":"py","Catar":"qa","Suriname":"sr","Trinidad e Tobago":"tt","Uruguai":"uy","Venezuela":"ve","China":"cn","Estados Unidos":"us","Espanha":"es","Países Baixos":"nl","Índia":"in","Iraque":"iq","Arábia Saudita":"sa","Irã":"ir","Argélia":"dz","Rússia":"ru","Reino Unido":"gb","França":"fr","Itália":"it","Alemanha":"de","Singapura":"sg","Coreia do Sul":"kr","Japão":"jp"};
 const flagOf=n=>FLAG[n]||null;
-const flagHref=cc=>typeof window.flagSrc==="function"?window.flagSrc(cc):("../atlas-russia/vendor/flags/"+cc+".svg");
+const flagHref=cc=>typeof window.flagSrc==="function"?window.flagSrc(cc):("../atlas-shared/flags/"+cc+".svg");
 
 /* ---------- séries ---------- */
 const Y_MAX=2025;

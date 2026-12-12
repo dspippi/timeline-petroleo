@@ -5,7 +5,7 @@ import fs from "node:fs";
 import vm from "node:vm";
 const ARQ = "archive/mapa-offshore-brasil/public/data/";
 const read = f => JSON.parse(fs.readFileSync(f, "utf8"));
-const topo = read(ARQ + "dutos_brasil_site_v3.topojson"), plats = read(ARQ + "platforms.json"), world = read("public/atlas-russia/world_hi.json");
+const topo = read(ARQ + "dutos_brasil_site_v3.topojson"), plats = read(ARQ + "platforms.json"), world = read("public/atlas-shared/world_hi.json");
 const ctx = {}; vm.createContext(ctx);
 vm.runInContext(fs.readFileSync("public/atlas-brasil/data.js", "utf8").replace(/^(const|let)\s+/gm, "var "), ctx);
 

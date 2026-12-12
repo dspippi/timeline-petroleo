@@ -39,7 +39,7 @@
     var c=window.__mlCtx,w=c&&c.WT;
     if(w){clearInterval(iv);draw(host,w);}
     else if(++tries>=8){clearInterval(iv);
-     fetch(BASE+"world_hi.json").then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(x){draw(host,x);}).catch(function(){});}
+     fetch("../atlas-shared/world_hi.json").then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(x){draw(host,x);}).catch(function(){});}
    },250);
   }
   function fechar(){
