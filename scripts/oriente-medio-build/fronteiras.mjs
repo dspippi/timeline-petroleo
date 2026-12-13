@@ -21,7 +21,8 @@ const { topology } = require("topojson-server");
 const src = process.argv[2], srcNE = process.argv[3];
 if (!src || !srcNE) throw new Error("informe os caminhos do cliopatria.geojson e do ne_10m_admin_1_states_provinces.geojson");
 
-const BOX = [22, 10, 70, 44]; // fora daqui o atlas usa os mapas-base comuns
+const BOX = [8, 4, 75, 48]; // fora daqui o atlas usa os mapas-base comuns (a emenda fica longe do enquadramento normal)
+const NUCLEO = [22, 10, 70, 44]; // países que tocam o núcleo entram província por província; os demais, inteiros
 const Y0 = 1299, Y1 = 1991;
 const PROT = new Set(["sa", "ir"]); // protagonistas: preenchidos e com o nome grande, como a Rússia no atlas da Rússia
 
@@ -97,6 +98,69 @@ const N = {
   "Republic of Florence": ["Florença", OUTRO], "Habsburg Monarchy": ["Monarquia Habsburgo", OUTRO], "Austrian Empire": ["Império Austríaco", OUTRO], "Austria-Hungary": ["Áustria-Hungria", OUTRO],
   "Astrakhan Khanate": ["Canato de Astracã", "#76a5af"], "Kalmyk Khanate": ["Canato Calmuco", "#93c47d"], "Dzungar Khanate": ["Canato Dzungar", "#93c47d"], "Tsardom of Russia": ["Czarado da Rússia", RUSSIA],
   "Sur Empire": ["Império Sur", OUTRO], "Maratha Empire": ["Império Marata", OUTRO], "Sikh Empire": ["Império Sikh", OUTRO],
+  // bordas largas (Europa, África e Ásia)
+  "Giudicato of Arborea": ["Sardenha", OUTRO], "Kingdom of Sardinia": ["Sardenha", OUTRO],
+  "Empire of Kanem": ["Kanem-Bornu", OUTRO], "Bornu Empire": ["Kanem-Bornu", OUTRO],
+  "Duchy of Styria": ["Áustria", OUTRO], "House of Habsburg": ["Áustria", OUTRO], "Electorate of Salzburg": ["Áustria", OUTRO], "Republic of Austria": ["Áustria", OUTRO], "Second Republic of Austria": ["Áustria", OUTRO],
+  "Hoysala Kingdom": ["Reinos do sul da Índia", OUTRO], "Yadava Dynasty": ["Reinos do sul da Índia", OUTRO], "Vijayanagara Empire": ["Reinos do sul da Índia", OUTRO], "Kingdom of Mysore": ["Reinos do sul da Índia", OUTRO], "Hyderabad State": ["Reinos do sul da Índia", OUTRO],
+  "Banate of Bosnia": ["Bósnia", OUTRO], "Kingdom of Bosnia": ["Bósnia", OUTRO], "Duchy of Saint Sava": ["Bósnia", OUTRO],
+  "Papal States": ["Estados Papais", OUTRO], "Revolutionary Roman Republic": ["Estados Papais", OUTRO],
+  "Kingdom of Naples": ["Nápoles e Sicília", OUTRO], "Kingdom of Sicily": ["Nápoles e Sicília", OUTRO], "Kingdom of Naples (Napoleonic)": ["Nápoles e Sicília", OUTRO], "Kingdom of the Two Sicilies": ["Nápoles e Sicília", OUTRO],
+  "Republic of Pisa": ["Estados italianos", OUTRO], "Patriarchate of Aquileia": ["Estados italianos", OUTRO], "Duchy of Milan": ["Estados italianos", OUTRO], "Ambrosian Republic": ["Estados italianos", OUTRO], "Grand Duchy of Tuscany": ["Estados italianos", OUTRO], "Kingdom of Etruria": ["Estados italianos", OUTRO], "Ligurian Republic": ["Estados italianos", OUTRO], "Cisalpine Republic": ["Estados italianos", OUTRO], "Cispadane Republic": ["Estados italianos", OUTRO], "Italian Republic (Napoleonic)": ["Estados italianos", OUTRO], "Kingdom of Italy (Napoleonic)": ["Estados italianos", OUTRO], "Duchy of Parma and Piacenza": ["Estados italianos", OUTRO], "Duchy of Modena and Reggio": ["Estados italianos", OUTRO],
+  "Holy Roman Empire Minor States": ["Sacro Império", OUTRO], "Duchy of Bavaria": ["Sacro Império", OUTRO], "House of Wittelsbach": ["Sacro Império", OUTRO], "Margraviate of Brandenburg": ["Sacro Império", OUTRO], "Electorate of Baden": ["Sacro Império", OUTRO], "Grand Duchy of Baden": ["Sacro Império", OUTRO], "Kingdom of Württemberg": ["Sacro Império", OUTRO], "Kingdom of Bavaria": ["Sacro Império", OUTRO], "Principality of Liechtenstein": ["Sacro Império", OUTRO],
+  "Kingdom of Galicia-Volhynia": ["Galícia-Volínia", OUTRO],
+  "Kingdom of Hungary": ["Hungria", OUTRO], "Eastern Hungarian Kingdom": ["Hungria", OUTRO], "Principality of Upper Hungary": ["Hungria", OUTRO], "Hungarian Nationalists": ["Hungria", OUTRO], "Hungary": ["Hungria", OUTRO], "Hungarian People's Republic": ["Hungria", OUTRO], "Kingdom of Syrmia": ["Hungria", OUTRO],
+  "Hafsid Dynasty": ["Magrebe (Háfsidas)", OUTRO],
+  "Marinid Sultanate": ["Marrocos", OUTRO],
+  "Swiss Confederation": ["Suíça", OUTRO], "Helvetic Republic": ["Suíça", OUTRO],
+  "Kashmir": ["Caxemira", OUTRO], "Kashmiri Sultanate": ["Caxemira", OUTRO], "Kashmir and Jammu": ["Caxemira", OUTRO],
+  "Kingdom of Bohemia": ["Boêmia", OUTRO],
+  "Principality of Theodoro": ["Teodoro (Crimeia)", OUTRO],
+  "Principality of Valona": ["Principados albaneses", OUTRO], "Principality of Valona and Kanina": ["Principados albaneses", OUTRO], "House of Tocco": ["Principados albaneses", OUTRO],
+  "Kingdom of Poland": ["Polônia", OUTRO], "House of Jagiellon": ["Polônia", OUTRO], "Pro-Swedish Poland": ["Polônia", OUTRO],
+  "Polish-Lithuanian Commonwealth": ["Polônia-Lituânia", OUTRO],
+  "Grand Duchy of Lithuania": ["Lituânia", OUTRO],
+  "Republic of Ragusa": ["Ragusa", OUTRO],
+  "Bahmani Sultanate": ["Sultanatos do Decã", OUTRO], "Ahmadnagar Sultanate": ["Sultanatos do Decã", OUTRO], "Bijapur Sultanate": ["Sultanatos do Decã", OUTRO],
+  "County of Savoy": ["Saboia", OUTRO], "Duchy of Savoy": ["Saboia", OUTRO], "House of Savoy": ["Saboia", OUTRO],
+  "Kingdom of France": ["França", OUTRO], "French First Republic": ["França", OUTRO], "First French Empire": ["França", OUTRO], "Bourbon Kingdom of France": ["França", OUTRO], "French Second Republic": ["França", OUTRO], "Second French Empire": ["França", OUTRO], "Vichy France": ["França", OUTRO], "French Fourth Republic": ["França", OUTRO],
+  "Sayyid Dynasty": ["Sultanato de Délhi", OUTRO], "Lodi Dynasty": ["Sultanato de Délhi", OUTRO],
+  "Khanate of Sibir": ["Canato de Sibir", OUTRO],
+  "Crimean Khanate": ["Canato da Crimeia", OUTRO],
+  "Moghulistan": ["Moghulistão", OUTRO], "Eastern Moghulistan": ["Moghulistão", OUTRO], "Western Moghulistan": ["Moghulistão", OUTRO],
+  "Crown of Castile": ["Espanha", OUTRO], "Kingdom of Spain": ["Espanha", OUTRO],
+  "Don Cossacks": ["Cossacos", OUTRO], "Zaporozhian Cossacks": ["Cossacos", OUTRO], "Nalyvaiko Uprising": ["Cossacos", OUTRO],
+  "Principality of Transylvania": ["Transilvânia", OUTRO],
+  "Swedish Empire": ["Suécia", OUTRO],
+  "English Colonial Empire": ["Reino Unido", OUTRO], "Kingdom of Great Britain": ["Reino Unido", OUTRO], "British Gold Coast": ["Reino Unido", OUTRO], "East Africa Protectorate": ["Reino Unido", OUTRO],
+  "Regency of Algiers": ["Argel", OUTRO],
+  "Beylik of Tunis": ["Túnis", OUTRO],
+  "Corsican Republic": ["Córsega", OUTRO],
+  "Qing Dynasty": ["China", OUTRO], "Republic of China": ["China", OUTRO], "Empire of China": ["China", OUTRO], "Kuomintang": ["China", OUTRO], "Communist Party of China": ["China", OUTRO], "People's Republic of China": ["China", OUTRO],
+  "Sikh Confederacy": ["Sikhs", OUTRO],
+  "Sokoto Caliphate": ["Califado de Sokoto", OUTRO],
+  "Bessarabia": ["Bessarábia", OUTRO],
+  "French Algeria": ["Argélia francesa", OUTRO],
+  "Italian Nationalists": ["Itália", OUTRO], "Republic of Italy": ["Itália", OUTRO],
+  "Principality of Montenegro": ["Montenegro", OUTRO], "Kingdom of Montenegro": ["Montenegro", OUTRO],
+  "Kamerun": ["Camarões", OUTRO], "Republic of Cameroon": ["Camarões", OUTRO],
+  "German Africa": ["África alemã", OUTRO],
+  "German Empire": ["Alemanha", OUTRO], "Weimar Republic": ["Alemanha", OUTRO], "Federal Republic of Germany": ["Alemanha", OUTRO], "Federated Republic of Germany": ["Alemanha", OUTRO],
+  "Sultanate of Hobyo": ["Hobyo", OUTRO],
+  "Belgian Congo": ["Congo", OUTRO], "Democratic Republic of the Congo": ["Congo", OUTRO], "Zaire": ["Congo", OUTRO],
+  "Portuguese Republic": ["Portugal", OUTRO], "Estado Novo": ["Portugal", OUTRO],
+  "Czechoslovakia": ["Tchecoslováquia", OUTRO],
+  "Ukrainian People's Republic": ["Ucrânia", OUTRO],
+  "Albania": ["Albânia", OUTRO], "People's Socialist Republic of Albania": ["Albânia", OUTRO], "Republic of Albania": ["Albânia", OUTRO],
+  "Independent State of Croatia": ["Croácia", OUTRO],
+  "Yugoslav Partisans": ["Iugoslávia", OUTRO],
+  "United States of America": ["Estados Unidos", OUTRO],
+  "Republic of Tunisia": ["Tunísia", OUTRO],
+  "Federal Republic of Nigeria": ["Nigéria", OUTRO],
+  "Republic of the Niger": ["Níger", OUTRO],
+  "Republic of Kenya": ["Quênia", OUTRO],
+  "People's Democratic Republic of Algeria": ["Argélia", OUTRO],
+  "Malta": ["Malta", OUTRO],
   "Wadai Empire": ["Uadai", OUTRO], "Central African Republic": ["Rep. Centro-Africana", OUTRO],
 };
 const FORA = new Set(["Arab Federation", "Dutch East Indies", "British Cape Colony", "Palestinians", "Kapisa"]);
@@ -157,7 +221,19 @@ for (const f of JSON.parse(fs.readFileSync(srcNE, "utf8")).features) {
   if (a < 1e-4) continue;
   UN.push({ n: f.properties.name, p: f.properties.adm0_a3, g, a, bb: caixaDe(g) });
 }
-console.log(`${UN.length} províncias na caixa`);
+{ // países longe do núcleo: uma peça só (menos arquivo e menos nomes repetidos)
+  const perto = new Set(UN.filter((u) => cruza(u.bb, NUCLEO)).map((u) => u.p)), longe = new Map();
+  for (const u of UN) if (!perto.has(u.p)) (longe.get(u.p) || longe.set(u.p, []).get(u.p)).push(u);
+  const resto = UN.filter((u) => perto.has(u.p));
+  for (const [p, us] of longe) {
+    const g = seguro(pc.union, ...us.map((u) => u.g));
+    if (!g) { resto.push(...us); continue; }
+    const limpo = g.map((pg) => pg.filter((r, i) => !i || area(r) > 0.01));
+    resto.push({ n: p, p, g: limpo, a: A(limpo), bb: caixaDe(limpo) });
+  }
+  UN.length = 0; UN.push(...resto);
+}
+console.log(`${UN.length} peças-base na caixa`);
 
 // ---------- leitura e recorte ----------
 const feats = JSON.parse(fs.readFileSync(src, "utf8")).features;
@@ -179,6 +255,12 @@ for (const f of feats) {
   itens.push({ src: p.Name, de, ate: Math.min(Y1, ate), polys: polys.map((pg) => pg.map((r) => [...r, r[0]])) });
 }
 if (semNome.size) throw new Error("sem nome em português: " + [...semNome].join(", "));
+if (process.env.SO_NOMES) process.exit(0);
+// 1517: os otomanos tomam o Egito, a Síria e o Hejaz (a fonte só troca em 1519)
+for (const it of itens) {
+  if (it.src === "Mamluk Sultanate" && it.ate === 1518) it.ate = 1516;
+  if (it.src === "Ottoman Empire" && it.de === 1519) it.de = 1517;
+}
 
 // ---------- mandatos: a fonte junta tudo em "British ..."; separa e renomeia por região ----------
 const cx = (pg) => { const xs = pg[0].map((p) => p[0]), ys = pg[0].map((p) => p[1]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; };
@@ -195,7 +277,8 @@ for (const it of itens) {
     const b = cx(pg);
     if (b[2] - b[0] > 12 && b[0] > 33 && b[1] > 26 && b[3] > 36) { // Iraque + Palestina + Transjordânia num só anel
       novos.push(extra("Iraque (mandato britânico)", CASA, it.de, it.ate, iraque, "iq"), extra("Palestina e Transjordânia (mandato)", BRIT, it.de, it.ate, [palestina]));
-    } else if (b[0] >= 38 && b[1] >= 26 && b[3] >= 30) novos.push(extra(it.de >= 1920 && it.de < 1932 ? "Iraque (mandato britânico)" : "Mesopotâmia (ocupação britânica)", CASA, it.de, it.ate, [pg], "iq"));
+    } else if (it.de >= 1882 && it.ate <= 1921 && b[0] >= 21 && b[0] < 32 && b[1] < 30 && b[2] <= 39 && b[3] <= 33) novos.push(extra("Egito e Sudão (sob os britânicos)", "#c9a227", it.de, it.ate, [pg]));
+    else if (b[0] >= 38 && b[1] >= 26 && b[3] >= 30) novos.push(extra(it.de >= 1920 && it.de < 1932 ? "Iraque (mandato britânico)" : "Mesopotâmia (ocupação britânica)", CASA, it.de, it.ate, [pg], "iq"));
     else if (perto(b, [34, 29, 39, 33])) novos.push(extra("Palestina e Transjordânia (mandato)", BRIT, it.de, it.ate, [pg]));
     else if (b[0] > 42 && b[3] < 20 && b[2] < 54) novos.push(extra("Áden (Reino Unido)", BRIT, it.de, it.ate, [pg]));
     else if (b[0] > 31 && b[2] < 36 && b[1] > 34) novos.push(extra("Chipre (Reino Unido)", BRIT, it.de, it.ate, [pg]));
@@ -208,6 +291,35 @@ novos.push(extra("Palestina e Transjordânia (mandato)", BRIT, 1920, 1921, [pale
 novos.push(extra("Iraque", CASA, 1958, 1959, iraque, "iq"));
 novos.push(extra("Jordânia", CASA, 1958, 1959, itens.find((i) => i.src === "Kingdom of Jordan" && i.de >= 1956).polys));
 itens = [...itens.filter((i) => i.polys.length), ...novos];
+
+// ---------- o que a fonte não tem (complemento editorial, traçado esquemático) ----------
+// povos e confederações sem Estado na Cliopatria: só valem onde nenhum Estado da fonte está (prio < 0)
+const caixaPg = (pts) => [[[...pts, pts[0]]]];
+const ret = (x0, y0, x1, y1) => caixaPg([[x0, y0], [x1, y0], [x1, y1], [x0, y1]]);
+const COMPLEMENTO = [
+  ["Tribos do Négede", ARABE, caixaPg([[40, 21], [49, 21], [49, 28], [40, 28]])],
+  ["Beduínos do Rub al-Khali", ARABE, caixaPg([[43, 16], [45, 21], [52, 23], [57, 21], [55, 17], [50, 15.5]])],
+  ["Beduínos do deserto sírio e do norte da Arábia", ARABE, caixaPg([[36, 28], [40, 27], [48, 28], [44, 33], [37, 33]])],
+  ["Hadramaute e Mahra", ARABE, caixaPg([[46, 12], [46, 17], [52, 19], [55, 17], [53, 14]])],
+  ["Tribos do interior de Omã", "#4aa08c", ret(52, 16, 60, 26)],
+  ["Tribos do litoral do Golfo", ARABE, caixaPg([[47, 24], [47, 29], [49, 29], [52, 26], [56, 25], [52, 22]])],
+  ["Tribos do Hejaz e do Asir", ARABE, caixaPg([[34.5, 29.5], [38.5, 29.5], [44, 20], [44, 16], [41, 16], [38, 22]])],
+  ["Tribos beja", OUTRO, caixaPg([[33, 14], [33, 23], [36, 23], [40, 17], [39, 14]])],
+  ["Núbia, Cordofão e povos do Nilo", OUTRO, ret(21.9, 4, 36, 22)],
+  ["Tribos do Saara líbio", OUTRO, ret(8, 19, 25, 33.5)],
+  ["Povos do Saara e do Sahel", OUTRO, ret(8, 4, 24, 19)],
+  ["Povos do Chifre da África", OUTRO, ret(34, 4, 52, 13)],
+  ["Tribos balúchis", OUTRO, ret(57, 24, 68, 31)],
+  ["Tribos pashtuns", OUTRO, ret(60, 31, 75, 37)],
+  ["Tribos turcomenas", OUTRO, ret(52, 36, 63, 43)],
+  ["Povos do Cáucaso", OUTRO, ret(37, 41, 49, 45.5)],
+  ["Nômades da estepe", OUTRO, ret(24, 43, 75, 48)],
+];
+for (const [n, cor, polys] of COMPLEMENTO) itens.push({ src: "compl", de: Y0, ate: Y1, polys, fixo: [n, cor], prio: -10 });
+// os xarifes de Meca (depois os hachemitas) governavam o Hejaz como vassalos; o reino próprio vem em 1916
+const HEJAZ = caixaPg([[34.6, 29], [36.8, 29.4], [39.6, 27], [41.8, 22.5], [42, 19.5], [40.8, 19.2], [38.8, 21], [37, 24.8]]);
+for (const [de, ate, n] of [[1299, 1516, "Xarifado de Meca (Hejaz)"], [1517, 1804, "Hejaz otomano (xarifes de Meca)"], [1814, 1833, "Hejaz otomano (xarifes de Meca)"], [1842, 1916, "Hejaz otomano (xarifes de Meca)"]])
+  itens.push({ src: "compl", de, ate, polys: HEJAZ, fixo: [n, CASA], prio: 10 });
 
 // ---------- protagonistas: datas e nomes conforme a cronologia do atlas (modos Estudar e Explorar) ----------
 const acha = (s, de) => { const i = itens.find((x) => x.src === s && x.de === de); if (!i) throw new Error(`período não encontrado: ${s} ${de}`); return i; };
@@ -244,8 +356,21 @@ console.time("cobertura");
 for (const it of itens) {
   it.cov = new Map();
   const bb = caixaDe(it.polys);
+  // caixas dos segmentos do Estado: se nenhuma toca a província, ela está toda dentro ou toda fora (basta um ponto)
+  const segs = [];
+  for (const pg of it.polys) for (const r of pg) for (let k = 1; k < r.length; k++) segs.push([Math.min(r[k - 1][0], r[k][0]), Math.min(r[k - 1][1], r[k][1]), Math.max(r[k - 1][0], r[k][0]), Math.max(r[k - 1][1], r[k][1])]);
   UN.forEach((u, j) => {
     if (!cruza(bb, u.bb)) return;
+    if (it.src === "compl" && u.a < 15) { // grupos esquemáticos: província inteira, pelo centro (evita linhas retas)
+      const p = [(u.bb[0] + u.bb[2]) / 2, (u.bb[1] + u.bb[3]) / 2];
+      if (it.polys.some((pg) => dentro(p, pg[0]))) it.cov.set(j, { a: 1, g: null });
+      return;
+    }
+    if (!segs.some((s) => cruza(s, u.bb))) {
+      const p = u.g[0][0][0];
+      if (it.polys.some((pg) => dentro(p, pg[0]) && !pg.slice(1).some((h) => dentro(p, h)))) it.cov.set(j, { a: 1, g: null });
+      return;
+    }
     const g = corta(u.g, it.polys), a = A(g) / u.a;
     if (a > 1e-4) it.cov.set(j, { a, g: a > 0.995 ? null : g });
   });
@@ -257,7 +382,7 @@ const PECAS = [], idPeca = new Map();
 const chave = (g) => { let h = 2166136261, n = 0; for (const pg of g) for (const r of pg) for (const p of r) { h = Math.imul(h ^ Math.round(p[0] * 1000), 16777619); h = Math.imul(h ^ Math.round(p[1] * 1000), 16777619); n++; } return (h >>> 0).toString(36) + ":" + n; };
 const peca = (g) => { const k = chave(g); if (!idPeca.has(k)) { idPeca.set(k, PECAS.length); PECAS.push(g); } return idPeca.get(k); };
 const inteira = UN.map((u) => peca(u.g));
-const peso = (i, j) => itens[i].cov.get(j).a + (PROT.has(paisDe(itens[i])) ? 0.05 : 0);
+const peso = (i, j) => itens[i].cov.get(j).a + (PROT.has(paisDe(itens[i])) ? 0.05 : 0) + (itens[i].prio || 0);
 const memo = new Map();
 function reparte(j, cands) {
   const k = j + ":" + cands.join(",");
@@ -308,13 +433,71 @@ console.timeEnd("partilha");
 
 // ---------- topologia (arcos compartilhados) e rótulos ----------
 const usados = new Set(ESTADOS.flatMap((e) => e.o).filter((x) => x >= 0));
-const POL = [], idPol = new Map();
-[...usados].sort((a, b) => a - b).forEach((i) => { idPol.set(i, POL.length); POL.push({ n: nomeDe(itens[i]), k: paisDe(itens[i]) }); });
+const POL = [], idPol = new Map(), idNome = new Map();
+const pol = (i) => {
+  if (!idPol.has(i)) {
+    const n = nomeDe(itens[i]), k = paisDe(itens[i]), c = n + "|" + k;
+    if (!idNome.has(c)) { idNome.set(c, POL.length); POL.push({ n, k }); }
+    idPol.set(i, idNome.get(c));
+  }
+  return idPol.get(i);
+};
+[...usados].sort((a, b) => a - b).forEach(pol);
+// costura: cada anel recebe os vértices das peças vizinhas que caem sobre os seus lados; sem isso os dois
+// lados de um corte não formam o mesmo arco e a fronteira entre eles aparece interrompida
+{
+  for (let i = 0; i < PECAS.length; i++) PECAS[i] = PECAS[i].map((pg) => pg.map((r) => r.map(r3).filter((p, k, a) => !k || p[0] !== a[k - 1][0] || p[1] !== a[k - 1][1])).filter((r) => r.length > 3)).filter((pg) => pg.length);
+  const C = 0.25, grade = new Map();
+  for (const g of PECAS) for (const pg of g) for (const r of pg) for (const p of r) { const k = Math.floor(p[0] / C) + "," + Math.floor(p[1] / C); (grade.get(k) || grade.set(k, new Map()).get(k)).set(p[0] + "," + p[1], p); }
+  const costura = (r) => {
+    const out = [r[0]];
+    for (let i = 1; i < r.length; i++) {
+      const a = r[i - 1], b = r[i], dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy, meio = [];
+      for (let x = Math.floor((Math.min(a[0], b[0]) - 0.002) / C); x <= Math.floor((Math.max(a[0], b[0]) + 0.002) / C); x++)
+        for (let y = Math.floor((Math.min(a[1], b[1]) - 0.002) / C); y <= Math.floor((Math.max(a[1], b[1]) + 0.002) / C); y++)
+          for (const p of grade.get(x + "," + y)?.values() || []) {
+            const s = L ? ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L : 0;
+            if (s > 0 && s < 1 && dSeg(p, a, b) < 0.0015 && Math.hypot(p[0] - a[0], p[1] - a[1]) > 0.0015 && Math.hypot(p[0] - b[0], p[1] - b[1]) > 0.0015) meio.push([s, p]);
+          }
+      meio.sort((m, n) => m[0] - n[0]);
+      for (const [, p] of meio) out.push(p);
+      out.push(b);
+    }
+    return out;
+  };
+  for (let i = 0; i < PECAS.length; i++) PECAS[i] = PECAS[i].map((pg) => pg.map(costura));
+}
 const topo = topology({ p: { type: "GeometryCollection", geometries: PECAS.map((g) => ({ type: "MultiPolygon", coordinates: g })) } }, 2e5);
 const GEO = topo.objects.p.geometries;
-function rotulo(gm) { // ponto do maior polígono mais afastado das bordas
+// nenhuma área fica sem dono: o que sobrou vai para o vizinho mais frequente (ilhas soltas: o mais próximo)
+const VIZ = topojson.neighbors(GEO);
+const CENTRO = PECAS.map((g) => { const [x0, y0, x1, y1] = caixaDe(g); return [(x0 + x1) / 2, (y0 + y1) / 2]; });
+for (const e of ESTADOS) {
+  const dono = new Map(e.g.map((p, i) => [p, e.o[i]]));
+  for (let mudou = true; mudou; ) {
+    mudou = false;
+    e.g.forEach((p, i) => {
+      if (e.o[i] >= 0) return;
+      const n = new Map();
+      for (const v of VIZ[p]) { const d = dono.get(v); if (d >= 0) n.set(d, (n.get(d) || 0) + 1); }
+      if (!n.size) return;
+      e.o[i] = [...n].sort((a, b) => b[1] - a[1])[0][0]; dono.set(p, e.o[i]); mudou = true;
+    });
+  }
+  e.g.forEach((p, i) => {
+    if (e.o[i] >= 0) return;
+    let best = -1, bd = 1e9;
+    e.g.forEach((q, k) => { if (e.o[k] < 0) return; const d = Math.hypot(CENTRO[p][0] - CENTRO[q][0], CENTRO[p][1] - CENTRO[q][1]); if (d < bd) { bd = d; best = e.o[k]; } });
+    e.o[i] = best;
+  });
+}
+function rotulos(gm) { // um nome no maior pedaço e em cada outro pedaço grande
   const P = gm.type === "Polygon" ? [gm.coordinates] : gm.coordinates;
-  const pg = P.reduce((a, b) => (area(b[0]) > area(a[0]) ? b : a)), r = pg[0];
+  const ord = [...P].sort((a, b) => area(b[0]) - area(a[0]));
+  return ord.filter((pg, i) => !i || area(pg[0]) > 8).map(rotulo);
+}
+function rotulo(pg) { // ponto do polígono mais afastado das bordas
+  const r = pg[0];
   const [x0, y0, x1, y1] = caixaDe([pg]);
   let best = r[0], bd = -1;
   for (let i = 1; i < 30; i++) for (let j = 1; j < 30; j++) {
@@ -324,27 +507,31 @@ function rotulo(gm) { // ponto do maior polígono mais afastado das bordas
     for (const rr of pg) for (let k = 1; k < rr.length; k++) d = Math.min(d, dSeg(p, rr[k - 1], rr[k]));
     if (d > bd) { bd = d; best = p; }
   }
-  return [...r3(best), Math.round(P.reduce((s, p) => s + area(p[0]), 0) * 1.1 * 100) / 100];
+  return [...r3(best), Math.round(area(r) * 1.1 * 100) / 100];
 }
 const memoL = new Map();
 const st = ESTADOS.map((e, x) => {
   const por = new Map();
-  e.o.forEach((d, i) => { if (d >= 0) (por.get(d) || por.set(d, []).get(d)).push(e.g[i]); });
+  e.o.forEach((d, i) => { if (d >= 0) (por.get(pol(d)) || por.set(pol(d), []).get(pol(d))).push(e.g[i]); });
   const l = [];
   for (const [d, ps] of por) {
     const k = d + "|" + ps.join(",");
-    if (!memoL.has(k)) memoL.set(k, rotulo(topojson.merge(topo, ps.map((i) => GEO[i]))));
-    const [lx, ly, s] = memoL.get(k);
-    if (s > 0.15 || PROT.has(paisDe(itens[d]))) l.push([idPol.get(d), lx, ly, s]);
+    if (!memoL.has(k)) memoL.set(k, rotulos(topojson.merge(topo, ps.map((i) => GEO[i]))));
+    for (const [lx, ly, s] of memoL.get(k)) if (s > 0.15 || PROT.has(POL[d].k)) l.push([d, lx, ly, s]);
   }
-  return { y: e.y, g: e.g, o: e.o.map((d) => (d < 0 ? -1 : idPol.get(d))), l };
+  return { y: e.y, g: e.g, o: e.o.map((d) => (d < 0 ? -1 : pol(d))), l };
 });
 // anos em que um protagonista muda de nome ou de território (paradas da linha do tempo)
 const assin = (e) => e.o.map((d, i) => (d >= 0 && POL[d].k && PROT.has(POL[d].k) ? POL[d].n + "@" + e.g[i] : "")).filter(Boolean).sort().join(";");
 const hk = st.filter((e, i) => !i || assin(e) !== assin(st[i - 1])).map((e) => e.y);
 
-const out = path.join(ROOT, "public/atlas-oriente-medio/fronteiras.json");
-fs.writeFileSync(out, JSON.stringify({ fonte: "Cliopatria (Seshat), CC BY 4.0; Natural Earth 1:10m", box: BOX, prot: [...PROT], hk, pol: POL, topo, st }));
+const out = process.env.OUT || path.join(ROOT, "public/atlas-oriente-medio/fronteiras.json");
+const delta = st.map((e, i) => {
+  if (!i) return e;
+  const antes = new Map(st[i - 1].g.map((g, k) => [g, st[i - 1].o[k]])), agora = new Set(e.g);
+  return { y: e.y, d: e.g.map((g, k) => [g, e.o[k]]).filter(([g, o]) => antes.get(g) !== o), r: [...antes.keys()].filter((g) => !agora.has(g)), l: e.l };
+});
+fs.writeFileSync(out, JSON.stringify({ fonte: "Cliopatria (Seshat), CC BY 4.0; Natural Earth 1:10m; povos e Hejaz: complemento esquemático", box: BOX, prot: [...PROT], hk, pol: POL, topo, st: delta }));
 console.log(`${UN.length} províncias · ${PECAS.length} peças · ${POL.length} Estados · ${st.length} mudanças (${hk.length} dos protagonistas) · ${(fs.statSync(out).size / 1024).toFixed(0)} KB`);
 // conferência: quem é protagonista em cada ano citado nos modos Estudar e Explorar
 const chk = process.env.ANOS ? process.env.ANOS.split(",").map(Number) : [];

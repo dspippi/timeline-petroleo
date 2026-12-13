@@ -25,7 +25,7 @@ const BORDERS={
   aigun_pequim:{n:"Nova fronteira (1858–1860)",c:[[117.7,49.5],[119.1,50.37],[120.7,52.7],[121.48,53.33],[124.09,53.38],[126.6,52.5],[127.53,50.26],[130.7,48.88],[134.1,48.35],[135.02,48.44],[134.25,46.81],[133.4,45.48],[131.6,44.4],[130.65,42.42]]}
 };
 const PERSIST_UI=false;
-let sov=false,fxPrev=null,fxY=null,fxItems=[],fxRaf=0,drawSet=new Set(),drawT=null,PDl=[],pulseRaf=0,RELG=null,relLoad=false,baseMode="flat",relAmt=0.4,map=null,busy=false,wtopo=null,CL=null,curY=null,reqY=null,mode="now",HD={},HD_IN={},hovN="",hovRaf=0,STY=[],pickL=[];
+let sov=false,fxPrev=null,fxY=null,fxItems=[],fxRaf=0,drawSet=new Set(),drawT=null,PDl=[],pulseRaf=0,RELG=null,relLoad=false,baseMode="flat",relAmt=0.4,topoAmt=0.85,map=null,busy=false,wtopo=null,CL=null,curY=null,reqY=null,mode="now",HD={},HD_IN={},hovN="",hovRaf=0,STY=[],pickL=[];
 const srcSig=new Map();
 let scrubbing=false,lastV=[],lastPp=[],lastS=[],lastPulse=false;
 let pulseFlags={trp:false,fld:false,lng:false,hub:false,exp:false,pipe:false,sea:false,bas:false,boom:false};
@@ -50,6 +50,10 @@ function loadLib(){
 function loadFonts(){
   if(window.MLF)return Promise.resolve();
   return new Promise((ok,no)=>{const s=document.createElement("script");s.src=SHARED+"ml_fonts.js";s.onload=ok;s.onerror=()=>no(new Error("fontes"));document.head.appendChild(s);});
+}
+function loadTopo(){
+  if(window.AtlasTopo)return Promise.resolve();
+  return new Promise(ok=>{const s=document.createElement("script");s.src=SHARED+"topo_map.js?v=sh1";s.onload=ok;s.onerror=ok;document.head.appendChild(s);});
 }
 function glyphProto(){
   const b64=x=>{const t=atob(x),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return u.buffer;};
@@ -279,6 +283,7 @@ function addLayers(){
   ["grat","seamask","ctry","ctryl","hcoast","ru","crimea","emp","empl","hbase","bas","basl","rivers","trb","sea","pipes","hubs","lng","fields","cities","clab","ctrlab","seal","ru-l","h-lab","flow","hinner","rel","exp","tv","trp","fxp","fxl","fxc","pdr","ptl","boom"].forEach(n=>map.addSource(n,{type:"geojson",data:EMPTY}));
   map.addSource("dem",{type:"raster-dem",tiles:["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],encoding:"terrarium",tileSize:256,maxzoom:10,attribution:"Relevo: Mapzen / NASA SRTM"});
   A({id:"ctry-f",type:"fill",source:"ctry",paint:{}},{"fill-color":()=>col("--land")});
+  if(window.AtlasTopo)window.AtlasTopo.addLayers(map,topoAmt);
   A({id:"h-base",type:"line",source:"hbase",layout:{visibility:"none","line-join":"round"},paint:{}},{"line-color":()=>col("--cbord"),"line-width":()=>night()?.95:1.15});
   // aliados e inimigos (sob a máscara da Rússia histórica e sob a máscara do mar)
   A({id:"rel-a",type:"fill",source:"rel",filter:["==",["get","tp"],"a"],paint:{"fill-opacity":.45}},{"fill-color":()=>col("light-dark(#8fcaff,#3d6f99)")});
@@ -910,16 +915,17 @@ const store={get:k=>{try{return localStorage.getItem(k);}catch(_){return null;}}
 let maskDone=false,prevThemeBeforeNight=null,inBase=false;
 function applyBase(){
   if(!map||!map.getLayer("relief"))return;
-  const needMask=baseMode==="relief"||mode==="h";
+  const AT=window.AtlasTopo,needMask=baseMode==="relief"||mode==="h";
   // máscara do mar pré-calculada em sea_mask.json (oceano em blocos de 20°): recorta relevo e polígonos históricos exatamente na costa moderna
   if(needMask&&!maskDone){maskDone=true;fetchJson(SHARED+"sea_mask.json").then(g=>{if(map&&map.getSource("seamask"))map.getSource("seamask").setData(feat(g,{}));}).catch(()=>{maskDone=false;});}
-  vis(["relief"],baseMode==="relief");vis(["seamask"],needMask);vis(["pipe-nl","fld-nl"],night());
+  const tp=AT?AT.apply(map,{baseMode,mode,topoAmt,dark:isDarkPage(),on:E.on,focusLayer:"ru-f"}):{tp:false,anyT:false};
+  vis(["relief"],baseMode==="relief");vis(["seamask"],needMask&&!tp.tp);vis(["pipe-nl","fld-nl"],night());
   const set=(l,p,v)=>map.getLayer(l)&&map.setPaintProperty(l,p,v);
-  set("ctry-f","fill-opacity",1);set("h-mask","fill-opacity",1);set("seamask","fill-opacity",1);set("ctry-l","line-opacity",1);
-  set("ru-l","line-opacity",.85);
+  if(!AT){set("ctry-f","fill-opacity",1);set("h-mask","fill-opacity",1);set("ctry-l","line-opacity",1);}
+  set("seamask","fill-opacity",1);set("ru-l","line-opacity",.85);
   set("relief","hillshade-exaggeration",relAmt);
 }
-function relRow(){const r=$("#mlRelRow");if(r)r.hidden=baseMode!=="relief";}
+function relRow(){if(window.AtlasTopo)window.AtlasTopo.syncSlider(baseMode,relAmt,topoAmt);else{const r=$("#mlRelRow");if(r)r.hidden=baseMode!=="relief";}}
 function setBase(m){
   const prev=baseMode;baseMode=m;store.set("atlasMLBase",m);relRow();
   inBase=true;
@@ -940,8 +946,8 @@ const ALW=["Rússia","URSS","Império Russo"];
 const vis=(ids,on)=>ids.forEach(i=>map.getLayer(i)&&map.setLayoutProperty(i,"visibility",on?"visible":"none"));
 E.apply=function(){
   if(!map||curY==null)return;const hist=mode==="h",cl=g("lCtry",true),hv=cl&&g("lCtryHov",false);
-  const main=hist?"h-lab":"c-lab",hov=hist?"h-hov":"c-hov",nm=["!",["has","emp"]],alw=["any",["in",["get","n"],["literal",ALW]],["==",["get","tr"],1]];
-  vis(hist?["c-lab","c-hov"]:["h-lab","h-hov"],false);vis([main],cl);vis([hov],hv);vis(["h-emp-t"],hist&&cl);vis(["c-ru"],!hist&&cl);vis(["sea-n0","sea-n1","sea-n2"],cl);
+  const tpFull=baseMode==="topo",main=hist?"h-lab":"c-lab",hov=hist?"h-hov":"c-hov",nm=["!",["has","emp"]],alw=["any",["in",["get","n"],["literal",ALW]],["==",["get","tr"],1]];
+  vis(hist?["c-lab","c-hov"]:["h-lab","h-hov"],false);vis([main],cl&&!tpFull);vis([hov],hv&&!tpFull);vis(["h-emp-t"],hist&&cl&&!tpFull);vis(["c-ru"],!hist&&cl&&!tpFull);vis(["c-tv"],!tpFull);vis(["sea-n0","sea-n1","sea-n2"],cl);
   map.setFilter(main,hist?(hv?["all",nm,alw]:nm):(hv?alw:null));if(!hv)hovN="";map.setFilter(hov,hovN?["==",["get","n"],hovN]:NONE);
   vis(["cit-c","cit-t"],($("#lCity")||{}).value!=="off");
 };
@@ -996,7 +1002,7 @@ E.sync=()=>refresh();
 function ui(on){
   $("#map").style.visibility=on?"hidden":"";
   const h=$("#hint3d");if(h)h.hidden=true;
-  $("#mlmap").hidden=!on;const mb=$("#mlBase");if(mb)mb.hidden=!on;if(!on){const sh=$("#mlshade");if(sh)sh.hidden=true;}
+  $("#mlmap").hidden=!on;const mb=$("#mlBase");if(mb)mb.hidden=!on;if(!on){const sh=$("#mlshade");if(sh)sh.hidden=true;if(window.AtlasTopo)window.AtlasTopo.hideUI();}
   document.querySelectorAll("#engSeg button").forEach(b=>b.classList.toggle("on",b.dataset.en===(on?"ml":"d3")));
   const ps=$("#proj");if(ps)ps.value=E.globe?"ortho":"mercator";
   const pq=$("#projQ");if(pq){pq.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.pj===(E.globe?"ortho":"mercator")));}
@@ -1009,7 +1015,7 @@ E.start=async function(){
   const errEl=$("#mlErr");if(errEl)errEl.remove();
   $("#lod").hidden=false;$("#lod").textContent="Carregando o MapLibre…";
   try{
-    await loadLib();await loadFonts();if(!glyphProto.done){glyphProto();glyphProto.done=1;}
+    await loadLib();await loadFonts();await loadTopo();if(window.AtlasTopo)window.AtlasTopo.ensureUI();if(!glyphProto.done){glyphProto();glyphProto.done=1;}
     if(!map){
       if(!wtopo)wtopo=C.WT||await fetchJson(SHARED+"world_hi.json");
       const wp0=ws3Pad();
@@ -1034,12 +1040,11 @@ E.start=async function(){
         map.getSource("seal").setData(fc(SEAN.map(d=>feat({type:"Point",coordinates:[d[1],d[2]]},{n:d[0],t:d[3]}))));
         wire();map.on("render",shade);map.on("moveend",relayoutStudy);map.keyboard.disable();midDrag();
         if(PERSIST_UI&&store.get("atlasProj")==="ortho"){try{map.setProjection({type:"globe"});E.globe=true;}catch(_){E.globe=false;}}
-        {const sv=PERSIST_UI?store.get("atlasMLBase"):null;if(["flat","relief","night"].includes(sv))baseMode=sv;const ra=PERSIST_UI?+store.get("atlasMLRel"):null;if(PERSIST_UI&&ra>=0&&ra<=100&&store.get("atlasMLRel")!=null)relAmt=ra/100;
+        {const sv=PERSIST_UI?store.get("atlasMLBase"):null;if(["flat","relief","topo-relief","topo","night"].includes(sv))baseMode=sv;const ra=PERSIST_UI?+store.get("atlasMLRel"):null;if(PERSIST_UI&&ra>=0&&ra<=100&&store.get("atlasMLRel")!=null)relAmt=ra/100;
          const bs=$("#mlBaseSel"),rr=$("#mlRelAmt"),rv=$("#mlRelV");
          if(bs){bs.value=baseMode;bs.addEventListener("change",()=>setBase(bs.value));}
          relRow();
-         if(rr){rr.value=Math.round(relAmt*100);if(rv)rv.textContent=Math.round(relAmt*100)+"%";
-          rr.addEventListener("input",()=>{relAmt=rr.value/100;if(rv)rv.textContent=rr.value+"%";store.set("atlasMLRel",rr.value);applyBase();});}
+         if(rr){rr.addEventListener("input",()=>{if(window.AtlasTopo&&window.AtlasTopo.isTopo(baseMode)){topoAmt=rr.value/100;store.set("atlasMLTopo",rr.value);}else{relAmt=rr.value/100;store.set("atlasMLRel",rr.value);}if(rv)rv.textContent=rr.value+"%";applyBase();});}
 }
         new MutationObserver(()=>{if(E.on&&!inBase){cc.clear();restyle();refresh();applyBase();}}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme","class"]});
         matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(E.on){cc.clear();restyle();refresh();applyBase();}});

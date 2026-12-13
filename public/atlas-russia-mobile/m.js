@@ -264,6 +264,7 @@ const wget=(root,c,k,y)=>{const d=WPD&&WPD[root]&&WPD[root][c]&&WPD[root][c][k];
 const wv=(c,k,y)=>wget("c",c,k,y),bv=(n,k,y)=>wget("b",n,k,y);
 const bsh=(n,k,y)=>{const v=bv(n,k,y),w=wv("Mundo",k,y);return v!=null&&w?v/w*100:null;};
 const wRu=(k,y)=>{const r=wv("Rússia",k,y),u=wv("URSS",k,y),w=wv("Mundo",k,y);return{r:r!=null&&w?r/w*100:null,u:u!=null&&w?u/w*100:null,w};};
+const wBr=(k,y)=>{const b=wv("Brasil",k,y),w=wv("Mundo",k,y);return b!=null&&w?b/w*100:null;};
 const WHL=[["Estados Unidos","#2f6fd6"],["Rússia","#d32f2f"],["Arábia Saudita","#1b7f3b"],["Brasil","#e0a100"]];
 const WBL=[["OPEP","#7b3fa0"],["OPEP+","#a0522d"],["Oriente Médio","#e07b00"]];
 const WMK=typeof WMK_EV!=="undefined"?WMK_EV:[];
@@ -376,7 +377,8 @@ function chart(){if(VIEW!=="chart")return;
     else g.append("path").attr("d",L2(y=>bsh(n,k,y),y=>n!=="OPEP"||y>=1960)).attr("fill","none").attr("stroke",c).attr("stroke-width",2.6);});
    g.append("path").attr("d",L2(y=>wRu(k,y).u,y=>y<=1991)).attr("fill","none").attr("stroke","#d32f2f").attr("stroke-width",2.2).attr("stroke-dasharray","6 3");
    g.append("path").attr("d",L2(y=>wRu(k,y).r)).attr("fill","none").attr("stroke","#d32f2f").attr("stroke-width",2.6);
-   legend=[...WBL,["Rússia","#d32f2f"]].map(([n,c])=>[c,n]);}
+   g.append("path").attr("d",L2(y=>wBr(k,y))).attr("fill","none").attr("stroke","#e0a100").attr("stroke-width",2.4);
+   legend=[...WBL,["Rússia","#d32f2f"],["Brasil","#e0a100"]].map(([n,c])=>[c,n]);}
   else{const mx=d3.max(vis,y=>d3.max(["URSS",...WHL.map(h=>h[0])],c=>wv(c,k,y)||0))||1;
    yL=d3.scaleLinear(nice(0,mx*1.06),[yb,m.t]);axisL(yL,col,unit);
    const ln=c=>d3.line().defined(y=>wv(c,k,y)!=null).x(y=>x(y)).y(y=>yL(wv(c,k,y))).curve(d3.curveMonotoneX)(vis);
@@ -422,7 +424,7 @@ function readout(){const y=Math.min(DMAX,YEAR);let h=`<b>${YEAR}</b> · `;const 
    P.push(rows.length?`total <b>${nf(e.tot)}</b> ${u} · ${rows.slice(0,3).map(r=>cname(r[0])+" "+nf(r[1])).join(", ")}`:"sem dado neste ano");}
   else if(CM==="t"){const t=y>=1900?tradeAt(y):null;if(t){const E=t[k+"e"],I=t[k+"i"],cv=k==="g"?BCMD:1;const se0=d3.sum(E,r=>r[1]),tt=se0>0?interp(TTOT[k],y):null,se=tt!=null?Math.max(se0*cv,tt*cv):se0*cv,si=d3.sum(I,r=>r[1])*cv,net=se-si;
     P.push(se||si?`exporta <b>${nf(se)}</b> ${u}${E.length?" · "+E.slice(0,3).map(r=>tNorm(r[0])+" "+nf(r[1]*cv)).join(", "):""}${si?` · importa <b>${nf(si)}</b>`:""}${TG.net?` · saldo <b>${net>=0?"+":"−"}${nf(Math.abs(net))}</b> ${u}`:""}`:"sem dado neste ano");}else P.push("sem dado neste ano");}
-  else if(CM==="w"){const y=Math.min(YEAR,2024);if(!WPD)P.push("carregando…");else if(WV==="b"){const parts=[...WBL.map(([n])=>[n,bsh(n,k,y)]),["Rússia",wRu(k,y).r],["URSS",y<=1991?wRu(k,y).u:null]].filter(r=>r[1]!=null);P.push(parts.length?parts.map(r=>`${r[0]} <b>${fmtN(r[1])}%</b>`).join(" · "):"sem dado neste ano");}
+  else if(CM==="w"){const y=Math.min(YEAR,2024);if(!WPD)P.push("carregando…");else if(WV==="b"){const parts=[...WBL.map(([n])=>[n,bsh(n,k,y)]),["Rússia",wRu(k,y).r],["URSS",y<=1991?wRu(k,y).u:null],["Brasil",wBr(k,y)]].filter(r=>r[1]!=null);P.push(parts.length?parts.map(r=>`${r[0]} <b>${fmtN(r[1])}%</b>`).join(" · "):"sem dado neste ano");}
    else{const parts=WHL.map(([c])=>[c==="Rússia"&&y<=1991?"URSS":c,wv(c==="Rússia"&&y<=1991?"URSS":c,k,y)]).filter(r=>r[1]!=null);P.push(parts.length?parts.map(r=>`${r[0]} <b>${nf(r[1])}</b>`).join(" · ")+" "+u:"sem dado neste ano");}}
   if(!P.length)P.push("sem dado neste ano");}
  el.innerHTML=h+P.join(" · ");}
@@ -781,10 +783,10 @@ function skApply(){
 function skTweenTo(tgt,instant){
  const from=SK_CUR?JSON.parse(JSON.stringify(SK_CUR)):{nodes:{},links:{}},to=tgt;
  const A={nodes:{},links:{}},Bt={nodes:{},links:{}};
- Object.keys(to.nodes).forEach(id=>{const t=to.nodes[id],f=from.nodes[id];Bt.nodes[id]=Object.assign({},t,{op:1});A.nodes[id]=f?Object.assign({},f,{node:t.node}):Object.assign({},t,{h:0,op:0,v:0});});
- Object.keys(from.nodes).forEach(id=>{if(!to.nodes[id]){const f=from.nodes[id];A.nodes[id]=Object.assign({},f);Bt.nodes[id]=Object.assign({},f,{h:0,op:0,v:0});}});
- Object.keys(to.links).forEach(k=>{const t=to.links[k],f=from.links[k];Bt.links[k]=Object.assign({},t,{op:1});A.links[k]=f?Object.assign({},f):Object.assign({},t,{w:0,op:0,v:0});});
- Object.keys(from.links).forEach(k=>{if(!to.links[k]){const f=from.links[k];A.links[k]=Object.assign({},f);Bt.links[k]=Object.assign({},f,{w:0,op:0,v:0});}});
+ Object.keys(to.nodes).forEach(id=>{const t=to.nodes[id],f=from.nodes[id];Bt.nodes[id]=Object.assign({},t,{op:1});A.nodes[id]=f?Object.assign({},f,{node:t.node,op:f.op==null?1:f.op}):Object.assign({},t,{h:0,op:0,v:0});});
+ Object.keys(from.nodes).forEach(id=>{if(!to.nodes[id]){const f=from.nodes[id];A.nodes[id]=Object.assign({},f,{op:f.op==null?1:f.op});Bt.nodes[id]=Object.assign({},f,{h:0,op:0,v:0});}});
+ Object.keys(to.links).forEach(k=>{const t=to.links[k],f=from.links[k];Bt.links[k]=Object.assign({},t,{op:1});A.links[k]=f?Object.assign({},f,{op:f.op==null?1:f.op}):Object.assign({},t,{w:0,op:0,v:0});});
+ Object.keys(from.links).forEach(k=>{if(!to.links[k]){const f=from.links[k];A.links[k]=Object.assign({},f,{op:f.op==null?1:f.op});Bt.links[k]=Object.assign({},f,{w:0,op:0,v:0});}});
  const t0=performance.now(),dur=instant?0:320;
  if(skAnim)cancelAnimationFrame(skAnim);
  const NP=["x","y","h","ly","v","op"],LP=["x0","x1","y0","y1","w","v","op"];

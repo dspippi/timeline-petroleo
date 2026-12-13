@@ -262,14 +262,14 @@ window.FOTOS = {
  },
  "c5:Cotas e contra-choque de preços": {
   "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Wien_-_OPEC-Zentrale%2C_Portal.JPG/960px-Wien_-_OPEC-Zentrale%2C_Portal.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "c": "Sede da OPEP em Viena, palco das disputas sobre cotas e do contrachoque de 1986",
+  "c": "Sede da OPEP em Viena, onde os membros negociavam as cotas que levaram ao contra-choque de 1986",
   "a": "C.Stadler / Bwag",
   "l": "CC BY-SA 4.0",
   "u": "https://commons.wikimedia.org/wiki/File:Wien_-_OPEC-Zentrale,_Portal.JPG"
  },
  "c5:Óleo de xisto e nova guerra de preços": {
   "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Helmerich_%26_Payne_Flex_Rig_drilling_the_Bakken.jpg/960px-Helmerich_%26_Payne_Flex_Rig_drilling_the_Bakken.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "c": "Sonda perfurando petróleo de xisto em Bakken (EUA), cuja expansão desencadeou a guerra de preços de 2014",
+  "c": "Sonda perfurando petróleo de xisto em Bakken (EUA); o crescimento do xisto levou à guerra de preços de 2014",
   "a": "Joshua Doubek",
   "l": "CC BY-SA 3.0",
   "u": "https://commons.wikimedia.org/wiki/File:Helmerich_%26_Payne_Flex_Rig_drilling_the_Bakken.jpg"
@@ -304,14 +304,14 @@ window.FOTOS = {
  },
  "c7:Sanções da ONU e embargo europeu": {
   "f": "https://upload.wikimedia.org/wikipedia/commons/8/82/Bushehr_Nuclear_Plant.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-  "c": "Usina nuclear de Bushehr, no Irã — a disputa nuclear levou às sanções da ONU (2006) e ao embargo europeu (2012)",
+  "c": "Usina nuclear de Bushehr, no Irã. A disputa sobre o programa nuclear levou às sanções da ONU (2006) e ao embargo europeu (2012)",
   "a": "Hossein Heidarpour",
   "l": "CC BY-SA 4.0",
   "u": "https://commons.wikimedia.org/wiki/File:Bushehr_Nuclear_Plant.jpg"
  },
  "c7:A Ásia como mercado do Golfo": {
   "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Supertanker_AbQaiq.jpg/960px-Supertanker_AbQaiq.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "c": "Superpetroleiro VLCC AbQaiq, símbolo dos fluxos marítimos do Golfo Pérsico rumo à Ásia",
+  "c": "O superpetroleiro (VLCC) AbQaiq, do tipo que leva o petróleo do Golfo para a Ásia",
   "a": "autor desconhecido",
   "l": "domínio público",
   "u": "https://commons.wikimedia.org/wiki/File:Supertanker_AbQaiq.jpg"

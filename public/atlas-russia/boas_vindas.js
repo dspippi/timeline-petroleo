@@ -102,7 +102,7 @@
   function botao(){
    if(MOB){var b=document.createElement("button");b.type="button";b.className="bv-fab";b.textContent="i";b.setAttribute("aria-label","Boas-vindas e ajuda");b.title="Boas-vindas";b.addEventListener("click",abrir);document.body.appendChild(b);return;}
    var q=document.querySelector(".qhelp");if(!q)return;
-   var b=document.createElement("button");b.type="button";b.className="tb bv-open";b.textContent="Início";b.title="Tela de boas-vindas";b.addEventListener("click",abrir);
+   var b=document.createElement("button");b.type="button";b.className="tb bv-open";b.textContent="Guia";b.title="Tela de boas-vindas e guia rápido";b.addEventListener("click",abrir);
    q.parentNode.insertBefore(b,q);
   }
   function ini(){

@@ -52,7 +52,8 @@ export const LIDERES = {
     ["Reza Xá", 1925, 1941.7, "Pahlavi"],
     ["Mohammad Reza Xá", 1941.7, 1979.1, "Pahlavi"],
     ["Khomeini", 1979.1, 1989.45, "Líder Supremo"],
-    ["Khamenei", 1989.45, 2027, "Líder Supremo"],
+    ["Ali Khamenei", 1989.45, 2026.16, "Líder Supremo; morto no ataque de 28/2/2026"],
+    ["Mojtaba Khamenei", 2026.18, 2027, "Líder Supremo desde março de 2026"],
   ],
   iq: [
     ["Domínio otomano", 1299, 1918, "Províncias de Mossul, Bagdá e Basra"],
@@ -109,8 +110,8 @@ export const LIDERES = {
 export const REGIMES = {
   pre: { n: "Antes do petróleo", c: "#8d8d8d", dono: "Governantes locais e impérios.", risco: "—", renda: "Tributos, comércio, pérolas e peregrinação.", pro: "—", con: "—" },
   conc: { n: "Concessões a companhias estrangeiras", c: "#8d6e63", dono: "O Estado, mas a concessionária controla a produção e o preço por 60 a 75 anos.", risco: "Da companhia.", renda: "Royalty fixo por tonelada (cerca de 4 xelins-ouro).", pro: "Capital e tecnologia sem risco para o governo.", con: "Renda pequena e nenhum controle sobre volumes." },
-  meio: { n: "Divisão 50/50 e criação da OPEP", c: "#2471a3", dono: "Concessionárias, com lucro repartido ao meio.", risco: "Da companhia.", renda: "Imposto de 50% sobre o lucro (preço publicado).", pro: "Salto de receita a partir de 1950.", con: "Preço ainda decidido pelas companhias (Sete Irmãs)." },
-  nac: { n: "Participação e nacionalização", c: "#b03a2e", dono: "Estatais nacionais (NIOC, INOC, KPC, Aramco, ADNOC, QGPC).", risco: "Do Estado ou de parceiras minoritárias.", renda: "Quase toda a renda petrolífera.", pro: "Controle de volumes, preços e investimento.", con: "Dependência fiscal do barril (Estado rentista)." },
+  meio: { n: "Divisão 50/50 e criação da OPEP", c: "#2471a3", dono: "Concessionárias, com lucro repartido ao meio.", risco: "Da companhia.", renda: "Imposto de 50% sobre o lucro, calculado sobre o preço publicado pelas companhias.", pro: "Salto de receita a partir de 1950.", con: "Preço ainda decidido pelas companhias (Sete Irmãs)." },
+  nac: { n: "Participação e nacionalização", c: "#b03a2e", dono: "Estatais nacionais (NIOC, INOC, KPC, Aramco, ADNOC, QGPC).", risco: "Do Estado ou de parceiras minoritárias.", renda: "Quase toda a renda petrolífera.", pro: "Controle de volumes, preços e investimento.", con: "O orçamento passa a depender do preço do barril (Estado rentista)." },
   opep: { n: "Cotas da OPEP", c: "#1b7f4b", dono: "Estatais nacionais.", risco: "Estatais e sócias (contratos de serviço ou partilha).", renda: "Do Estado.", pro: "Coordenação para sustentar preços.", con: "Desrespeito frequente às cotas; guerras de preço." },
   opp: { n: "OPEP+ e diversificação", c: "#7d3c98", dono: "Estatais, algumas com ações em bolsa (Aramco, 2019).", risco: "Estatais e parceiras.", renda: "Estado; fundos soberanos.", pro: "Aliança com a Rússia desde 2016 e expansão em gás.", con: "Concorrência do xisto e transição energética." },
 };
@@ -122,7 +123,7 @@ export const REGL = {
   ir: [[1299, 1900, "pre", "Antes da concessão"], [1901, 1950, "conc", "Concessão D'Arcy / APOC / AIOC"], [1951, 1953, "nac", "Nacionalização de Mossadegh"], [1954, 1972, "meio", "Consórcio internacional de 1954"], [1973, 1981, "nac", "NIOC assume; revolução de 1979"], [1982, 2015, "opep", "Guerra, sanções e cotas"], [2016, 2026, "opp", "Sanções e exportação para a China"]],
   iq: [[1299, 1924, "pre", "Antes da concessão"], [1925, 1949, "conc", "Concessão à Turkish / Iraq Petroleum Company"], [1950, 1971, "meio", "50/50 (1952) e Lei 80 (1961)"], [1972, 1981, "nac", "IPC nacionalizada em 1972"], [1982, 2015, "opep", "Guerras, embargo e contratos de serviço"], [2016, 2026, "opp", "OPEP+ com cumprimento irregular"]],
   kw: [[1299, 1933, "pre", "Antes da concessão"], [1934, 1950, "conc", "Kuwait Oil Company (BP + Gulf)"], [1951, 1974, "meio", "50/50 em 1951"], [1975, 1981, "nac", "Nacionalização total em 1975"], [1982, 2015, "opep", "KPC e cotas"], [2016, 2026, "opp", "OPEP+"]],
-  ae: [[1299, 1938, "pre", "Antes da concessão"], [1939, 1965, "conc", "Concessões à IPC (ADPC) e ADMA"], [1966, 1972, "meio", "50/50 em Abu Dhabi"], [1973, 1981, "nac", "ADNOC (1971) toma 60%"], [1982, 2015, "opep", "Participação minoritária estrangeira mantida"], [2016, 2026, "opp", "OPEP+ e expansão de capacidade"]],
+  ae: [[1299, 1938, "pre", "Antes da concessão"], [1939, 1965, "conc", "Concessões à IPC (ADPC) e ADMA"], [1966, 1972, "meio", "50/50 em Abu Dhabi"], [1973, 1981, "nac", "ADNOC (1971) chega a 60% em 1974"], [1982, 2015, "opep", "Participação minoritária estrangeira mantida"], [2016, 2026, "opp", "OPEP+ e expansão de capacidade"]],
   qa: [[1299, 1934, "pre", "Economia de pérolas"], [1935, 1951, "conc", "Concessão à Anglo-Persian/IPC"], [1952, 1973, "meio", "50/50 em 1952"], [1974, 1981, "nac", "QGPC assume 100% (1976–77)"], [1982, 2015, "opep", "North Field e GNL"], [2016, 2026, "opp", "Saída da OPEP (2019); líder em GNL"]],
   om: [[1299, 1924, "pre", "Antes das concessões"], [1925, 1966, "conc", "Concessões e exploração (PDO)"], [1967, 1973, "meio", "Primeira exportação em 1967"], [1974, 1981, "nac", "Estado com 60% da PDO"], [1982, 2015, "opep", "Fora da OPEP"], [2016, 2026, "opp", "Membro não OPEP da OPEP+"]],
   bh: [[1299, 1929, "pre", "Economia de pérolas"], [1930, 1951, "conc", "Bapco (SOCAL): 1º petróleo árabe do Golfo"], [1952, 1974, "meio", "50/50 em 1952"], [1975, 1981, "nac", "Estado assume a produção"], [1982, 2015, "opep", "Fora da OPEP"], [2016, 2026, "opp", "Membro não OPEP da OPEP+"]],
@@ -130,40 +131,40 @@ export const REGL = {
 
 // Campos: [nome, t, país, lon, lat, descoberta, produção, resumo, [ops: [de, até, operadora, regime]]]
 export const CAMPOS = [
-  ["Ghawar", "oil", "sa", 49.4, 25.4, 1948, 1951, "maior campo convencional de petróleo do mundo (≈ 280 km de extensão)", [[1948, 1980, "Aramco (SOCAL, Texaco, Exxon, Mobil)", "conc"], [1980, null, "Saudi Aramco (estatal)", "nac"]]],
-  ["Abqaiq", "oil", "sa", 49.68, 25.95, 1940, 1946, "campo gigante e maior centro de estabilização de óleo do mundo", [[1940, 1980, "Aramco", "conc"], [1980, null, "Saudi Aramco", "nac"]]],
+  ["Ghawar", "oil", "sa", 49.4, 25.4, 1948, 1951, "maior campo convencional de petróleo do mundo (≈ 280 km de comprimento); por décadas respondeu por cerca de metade da produção saudita", [[1948, 1980, "Aramco (SOCAL, Texaco, Exxon, Mobil)", "conc"], [1980, null, "Saudi Aramco (estatal)", "nac"]]],
+  ["Abqaiq", "oil", "sa", 49.68, 25.95, 1940, 1946, "campo gigante e sede da maior usina de estabilização de petróleo do mundo, onde o óleo cru perde o gás e o enxofre dissolvidos antes de ser exportado", [[1940, 1980, "Aramco", "conc"], [1980, null, "Saudi Aramco", "nac"]]],
   ["Dammam (poço nº 7)", "oil", "sa", 50.13, 26.32, 1938, 1938, "o \"Poço da Prosperidade\": primeiro petróleo comercial saudita", [[1933, 1944, "CASOC (SOCAL e Texaco)", "conc"], [1944, 1980, "Aramco", "conc"], [1980, null, "Saudi Aramco", "nac"]]],
   ["Safaniya", "oil", "sa", 49.0, 28.2, 1951, 1957, "maior campo marítimo de petróleo do mundo", [[1951, 1980, "Aramco", "conc"], [1980, null, "Saudi Aramco", "nac"]]],
   ["Khurais", "oil", "sa", 48.1, 25.1, 1957, 1963, "reativado em 2009 com injeção de água; atacado em 2019", [[1957, 1980, "Aramco", "conc"], [1980, null, "Saudi Aramco", "nac"]]],
-  ["Shaybah", "oil", "sa", 54.0, 22.5, 1968, 1998, "no deserto de Rub al-Khali, junto à fronteira com os Emirados", [[1968, 1980, "Aramco", "conc"], [1980, null, "Saudi Aramco", "nac"]]],
-  ["Jafurah", "gas", "sa", 49.8, 24.6, 2014, 2025, "maior projeto de gás não convencional fora da América do Norte", [[2014, null, "Saudi Aramco", "opp"]]],
-  ["Khafji", "oil", "kw", 49.0, 28.55, 1960, 1961, "Zona Neutra marítima, dividida entre Arábia Saudita e Kuwait", [[1960, 2000, "Arabian Oil Co. (Japão)", "conc"], [2000, null, "Saudi Aramco e KOC (operação conjunta)", "opep"]]],
+  ["Shaybah", "oil", "sa", 54.0, 22.5, 1968, 1998, "no meio das dunas do Rub' al-Khali, junto à fronteira com os Emirados; tão isolado que só entrou em produção 30 anos depois da descoberta", [[1968, 1980, "Aramco", "conc"], [1980, null, "Saudi Aramco", "nac"]]],
+  ["Jafurah", "gas", "sa", 49.8, 24.6, 2014, 2025, "maior reserva de gás de xisto do Oriente Médio; o gás deve substituir o petróleo queimado nas usinas elétricas sauditas e liberar mais óleo para exportar", [[2014, null, "Saudi Aramco", "opp"]]],
+  ["Khafji", "oil", "kw", 49.0, 28.55, 1960, 1961, "campo marítimo da Zona Neutra, cuja produção é dividida meio a meio entre Arábia Saudita e Kuwait; ficou parado de 2014 a 2020 por desacordo entre os dois países", [[1960, 2000, "Arabian Oil Co. (Japão)", "conc"], [2000, null, "Saudi Aramco e KOC (operação conjunta)", "opep"]]],
   ["Masjed Soleyman", "oil", "ir", 49.3, 31.95, 1908, 1912, "primeiro grande petróleo do Oriente Médio (26 de maio de 1908)", [[1908, 1951, "APOC / AIOC (britânica)", "conc"], [1951, 1954, "NIOC", "nac"], [1954, 1973, "Consórcio iraniano (BP, Shell e majors)", "meio"], [1973, null, "NIOC", "nac"]]],
-  ["Gachsaran", "oil", "ir", 50.8, 30.35, 1928, 1940, "um dos maiores campos do Zagros", [[1928, 1951, "AIOC", "conc"], [1951, 1954, "NIOC", "nac"], [1954, 1973, "Consórcio iraniano", "meio"], [1973, null, "NIOC", "nac"]]],
-  ["Agha Jari", "oil", "ir", 49.83, 30.7, 1938, 1944, "gigante do Khuzistão", [[1938, 1951, "AIOC", "conc"], [1951, 1954, "NIOC", "nac"], [1954, 1973, "Consórcio iraniano", "meio"], [1973, null, "NIOC", "nac"]]],
+  ["Gachsaran", "oil", "ir", 50.8, 30.35, 1928, 1940, "um dos maiores campos do Irã, nas dobras dos montes Zagros", [[1928, 1951, "AIOC", "conc"], [1951, 1954, "NIOC", "nac"], [1954, 1973, "Consórcio iraniano", "meio"], [1973, null, "NIOC", "nac"]]],
+  ["Agha Jari", "oil", "ir", 49.83, 30.7, 1938, 1944, "um dos campos gigantes que fizeram da província do Khuzistão o centro do petróleo iraniano", [[1938, 1951, "AIOC", "conc"], [1951, 1954, "NIOC", "nac"], [1954, 1973, "Consórcio iraniano", "meio"], [1973, null, "NIOC", "nac"]]],
   ["Ahvaz", "oil", "ir", 48.7, 31.35, 1958, 1959, "maior campo de petróleo do Irã", [[1958, 1973, "Consórcio iraniano", "meio"], [1973, null, "NIOC", "nac"]]],
-  ["South Pars", "gas", "ir", 52.5, 26.8, 1990, 2002, "lado iraniano do maior campo de gás do mundo, compartilhado com o Catar", [[1990, null, "NIOC / Pars Oil & Gas", "opep"]]],
+  ["South Pars", "gas", "ir", 52.5, 26.8, 1990, 2002, "lado iraniano do maior campo de gás do mundo, compartilhado com o Catar (que o chama de North Field); sob sanções, o Irã o desenvolveu mais devagar que o vizinho", [[1990, null, "NIOC / Pars Oil & Gas", "opep"]]],
   ["Azadegan", "oil", "ir", 47.9, 31.3, 1999, 2008, "gigante na fronteira com o Iraque", [[1999, null, "NIOC", "opep"]]],
-  ["Kirkuk", "oil", "iq", 44.35, 35.55, 1927, 1934, "o jorro de Baba Gurgur abre o petróleo iraquiano; área disputada entre Bagdá e curdos", [[1927, 1972, "IPC (BP, Shell, CFP, Exxon, Mobil e Gulbenkian)", "conc"], [1972, null, "INOC / North Oil Co.", "nac"]]],
-  ["Rumaila", "oil", "iq", 47.35, 30.2, 1953, 1954, "maior campo do sul; a disputa com o Kuwait antecedeu a invasão de 1990", [[1953, 1961, "Basrah Petroleum (IPC)", "conc"], [1961, 2009, "INOC / Basra Oil", "nac"], [2009, null, "BP e CNPC em contrato de serviço com a Basra Oil", "opep"]]],
+  ["Kirkuk", "oil", "iq", 44.35, 35.55, 1927, 1934, "o jorro de Baba Gurgur (1927) abre o petróleo iraquiano; a cidade é disputada entre o governo de Bagdá e os curdos", [[1927, 1972, "IPC (BP, Shell, CFP, Exxon, Mobil e Gulbenkian)", "conc"], [1972, null, "INOC / North Oil Co.", "nac"]]],
+  ["Rumaila", "oil", "iq", 47.35, 30.2, 1953, 1954, "maior campo produtor do Iraque; avança sob a fronteira com o Kuwait, e a acusação de que o Kuwait o explorava pelo seu lado foi um dos pretextos da invasão de 1990", [[1953, 1961, "Basrah Petroleum (IPC)", "conc"], [1961, 2009, "INOC / Basra Oil", "nac"], [2009, null, "BP e CNPC em contrato de serviço com a Basra Oil", "opep"]]],
   ["Zubair", "oil", "iq", 47.7, 30.4, 1949, 1951, "primeiro campo produtor do sul do Iraque", [[1949, 1973, "Basrah Petroleum (IPC)", "conc"], [1973, 2010, "INOC / Basra Oil", "nac"], [2010, null, "Eni com a Basra Oil", "opep"]]],
   ["West Qurna", "oil", "iq", 47.3, 31.0, 1973, 1999, "extensão norte de Rumaila, uma das maiores reservas do mundo", [[1973, 2010, "INOC / Basra Oil", "nac"], [2010, null, "Basra Oil com ExxonMobil, Lukoil e PetroChina", "opep"]]],
-  ["Majnoon", "oil", "iq", 47.6, 31.05, 1976, 2013, "descoberto pela Braspetro (Petrobras) em 1976", [[1976, 1980, "Braspetro (contrato de serviço com a INOC)", "nac"], [1980, null, "INOC / Basra Oil", "opep"]]],
-  ["Burgan", "oil", "kw", 47.95, 29.0, 1938, 1946, "segundo maior campo convencional do mundo; incendiado em 1991", [[1938, 1975, "KOC (BP e Gulf)", "conc"], [1975, null, "KOC / KPC (estatal)", "nac"]]],
+  ["Majnoon", "oil", "iq", 47.6, 31.05, 1976, 2013, "descoberto pela Braspetro (Petrobras) em 1976, num pântano junto à fronteira com o Irã; foi frente de batalha na guerra Irã–Iraque", [[1976, 1980, "Braspetro (contrato de serviço com a INOC)", "nac"], [1980, null, "INOC / Basra Oil", "opep"]]],
+  ["Burgan", "oil", "kw", 47.95, 29.0, 1938, 1946, "segundo maior campo convencional do mundo; tropas iraquianas incendiaram centenas de seus poços na retirada de 1991", [[1938, 1975, "KOC (BP e Gulf)", "conc"], [1975, null, "KOC / KPC (estatal)", "nac"]]],
   ["Raudhatain", "oil", "kw", 47.7, 29.85, 1955, 1959, "principal campo do norte do Kuwait", [[1955, 1975, "KOC (BP e Gulf)", "conc"], [1975, null, "KOC / KPC", "nac"]]],
   ["Bab (Murban)", "oil", "ae", 53.8, 23.9, 1954, 1963, "primeira produção em terra de Abu Dhabi; dá nome ao petróleo Murban", [[1954, 1974, "ADPC (grupo IPC)", "conc"], [1974, null, "ADNOC (com sócias minoritárias)", "nac"]]],
   ["Bu Hasa", "oil", "ae", 53.1, 23.5, 1962, 1965, "maior campo terrestre dos Emirados em produção", [[1962, 1974, "ADPC", "conc"], [1974, null, "ADNOC (com sócias)", "nac"]]],
   ["Zakum", "oil", "ae", 53.7, 24.9, 1963, 1967, "um dos maiores campos marítimos do mundo", [[1963, 1974, "ADMA (BP e CFP)", "conc"], [1974, null, "ADNOC (com sócias)", "nac"]]],
   ["Umm Shaif", "oil", "ae", 53.1, 25.15, 1958, 1962, "primeiro petróleo de Abu Dhabi, no mar", [[1958, 1974, "ADMA (BP e CFP)", "conc"], [1974, null, "ADNOC (com sócias)", "nac"]]],
-  ["Fateh", "oil", "ae", 54.6, 25.6, 1966, 1969, "base do desenvolvimento de Dubai", [[1966, 2007, "Dubai Petroleum (Conoco e sócias)", "conc"], [2007, null, "Dubai Petroleum (estatal)", "opep"]]],
-  ["Dukhan", "oil", "qa", 50.8, 25.4, 1939, 1949, "primeiro campo do Catar", [[1939, 1976, "Petroleum Development Qatar (IPC)", "conc"], [1976, null, "QGPC / QatarEnergy", "nac"]]],
-  ["North Field", "gas", "qa", 52.0, 26.3, 1971, 1991, "maior reservatório de gás não associado do mundo; base do GNL do Catar", [[1971, 1976, "Shell", "conc"], [1976, null, "QGPC / QatarEnergy (sócias no GNL)", "nac"]]],
+  ["Fateh", "oil", "ae", 54.6, 25.6, 1966, 1969, "deu a Dubai renda de petróleo a partir de 1969; a produção hoje é pequena, e a economia do emirado vive de porto, comércio e finanças", [[1966, 2007, "Dubai Petroleum (Conoco e sócias)", "conc"], [2007, null, "Dubai Petroleum (estatal)", "opep"]]],
+  ["Dukhan", "oil", "qa", 50.8, 25.4, 1939, 1949, "primeiro campo do Catar, descoberto quando a pesca de pérolas, base da economia, quebrava com a concorrência das pérolas cultivadas japonesas", [[1939, 1976, "Petroleum Development Qatar (IPC)", "conc"], [1976, null, "QGPC / QatarEnergy", "nac"]]],
+  ["North Field", "gas", "qa", 52.0, 26.3, 1971, 1991, "maior reservatório do mundo de gás não associado (que não sai junto com o petróleo); base do GNL do Catar", [[1971, 1976, "Shell", "conc"], [1976, null, "QGPC / QatarEnergy (sócias no GNL)", "nac"]]],
   ["Fahud", "oil", "om", 56.5, 22.35, 1964, 1967, "primeira grande produção de Omã", [[1964, 1974, "PDO (Shell e sócias)", "conc"], [1974, null, "PDO (Estado 60%, Shell 34%)", "nac"]]],
-  ["Marmul", "oil", "om", 55.2, 18.15, 1956, 1980, "óleo pesado do sul, com recuperação avançada", [[1956, 1974, "Dhofar Cities Service e PDO", "conc"], [1974, null, "PDO", "nac"]]],
-  ["Khazzan", "gas", "om", 56.0, 22.0, 2000, 2017, "gás de reservatório fechado que sustenta o GNL omani", [[2000, null, "BP e OQ", "opep"]]],
-  ["Awali (Jebel Dukhan)", "oil", "bh", 50.55, 26.03, 1932, 1933, "primeiro petróleo da costa árabe do Golfo (1932)", [[1930, 1975, "Bapco (SOCAL/Caltex)", "conc"], [1975, null, "Bapco (estatal)", "nac"]]],
-  ["Wafra", "oil", "kw", 47.9, 28.62, 1954, 1954, "campo terrestre da Zona Neutra, operado pela Chevron", [[1954, null, "Chevron (operadora; Zona Neutra)", "opep"]]],
-  ["Manifa", "oil", "sa", 48.98, 27.72, 1957, 1964, "campo marítimo de óleo pesado, desenvolvido por Aramco com ilhas artificiais e ampliado em 2013", [[1957, 1980, "Aramco", "conc"], [1980, null, "Saudi Aramco", "nac"]]],
+  ["Marmul", "oil", "om", 55.2, 18.15, 1956, 1980, "óleo pesado do sul, que só flui com técnicas de recuperação avançada, como injeção de vapor e de polímeros", [[1956, 1974, "Dhofar Cities Service e PDO", "conc"], [1974, null, "PDO", "nac"]]],
+  ["Khazzan", "gas", "om", 56.0, 22.0, 2000, 2017, "gás de reservatório fechado (rocha pouco permeável, que exige poços horizontais e fraturamento); abastece o GNL de Omã", [[2000, null, "BP e OQ", "opep"]]],
+  ["Awali (Jebel Dukhan)", "oil", "bh", 50.55, 26.03, 1932, 1933, "primeiro petróleo da costa árabe do Golfo (1932), descoberto quando a pesca de pérolas entrava em crise", [[1930, 1975, "Bapco (SOCAL/Caltex)", "conc"], [1975, null, "Bapco (estatal)", "nac"]]],
+  ["Wafra", "oil", "kw", 47.9, 28.62, 1954, 1954, "campo terrestre da Zona Neutra, operado pela Getty Oil desde 1954 e hoje pela Chevron; parado de 2015 a 2020 por desacordo entre Arábia Saudita e Kuwait", [[1954, null, "Chevron (operadora; Zona Neutra)", "opep"]]],
+  ["Manifa", "oil", "sa", 48.98, 27.72, 1957, 1964, "campo de óleo pesado em águas rasas; produziu pouco a partir de 1964, foi fechado nos anos 1980 e voltou em 2013, com dezenas de ilhas artificiais ligadas por aterros", [[1957, 1980, "Aramco", "conc"], [1980, null, "Saudi Aramco", "nac"]]],
   ["Al Shaheen", "oil", "qa", 51.93, 26.6, 1992, 1994, "maior campo de petróleo do Catar, a cerca de 80 km ao norte de Doha; a descoberta formal foi em 1992", [[1992, 2017, "Maersk Oil (partilha com a QP)", "opep"], [2017, null, "North Oil Company (QatarEnergy 70%, TotalEnergies 30%)", "opp"]]],
   ["Yibal", "oil", "om", 56.0, 22.17, 1962, 1969, "descoberto pela Shell no interior de Omã; teve pico de 225 mil bpd em 1997 após poços horizontais e depois declinou", [[1962, 1974, "PDO (Shell e sócias)", "conc"], [1974, null, "PDO (Estado omani e Shell)", "nac"]]],
 ];
@@ -190,7 +191,7 @@ export const DUTOS = [
     st: "destruido",
     yEnd: 1948,
     ops: [[1934, 1948, "IPC"]],
-    desc: "Ramal sul da IPC (≈ 1.000 km), de K1 (Kirkuk) por K2–K3 e estações H1–H5 pelo deserto da Jordânia até Haifa; fechado em 1948 com a guerra árabe-israelense.",
+    desc: "Ramal sul da IPC (≈ 1.000 km), de K1 (Kirkuk) por K2–K3 e estações H1–H5 pelo deserto da Jordânia até Haifa; O Iraque parou de bombear em 1948, com a guerra árabe-israelense, e o ramal nunca mais funcionou.",
     L: [[
       [44.31, 35.52], [43.92, 35.24], [43.41, 34.91], [42.90, 34.50], [42.37, 34.08],
       [41.44, 33.81], [40.62, 33.38], [39.67, 32.97], [38.92, 32.74], [38.20, 32.54],
@@ -205,7 +206,7 @@ export const DUTOS = [
     st: "destruido",
     yEnd: 1981,
     ops: [[1934, 1972, "IPC"], [1972, 1981, "INOC / Síria / Líbano"]],
-    desc: "Ramal norte da IPC (≈ 856 km), seguindo K1–K3 e estações T1–T4 pelo deserto sírio (Palmira e corredor de Homs) até Trípoli, no Líbano.",
+    desc: "Ramal norte da IPC (≈ 856 km), seguindo K1–K3 e estações T1–T4 pelo deserto sírio (Palmira e corredor de Homs) até Trípoli, no Líbano. Parou no início dos anos 1980, quando a Síria, aliada do Irã na guerra Irã–Iraque, fechou a passagem do petróleo iraquiano.",
     L: [[
       [44.31, 35.52], [43.92, 35.24], [43.41, 34.91], [42.90, 34.50], [42.37, 34.08],
       [41.33, 34.23], [40.15, 34.38], [39.42, 34.46], [38.75, 34.53], [38.18, 34.52],
@@ -228,7 +229,7 @@ export const DUTOS = [
     t: "oil",
     y: 1945,
     ops: [[1945, 1980, "Aramco"], [1980, null, "Saudi Aramco"]],
-    desc: "Espinha dorsal da exportação saudita no Golfo Pérsico, ligando Ghawar e o complexo de Abqaiq aos megaterminais de Ras Tanura e Ju'aymah.",
+    desc: "Liga Ghawar e o complexo de Abqaiq aos terminais de Ras Tanura e Ju'aymah, na costa do Golfo, por onde sai a maior parte do petróleo que a Arábia Saudita exporta.",
     L: [
       [[49.40, 25.40], [49.55, 25.68], [49.68, 25.93], [49.85, 26.15], [49.98, 26.36], [50.03, 26.54], [50.16, 26.64]],
       [[49.98, 26.36], [49.96, 26.58], [49.96, 26.80]],
@@ -241,7 +242,10 @@ export const DUTOS = [
     st: "destruido",
     yEnd: 1990,
     ops: [[1950, 1990, "Tapline (sócias da Aramco)"]],
-    desc: "1.660 km de Abqaiq ao terminal de Zahrani/Sidon (Líbano) passando por Qaisumah, Rafha, Badanah, Turaif, Jordânia e Colinas de Golã, contornando Suez.",
+    desc: [
+      "1.660 km de Abqaiq ao terminal de Zahrani, perto de Sídon (Líbano), passando por Qaisumah, Rafha, Badanah, Turaif, Jordânia, Síria e Colinas de Golã. Levar o óleo por terra até o Mediterrâneo poupava a volta pela península e o pedágio do Canal de Suez.",
+      "Depois de 1967, o trecho do Golã ficou em território ocupado por Israel, e o duto continuou funcionando. Com a guerra civil libanesa e o frete marítimo mais barato dos superpetroleiros, o trecho até o Líbano parou nos anos 1970 e 1980. O ramal até a Jordânia funcionou até 1990, quando os sauditas o cortaram porque a Jordânia apoiou o Iraque na invasão do Kuwait.",
+    ],
     L: [[
       [49.68, 25.93], [49.42, 26.58], [48.88, 27.12], [48.10, 27.55], [47.12, 27.95],
       [46.12, 28.31], [44.82, 28.98], [43.51, 29.64], [42.26, 30.32], [41.02, 30.99],
@@ -256,7 +260,7 @@ export const DUTOS = [
     st: "destruido",
     yEnd: 2003,
     ops: [[1952, 1972, "IPC"], [1972, 2003, "Iraque e Síria"]],
-    desc: "Saída iraquiana de 890 km pelo corredor sírio (K3–T4–Homs até Baniyas), fechada diversas vezes por disputas políticas e atingida em 2003.",
+    desc: "Saída do petróleo iraquiano pela Síria (890 km, de K3 por T4 e Homs até Baniyas). Fechou em 1976, por briga sobre tarifas, e em 1982, quando a Síria apoiou o Irã na guerra; voltou a operar em 2000, à margem das sanções da ONU, e foi atingida na invasão de 2003.",
     L: [[
       [44.31, 35.52], [43.92, 35.24], [43.41, 34.91], [42.90, 34.50], [42.37, 34.08],
       [41.33, 34.23], [40.15, 34.38], [38.75, 34.53], [37.63, 34.52], [36.71, 34.73],
@@ -268,7 +272,7 @@ export const DUTOS = [
     t: "oil",
     y: 1960,
     ops: [[1960, 1973, "Consórcio iraniano"], [1973, null, "NIOC"]],
-    desc: "Principal artéria exportadora do Irã, reunindo o óleo de Ahvaz, Agha Jari e Gachsaran em Goreh e Ganaveh e cruzando sob o mar até a Ilha de Kharg.",
+    desc: "Principal via de exportação do Irã: reúne o óleo de Ahvaz, Agha Jari e Gachsaran em Goreh e Ganaveh e cruza sob o mar até a Ilha de Kharg, onde o fundo é profundo o bastante para receber superpetroleiros.",
     L: [
       [[48.70, 31.35], [49.25, 31.02], [49.83, 30.70], [50.15, 30.32], [50.41, 29.95], [50.52, 29.58], [50.42, 29.40], [50.32, 29.24]],
       [[50.80, 30.35], [50.62, 30.15], [50.41, 29.95]],
@@ -279,7 +283,7 @@ export const DUTOS = [
     t: "oil",
     y: 1967,
     ops: [[1967, null, "PDO (Estado e Shell)"]],
-    desc: "Eixo central do petróleo omani: liga Fahud (1967) e os campos pesados do sul em Marmul (1980) pelo passo de Sumail ao terminal de Mina al-Fahal, fora de Ormuz.",
+    desc: "Eixo central do petróleo omani: liga Fahud (1967) e os campos pesados do sul em Marmul (1980) pelo passo de Sumail ao terminal de Mina al-Fahal, perto de Mascate. O terminal fica no Golfo de Omã, já fora do Estreito de Ormuz.",
     L: [[
       [55.20, 18.15], [55.78, 18.92], [56.25, 19.82], [56.72, 20.68], [57.05, 21.37],
       [56.82, 21.92], [56.50, 22.35], [57.05, 22.62], [57.58, 22.85], [57.92, 23.16],
@@ -291,7 +295,7 @@ export const DUTOS = [
     t: "oil",
     y: 1968,
     ops: [[1968, 1979, "EAPC (Irã e Israel)"], [1979, null, "EAPC (Israel)"]],
-    desc: "254 km do Mar Vermelho ao Mediterrâneo pelo vale de Arava e Negev; construído em segredo por Irã e Israel para contornar Suez após 1967.",
+    desc: "254 km do Mar Vermelho ao Mediterrâneo pelo vale de Arava e Negev; construído em segredo por Irã e Israel para levar o petróleo iraniano à Europa depois que Suez fechou, em 1967. Com a revolução de 1979, o Irã rompeu com Israel, e a sociedade terminou em décadas de disputa judicial. Hoje o duto também funciona no sentido inverso, do Mediterrâneo para o Mar Vermelho.",
     L: [[
       [34.94, 29.53], [35.02, 30.08], [35.15, 30.68], [34.98, 30.98],
       [34.78, 31.18], [34.65, 31.42], [34.54, 31.64],
@@ -302,7 +306,7 @@ export const DUTOS = [
     t: "oil",
     y: 1975,
     ops: [[1975, null, "INOC / SOMO"]],
-    desc: "Linha reversível de 655 km entre K3 (Haditha), Rumaila e Al Faw, criada para redirecionar óleo do norte para o Golfo ou do sul para o Mediterrâneo.",
+    desc: "Linha reversível de 655 km entre K3 (Haditha), Rumaila e Al Faw, criada para que o Iraque escolha a saída conforme a situação política: o óleo do norte pode descer para o Golfo, e o do sul pode subir até a linha da Turquia.",
     L: [[
       [42.37, 34.08], [42.83, 33.64], [43.30, 33.42], [43.75, 33.00], [44.02, 32.61],
       [44.34, 31.99], [44.82, 31.62], [45.28, 31.32], [46.25, 31.04], [46.88, 30.62],
@@ -314,7 +318,7 @@ export const DUTOS = [
     t: "oil",
     y: 1977,
     ops: [[1977, null, "SOMO (Iraque) e Botaş (Turquia)"]],
-    desc: "970 km em duas linhas paralelas de Kirkuk por Baiji, Mossul, Fishkhabur e o sudeste da Turquia até o terminal de Ceyhan, no Mediterrâneo.",
+    desc: "970 km em duas linhas paralelas de Kirkuk por Baiji, Mossul, Fishkhabur e o sudeste da Turquia até o terminal de Ceyhan, no Mediterrâneo, principal saída do petróleo do norte do Iraque. O trecho iraquiano foi danificado em 2014, na guerra contra o Estado Islâmico, e daí em diante o óleo do norte chegou a Ceyhan sobretudo pela linha do Curdistão. Em novembro de 2026, com Ormuz fechado, o Iraque reabriu a linha federal, começando com ≈ 120 mil barris por dia.",
     L: [[
       [44.31, 35.52], [43.88, 35.22], [43.55, 35.03], [43.25, 35.42], [42.79, 36.07],
       [42.55, 36.61], [42.37, 36.97], [42.41, 37.26], [42.19, 37.34], [41.87, 37.34],
@@ -329,7 +333,13 @@ export const DUTOS = [
     t: "oil",
     y: 1977,
     ops: [[1977, null, "SUMED (Egito, Aramco, ADNOC, Kuwait, Catar)"]],
-    desc: "Duas linhas de 42\" (320 km) de Ain Sokhna (Golfo de Suez) a Sidi Kerir (Alexandria), permitindo que superpetroleiros do Golfo contornem o calado do Canal de Suez.",
+    desc: [
+      "Duas linhas paralelas de 42\" (320 km) ligam o terminal de Ain Sokhna, no Golfo de Suez (Mar Vermelho), ao de Sidi Kerir, perto de Alexandria (Mediterrâneo). Na prática, o oleoduto é um atalho por terra que corre ao lado do Canal de Suez.",
+      "O problema que ele resolve é o **calado**, a profundidade que o navio ocupa abaixo da linha d'água. Enquanto o canal esteve fechado (1967–1975), os petroleiros passaram a contornar a África e cresceram até virar superpetroleiros (VLCC e ULCC); carregados, eles afundam mais do que o canal permite e não conseguem atravessá-lo.",
+      "Com o SUMED, o superpetroleiro vindo do Golfo descarrega em Ain Sokhna, total ou parcialmente. O petróleo é bombeado até Sidi Kerir e lá embarca em outro navio rumo à Europa; se o navio descarregou só uma parte, segue mais leve pelo canal e recarrega no lado mediterrâneo. Assim se evita a volta pelo Cabo da Boa Esperança, que custa milhares de milhas e cerca de duas semanas a mais.",
+      "Em 2026, com Ormuz fechado e ataques houthis no Mar Vermelho, a Arábia Saudita passou a mandar o óleo de Yanbu para Ain Sokhna e daí pelo SUMED até o Mediterrâneo. O fluxo subiu de menos de 0,7 Mb/d em junho para ≈ 1,9 Mb/d em agosto, perto do limite do duto.",
+      "Construído e operado por um consórcio árabe (metade egípcia, o resto da Arábia Saudita, Kuwait, Emirados e Catar), o SUMED movimenta até ≈ 2,5 Mb/d. Junto com a Petroline, que leva o petróleo saudita até Yanbu, no próprio Mar Vermelho, forma uma rota até a Europa que não passa nem por Ormuz nem por Bab el-Mandeb.",
+    ],
     L: [[
       [32.35, 29.60], [31.92, 29.66], [31.50, 29.74], [31.22, 29.78],
       [30.82, 30.04], [30.35, 30.38], [29.96, 30.72], [29.62, 31.02],
@@ -340,7 +350,7 @@ export const DUTOS = [
     t: "oil",
     y: 1981,
     ops: [[1981, null, "Saudi Aramco"]],
-    desc: "Corredor estratégico de 1.200 km (estações PS-1 a PS-11) de Abqaiq a Yanbu, no Mar Vermelho, com capacidade expandida para ≈ 7 Mb/d fora de Ormuz.",
+    desc: "1.200 km (estações PS-1 a PS-11) de Abqaiq a Yanbu, no Mar Vermelho, para que a Arábia Saudita possa exportar sem passar por Ormuz. Inaugurada em 1981, foi ampliada durante a Guerra dos Petroleiros e, em 2019, chegou a ≈ 7 Mb/d com a conversão de dutos de gás. Na guerra de 2026, com Ormuz fechado, operou no limite pela primeira vez; ficou parada de 11 de setembro ao início de outubro, depois de um ataque a uma estação de bombeamento.",
     L: [[
       [49.68, 25.93], [49.40, 25.66], [48.75, 25.38], [48.10, 25.10], [47.55, 24.82],
       [47.05, 24.55], [46.20, 24.52], [45.30, 24.52], [44.39, 24.49], [43.65, 24.22],
@@ -355,7 +365,7 @@ export const DUTOS = [
     st: "destruido",
     yEnd: 1990,
     ops: [[1985, 1990, "INOC"]],
-    desc: "1.568 km de Zubair/Rumaila por IPSA-3 e pelo corredor da Petroline até o terminal de Al-Mu'ajjiz (Mar Vermelho); fechado e confiscado após a invasão do Kuwait.",
+    desc: "Construído na guerra com o Irã, quando os terminais iraquianos no Golfo estavam bloqueados: 1.568 km de Zubair e Rumaila, pelo corredor da Petroline, até o terminal de Al-Mu'ajjiz, no Mar Vermelho. Parou em 1990, com a invasão do Kuwait; em 2001, a Arábia Saudita confiscou o trecho em seu território.",
     L: [[
       [47.40, 30.25], [47.25, 29.65], [47.15, 29.15], [46.96, 28.55], [46.74, 27.95],
       [46.02, 27.25], [45.20, 26.55], [44.45, 25.95], [43.75, 25.15], [43.15, 24.40],
@@ -368,7 +378,7 @@ export const DUTOS = [
     t: "oil",
     y: 1998,
     ops: [[1998, null, "Saudi Aramco"]],
-    desc: "645 km atravessando as dunas do Rub' al-Khali para escoar o petróleo ultraleve de Shaybah até o complexo de estabilização de Abqaiq.",
+    desc: "645 km atravessando as dunas do Rub' al-Khali para escoar o petróleo extraleve de Shaybah até o complexo de estabilização de Abqaiq.",
     L: [[
       [53.95, 22.51], [53.45, 22.84], [52.95, 23.15], [52.42, 23.50], [51.90, 23.85],
       [51.40, 24.20], [50.90, 24.55], [50.25, 24.68], [49.65, 24.75], [49.45, 25.30],
@@ -380,7 +390,7 @@ export const DUTOS = [
     t: "oil",
     y: 2012,
     ops: [[2012, null, "ADNOC"]],
-    desc: "380 km (ADCOP) levando o petróleo Murban de Habshan através do deserto e dos montes Hajar (passo de Masafi) direto ao Golfo de Omã, contornando Ormuz.",
+    desc: "380 km (ADCOP) levando o petróleo Murban de Habshan através do deserto e dos montes Hajar (passo de Masafi) direto ao Golfo de Omã. Pode levar ≈ 1,5 a 1,8 Mb/d sem passar por Ormuz. Em 2026, com o estreito fechado, virou a principal saída do petróleo dos Emirados, e um segundo duto paralelo está previsto para 2027.",
     L: [[
       [53.63, 23.82], [54.05, 23.96], [54.45, 24.12], [54.92, 24.28], [55.33, 24.46],
       [55.64, 24.78], [55.88, 25.12], [56.16, 25.31], [56.36, 25.18],
@@ -391,7 +401,7 @@ export const DUTOS = [
     t: "oil",
     y: 2013,
     ops: [[2013, null, "KRG / KAR Group"]],
-    desc: "Oleoduto autônomo do Curdistão (Khurmala–Erbil–Dohuk–Fishkhabur), conectado à linha de Ceyhan; exportações suspensas em 2023 por disputa com Bagdá.",
+    desc: "Oleoduto do governo regional do Curdistão (Khurmala–Erbil–Dohuk–Fishkhabur), ligado à linha de Ceyhan. Permitiu ao Curdistão vender petróleo sem passar por Bagdá, o que o governo central considera ilegal. Em 2023, uma corte de arbitragem condenou a Turquia por ter aceitado esse petróleo sem autorização de Bagdá, e as exportações pararam. Voltaram em 27 de setembro de 2025, com ≈ 190 mil barris por dia, depois de um acordo entre Bagdá, Erbil e as petroleiras. Com Ormuz fechado em 2026, virou uma das poucas saídas do petróleo iraquiano.",
     L: [[
       [44.58, 35.89], [44.20, 35.96], [43.82, 36.02], [43.75, 36.28],
       [43.42, 36.58], [43.00, 36.86], [42.68, 37.00], [42.38, 37.06],
@@ -402,7 +412,7 @@ export const DUTOS = [
     t: "oil",
     y: 2021,
     ops: [[2021, null, "NIOC"]],
-    desc: "1.100 km pelo sopé do Zagros e costa de Makran (Goreh–Borazjan–Jam–Lamerd–Bandar Abbas–Minab–Jask), dando ao Irã uma saída no Golfo de Omã fora de Ormuz.",
+    desc: "1.100 km pelo sopé do Zagros e costa de Makran (Goreh–Borazjan–Jam–Lamerd–Bandar Abbas–Minab–Jask), dando ao Irã uma saída no Golfo de Omã, fora de Ormuz. A capacidade prevista é de 1 Mb/d, mas o duto quase não foi usado: mesmo na guerra de 2026, os embarques em Jask ficaram perto de 80 mil barris por dia, e o porto não tem estrutura para substituir Kharg.",
     L: [[
       [50.41, 29.95], [50.68, 29.55], [51.22, 29.26], [51.55, 28.60], [52.10, 28.05],
       [52.65, 27.62], [53.18, 27.33], [53.80, 27.24], [54.37, 27.20], [55.00, 27.12],
@@ -417,7 +427,7 @@ export const DUTOS = [
     t: "gas",
     y: 1970,
     ops: [[1970, null, "NIGC / NIOC"]],
-    desc: "Primeiro grande gasoduto tronco do Irã (1.106 km), construído com cooperação soviética de Bid Boland (Khuzistão) via Isfahan, Qom e Qazvin até Astara, no Cáspio.",
+    desc: "Primeiro grande gasoduto tronco do Irã (1.106 km), construído com cooperação soviética de Bid Boland (Khuzistão) via Isfahan, Qom e Qazvin até Astara, no Cáspio. Pelo acordo de 1966, o gás exportado à URSS pagava a primeira usina siderúrgica do Irã, construída pelos soviéticos em Isfahan. As vendas pararam em 1980, numa disputa de preço após a revolução.",
     L: [[
       [49.85, 30.72], [50.35, 31.32], [50.86, 31.95], [51.32, 32.35], [51.67, 32.65],
       [51.55, 33.32], [51.43, 33.98], [50.88, 34.64], [50.36, 35.02], [50.18, 35.65],
@@ -429,7 +439,7 @@ export const DUTOS = [
     t: "gas",
     y: 1981,
     ops: [[1981, null, "Saudi Aramco"]],
-    desc: "Rede nacional de gás e LGN saudita (eixo Leste–Oeste de 1.170 km paralelo à Petroline), abastecendo Riad, centrais elétricas e polos petroquímicos até Yanbu.",
+    desc: "Rede nacional de gás e LGN saudita (eixo Leste–Oeste de 1.170 km paralelo à Petroline), abastecendo Riad, centrais elétricas e polos petroquímicos até Yanbu. Antes dela, quase todo o gás que saía junto com o petróleo era queimado em tochas nos campos.",
     L: [
       [[49.80, 24.60], [49.40, 25.15], [49.40, 25.66], [48.75, 25.38], [48.10, 25.10], [47.35, 24.85], [46.72, 24.69], [45.55, 24.58], [44.39, 24.49], [43.65, 24.22], [42.92, 23.91], [41.90, 23.68], [40.86, 23.51], [39.65, 23.75], [38.75, 23.95], [38.06, 24.09]],
       [[49.40, 25.66], [49.68, 26.35], [49.66, 27.00]],
@@ -475,7 +485,7 @@ export const DUTOS = [
     t: "gas",
     y: 2003,
     ops: [[2003, null, "EGAS / Fajr / SGC"]],
-    desc: "1.200 km de El Arish (Sinai) por Aqaba, Amã, Damasco e Homs até Trípoli, interligando o gás do Egito e do Mediterrâneo Oriental ao Levante.",
+    desc: "1.200 km de El Arish (Sinai) por Aqaba, Amã, Damasco e Homs até Trípoli, para levar gás egípcio à Jordânia, à Síria e ao Líbano. A partir de 2011, ataques repetidos no Sinai cortaram o fornecimento. Desde 2020, o trecho jordaniano leva gás israelense às usinas da Jordânia; ao Egito, o gás israelense chega por outro duto, submarino (EMG).",
     L: [
       [[33.80, 31.13], [34.25, 30.55], [34.65, 29.95], [34.89, 29.49], [35.01, 29.53], [35.42, 29.88], [35.73, 30.19], [35.95, 30.75], [36.05, 31.25], [36.10, 32.00], [36.12, 32.35], [36.15, 32.85], [36.29, 33.51], [36.52, 34.15], [36.71, 34.73], [36.27, 34.63], [35.85, 34.45]],
       [[36.71, 34.73], [36.75, 35.14], [36.92, 35.68], [37.16, 36.20]],
@@ -497,7 +507,7 @@ export const DUTOS = [
     t: "gas",
     y: 2017,
     ops: [[2017, null, "NIGC (Irã) / Ministério da Eletricidade (Iraque)"]],
-    desc: "Dois ramais de exportação ligados ao IGAT-6 (via Naft Shahr para Bagdá em 2017 e via Shalamcheh para Basra em 2018), vitais para a geração elétrica iraquiana.",
+    desc: "Dois ramais de exportação ligados ao IGAT-6 (via Naft Shahr para Bagdá em 2017 e via Shalamcheh para Basra em 2018), vitais para a geração elétrica iraquiana. O Iraque queima boa parte do gás dos próprios campos e depende do gás iraniano para parte da eletricidade, o que o deixa entre o vizinho e as sanções americanas.",
     L: [
       [[47.06, 34.31], [46.28, 34.15], [45.55, 33.98], [45.05, 33.86], [44.65, 33.75], [44.37, 33.31]],
       [[48.70, 31.35], [48.42, 30.88], [48.18, 30.52], [48.03, 30.50], [47.82, 30.50]],
@@ -521,24 +531,52 @@ export const DUTOS = [
 
 // Instalações em terra: [nome, lon, lat, t, tipo, ano, texto]
 export const HUBS = [
-  ["Refinaria de Abadan", 48.3, 30.34, "both", "Refinaria", 1912, "Foi a maior refinaria do mundo; destruída na guerra Irã–Iraque e reconstruída."],
-  ["Terminal de Kharg", 50.32, 29.24, "oil", "Terminal", 1960, "Principal porto de exportação do Irã, alvo constante na Guerra dos Petroleiros."],
-  ["Ras Tanura", 50.16, 26.64, "both", "Refinaria e terminal", 1945, "Maior terminal de exportação saudita no Golfo."],
-  ["Complexo de Abqaiq", 49.68, 25.93, "oil", "Processamento", 1949, "Estabiliza boa parte do óleo saudita; o ataque de 2019 cortou temporariamente ≈ 5,7 Mb/d."],
-  ["Yanbu", 38.06, 24.09, "both", "Refinaria e terminal", 1981, "Saída da Petroline no Mar Vermelho."],
-  ["Jubail", 49.66, 27.0, "both", "Polo petroquímico", 1983, "Cidade industrial criada para diversificar a economia."],
-  ["Al Faw / Basra", 48.8, 29.8, "oil", "Terminal", 1951, "Por onde sai quase todo o óleo do sul do Iraque."],
-  ["Mina al-Ahmadi", 48.16, 29.07, "both", "Refinaria e terminal", 1949, "Coração exportador do Kuwait."],
-  ["Refinaria de Sitra", 50.62, 26.12, "both", "Refinaria", 1936, "Primeira grande refinaria da costa árabe do Golfo."],
-  ["Ruwais", 52.73, 24.12, "both", "Refinaria", 1981, "Principal polo de refino dos Emirados."],
-  ["Fujairah", 56.36, 25.18, "oil", "Terminal e armazenagem", 2012, "Um dos maiores centros de abastecimento de navios, fora de Ormuz."],
-  ["Ras Laffan", 51.55, 25.92, "gas", "Complexo de GNL", 1996, "Maior polo de liquefação de gás do mundo."],
-  ["Mina al-Fahal", 58.53, 23.63, "oil", "Terminal", 1967, "Terminal de exportação de Omã, no Golfo de Omã."],
+  ["Refinaria de Abadan", 48.3, 30.34, "both", "Refinaria", 1912, "Construída pela Anglo-Persian, foi por décadas a maior refinaria do mundo. Ficou parada no boicote de 1951–53, foi destruída na guerra Irã–Iraque e reconstruída."],
+  ["Terminal de Kharg", 50.32, 29.24, "oil", "Terminal", 1960, "Ilha onde fica o principal terminal de exportação do Irã, por onde sai a maior parte do petróleo do país. Foi bombardeada repetidamente na Guerra dos Petroleiros. Em 2026, sob bloqueio naval americano, as exportações por Kharg caíram a quase zero."],
+  ["Ras Tanura", 50.16, 26.64, "both", "Refinaria e terminal", 1945, "Maior terminal de exportação saudita, na costa do Golfo; a Aramco também tem ali uma de suas refinarias mais antigas."],
+  ["Complexo de Abqaiq", 49.68, 25.93, "oil", "Processamento", 1949, "Ali o petróleo cru perde o gás e o enxofre dissolvidos, para poder ser transportado e vendido. Por Abqaiq passa a maior parte do óleo saudita, e o ataque de 2019 tirou ≈ 5,7 Mb/d do mercado por cerca de duas semanas."],
+  ["Yanbu", 38.06, 24.09, "both", "Refinaria e terminal", 1981, "Porto saudita no Mar Vermelho onde termina a Petroline; permite exportar sem passar por Ormuz."],
+  ["Jubail", 49.66, 27.0, "both", "Polo petroquímico", 1983, "Cidade industrial planejada nos anos 1970 para transformar petróleo e gás em petroquímicos e aço, em vez de exportá-los crus."],
+  ["Al Faw / Basra", 48.8, 29.8, "oil", "Terminal", 1951, "Terminais no mar, perto de Al Faw, por onde sai quase todo o petróleo exportado pelo Iraque."],
+  ["Mina al-Ahmadi", 48.16, 29.07, "both", "Refinaria e terminal", 1949, "Principal porto e refinaria do Kuwait, por onde sai a maior parte do petróleo do país."],
+  ["Refinaria de Sitra", 50.62, 26.12, "both", "Refinaria", 1936, "Primeira grande refinaria da costa árabe do Golfo, abastecida também por óleo saudita trazido por duto submarino."],
+  ["Ruwais", 52.73, 24.12, "both", "Refinaria", 1981, "Principal polo de refino e petroquímica de Abu Dhabi."],
+  ["Fujairah", 56.36, 25.18, "oil", "Terminal e armazenagem", 2012, "Um dos maiores centros de abastecimento de navios do mundo, no Golfo de Omã, fora de Ormuz; é o ponto final do oleoduto de Habshan. Foi atingido várias vezes na guerra de 2026."],
+  ["Ras Laffan", 51.55, 25.92, "gas", "Complexo de GNL", 1996, "Maior polo de liquefação de gás do mundo, onde o gás do North Field vira GNL. Atacado pelo Irã em março de 2026: a produção parou por meses, e ≈ 17% da capacidade deve levar de 3 a 5 anos para ser reparada."],
+  ["Mina al-Fahal", 58.53, 23.63, "oil", "Terminal", 1967, "Terminal de exportação de Omã, perto de Mascate, no Golfo de Omã, fora de Ormuz."],
+  // Terminais do Golfo, Irã, Omã e Iraque
+  ["Assaluyeh", 52.61, 27.47, "gas", "Processamento", 2002, "Maior complexo em terra de processamento de gás do Irã, onde o gás offshore de South Pars entra na rede tronco IGAT e no projeto para o Paquistão.", {"pipes":["Rede IGAT (South Pars – Teerã / Noroeste)","Irã – Paquistão (Gasoduto da Paz)"]}],
+  ["Jask", 57.77, 25.65, "oil", "Terminal", 2021, "Terminal iraniano na costa de Makran (Golfo de Omã), ponto final do oleoduto Goreh–Jask para contornar o Estreito de Ormuz.", {"pipes":["Goreh – Jask"]}],
+  ["Sohar", 56.74, 24.36, "both", "Polo industrial e porto", 2000, "Polo portuário e industrial no norte de Omã, abastecido pela rede omani de gás e pelo gasoduto Dolphin.", {"pipes":["Omã: Rede de Gás (Khazzan – Qalhat e Sohar)","Dolphin (Catar–Emirados–Omã)"]}],
+  ["Haditha (K3)", 42.37, 34.08, "oil", "Estação de bombeamento", 1934, "Nó histórico de bombeamento no oeste do Iraque onde se bifurcam os antigos ramais da IPC (Haifa, Trípoli e Baniyas) e o Oleoduto Estratégico Norte–Sul.", {"pipes":["Kirkuk – Haifa (IPC)","Kirkuk – Trípoli (IPC)","Kirkuk – Baniyas","Oleoduto Estratégico (Iraque Norte–Sul)"]}],
+  // Terminais do Mediterrâneo e Mar Vermelho
+  ["Haifa", 35.02, 32.81, "oil", "Refinaria e terminal", 1934, "Terminal mediterrâneo e refinaria do ramal sul da IPC vindo de Kirkuk (1934–1948).", {"pipes":["Kirkuk – Haifa (IPC)"]}],
+  ["Trípoli (Líbano)", 35.85, 34.45, "both", "Terminal", 1934, "Terminal mediterrâneo do ramal norte da IPC vindo de Kirkuk (1934–1981) e ponta libanesa do Gasoduto Árabe.", {"pipes":["Kirkuk – Trípoli (IPC)","Gasoduto Árabe (Egito–Jordânia–Síria–Líbano)"]}],
+  ["Zahrani (Sídon)", 35.34, 33.49, "oil", "Terminal", 1950, "Terminal mediterrâneo no sul do Líbano que recebeu o petróleo saudita pelo Tapline de 1950 até os anos 1980.", {"pipes":["Tapline (Trans-Arabian)"]}],
+  ["Baniyas", 35.95, 35.19, "oil", "Terminal", 1952, "Terminal sírio no Mediterrâneo que recebia o oleoduto Kirkuk–Baniyas (1952–2003).", {"pipes":["Kirkuk – Baniyas"]}],
+  ["Eilat", 34.95, 29.51, "oil", "Terminal", 1968, "Terminal israelense no Golfo de Aqaba (Mar Vermelho), extremidade sul do oleoduto Eilat–Ashkelon.", {"pipes":["Eilat – Ashkelon (Trans-Israel)"]}],
+  ["Ashkelon", 34.53, 31.63, "oil", "Terminal", 1968, "Terminal israelense no Mediterrâneo, extremidade norte do oleoduto Eilat–Ashkelon.", {"pipes":["Eilat – Ashkelon (Trans-Israel)"]}],
+  ["Ceyhan", 35.93, 36.88, "oil", "Terminal", 1977, "Grande terminal turco no Mediterrâneo que recebe o petróleo do norte do Iraque e do Curdistão pelo oleoduto Kirkuk–Ceyhan.", {"pipes":["Kirkuk – Ceyhan"]}],
+  ["Ain Sokhna", 32.32, 29.61, "oil", "Terminal", 1977, "Terminal egípcio no Golfo de Suez onde superpetroleiros descarregam petróleo no oleoduto SUMED.", {"pipes":["SUMED (Suez–Mediterrâneo)"]}],
+  ["Sidi Kerir (Alexandria)", 29.68, 31.05, "oil", "Terminal", 1977, "Terminal egípcio no Mediterrâneo, perto de Alexandria, onde o petróleo transportado pelo SUMED volta a embarcar para a Europa.", {"pipes":["SUMED (Suez–Mediterrâneo)"]}],
+  // Entroncamentos e extremos de gasodutos
+  ["Astara", 48.86, 38.44, "gas", "Fronteira / compressão", 1970, "Ponto de fronteira entre Irã e Azerbaijão no Cáspio onde o gasoduto IGAT-1 entregava gás iraniano à URSS.", {"pipes":["IGAT-1 (Irã–Azerbaijão / URSS)"]}],
+  ["Tabriz", 46.29, 38.08, "gas", "Entroncamento", 2001, "Nó do noroeste do Irã que conecta a rede IGAT ao gasoduto de exportação para a Turquia.", {"pipes":["Tabriz – Ancara (Irã–Turquia)","Rede IGAT (South Pars – Teerã / Noroeste)"]}],
+  ["Ancara", 32.86, 39.93, "gas", "Entroncamento", 2001, "Ponto de ligação do gasoduto Tabriz–Ancara à rede nacional turca da Botaş.", {"pipes":["Tabriz – Ancara (Irã–Turquia)"]}],
+  ["El Arish", 33.80, 31.13, "gas", "Estação / origem", 2003, "Estação no norte do Sinai que marca o início do Gasoduto Árabe rumo à Jordânia, Síria e Líbano.", {"pipes":["Gasoduto Árabe (Egito–Jordânia–Síria–Líbano)"]}],
+  ["Aleppo", 37.16, 36.20, "gas", "Entroncamento", 2003, "Extremidade norte do Gasoduto Árabe na Síria.", {"pipes":["Gasoduto Árabe (Egito–Jordânia–Síria–Líbano)"]}],
+  ["Nawabshah", 68.39, 26.25, "gas", "Destino planejado", 2026, "Ponto previsto no Paquistão para a chegada do gasoduto Irã–Paquistão (Gasoduto da Paz), ainda paralisado do lado paquistanês.", {"pipes":["Irã – Paquistão (Gasoduto da Paz)"]}],
+  // Destinos principais das rotas marítimas
+  ["Roterdã", 4.0, 51.95, "oil", "Terminal de importação", 1950, "Maior porto petrolífero da Europa e principal destino das rotas do Golfo via Canal de Suez e Cabo da Boa Esperança.", {"sea":["Golfo → Europa por Suez (petróleo)","Golfo → Europa pelo Cabo da Boa Esperança (petróleo)"]}],
+  ["Qingdao", 120.4, 36.0, "oil", "Terminal de importação", 1970, "Grande porta de entrada de petróleo do Golfo na costa leste da China, destino da rota por Ormuz e Malaca.", {"sea":["Golfo → Ásia por Ormuz (petróleo)"]}],
+  ["Jamnagar / Vadinar", 69.7, 22.45, "oil", "Refino e terminal", 1975, "Maior complexo de refino do mundo, na costa oeste da Índia, principal destino da rota curta pelo Mar Arábico.", {"sea":["Golfo → Índia (petróleo)"]}],
+  ["Baía de Tóquio", 139.8, 35.4, "gas", "Terminal de GNL", 1997, "Conjunto de terminais de regaseificação no Japão, destino histórico da rota de GNL do Catar pelo Estreito de Malaca.", {"sea":["Catar → Ásia (GNL)"]}],
+  ["Milford Haven", -5.05, 51.7, "gas", "Terminal de GNL", 2009, "Principal terminal britânico de recepção de GNL do Catar (South Hook / Dragon), destino da rota via Suez.", {"sea":["Catar → Europa por Suez (GNL)"]}],
 ];
 
 export const GNL = [
   ["GNL de Das Island", 52.87, 25.15, 1977, "Exportação", "Primeira liquefação do Golfo, voltada ao Japão."],
-  ["GNL de Ras Laffan", 51.6, 25.95, 1996, "Exportação", "Catar: capacidade de 77 Mt/ano, em expansão para mais de 120 Mt/ano."],
+  ["GNL de Ras Laffan", 51.6, 25.95, 1996, "Exportação", "Catar: capacidade de 77 Mt/ano, em expansão para ≈ 142 Mt/ano até o fim da década. Parado em março de 2026 após ataques iranianos, voltou aos poucos a partir de junho."],
   ["GNL de Qalhat (Sur)", 59.42, 22.67, 2000, "Exportação", "Liquefação de Omã, fora de Ormuz."],
 ];
 
@@ -571,7 +609,7 @@ export const ROTAS = [
     n: "Golfo → Europa por Suez (petróleo)",
     t: "oil",
     y: 1950,
-    d: "Passa por Ormuz, Bab el-Mandeb, Canal de Suez, Mediterrâneo e Gibraltar até Roterdã (fechada em 1956–57 e 1967–75; sob ataques desde 2023).",
+    d: "Passa por Ormuz, Bab el-Mandeb, Canal de Suez, Mediterrâneo e Gibraltar até Roterdã (fechada em 1956–57 e 1967–75; sob ataques houthis desde o fim de 2023).",
     L: [
       [50.16, 26.64], [51.4, 26.55], [53.2, 26.05], [55.2, 26.05], [56.45, 26.55],
       [57.2, 25.6], [59.9, 22.8], [59.6, 20.0], [56.8, 16.5], [52.5, 13.8],
@@ -633,13 +671,13 @@ export const ROTAS = [
 // Empresas: chave, nome, regex do operador, resumo, tipo, papel, período, texto
 export const EMPRESAS = [
   ["aramco", "Saudi Aramco (ex-CASOC)", "Aramco|CASOC", "Nasce como filial da SOCAL e vira a maior petroleira estatal do mundo.", "estatal saudita", "produção, refino e exportação", "1933–hoje", "Criada como CASOC (SOCAL, 1933), ganha a Texaco como sócia em 1936 e o nome Aramco em 1944; Exxon e Mobil entram em 1948. O Estado saudita compra o controle entre 1973 e 1980 e abre capital em 2019."],
-  ["aioc", "Anglo-Persian / Anglo-Iranian (BP)", "APOC|AIOC|\\bBP\\b|ADMA", "A empresa do governo britânico que abriu o petróleo da região.", "companhia britânica", "exploração e refino", "1909–hoje", "Fundada após a descoberta de Masjed Soleyman; o governo britânico torna-se sócio majoritário em 1914. Nacionalizada no Irã em 1951, vira British Petroleum em 1954."],
+  ["aioc", "Anglo-Persian / Anglo-Iranian (BP)", "APOC|AIOC|\\bBP\\b|ADMA", "Companhia britânica que abriu o petróleo da região; o governo de Londres foi seu sócio majoritário a partir de 1914.", "companhia britânica", "exploração e refino", "1909–hoje", "Fundada após a descoberta de Masjed Soleyman; o governo britânico torna-se sócio majoritário em 1914. Nacionalizada no Irã em 1951, vira British Petroleum em 1954."],
   ["ipc", "Iraq Petroleum Company (IPC)", "IPC|Iraq Petroleum|Basrah Petroleum|ADPC", "O cartel das concessões: BP, Shell, CFP, Exxon, Mobil e Gulbenkian.", "consórcio", "Iraque, Catar, Emirados e Omã", "1928–1970s", "Herdeira da Turkish Petroleum Company. Pelo Acordo da Linha Vermelha (1928), os sócios só podiam explorar juntos dentro do antigo território otomano."],
   ["nioc", "NIOC (Irã)", "NIOC|Pars", "Estatal iraniana criada na nacionalização.", "estatal iraniana", "todo o petróleo e gás do Irã", "1951–hoje", "Criada em 1951 com a nacionalização; após o golpe de 1953 divide o setor com o consórcio de 1954 e retoma o controle total em 1973 e 1979."],
   ["koc", "KOC / KPC (Kuwait)", "KOC|KPC", "De sociedade BP–Gulf a estatal integrada.", "estatal kuwaitiana", "produção e exportação", "1934–hoje", "A KOC nasce em 1934 como sociedade entre a Anglo-Persian e a Gulf; é nacionalizada em 1975 e integrada à KPC em 1980."],
   ["inoc", "INOC / SOMO (Iraque)", "INOC|Basra Oil|North Oil", "Estatal iraquiana e suas operadoras regionais.", "estatal iraquiana", "produção", "1964–hoje", "A INOC é criada em 1964 e assume a IPC em 1972. Depois de 2009, companhias estrangeiras voltam por contratos de serviço."],
   ["adnoc", "ADNOC (Abu Dhabi)", "ADNOC", "Estatal de Abu Dhabi com sócias estrangeiras minoritárias.", "estatal emiradense", "produção e refino", "1971–hoje", "Criada em 1971, mantém a participação de companhias internacionais nas concessões, diferente da nacionalização total dos vizinhos."],
-  ["qe", "QatarEnergy", "QatarEnergy|QGPC", "Maior exportadora de GNL do mundo ao lado dos EUA e Austrália.", "estatal catari", "gás e GNL", "1974–hoje", "Nasce como QGPC em 1974 e passa a se chamar Qatar Petroleum (2001) e QatarEnergy (2021)."],
+  ["qe", "QatarEnergy", "QatarEnergy|QGPC", "Estatal de gás do Catar; o país disputa com EUA e Austrália o posto de maior exportador de GNL.", "estatal catari", "gás e GNL", "1974–hoje", "Nasce como QGPC em 1974 e passa a se chamar Qatar Petroleum (2001) e QatarEnergy (2021)."],
   ["pdo", "PDO (Omã)", "PDO", "Sociedade entre o Estado omani e a Shell.", "mista", "produção", "1937–hoje", "Herdeira de concessão da IPC, tem o Estado com 60% e a Shell com 34%."],
   ["aoc", "Arabian Oil Company (Japão)", "Arabian Oil Co", "Empresa japonesa que explorou o mar da Zona Neutra Saudita–Kuwaitiana.", "companhia japonesa", "exploração offshore (Khafji)", "1957–2000", "Obteve concessões offshore da Arábia Saudita (1957) e do Kuwait (1958), descobriu Khafji em 1960 e saiu quando a concessão expirou, em 2000."],
   ["iop", "Consórcio iraniano (1954)", "Consórcio iraniano", "Grupo de companhias estrangeiras que operou o petróleo do Irã após Mossadegh.", "consórcio", "produção e refino no Irã", "1954–1973", "Criado em 1954: BP 40%, Shell 14%, CFP 6% e cinco americanas (Exxon, Mobil, Socal, Texaco e Gulf) com 40% juntas. Em 1973 um novo acordo dá à NIOC a operação e o consórcio vira apenas comprador de petróleo."],
@@ -677,7 +715,7 @@ export const GLOSSARIO = [
   ["linha", "Linha Vermelha", "Linha Vermelha", "Acordo de 1928 pelo qual os sócios da IPC só podiam explorar em conjunto dentro do antigo Império Otomano."],
   ["sete", "Sete Irmãs", "Sete Irmãs", "As sete companhias que dominaram o mercado até os anos 1970: Exxon, Mobil, SOCAL, Texaco, Gulf, Shell e BP."],
   ["golfo", "Golfo Pérsico", "Golfo Pérsico", "Nome tradicional em português. Os países árabes usam \"Golfo Arábico\", e a denominação é ela mesma um tema de disputa."],
-  ["ormuz", "Estreito de Ormuz", "Ormuz|Hormuz", "Passagem entre o Golfo Pérsico e o Golfo de Omã, com cerca de 39 km no ponto mais estreito. Por ela passa cerca de um quinto do petróleo consumido no mundo e boa parte do GNL do Catar."],
+  ["ormuz", "Estreito de Ormuz", "Ormuz|Hormuz", "Passagem entre o Golfo Pérsico e o Golfo de Omã, com cerca de 39 km no ponto mais estreito. Antes da guerra de 2026, passava por ela cerca de um quinto do petróleo consumido no mundo e quase todo o GNL do Catar. Desde 28 de fevereiro de 2026, o Irã mantém o estreito fechado ou com passagem restrita."],
   ["babel", "Bab el-Mandeb", "Bab el-Mandeb", "Estreito de cerca de 30 km entre o Iêmen e o Chifre da África, que liga o Mar Vermelho ao Golfo de Áden e leva ao Canal de Suez."],
   ["suez", "Canal de Suez", "Canal de Suez|Suez", "Canal egípcio aberto em 1869 entre o Mediterrâneo e o Mar Vermelho. Nasser o nacionalizou em 1956."],
   ["gnl", "GNL", "GNL", "Gás natural liquefeito: resfriado a cerca de −162 °C, ocupa cerca de 1/600 do volume e pode ir de navio onde não há gasoduto."],
@@ -700,7 +738,14 @@ export const GLOSSARIO = [
   ["ociosa", "Capacidade ociosa", "capacidade ociosa", "Produção que um país pode ligar em poucos meses. A Arábia Saudita guarda a maior parte da reserva mundial, o que a torna produtora de última instância."],
   ["brent", "Brent e Dubai", "Brent|Dubai/Omã", "Referências de preço do petróleo: o Brent, do Mar do Norte, para o Atlântico, e o Dubai/Omã, que guia as vendas do Golfo para a Ásia."],
   ["fundosob", "Fundo soberano", "fundos? soberanos?", "Fundo estatal que investe a renda do petróleo no exterior. O do Kuwait, criado em 1953, é considerado o primeiro."],
-  ["bpd", "Barril por dia", "bpd|mb/d|kbpd", "Unidade de produção: 1 barril = cerca de 159 litros. \"mb/d\" é milhão de barris por dia."],
+  ["bpd", "Barril por dia", "bpd|mb/d|kbpd", "Unidade de produção: 1 barril = cerca de 159 litros. \"Mb/d\" é milhão de barris por dia; \"kbpd\", mil barris por dia."],
+  ["calado", "Calado", "calado", "Profundidade que a parte submersa de um navio ocupa na água. Quanto mais carregado, maior o calado; um superpetroleiro cheio passa dos 20 metros."],
+  ["vlcc", "Superpetroleiro (VLCC)", "superpetroleiros?|VLCC|ULCC", "Navio-tanque gigante, com capacidade para cerca de 2 milhões de barris (VLCC) ou mais (ULCC). Surgiram nos anos 1960 e 1970, quando Suez fechou e as viagens pelo sul da África ficaram longas."],
+  ["gasassoc", "Gás associado", "gás associado", "Gás que sai do poço junto com o petróleo. Por muito tempo foi queimado em tochas por falta de dutos e de clientes."],
+  ["preco", "Preço publicado", "preço publicado", "Preço de referência anunciado pelas companhias, sobre o qual elas calculavam os impostos e royalties devidos aos governos até os anos 1970."],
+  ["servico", "Contrato de serviço", "contratos? de serviço", "Contrato em que a companhia estrangeira investe e opera o campo, mas recebe uma taxa por barril, sem se tornar dona do petróleo."],
+  ["rentista", "Estado rentista", "Estado rentista", "Estado que vive sobretudo da renda de um recurso natural, e não de impostos sobre a população. Isso reduz a pressão por representação política."],
+  ["estab", "Estabilização", "estabilização", "Processo que retira do petróleo cru o gás e o enxofre (gás sulfídrico) dissolvidos, para que possa ser armazenado e transportado com segurança."],
 ];
 
 // ---------- camadas históricas e de povos (polígonos de base; scripts/oriente-medio-build/areas.mjs recorta na linha de costa e suaviza) ----------
@@ -830,6 +875,8 @@ export const EVENTOS = {
   2017: "Bloqueio ao Catar",
   2019: "Ataque a Abqaiq e Khurais",
   2023: "Guerra em Gaza e ataques houthis no Mar Vermelho",
+  2025: "Israel e EUA bombardeiam instalações nucleares do Irã",
+  2026: "Guerra entre EUA, Israel e Irã; Khamenei é morto e Ormuz fecha",
 };
 
 // Blocos da linha do tempo: [de, até, título, [itens "ícone.tema.escopo|texto|@ano;lon,lat,zoom"]]
@@ -843,7 +890,7 @@ export const ERAS = [
   [1914, 1932, "Sykes–Picot e o novo mapa", [
     "w.P.W|1914–1918: o Império Otomano entra na **Primeira Guerra** ao lado da Alemanha e é derrotado.|@1915;40,34,4.2",
     "p.P.B|1916: **Sykes–Picot** divide em segredo as províncias árabes entre França e Reino Unido.|@1916;40,34,4.6",
-    "p.P.B|1917–1923: **Balfour, San Remo e Lausanne** criam fronteiras que separam povos e juntam rivais.|@1923;41,35,4.6",
+    "p.P.B|1917–1923: **Balfour, San Remo e Lausanne**: os vencedores da guerra traçam fronteiras que dividem os curdos e põem grupos rivais no mesmo país.|@1923;41,35,4.6",
     "p.O.B|1928: **Linha Vermelha**: as companhias ocidentais partilham o petróleo do antigo território otomano.|@1928;44,33,4.2",
   ]],
   [1933, 1949, "A era das concessões", [
@@ -865,6 +912,7 @@ export const ERAS = [
     "w.PO.B|1990–1991: invasão e libertação do **Kuwait**.|@1991;47.8,29.3,6",
     "w.P.B|2003: a invasão do **Iraque** reacende a disputa entre xiitas, sunitas e curdos.|@2003;44,33,5",
     "m.OM.B|2016: **OPEP+** une o cartel à Rússia.|@2016;48,26,4",
-    "w.P.B|2019–2026: ataques a **Abqaiq**, ao Mar Vermelho e tensão em **Ormuz**.|@2023;48,22,3.8",
+    "w.P.B|2019–2025: ataque a **Abqaiq**, ataques houthis no Mar Vermelho e bombardeio das instalações nucleares do **Irã**.|@2023;48,22,3.8",
+    "w.PO.B|2026: guerra entre EUA, Israel e Irã. **Ormuz** fica fechado ou restrito por meses, e o petróleo do Golfo depende dos dutos que contornam o estreito.|@2026;53,26,3.6",
   ]],
 ];

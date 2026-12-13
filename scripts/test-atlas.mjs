@@ -20,6 +20,7 @@ const jsFiles = [
   "atlas-shared/interface2.js",
   "atlas-shared/chart_style.js",
   "atlas-shared/ml_fonts.js",
+  "atlas-shared/topo_map.js",
   "atlas-shared/mobile-core.js",
   "atlas-brasil/data.js",
   "atlas-brasil/capitulos.js",

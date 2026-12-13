@@ -109,7 +109,7 @@ mid=mid.replace('const WHL=["Estados Unidos","Arábia Saudita","Rússia","Brasil
 `// país em destaque no gráfico mundial: o do foco (ou o conjunto do Golfo, na visão regional)
 const HIL=FOCO?FOCO_NOME:"Golfo Pérsico";
 const HCOL=colOf0(HIL);
-const WHL=[...new Set(["Estados Unidos","Arábia Saudita","Rússia",HIL])].map(c=>[c,colOf0(c)]);`);
+const WHL=[...new Set(["Estados Unidos","Arábia Saudita","Rússia",HIL,"Brasil"])].map(c=>[c,colOf0(c)]);`);
 mid=mid.split('<b>Brasil</b>').join('<b>"+HIL+"</b>').split('>Brasil</span>').join('>"+HIL+"</span>').split('<b>Brasil: ').join('<b>${HIL}: ').split('4 maiores + Brasil').join('4 maiores + "+HIL+"').split('mundiais e Brasil').join('mundiais e destaque').split('"Brasil"').join('HIL');
 mid=mid.split('CountryColors.get(HIL)').join('HCOL').split('col:colOf(HIL)').join('col:HCOL').split('const colOf=c=>CountryColors.get(c);').join('const colOf=colOf0;');
 // com foco em país fora do top, o destaque entra com o valor real (Omã e Bahrein vêm do BPROD); na visão regional a coluna "O. Médio" já mostra o conjunto
@@ -198,7 +198,7 @@ h=rep(h,' D.rows.forEach((r,idx)=>{\n  const isF=r.name===HIL;\n  const x0=',
 // legenda do mapa: país em destaque e demais do Golfo
 h=rep(h,'<i class="mk-sq" style="background:var(--br);border-color:var(--brEdge)"></i>${FOCO_NOME}</span>',
   '<i class="mk-sq" style="background:light-dark(#00854270,#00a85280);border-color:var(--brEdge)"></i>${FOCO?FOCO_NOME:"Arábia Saudita"}</span><span class="mk-i"><i class="mk-sq" style="background:light-dark(#6fd99a40,#34d39924);border-color:var(--brEdge)"></i>Demais do Golfo</span>');
-h=rep(h,/ml\.js\?v=[a-z0-9]+/,'ml.js?v=om4');
+h=rep(h,/ml\.js\?v=[a-z0-9]+/,'ml.js?v=om8');
 // o Brasil passou a amarelo; aqui o território segue verde
 for(const [a,b] of [['--br:#fdc82f42','--br:#00854224'],['--br:#fdc82f3d','--br:#00854238'],['--brEdge:#b88600','--brEdge:#008542'],['--brEdge:#fbbf24','--brEdge:#34d399']])h=rep(h,a,b,true);
 // fronteiras históricas como no atlas da Rússia: protagonistas (Arábia Saudita e Irã) e anos de mudança do mapa na linha do tempo
@@ -211,6 +211,8 @@ h=rep(h,'items.push(`<span class="mk-i"><i class="mk-sq" style="background:light
 h=rep(h,'it(true,sw(C("--brEdge"),null,1.6),"<b>"+FOCO_NOME+"</b>"+(m==="hist"?"":""))+',
  '(m==="hist"?it(true,sw("#15803d",null,2.4),"<b>Estado saudita</b>: Diriyah, Négede, Hejaz e Négede, Arábia Saudita")+it(true,sw("#b8322a",null,2.4),"<b>Pérsia / Irã</b>: safávidas, afsháridas, zand, Qajar, Pahlavi, República Islâmica"):it(true,sw(C("--brEdge"),null,1.6),"<b>"+FOCO_NOME+"</b>"))+');
 h=rep(h,'"<b>Outros países</b>"+(m==="hist"?" (base histórica)":"")','(m==="hist"?"<b>Outros Estados</b> da época":"<b>Outros países</b>")');
+// aviso do ano sem os asteriscos crus do texto
+h=rep(h,"const el=$(\"#evTxt\");const t0=evAt(YEAR),t=t0.length?t0:null,",()=>"const el=$(\"#evTxt\");const t0=evAt(YEAR).map(s=>String(s).replace(/^\\*\\*\\d{4}\\*\\*:\\s*/,\"\").replace(/\\*\\*/g,\"\")),t=t0.length?t0:null,");
 fs.writeFileSync(O+'index.html',keys(h));
 
 // ---------------- ml.js ----------------
@@ -220,7 +222,7 @@ m=rep(m,/const HOME=\[\[-75,-35\][^\n]*/,
   'const FCTR=FOCO?PAISES.find(p=>p.k===FOCO).v:[49,27,4];\n'+
   'const BRFIT=(()=>{const s={"":13,sa:12,ir:11,iq:6,kw:1.8,ae:3.6,qa:1.6,om:7.5,bh:.7}[FOCO];const c=FOCO?FCTR:[49.5,27.5];return [[c[0]-s,c[1]-s*.65],[c[0]+s,c[1]+s*.65]];})();\n'+
   'const isFoco=id=>FOCO_ISO.includes(String(id).padStart(3,"0"));');
-m=rep(m,/const RIVERS=\{[\s\S]*?\n\};/,'const RIVERS={\n  Tigre:{n:"Rio Tigre",c:[[39.7,38.4],[41.2,37.8],[42.5,37.1],[43.1,36.3],[43.7,34.6],[44.4,33.3],[46.2,32.5],[47.4,31.0]]},\n  Eufrates:{n:"Rio Eufrates",c:[[38.5,38.7],[38.0,37.0],[39.0,35.9],[41.0,34.5],[43.3,33.4],[44.4,32.5],[46.3,31.0],[47.4,31.0],[48.5,29.9]]},\n};');
+m=rep(m,/const RIVERS=\{[\s\S]*?\n\};/,'const RIVERS={\n  Shatt:{n:"Shatt al-Arab",c:[[47.44,31.0],[47.55,30.85],[47.72,30.6],[47.82,30.52],[47.98,30.47],[48.17,30.44],[48.22,30.37],[48.25,30.32],[48.35,30.24],[48.45,30.14],[48.47,30.03],[48.53,29.95],[48.65,29.93]]},\n  Tigre:{n:"Rio Tigre",c:[[39.7,38.4],[41.2,37.8],[42.5,37.1],[43.1,36.3],[43.7,34.6],[44.4,33.3],[46.2,32.5],[47.4,31.0]]},\n  Eufrates:{n:"Rio Eufrates",c:[[38.5,38.7],[38.0,37.0],[39.0,35.9],[41.0,34.5],[43.3,33.4],[44.4,32.5],[46.3,31.0],[47.4,31.0],[48.5,29.9]]},\n};');
 m=rep(m,'gs.filter(x=>String(x.id)==="076"||Number(x.id)===76)','gs.filter(x=>isFoco(x.id))');
 m=rep(m,'geometries:wtopo.objects.countries.geometries.filter(x=>String(x.id)==="076"||Number(x.id)===76)','geometries:wtopo.objects.countries.geometries.filter(x=>isFoco(x.id))');
 m=rep(m,'.filter(d=>d[0]!=="Brasil").map(','.filter(d=>d[0]!==FOCO_NOME).map(');
@@ -254,13 +256,20 @@ m=rep(m,'empl:feat(lines(rings(shape)),{})','empl:EMPTY');
 m=rep(m,/LABS=mkLabs\(curP,dh,Yp\);const bn="Brasil";const dec=decor\(fc\(LABS[^;]*\),LC\);/,'LABS=mkLabs(curP,dh,Yp);const dec=decor(fc(LABS),LC);');
 m=rep(m,'vis(["h-emp","h-empl","h-mask"],hist);','vis(["h-emp","h-empl"],hist);vis(["h-mask"],false);if(map.getLayer("h-emp"))map.setPaintProperty("h-emp","fill-opacity",.35);');
 m=rep(m,'[1858,1880,1900,1914,1920,1930,1938,1945,1960]','[1500,1530,1600,1650,1700,1715,1783,1800,1815,1880,1900,1914,1920,1930,1938,1945,1960]');
-m=rep(m,'const main=hist?"h-lab":"c-lab",','const ant=!!(typeof TRL!=="undefined"&&TRL&&(TRL.T.s[TRL.i]||{}).ant);if(map.getLayer("ovl-t"))map.setLayoutProperty("ovl-t","text-allow-overlap",ant);\n  const main=hist?"h-lab":"c-lab",');
-m=rep(m,'vis([main],cl);vis([hov],hv);','vis([main],cl&&!ant);vis([hov],hv&&!ant);');
+m=rep(m,'const tpFull=baseMode==="topo",main=hist?"h-lab":"c-lab",','const ant=!!(typeof TRL!=="undefined"&&TRL&&(TRL.T.s[TRL.i]||{}).ant),tpFull=baseMode==="topo";if(map.getLayer("ovl-t"))map.setLayoutProperty("ovl-t","text-allow-overlap",ant);\n  const main=hist?"h-lab":"c-lab",');
+m=rep(m,'vis([main],cl&&!tpFull);vis([hov],hv&&!tpFull);','vis([main],cl&&!ant&&!tpFull);vis([hov],hv&&!ant&&!tpFull);');
 m=rep(m,'vis(["cit-c","cit-t"],($("#lCity")||{}).value!=="off");','vis(["cit-c","cit-t"],!ant&&($("#lCity")||{}).value!=="off");');
 // polígonos históricos da região (fronteiras.json, gerado por fronteiras.mjs); os mapas-base só valem fora dela
 m=rep(m,'async function histData(P){',
   'let FR=null,frLoad=null;\n'+
-  'const loadFR=()=>frLoad||(frLoad=fetchJson("fronteiras.json").then(j=>{FR=j;}).catch(e=>{frLoad=null;throw e;}));\n'+
+  'const loadFR=()=>frLoad||(frLoad=fetchJson("fronteiras.json").then(j=>{\n'+
+  // o arquivo guarda só o que muda de um ano para o outro (st[i].d / st[i].r): reconstrói cada estado
+  '  if(j.st&&j.st.length>1&&j.st[1].d!==undefined){\n'+
+  '    const m=new Map();j.st[0].g.forEach((g,k)=>m.set(g,j.st[0].o[k]));\n'+
+  '    for(let i=1;i<j.st.length;i++){const s=j.st[i];if(s.r)for(const g of s.r)m.delete(g);for(const [g,o] of s.d||[])m.set(g,o);s.g=[...m.keys()];s.o=[...m.values()];}\n'+
+  '  }\n'+
+  '  FR=j;\n'+
+  '}).catch(e=>{frLoad=null;throw e;}));\n'+
   'const estado=y=>{let e=FR.st[0];for(const s of FR.st){if(s.y>y)break;e=s;}return e;};\n'+
   'const corte=y=>estado(y).y;\n'+
   'const protag=o=>o>=0&&FR.prot.includes(FR.pol[o].k);\n'+

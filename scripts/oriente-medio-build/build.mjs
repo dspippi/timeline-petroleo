@@ -57,8 +57,60 @@ prod[""] = { o: soma("o"), g: soma("g") };
 // ---------- entidades no formato do motor ----------
 const nomePais = Object.fromEntries(S.PAISES.map((p) => [p.k, p.n]));
 const FIELDS = S.CAMPOS.map(([n, t, k, lon, lat, dy, y, d, ops]) => ({ n, t, b: nomePais[k], k, c: [lon, lat], y, dy, d: `${d} · ${nomePais[k]}`, note: [`**${n}** (${nomePais[k]}): ${d}. Descoberta em ${dy}; produção a partir de ${y}.`], ops }));
-const PIPES = S.DUTOS;
-const HUBS = S.HUBS.map(([n, lon, lat, t, k, y, d]) => ({ n, c: [lon, lat], t, k, y, p: [], d }));
+const dutosGeoPath = path.join(path.dirname(fileURLToPath(import.meta.url)), "dutos_geo.json");
+const dutosGeo = fs.existsSync(dutosGeoPath) ? JSON.parse(fs.readFileSync(dutosGeoPath, "utf8")) : {};
+// deslocamento lateral (px) para dutos que compartilham o mesmo corredor
+const PIPE_OFF = {
+  "Kirkuk – Haifa (IPC)": -2,
+  "Kirkuk – Trípoli (IPC)": 0,
+  "Kirkuk – Baniyas": 2,
+  "Petroline (Leste–Oeste)": -1.8,
+  "Master Gas System (Shedgum – Yanbu)": 1.8,
+  "IPSA (Iraque–Arábia Saudita)": -3.4,
+};
+const PIPES = S.DUTOS.map((d) => ({
+  ...d,
+  L: dutosGeo[d.n] || d.L,
+  ...(PIPE_OFF[d.n] ? { off: PIPE_OFF[d.n] } : {}),
+}));
+
+// Catmull-Rom centrípeta para suavizar rotas marítimas sem perder precisão nos estreitos
+function suavizarRota(pts, sub = 3) {
+  if (!pts || pts.length < 3) return pts;
+  const r2 = (v) => Math.round(v * 100) / 100;
+  const out = [[r2(pts[0][0]), r2(pts[0][1])]];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[Math.max(0, i - 1)];
+    const p1 = pts[i];
+    const p2 = pts[i + 1];
+    const p3 = pts[Math.min(pts.length - 1, i + 2)];
+    const segLen = Math.hypot(p2[0] - p1[0], p2[1] - p1[1]);
+    // em estreitos curtos (< 1.5°), mantém 1 subdivisão para não desviar sobre a terra
+    const steps = segLen < 1.5 ? 1 : segLen < 4 ? 2 : sub;
+    for (let s = 1; s <= steps; s++) {
+      const t = s / steps, t2 = t * t, t3 = t2 * t;
+      const x = 0.5 * ((2 * p1[0]) + (-p0[0] + p2[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3);
+      const y = 0.5 * ((2 * p1[1]) + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3);
+      out.push([r2(x), r2(y)]);
+    }
+  }
+  return out;
+}
+// faixas paralelas (line-offset em px) para evitar sobreposição em Ormuz, Suez, Índico e Malaca
+const SEA_OFF = {
+  "Golfo → Índia (petróleo)": -6.2,
+  "Golfo → Ásia por Ormuz (petróleo)": -3.0,
+  "Catar → Ásia (GNL)": 3.0,
+  "Golfo → Europa por Suez (petróleo)": -2.6,
+  "Catar → Europa por Suez (GNL)": 2.6,
+  "Golfo → Europa pelo Cabo da Boa Esperança (petróleo)": 5.8,
+};
+const SEA = S.ROTAS.map((r) => ({
+  ...r,
+  L: suavizarRota(r.L, 3),
+  off: SEA_OFF[r.n] ?? 0,
+}));
+const HUBS = S.HUBS.map(([n, lon, lat, t, k, y, d, extra]) => ({ n, c: [lon, lat], t, k, y, p: [], d, ...(extra || {}) }));
 const LNG = S.GNL.map(([n, lon, lat, y, k, d]) => ({ n, c: [lon, lat], y, cap: "", k, op: [[y, null, k]], d }));
 const COMP = S.EMPRESAS.map(([k, n, rx, sc, tp, pz, s, t]) => ({ k, n, rx, sc, tp, pz, s, t: [t] }));
 const CITIES = S.CIDADES.map(([n, lon, lat]) => ({ n, c: [lon, lat], f: 1299, t: 1, h: [] }));
@@ -77,7 +129,7 @@ const TAGS = {
   1901: "O.B", 1908: "O.B", 1914: "PO.W", 1916: "P.W", 1917: "P.W", 1920: "PO.W", 1923: "P.W", 1928: "PO.W",
   1932: "PO.B", 1933: "O.B", 1938: "O.B", 1945: "PO.W", 1948: "PO.W", 1951: "PO.B", 1953: "PO.W", 1956: "PM.W",
   1960: "PM.W", 1971: "P.B", 1973: "PM.W", 1979: "PM.W", 1980: "PM.B", 1984: "PO.B", 1990: "PM.B", 1991: "PO.B",
-  2003: "PO.W", 2016: "OM.W", 2017: "P.B", 2019: "OM.B", 2023: "PM.W",
+  2003: "PO.W", 2016: "OM.W", 2017: "P.B", 2019: "OM.B", 2023: "PM.W", 2025: "PM.B", 2026: "POGM.W",
 };
 for (const y of Object.keys(S.EVENTOS)) if (!TAGS[y]) console.warn("aviso: evento sem etiqueta de tema/escopo:", y);
 const EVTAG = Object.fromEntries(Object.keys(S.EVENTOS).map((y) => [y, TAGS[y] || "P.B"]));
@@ -105,6 +157,10 @@ for (const f of FIELDS) for (const o of f.ops) {
 }
 for (const k of ["", ...S.PAISES.map((p) => p.k)]) {
   if (!S.LIDERES[k] || !S.REGL[k]) erros.push("faltam governantes/regimes: " + (k || "região"));
+}
+for (const h of HUBS) {
+  for (const pn of h.pipes || []) if (!PIPES.some((p) => p.n === pn)) erros.push(`hub ${h.n} referencia duto inexistente: ${pn}`);
+  for (const sn of h.sea || []) if (!SEA.some((r) => r.n === sn)) erros.push(`hub ${h.n} referencia rota inexistente: ${sn}`);
 }
 
 // ---------- países das relações (geometria) ----------
@@ -249,7 +305,7 @@ const js = [
   c("PROD", prod), "const OIL=PROD[FOCO].o,GAS=PROD[FOCO].g,OILT={},GAST={};",
   c("LIDERES", S.LIDERES), "const LEADERS=LIDERES[FOCO];",
   c("REG", S.REGIMES), c("REGLS", S.REGL), "const REGL=REGLS[FOCO];",
-  c("FIELDS", FIELDS), c("PIPES", PIPES), c("HUBS", HUBS), c("LNG", LNG), c("SEA", S.ROTAS),
+  c("FIELDS", FIELDS), c("PIPES", PIPES), c("HUBS", HUBS), c("LNG", LNG), c("SEA", SEA),
   c("COMP", COMP), "COMP.forEach(x=>x.re=new RegExp(x.rx,\"i\"));",
   c("COMPPRODS", COMPPRODS), c("COMPPRODS_G", COMPPRODS_G),
   "const COMPPROD=COMPPRODS[FOCO]||{},COMPPRODG=COMPPRODS_G[FOCO]||{};",

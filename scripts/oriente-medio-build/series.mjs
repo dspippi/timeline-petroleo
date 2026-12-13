@@ -59,26 +59,28 @@ export const FPROD = {
 
 // Vazão dos dutos de src.mjs: oil em Mt/ano (1 Mt ≈ 20,08 kbpd), gas em bcm/ano (1 bcm ≈ 2,74 Mm³/d).
 // Dutos fechados/destruídos vão a 0 a partir do ano de fechamento para não manter seta fantasma no mapa.
+// 2026: média anual estimada com a guerra EUA/Israel–Irã (Ormuz fechado ou restrito desde 28/2/2026). Fontes de imprensa
+// (Bloomberg/Kpler/Vortexa via Fortune, CNBC, Iran International, Rudaw, Al Jazeera); revisar quando o EI publicar 2026.
 export const FLOW = {
   "Masjed Soleyman – Abadan": { u: "Mt", m: "e", p: { 1912: 0.1, 1920: 1.5, 1935: 5.5, 1950: 14, 1952: 1.5, 1960: 10, 1975: 14, 1982: 3, 1995: 9, 2010: 11, 2025: 10 } },
   "Kirkuk – Haifa (IPC)": { u: "Mt", m: "e", p: { 1934: 1.1, 1940: 2.2, 1947: 2.8, 1948: 0 } },
   "Kirkuk – Trípoli (IPC)": { u: "Mt", m: "e", p: { 1934: 1.1, 1945: 2.5, 1955: 8.5, 1965: 16, 1975: 14, 1980: 9, 1981: 0 } },
   "Arábia Saudita – Bahrein (AB)": { u: "Mt", m: "e", p: { 1945: 2.5, 1955: 6.5, 1970: 9.5, 1985: 10, 2000: 11, 2018: 11.5, 2025: 12 } },
-  "Abqaiq – Ras Tanura / Ju'aymah": { u: "Mt", m: "e", p: { 1945: 3, 1955: 32, 1965: 75, 1973: 240, 1980: 320, 1985: 110, 1995: 220, 2005: 265, 2015: 285, 2020: 245, 2025: 245 } },
+  "Abqaiq – Ras Tanura / Ju'aymah": { u: "Mt", m: "e", p: { 1945: 3, 1955: 32, 1965: 75, 1973: 240, 1980: 320, 1985: 110, 1995: 220, 2005: 265, 2015: 285, 2020: 245, 2025: 245, 2026: 125 } },
   "Tapline (Trans-Arabian)": { u: "Mt", m: "e", p: { 1950: 8, 1958: 22, 1968: 24, 1975: 8, 1983: 2, 1990: 0 } },
   "Kirkuk – Baniyas": { u: "Mt", m: "e", p: { 1952: 8, 1960: 22, 1970: 34, 1979: 28, 1982: 0, 2000: 8, 2003: 0 } },
-  "Sistema Kharg (Khuzistão–Ilha de Kharg)": { u: "Mt", m: "e", p: { 1960: 15, 1968: 75, 1974: 240, 1980: 45, 1986: 85, 1995: 125, 2005: 135, 2012: 75, 2017: 130, 2020: 42, 2024: 85, 2025: 85 } },
+  "Sistema Kharg (Khuzistão–Ilha de Kharg)": { u: "Mt", m: "e", p: { 1960: 15, 1968: 75, 1974: 240, 1980: 45, 1986: 85, 1995: 125, 2005: 135, 2012: 75, 2017: 130, 2020: 42, 2024: 85, 2025: 85, 2026: 40 } },
   "Omã: Linha Principal (Marmul–Fahud–Mina al-Fahal)": { u: "Mt", m: "e", p: { 1967: 3, 1975: 17, 1985: 25, 1995: 42, 2005: 38, 2016: 49, 2024: 48, 2025: 48 } },
   "Eilat – Ashkelon (Trans-Israel)": { u: "Mt", m: "e", p: { 1968: 12, 1973: 42, 1978: 40, 1980: 3, 2003: 10, 2015: 14, 2025: 12 } },
   "Oleoduto Estratégico (Iraque Norte–Sul)": { u: "Mt", m: "e", p: { 1975: 25, 1980: 35, 1985: 28, 1991: 0, 2000: 12, 2010: 10, 2024: 18, 2025: 18 } },
-  "Kirkuk – Ceyhan": { u: "Mt", m: "e", p: { 1977: 25, 1984: 48, 1989: 72, 1991: 0, 1997: 32, 2003: 6, 2010: 22, 2018: 21, 2022: 20, 2023: 4, 2024: 0, 2025: 0 } },
-  "SUMED (Suez–Mediterrâneo)": { u: "Mt", m: "e", p: { 1977: 35, 1985: 55, 1995: 95, 2005: 115, 2015: 90, 2020: 70, 2024: 98, 2025: 98 } },
-  "Petroline (Leste–Oeste)": { u: "Mt", m: "e", p: { 1981: 45, 1986: 85, 1992: 120, 2000: 110, 2010: 105, 2018: 115, 2024: 165, 2025: 165 } },
+  "Kirkuk – Ceyhan": { u: "Mt", m: "e", p: { 1977: 25, 1984: 48, 1989: 72, 1991: 0, 1997: 32, 2003: 6, 2010: 22, 2018: 21, 2022: 20, 2023: 4, 2024: 0, 2025: 0, 2026: 1 } },
+  "SUMED (Suez–Mediterrâneo)": { u: "Mt", m: "e", p: { 1977: 35, 1985: 55, 1995: 95, 2005: 115, 2015: 90, 2020: 70, 2024: 35, 2025: 35, 2026: 60 } },
+  "Petroline (Leste–Oeste)": { u: "Mt", m: "e", p: { 1981: 45, 1986: 85, 1992: 120, 2000: 110, 2010: 105, 2018: 115, 2024: 165, 2025: 165, 2026: 260 } },
   "IPSA (Iraque–Arábia Saudita)": { u: "Mt", m: "e", p: { 1985: 24, 1989: 68, 1990: 0 } },
   "Shaybah – Abqaiq": { u: "Mt", m: "e", p: { 1998: 12, 2005: 25, 2016: 48, 2024: 47, 2025: 47 } },
-  "Habshan – Fujairah": { u: "Mt", m: "e", p: { 2012: 22, 2015: 58, 2020: 62, 2024: 74, 2025: 74 } },
-  "Curdistão Iraquiano – Fishkhabur (KRI)": { u: "Mt", m: "e", p: { 2013: 8, 2016: 26, 2020: 22, 2022: 21, 2023: 0, 2025: 0 } },
-  "Goreh – Jask": { u: "Mt", m: "e", p: { 2021: 3, 2023: 8, 2025: 10 } },
+  "Habshan – Fujairah": { u: "Mt", m: "e", p: { 2012: 22, 2015: 58, 2020: 62, 2024: 74, 2025: 74, 2026: 80 } },
+  "Curdistão Iraquiano – Fishkhabur (KRI)": { u: "Mt", m: "e", p: { 2013: 8, 2016: 26, 2020: 22, 2022: 21, 2023: 0, 2024: 0, 2025: 2.4, 2026: 10 } },
+  "Goreh – Jask": { u: "Mt", m: "e", p: { 2021: 3, 2023: 4, 2025: 4, 2026: 2 } },
   // --- Gasodutos (bcm/ano) ---
   "IGAT-1 (Irã–Azerbaijão / URSS)": { u: "bcm", m: "e", p: { 1970: 3, 1975: 9.5, 1980: 1.5, 1990: 2, 2005: 4, 2020: 5, 2025: 5 } },
   "Master Gas System (Shedgum – Yanbu)": { u: "bcm", m: "e", p: { 1981: 8, 1990: 26, 2000: 42, 2010: 76, 2018: 98, 2024: 112, 2025: 114 } },

@@ -1011,7 +1011,7 @@ let MKMIN=PERSIST_UI?(store.get("atlasOMMapKey")==="0"):false;
 function mapKeyUpdate(){
  const el=$("#mapKey");if(!el)return;
  const m=borderMode(),Y=Math.min(YEAR,2026),items=[];
- if(m==="hist"){items.push(`<span class="mk-i"><i class="mk-sq" style="background:light-dark(#0a8a4a3d,#34d39930);border-color:light-dark(#006b35,#4ade80);border-width:2px"></i>Estado saudita</span><span class="mk-i"><i class="mk-sq" style="background:light-dark(#c0392b33,#ff7b6b30);border-color:light-dark(#9b2318,#ff8a7f);border-width:2px"></i>Pérsia / Irã</span>`);if(Y<=1950)items.push(`<span class="mk-i" title="Regiões sem controle estatal central na fonte Cliopatria (ex.: Rub' al-Khali, zonas tribais e Zona Neutra)"><i class="mk-sq" style="background:repeating-linear-gradient(-45deg,transparent,transparent 3px,rgba(110,100,85,.35) 3px,rgba(110,100,85,.35) 4px);border-color:var(--cbord)"></i>Sem Estado central</span>`);}
+ if(m==="hist"){items.push(`<span class="mk-i"><i class="mk-sq" style="background:light-dark(#0a8a4a3d,#34d39930);border-color:light-dark(#006b35,#4ade80);border-width:2px"></i>Estado saudita</span><span class="mk-i"><i class="mk-sq" style="background:light-dark(#c0392b33,#ff7b6b30);border-color:light-dark(#9b2318,#ff8a7f);border-width:2px"></i>Pérsia / Irã</span>`);}
  else items.push(`<span class="mk-i"><i class="mk-sq" style="background:light-dark(#00854270,#00a85280);border-color:var(--brEdge)"></i>${FOCO?FOCO_NOME:"Arábia Saudita"}</span><span class="mk-i"><i class="mk-sq" style="background:light-dark(#6fd99a40,#34d39924);border-color:var(--brEdge)"></i>Demais do Golfo</span>`);
  if(Y>=2006&&$("#lPresal")&&$("#lPresal").checked)items.push(`<span class="mk-i"><i class="mk-sq" style="background:transparent;border-color:light-dark(#8a6500,#ffffff);border-width:1.5px;border-style:dotted"></i>Pré-Sal</span>`);
  const fOn=$("#lFld").checked,pOn=$("#lPip").checked,plOn=$("#lPlan").checked,sOn=$("#lSea").checked,{o,g,r}=prodState();
@@ -1506,7 +1506,7 @@ function evText(){
  const key=YEAR+"|"+(state.comp?state.comp.k:"")+"|"+[...ANA].sort().join("")+"|"+[...SCO].sort().join("");
  if(key===_evKey)return;
  _evKey=key;
- const el=$("#evTxt");const t0=evAt(YEAR),t=t0.length?t0:null,c=state.comp,ct=c?compTraj(c).ev.get(YEAR):null;
+ const el=$("#evTxt");const t0=evAt(YEAR).map(s=>String(s).replace(/^\*\*\d{4}\*\*:\s*/,"").replace(/\*\*/g,"")),t=t0.length?t0:null,c=state.comp,ct=c?compTraj(c).ev.get(YEAR):null;
  const parts=[];if(ct)parts.push(`<span class="cev"><b>${esc(c.n.replace(/ \(.*\)$/,""))}:</b> ${ct.map(esc).join("; ")}</span>`);if(t)parts.push(`<b>${YEAR}:</b> ${t.map(esc).join("; ")}`);
  el.innerHTML=parts.join(" · ");el.title=[ct?c.n+": "+ct.join("; "):"",t?YEAR+": "+t.join("; "):""].filter(Boolean).join(" · ");}
 function jumpEv(dir){const L=state.comp?tStops():EVY;const y=YEAR>=2026&&dir>0?null:(dir>0?L.find(v=>v>YEAR):[...L].reverse().find(v=>v<Math.min(YEAR,2026)));
@@ -1875,7 +1875,7 @@ window.__mlCtx={get PLATS(){return typeof PLATS!=="undefined"?PLATS:[]},get ESC(
  get EXP(){return typeof EXP!=="undefined"?EXP:[]},get REL(){return typeof REL!=="undefined"?REL:[]},tradeAt,tNorm,BCMD,expVisible,bprod,fmtN,trNm,
  get relMap(){return RELNOW},get BASEK(){return BASEK||""},get TRL(){return TRL},relUpdate,
  get FXRM(){return FXRM.matches},infoOpen:()=>!$("#info").hidden,borderMode,histKey,baseKey,get LR(){return LR},get LBLY(){return LBLY},get WT(){return GEOW},get HIST(){return HIST}};
-function loadML(){if(window.mlEngine&&mlEngine.start)return mlEngine.start();const sc=document.createElement("script");sc.src="ml.js?v=om4";sc.onload=()=>mlEngine.start();document.head.appendChild(sc);}
+function loadML(){if(window.mlEngine&&mlEngine.start)return mlEngine.start();const sc=document.createElement("script");sc.src="ml.js?v=om8";sc.onload=()=>mlEngine.start();document.head.appendChild(sc);}
 $("#bd").addEventListener("change",update);
 document.querySelectorAll("[data-pop]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();const el=$("#"+b.dataset.pop);const open=el.hidden;
  document.querySelectorAll(".pop").forEach(x=>x.hidden=true);document.querySelectorAll("[data-pop]").forEach(x=>x.setAttribute("aria-expanded","false"));

@@ -1,5 +1,5 @@
 /* fluxos.css: modo "Fluxos" (Sankey) do gráfico. Só aparece com #chartSec.sk */
-#skBox{--sk-flow:light-dark(#a9a69f,#6c7388);position:absolute;inset:0;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);min-height:0}
+#skBox{--sk-flow:light-dark(#a9a69f,#6c7388);--sk-ormuz:light-dark(#c2410c,#fb923c);--sk-suez:light-dark(#0369a1,#38bdf8);position:absolute;inset:0;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);min-height:0}
 #skBox[hidden]{display:none}
 #chartSec.sk #chart,#chartSec.sk #readout{display:none!important}
 #chartSec.sk .chartbar{display:none!important}
@@ -31,6 +31,8 @@ body.ws3 #skTall{display:none!important}
 #skSvg rect.lo{opacity:.3!important}
 .sk-l{font-size:calc(12px*var(--fz));fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round;pointer-events:all}
 .sk-l .sk-n{font-weight:700}
+.sk-l.sk-key-ormuz .sk-n{fill:var(--sk-ormuz)}
+.sk-l.sk-key-suez .sk-n{fill:var(--sk-suez)}
 .sk-l .sk-v{fill:var(--mute);font-weight:400}
 .sk-go{cursor:pointer}.sk-l.sk-go:hover .sk-n{fill:var(--verde);text-decoration:underline}
 .sk-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:calc(14px*var(--fz));padding:20px;text-align:center}

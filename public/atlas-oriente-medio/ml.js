@@ -16,12 +16,13 @@ const BRFIT=(()=>{const s={"":13,sa:12,ir:11,iq:6,kw:1.8,ae:3.6,qa:1.6,om:7.5,bh
 const isFoco=id=>FOCO_ISO.includes(String(id).padStart(3,"0"));
 // rios brasileiros citados nas paradas do modo Estudar (exibidos somente quando hl.r da parada os menciona)
 const RIVERS={
+  Shatt:{n:"Shatt al-Arab",c:[[47.44,31.0],[47.55,30.85],[47.72,30.6],[47.82,30.52],[47.98,30.47],[48.17,30.44],[48.22,30.37],[48.25,30.32],[48.35,30.24],[48.45,30.14],[48.47,30.03],[48.53,29.95],[48.65,29.93]]},
   Tigre:{n:"Rio Tigre",c:[[39.7,38.4],[41.2,37.8],[42.5,37.1],[43.1,36.3],[43.7,34.6],[44.4,33.3],[46.2,32.5],[47.4,31.0]]},
   Eufrates:{n:"Rio Eufrates",c:[[38.5,38.7],[38.0,37.0],[39.0,35.9],[41.0,34.5],[43.3,33.4],[44.4,32.5],[46.3,31.0],[47.4,31.0],[48.5,29.9]]},
 };
 const BORDERS={};
 const PERSIST_UI=false;
-let fxPrev=null,fxY=null,fxItems=[],fxRaf=0,drawSet=new Set(),drawT=null,PDl=[],pulseRaf=0,RELG=null,relLoad=false,baseMode="flat",relAmt=0.4,map=null,busy=false,wtopo=null,CL=null,curY=null,reqY=null,mode="now",HD={},HD_IN={},hovN="",hovRaf=0,STY=[],pickL=[];
+let fxPrev=null,fxY=null,fxItems=[],fxRaf=0,drawSet=new Set(),drawT=null,PDl=[],pulseRaf=0,RELG=null,relLoad=false,baseMode="flat",relAmt=0.4,topoAmt=0.85,map=null,busy=false,wtopo=null,CL=null,curY=null,reqY=null,mode="now",HD={},HD_IN={},hovN="",hovRaf=0,STY=[],pickL=[];
 const srcSig=new Map();
 let scrubbing=false,lastV=[],lastPp=[],lastS=[],lastPulse=false;
 let pulseFlags={trp:false,fld:false,lng:false,hub:false,exp:false,pipe:false,sea:false,bas:false,boom:false};
@@ -47,6 +48,10 @@ function loadLib(){
 function loadFonts(){
   if(window.MLF)return Promise.resolve();
   return new Promise((ok,no)=>{const s=document.createElement("script");s.src=SHARED+"ml_fonts.js";s.onload=ok;s.onerror=()=>no(new Error("fontes"));document.head.appendChild(s);});
+}
+function loadTopo(){
+  if(window.AtlasTopo)return Promise.resolve();
+  return new Promise(ok=>{const s=document.createElement("script");s.src=SHARED+"topo_map.js?v=sh1";s.onload=ok;s.onerror=ok;document.head.appendChild(s);});
 }
 function glyphProto(){
   const b64=x=>{const t=atob(x),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return u.buffer;};
@@ -273,7 +278,7 @@ function icons(){
     sw(Math.PI/4);sw(-Math.PI/4);}));
   setImg("relh",canvas(10,10,x=>{x.strokeStyle="rgba(211,47,47,.75)";x.lineWidth=2.2;x.beginPath();x.moveTo(0,0);x.lineTo(10,10);x.moveTo(-5,5);x.lineTo(5,15);x.moveTo(5,-5);x.lineTo(15,5);x.stroke();}));
   setImg("hatch",canvas(8,8,x=>{x.strokeStyle=mute;x.lineWidth=1;x.beginPath();x.moveTo(0,8);x.lineTo(8,0);x.moveTo(-1,1);x.lineTo(1,-1);x.moveTo(7,9);x.lineTo(9,7);x.stroke();}));
-  setImg("tribal",canvas(10,10,x=>{x.strokeStyle=dk?"rgba(180,190,210,0.22)":"rgba(110,100,85,0.24)";x.lineWidth=1;x.beginPath();x.moveTo(0,10);x.lineTo(10,0);x.moveTo(-2,2);x.lineTo(2,-2);x.moveTo(8,12);x.lineTo(12,8);x.stroke();}));
+  setImg("tribal",canvas(10,10,x=>{x.strokeStyle=night()?"rgba(180,190,210,0.22)":"rgba(110,100,85,0.24)";x.lineWidth=1;x.beginPath();x.moveTo(0,10);x.lineTo(10,0);x.moveTo(-2,2);x.lineTo(2,-2);x.moveTo(8,12);x.lineTo(12,8);x.stroke();}));
   const pill=(fill,stk)=>canvas(24,22,x=>{const px=2.5,py=2.5,pw=19,ph=17,r=6;
     x.save();x.shadowColor="rgba(0,0,0,0.32)";x.shadowBlur=3;x.shadowOffsetY=1;
     x.beginPath();x.moveTo(px+r,py);x.lineTo(px+pw-r,py);x.quadraticCurveTo(px+pw,py,px+pw,py+r);x.lineTo(px+pw,py+ph-r);x.quadraticCurveTo(px+pw,py+ph,px+pw-r,py+ph);x.lineTo(px+r,py+ph);x.quadraticCurveTo(px,py+ph,px,py+ph-r);x.lineTo(px,py+r);x.quadraticCurveTo(px,py,px+r,py);x.closePath();
@@ -307,6 +312,7 @@ function addLayers(){
   ["grat","seamask","ctry","ctryl","hcoast","br","emp","empl","htribal","hbase","bas","basl","presal","presallab","rivers","ovl","ovll","trb","sea","pipes","hubs","lng","fields","cities","clab","ctrlab","seal","br-uf","br-l","h-lab","flow","hinner","rel","subbas","subbasl","exp","tv","trp","fxp","fxl","fxc","pdr","ptl","boom","esc","plat"].forEach(n=>map.addSource(n,{type:"geojson",data:EMPTY}));
   map.addSource("dem",{type:"raster-dem",tiles:["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],encoding:"terrarium",tileSize:256,maxzoom:10,attribution:"Relevo: Mapzen / NASA SRTM"});
   A({id:"ctry-f",type:"fill",source:"ctry",paint:{}},{"fill-color":()=>col("--land")});
+  if(window.AtlasTopo)window.AtlasTopo.addLayers(map,topoAmt);
   A({id:"h-tribal",type:"fill",source:"htribal",layout:{visibility:"none"},paint:{"fill-pattern":"tribal","fill-opacity":0.85}});
   A({id:"h-base",type:"line",source:"hbase",layout:{visibility:"none","line-join":"round"},paint:{}},{"line-color":()=>col("--cbord"),"line-width":()=>night()?.95:1.15});
   A({id:"rel-a",type:"fill",source:"rel",filter:["==",["get","tp"],"a"],paint:{"fill-opacity":.45}},{"fill-color":()=>col("light-dark(#8fcaff,#3d6f99)")});
@@ -819,23 +825,26 @@ function refresh(){
       // prioridade do nome quando há sobreposição: maior produção no ano (Tupi, Mero e Búzios sempre à frente)
       tk:/^(Tupi|Mero|Búzios)( \(|$)/.test(d.n)?-1e7-b:-b,
       tp:d.n+(d.st==="und"?" · não desenvolvido":d.st==="dev"?` · previsto ≈${d.y}`:(early&&!(d.y<=Y)?` · ainda sem produção (início ≈${d.y||"indefinido"})`:` · produção desde ${d.e?"≈":""}${d.y}`))+(pr&&C.fprodTxt(d,Y)?` · ${Yp}: ${C.fprodTxt(d,Y)}`:"")}));});
+  const visPipes=new Set(),visSea=new Set();
   (C.PIPES||[]).forEach((d,i)=>{if(!d.L)return;let s=C.pipeStatus(d,Y);const early=s==="hide"&&!!TR&&TR.P.has(d.n)&&!(d.yHide&&Y>=d.yHide);if(early)s="plan";if(s==="hide"||!(d.t==="ref"?pr2:d.t==="oil"?po:pg))return;
     const se=sD===d,fl=C.flowAt&&C.flowAt(d,Math.min(Y,2026)),hasFlow=!!(fl&&fl.v>=0.5);
     if(s==="on"?!g("lPip",true):!(pl||se||early||(s==="dead"&&hasFlow&&g("lPip",true))))return;
+    visPipes.add(d.n);
     const ac=C.activeBy(d.ops),hl=ac&&C.hlOn(),fw=C.flowWidth(d,Y),tn=!TR||TR.P.has(d.n)||hl,w0=(s==="dead"?Math.max(fw??0,3.4):(fw??2.2))+(se?2.3:0),w=TR&&tn?Math.max(w0,4.0):w0,t=C.flowText(d,Y),co=C.pL(d).map(unw);
     const nm=g("lPname",false)&&tn?glyph(d.n.replace(/ \(.*\)$/,"")):"";if((nm&&TR)||(!TR&&se))PT.push({co,nm:glyph(d.n.replace(/ \(.*\)$/,""))});
     const pc=d.t==="ref"?rf:d.t==="oil"?oil:gas;
-    const ft=feat({type:"MultiLineString",coordinates:co},{i,n:d.n,nm:TR?"":nm,s,w,c:pc,op:(s==="on"?.9:s==="plan"?.85:.7)*(ac?1:.12)*(tn?1:.1),sel:se?1:0,hl:hl?1:0,tg:TR&&tn?1:0,
+    const ft=feat({type:"MultiLineString",coordinates:co},{i,n:d.n,nm:TR?"":nm,s,w,c:pc,off:d.off||0,op:(s==="on"?.9:s==="plan"?.85:.7)*(ac?1:.12)*(tn?1:.1),sel:se?1:0,hl:hl?1:0,tg:TR&&tn?1:0,
       tp:d.n+(early?` · ainda não em operação (desde ${d.y||d.yp||"data indefinida"})`:"")+(t?` · ${Math.min(Y,2026)}: ${t}`:"")});
     V.push({d,k:"ln",co,col:pc});
     (drawSet.has(d)?PD:Pp).push(ft);});
-  const on=g("lSea",true),po2=g("pOil",true),pg2=g("pGas",true),prS=g("pRef",true);
+  const on=g("lSea",true),po2=g("pOil",true),pg2=g("pGas",true),prS=g("pRef",true),seaSel=!!(sD&&(C.SEA||[]).includes(sD));
   (C.SEA||[]).forEach((d,i)=>{const yEnd=d.y1??d.yEnd;if(!d.L||!on||!(d.t==="ref"?prS:d.t==="oil"?po2:pg2)||!(Y>=d.y&&(yEnd==null||Y<=yEnd)))return;const se=sD===d;
+    visSea.add(d.n);
     const sc=d.t==="ref"?rf:d.t==="oil"?oil:gas;
-    const tn=!TR||TR.Sr.has(d.n);if((TR&&tn&&TR.Sr.has(d.n))||(!TR&&se))PT.push({co:[unw(d.L)],nm:glyph(d.n.replace(/ \(.*\)$/,""))});S.push(feat({type:"LineString",coordinates:unw(d.L)},{i,n:d.n,w:se?3.6:(TR&&tn?3.2:1.5),op:(se?.98:(TR&&tn?.9:.56))*(tn?1:.1),tg:TR&&tn?1:0,c:sc,sel:se?1:0,tp:d.n+" · clique para detalhes"}));});
+    const tn=!TR||TR.Sr.has(d.n);if((TR&&tn&&TR.Sr.has(d.n))||(!TR&&se))PT.push({co:[unw(d.L)],nm:glyph(d.n.replace(/ \(.*\)$/,""))});S.push(feat({type:"LineString",coordinates:unw(d.L)},{i,n:d.n,t:d.t||"oil",off:d.off||0,w:se?3.6:(TR&&tn?3.2:1.9),op:(se?.98:(seaSel?.18:(TR&&tn?.92:.72)))*(tn?1:.12),tg:TR&&tn?1:0,c:sc,sel:se?1:0,tp:d.n+" · clique para detalhes"}));});
   (C.LNG||[]).forEach((d,i)=>{if(!d.c||!on||!pg2)return;const lEarly=!(d.st==="plan"?Y>=2026&&g("lPlan",true):Y>=d.y);if(lEarly&&!(TR&&TR.Lg.has(d.n)))return;
     const tn=!TR||TR.Lg.has(d.n);L.push(feat({type:"Point",coordinates:d.c},{i,n:d.n,pl:d.st==="plan"||lEarly?1:0,nm:g("lHubN",true)?d.n.replace(/ \(.*\)$/,""):"",op:tn?1:.1,tg:TR&&tn?1:0,sel:sD===d?1:0,tp:d.n+" · "+d.k+(lEarly?" · ainda não em operação":"")+(d.y?" · desde "+d.y:" · previsto")}));});
-  if(g("lHub",true))(C.HUBS||[]).forEach((d,i)=>{const hEarly=!(d.y<=Y);if(!d.c||(hEarly&&!(TR&&TR.Hs.has(d.n))))return;const hubOn=d.t==="oil"?po2:d.t==="gas"?pg2:d.t==="ref"?prS:(po2||pg2);if(!hubOn)return;const tn=!TR||TR.Hs.has(d.n);V.push({d,k:"pt",c:d.c,col:d.t==="oil"?oil:d.t==="gas"?gas:col("--verde"),t:d.t});H.push(feat({type:"Point",coordinates:d.c},{i,n:d.n,rf:d.k==="Refinaria"?1:0,nm:g("lHubN",true)?d.n.replace(/ \(.*\)$/,""):"",op:tn?1:.1,tg:TR&&TR.Hs.has(d.n)?1:0,sel:sD===d?1:0,k:d.t==="oil"?"oil":d.t==="gas"?"gas":"ink",tp:d.n+" · "+d.k}));});
+  if(g("lHub",true))(C.HUBS||[]).forEach((d,i)=>{const inTr=!!(TR&&TR.Hs.has(d.n)),isSel=sD===d;const hEarly=!(d.y<=Y);if(!d.c||(hEarly&&!inTr))return;if(d.yEnd!=null&&Y>d.yEnd&&!inTr&&!isSel)return;if((d.pipes||d.sea)&&!inTr&&!isSel){const okP=d.pipes&&d.pipes.some(n=>visPipes.has(n));const okS=d.sea&&d.sea.some(n=>visSea.has(n));if(!okP&&!okS)return;}const hubOn=d.t==="oil"?po2:d.t==="gas"?pg2:d.t==="ref"?prS:(po2||pg2);if(!hubOn)return;const tn=!TR||TR.Hs.has(d.n);V.push({d,k:"pt",c:d.c,col:d.t==="oil"?oil:d.t==="gas"?gas:col("--verde"),t:d.t});H.push(feat({type:"Point",coordinates:d.c},{i,n:d.n,rf:d.k==="Refinaria"?1:0,nm:g("lHubN",true)?d.n.replace(/ \(.*\)$/,""):"",op:tn?1:.1,tg:TR&&TR.Hs.has(d.n)?1:0,sel:isSel?1:0,k:d.t==="oil"?"oil":d.t==="gas"?"gas":"ink",tp:d.n+" · "+d.k}));});
   if(g("lBas",true)){const o=(+($("#bOp")||{}).value||45)*.4/100,bl=false;
     const hasBs=!!(TR&&TR.Bs&&TR.Bs.size>0);
     (C.BASINS||[]).forEach((d,i)=>{if(!d.g||!C.basOn(d,Y))return;const s=sD===d,cl=col(C.basCol(d));
@@ -940,15 +949,16 @@ const store={get:k=>{try{return localStorage.getItem(k);}catch(_){return null;}}
 let maskDone=false,prevThemeBeforeNight=null,inBase=false;
 function applyBase(){
   if(!map||!map.getLayer("relief"))return;
-  const needMask=baseMode==="relief"||mode==="h";
+  const AT=window.AtlasTopo,needMask=baseMode==="relief"||mode==="h";
   if(needMask&&!maskDone){maskDone=true;fetchJson(SHARED+"sea_mask.json").then(g=>{if(map&&map.getSource("seamask"))map.getSource("seamask").setData(feat(g,{}));}).catch(()=>{maskDone=false;});}
-  vis(["relief"],baseMode==="relief");vis(["seamask"],needMask);vis(["pipe-nl","fld-nl"],night());
+  const tp=AT?AT.apply(map,{baseMode,mode,topoAmt,dark:isDarkPage(),on:E.on,focusLayer:"br-f"}):{tp:false,anyT:false};
+  vis(["relief"],baseMode==="relief");vis(["seamask"],needMask&&!tp.tp);vis(["pipe-nl","fld-nl"],night());
   const set=(l,p,v)=>map.getLayer(l)&&map.setPaintProperty(l,p,v);
-  set("ctry-f","fill-opacity",1);set("h-mask","fill-opacity",1);set("seamask","fill-opacity",1);set("ctry-l","line-opacity",1);
-  set("br-l","line-opacity",.9);
+  if(!AT){set("ctry-f","fill-opacity",1);set("h-mask","fill-opacity",1);set("ctry-l","line-opacity",1);}
+  set("seamask","fill-opacity",1);set("br-l","line-opacity",.9);
   set("relief","hillshade-exaggeration",relAmt);
 }
-function relRow(){const r=$("#mlRelRow");if(r)r.hidden=baseMode!=="relief";}
+function relRow(){if(window.AtlasTopo)window.AtlasTopo.syncSlider(baseMode,relAmt,topoAmt);else{const r=$("#mlRelRow");if(r)r.hidden=baseMode!=="relief";}}
 function setBase(m){
   const prev=baseMode;baseMode=m;store.set("atlasOMMLBase",m);relRow();
   inBase=true;
@@ -969,9 +979,9 @@ const ALW=["Brasil"];
 const vis=(ids,on)=>ids.forEach(i=>map.getLayer(i)&&map.setLayoutProperty(i,"visibility",on?"visible":"none"));
 E.apply=function(){
   if(!map||curY==null)return;const hist=mode==="h",cl=g("lCtry",true),hv=cl&&g("lCtryHov",false);
-  const ant=!!(typeof TRL!=="undefined"&&TRL&&(TRL.T.s[TRL.i]||{}).ant);if(map.getLayer("ovl-t"))map.setLayoutProperty("ovl-t","text-allow-overlap",ant);
+  const ant=!!(typeof TRL!=="undefined"&&TRL&&(TRL.T.s[TRL.i]||{}).ant),tpFull=baseMode==="topo";if(map.getLayer("ovl-t"))map.setLayoutProperty("ovl-t","text-allow-overlap",ant);
   const main=hist?"h-lab":"c-lab",hov=hist?"h-hov":"c-hov",nm=["!",["has","emp"]],alw=["any",["in",["get","n"],["literal",ALW]],["==",["get","tr"],1]];
-  vis(hist?["c-lab","c-hov"]:["h-lab","h-hov"],false);vis([main],cl&&!ant);vis([hov],hv&&!ant);vis(["h-emp-t"],hist&&cl);vis(["c-br"],!hist&&cl);vis(["sea-n0","sea-n1","sea-n2"],cl);
+  vis(hist?["c-lab","c-hov"]:["h-lab","h-hov"],false);vis([main],cl&&!ant&&!tpFull);vis([hov],hv&&!ant&&!tpFull);vis(["h-emp-t"],hist&&cl&&!tpFull);vis(["c-br"],!hist&&cl&&!tpFull);vis(["c-tv"],!tpFull);vis(["sea-n0","sea-n1","sea-n2"],cl);
   map.setFilter(main,hist?(hv?["all",nm,alw]:nm):(hv?alw:null));if(!hv)hovN="";map.setFilter(hov,hovN?["==",["get","n"],hovN]:NONE);
   vis(["cit-c","cit-t"],!ant&&($("#lCity")||{}).value!=="off");
 };
@@ -1027,7 +1037,7 @@ E.sync=()=>refresh();
 function ui(on){
   $("#map").style.visibility=on?"hidden":"";
   const h=$("#hint3d");if(h)h.hidden=true;
-  $("#mlmap").hidden=!on;const mb=$("#mlBase");if(mb)mb.hidden=!on;if(!on){const sh=$("#mlshade");if(sh)sh.hidden=true;}
+  $("#mlmap").hidden=!on;const mb=$("#mlBase");if(mb)mb.hidden=!on;if(!on){const sh=$("#mlshade");if(sh)sh.hidden=true;if(window.AtlasTopo)window.AtlasTopo.hideUI();}
   document.querySelectorAll("#engSeg button").forEach(b=>b.classList.toggle("on",b.dataset.en===(on?"ml":"d3")));
   const ps=$("#proj");if(ps)ps.value=E.globe?"ortho":"mercator";
   const pq=$("#projQ");if(pq){pq.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.pj===(E.globe?"ortho":"mercator")));}
@@ -1039,7 +1049,7 @@ E.start=async function(){
   const errEl=$("#mlErr");if(errEl)errEl.remove();
   $("#lod").hidden=false;$("#lod").textContent="Carregando o MapLibre…";
   try{
-    await loadLib();await loadFonts();if(!glyphProto.done){glyphProto();glyphProto.done=1;}
+    await loadLib();await loadFonts();await loadTopo();if(window.AtlasTopo)window.AtlasTopo.ensureUI();if(!glyphProto.done){glyphProto();glyphProto.done=1;}
     if(!map){
       if(!wtopo)wtopo=C.WT||await fetchJson(SHARED+"world_hi.json");
       const wp0=ws3Pad();
@@ -1072,12 +1082,12 @@ E.start=async function(){
         map.getSource("seal").setData(fc(SEAN.map(d=>feat({type:"Point",coordinates:[d[1],d[2]]},{n:d[0],t:d[3]}))));
         wire();map.on("render",shade);map.on("moveend",relayoutStudy);map.keyboard.disable();midDrag();
         if(PERSIST_UI&&store.get("atlasOMProj")==="ortho"){try{map.setProjection({type:"globe"});E.globe=true;}catch(_){E.globe=false;}}
-        {const sv=PERSIST_UI?store.get("atlasOMMLBase"):null;if(["flat","relief","night"].includes(sv))baseMode=sv;const ra=PERSIST_UI?+store.get("atlasOMMLRel"):null;if(PERSIST_UI&&ra>=0&&ra<=100&&store.get("atlasOMMLRel")!=null)relAmt=ra/100;
+        {const sv=PERSIST_UI?store.get("atlasOMMLBase"):null;if(["flat","relief","topo-relief","topo","night"].includes(sv))baseMode=sv;const ra=PERSIST_UI?+store.get("atlasOMMLRel"):null;if(PERSIST_UI&&ra>=0&&ra<=100&&store.get("atlasOMMLRel")!=null)relAmt=ra/100;
          const bs=$("#mlBaseSel"),rr=$("#mlRelAmt"),rv=$("#mlRelV");
          if(bs){bs.value=baseMode;bs.addEventListener("change",()=>setBase(bs.value));}
          relRow();
          if(rr){rr.value=Math.round(relAmt*100);if(rv)rv.textContent=Math.round(relAmt*100)+"%";
-          rr.addEventListener("input",()=>{relAmt=rr.value/100;if(rv)rv.textContent=rr.value+"%";store.set("atlasOMMLRel",rr.value);applyBase();});}
+          rr.addEventListener("input",()=>{if(window.AtlasTopo&&window.AtlasTopo.isTopo(baseMode)){topoAmt=rr.value/100;store.set("atlasOMMLTopo",rr.value);}else{relAmt=rr.value/100;store.set("atlasOMMLRel",rr.value);}if(rv)rv.textContent=rr.value+"%";applyBase();});}
 }
         new MutationObserver(()=>{if(E.on&&!inBase){cc.clear();restyle();refresh();applyBase();}}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme","class"]});
         matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(E.on){cc.clear();restyle();refresh();applyBase();}});

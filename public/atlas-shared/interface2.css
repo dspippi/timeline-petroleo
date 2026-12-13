@@ -6,18 +6,24 @@
 /* ---------- 0. palco e cabeçalho refinado ---------- */
 body.mh .stage{padding:0}
 body.mh .mapbox{border:0;border-radius:0}
-body.mh .mhdr{padding:5px 14px;background:var(--surf);border-bottom:1px solid var(--bdr);box-shadow:0 1px 0 var(--bdr);flex-wrap:nowrap}
-body.mh .mhdr .mhdr-home{display:inline-flex;align-items:center;gap:4px;height:calc(28px*var(--fz));padding:0 9px;border-radius:8px;border:1px solid var(--bdr);background:var(--bg);color:var(--ink);text-decoration:none;font-size:calc(12.5px*var(--fz));font-weight:700;flex:none;white-space:nowrap;transition:background .14s ease,border-color .14s ease,color .14s ease}
+body.mh .mhdr{padding:5px 12px;gap:6px 10px;background:var(--surf);border-bottom:1px solid var(--bdr);box-shadow:0 1px 0 var(--bdr);flex-wrap:nowrap!important}
+body.mh .mhdr .mhdr-nav{order:0;display:inline-flex;align-items:center;gap:6px;flex:none}
+body.mh .mhdr .mhdr-home{display:inline-flex;align-items:center;gap:4px;height:calc(28px*var(--fz));padding:0 9px;border-radius:7px;border:1px solid var(--bdr);background:var(--bg);color:var(--ink);text-decoration:none;font-size:calc(12px*var(--fz));font-weight:600;flex:none;white-space:nowrap;transition:background .14s ease,border-color .14s ease,color .14s ease}
 body.mh .mhdr .mhdr-home:hover{background:var(--surf2);border-color:var(--verde);color:var(--verde)}
-body.mh .mhdr .mhdr-sw{height:calc(28px*var(--fz));padding:0 8px;border-radius:8px;border:1px solid var(--bdr);background:var(--bg);color:var(--ink);font:inherit;font-size:calc(12.5px*var(--fz));font-weight:600;flex:none;cursor:pointer;transition:background .14s ease,border-color .14s ease,color .14s ease}
+body.mh .mhdr .mhdr-sw{height:calc(28px*var(--fz));padding:0 8px;border-radius:7px;border:1px solid var(--bdr);background:var(--bg);color:var(--ink);font:inherit;font-size:calc(12px*var(--fz));font-weight:600;flex:none;cursor:pointer;transition:background .14s ease,border-color .14s ease,color .14s ease}
 body.mh .mhdr .mhdr-sw:hover,body.mh .mhdr .mhdr-sw:focus-visible{background:var(--surf2);border-color:var(--verde);color:var(--verde)}
-body.mh .mhdr h1{padding-left:10px;border-left:3px solid var(--verde);letter-spacing:-.01em}
-body.mh .mhdr .mseg{border:1px solid var(--bdr);background:var(--surf2);padding:2px;border-radius:9px;gap:2px}
-body.mh .mhdr .mseg button{border:0;border-radius:7px;background:transparent;color:var(--mute);padding:0 12px;min-height:calc(26px*var(--fz));height:calc(26px*var(--fz));transition:background .14s ease,color .14s ease}
+body.mh .mhdr .tl{flex:0 1 auto;min-width:0;overflow:hidden}
+body.mh .mhdr h1{padding-left:10px;border-left:3px solid var(--verde);font-size:calc(15.5px*var(--fz));line-height:1.15;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.mh .mhdr .by{margin-left:auto;gap:5px}
+body.mh .mhdr .mseg{border:1px solid var(--bdr);background:var(--surf2);padding:2px;border-radius:8px;gap:2px}
+body.mh .mhdr .mseg button{border:0;border-radius:6px;background:transparent;color:var(--mute);padding:0 11px;min-height:calc(24px*var(--fz));height:calc(24px*var(--fz));font-size:calc(12.5px*var(--fz));transition:background .14s ease,color .14s ease}
 body.mh .mhdr .mseg button+button{border-left:0}
 body.mh .mhdr .mseg button:hover:not(.on){color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent)}
 body.mh .mhdr .mseg button.on{background:var(--verde);color:#fff;box-shadow:0 1px 4px color-mix(in srgb,var(--verde) 32%,transparent)}
-body.mh .mhdr .by .tb,body.mh .mhdr #anaBtn{border:1px solid var(--bdr);background:var(--bg);color:var(--ink);border-radius:8px;transition:background .14s ease,border-color .14s ease,color .14s ease}
+body.mh .mhdr .by .tb,body.mh .mhdr #anaBtn{border:1px solid var(--bdr);background:var(--bg);color:var(--ink);border-radius:7px;height:calc(28px*var(--fz));min-height:calc(28px*var(--fz));font-size:calc(12px*var(--fz));transition:background .14s ease,border-color .14s ease,color .14s ease}
+body.mh .mhdr .by .qhelp,body.mh .mhdr .by .thb{width:calc(28px*var(--fz));padding:0;font-size:calc(14px*var(--fz))}
+body.mh .mhdr .srch{width:calc(28px*var(--fz));height:calc(28px*var(--fz))}
+body.mh .mhdr #q{width:calc(28px*var(--fz));height:calc(28px*var(--fz));min-height:calc(28px*var(--fz));padding-left:calc(25px*var(--fz))}
 body.mh .mhdr .by .tb:hover,body.mh .mhdr #anaBtn:hover{background:var(--surf2);border-color:var(--verde);color:var(--verde)}
 body.mh .mhdr .by .fzb{display:inline-flex;align-items:center}
 body.mh .mhdr .by .fzb .tb{min-width:0;padding:0 8px;font-size:calc(12.5px*var(--fz));border-radius:0}

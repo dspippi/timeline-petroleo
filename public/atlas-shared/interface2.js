@@ -349,29 +349,38 @@
   }).observe(info,{childList:true,attributes:true,attributeFilter:["hidden"]});
  }
 
- // botão para voltar à página inicial da aplicação e seletor rápido (ocultos apenas quando ?embed=1, pois o frame pai já exibe a barra)
+ // navegação global unificada no cabeçalho (botão Início + seletor de atlas na mesma linha dos demais controles)
  (function(){
-  if(new URLSearchParams(location.search).get("embed")==="1")return;
-  var hdr=$(".mhdr");if(!hdr||hdr.querySelector(".mhdr-home"))return;
+  var hdr=$(".mhdr");if(!hdr||hdr.querySelector(".mhdr-nav"))return;
+  var inIframe=window.parent&&window.parent!==window;
+  function goTop(href){
+   if(inIframe){
+    try{window.parent.postMessage({atlas:"nav",href:href},location.origin);return;}catch(e){}
+   }
+   window.top.location.href=href;
+  }
+  var nav=document.createElement("div");
+  nav.className="mhdr-nav";
   var a=document.createElement("a");
   a.className="mhdr-home";a.href="/";a.target="_top";
   a.setAttribute("aria-label","Voltar à página inicial");
-  a.title="Voltar à página inicial da aplicação";
-  a.textContent="← Portal";
+  a.title="Voltar à página inicial";
+  a.textContent="← Início";
+  a.addEventListener("click",function(e){if(inIframe){e.preventDefault();goTop("/");}});
   var cur=/atlas-brasil/.test(location.pathname)?"/brasil":(/atlas-russia/.test(location.pathname)?"/russia":(/atlas-oriente-medio/.test(location.pathname)?"/oriente-medio":""));
   var sel=document.createElement("select");
   sel.className="mhdr-sw";
   sel.setAttribute("aria-label","Trocar de atlas");
-  sel.title="Trocar de atlas";
+  sel.title="Trocar de estudo";
   [["/brasil","Brasil"],["/russia","Rússia"],["/oriente-medio","Oriente Médio"],["/timeline","Linha do Tempo"]].forEach(function(it){
    var o=document.createElement("option");o.value=it[0];o.textContent=it[1];
    if(it[0]===cur)o.selected=true;
    sel.appendChild(o);
   });
-  sel.addEventListener("change",function(){if(this.value&&this.value!==cur)window.top.location.href=this.value;});
-  var first=hdr.firstChild;
-  hdr.insertBefore(a,first);
-  hdr.insertBefore(sel,first);
+  sel.addEventListener("change",function(){if(this.value&&this.value!==cur)goTop(this.value);});
+  nav.appendChild(a);
+  nav.appendChild(sel);
+  hdr.insertBefore(nav,hdr.firstChild);
  })();
 
  // botão "Copiar link desta parada" (🔗) junto ao título no painel #trail
