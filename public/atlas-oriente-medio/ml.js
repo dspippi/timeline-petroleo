@@ -142,7 +142,7 @@ let CLP=null;
 const CLIO=()=>{const e=document.getElementById("bd");return !!e&&e.value==="clio";};
 const clEstado=y=>{let e=CLP.st[0];for(const s of CLP.st){if(s.y>y)break;e=s;}return e;};
 async function clioData(P){
-  if(!CLP)CLP=await fetchJson("fronteiras_clio.json");
+  if(!CLP)CLP=await fetchJson(SHARED+"fronteiras_clio.json");
   const gs=clEstado(P.y).i.map(k=>CLP.geo[k]),pr=o=>CLP.prot.includes(CLP.pol[o].k),prot=gs.filter(g=>pr(g.o));
   const emp=fc(prot.map(g=>feat({type:"MultiPolygon",coordinates:g.g},{k:CLP.pol[g.o].k})));
   const empl=fc(prot.map(g=>feat({type:"MultiLineString",coordinates:g.g.flat()},{k:CLP.pol[g.o].k})));

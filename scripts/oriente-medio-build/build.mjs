@@ -238,7 +238,7 @@ for (const p of S.PAISES) {
     const fs = FIELDS.filter((f) => f.k === p.k && f.t === kind && FPROD[f.n]);
     if (!fs.length) continue;
     const natMap = prod[p.k][kind === "oil" ? "o" : "g"];
-    for (let y = 1912; y <= 2025; y++) {
+    for (let y = 1912; y <= 2026; y++) {
       const nat = (natMap[y] || 0) * mult;
       const sum = fs.reduce((s, f) => s + fAt(FPROD[f.n], y), 0);
       if (sum > nat * 1.005 && sum > 0.5) {

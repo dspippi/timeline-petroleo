@@ -127,7 +127,7 @@ h=rep(h,/const CCOL=\{[\s\S]*?\n\};/,
   'const CCOL={\n'+
   ' aramco:"#008542",aioc:"#2563eb",ipc:"#8d6e63",nioc:"#c0392b",koc:"#0284c7",inoc:"#d97706",\n'+
   ' adnoc:"#7c3aed",qe:"#8e2442",pdo:"#117a65",aoc:"#e11d48",iop:"#ea580c",dubaip:"#0d9488",\n'+
-  ' shell:"#f59e0b",bapco:"#475569",chevron:"#0097a7",north:"#65a30d",outras:"#c9cdd1"\n'+
+  ' shell:"#f59e0b",bapco:"#475569",chevron:"#0097a7",north:"#65a30d",cnpc:"#dc2626",eni:"#eab308",oxy:"#0891b2",krg:"#9333ea",outras:"#c9cdd1"\n'+
   '};');
 h=rep(h,'if(f==="o"&&typeof COMPPROD!=="undefined"&&Object.keys(COMPPROD).length){\n  const tv=typeof OIL!=="undefined"?interp(OIL,y):null,tot=tv?tv.v*20.08:0,M=new Map();\n  for(const k in COMPPROD){const v=cpAt(COMPPROD[k],y)*20.08;if(v>0.05)M.set(k,v);}',
   'const _cp=f==="o"?(typeof COMPPROD!=="undefined"?COMPPROD:null):(typeof COMPPRODG!=="undefined"?COMPPRODG:null);\n if(_cp&&Object.keys(_cp).length){\n  const _fac=f==="o"?20.08:1000/365,tv=f==="o"?(typeof OIL!=="undefined"?interp(OIL,y):null):(typeof GAS!=="undefined"?interp(GAS,y):null),tot=tv?tv.v*_fac:0,M=new Map();\n  for(const k in _cp){const v=cpAt(_cp[k],y)*_fac;if(v>0.05)M.set(k,v);}');
@@ -160,10 +160,10 @@ h=rep(h,'id="cFx" checked>','id="cFx">');
 h=rep(h,'title="Voltar ao Brasil (tecla B ou R)">Brasil</button>','title="Voltar ao enquadramento inicial (tecla B ou R)">Golfo</button>');
 h=rep(h,'some(b=>basOn(b,Y)))items.push','some(b=>b.g&&basOn(b,Y)))items.push');
 // scripts
-h=rep(h,/<script src="data\.js[\s\S]*?<script src="\.\.\/atlas-shared\/chart_style\.js\?v=sh1"><\/script>\n/,
-  '<script src="data.js?v=om1"></script>\n<script src="portraits.js?v=om1"></script>\n<script>window.ATLAS_I2_CFG={prefix:"atlasOM"};</script>\n<script src="../atlas-shared/chart_style.js?v=sh1"></script>\n');
+h=rep(h,/<script src="data\.js[\s\S]*?<script src="\.\.\/atlas-shared\/chart_style\.js\?v=sh\d+"><\/script>\n/,
+  '<script src="data.js?v=om2"></script>\n<script src="portraits.js?v=om1"></script>\n<script>window.ATLAS_I2_CFG={prefix:"atlasOM"};</script>\n<script src="../atlas-shared/chart_style.js?v=sh2"></script>\n');
 h=rep(h,/<script src="capitulos\.js[\s\S]*<\/body>/,
-  '<script src="capitulos.js?v=om1"></script>\n<script src="fotos.js?v=om1"></script>\n<script src="modo_simples.js?v=om1"></script>\n<script src="../atlas-shared/interface2.js?v=sh1"></script>\n<script src="fluxos.js?v=om1"></script>\n<script src="foco.js?v=om1"></script>\n<script src="boas_vindas.js?v=om1"></script>\n</body>');
+  '<script src="capitulos.js?v=om2"></script>\n<script src="fotos.js?v=om1"></script>\n<script src="modo_simples.js?v=om1"></script>\n<script src="../atlas-shared/interface2.js?v=sh2"></script>\n<script src="fluxos.js?v=om2"></script>\n<script src="foco.js?v=om1"></script>\n<script src="boas_vindas.js?v=om1"></script>\n</body>');
 // coluna do total do Golfo no gráfico mundial (país em destaque + os outros 7)
 h=rep(h,' const rows=list.slice(0,4);\n',' const rows=list.slice(0,4);\n const main=FOCO?FOCO_NOME:"Arábia Saudita";\n if(!rows.some(r=>r.name==="Arábia Saudita")){const sa=list.find(r=>r.name==="Arábia Saudita");if(sa)rows.push(sa);}\n');
 h=rep(h,' return{yRef,clamped:Y>2024,fuel,',
@@ -198,7 +198,7 @@ h=rep(h,' D.rows.forEach((r,idx)=>{\n  const isF=r.name===HIL;\n  const x0=',
 // legenda do mapa: país em destaque e demais do Golfo
 h=rep(h,'<i class="mk-sq" style="background:var(--br);border-color:var(--brEdge)"></i>${FOCO_NOME}</span>',
   '<i class="mk-sq" style="background:light-dark(#00854270,#00a85280);border-color:var(--brEdge)"></i>${FOCO?FOCO_NOME:"Arábia Saudita"}</span><span class="mk-i"><i class="mk-sq" style="background:light-dark(#6fd99a40,#34d39924);border-color:var(--brEdge)"></i>Demais do Golfo</span>');
-h=rep(h,/ml\.js\?v=[a-z0-9]+/,'ml.js?v=om12');
+h=rep(h,/ml\.js\?v=[a-z0-9]+/,'ml.js?v=om13');
 // o Brasil passou a amarelo; aqui o território segue verde
 for(const [a,b] of [['--br:#fdc82f42','--br:#00854224'],['--br:#fdc82f3d','--br:#00854238'],['--brEdge:#b88600','--brEdge:#008542'],['--brEdge:#fbbf24','--brEdge:#34d399']])h=rep(h,a,b,true);
 // fronteiras históricas como no atlas da Rússia: protagonistas (Arábia Saudita e Irã) e anos de mudança do mapa na linha do tempo
@@ -317,7 +317,7 @@ m=rep(m,'d.k==="Refinaria"?1:0','/^Refin|GTL/i.test(d.k)?1:0',true);
 m=rep(m,'/^(Tupi|Mero|Búzios)( \\(|$)/','/^(Ghawar|Burgan|North Field|South Pars|Safaniya|Rumaila|Ahvaz|Kirkuk|Zakum)( \\(|$)/');
 m=rep(m,'const r=P.base&&C.LBLY[d[0]];','const nb=d[3]===undefined,r=nb&&P.base&&C.LBLY[d[0]];');
 m=rep(m,'const Pn=R[d[0]];','const Pn=nb&&R[d[0]];');
-m=rep(m,"async function histData(P){","// piloto \"só Cliopatria\": polígonos da própria fonte, escolhidos no menu de fronteiras\nlet CLP=null;\nconst CLIO=()=>{const e=document.getElementById(\"bd\");return !!e&&e.value===\"clio\";};\nconst clEstado=y=>{let e=CLP.st[0];for(const s of CLP.st){if(s.y>y)break;e=s;}return e;};\nasync function clioData(P){\n  if(!CLP)CLP=await fetchJson(\"fronteiras_clio.json\");\n  const gs=clEstado(P.y).i.map(k=>CLP.geo[k]),pr=o=>CLP.prot.includes(CLP.pol[o].k),prot=gs.filter(g=>pr(g.o));\n  const emp=fc(prot.map(g=>feat({type:\"MultiPolygon\",coordinates:g.g},{k:CLP.pol[g.o].k})));\n  const empl=fc(prot.map(g=>feat({type:\"MultiLineString\",coordinates:g.g.flat()},{k:CLP.pol[g.o].k})));\n  const viz=gs.filter(g=>!pr(g.o)).flatMap(g=>g.g.flat());\n  const raw=gs.flatMap(g=>g.l.map(([x,y,s])=>[CLP.pol[g.o].n,[x,y],s,pr(g.o)?1:0])).concat((clEstado(P.y).g||[]).map(([x,y,n])=>[n,[x,y],1,0]));\n  return {emp,empl,tribal:EMPTY,inner:EMPTY,base:feat({type:\"MultiLineString\",coordinates:viz},{}),raw,bc:[0,0]};\n}\nasync function histData(P){");
+m=rep(m,"async function histData(P){","// piloto \"só Cliopatria\": polígonos da própria fonte, escolhidos no menu de fronteiras\nlet CLP=null;\nconst CLIO=()=>{const e=document.getElementById(\"bd\");return !!e&&e.value===\"clio\";};\nconst clEstado=y=>{let e=CLP.st[0];for(const s of CLP.st){if(s.y>y)break;e=s;}return e;};\nasync function clioData(P){\n  if(!CLP)CLP=await fetchJson(SHARED+\"fronteiras_clio.json\");\n  const gs=clEstado(P.y).i.map(k=>CLP.geo[k]),pr=o=>CLP.prot.includes(CLP.pol[o].k),prot=gs.filter(g=>pr(g.o));\n  const emp=fc(prot.map(g=>feat({type:\"MultiPolygon\",coordinates:g.g},{k:CLP.pol[g.o].k})));\n  const empl=fc(prot.map(g=>feat({type:\"MultiLineString\",coordinates:g.g.flat()},{k:CLP.pol[g.o].k})));\n  const viz=gs.filter(g=>!pr(g.o)).flatMap(g=>g.g.flat());\n  const raw=gs.flatMap(g=>g.l.map(([x,y,s])=>[CLP.pol[g.o].n,[x,y],s,pr(g.o)?1:0])).concat((clEstado(P.y).g||[]).map(([x,y,n])=>[n,[x,y],1,0]));\n  return {emp,empl,tribal:EMPTY,inner:EMPTY,base:feat({type:\"MultiLineString\",coordinates:viz},{}),raw,bc:[0,0]};\n}\nasync function histData(P){");
 m=rep(m,"+(FR?corte(Math.floor(Y)):\"\")","+(FR?corte(Math.floor(Y)):\"\")+(CLIO()?\"|clio\"+(CLP?clEstado(Math.floor(Y)).y:Math.floor(Y)):\"\")");
 m=rep(m,"  HD_IN[P.key]=(async()=>{\n","  HD_IN[P.key]=(async()=>{\n    if(CLIO())return HD[P.key]=await clioData(P);\n");
 fs.writeFileSync(O+'ml.js',keys(m));

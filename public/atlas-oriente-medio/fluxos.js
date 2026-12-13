@@ -85,8 +85,8 @@ const ROUTES={
    F:y=>flowOf("Petroline (Leste–Oeste)",y),y0:1981,min:20,foco:["sa"],
    dst:{"Egito":10,"Estados Unidos":7,"Países Baixos":8,"França":8,"Itália":8,"Espanha":8,"Polônia":8,"Grécia":8,"Brasil":5,"China":0.4,"Índia":0.4},
    src:{"Arábia Saudita":10}},
-  {id:"fujairah",sea:1,lab:"Golfo de Omã (Fujairah e Mina al-Fahal)",desc:"Oleoduto Habshan–Fujairah (EAU) e linha principal de Omã com embarque direto fora de Ormuz",
-   F:y=>sumFlow(["Habshan – Fujairah","Omã: Linha Principal (Marmul–Fahud–Mina al-Fahal)"],y),y0:1967,min:10,foco:["ae","om"],
+  {id:"fujairah",sea:1,lab:"Golfo de Omã e Mar Arábico (Fujairah / Omã)",desc:"Oleoduto Habshan–Fujairah (EAU) e troncos de Omã (Mina al-Fahal e Duqm/Ras Markaz) com embarque direto fora de Ormuz",
+   F:y=>sumFlow(["Habshan – Fujairah","Omã: Linha Principal (Marmul–Fahud–Mina al-Fahal)","Omã: Tronco Central – Ras Markaz e Duqm"],y),y0:1967,min:10,foco:["ae","om"],
    dst:{"China":8,"Japão":7,"Índia":7,"Coreia do Sul":6,"Singapura":6,"Taiwan":6,"Estados Unidos":2,"Países Baixos":2,"Itália":2},
    src:{"Emirados Árabes":6,"Omã":10}},
   {id:"med_pipe",lab:"Oleodutos ao Mediterrâneo (IPC / Tapline / Ceyhan)",desc:"Dutos históricos pelo Levante (Haifa, Trípoli, Sidon, Baniyas) e rota atual Kirkuk–Ceyhan (Turquia), contornando Ormuz e Suez",
@@ -167,7 +167,7 @@ const SHORT_LAB={
  "Mediterrâneo / Dutos regionais":"Medit. / Regional",
  "Dutos regionais / Golfo":"Dutos / Regional",
  "Petroline / Yanbu (Mar Vermelho)":"Petroline (Yanbu)",
- "Golfo de Omã (Fujairah e Mina al-Fahal)":"Golfo de Omã",
+ "Golfo de Omã e Mar Arábico (Fujairah / Omã)":"Golfo de Omã",
  "Oleodutos ao Mediterrâneo (IPC / Tapline / Ceyhan)":"Dutos Mediterrâneo",
  "Goreh–Jask (Golfo de Omã)":"Goreh–Jask",
  "Oleoduto Arábia Saudita–Bahrein (AB)":"Duto SA–BH",
@@ -473,7 +473,7 @@ function focusNode(n){
  }else if(n.col===2){
   const k=n.id.slice(2);
   if(FUEL==="g"){
-   if(k==="suez"||k==="cabo")window.__atlasFocus({kind:"s",name:"Catar → Europa por Suez (GNL)",fuel:"g"});
+   if(k==="suez")window.__atlasFocus({kind:"s",name:"Catar → Europa por Suez (GNL)",fuel:"g"});else if(k==="cabo")window.__atlasFocus({kind:"s",name:"Catar e Omã → Europa pelo Cabo da Boa Esperança (GNL)",fuel:"g"});
    else if(k==="indico")window.__atlasFocus({kind:"s",name:"Catar → Ásia (GNL)",fuel:"g"});
   }else{
    const spec=ROUTE_FOCUS[k];

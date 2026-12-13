@@ -479,7 +479,7 @@ if (PURO) {
   console.log("nomes genéricos por época: " + [1299, 1517, 1800, 1914, 1950].map((y) => y + ":" + st.filter((e) => e.y <= y).at(-1).g.length).join(" "));
   const assin = (e) => e.i.filter((k) => PROT.has(POL[geo[k].o].k)).join();
   const hk = st.filter((e, i) => !i || assin(e) !== assin(st[i - 1])).map((e) => e.y);
-  const out = path.join(ROOT, "public/atlas-oriente-medio/fronteiras_clio.json");
+  const out = path.join(ROOT, "public/atlas-shared/fronteiras_clio.json");
   fs.writeFileSync(out, JSON.stringify({ fonte: "Cliopatria (Seshat), CC BY 4.0", prot: [...PROT], hk, pol: POL, geo, st }));
   console.log(`piloto: ${POL.length} Estados · ${geo.length} polígonos · ${st.length} mudanças · ${(fs.statSync(out).size / 1024).toFixed(0)} KB`);
   process.exit(0);

@@ -740,7 +740,7 @@ body{}
 <script src="../atlas-shared/vendor/d3.min.js"></script>
 <script src="../atlas-shared/vendor/topojson-client.min.js"></script>
 <script src="../atlas-shared/flags.js?v=sh2"></script>
-<script src="data.js?v=om1"></script>
+<script src="data.js?v=om2"></script>
 <script src="portraits.js?v=om1"></script>
 <script>window.ATLAS_I2_CFG={prefix:"atlasOM"};</script>
 <script src="../atlas-shared/chart_style.js?v=sh2"></script>
@@ -1192,7 +1192,7 @@ let _rb=-1;function placeRB(){const mb=$("#mapbox"),ih=$(".infohost"),ru=$("#rul
 const CCOL={
  aramco:"#008542",aioc:"#2563eb",ipc:"#8d6e63",nioc:"#c0392b",koc:"#0284c7",inoc:"#d97706",
  adnoc:"#7c3aed",qe:"#8e2442",pdo:"#117a65",aoc:"#e11d48",iop:"#ea580c",dubaip:"#0d9488",
- shell:"#f59e0b",bapco:"#475569",chevron:"#0097a7",north:"#65a30d",outras:"#c9cdd1"
+ shell:"#f59e0b",bapco:"#475569",chevron:"#0097a7",north:"#65a30d",cnpc:"#dc2626",eni:"#eab308",oxy:"#0891b2",krg:"#9333ea",outras:"#c9cdd1"
 };
 const EPC=new Map();
 const cpAt=(A,y)=>{if(!A||!A.length||y<A[0][0])return 0;for(let i=1;i<A.length;i++)if(y<=A[i][0]){const[a,va]=A[i-1],[b,vb]=A[i];return va+(vb-va)*(y-a)/(b-a);}return A[A.length-1][1];};
@@ -1875,7 +1875,7 @@ window.__mlCtx={get PLATS(){return typeof PLATS!=="undefined"?PLATS:[]},get ESC(
  get EXP(){return typeof EXP!=="undefined"?EXP:[]},get REL(){return typeof REL!=="undefined"?REL:[]},tradeAt,tNorm,BCMD,expVisible,bprod,fmtN,trNm,
  get relMap(){return RELNOW},get BASEK(){return BASEK||""},get TRL(){return TRL},relUpdate,
  get FXRM(){return FXRM.matches},infoOpen:()=>!$("#info").hidden,borderMode,histKey,baseKey,get LR(){return LR},get LBLY(){return LBLY},get WT(){return GEOW},get HIST(){return HIST}};
-function loadML(){if(window.mlEngine&&mlEngine.start)return mlEngine.start();const sc=document.createElement("script");sc.src="ml.js?v=om12";sc.onload=()=>mlEngine.start();document.head.appendChild(sc);}
+function loadML(){if(window.mlEngine&&mlEngine.start)return mlEngine.start();const sc=document.createElement("script");sc.src="ml.js?v=om13";sc.onload=()=>mlEngine.start();document.head.appendChild(sc);}
 $("#bd").addEventListener("change",update);
 document.querySelectorAll("[data-pop]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();const el=$("#"+b.dataset.pop);const open=el.hidden;
  document.querySelectorAll(".pop").forEach(x=>x.hidden=true);document.querySelectorAll("[data-pop]").forEach(x=>x.setAttribute("aria-expanded","false"));
@@ -2476,11 +2476,11 @@ if(!Object.keys(FX).length){document.body.classList.add("no-fx");$("#cFx").check
 readout(null);eraPanel();
 }
 </script>
-<script src="capitulos.js?v=om1"></script>
+<script src="capitulos.js?v=om2"></script>
 <script src="fotos.js?v=om1"></script>
 <script src="modo_simples.js?v=om1"></script>
 <script src="../atlas-shared/interface2.js?v=sh2"></script>
-<script src="fluxos.js?v=om1"></script>
+<script src="fluxos.js?v=om2"></script>
 <script src="foco.js?v=om1"></script>
 <script src="boas_vindas.js?v=om1"></script>
 </body>
