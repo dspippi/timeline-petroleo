@@ -261,7 +261,7 @@
   var feitos=CAPS.filter(function(c){return (P[c.id]||{}).ok;}).length;
   var temas=ALL_TR.filter(function(t){return !t.cap;});
   panel.innerHTML='<div class="mch"><h3>Estudar</h3><span class="small">'+feitos+" de "+CAPS.length+" capítulos concluídos</span></div>"+
-   '<p class="mcl">Cinco capítulos em ordem: em cada passo o mapa vai ao ano e ao lugar certos e mostra só o que importa.</p>'+
+   '<p class="mcl">Oito capítulos em ordem: em cada passo o mapa vai ao ano e ao lugar certos e mostra só o que importa.</p>'+
    (tu?'<button type="button" class="mcont" data-cap="'+tu.id+'" data-go="'+Math.min(P[ult].i,tu.s.length-1)+'">Continuar: <b>'+esc(rotulo(tu))+" · "+esc(tu.t)+"</b> <small>passo "+(Math.min(P[ult].i,tu.s.length-1)+1)+" de "+tu.s.length+"</small></button>":"")+
    '<h4>A história, em ordem</h4><div class="mcg">'+CAPS.map(item).join("")+"</div>"+
    (temas.length?'<h4>Temas que atravessam as eras</h4><div class="mcg">'+temas.map(item).join("")+"</div>":"")+

@@ -24,7 +24,7 @@ h=h.replace(/(<div class="pop" id="popHelp" hidden>)[\s\S]*?(<div class="pop" id
    <h2 class="hh">Como usar o atlas</h2>
    <p class="hs">Comece por <b>Estudar</b> (história guiada) ou por <b>Explorar</b>. Tudo responde ao <b>ano</b> da linha do tempo, na base da tela. No alto, escolha o <b>Foco</b>: a região inteira ou um dos 8 países.</p>
    <div class="hgrid">
-    <section class="hc"><h3>🎓 Estudar</h3><p>Cinco capítulos em ordem. O primeiro explica impérios, religiões e povos antes do petróleo.</p></section>
+    <section class="hc"><h3>🎓 Estudar</h3><p>Oito capítulos em ordem. O primeiro explica impérios, religiões e povos antes do petróleo.</p></section>
     <section class="hc"><h3>🗺 Camadas</h3><p>Em <b>⚙ Filtros</b>, ligue <b>Povos e religiões</b> e <b>Impérios e mandatos</b>, além de campos, dutos e rotas.</p></section>
     <section class="hc"><h3>📈 Gráfico</h3><p><b>Geral</b> mostra a produção do país em foco, <b>Países</b> empilha os oito e <b>Mundo</b> compara com os grandes produtores.</p></section>
     <section class="hc"><h3>⏱ Linha do tempo</h3><p>De 1299 a hoje. As faixas mostram governantes e regimes do petróleo do país em foco.</p></section>
@@ -183,7 +183,7 @@ let m=rd('ml.js');
 m=rep(m,/const HOME=\[\[-75,-35\][^\n]*/,
   'const HOME=[[34,12],[63,40]],MERC_DEF=[[22,5],[76,45]],WORLD=[[-165,-48],[175,76]];\n'+
   'const FCTR=FOCO?PAISES.find(p=>p.k===FOCO).v:[49,27,4];\n'+
-  'const BRFIT=(()=>{const s={"":13,sa:12,ir:11,iq:6,kw:1.8,ae:3.6,qa:1.6,om:6,bh:.7}[FOCO];const c=FOCO?FCTR:[49.5,27.5];return [[c[0]-s,c[1]-s*.65],[c[0]+s,c[1]+s*.65]];})();\n'+
+  'const BRFIT=(()=>{const s={"":13,sa:12,ir:11,iq:6,kw:1.8,ae:3.6,qa:1.6,om:7.5,bh:.7}[FOCO];const c=FOCO?FCTR:[49.5,27.5];return [[c[0]-s,c[1]-s*.65],[c[0]+s,c[1]+s*.65]];})();\n'+
   'const isFoco=id=>FOCO_ISO.includes(String(id).padStart(3,"0"));');
 m=rep(m,/const RIVERS=\{[\s\S]*?\n\};/,'const RIVERS={\n  Tigre:{n:"Rio Tigre",c:[[39.7,38.4],[41.2,37.8],[42.5,37.1],[43.1,36.3],[43.7,34.6],[44.4,33.3],[46.2,32.5],[47.4,31.0]]},\n  Eufrates:{n:"Rio Eufrates",c:[[38.5,38.7],[38.0,37.0],[39.0,35.9],[41.0,34.5],[43.3,33.4],[44.4,32.5],[46.3,31.0],[47.4,31.0],[48.5,29.9]]},\n};');
 m=rep(m,'gs.filter(x=>String(x.id)==="076"||Number(x.id)===76)','gs.filter(x=>isFoco(x.id))');
@@ -257,6 +257,10 @@ m=rep(m,/  A\(\{id:"h-empl",type:"line",source:"empl",layout:\{visibility:"none"
 m=rep(m,'if(map.getLayer("h-emp"))map.setPaintProperty("h-emp","fill-opacity",.35);','');
 m=rep(m,/function scheduleHistPreload\(\)\{\n/,'function scheduleHistPreload(){\n  return; // os dados da região são locais: não há o que pré-carregar\n');
 m=rep(m,'if(!off)out.push(feat({type:"Point",coordinates:d[1]},{n:d[0],t,s:d[2]||1}));','if(!off)out.push(feat({type:"Point",coordinates:d[1]},d[3]?{n:t,t,s:3000,emp:1}:{n:d[0],t,s:d[2]||1}));');
+// enquadramento da parada: o quadro q (derivado de v/k) passa a incluir todos os destaques (hl), com folga
+m=rep(m,'let q=st&&st.q;\n','let q=st&&st.q;\n  if(q&&h){const P=trPts(h);if(P.length){const e=.05*Math.max(q[2]-q[0],q[3]-q[1])+.4;q=[Math.min(q[0],...P.map(p=>p[0]-e)),Math.min(q[1],...P.map(p=>p[1]-e)),Math.max(q[2],...P.map(p=>p[0]+e)),Math.max(q[3],...P.map(p=>p[1]+e))];}}\n');
+// globo: com um país em foco, o zoom sobe na proporção do enquadramento (antes ficava no zoom do mundo, <=2.6)
+m=rep(m,'const z=Math.max(1.2,Math.min(2.6,Math.log2(Math.min(w,h)/195)));','const z=Math.max(1.2,Math.min(2.6,Math.log2(Math.min(w,h)/195)))+(FOCO?Math.log2(13/((BRFIT[1][0]-BRFIT[0][0])/2)):0);');
 fs.writeFileSync(O+'ml.js',keys(m));
 // ---------------- modo estudar ----------------
 
@@ -264,7 +268,7 @@ fs.writeFileSync(O+'ml.js',keys(m));
 let ms=rd('modo_simples.js');
 ms=ms.replace(/var ORDEM_ANTIGA=\{[\s\S]*?\n \};/,'var ORDEM_ANTIGA={};');
 ms=rep(ms,/\/\* Link para a página de auditoria dos dados[\s\S]*$/,'');
-ms=rep(ms,'Oito capítulos e quatro trilhas:','Cinco capítulos em ordem:');
+ms=rep(ms,'Oito capítulos e quatro trilhas:','Oito capítulos em ordem:');
 fs.writeFileSync(O+'modo_simples.js',keys(ms));
 fs.writeFileSync(O+'modo_simples.css',keys(rd('modo_simples.css')));
 
@@ -272,7 +276,7 @@ fs.writeFileSync(O+'modo_simples.css',keys(rd('modo_simples.css')));
 let bv=rd('boas_vindas.js');
 bv=rep(bv,'Atlas Geopolítico do Brasil (desktop e celular)','Atlas do Oriente Médio');
 bv=rep(bv,/var TXT_D=\[[\s\S]*?\];\n  var TXT_M=\[[\s\S]*?\];\n/,
- `var TXT_D=[["Estudar","Cinco capítulos guiados. O primeiro explica impérios, religiões e povos antes do petróleo."],
+ `var TXT_D=[["Estudar","Oito capítulos guiados. O primeiro explica impérios, religiões e povos antes do petróleo."],
    ["Explorar","Campos, dutos, terminais, rotas pelos estreitos, povos e partilhas históricas."],
    ["Foco","Veja a região inteira ou um dos 8 países do Golfo, com seus governantes e regimes."],
    ["Linha do tempo","Na base da tela, de 1299 a hoje. Use ← e → para avançar."]];
