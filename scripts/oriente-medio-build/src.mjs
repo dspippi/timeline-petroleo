@@ -162,6 +162,10 @@ export const CAMPOS = [
   ["Marmul", "oil", "om", 55.2, 18.15, 1956, 1980, "óleo pesado do sul, com recuperação avançada", [[1956, 1974, "Dhofar Cities Service e PDO", "conc"], [1974, null, "PDO", "nac"]]],
   ["Khazzan", "gas", "om", 56.0, 22.0, 2000, 2017, "gás de reservatório fechado que sustenta o GNL omani", [[2000, null, "BP e OQ", "opep"]]],
   ["Awali (Jebel Dukhan)", "oil", "bh", 50.55, 26.03, 1932, 1933, "primeiro petróleo da costa árabe do Golfo (1932)", [[1930, 1975, "Bapco (SOCAL/Caltex)", "conc"], [1975, null, "Bapco (estatal)", "nac"]]],
+  ["Wafra", "oil", "kw", 47.9, 28.62, 1954, 1954, "campo terrestre da Zona Neutra, operado pela Chevron", [[1954, null, "Chevron (operadora; Zona Neutra)", "opep"]]],
+  ["Manifa", "oil", "sa", 48.98, 27.72, 1957, 1964, "campo marítimo de óleo pesado, desenvolvido por Aramco com ilhas artificiais e ampliado em 2013", [[1957, 1980, "Aramco", "conc"], [1980, null, "Saudi Aramco", "nac"]]],
+  ["Al Shaheen", "oil", "qa", 51.93, 26.6, 1992, 1994, "maior campo de petróleo do Catar, a cerca de 80 km ao norte de Doha; a descoberta formal foi em 1992", [[1992, 2017, "Maersk Oil (partilha com a QP)", "opep"], [2017, null, "North Oil Company (QatarEnergy 70%, TotalEnergies 30%)", "opp"]]],
+  ["Yibal", "oil", "om", 56.0, 22.17, 1962, 1969, "descoberto pela Shell no interior de Omã; teve pico de 225 mil bpd em 1997 após poços horizontais e depois declinou", [[1962, 1974, "PDO (Shell e sócias)", "conc"], [1974, null, "PDO (Estado omani e Shell)", "nac"]]],
 ];
 
 // Dutos: {n, t, y, yEnd?, st?, yp?, ops, desc, L}
@@ -642,6 +646,8 @@ export const EMPRESAS = [
   ["dubaip", "Dubai Petroleum", "Dubai Petroleum", "Operadora dos campos offshore de Dubai, de Conoco ao Estado.", "companhia privada, depois estatal", "produção offshore", "1963–hoje", "Dubai concede a área à Continental Oil (Conoco) em 1963; Fateh é descoberto em 1966 e exporta desde 1969. Em 2006 o governo cria a Dubai Petroleum Establishment, que assume o controle em 2007."],
   ["shell", "Shell (Catar)", "^Shell", "A Shell Company of Qatar, dona da concessão offshore do Catar.", "companhia anglo-holandesa", "exploração offshore", "1952–1977", "Recebe a concessão offshore em 1952 e perfura o primeiro poço marítimo em 1955. O Estado toma 25% em 1973, 60% em 1974 e todo o controle em fevereiro de 1977."],
   ["bapco", "Bapco (Bahrein)", "Bapco", "Pioneira do petróleo árabe no Golfo.", "estatal bareinita", "produção e refino", "1929–hoje", "Fundada pela SOCAL no Canadá para contornar as restrições britânicas, descobriu petróleo em 1932."],
+  ["chevron", "Chevron (ex-SOCAL e Texaco)", "Chevron", "Herdeira das duas sócias americanas que fundaram a Aramco.", "companhia americana", "operadora na Zona Neutra", "1933–hoje", "A Standard Oil of California (SOCAL) obteve a concessão saudita em 1933 e virou Chevron em 1984; incorporou a Texaco, sua sócia desde 1936, em 2001. Opera hoje o campo de Wafra, na Zona Neutra Arábia Saudita–Kuwait."],
+  ["north", "Maersk Oil / North Oil Company (Catar)", "Maersk|North Oil", "Da dinamarquesa Maersk à sociedade da QatarEnergy com a TotalEnergies.", "estrangeira e mista", "operadora de Al Shaheen", "1992–hoje", "A dinamarquesa Maersk Oil operou o campo marítimo de Al Shaheen por contrato de partilha de 1992 a 2017. A North Oil Company, formada em 2016 pela QatarEnergy (70%) e pela TotalEnergies (30%), venceu a licitação e assumiu a operação em julho de 2017."],
 ];
 
 export const CIDADES = [
@@ -671,6 +677,30 @@ export const GLOSSARIO = [
   ["linha", "Linha Vermelha", "Linha Vermelha", "Acordo de 1928 pelo qual os sócios da IPC só podiam explorar em conjunto dentro do antigo Império Otomano."],
   ["sete", "Sete Irmãs", "Sete Irmãs", "As sete companhias que dominaram o mercado até os anos 1970: Exxon, Mobil, SOCAL, Texaco, Gulf, Shell e BP."],
   ["golfo", "Golfo Pérsico", "Golfo Pérsico", "Nome tradicional em português. Os países árabes usam \"Golfo Arábico\", e a denominação é ela mesma um tema de disputa."],
+  ["ormuz", "Estreito de Ormuz", "Ormuz|Hormuz", "Passagem entre o Golfo Pérsico e o Golfo de Omã, com cerca de 39 km no ponto mais estreito. Por ela passa cerca de um quinto do petróleo consumido no mundo e boa parte do GNL do Catar."],
+  ["babel", "Bab el-Mandeb", "Bab el-Mandeb", "Estreito de cerca de 30 km entre o Iêmen e o Chifre da África, que liga o Mar Vermelho ao Golfo de Áden e leva ao Canal de Suez."],
+  ["suez", "Canal de Suez", "Canal de Suez|Suez", "Canal egípcio aberto em 1869 entre o Mediterrâneo e o Mar Vermelho. Nasser o nacionalizou em 1956."],
+  ["gnl", "GNL", "GNL", "Gás natural liquefeito: resfriado a cerca de −162 °C, ocupa cerca de 1/600 do volume e pode ir de navio onde não há gasoduto."],
+  ["opepmais", "OPEP+", "OPEP\\+", "Aliança de 2016 entre a OPEP e produtores de fora dela, liderados pela Rússia, para coordenar cortes e aumentos de produção."],
+  ["cotas", "Cotas da OPEP", "cotas?", "Limites de produção por país, adotados pela OPEP a partir de 1982 para sustentar o preço."],
+  ["royalty", "Royalties", "royalt\\w+", "Pagamento ao Estado proporcional ao que a concessionária produz, em geral um percentual fixo do valor ou do volume."],
+  ["cinq", "50/50", "50/50", "Divisão do lucro entre Estado e companhia, adotada na Arábia Saudita em 1950 e logo copiada pelos vizinhos. Aumentou muito a renda dos produtores sem tirar o controle das concessionárias."],
+  ["concessao", "Concessão", "concess\\w+", "Contrato em que o Estado cede a uma companhia, por décadas, o direito de explorar e vender o petróleo em troca de royalties. A saudita de 1933 durava 60 anos."],
+  ["nacionaliz", "Nacionalização", "nacionaliz\\w+", "Passagem do controle do petróleo das companhias estrangeiras para o Estado, total ou por participação. No Golfo ocorreu sobretudo entre 1951 e 1980."],
+  ["xeique", "Xeique", "xeiques?", "Título de chefe tribal e de governante de pequenos Estados do Golfo, como Kuwait, Catar e os emirados."],
+  ["tregua", "Estados da Trégua", "Estados da Trégua|Trucial", "Xeicados da costa árabe do Golfo que assinaram tratados de proteção com o Reino Unido a partir de 1820. Em 1971 formaram os Emirados Árabes Unidos."],
+  ["sykes", "Sykes–Picot", "Sykes[–-]Picot", "Acordo secreto de 1916 entre Reino Unido e França para dividir as províncias árabes do Império Otomano."],
+  ["mandato", "Mandatos", "mandatos?", "Tutela concedida pela Liga das Nações a Reino Unido e França sobre os territórios árabes otomanos, definida em San Remo em 1920."],
+  ["balfour", "Declaração Balfour", "Balfour", "Carta de 1917 em que o governo britânico apoiou um \"lar nacional judaico\" na Palestina."],
+  ["mossadegh", "Mossadegh", "Mossadegh", "Primeiro-ministro iraniano que nacionalizou a Anglo-Iranian em 1951. Foi derrubado em 1953 por um golpe apoiado por EUA e Reino Unido."],
+  ["shatt", "Shatt al-Arab", "Shatt al-Arab", "Rio formado pela junção do Tigre e do Eufrates, com fronteira entre Irã e Iraque. A disputa sobre ele foi uma das causas da guerra de 1980."],
+  ["zonaneutra", "Zona Neutra", "Zona Neutra", "Faixa entre a Arábia Saudita e o Kuwait, definida em 1922 e explorada em conjunto. Inclui os campos de Wafra e Khafji."],
+  ["jcpoa", "JCPOA", "JCPOA", "Acordo nuclear de 2015 entre o Irã e as grandes potências, que trocava limites ao programa nuclear por alívio de sanções. Os EUA saíram dele em 2018."],
+  ["houthis", "Houthis", "houthis?", "Movimento xiita zaidita do Iêmen, apoiado pelo Irã, que controla a capital Saná desde 2014 e ataca navios no Mar Vermelho desde 2023."],
+  ["ociosa", "Capacidade ociosa", "capacidade ociosa", "Produção que um país pode ligar em poucos meses. A Arábia Saudita guarda a maior parte da reserva mundial, o que a torna produtora de última instância."],
+  ["brent", "Brent e Dubai", "Brent|Dubai/Omã", "Referências de preço do petróleo: o Brent, do Mar do Norte, para o Atlântico, e o Dubai/Omã, que guia as vendas do Golfo para a Ásia."],
+  ["fundosob", "Fundo soberano", "fundos? soberanos?", "Fundo estatal que investe a renda do petróleo no exterior. O do Kuwait, criado em 1953, é considerado o primeiro."],
+  ["bpd", "Barril por dia", "bpd|mb/d|kbpd", "Unidade de produção: 1 barril = cerca de 159 litros. \"mb/d\" é milhão de barris por dia."],
 ];
 
 // ---------- camadas históricas e de povos (polígonos esquemáticos, não são fronteiras) ----------
