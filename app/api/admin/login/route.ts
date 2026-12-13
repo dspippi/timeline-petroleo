@@ -1,20 +1,28 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createHmac } from "crypto";
+import { computeAdminToken, getAdminCredentials, safeEqual } from "@/lib/adminAuth";
 
 export async function POST(req: NextRequest) {
-  const { password } = await req.json();
-
-  const expected = process.env.ADMIN_PASSWORD;
-  if (!expected) {
-    return NextResponse.json({ error: "ADMIN_PASSWORD não configurado" }, { status: 500 });
+  const creds = getAdminCredentials();
+  if (!creds) {
+    return NextResponse.json(
+      { error: "ADMIN_PASSWORD e ADMIN_SECRET não configurados" },
+      { status: 500 }
+    );
   }
 
-  if (password !== expected) {
+  let password = "";
+  try {
+    const body = await req.json();
+    if (typeof body?.password === "string") password = body.password;
+  } catch {
+    return NextResponse.json({ error: "Requisição inválida" }, { status: 400 });
+  }
+
+  if (!safeEqual(password, creds.password)) {
     return NextResponse.json({ error: "Senha incorreta" }, { status: 401 });
   }
 
-  const secret = process.env.ADMIN_SECRET ?? "dev-secret";
-  const token = createHmac("sha256", secret).update(password).digest("hex");
+  const token = await computeAdminToken(creds.secret, password);
 
   const res = NextResponse.json({ ok: true });
   res.cookies.set("admin_token", token, {

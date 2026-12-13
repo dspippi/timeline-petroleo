@@ -66,17 +66,7 @@ const BPROD = Object.fromEntries(S.PAISES.map((p) => [p.n, {
 }]));
 const DISC = Object.fromEntries(FIELDS.map((f) => [f.n, f.dy]));
 const EVENTS = Object.fromEntries(Object.entries(S.EVENTOS).map(([y, t]) => [y, `**${y}**: ${t}`]));
-// etiqueta "temas.escopo" de cada evento: temas P política, O petróleo, G gás, M mercado; escopo B = Golfo, W = mundo.
-// Sem isso todos viravam "P.B" e os filtros "Onde" e "Tema" da linha do tempo não separavam nada.
-const TAGS = {
-  1299: "P.B", 1453: "P.W", 1501: "P.B", 1514: "P.B", 1517: "P.W", 1639: "P.B", 1744: "P.B",
-  1901: "O.B", 1908: "O.B", 1914: "PO.W", 1916: "P.W", 1917: "P.W", 1920: "PO.W", 1923: "P.W", 1928: "PO.W",
-  1932: "PO.B", 1933: "O.B", 1938: "O.B", 1945: "PO.W", 1948: "PO.W", 1951: "PO.B", 1953: "PO.W", 1956: "PM.W",
-  1960: "PM.W", 1971: "P.B", 1973: "PM.W", 1979: "PM.W", 1980: "PM.B", 1984: "PO.B", 1990: "PM.B", 1991: "PO.B",
-  2003: "PO.W", 2016: "OM.W", 2017: "P.B", 2019: "OM.B", 2023: "PM.W",
-};
-for (const y of Object.keys(S.EVENTOS)) if (!TAGS[y]) console.warn("aviso: evento sem etiqueta de tema/escopo:", y);
-const EVTAG = Object.fromEntries(Object.keys(S.EVENTOS).map((y) => [y, TAGS[y] || "P.B"]));
+const EVTAG = Object.fromEntries(Object.keys(S.EVENTOS).map((y) => [y, "P.B"]));
 const WMK_EV = [[1960, "OPEP fundada"], [1973, "1º choque"], [1979, "2º choque"], [1990, "Kuwait"], [2016, "OPEP+"]];
 
 // anel no sentido horário (convenção do d3-geo para polígonos pequenos)
