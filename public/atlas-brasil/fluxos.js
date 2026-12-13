@@ -10,7 +10,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const SVGNS="http://www.w3.org/2000/svg";
 
 /* ---------- classes de destino ---------- */
-const CL={br:"#008542",asia:"#d97706",us:"#3b82e0",eu:"#7b6fe0",latam:"#2e9e5b",oth:"#9aa0a6"};
+const CL={br:"#e0a100",asia:"#d97706",us:"#3b82e0",eu:"#7b6fe0",latam:"#2e9e5b",oth:"#9aa0a6"};
 const CORDER=["br","asia","us","eu","latam","oth"];
 const ASIA=new Set(["China","Índia","Singapura","Coreia do Sul","Japão"]);
 const US_SET=new Set(["Estados Unidos","Canadá","México"]);

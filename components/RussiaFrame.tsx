@@ -26,9 +26,9 @@ export default function RussiaFrame() {
     const safeHash = VALID_HASH.test(rawHash) ? rawHash : "";
 
     if (isNarrow && !forceDesktop) {
-      setSrc(MOBILE_BASE + safeHash);
+      setSrc(`${MOBILE_BASE}?embed=1${safeHash}`);
     } else {
-      setSrc(DESKTOP_BASE + safeHash);
+      setSrc(`${DESKTOP_BASE}?embed=1${safeHash}`);
     }
 
     function onMessage(e: MessageEvent) {

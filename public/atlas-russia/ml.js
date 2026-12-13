@@ -132,7 +132,7 @@ async function histData(P){
     if(P.m==="emp"){shape=C.HIST[String(P.hk)];}
     else{const gs=wtopo.objects.countries.geometries;shape=topojson.merge(wtopo,gs.filter(x=>C.USSR_IDS.has(x.id)));
       inner=lines(topojson.mesh(wtopo,wtopo.objects.countries,(a,b)=>a!==b&&C.USSR_IDS.has(a.id)&&C.USSR_IDS.has(b.id)));}
-    const b=P.base?await fetchJson("base_"+P.base+".json"):null;
+    const b=P.base?await fetchJson(SHARED+"base_"+P.base+".json"):null;
     let L=b?b.l.map(x=>[x[0],x[1],x[2]]).concat(C.LX[P.base]||[]):C.COUNTRIES.map(x=>[x[0],x[1],x[2]]);
     if(P.m==="emp")L=L.filter(d=>C.KEEPIN.has(d[0])||!d3.geoContains(shape,d[1]));
     const bc=P.m==="emp"&&P.hk<=1600?d3.geoCentroid(shape):[88,61];

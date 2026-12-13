@@ -345,6 +345,18 @@
   }).observe(info,{childList:true,attributes:true,attributeFilter:["hidden"]});
  }
 
+ // botão para voltar à página inicial da aplicação (oculto apenas quando ?embed=1, pois o frame pai já exibe a barra)
+ (function(){
+  if(new URLSearchParams(location.search).get("embed")==="1")return;
+  var hdr=$(".mhdr");if(!hdr||hdr.querySelector(".mhdr-home"))return;
+  var a=document.createElement("a");
+  a.className="mhdr-home";a.href="/";a.target="_top";
+  a.setAttribute("aria-label","Voltar à página inicial");
+  a.title="Voltar à página inicial da aplicação";
+  a.textContent="← Portal";
+  hdr.insertBefore(a,hdr.firstChild);
+ })();
+
  // oculta o botão de Derivados automaticamente quando o país não tem dados com t==="ref"
  (function(){
   var cb=$("#pRef"),lbl=cb&&cb.closest(".pb-i");if(!lbl)return;

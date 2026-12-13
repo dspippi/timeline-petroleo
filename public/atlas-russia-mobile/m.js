@@ -1,12 +1,12 @@
 // Atlas móvel da Rússia: modo Explorar (mapa OU gráfico) + capítulos guiados.
-// Reusa os dados de /atlas-russia/ (data.js, capitulos.js, fotos.js, quadros.js, hist_hi, base_*.json) e ativos compartilhados de /atlas-shared/.
+// Reusa os dados de /atlas-russia/ (data.js, capitulos.js, fotos.js, quadros.js, hist_hi) e ativos compartilhados de /atlas-shared/ (inclui os mapas-base históricos base_*.json).
 (()=>{
 const $=s=>document.querySelector(s);
 const D=window.D||"/atlas-russia/";
 const DS=window.DS||"../atlas-shared/";
 const QS=new URLSearchParams(location.search);
 const EMBEDDED=window.self!==window.top||QS.get("embed")==="1";
-if(EMBEDDED)document.body.classList.add("embedded");
+if(QS.get("embed")==="1")document.body.classList.add("embedded");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*([^*]+?)\*/g,"<i>$1</i>").replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
 const flagSrc=cc=>window.flagSrc?window.flagSrc(cc):(DS+"flags/"+cc+".svg");
@@ -83,7 +83,7 @@ function frameQ(ms){
 $("#reset").onclick=()=>(CURQ=null,svg).transition().duration(350).call(zoom.transform,d3.zoomIdentity);
 
 function baseKey(Y){if(Y<1946)return BASEY.filter(b=>b<=Math.min(Y,1945)).pop()||1500;return Y<1992?(Y<1948?1945:1960):null;}
-async function loadBase(k){if(BASE[k])return BASE[k];const p=fetch(D+"base_"+k+".json").then(r=>{if(!r.ok)throw new Error("base_"+k+" HTTP "+r.status);return r.json();}).catch(e=>{delete BASE[k];throw e;});return BASE[k]=p;}
+async function loadBase(k){if(BASE[k])return BASE[k];const p=fetch("../atlas-shared/base_"+k+".json").then(r=>{if(!r.ok)throw new Error("base_"+k+" HTTP "+r.status);return r.json();}).catch(e=>{delete BASE[k];throw e;});return BASE[k]=p;}
 async function initGeo(){
  const fj=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+" HTTP "+r.status);return r.json();});
  const [t,h]=await Promise.all([fj(DS+"world_hi.json"),fj(D+"hist_hi.json")]);

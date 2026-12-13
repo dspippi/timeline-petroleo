@@ -7,6 +7,8 @@
 body.mh .stage{padding:0}
 body.mh .mapbox{border:0;border-radius:0}
 body.mh .mhdr{padding:5px 14px;background:var(--surf);border-bottom:1px solid var(--bdr);box-shadow:0 1px 0 var(--bdr);flex-wrap:nowrap}
+body.mh .mhdr .mhdr-home{display:inline-flex;align-items:center;gap:4px;height:calc(28px*var(--fz));padding:0 9px;border-radius:8px;border:1px solid var(--bdr);background:var(--bg);color:var(--ink);text-decoration:none;font-size:calc(12.5px*var(--fz));font-weight:700;flex:none;white-space:nowrap;transition:background .14s ease,border-color .14s ease,color .14s ease}
+body.mh .mhdr .mhdr-home:hover{background:var(--surf2);border-color:var(--verde);color:var(--verde)}
 body.mh .mhdr h1{padding-left:10px;border-left:3px solid var(--verde);letter-spacing:-.01em}
 body.mh .mhdr .mseg{border:1px solid var(--bdr);background:var(--surf2);padding:2px;border-radius:9px;gap:2px}
 body.mh .mhdr .mseg button{border:0;border-radius:7px;background:transparent;color:var(--mute);padding:0 12px;min-height:calc(26px*var(--fz));height:calc(26px*var(--fz));transition:background .14s ease,color .14s ease}

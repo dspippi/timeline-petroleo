@@ -23,11 +23,11 @@ export default function HomePage() {
               Geopolítica da Energia
             </h1>
             <p className="mt-3 text-sm sm:text-base text-content-secondary leading-relaxed">
-              Escolha um dos estudos interativos abaixo para explorar a cronologia histórica do petróleo ou os atlas cartográficos da Rússia e do Brasil.
+              Escolha um dos estudos interativos abaixo para explorar a cronologia histórica do petróleo ou os atlas cartográficos da Rússia, do Brasil e do Oriente Médio.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
             {/* Card 1: Timeline do Petróleo */}
             <Link
               href="/timeline"
@@ -129,11 +129,11 @@ export default function HomePage() {
             {/* Card 3: Atlas Geopolítico do Brasil */}
             <Link
               href="/brasil"
-              className="group relative flex flex-col justify-between rounded-2xl border border-line bg-surface p-6 sm:p-8 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-line-strong hover:shadow-panel focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008542]"
+              className="group relative flex flex-col justify-between rounded-2xl border border-line bg-surface p-6 sm:p-8 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-line-strong hover:shadow-panel focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e0a100]"
             >
               <div>
                 <div className="flex items-center justify-between gap-4 mb-6">
-                  <span className="h-1 w-12 rounded-full bg-[#008542]" aria-hidden="true" />
+                  <span className="h-1 w-12 rounded-full bg-[#fdc82f]" aria-hidden="true" />
                   <svg
                     viewBox="0 0 24 24"
                     fill="none"
@@ -141,7 +141,7 @@ export default function HomePage() {
                     strokeWidth="1.6"
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    className="w-5 h-5 text-[#008542] dark:text-[#34d399]"
+                    className="w-5 h-5 text-[#8a6300] dark:text-[#fbbf24]"
                     aria-hidden="true"
                   >
                     <circle cx="12" cy="12" r="9" />
@@ -164,7 +164,7 @@ export default function HomePage() {
               </div>
 
               <div className="mt-8 pt-5 border-t border-line-subtle flex items-center justify-between">
-                <span className="text-sm font-semibold text-[#008542] dark:text-[#34d399] inline-flex items-center gap-1.5">
+                <span className="text-sm font-semibold text-[#8a6300] dark:text-[#fbbf24] inline-flex items-center gap-1.5">
                   Acessar Atlas
                   <span className="transition-transform group-hover:translate-x-1" aria-hidden="true">
                     →
@@ -173,6 +173,34 @@ export default function HomePage() {
                 <span className="text-xs text-content-tertiary">
                   Mapa &amp; Capítulos
                 </span>
+              </div>
+            </Link>
+
+            {/* Card 4: Atlas Geopolítico do Oriente Médio */}
+            <Link
+              href="/oriente-medio"
+              className="group relative flex flex-col justify-between rounded-2xl border border-line bg-surface p-6 sm:p-8 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-line-strong hover:shadow-panel focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008542]"
+            >
+              <div>
+                <span className="block h-1 w-12 rounded-full bg-[#008542] mb-6" aria-hidden="true" />
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-content-tertiary">
+                  Atlas Cartográfico · 1299–Hoje
+                </p>
+                <h2 className="mt-2 text-xl sm:text-2xl font-bold tracking-tight text-content-primary">
+                  Atlas Geopolítico do Oriente Médio
+                </h2>
+                <p className="mt-3 text-sm text-content-secondary leading-relaxed">
+                  Impérios, povos e religiões, Sykes-Picot e o petróleo e gás de oito países do Golfo Pérsico, com capítulos guiados.
+                </p>
+              </div>
+              <div className="mt-8 pt-5 border-t border-line-subtle flex items-center justify-between">
+                <span className="text-sm font-semibold text-[#008542] dark:text-[#34d399] inline-flex items-center gap-1.5">
+                  Acessar Atlas
+                  <span className="transition-transform group-hover:translate-x-1" aria-hidden="true">
+                    →
+                  </span>
+                </span>
+                <span className="text-xs text-content-tertiary">Versão inicial</span>
               </div>
             </Link>
           </div>

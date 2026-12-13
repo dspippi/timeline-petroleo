@@ -6,7 +6,7 @@ const D=window.D||"/atlas-brasil/";
 const DS=window.DS||"../atlas-shared/";
 const QS=new URLSearchParams(location.search);
 const EMBEDDED=window.self!==window.top||QS.get("embed")==="1";
-if(EMBEDDED)document.body.classList.add("embedded");
+if(QS.get("embed")==="1")document.body.classList.add("embedded");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*([^*]+?)\*/g,"<i>$1</i>").replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -239,7 +239,7 @@ const wget=(root,c,k,y)=>{const d=WPD&&WPD[root]&&WPD[root][c]&&WPD[root][c][k];
 const wv=(c,k,y)=>wget("c",c,k,y),bv=(n,k,y)=>wget("b",n,k,y);
 const bsh=(n,k,y)=>{const v=bv(n,k,y),w=wv("Mundo",k,y);return v!=null&&w?v/w*100:null;};
 const wBr=(k,y)=>{const b=wv("Brasil",k,y),w=wv("Mundo",k,y);return{b:b!=null&&w?b/w*100:null,w};};
-const WHL=[["Estados Unidos","#2f6fd6"],["Arábia Saudita","#1b7f3b"],["Rússia","#d32f2f"],["Brasil","#008542"]];
+const WHL=[["Estados Unidos","#2f6fd6"],["Arábia Saudita","#1b7f3b"],["Rússia","#d32f2f"],["Brasil","#e0a100"]];
 const WBL=[["OPEP","#7b3fa0"],["OPEP+","#a0522d"],["Oriente Médio","#e07b00"]];
 const WMK=typeof WMK_EV!=="undefined"?WMK_EV:[];
 // comércio por país
@@ -262,7 +262,7 @@ function tradeSeries(k,years){const cv=k==="g"?BCMD:1;
 // produção por empresa (Brasil)
 const CCOL={
  cnp:"#8d6e63",petrobras:"#008542",shell:"#f9a825",equinor:"#e11d48",total:"#e64a19",galp:"#ea580c",
- cnooc:"#0284c7",cnpc:"#d81b60",exxon:"#455a64",chevron:"#0097a7",prio:"#7c3aed",brava:"#16a34a",
+ cnooc:"#0284c7",cnpc:"#d81b60",exxon:"#455a64",chevron:"#0097a7",prio:"#7c3aed",brava:"#c98a01",
  eneva:"#2563eb",repsol:"#dc2626",karoon:"#0d9488",transpetro:"#475569",tag:"#6366f1",nts:"#0891b2",tbg:"#65a30d",outras:"#c9cdd1"
 };
 const cpAt=(A,y)=>{if(!A||!A.length||y<A[0][0])return 0;for(let i=1;i<A.length;i++)if(y<=A[i][0]){const[a,va]=A[i-1],[b,vb]=A[i];return va+(vb-va)*(y-a)/(b-a);}return A[A.length-1][1];};
@@ -359,8 +359,8 @@ function chart(){if(VIEW!=="chart")return;
    const L2=(f,def=()=>true)=>d3.line().defined(y=>def(y)&&f(y)!=null).x(y=>x(y)).y(y=>yL(f(y))).curve(d3.curveMonotoneX)(vis);
    WBL.forEach(([n,c])=>{if(n==="OPEP+"){g.append("path").attr("d",L2(y=>bsh(n,k,y),y=>y<=2017)).attr("fill","none").attr("stroke",c).attr("stroke-opacity",.45).attr("stroke-width",2).attr("stroke-dasharray","5 4");g.append("path").attr("d",L2(y=>bsh(n,k,y),y=>y>=2017)).attr("fill","none").attr("stroke",c).attr("stroke-width",2.6);}
     else g.append("path").attr("d",L2(y=>bsh(n,k,y),y=>n!=="OPEP"||y>=1960)).attr("fill","none").attr("stroke",c).attr("stroke-width",2.6);});
-   g.append("path").attr("d",L2(y=>wBr(k,y).b)).attr("fill","none").attr("stroke","#008542").attr("stroke-width",3);
-   legend=[...WBL,["Brasil","#008542"]].map(([n,c])=>[c,n]);}
+   g.append("path").attr("d",L2(y=>wBr(k,y).b)).attr("fill","none").attr("stroke","#e0a100").attr("stroke-width",3);
+   legend=[...WBL,["Brasil","#e0a100"]].map(([n,c])=>[c,n]);}
   else{const mx=d3.max(vis,y=>d3.max(["URSS",...WHL.map(h=>h[0])],c=>wv(c,k,y)||0))||1;
    yL=d3.scaleLinear(nice(0,mx*1.06),[yb,m.t]);axisL(yL,col,unit);
    const ln=c=>d3.line().defined(y=>wv(c,k,y)!=null).x(y=>x(y)).y(y=>yL(wv(c,k,y))).curve(d3.curveMonotoneX)(vis);
@@ -422,7 +422,7 @@ const SRC={s:"<b>Séries.</b> Produção nacional: ANP (Anuário Estatístico e 
 $("#csrc").onclick=()=>openSheet(`<h3>Fonte e notas</h3><p>${SRC[CM]}</p><p><a href="/atlas-brasil/dados.html?from=mobile" style="color:var(--verde);font-weight:700">Abrir tabela completa de dados e fontes →</a></p>`);
 
 // ---------- fluxos (Sankey: bacias → rotas → destinos do Brasil) ----------
-const SK_CL={br:"#008542",asia:"#d97706",us:"#3b82e0",eu:"#7b6fe0",latam:"#2e9e5b",oth:"#9aa0a6"};
+const SK_CL={br:"#e0a100",asia:"#d97706",us:"#3b82e0",eu:"#7b6fe0",latam:"#2e9e5b",oth:"#9aa0a6"};
 const SK_CORDER=["br","asia","us","eu","latam","oth"];
 const SK_ASIA=new Set(["China","Índia","Singapura","Coreia do Sul","Japão"]);
 const SK_US=new Set(["Estados Unidos","Canadá","México"]);

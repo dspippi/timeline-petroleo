@@ -6,7 +6,7 @@
     "Afeganistão": "af", "Alemanha": "de", "Alemanha Ocidental": "de", "Alemanha Oriental": "de",
     "Angola": "ao", "Arábia Saudita": "sa", "Argélia": "dz", "Argentina": "ar", "Armênia": "am",
     "Áustria": "at", "Belarus": "by", "Bielorrússia": "by", "Bélgica": "be", "Bolívia": "bo",
-    "Brasil": "br", "Bulgária": "bg", "Canadá": "ca", "Catar": "qa", "Cazaquistão": "kz",
+    "Brasil": "br", "Bulgária": "bg", "Canadá": "ca", "Catar": "qa", "Kuwait": "kw", "Omã": "om", "Bahrein": "bh", "Cazaquistão": "kz",
     "Chile": "cl", "China": "cn", "Colômbia": "co", "Coreia do Sul": "kr", "Cuba": "cu",
     "Dinamarca": "dk", "Egito": "eg", "Emirados Árabes": "ae", "Emirados Árabes Unidos": "ae",
     "Eslováquia": "sk", "Espanha": "es", "Estados Unidos": "us", "EUA": "us", "Estônia": "ee",

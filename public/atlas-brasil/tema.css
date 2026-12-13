@@ -1,0 +1,29 @@
+/* Tema amarelo do Atlas do Brasil (desktop e celular). O verde de base virou dourado escuro nos textos;
+   aqui os fundos sólidos ficam amarelos, com texto escuro. */
+html body .trailp .trd button.on{background:#fdc82f!important;color:#111418!important;border-color:#e0a101!important}
+html body .evb .erab{background:#fdc82f!important;color:#111418!important;border-color:#e0a101!important}
+html body button.on:not(.trg){background:#fdc82f!important;color:#111418!important;border-color:#e0a101!important}
+html body #zLeg[aria-expanded=true]{background:#fdc82f!important;color:#111418!important;border-color:#e0a101!important}
+html body .mseg button.on{background:#fdc82f!important;color:#111418!important;border-color:#e0a101!important}
+html body .mhdr .mseg button.on{background:#fdc82f!important;color:#111418!important;border-color:#e0a101!important}
+html body .mzoom button.on{background:#fdc82f!important;color:#111418!important;border-color:#e0a101!important}
+html body .mcap .mcont{background:#fdc82f!important;color:#111418!important;border-color:#e0a101!important}
+html body #trail .mqnext{background:#fdc82f!important;color:#111418!important;border-color:#e0a101!important}
+html body #sideTab:hover{background:#fdc82f!important;color:#111418!important;border-color:#e0a101!important}
+html body #rightTab:hover{background:#fdc82f!important;color:#111418!important;border-color:#e0a101!important}
+html body #rFilterBtn:hover{background:#fdc82f!important;color:#111418!important;border-color:#e0a101!important}
+html body #rFilterBtn.on{background:#fdc82f!important;color:#111418!important;border-color:#e0a101!important}
+html body .wc-fuel button.on{background:#fdc82f!important;color:#111418!important;border-color:#e0a101!important}
+html body .seg button.on{background:#fdc82f!important;color:#111418!important;border-color:#e0a101!important}
+html body .sk-sc.on{background:#fdc82f!important;color:#111418!important;border-color:#e0a101!important}
+html body .capnav button.pri{background:#fdc82f!important;color:#111418!important;border-color:#e0a101!important}
+html #bv .bv-go{background:#fdc82f!important;color:#111418!important;border-color:#e0a101!important}
+html body .grip:hover::before{background:#e0a101!important}
+html body .ws-split:hover{background:#e0a101!important}
+html body .ws-split.drag{background:#e0a101!important}
+html body .pdock::before{background:#e0a101!important}
+html body .eraband .yrguide{background:#e0a101!important}
+html #slider::-webkit-slider-thumb{background:#e0a101!important}
+html #slider::-moz-range-thumb{background:#e0a101!important}
+html body input[type=range],html body input[type=checkbox],html #bv .bv-nv input{accent-color:#f2b705!important}
+html #bv .bv-card{border-top-color:#fdc82f}
