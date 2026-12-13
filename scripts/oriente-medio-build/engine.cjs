@@ -22,26 +22,35 @@ h=h.replace(/aria-label="Mapa do Brasil[^"]*"/,'aria-label="Mapa do Golfo Pérsi
 // ajuda e fontes
 h=h.replace(/(<div class="pop" id="popHelp" hidden>)[\s\S]*?(<div class="pop" id="popSrc" hidden>)/,(m,a,b)=>a+`
    <h2 class="hh">Como usar o atlas</h2>
-   <p class="hs">Comece por <b>Estudar</b> (história guiada) ou por <b>Explorar</b>. Tudo responde ao <b>ano</b> da linha do tempo, na base da tela. No alto, escolha o <b>Foco</b>: a região inteira ou um dos 8 países.</p>
+   <p class="hs">Comece por <b>Estudar</b> (história guiada) ou <b>Explorar</b> (atlas completo). Mapa, textos e gráfico seguem o <b>ano</b> da linha do tempo, na base da tela. A origem dos dados está no botão <b>Fontes</b>. No alto, o <b>Foco</b> escolhe a região inteira ou um dos 8 países.</p>
    <div class="hgrid">
-    <section class="hc"><h3>🎓 Estudar</h3><p>Oito capítulos em ordem. O primeiro explica impérios, religiões e povos antes do petróleo.</p></section>
-    <section class="hc"><h3>🗺 Camadas</h3><p>Em <b>⚙ Filtros</b>, ligue <b>Povos e religiões</b> e <b>Impérios e mandatos</b>, além de campos, dutos e rotas.</p></section>
-    <section class="hc"><h3>📈 Gráfico</h3><p><b>Geral</b>, <b>Países</b>, <b>Comércio</b>, <b>Empresas</b>, <b>Fluxos</b> (Sankey de rotas) e <b>Mundo</b>.</p></section>
-    <section class="hc"><h3>⏱ Linha do tempo</h3><p>De 1299 a hoje. As faixas mostram governantes e regimes do petróleo do país em foco.</p></section>
+    <section class="hc"><h3>🎓 Estudar</h3><p>Oito capítulos e três temas que atravessam as eras. Cada parada leva o mapa ao ano e ao lugar certos. <kbd>←</kbd> <kbd>→</kbd> avançam, <kbd>Esc</kbd> volta à lista.</p></section>
+    <section class="hc"><h3>⏱ Linha do tempo</h3><p>De 1299 a hoje. Arraste o ano; <b>◀ ▶</b> pulam de evento em evento, <b>« »</b> de bloco em bloco, <b>⏭</b> vai para hoje. <b>▶ Narrar</b> avança sozinho.</p></section>
+    <section class="hc"><h3>🗺 Mapa e camadas</h3><p><b>+ −</b> aproximam; <b>Mercator</b> ou <b>Globo</b> mudam a projeção. Em <b>⚙ Filtros</b>, escolha uma visão pronta ou ligue camadas, como <b>Povos e religiões</b> e <b>Sykes–Picot (1916)</b>.</p></section>
+    <section class="hc"><h3>📈 Gráfico</h3><p>Geral, Países, Comércio, Empresas, Fluxos e Mundo, em petróleo ou gás. Passe o mouse para ver um ano e clique para escolhê-lo. O <b>ⓘ</b> mostra a fonte do que está na tela.</p></section>
+    <section class="hc"><h3>🔎 Busca e fichas</h3><p>Clique em um item do mapa ou do gráfico para abrir a ficha. A busca (<kbd>/</kbd>) encontra campos, dutos, empresas, governantes, eventos, países, cidades e anos.</p></section>
+    <section class="hc"><h3>⌨ Atalhos e leitura</h3><p><kbd>←</kbd> <kbd>→</kbd> evento (com <kbd>Shift</kbd>, bloco) · <kbd>Home</kbd> <kbd>End</kbd> início e hoje · <kbd>+</kbd> <kbd>−</kbd> zoom · <kbd>W A S D</kbd> mover · <kbd>B</kbd> Golfo · <kbd>M</kbd> mundo. <b>A− A+</b> mudam o texto; <b>☾</b> muda o tema.</p></section>
    </div>
   </div>
   `+b);
 h=h.replace(/(<div class="pop" id="popSrc" hidden>)[\s\S]*?(<\/header>)/,(m,a,b)=>a+`
-   <h3>Fontes e notas · Golfo Pérsico</h3>
+   <h3>Fontes e notas · Golfo Pérsico (1299–hoje)</h3>
+   <h4>Dados</h4>
    <ul>
-    <li><b>Produção:</b> Energy Institute, <i>Statistical Review of World Energy</i> (via Our World in Data). Omã e Bahrein são estimativas aproximadas. Preço: Brent e séries históricas.</li>
-    <li><b>Campos, dutos e terminais:</b> posições e traçados aproximados, para estudo.</li>
-    <li><b>Povos, religiões e partilhas:</b> manchas <b>esquemáticas</b> de predomínio. Não são fronteiras, há minorias e sobreposição em toda parte.</li>
-    <li><b>Nome do golfo:</b> usamos "Golfo Pérsico", tradicional em português. Os países árabes usam "Golfo Arábico".</li>
-    <li><b>Fronteiras históricas (1299–1991):</b> <a href="https://github.com/Seshat-Global-History-Databank/cliopatria" target="_blank" rel="noopener">Cliopatria</a> (Seshat), licença CC BY 4.0, diz quem governa cada lugar em cada ano; o traçado vem das províncias do <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> 1:10m (ponto a cada ~3,5 km). Onde um Estado dividia uma província atual, a linha de corte é a da Cliopatria; no deserto, antes do século XX, esses limites eram fluidos. Datas e nomes da Arábia Saudita e do Irã ajustados à cronologia do atlas. Fora da região, mapas-base compartilhados entre os atlas do projeto (Natural Earth).</li>
-    <li><b>Mapa base:</b> Natural Earth.</li>
+    <li><b>Produção:</b> <i>Statistical Review of World Energy</i> 2026 (Energy Institute, EI), 1965–2024. Antes de 1965, EI via Our World in Data e The Shift Data Portal; gás de 1955–1969 estimado a partir da OPEP. Omã e Bahrein incluem estimativas.</li>
+    <li><b>Empresas e campos:</b> Saudi Aramco, NIOC, SOMO, KPC, ADNOC, QatarEnergy, PDO e Bapco; valores aproximados.</li>
+    <li><b>Preços e câmbio:</b> Brent, TTF e JKM: EI. Câmbio: FMI e bancos centrais (aproximado).</li>
+    <li><b>Comércio:</b> OPEP (<i>Annual Statistical Bulletin</i>), IEA, EI, JODI, Kpler e GIIGNL (GNL); por país, sempre aproximado.</li>
+    <li><b>Dutos e fluxos:</b> estimativa pela capacidade dos dutos e pelo balanço regional.</li>
    </ul>
-   <p class="small">Versão inicial do atlas, em revisão.</p>
+   <h4>Mapas e imagens</h4>
+   <ul>
+    <li><b>Fronteiras históricas (1299–1991):</b> <a href="https://github.com/Seshat-Global-History-Databank/cliopatria" target="_blank" rel="noopener">Cliopatria</a> (Seshat, CC BY 4.0) diz quem governa cada lugar em cada ano; o traçado segue as províncias do <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> 1:10m. No deserto, antes do século XX, os limites eram fluidos. Datas e nomes da Arábia Saudita e do Irã ajustados à cronologia do atlas.</li>
+    <li><b>Demais mapas:</b> <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (atuais) e, fora da região, <a href="https://github.com/aourednik/historical-basemaps" target="_blank" rel="noopener">historical-basemaps</a>.</li>
+    <li><b>Povos e religiões:</b> manchas esquemáticas de predomínio, não fronteiras; há minorias e sobreposição em toda parte.</li>
+    <li><b>Imagens:</b> Wikimedia Commons. Autor e licença aparecem em cada foto do modo Estudar.</li>
+   </ul>
+   <p class="small"><b>≈</b> marca estimativa. Dados de 2025–2026 são preliminares; posições e traçados são aproximados. Usamos "Golfo Pérsico", tradicional em português; os países árabes dizem "Golfo Arábico".</p>
   </div>
 `+b);
 // fronteiras pelo ano, como no atlas da Rússia: mesmos mapas-base (atlas-shared/base_*.json) e mesmos ajustes de nomes
@@ -215,7 +224,6 @@ h=rep(h,'"<b>Outros países</b>"+(m==="hist"?" (base histórica)":"")','(m==="hi
 h=rep(h,"<b>Derivados</b> (diesel e polidutos)","<b>Derivados</b> (diesel, QAV, nafta, GLP e polidutos)");
 h=rep(h,"Rota marítima · derivados (diesel)","Rota marítima · derivados (diesel, QAV, nafta e GLP)");
 h=rep(h,'title="Derivados (diesel, gasolina e polidutos)"','title="Derivados (diesel, gasolina, QAV, nafta, GLP e polidutos)"');
-h=rep(h,"const el=$(\"#evTxt\");const t0=evAt(YEAR),t=t0.length?t0:null,","const el=$(\"#evTxt\");const t0=evAt(YEAR).map(s=>String(s).replace(/^\\*\\*\\d{4}\\*\\*:\\s*/,\"\").replace(/\\*\\*/g,\"\")),t=t0.length?t0:null,");
 // "só Cliopatria" é o padrão do menu de fronteiras
 h=rep(h,"<option value=\"auto\" selected>Pelo ano (histórica até 1991)</option>","<option value=\"clio\" selected>Pelo ano (histórica até 1991)</option><option value=\"auto\">Pelo ano, versão anterior</option>");
 h=rep(h,"return bd===\"auto\"&&YEAR<1992?\"hist\":\"br\";}","return bd!==\"atual\"&&YEAR<1992?\"hist\":\"br\";}");

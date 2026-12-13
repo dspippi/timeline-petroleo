@@ -570,6 +570,7 @@ body.chart-fs #chartSec .fig{flex:1 1 auto!important;min-height:180px!important;
 #imgZoom .iz-x{position:absolute;right:8px;top:6px;min-height:0;width:28px;height:28px;padding:0;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer}
 #popSrc{font-size:calc(11.5px*var(--fz));line-height:1.38;max-width:min(580px,94vw)}
 #popSrc h3{margin:0 0 5px;font-size:calc(13.5px*var(--fz));color:var(--verde)}
+#popSrc h4{margin:8px 0 0;font-size:calc(12px*var(--fz))}
 #popSrc ul{margin:4px 0 6px;padding-left:15px}
 #popSrc li{margin-bottom:3px}
 #popSrc p{margin:4px 0}
@@ -588,28 +589,41 @@ html #bv .bv-globe .br{fill:var(--br);stroke:var(--brEdge)}
   <span class="srch" id="srch"><input id="q" type="search" placeholder="Buscar campo, duto, empresa, ano…" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="qres" aria-label="Buscar no atlas (tecla /)" title="Buscar (tecla /)"><ul id="qres" role="listbox" hidden></ul></span><span class="fzb" role="group" aria-label="Tamanho do texto"><button type="button" class="tb" id="fzMinus" aria-label="Diminuir o texto" title="Diminuir todo o texto (Ctrl + −)">A−</button><button type="button" class="tb" id="fzPlus" aria-label="Aumentar o texto" title="Aumentar todo o texto (Ctrl + +)">A+</button></span><button type="button" class="tb thb" id="themeBtn" aria-label="Alternar tema claro/escuro" title="Alternar tema claro/escuro">☾</button><button class="tb qhelp" data-pop="popHelp" aria-expanded="false" aria-label="Como usar" title="Como usar">?</button><button class="tb" data-pop="popSrc" aria-expanded="false">Fontes</button><span class="prodbar" id="prodBar" role="group" aria-label="Filtrar produtos no mapa"><label class="pb-i" title="Petróleo bruto (campos, oleodutos e rotas)"><input type="checkbox" id="pOil" checked><span class="dot" style="background:var(--oil)"></span>Óleo</label><label class="pb-i" title="Gás natural e GNL (campos, gasodutos e rotas)"><input type="checkbox" id="pGas" checked><span class="dot" style="background:var(--gas)"></span>Gás</label><label class="pb-i" title="Derivados (diesel, gasolina e polidutos)"><input type="checkbox" id="pRef"><span class="dot" style="background:var(--ref)"></span>Derivados</label></span></div>
  <div class="pop" id="popHelp" hidden>
    <h2 class="hh">Como usar o atlas</h2>
-   <p class="hs">Comece por <b>Estudar</b> (história guiada) ou por <b>Explorar</b> (o atlas completo). Tudo o que você vê responde ao <b>ano</b> escolhido na linha do tempo, na base da tela.</p>
+   <p class="hs">Comece por <b>Estudar</b> (história guiada) ou <b>Explorar</b> (atlas completo). Mapa, textos e gráfico seguem o <b>ano</b> da linha do tempo, na base da tela. A origem dos dados está no botão <b>Fontes</b>.</p>
    <div class="hgrid">
-    <section class="hc"><h3>🎓 Estudar</h3><p>Oito capítulos e quatro trilhas temáticas, em ordem. Cada passo leva o mapa ao ano e ao lugar certos e mostra só o que importa. <kbd>←</kbd> <kbd>→</kbd> avançam, <kbd>Esc</kbd> volta à lista.</p></section>
-    <section class="hc"><h3>🧭 Explorar</h3><p>Abre com campos, dutos, Polígono do Pré-Sal, comércio, resumo do ano e gráfico. Use <b>⚙ Filtros</b> no painel lateral para trocar a visão (Simples, Geral, Petróleo, Gás, Geopolítica, Limpo) e ligar ou desligar camadas.</p></section>
-    <section class="hc"><h3>⏱ Linha do tempo</h3><p>Arraste o ano (de 1858 a hoje) ou use <b>◀ ▶</b> para pular de evento em evento, <b>« »</b> de bloco em bloco, <b>⏭</b> para hoje. <b>▶ Narrar</b> lê a história e avança sozinho. <kbd>Home</kbd> e <kbd>End</kbd> vão ao início e a hoje.</p></section>
-    <section class="hc"><h3>🗺 Mapa</h3><p>Botões <b>+ −</b> no canto aproximam e afastam; também <kbd>+</kbd> <kbd>−</kbd>, <kbd>W A S D</kbd> para mover, <kbd>B</kbd> (ou <kbd>R</kbd>) volta ao Brasil e <kbd>M</kbd> mostra o mundo. <b>Mercator</b> ou <b>Globo</b> mudam a projeção.</p></section>
-    <section class="hc"><h3>🔎 Fichas e busca</h3><p>Clique num campo, duto, bacia, terminal ou empresa para ler a história. A busca (<kbd>/</kbd>) encontra campos, dutos, empresas, governantes, eventos, países, cidades e anos.</p></section>
-    <section class="hc"><h3>📈 Gráfico</h3><p>Geral, Bacias, Comércio, Empresas, Fluxos e Mundo, em petróleo ou gás. Passe o mouse para pré-visualizar um ano e clique para escolhê-lo; a roda aproxima, arrastar desloca e duplo clique volta ao período inicial.</p></section>
-    <section class="hc"><h3>🎨 Leitura e tema</h3><p>O botão <b>☾ / ☀</b> alterna tema escuro e claro. <kbd>Ctrl</kbd> + <kbd>+</kbd>/<kbd>−</kbd> mudam o tamanho do texto e <kbd>Ctrl</kbd> + <kbd>0</kbd> o restauram.</p></section>
-    <section class="hc"><h3>📚 Dados e fontes</h3><p>O botão <b>Fontes</b> lista a origem de cada série (ANP, EPE, EI, BCB, MDIC) e notas metodológicas, inclusive sobre o <b>Proálcool</b> e o <b>Pré-Sal</b>. Há também uma tabela ano a ano.</p></section>
+    <section class="hc"><h3>🎓 Estudar</h3><p>Oito capítulos e quatro temas que atravessam as eras. Cada parada leva o mapa ao ano e ao lugar certos. <kbd>←</kbd> <kbd>→</kbd> avançam, <kbd>Esc</kbd> volta à lista.</p></section>
+    <section class="hc"><h3>⏱ Linha do tempo</h3><p>De 1858 a hoje. Arraste o ano; <b>◀ ▶</b> pulam de evento em evento, <b>« »</b> de bloco em bloco, <b>⏭</b> vai para hoje. <b>▶ Narrar</b> avança sozinho.</p></section>
+    <section class="hc"><h3>🗺 Mapa e camadas</h3><p><b>+ −</b> aproximam; <b>Mercator</b> ou <b>Globo</b> mudam a projeção. Em <b>⚙ Filtros</b>, escolha uma visão pronta ou ligue camadas, como o <b>Polígono do Pré-Sal</b>.</p></section>
+    <section class="hc"><h3>📈 Gráfico</h3><p>Geral, Bacias, Comércio, Empresas, Fluxos e Mundo, em petróleo ou gás. Passe o mouse para ver um ano e clique para escolhê-lo. O <b>ⓘ</b> mostra a fonte do que está na tela.</p></section>
+    <section class="hc"><h3>🔎 Busca e fichas</h3><p>Clique em um item do mapa ou do gráfico para abrir a ficha. A busca (<kbd>/</kbd>) encontra campos, dutos, empresas, governantes, eventos, países, cidades e anos.</p></section>
+    <section class="hc"><h3>⌨ Atalhos e leitura</h3><p><kbd>←</kbd> <kbd>→</kbd> evento (com <kbd>Shift</kbd>, bloco) · <kbd>Home</kbd> <kbd>End</kbd> início e hoje · <kbd>+</kbd> <kbd>−</kbd> zoom · <kbd>W A S D</kbd> mover · <kbd>B</kbd> Brasil · <kbd>M</kbd> mundo. <b>A− A+</b> mudam o texto; <b>☾</b> muda o tema.</p></section>
    </div>
   </div>
   <div class="pop" id="popSrc" hidden>
-   <h3>Fontes e notas metodológicas · Brasil (1858–hoje)</h3>
+   <h3>Fontes e notas · Brasil (1858–hoje)</h3>
+   <h4>Dados</h4>
    <ul>
-    <li><b>Estrutura &amp; bibliografia:</b> 8 capítulos cronológicos (1858–hoje) e 4 trilhas temáticas. Referências principais: José Luciano de Mattos Dias &amp; Maria Ana Quaglino (<i>A Questão do Petróleo no Brasil</i>, FGV/CPDOC, 1993), Gabriel Cohn (<i>Petróleo e Nacionalismo</i>, 1968), Helder Queiroz Pinto Jr. et al. (<i>Economia da Energia</i>, 2007), Daniel Yergin (<i>O Petróleo</i>, 1991; <i>O Novo Mapa</i>, 2020) e publicações técnicas da ANP, EPE e PPSA.</li>
-    <li><b>Produção, preços &amp; câmbio:</b> <b>ANP</b> (boletins mensais e anuários estatísticos), <b>EPE</b> (Balanço Energético Nacional), <b>Energy Institute</b> (<i>Statistical Review of World Energy</i> 2026), <b>CNP / IBGE</b> (1939–1953) e <b>BCB</b> (câmbio médio anual em <b>R$/US$</b>). Inclui contextualização do <b>Proálcool</b> e do etanol na matriz automotiva. Mundo (OWID/EI) em Mtep convertidos (1 Mtep ≈ 20,08 kbpd petróleo; ≈ 3,19 Mm³/d gás), até 2024.</li>
-    <li><b>Geologia, Pré-Sal, dutos &amp; fluxos:</b> contornos das bacias sedimentares brasileiras (SGB/ANP) e do <b>Polígono do Pré-Sal</b> (Lei 12.351/2010); dutos, refinarias e terminais (ANP, Petrobras, Transpetro, TAG, NTS e TBG). Valores marcados com <b>≈</b> indicam interpolação ou estimativa.</li>
-    <li><b>Comércio exterior:</b> <b>MDIC / Comex Stat</b>, <b>ANP</b> e <b>Energy Institute</b> (exportação de óleo bruto e derivados; importação histórica de petróleo, diesel e gás natural via GASBOL e GNL). Dados de 2025–2026 refletem fechamentos preliminares e boletins oficiais.</li>
-    <li><b>Fronteiras &amp; retratos:</b> Natural Earth (fronteiras atuais), historical-basemaps (base mundial opcional para anos anteriores a 1992) e Wikimedia Commons (domínio público e licenças livres nos governantes).</li>
+    <li><b>Petróleo:</b> IBGE (1939–1952), Petrobras (1953–1964), <i>Statistical Review of World Energy</i> 2026 (Energy Institute, EI), 1965–2024, e ANP (2025, estimativa).</li>
+    <li><b>Gás e biocombustíveis:</b> gás: Petrobras (1955–1969, estimativa), EI (1970–2024) e ANP (2025). Biocombustíveis: EI e EPE.</li>
+    <li><b>Empresas, bacias e campos:</b> Petrobras, demais operadoras e boletins da ANP; anos intermediários interpolados.</li>
+    <li><b>Preços e câmbio:</b> Brent, gás na Europa e JKM: EI. R$ por dólar: Banco Central (PTAX), desde 1994.</li>
+    <li><b>Comércio:</b> Petrobras e ANP (até 1996), MDIC/Comex Stat (1997+); gás: EI e EPE.</li>
+    <li><b>Dutos e fluxos:</b> ANP, Petrobras, Transpetro, TAG, NTS e TBG; sem série publicada, estimativa pela capacidade.</li>
    </ul>
-   <p class="small">Posições, rotas marítimas e séries por empresa/campo são aproximações para estudo geopolítico e histórico.</p>
+   <h4>Mapas e imagens</h4>
+   <ul>
+    <li><b>Fronteiras:</b> <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (atuais); antes de 1992, <a href="https://github.com/aourednik/historical-basemaps" target="_blank" rel="noopener">historical-basemaps</a> como base mundial opcional.</li>
+    <li><b>Geologia e Pré-Sal:</b> bacias do SGB e da ANP; Polígono do Pré-Sal conforme a Lei 12.351/2010.</li>
+    <li><b>Imagens:</b> fotos do Wikimedia Commons (autor e licença em cada uma); retratos a partir da Wikipédia em português.</li>
+   </ul>
+   <h4>Bibliografia</h4>
+   <ul>
+    <li><b>Dias &amp; Quaglino:</b> <i>A questão do petróleo no Brasil</i> (FGV/CPDOC, 1993).</li>
+    <li><b>Gabriel Cohn:</b> <i>Petróleo e nacionalismo</i> (1968).</li>
+    <li><b>Pinto Jr. et al.:</b> <i>Economia da energia</i> (2007).</li>
+    <li><b>Daniel Yergin:</b> <i>O petróleo</i> (1991) e <i>O novo mapa</i> (2020).</li>
+   </ul>
+   <p class="small"><b>≈</b> marca estimativa ou interpolação. Dados de 2025–2026 são preliminares. Posições, rotas e séries por empresa ou campo são aproximações para estudo.</p>
   </div>
 </header>
 
@@ -1500,9 +1514,9 @@ function evText(){
  const key=YEAR+"|"+(state.comp?state.comp.k:"")+"|"+[...ANA].sort().join("")+"|"+[...SCO].sort().join("");
  if(key===_evKey)return;
  _evKey=key;
- const el=$("#evTxt");const t0=evAt(YEAR),t=t0.length?t0:null,c=state.comp,ct=c?compTraj(c).ev.get(YEAR):null;
- const parts=[];if(ct)parts.push(`<span class="cev"><b>${esc(c.n.replace(/ \(.*\)$/,""))}:</b> ${ct.map(esc).join("; ")}</span>`);if(t)parts.push(`<b>${YEAR}:</b> ${t.map(esc).join("; ")}`);
- el.innerHTML=parts.join(" · ");el.title=[ct?c.n+": "+ct.join("; "):"",t?YEAR+": "+t.join("; "):""].filter(Boolean).join(" · ");}
+ const el=$("#evTxt");const t0=evAt(YEAR).map(s=>String(s).replace(/^\*\*\d{4}\*\*:\s*/,"")),t=t0.length?t0:null,c=state.comp,ct=c?compTraj(c).ev.get(YEAR):null;
+ const parts=[];if(ct)parts.push(`<span class="cev"><b>${esc(c.n.replace(/ \(.*\)$/,""))}:</b> ${ct.map(eHtml).join("; ")}</span>`);if(t)parts.push(`<b>${YEAR}:</b> ${t.map(eHtml).join("; ")}`);
+ el.innerHTML=parts.join(" · ");el.title=ePlain([ct?c.n+": "+ct.join("; "):"",t?YEAR+": "+t.join("; "):""].filter(Boolean).join(" · "));}
 function jumpEv(dir){const L=state.comp?tStops():EVY;const y=YEAR>=2026&&dir>0?null:(dir>0?L.find(v=>v>YEAR):[...L].reverse().find(v=>v<Math.min(YEAR,2026)));
  if(y==null){if(dir>0&&YEAR<2026){lockYear=null;setYear(2026);}return;}lockYear=null;setYear(y);}
 $("#evNext").onclick=()=>{if(window.__atlasStudyNav&&window.__atlasStudyNav.active()){window.__atlasStudyNav.step(1);return;}stopPlay();jumpEv(1);};$("#evPrev").onclick=()=>{if(window.__atlasStudyNav&&window.__atlasStudyNav.active()){window.__atlasStudyNav.step(-1);return;}stopPlay();jumpEv(-1);};

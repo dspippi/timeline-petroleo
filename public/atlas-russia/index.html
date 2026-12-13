@@ -585,6 +585,7 @@ body.chart-fs #chartSec .fig{flex:1 1 auto!important;min-height:180px!important;
 #imgZoom .iz-x{position:absolute;right:8px;top:6px;min-height:0;width:28px;height:28px;padding:0;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer}
 #popSrc{font-size:calc(11.5px*var(--fz));line-height:1.38;max-width:min(580px,94vw)}
 #popSrc h3{margin:0 0 5px;font-size:calc(13.5px*var(--fz));color:var(--verde)}
+#popSrc h4{margin:8px 0 0;font-size:calc(12px*var(--fz))}
 #popSrc ul{margin:4px 0 6px;padding-left:15px}
 #popSrc li{margin-bottom:3px}
 #popSrc p{margin:4px 0}
@@ -603,28 +604,38 @@ body.chart-fs #chartSec .fig{flex:1 1 auto!important;min-height:180px!important;
   <span class="srch" id="srch"><input id="q" type="search" placeholder="Buscar campo, duto, empresa, ano…" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="qres" aria-label="Buscar no atlas (tecla /)" title="Buscar (tecla /)"><ul id="qres" role="listbox" hidden></ul></span><span class="fzb" role="group" aria-label="Tamanho do texto"><button type="button" class="tb" id="fzMinus" aria-label="Diminuir o texto" title="Diminuir todo o texto (Ctrl + −)">A−</button><button type="button" class="tb" id="fzPlus" aria-label="Aumentar o texto" title="Aumentar todo o texto (Ctrl + +)">A+</button></span><button type="button" class="tb thb" id="themeBtn" aria-label="Alternar tema claro/escuro" title="Alternar tema claro/escuro">☾</button><button class="tb qhelp" data-pop="popHelp" aria-expanded="false" aria-label="Como usar" title="Como usar">?</button><button class="tb" data-pop="popSrc" aria-expanded="false">Fontes</button><span class="prodbar" id="prodBar" role="group" aria-label="Filtrar produtos no mapa"><label class="pb-i" title="Petróleo bruto (campos, oleodutos e rotas)"><input type="checkbox" id="pOil" checked><span class="dot" style="background:var(--oil)"></span>Óleo</label><label class="pb-i" title="Gás natural e GNL (campos, gasodutos e rotas)"><input type="checkbox" id="pGas" checked><span class="dot" style="background:var(--gas)"></span>Gás</label><label class="pb-i" title="Derivados (diesel, gasolina e polidutos)" hidden><input type="checkbox" id="pRef"><span class="dot" style="background:var(--ref)"></span>Derivados</label></span></div>
  <div class="pop" id="popHelp" hidden>
    <h2 class="hh">Como usar o atlas</h2>
-   <p class="hs">Comece por <b>Estudar</b> (história guiada) ou por <b>Explorar</b> (o atlas completo). Tudo o que você vê responde ao <b>ano</b> escolhido na linha do tempo, na base da tela.</p>
+   <p class="hs">Comece por <b>Estudar</b> (história guiada) ou <b>Explorar</b> (atlas completo). Mapa, textos e gráfico seguem o <b>ano</b> da linha do tempo, na base da tela. A origem dos dados está no botão <b>Fontes</b>.</p>
    <div class="hgrid">
-    <section class="hc"><h3>🎓 Estudar</h3><p>Dez capítulos e seis temas, em ordem. Cada passo leva o mapa ao ano e ao lugar certos e mostra só o que importa. <kbd>←</kbd> <kbd>→</kbd> avançam, <kbd>Esc</kbd> volta à lista.</p></section>
-    <section class="hc"><h3>🧭 Explorar</h3><p>Abre com campos, dutos, comércio, resumo do ano e gráfico. Use <b>⚙ Filtros</b> no painel lateral para trocar a visão (Geral, Petróleo, Gás, Geopolítica, Limpo) e os <b>Ajustes avançados</b> para ligar ou desligar cada camada.</p></section>
-    <section class="hc"><h3>⏱ Linha do tempo</h3><p>Arraste o ano (de 1480 a hoje) ou use <b>◀ ▶</b> para pular de evento em evento, <b>« »</b> de bloco em bloco, <b>⏭</b> para hoje. <b>▶ Narrar</b> lê a história e avança sozinho. <kbd>Home</kbd> e <kbd>End</kbd> vão ao início e a hoje.</p></section>
-    <section class="hc"><h3>🗺 Mapa</h3><p>Botões <b>+ −</b> no canto aproximam e afastam; também <kbd>+</kbd> <kbd>−</kbd>, <kbd>W A S D</kbd> para mover, <kbd>R</kbd> volta à Rússia e <kbd>M</kbd> mostra o mundo. <b>Mercator</b> ou <b>Globo</b> mudam a projeção. A legenda no pé do mapa mostra só o que está ligado.</p></section>
-    <section class="hc"><h3>🔎 Fichas e busca</h3><p>Clique num campo, duto, bacia, marco ou empresa para ler a história. A busca (<kbd>/</kbd>) encontra campos, dutos, empresas, governantes, eventos, países, cidades e anos e leva ao lugar e ao ano certos.</p></section>
-    <section class="hc"><h3>📈 Gráfico</h3><p>Geral, Bacias, Comércio, Empresas, Fluxos e Mundo, em petróleo ou gás. Passe o mouse para pré-visualizar um ano e clique para escolhê-lo; a roda aproxima, arrastar desloca e duplo clique volta ao período inicial. Dá para usar em <b>Tela cheia</b>, <b>Flutuar</b> ou <b>Ocultar</b>.</p></section>
-    <section class="hc"><h3>🎨 Leitura e tema</h3><p>O botão <b>☾ / ☀</b> alterna tema escuro e claro. <kbd>Ctrl</kbd> + <kbd>+</kbd>/<kbd>−</kbd> mudam o tamanho do texto e <kbd>Ctrl</kbd> + <kbd>0</kbd> o restauram. Os painéis se arrastam pela barra de cima e se redimensionam pelo canto.</p></section>
-    <section class="hc"><h3>📚 Dados e fontes</h3><p>O botão <b>Fontes</b> lista a origem de cada série e as limitações dos dados; valores com ≈ são estimativas. Há também uma tabela com todos os números, ano a ano.</p></section>
+    <section class="hc"><h3>🎓 Estudar</h3><p>Dez capítulos e seis temas que atravessam as eras. Cada parada leva o mapa ao ano e ao lugar certos. <kbd>←</kbd> <kbd>→</kbd> avançam, <kbd>Esc</kbd> volta à lista.</p></section>
+    <section class="hc"><h3>⏱ Linha do tempo</h3><p>De 1480 a hoje. Arraste o ano; <b>◀ ▶</b> pulam de evento em evento, <b>« »</b> de bloco em bloco, <b>⏭</b> vai para hoje. <b>▶ Narrar</b> avança sozinho.</p></section>
+    <section class="hc"><h3>🗺 Mapa e camadas</h3><p><b>+ −</b> aproximam; <b>Mercator</b> ou <b>Globo</b> mudam a projeção. Em <b>⚙ Filtros</b>, escolha uma visão pronta ou ligue camadas uma a uma.</p></section>
+    <section class="hc"><h3>📈 Gráfico</h3><p>Geral, Bacias, Comércio, Empresas, Fluxos e Mundo, em petróleo ou gás. Passe o mouse para ver um ano e clique para escolhê-lo. O <b>ⓘ</b> mostra a fonte do que está na tela.</p></section>
+    <section class="hc"><h3>🔎 Busca e fichas</h3><p>Clique em um item do mapa ou do gráfico para abrir a ficha. A busca (<kbd>/</kbd>) encontra campos, dutos, empresas, governantes, eventos, países, cidades e anos.</p></section>
+    <section class="hc"><h3>⌨ Atalhos e leitura</h3><p><kbd>←</kbd> <kbd>→</kbd> evento (com <kbd>Shift</kbd>, bloco) · <kbd>Home</kbd> <kbd>End</kbd> início e hoje · <kbd>+</kbd> <kbd>−</kbd> zoom · <kbd>W A S D</kbd> mover · <kbd>R</kbd> Rússia · <kbd>M</kbd> mundo. <b>A− A+</b> mudam o texto; <b>☾</b> muda o tema.</p></section>
    </div>
   </div>
   <div class="pop" id="popSrc" hidden>
-   <h3>Fontes e notas metodológicas</h3>
+   <h3>Fontes e notas · Rússia (1480–hoje)</h3>
+   <h4>Dados</h4>
    <ul>
-    <li><b>Bibliografia:</b> Thane Gustafson (<i>Wheel of Fortune</i>, 2012; <i>The Bridge</i>, 2020) e Daniel Yergin (<i>The Prize</i>, 1991; <i>The New Map</i>, 2020).</li>
-    <li><b>Produção &amp; preços:</b> Energy Institute (Statistical Review 2026), EIA, anuários soviéticos e Rosstat. <b>Rússia</b> (1960+) cobre o território atual; <b>Império/URSS</b> (1895–1991; <i>Narodnoye khozyaystvo 1913</i>) soma todo o país histórico. Mundo (OWID/EI) em Mtep convertidos (1 Mtep ≈ 20,08 kbpd petróleo; ≈ 3,19 Mm³/d gás), até 2024. Brent emenda EUA/Arabian Light/Brent; Gás Europa usa fronteira alemã (FMI/FRED, 1992–2015) e TTF (2016+); câmbio via OECD/FRED.</li>
-    <li><b>Geologia, dutos &amp; fluxos:</b> bacias USGS (Persits et al., 1998/2000), simplificadas; dutos © OpenStreetMap/OpenInfraMap (traços aproximados fora do OSM); fluxos via Gazprom, ENTSOG, Nord Stream AG, GTSOU, Transneft e CPC. Valores <b>≈</b> indicam interpolação ou estimativa por capacidade.</li>
-    <li><b>Comércio exterior:</b> <i>Vneshnyaya torgovlya SSSR</i> (1955–1991), Energy Institute (1993+/2000+) e, após 2022, alfândegas de importadores (China GACC, Índia, Turquia TÜİK) + rastreamento (Kpler, CREA, GIIGNL). Dados de 2025–2026 são preliminares.</li>
-    <li><b>Fronteiras &amp; retratos:</b> Natural Earth (1992+), historical-basemaps (17 retratos, 1500–1960, Crimeia hachurada) e Wikimedia Commons (domínio público nos governantes).</li>
+    <li><b>Produção:</b> <i>Statistical Review of World Energy</i> 2026 (Energy Institute, EI), de 1985 em diante; anuários soviéticos antes. <b>Império e URSS</b> somam todo o país da época (1895–1913: <i>Narodnoye khozyaystvo v 1913 godu</i>). <b>Rússia</b> (1960+) usa o território atual. Mundo: EI via Our World in Data.</li>
+    <li><b>Empresas, bacias e campos:</b> CDU TEK (via TASS e Interfax), relatórios anuais, GlobalSecurity, Oil &amp; Gas Journal, Vahtra (2004) e história regional de Tiumen. Campos da Gazprom em 2022–2025 ajustados à produção do grupo.</li>
+    <li><b>Preços e câmbio:</b> Brent e TTF: EI. Gás na Europa em 1992–2015: FMI via FRED. Rublo por dólar: OECD via FRED.</li>
+    <li><b>Comércio:</b> <i>Vneshnyaya torgovlya SSSR</i> (1955–1991) e EI. Por país, após 1991: ONU Comtrade, Eurostat, alfândegas (China, Índia, Turquia), Kpler, CREA e GIIGNL.</li>
+    <li><b>Dutos e fluxos:</b> Gazprom, ENTSOG, Nord Stream AG, GTSOU, Transneft e CPC; sem série publicada, estimativa pela capacidade.</li>
    </ul>
-   <p class="small">Posições, rotas marítimas e séries por empresa/campo são aproximações para estudo. Alianças/conflitos sintetizam o quadro anual dominante.</p>
+   <h4>Mapas e imagens</h4>
+   <ul>
+    <li><b>Fronteiras:</b> <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (desde 1992) e <a href="https://github.com/aourednik/historical-basemaps" target="_blank" rel="noopener">historical-basemaps</a> (mapas de 1500 a 1960; Crimeia hachurada).</li>
+    <li><b>Geologia e traçados:</b> bacias do USGS (Persits et al., 1998/2000), simplificadas; dutos © OpenStreetMap/OpenInfraMap.</li>
+    <li><b>Imagens:</b> Wikimedia Commons. Autor e licença aparecem em cada foto do modo Estudar.</li>
+   </ul>
+   <h4>Bibliografia</h4>
+   <ul>
+    <li><b>Thane Gustafson:</b> <i>Wheel of Fortune</i> (2012) e <i>The Bridge</i> (2020).</li>
+    <li><b>Daniel Yergin:</b> <i>The Prize</i> (1991) e <i>The New Map</i> (2020).</li>
+   </ul>
+   <p class="small"><b>≈</b> marca estimativa ou interpolação. Dados de 2025–2026 são preliminares. Posições, rotas e séries por empresa ou campo são aproximações para estudo.</p>
   </div>
 </header>
 
@@ -1353,9 +1364,9 @@ PIPES.forEach(d=>{const tg=d.t==="gas"?"G.R":"O.R";if(d.y)addEv(d.y,"início do 
 // eventos do ano que passam no filtro de análise; EVY = anos com algum evento visível (paradas de ◀ ▶ e do Narrar)
 const evAt=y=>{const t=EVM.get(y);if(!t)return [];const g=EVG.get(y);return t.filter((_,i)=>{const [a,b]=g[i].split(".");return anaOn(a,b);});};
 let EVY=[];const evyBuild=()=>{EVY=[...EVM.keys()].filter(y=>evAt(y).length).sort((a,b)=>a-b);};evyBuild();
-function evText(){const el=$("#evTxt");const t0=evAt(YEAR),t=t0.length?t0:null,c=state.comp,ct=c?compTraj(c).ev.get(YEAR):null;
- const parts=[];if(ct)parts.push(`<span class="cev"><b>${esc(c.n.replace(/ \(.*\)$/,""))}:</b> ${ct.map(esc).join("; ")}</span>`);if(t)parts.push(`<b>${YEAR}:</b> ${t.map(esc).join("; ")}`);
- el.innerHTML=parts.join(" · ");el.title=[ct?c.n+": "+ct.join("; "):"",t?YEAR+": "+t.join("; "):""].filter(Boolean).join(" · ");}
+function evText(){const el=$("#evTxt");const t0=evAt(YEAR).map(s=>String(s).replace(/^\*\*\d{4}\*\*:\s*/,"")),t=t0.length?t0:null,c=state.comp,ct=c?compTraj(c).ev.get(YEAR):null;
+ const parts=[];if(ct)parts.push(`<span class="cev"><b>${esc(c.n.replace(/ \(.*\)$/,""))}:</b> ${ct.map(eHtml).join("; ")}</span>`);if(t)parts.push(`<b>${YEAR}:</b> ${t.map(eHtml).join("; ")}`);
+ el.innerHTML=parts.join(" · ");el.title=ePlain([ct?c.n+": "+ct.join("; "):"",t?YEAR+": "+t.join("; "):""].filter(Boolean).join(" · "));}
 function jumpEv(dir){const L=state.comp?tStops():EVY;const y=YEAR>=2026&&dir>0?null:(dir>0?L.find(v=>v>YEAR):[...L].reverse().find(v=>v<Math.min(YEAR,2026)));
  if(y==null){if(dir>0&&YEAR<2026){lockYear=null;setYear(2026);}return;}lockYear=null;setYear(y);}
 $("#evNext").onclick=()=>{if(window.__atlasStudyNav&&window.__atlasStudyNav.active()){window.__atlasStudyNav.step(1);return;}stopPlay();jumpEv(1);};$("#evPrev").onclick=()=>{if(window.__atlasStudyNav&&window.__atlasStudyNav.active()){window.__atlasStudyNav.step(-1);return;}stopPlay();jumpEv(-1);};
