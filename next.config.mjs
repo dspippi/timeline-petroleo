@@ -29,7 +29,8 @@ const nextConfig = {
         headers: [
           {
             key: "Cache-Control",
-            value: "public, max-age=86400, stale-while-revalidate=604800",
+            // no-cache = o navegador revalida (ETag/304) a cada carga; evita CSS/JS desencontrados.
+            value: "public, no-cache",
           },
         ],
       },

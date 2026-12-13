@@ -578,15 +578,15 @@ body.no-fx #cFx,body.no-fx label.opt:has(#cFx),.ly:has(#lBas),.ly:has(#lPlat),#c
 body{}
 </style>
 <link rel="stylesheet" href="modo_simples.css?v=br1">
-<link rel="stylesheet" href="../atlas-shared/interface2.css?v=sh1">
-<link rel="stylesheet" href="../atlas-shared/fluxos.css?v=sh1">
-<link rel="stylesheet" href="../atlas-shared/boas_vindas.css?v=sh1">
+<link rel="stylesheet" href="../atlas-shared/interface2.css?v=sh2">
+<link rel="stylesheet" href="../atlas-shared/fluxos.css?v=sh2">
+<link rel="stylesheet" href="../atlas-shared/boas_vindas.css?v=sh2">
 </head>
 <body>
 <header class="top">
  <div class="tl"><p class="rot">GEOPOLÍTICA DA ENERGIA · ORIENTE MÉDIO</p><h1>Atlas Geopolítico do Oriente Médio</h1><span class="small cred">Criado e revisado por <a href="https://www.linkedin.com/in/calegaribr/" target="_blank" rel="noopener" style="color:var(--verde);font-weight:700">Diogo S. P. Calegari</a></span></div>
  <div class="by">
-  <span class="srch" id="srch"><input id="q" type="search" placeholder="Buscar campo, duto, empresa, ano…" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="qres" aria-label="Buscar no atlas (tecla /)" title="Buscar (tecla /)"><ul id="qres" role="listbox" hidden></ul></span><span class="fzb" role="group" aria-label="Tamanho do texto"><button type="button" class="tb" id="fzMinus" aria-label="Diminuir o texto" title="Diminuir todo o texto (Ctrl + −)">A−</button><button type="button" class="tb" id="fzPlus" aria-label="Aumentar o texto" title="Aumentar todo o texto (Ctrl + +)">A+</button></span><button type="button" class="tb thb" id="themeBtn" aria-label="Alternar tema claro/escuro" title="Alternar tema claro/escuro">☾</button><button class="tb qhelp" data-pop="popHelp" aria-expanded="false" aria-label="Como usar" title="Como usar">?</button><button class="tb" data-pop="popSrc" aria-expanded="false">Fontes</button><span class="prodbar" id="prodBar" role="group" aria-label="Filtrar produtos no mapa"><label class="pb-i" title="Petróleo bruto (campos, oleodutos e rotas)"><input type="checkbox" id="pOil" checked><span class="dot" style="background:var(--oil)"></span>Óleo</label><label class="pb-i" title="Gás natural e GNL (campos, gasodutos e rotas)"><input type="checkbox" id="pGas" checked><span class="dot" style="background:var(--gas)"></span>Gás</label><label class="pb-i" title="Derivados (diesel, gasolina e polidutos)"><input type="checkbox" id="pRef"><span class="dot" style="background:var(--ref)"></span>Derivados</label></span></div>
+  <span class="srch" id="srch"><input id="q" type="search" placeholder="Buscar campo, duto, empresa, ano…" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="qres" aria-label="Buscar no atlas (tecla /)" title="Buscar (tecla /)"><ul id="qres" role="listbox" hidden></ul></span><span class="fzb" role="group" aria-label="Tamanho do texto"><button type="button" class="tb" id="fzMinus" aria-label="Diminuir o texto" title="Diminuir todo o texto (Ctrl + −)">A−</button><button type="button" class="tb" id="fzPlus" aria-label="Aumentar o texto" title="Aumentar todo o texto (Ctrl + +)">A+</button></span><button type="button" class="tb thb" id="themeBtn" aria-label="Alternar tema claro/escuro" title="Alternar tema claro/escuro">☾</button><button class="tb qhelp" data-pop="popHelp" aria-expanded="false" aria-label="Como usar" title="Como usar">?</button><button class="tb" data-pop="popSrc" aria-expanded="false">Fontes</button><span class="prodbar" id="prodBar" role="group" aria-label="Filtrar produtos no mapa"><label class="pb-i" title="Petróleo bruto (campos, oleodutos e rotas)"><input type="checkbox" id="pOil" checked><span class="dot" style="background:var(--oil)"></span>Óleo</label><label class="pb-i" title="Gás natural e GNL (campos, gasodutos e rotas)"><input type="checkbox" id="pGas" checked><span class="dot" style="background:var(--gas)"></span>Gás</label><label class="pb-i" title="Derivados (diesel, gasolina, QAV, nafta, GLP e polidutos)"><input type="checkbox" id="pRef"><span class="dot" style="background:var(--ref)"></span>Derivados</label></span></div>
  <div class="pop" id="popHelp" hidden>
    <h2 class="hh">Como usar o atlas</h2>
    <p class="hs">Comece por <b>Estudar</b> (história guiada) ou por <b>Explorar</b>. Tudo responde ao <b>ano</b> da linha do tempo, na base da tela. No alto, escolha o <b>Foco</b>: a região inteira ou um dos 8 países.</p>
@@ -698,7 +698,7 @@ body{}
    </div>
    <details id="aparDet" class="advdet"><summary>Aparência <span class="small mut">· fronteiras, fundo e relevo</span></summary>
     <label class="opt sel"><span>Fronteiras</span><select id="bd" aria-label="Fronteiras">
-    <option value="auto" selected>Pelo ano (histórica até 1991)</option><option value="atual">Sempre as atuais</option></select></label>
+    <option value="auto" selected>Pelo ano (histórica até 1991)</option><option value="clio">Histórica só Cliopatria (piloto)</option><option value="atual">Sempre as atuais</option></select></label>
     <div id="mlBase" hidden>
     <label class="opt sel"><span>Fundo</span><select id="mlBaseSel" aria-label="Fundo do mapa"><option value="flat" selected>Plano</option><option value="relief">Relevo</option><option value="night">Noturno</option></select></label>
     <div class="opt aprow" id="mlRelRow"><label title="Intensidade do sombreado do relevo"><span>Relevo</span><input type="range" id="mlRelAmt" aria-label="Intensidade do relevo" min="0" max="100" value="40"><span class="small mut" id="mlRelV">40%</span></label></div>
@@ -739,11 +739,11 @@ body{}
 <script>window.ML_BASE="../atlas-shared/vendor/";window.ATLAS_SHARED="../atlas-shared/";</script>
 <script src="../atlas-shared/vendor/d3.min.js"></script>
 <script src="../atlas-shared/vendor/topojson-client.min.js"></script>
-<script src="../atlas-shared/flags.js?v=sh1"></script>
+<script src="../atlas-shared/flags.js?v=sh2"></script>
 <script src="data.js?v=om1"></script>
 <script src="portraits.js?v=om1"></script>
 <script>window.ATLAS_I2_CFG={prefix:"atlasOM"};</script>
-<script src="../atlas-shared/chart_style.js?v=sh1"></script>
+<script src="../atlas-shared/chart_style.js?v=sh2"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -984,7 +984,7 @@ function lineLeg(){const el=$("#lineLeg");if(el.hidden)return;const m=borderMode
   it(true,`<svg width="34" height="12" aria-hidden="true"><rect x="1" y="1" width="32" height="10" fill="#8fcaff" fill-opacity=".6"/></svg>`,"<b>🤝 Parceria / acordo</b> no ano")+
   it(true,`<svg width="34" height="12" aria-hidden="true"><rect x="1" y="1" width="32" height="10" fill="url(#relH)"/></svg>`,"<b>⚔️ Tensão / contencioso</b>")+
   it(true,sp(null,2.6),"<b>Duto em operação</b> (óleo / gás)")+
-  it(true,sw(C("--ref"),null,2.6),"<b>Derivados</b> (diesel e polidutos)")+
+  it(true,sw(C("--ref"),null,2.6),"<b>Derivados</b> (diesel, QAV, nafta, GLP e polidutos)")+
   it(true,sp("5 3",2.2),"<b>Duto planejado</b>")+
   it(true,sp("0 5",3.4,1),"<b>Duto parado ou desativado</b>")+
   it(true,sp("10 3 2 3",1.8),"<b>Rota marítima</b> (simplificada)")+
@@ -1005,7 +1005,7 @@ $("#zLeg").addEventListener("click",e=>{
 });
 $("#mapPanel").addEventListener("click",e=>{if(e.target.closest("[data-close-map]"))mapPanelShow(false);});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!document.body.classList.contains("ws3")&&!$("#mapPanel").hidden)mapPanelShow(false);});
-function borderMode(){const bd=$("#bd").value;return bd==="auto"&&YEAR<1992?"hist":"br";}
+function borderMode(){const bd=$("#bd").value;return bd!=="atual"&&YEAR<1992?"hist":"br";}
 function histKey(){return Math.min(YEAR,1992);}
 let MKMIN=PERSIST_UI?(store.get("atlasOMMapKey")==="0"):false;
 function mapKeyUpdate(){
@@ -1394,7 +1394,7 @@ function renderInfo(force){const s=state.sel;if(!s)return;const d=s.d;const el=$
    +(fs.length?`<p><b>Campos neste regime em ${Y}:</b> ${fs.map(f=>`<button type="button" class="rgb" data-fld="${esc(f.n)}">${esc(f.n)}</button>`).join(" ")}</p>`:`<p class="small">Nenhum campo do atlas neste regime em ${Y}.</p>`)
    +(R0.ler?`<p class="small">📚 Para ir além: ${esc(R0.ler)}</p>`:"");}
  else if(s.k==="s"){const km=d3.geoLength({type:"LineString",coordinates:pL(d)})*6371,dias=km/(14*1.852*24);
-  el.innerHTML=head(d.t==="ref"?"Rota marítima · derivados (diesel)":d.t==="oil"?"Rota marítima · petróleo":"Rota marítima · GNL",d.t==="ref"?"var(--ref)":d.t==="oil"?"var(--oil)":"var(--gas)",d.n)+`<p class="meta">${d.y}${d.y1?"–"+d.y1:"–hoje"} · ${d.t==="ref"?"navios-tanque de derivados":d.t==="oil"?"petroleiros":"metaneiros (navios de GNL)"}</p>
+  el.innerHTML=head(d.t==="ref"?"Rota marítima · derivados (diesel, QAV, nafta e GLP)":d.t==="oil"?"Rota marítima · petróleo":"Rota marítima · GNL",d.t==="ref"?"var(--ref)":d.t==="oil"?"var(--oil)":"var(--gas)",d.n)+`<p class="meta">${d.y}${d.y1?"–"+d.y1:"–hoje"} · ${d.t==="ref"?"navios-tanque de derivados e GLP":d.t==="oil"?"petroleiros":"metaneiros (navios de GNL)"}</p>
   <p class="cnow">≈ <b>${fmtN(Math.round(km/100)*100)} km</b> · ≈ <b>${Math.round(dias)} dias</b> de viagem a 14 nós (só ida)${d.y1&&Math.min(YEAR,2026)>d.y1?` · <b>encerrada em ${d.y1}</b>`:""}</p>
   <div class="note"><p>${esc(d.d)}</p></div><button data-fit="1" style="margin:2px 0 6px">Ver a rota inteira</button><p class="small">Traçado simplificado, calculado só pelo mar.</p>`;
   el.querySelector("[data-fit]").onclick=()=>{const b=d3.geoBounds({type:"LineString",coordinates:pL(d)});let w=b[1][0]-b[0][0];if(w<0)w+=360;const c=[b[0][0]+w/2,(b[0][1]+b[1][1])/2],sp=Math.max(w,(b[1][1]-b[0][1])*1.6);flyTo(c[0]>180?[c[0]-360,c[1]]:c,Math.max(1,Math.min(5,90/sp)));};}
@@ -1875,7 +1875,7 @@ window.__mlCtx={get PLATS(){return typeof PLATS!=="undefined"?PLATS:[]},get ESC(
  get EXP(){return typeof EXP!=="undefined"?EXP:[]},get REL(){return typeof REL!=="undefined"?REL:[]},tradeAt,tNorm,BCMD,expVisible,bprod,fmtN,trNm,
  get relMap(){return RELNOW},get BASEK(){return BASEK||""},get TRL(){return TRL},relUpdate,
  get FXRM(){return FXRM.matches},infoOpen:()=>!$("#info").hidden,borderMode,histKey,baseKey,get LR(){return LR},get LBLY(){return LBLY},get WT(){return GEOW},get HIST(){return HIST}};
-function loadML(){if(window.mlEngine&&mlEngine.start)return mlEngine.start();const sc=document.createElement("script");sc.src="ml.js?v=om10";sc.onload=()=>mlEngine.start();document.head.appendChild(sc);}
+function loadML(){if(window.mlEngine&&mlEngine.start)return mlEngine.start();const sc=document.createElement("script");sc.src="ml.js?v=om12";sc.onload=()=>mlEngine.start();document.head.appendChild(sc);}
 $("#bd").addEventListener("change",update);
 document.querySelectorAll("[data-pop]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();const el=$("#"+b.dataset.pop);const open=el.hidden;
  document.querySelectorAll(".pop").forEach(x=>x.hidden=true);document.querySelectorAll("[data-pop]").forEach(x=>x.setAttribute("aria-expanded","false"));
@@ -2479,7 +2479,7 @@ readout(null);eraPanel();
 <script src="capitulos.js?v=om1"></script>
 <script src="fotos.js?v=om1"></script>
 <script src="modo_simples.js?v=om1"></script>
-<script src="../atlas-shared/interface2.js?v=sh1"></script>
+<script src="../atlas-shared/interface2.js?v=sh2"></script>
 <script src="fluxos.js?v=om1"></script>
 <script src="foco.js?v=om1"></script>
 <script src="boas_vindas.js?v=om1"></script>

@@ -83,7 +83,7 @@ const SEAN=[["Oceano Atlântico Norte",-40,32,0],["Oceano Atlântico Sul",-22,-2
 
 /* ---------- base histórica opcional ---------- */
 let curP=null,LABS=[];
-function period(Y){const m=C.borderMode(),hk=C.histKey(),base=C.baseKey(m,hk,Math.min(Y,2026));return {m,hk,base,hist:m==="hist"&&!!base,y:Math.floor(Math.min(Y,2026)),key:m+"|"+base+"|"+(FR?corte(Math.floor(Y)):"")};}
+function period(Y){const m=C.borderMode(),hk=C.histKey(),base=C.baseKey(m,hk,Math.min(Y,2026));return {m,hk,base,hist:m==="hist"&&!!base,y:Math.floor(Math.min(Y,2026)),key:m+"|"+base+"|"+(FR?corte(Math.floor(Y)):"")+(CLIO()?"|clio"+(CLP?clEstado(Math.floor(Y)).y:Math.floor(Y)):"")};}
 function clipBaseOutside(baseLines,gm,is360){
   if(!baseLines||!gm)return baseLines;
   const polys=gm.type==="Polygon"?[gm.coordinates]:gm.coordinates,R=[];
@@ -137,10 +137,24 @@ const loadFR=()=>frLoad||(frLoad=fetchJson("fronteiras.json").then(j=>{
 const estado=y=>{let e=FR.st[0];for(const s of FR.st){if(s.y>y)break;e=s;}return e;};
 const corte=y=>estado(y).y;
 const protag=o=>o>=0&&FR.prot.includes(FR.pol[o].k);
+// piloto "só Cliopatria": polígonos da própria fonte, escolhidos no menu de fronteiras
+let CLP=null;
+const CLIO=()=>{const e=document.getElementById("bd");return !!e&&e.value==="clio";};
+const clEstado=y=>{let e=CLP.st[0];for(const s of CLP.st){if(s.y>y)break;e=s;}return e;};
+async function clioData(P){
+  if(!CLP)CLP=await fetchJson("fronteiras_clio.json");
+  const gs=clEstado(P.y).i.map(k=>CLP.geo[k]),pr=o=>CLP.prot.includes(CLP.pol[o].k),prot=gs.filter(g=>pr(g.o));
+  const emp=fc(prot.map(g=>feat({type:"MultiPolygon",coordinates:g.g},{k:CLP.pol[g.o].k})));
+  const empl=fc(prot.map(g=>feat({type:"MultiLineString",coordinates:g.g.flat()},{k:CLP.pol[g.o].k})));
+  const viz=gs.filter(g=>!pr(g.o)).flatMap(g=>g.g.flat());
+  const raw=gs.flatMap(g=>g.l.map(([x,y,s])=>[CLP.pol[g.o].n,[x,y],s,pr(g.o)?1:0])).concat((clEstado(P.y).g||[]).map(([x,y,n])=>[n,[x,y],1,0]));
+  return {emp,empl,tribal:EMPTY,inner:EMPTY,base:feat({type:"MultiLineString",coordinates:viz},{}),raw,bc:[0,0]};
+}
 async function histData(P){
   if(HD[P.key])return HD[P.key];
   if(HD_IN[P.key])return HD_IN[P.key];
   HD_IN[P.key]=(async()=>{
+    if(CLIO())return HD[P.key]=await clioData(P);
     if(!FR)await loadFR();
     const b=P.base?await fetchJson(SHARED+"base_"+P.base+".json"):null;
     const [x0,y0,x1,y1]=FR.box,caixa={type:"Polygon",coordinates:[[[x0,y0],[x0,y1],[x1,y1],[x1,y0],[x0,y0]]]};
@@ -494,13 +508,13 @@ function pins(TR,sel,pin,Y){const o=[];
     (h.m||[]).forEach(z=>o.push(feat(pt([z[0],z[1]]),{t:glyph(z[2]),k:"m"})));(h.n||[]).forEach(z=>o.push(feat(pt([z[0],z[1]]),{t:glyph(z[2]),k:"c"})));(h.sub||[]).forEach(z=>o.push(feat(pt([z[0],z[1]]),{t:glyph(z[2]),k:"sub"})));
     (h.f||[]).forEach(n=>{const f=C.FIELDS.find(x=>x.n===n);if(!f)return;const v=C.fprodAt(f,Math.min(st.y,2026)),nm=f.n.replace(/ \(.*\)$/,""),pr=v>=1?"≈ "+C.fmtN(Math.round(v))+(f.t==="gas"?" Mm³/d":" kbpd"):"";
       o.push(feat(pt(f.c),{t:glyph(pr?nm+" · "+pr:nm),k:"p"}));});
-    (h.h||[]).forEach(n=>{const b=C.HUBS.find(x=>x.n===n);if(b)o.push(feat(pt(b.c),{t:glyph(b.n),k:"h",rf:b.k==="Refinaria"?1:0}));});
+    (h.h||[]).forEach(n=>{const b=C.HUBS.find(x=>x.n===n);if(b)o.push(feat(pt(b.c),{t:glyph(b.n),k:"h",rf:/^Refin|GTL/i.test(b.k)?1:0}));});
     (h.l||[]).forEach(n=>{const b=(C.LNG||[]).find(x=>x.n===n);if(b&&b.c)o.push(feat(pt(b.c),{t:glyph(b.n.replace(/ \(.*\)$/,"")),k:"h"}));});
     return o;}
   if(pin&&pin.c)o.push(feat(pt(pin.c),{t:glyph(pin.t||""),k:"pin"}));
   if(sel&&sel.d){const d=sel.d;
     if(sel.k==="f"&&d.c){const v=C.fprodAt(d,Math.min(Y,2026)),nm=d.n.replace(/ \(.*\)$/,""),pr=v>=1?"≈ "+C.fmtN(Math.round(v))+(d.t==="gas"?" Mm³/d":" kbpd"):"";o.push(feat(pt(d.c),{t:glyph(pr?nm+" · "+pr:nm),k:"p"}));}
-    else if((sel.k==="h"||sel.k==="g")&&d.c){o.push(feat(pt(d.c),{t:glyph(d.n.replace(/ \(.*\)$/,"")),k:"h",rf:d.k==="Refinaria"?1:0}));}
+    else if((sel.k==="h"||sel.k==="g")&&d.c){o.push(feat(pt(d.c),{t:glyph(d.n.replace(/ \(.*\)$/,"")),k:"h",rf:/^Refin|GTL/i.test(d.k)?1:0}));}
     else if(sel.k==="x"&&d.c){o.push(feat(pt(d.c),{t:glyph(d.n+" · "+d.y),k:"pin"}));}}
   return o;}
 function labCtx(Yp,TR){
@@ -822,8 +836,8 @@ function refresh(){
     const r=(fsz&&pr?((b?2.6+.26*Math.sqrt(b):3)+(s||(TR&&tn)?2:0)):(s||(TR&&tn)?7.5:5))*sq;
     F.push(feat({type:"Point",coordinates:d.c},{i,n:d.n,n2:names?d.n+(d.st==="und"?" (não desenvolvido)":d.st==="dev"?" (previsto)":""):"",ops:names&&showOps&&o?"\n"+o[2].split(" (")[0]:"",
       r,fill:hollow?sea:cl,stk:hollow?cl:(d.t==="gas"?ge:sea),op:(ac?1:.15)*(tn?1:.1),to:tn?1:.1,tg:TR&&tn?1:0,sel:s?1:0,fo:fsz?.82:1,hl:hl?1:0,z:fsz&&pr?-b:0,
-      // prioridade do nome quando há sobreposição: maior produção no ano (Tupi, Mero e Búzios sempre à frente)
-      tk:/^(Tupi|Mero|Búzios)( \(|$)/.test(d.n)?-1e7-b:-b,
+      // prioridade do nome quando há sobreposição: maior produção no ano (supergigantes do Golfo sempre à frente)
+      tk:/^(Ghawar|Burgan|North Field|South Pars|Safaniya|Rumaila|Ahvaz|Kirkuk|Zakum)( \(|$)/.test(d.n)?-1e7-b:-b,
       tp:d.n+(d.st==="und"?" · não desenvolvido":d.st==="dev"?` · previsto ≈${d.y}`:(early&&!(d.y<=Y)?` · ainda sem produção (início ≈${d.y||"indefinido"})`:` · produção desde ${d.e?"≈":""}${d.y}`))+(pr&&C.fprodTxt(d,Y)?` · ${Yp}: ${C.fprodTxt(d,Y)}`:"")}));});
   const visPipes=new Set(),visSea=new Set();
   (C.PIPES||[]).forEach((d,i)=>{if(!d.L)return;let s=C.pipeStatus(d,Y);const early=s==="hide"&&!!TR&&TR.P.has(d.n)&&!(d.yHide&&Y>=d.yHide);if(early)s="plan";if(s==="hide"||!(d.t==="ref"?pr2:d.t==="oil"?po:pg))return;
@@ -844,7 +858,7 @@ function refresh(){
     const tn=!TR||TR.Sr.has(d.n);if((TR&&tn&&TR.Sr.has(d.n))||(!TR&&se))PT.push({co:[unw(d.L)],nm:glyph(d.n.replace(/ \(.*\)$/,""))});S.push(feat({type:"LineString",coordinates:unw(d.L)},{i,n:d.n,t:d.t||"oil",off:d.off||0,w:se?3.6:(TR&&tn?3.2:1.9),op:(se?.98:(seaSel?.18:(TR&&tn?.92:.72)))*(tn?1:.12),tg:TR&&tn?1:0,c:sc,sel:se?1:0,tp:d.n+" · clique para detalhes"}));});
   (C.LNG||[]).forEach((d,i)=>{if(!d.c||!on||!pg2)return;const lEarly=!(d.st==="plan"?Y>=2026&&g("lPlan",true):Y>=d.y);if(lEarly&&!(TR&&TR.Lg.has(d.n)))return;
     const tn=!TR||TR.Lg.has(d.n);L.push(feat({type:"Point",coordinates:d.c},{i,n:d.n,pl:d.st==="plan"||lEarly?1:0,nm:g("lHubN",true)?d.n.replace(/ \(.*\)$/,""):"",op:tn?1:.1,tg:TR&&tn?1:0,sel:sD===d?1:0,tp:d.n+" · "+d.k+(lEarly?" · ainda não em operação":"")+(d.y?" · desde "+d.y:" · previsto")}));});
-  if(g("lHub",true))(C.HUBS||[]).forEach((d,i)=>{const inTr=!!(TR&&TR.Hs.has(d.n)),isSel=sD===d;const hEarly=!(d.y<=Y);if(!d.c||(hEarly&&!inTr))return;if(d.yEnd!=null&&Y>d.yEnd&&!inTr&&!isSel)return;if((d.pipes||d.sea)&&!inTr&&!isSel){const okP=d.pipes&&d.pipes.some(n=>visPipes.has(n));const okS=d.sea&&d.sea.some(n=>visSea.has(n));if(!okP&&!okS)return;}const hubOn=d.t==="oil"?po2:d.t==="gas"?pg2:d.t==="ref"?prS:(po2||pg2);if(!hubOn)return;const tn=!TR||TR.Hs.has(d.n);V.push({d,k:"pt",c:d.c,col:d.t==="oil"?oil:d.t==="gas"?gas:col("--verde"),t:d.t});H.push(feat({type:"Point",coordinates:d.c},{i,n:d.n,rf:d.k==="Refinaria"?1:0,nm:g("lHubN",true)?d.n.replace(/ \(.*\)$/,""):"",op:tn?1:.1,tg:TR&&TR.Hs.has(d.n)?1:0,sel:isSel?1:0,k:d.t==="oil"?"oil":d.t==="gas"?"gas":"ink",tp:d.n+" · "+d.k}));});
+  if(g("lHub",true))(C.HUBS||[]).forEach((d,i)=>{const inTr=!!(TR&&TR.Hs.has(d.n)),isSel=sD===d;const hEarly=!(d.y<=Y);if(!d.c||(hEarly&&!inTr))return;if(d.yEnd!=null&&Y>d.yEnd&&!inTr&&!isSel)return;if((d.pipes||d.sea)&&!inTr&&!isSel){const okP=d.pipes&&d.pipes.some(n=>visPipes.has(n));const okS=d.sea&&d.sea.some(n=>visSea.has(n));if(!okP&&!okS)return;}const hubOn=d.t==="oil"?po2:d.t==="gas"?pg2:d.t==="ref"?prS:(po2||pg2);if(!hubOn)return;const tn=!TR||TR.Hs.has(d.n);V.push({d,k:"pt",c:d.c,col:d.t==="oil"?oil:d.t==="gas"?gas:col("--verde"),t:d.t});H.push(feat({type:"Point",coordinates:d.c},{i,n:d.n,rf:/^Refin|GTL/i.test(d.k)?1:0,nm:g("lHubN",true)?d.n.replace(/ \(.*\)$/,""):"",op:tn?1:.1,tg:TR&&TR.Hs.has(d.n)?1:0,sel:isSel?1:0,k:d.t==="oil"?"oil":d.t==="gas"?"gas":"ink",tp:d.n+" · "+d.k}));});
   if(g("lBas",true)){const o=(+($("#bOp")||{}).value||45)*.4/100,bl=false;
     const hasBs=!!(TR&&TR.Bs&&TR.Bs.size>0);
     (C.BASINS||[]).forEach((d,i)=>{if(!d.g||!C.basOn(d,Y))return;const s=sD===d,cl=col(C.basCol(d));

@@ -21,8 +21,10 @@ const topojson = require(path.join(ROOT, "public/atlas-shared/vendor/topojson-cl
 const pc = require("polygon-clipping");
 const { topology } = require("topojson-server");
 import { NOMES_MUNDO, POVOS_MUNDO } from "./nomes_mundo.mjs";
+// --puro: piloto só com a Cliopatria (sem províncias, sem povos complementares); grava fronteiras_clio.json
+const PURO = process.argv.includes("--puro");
 const src = process.argv[2], srcNE = process.argv[3], srcNE0 = process.argv[4];
-if (!src || !srcNE || !srcNE0) throw new Error("informe cliopatria.geojson, ne_10m_admin_1_states_provinces.geojson e ne_10m_admin_0_countries.geojson");
+if (!src || (!PURO && (!srcNE || !srcNE0))) throw new Error("informe cliopatria.geojson, ne_10m_admin_1_states_provinces.geojson e ne_10m_admin_0_countries.geojson");
 
 const BOX = [-180, -58, 180, 84]; // o mundo inteiro (sem a Antártida): nada de mapa-base, para não haver emenda
 const NUCLEO = [22, 10, 70, 44]; // países que tocam o núcleo entram província por província; os demais, inteiros e simplificados
@@ -217,6 +219,8 @@ const corta = (a, b) => seguro(pc.intersection, a, b) || [];
 // ---------- peças: províncias do Natural Earth 1:10m dentro da caixa ----------
 const CAIXA = [[[X0, Ya], [X1, Ya], [X1, Yb], [X0, Yb], [X0, Ya]]];
 const UN = [];
+const NOME_PT = new Map(); // país atual de cada unidade (para nomear o que a fonte não cobre depois de 1930)
+if (!PURO) {
 for (const f of JSON.parse(fs.readFileSync(srcNE, "utf8")).features) {
   const g0 = f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates;
   if (!cruza(caixaDe(g0), BOX)) continue;
@@ -225,7 +229,6 @@ for (const f of JSON.parse(fs.readFileSync(srcNE, "utf8")).features) {
   if (a < 1e-4) continue;
   UN.push({ n: f.properties.name, p: f.properties.adm0_a3, g, a, bb: caixaDe(g) });
 }
-const NOME_PT = new Map(); // país atual de cada unidade (para nomear o que a fonte não cobre depois de 1930)
 { // países longe do núcleo: uma peça por país (admin-0)
   const perto = new Set(UN.filter((u) => cruza(u.bb, NUCLEO)).map((u) => u.p));
   const resto = UN.filter((u) => perto.has(u.p));
@@ -263,6 +266,7 @@ const NOME_PT = new Map(); // país atual de cada unidade (para nomear o que a f
 }
 console.log(`${UN.length} peças-base na caixa`);
 
+}
 // ---------- leitura e recorte ----------
 const feats = JSON.parse(fs.readFileSync(src, "utf8")).features;
 const semNome = new Set();
@@ -393,9 +397,11 @@ acha("Afsharid Iran", 1734).de = 1736;
 achaFim("Emirate of Diriyah", 1819).ate = 1818; // queda de Diriyah diante do Egito (1818)
 achaFim("Emirate of Nejd", 1894).ate = 1891;    // batalha de Mulayda: os Al Rashid tomam o Négede (1891)
 { // 1902: Ibn Saud retoma Riade; até 1903 o Estado é o sul do Négede (a fonte só começa em 1905, já com Qassim)
+  if (!PURO) {
   const t = acha("Third Saudi State", 1905), riad = UN.find((u) => u.n === "Ar Riyad" && u.p === "SAU");
   t.de = 1904;
   itens.push({ src: "Third Saudi State", de: 1902, ate: 1903, polys: corta(t.polys, riad.g) });
+  }
 }
 // nomes ao longo de um mesmo período da fonte: [de, até, nome]
 const RN = {
@@ -412,6 +418,72 @@ itens = itens.flatMap((it) => {
 });
 itens = itens.filter((i) => i.de <= i.ate && i.polys.length);
 const nomeDe = (it) => (it.fixo || N[it.src])[0], paisDe = (it) => (it.fixo || N[it.src])[2] || "";
+
+// ---------- piloto: os polígonos da própria Cliopatria, ano a ano ----------
+if (PURO) {
+  const F = itens.filter((i) => i.src !== "compl" && i.src !== "povo");
+  const POL = [], idPol = new Map(), geo = [];
+  for (const it of F) {
+    const c = nomeDe(it) + "|" + paisDe(it);
+    if (!idPol.has(c)) { idPol.set(c, POL.length); POL.push({ n: nomeDe(it), k: paisDe(it) }); }
+    const coords = it.polys.map((pg) => pg.map((r) => r.map(r3)));
+    it.geo = geo.length;
+    geo.push({ o: idPol.get(c), g: coords, l: rotulos({ type: "MultiPolygon", coordinates: coords }).filter((l) => l[2] > 0.15 || PROT.has(paisDe(it))) });
+  }
+  const anos = [...new Set(F.flatMap((i) => [Math.max(Y0, i.de), i.ate + 1]))].filter((y) => y >= Y0 && y <= Y1).sort((a, b) => a - b);
+  const st = anos.map((y) => ({ y, i: F.filter((it) => it.de <= y && it.ate >= y).map((it) => it.geo) }));
+  // nomes genéricos: só texto (sem fronteira) nas grandes áreas de terra que a fonte deixa sem Estado.
+  // Até 1929, o povo ou a região; depois, o país atual. Grade de 1°; manchas menores que MIN células ficam sem nome.
+  if (!srcNE0) throw new Error("piloto: informe ne_10m_admin_0_countries.geojson depois de --puro");
+  const LG = 360, AL = 144, LAT0 = -60, MIN = 10;
+  const pinta = (grade, pg, v) => { // preenche as células cujo centro cai no polígono (par-ímpar, com buracos)
+    for (let j = 0; j < AL; j++) {
+      const y = LAT0 + j + 0.5, xs = [];
+      for (const r of pg) for (let a = 0, b = r.length - 1; a < r.length; b = a++)
+        if ((r[a][1] > y) !== (r[b][1] > y)) xs.push(r[a][0] + ((y - r[a][1]) * (r[b][0] - r[a][0])) / (r[b][1] - r[a][1]));
+      xs.sort((p, q) => p - q);
+      for (let k = 0; k + 1 < xs.length; k += 2)
+        for (let i = Math.max(0, Math.ceil(xs[k] + 179.5)); i <= Math.min(LG - 1, Math.floor(xs[k + 1] + 179.5)); i++) grade[j * LG + i] = v;
+    }
+  };
+  const terra = new Int16Array(LG * AL).fill(-1), PAIS = [];
+  for (const ft of JSON.parse(fs.readFileSync(srcNE0, "utf8")).features) {
+    const g = ft.geometry, k = PAIS.push(ft.properties.NAME_PT || ft.properties.NAME) - 1;
+    for (const pg of g.type === "Polygon" ? [g.coordinates] : g.coordinates) pinta(terra, pg, k);
+  }
+  const povoDe = (p) => COMPLEMENTO.find(([, , polys]) => polys.some((pg) => dentro(p, pg[0])))?.[0]
+    ?? POVOS_MUNDO.find(([, x0, y0, x1, y1]) => p[0] >= x0 && p[0] <= x1 && p[1] >= y0 && p[1] <= y1)?.[0]
+    ?? [["Tribos do Magrebe", -12, 30, 25, 38], ["Povos do Ural e do Volga", 40, 50, 66, 62], ["Povos das estepes", 30, 45, 45, 55], ["Povos do planalto iraniano", 44, 25, 64, 40], ["Povos da Manchúria", 115, 40, 145, 55], ["China sem governo único", 98, 20, 123, 42], ["Senhorios gaélicos", -11, 50, -1, 61]]
+      .find(([, x0, y0, x1, y1]) => p[0] >= x0 && p[0] <= x1 && p[1] >= y0 && p[1] <= y1)?.[0]
+    ?? "Área sem Estado registrado";
+  const centro = (c) => [-180 + (c % LG) + 0.5, LAT0 + Math.floor(c / LG) + 0.5];
+  const povoCel = [...terra.keys()].map((c) => (terra[c] < 0 ? null : povoDe(centro(c))));
+  const viz = (c) => [c % LG ? c - 1 : -1, c % LG < LG - 1 ? c + 1 : -1, c - LG, c + LG].filter((v) => v >= 0 && v < LG * AL);
+  for (const e of st) {
+    const coberto = new Uint8Array(LG * AL), usados = new Set();
+    for (const k of e.i) { for (const pg of geo[k].g) pinta(coberto, pg, 1); if (geo[k].l.length) usados.add(POL[geo[k].o].n); }
+    const nome = povoCel.map((p, c) => (p === null || coberto[c] ? null : e.y <= 1929 ? p : PAIS[terra[c]]));
+    const visto = new Uint8Array(LG * AL);
+    e.g = [];
+    for (let c = 0; c < LG * AL; c++) {
+      if (!nome[c] || visto[c]) continue;
+      const mancha = [c]; visto[c] = 1;
+      for (let h = 0; h < mancha.length; h++) for (const v of viz(mancha[h])) if (!visto[v] && nome[v] === nome[c]) { visto[v] = 1; mancha.push(v); }
+      if (mancha.length < MIN || (e.y > 1929 && usados.has(nome[c]))) continue;
+      // o nome vai na célula mais afastada da borda da mancha
+      const dentroM = new Set(mancha), fila = mancha.filter((m) => viz(m).some((v) => !dentroM.has(v))), feito = new Set(fila);
+      for (let h = 0; h < fila.length; h++) for (const v of viz(fila[h])) if (dentroM.has(v) && !feito.has(v)) { feito.add(v); fila.push(v); }
+      e.g.push([...centro(fila.length ? fila[fila.length - 1] : c), nome[c]]);
+    }
+  }
+  console.log("nomes genéricos por época: " + [1299, 1517, 1800, 1914, 1950].map((y) => y + ":" + st.filter((e) => e.y <= y).at(-1).g.length).join(" "));
+  const assin = (e) => e.i.filter((k) => PROT.has(POL[geo[k].o].k)).join();
+  const hk = st.filter((e, i) => !i || assin(e) !== assin(st[i - 1])).map((e) => e.y);
+  const out = path.join(ROOT, "public/atlas-oriente-medio/fronteiras_clio.json");
+  fs.writeFileSync(out, JSON.stringify({ fonte: "Cliopatria (Seshat), CC BY 4.0", prot: [...PROT], hk, pol: POL, geo, st }));
+  console.log(`piloto: ${POL.length} Estados · ${geo.length} polígonos · ${st.length} mudanças · ${(fs.statSync(out).size / 1024).toFixed(0)} KB`);
+  process.exit(0);
+}
 
 // ---------- cobertura de cada província por cada período ----------
 console.time("cobertura");

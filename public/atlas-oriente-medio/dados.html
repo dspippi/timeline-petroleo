@@ -157,7 +157,8 @@ TABS.push({id:"nac",t:`Séries (${FOCO_NOME})`,y0:1912,y1:2026,showSup:true,
 function fieldTab(id,t,kind,unit,y0){TABS.push({id,t,y0,y1:2026,
  d:`Produção aproximada de cada campo do atlas (${unit}), filtrada pelo foco atual (${FOCO_NOME}). Colunas cinza comparam a soma dos campos listados com o total.`,
  cols:()=>{const FL=typeof FIELDS!=="undefined"?FIELDS:[],FP=typeof FPROD!=="undefined"?FPROD:{};
-  const F=FL.filter(f=>f.t===kind&&(!FOCO||f.k===FOCO)&&FP[f.n]).sort((a,b)=>(FP[a.n][0]?FP[a.n][0][0]:9999)-(FP[b.n][0]?FP[b.n][0][0]:9999));
+  const pSet=new Set((typeof PAISES!=="undefined"?PAISES:[]).map(p=>p.k));
+  const F=FL.filter(f=>f.t===kind&&(FOCO?f.k===FOCO:pSet.has(f.k))&&FP[f.n]).sort((a,b)=>(FP[a.n][0]?FP[a.n][0][0]:9999)-(FP[b.n][0]?FP[b.n][0][0]:9999));
   const cs=F.map(f=>{const A=anchors(FP[f.n]);return {id:f.n,label:f.n,unit:"≈ "+unit,head:f.b,get:y=>{const v=arrAt(FP[f.n],y);return v>0?{v,a:A.has(y),raw:fmt(v)+" "+unit}:null;},src:y=>sAt("FLD",y)||{k:"REL",t:"est"}};});
   const k=kind==="oil"?KO:KG,N=kind==="oil"?(typeof OIL!=="undefined"?OIL:{}):(typeof GAS!=="undefined"?GAS:{});
   const sumR=y=>cs.reduce((s,c)=>s+((c.get(y)||{}).v||0),0);
@@ -166,7 +167,8 @@ function fieldTab(id,t,kind,unit,y0){TABS.push({id,t,y0,y1:2026,
    {id:"nat",label:`Total (${FOCO_NOME})`,unit,sum:1,get:y=>{const v=nat(y);return v==null?null:{v,a:false};}},
    {id:"pc",label:"Campos / Total",unit:"%",sum:1,get:y=>{const n=nat(y);return n?{v:100*sumR(y)/n,a:false,over:sumR(y)>n*1.02}:null;}},...cs];}});}
 fieldTab("fo","Campos de petróleo","oil","kbpd",1912);
-fieldTab("fg","Campos de gás","gas","Mm³/d",1991);
+fieldTab("fg","Campos de gás","gas","Mm³/d",1970);
+if(!FOCO)TABS.push({id:"fe",t:"Campos do entorno",y0:1955,y1:2026,d:"Produção aproximada dos campos do entorno do Oriente Médio (Egito, Israel, Síria e Iêmen) representados no mapa fora dos 8 países do Golfo.",cols:()=>{const FL=typeof FIELDS!=="undefined"?FIELDS:[],FP=typeof FPROD!=="undefined"?FPROD:{},pSet=new Set((typeof PAISES!=="undefined"?PAISES:[]).map(p=>p.k));return FL.filter(f=>!pSet.has(f.k)&&FP[f.n]).map(f=>{const unit=f.t==="gas"?"Mm³/d":"kbpd",A=anchors(FP[f.n]);return {id:f.n,label:`${f.n} (${f.b})`,unit:"≈ "+unit,head:f.b,get:y=>{const v=arrAt(FP[f.n],y);return v>0?{v,a:A.has(y),raw:fmt(v)+" "+unit}:null;},src:y=>sAt("FLD",y)||{k:"REL",t:"est"}};});}});
 function basTab(id,t,f,unit,y0){TABS.push({id,t,y0,y1:2026,
  d:`Produção dos 8 países do Golfo (${unit}), baseada no Energy Institute (via OWID) e estimativas históricas para Omã e Bahrein.`,
  cols:()=>{const BP=typeof BPROD!=="undefined"?BPROD:{};const B=Object.keys(BP);const k=f==="o"?KO:KG,N=f==="o"?PROD[""].o:PROD[""].g;

@@ -55,8 +55,23 @@ for (const x of Object.values(prod)) for (const k of ["o", "g"]) {
 prod[""] = { o: soma("o"), g: soma("g") };
 
 // ---------- entidades no formato do motor ----------
-const nomePais = Object.fromEntries(S.PAISES.map((p) => [p.k, p.n]));
-const FIELDS = S.CAMPOS.map(([n, t, k, lon, lat, dy, y, d, ops]) => ({ n, t, b: nomePais[k], k, c: [lon, lat], y, dy, d: `${d} · ${nomePais[k]}`, note: [`**${n}** (${nomePais[k]}): ${d}. Descoberta em ${dy}; produção a partir de ${y}.`], ops }));
+const nomePais = {
+  ...Object.fromEntries(S.PAISES.map((p) => [p.k, p.n])),
+  ...(S.PAISES_EXTRA || {}),
+};
+const FIELDS = S.CAMPOS.map(([n, t, k, lon, lat, dy, y, d, ops, extra]) => ({
+  n,
+  t,
+  b: nomePais[k],
+  k,
+  c: [lon, lat],
+  y,
+  dy,
+  d: `${d} · ${nomePais[k]}`,
+  note: [`**${n}** (${nomePais[k]}): ${d}. Descoberta em ${dy}; ${extra?.st === "und" ? "ainda não desenvolvido" : extra?.st === "dev" ? `início previsto ≈ ${y}` : `produção a partir de ${y}`}.`],
+  ops,
+  ...(extra || {}),
+}));
 const dutosGeoPath = path.join(path.dirname(fileURLToPath(import.meta.url)), "dutos_geo.json");
 const dutosGeo = fs.existsSync(dutosGeoPath) ? JSON.parse(fs.readFileSync(dutosGeoPath, "utf8")) : {};
 // deslocamento lateral (px) para dutos que compartilham o mesmo corredor
@@ -66,7 +81,11 @@ const PIPE_OFF = {
   "Kirkuk – Baniyas": 2,
   "Petroline (Leste–Oeste)": -1.8,
   "Master Gas System (Shedgum – Yanbu)": 1.8,
+  "Duto de LGN Shedgum – Yanbu": 3.6,
   "IPSA (Iraque–Arábia Saudita)": -3.4,
+  "Poliduto Abadan – Ahvaz – Teerã": 2.2,
+  "Poliduto Dhahran – Riad": -2.4,
+  "Poliduto Yanbu – Medina – Jeddah": 2.0,
 };
 const PIPES = S.DUTOS.map((d) => ({
   ...d,
@@ -99,19 +118,42 @@ function suavizarRota(pts, sub = 3) {
 // faixas paralelas (line-offset em px) para evitar sobreposição em Ormuz, Suez, Índico e Malaca
 const SEA_OFF = {
   "Golfo → Índia (petróleo)": -6.2,
+  "Golfo de Omã → Ásia (petróleo fora de Ormuz)": -4.6,
   "Golfo → Ásia por Ormuz (petróleo)": -3.0,
+  "Golfo → Ásia Oriental (nafta e GLP)": -1.2,
   "Catar → Ásia (GNL)": 3.0,
+  "Yanbu → SUMED e Suez → Europa (petróleo)": -4.4,
   "Golfo → Europa por Suez (petróleo)": -2.6,
+  "Golfo e Mar Vermelho → Europa (diesel e QAV)": 0.2,
   "Catar → Europa por Suez (GNL)": 2.6,
+  "Mediterrâneo Oriental (Ceyhan e SUMED) → Europa (petróleo)": 4.2,
+  "Catar e Omã → Europa pelo Cabo da Boa Esperança (GNL)": 3.8,
   "Golfo → Europa pelo Cabo da Boa Esperança (petróleo)": 5.8,
+  "Golfo → Estados Unidos e Brasil pelo Cabo (petróleo)": 8.0,
 };
 const SEA = S.ROTAS.map((r) => ({
   ...r,
   L: suavizarRota(r.L, 3),
   off: SEA_OFF[r.n] ?? 0,
 }));
-const HUBS = S.HUBS.map(([n, lon, lat, t, k, y, d, extra]) => ({ n, c: [lon, lat], t, k, y, p: [], d, ...(extra || {}) }));
-const LNG = S.GNL.map(([n, lon, lat, y, k, d]) => ({ n, c: [lon, lat], y, cap: "", k, op: [[y, null, k]], d }));
+const HUBS = S.HUBS.map(([n, lon, lat, t, k, y, d, extra]) => ({
+  n,
+  c: [lon, lat],
+  t,
+  k,
+  y,
+  p: extra?.p || extra?.pipes || [],
+  d,
+  ...(extra || {}),
+}));
+const LNG = S.GNL.map((row) => {
+  if (row.length >= 8) {
+    const [n, lon, lat, y, k, cap, op, d, extra] = row;
+    return { n, c: [lon, lat], y, cap, k, op, d, ...(extra || {}) };
+  }
+  const [n, lon, lat, y, k, d] = row;
+  return { n, c: [lon, lat], y, cap: "", k, op: [[y, null, k]], d };
+});
 const COMP = S.EMPRESAS.map(([k, n, rx, sc, tp, pz, s, t]) => ({ k, n, rx, sc, tp, pz, s, t: [t] }));
 const CITIES = S.CIDADES.map(([n, lon, lat]) => ({ n, c: [lon, lat], f: 1299, t: 1, h: [] }));
 // "bacias" = países, para o gráfico empilhado (sem geometria: nada é desenhado no mapa)
@@ -151,15 +193,19 @@ const AREAS = S.AREAS.map(({ p, suave, iso, ...a }) => ({
 
 // ---------- validação ----------
 const erros = [];
-for (const f of FIELDS) for (const o of f.ops) {
-  if (!S.REGIMES[o[3]]) erros.push(`regime desconhecido em ${f.n}: ${o[3]}`);
-  if (!COMP.some((c) => new RegExp(c.rx, "i").test(o[2]))) console.warn(`aviso: operador sem empresa (${f.n}): ${o[2]}`);
+for (const f of FIELDS) {
+  if (!nomePais[f.k]) erros.push(`país desconhecido em ${f.n}: ${f.k}`);
+  for (const o of f.ops) {
+    if (!S.REGIMES[o[3]]) erros.push(`regime desconhecido em ${f.n}: ${o[3]}`);
+    if (!COMP.some((c) => new RegExp(c.rx, "i").test(o[2]))) console.warn(`aviso: operador sem empresa (${f.n}): ${o[2]}`);
+  }
 }
 for (const k of ["", ...S.PAISES.map((p) => p.k)]) {
   if (!S.LIDERES[k] || !S.REGL[k]) erros.push("faltam governantes/regimes: " + (k || "região"));
 }
 for (const h of HUBS) {
-  for (const pn of h.pipes || []) if (!PIPES.some((p) => p.n === pn)) erros.push(`hub ${h.n} referencia duto inexistente: ${pn}`);
+  for (const pn of h.p || []) if (!PIPES.some((p) => p.n === pn)) erros.push(`hub ${h.n} referencia duto (p) inexistente: ${pn}`);
+  for (const pn of h.pipes || []) if (!PIPES.some((p) => p.n === pn)) erros.push(`hub ${h.n} referencia duto (pipes) inexistente: ${pn}`);
   for (const sn of h.sea || []) if (!SEA.some((r) => r.n === sn)) erros.push(`hub ${h.n} referencia rota inexistente: ${sn}`);
 }
 
@@ -185,7 +231,7 @@ const fAt = (A, y) => {
 // Reconcilia FPROD para que a soma dos campos de cada país nunca ultrapasse o total nacional
 const FPROD = structuredClone(SER.FPROD);
 for (const f of FIELDS) {
-  if (!FPROD[f.n]) erros.push(`campo sem FPROD: ${f.n}`);
+  if (f.st !== "und" && f.st !== "dev" && !FPROD[f.n]) erros.push(`campo sem FPROD: ${f.n}`);
 }
 for (const p of S.PAISES) {
   for (const [kind, mult] of [["oil", KO], ["gas", KG]]) {

@@ -132,16 +132,16 @@ let MK=[],LMK=[];
 function layers(){
  const Y=YEAR,YY=Math.min(Y,YMAX);
  // rotas marítimas (SEA)
- const ss=[];if(ON.pipe&&typeof SEA!=="undefined")for(const d of SEA){if(!d.L||Y<d.y||(d.y1!=null&&Y>d.y1))continue;if(d.t==="oil"?!ON.oil:!ON.gas)continue;ss.push(d);}
+ const ss=[];if(ON.pipe&&typeof SEA!=="undefined")for(const d of SEA){if(!d.L||Y<d.y||(d.y1!=null&&Y>d.y1))continue;if(d.t==="gas"?!ON.gas:!ON.oil)continue;ss.push(d);}
  const ssel=gSea.selectAll("g.sr").data(ss,d=>d.n).join(e=>{const g=e.append("g").attr("class","sr");g.append("path").attr("class","v").attr("fill","none").attr("stroke-linecap","round").attr("vector-effect","non-scaling-stroke");g.append("path").attr("class","hit").attr("fill","none").attr("stroke","transparent").attr("stroke-width",14).attr("vector-effect","non-scaling-stroke").on("click",(ev,d)=>{ev.stopPropagation();showSea(d);});return g;});
  ssel.each(function(d){const geo={type:"LineString",coordinates:d.L};
-  d3.select(this).select(".v").attr("d",path(geo)).attr("stroke",d.t==="oil"?"var(--oil)":"var(--gas)").attr("stroke-width",1.5).attr("stroke-dasharray","6 3 1.5 3").attr("opacity",.75).attr("vector-effect","non-scaling-stroke");
+  d3.select(this).select(".v").attr("d",path(geo)).attr("stroke",d.t==="ref"?"var(--ref,#d95f02)":d.t==="oil"?"var(--oil)":"var(--gas)").attr("stroke-width",1.5).attr("stroke-dasharray","6 3 1.5 3").attr("opacity",.75).attr("vector-effect","non-scaling-stroke");
   d3.select(this).select(".hit").attr("d",path(geo));});
  // dutos
- const ps=[];if(ON.pipe)for(const d of PIPES){const s=pipeStatus(d,YY);if(s==="hide")continue;if(d.t==="oil"?!ON.oil:!ON.gas)continue;ps.push({d,s});}
+ const ps=[];if(ON.pipe)for(const d of PIPES){const s=pipeStatus(d,YY);if(s==="hide")continue;if(d.t==="gas"?!ON.gas:!ON.oil)continue;ps.push({d,s});}
  const sel=gPipe.selectAll("g.pp").data(ps,x=>x.d.n).join(e=>{const g=e.append("g").attr("class","pp");g.append("path").attr("class","v").attr("fill","none").attr("stroke-linecap","round").attr("vector-effect","non-scaling-stroke");g.append("path").attr("class","hit").attr("fill","none").attr("stroke","transparent").attr("stroke-width",16).attr("vector-effect","non-scaling-stroke").on("click",(ev,x)=>{ev.stopPropagation();showPipe(x.d);});return g;});
  sel.each(function(x){const {d,s}=x;const geo={type:"MultiLineString",coordinates:pL(d,YY)};
-  d3.select(this).select(".v").attr("d",path(geo)).attr("stroke",d.t==="oil"?"var(--oil)":"var(--gas)").attr("stroke-width",s==="on"?1.9:1.4).attr("stroke-dasharray",s==="on"?null:"4 4").attr("opacity",s==="on"?.9:.55).attr("vector-effect","non-scaling-stroke");
+  d3.select(this).select(".v").attr("d",path(geo)).attr("stroke",d.t==="ref"?"var(--ref,#d95f02)":d.t==="oil"?"var(--oil)":"var(--gas)").attr("stroke-width",s==="on"?1.9:1.4).attr("stroke-dasharray",s==="on"?null:"4 4").attr("opacity",s==="on"?.9:.55).attr("vector-effect","non-scaling-stroke");
   d3.select(this).select(".hit").attr("d",path(geo));});
  // campos
  MK=[];for(const d of FIELDS){if(d.st==="und"||d.st==="dev"||d.y==null||d.y>Y)continue;if(d.t==="oil"?!ON.oil:!ON.gas)continue;
@@ -177,12 +177,12 @@ function showPipe(d){
  const s=pipeStatus(d,Math.min(YEAR,YMAX)),fl=flowAt(d,Math.min(YEAR,2026));
  const st={on:"em operação",dead:"parado ou desativado",plan:"planejado"}[s]||"";
  const ds=(Array.isArray(d.desc)?d.desc:[d.desc]).filter(Boolean);
- openSheet(`<h3>${esc(d.n)}</h3><div class="sub">${d.t==="oil"?"Oleoduto":"Gasoduto"} · desde ${d.y} · ${st}</div>
- ${fl&&fl.v>=0.2?`<div class="big ${d.t==="oil"?"o":"g"}">${fl.est?"≈ ":""}${fmtN(fl.v)} ${fl.u} <small style="font-size:12px;color:var(--mute);font-weight:400">(${Math.min(YEAR,2026)})</small></div>`:""}
+ openSheet(`<h3>${esc(d.n)}</h3><div class="sub">${d.t==="ref"?"Poliduto · derivados":d.t==="oil"?"Oleoduto":"Gasoduto"} · desde ${d.y} · ${st}</div>
+ ${fl&&fl.v>=0.2?`<div class="big ${d.t==="gas"?"g":"o"}">${fl.est?"≈ ":""}${fmtN(fl.v)} ${fl.u} <small style="font-size:12px;color:var(--mute);font-weight:400">(${Math.min(YEAR,2026)})</small></div>`:""}
  ${ds.slice(0,2).map(p=>`<p>${md(p)}</p>`).join("")}${d.ops&&d.ops.length?`<b style="font-size:13px">Operadores</b>${opList(d.ops,YEAR)}`:""}`);
 }
 function showSea(d){
- openSheet(`<h3>${esc(d.n)}</h3><div class="sub">${d.t==="oil"?"Rota marítima · petróleo":"Rota marítima · GNL"} · ${d.y}${d.y1?"–"+d.y1:"–hoje"}</div><p>${md(d.d||"")}</p>`);
+ openSheet(`<h3>${esc(d.n)}</h3><div class="sub">${d.t==="ref"?"Rota marítima · derivados":d.t==="oil"?"Rota marítima · petróleo":"Rota marítima · GNL"} · ${d.y}${d.y1?"–"+d.y1:"–hoje"}</div><p>${md(d.d||"")}</p>`);
 }
 function showLng(d){
  const o=d.op&&opAt(d.op,Math.min(YEAR,YMAX));
