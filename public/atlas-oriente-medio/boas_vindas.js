@@ -9,7 +9,7 @@
   function lsGet(){try{return localStorage.getItem(KEY);}catch(e){return null;}}
   function lsSet(v){try{localStorage.setItem(KEY,v);}catch(e){}}
   var root=null,prevFocus=null;
-  var TXT_D=[["Estudar","Cinco capítulos guiados. O primeiro explica impérios, religiões e povos antes do petróleo."],
+  var TXT_D=[["Estudar","Oito capítulos guiados. O primeiro explica impérios, religiões e povos antes do petróleo."],
    ["Explorar","Campos, dutos, terminais, rotas pelos estreitos, povos e partilhas históricas."],
    ["Foco","Veja a região inteira ou um dos 8 países do Golfo, com seus governantes e regimes."],
    ["Linha do tempo","Na base da tela, de 1299 a hoje. Use ← e → para avançar."]];

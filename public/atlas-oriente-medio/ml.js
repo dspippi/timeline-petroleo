@@ -12,7 +12,7 @@ const fc=a=>({type:"FeatureCollection",features:a});
 const EMPTY=fc([]),NONE=["==",["get","n"],""];
 const HOME=[[34,12],[63,40]],MERC_DEF=[[22,5],[76,45]],WORLD=[[-165,-48],[175,76]];
 const FCTR=FOCO?PAISES.find(p=>p.k===FOCO).v:[49,27,4];
-const BRFIT=(()=>{const s={"":13,sa:12,ir:11,iq:6,kw:1.8,ae:3.6,qa:1.6,om:6,bh:.7}[FOCO];const c=FOCO?FCTR:[49.5,27.5];return [[c[0]-s,c[1]-s*.65],[c[0]+s,c[1]+s*.65]];})();
+const BRFIT=(()=>{const s={"":13,sa:12,ir:11,iq:6,kw:1.8,ae:3.6,qa:1.6,om:7.5,bh:.7}[FOCO];const c=FOCO?FCTR:[49.5,27.5];return [[c[0]-s,c[1]-s*.65],[c[0]+s,c[1]+s*.65]];})();
 const isFoco=id=>FOCO_ISO.includes(String(id).padStart(3,"0"));
 // rios brasileiros citados nas paradas do modo Estudar (exibidos somente quando hl.r da parada os menciona)
 const RIVERS={
@@ -644,6 +644,7 @@ E.flyTrail=function(v,h){
   }
   const st=C.TRL&&C.TRL.T&&C.TRL.T.s[C.TRL.i];
   let q=st&&st.q;
+  if(q&&h){const P=trPts(h);if(P.length){const e=.05*Math.max(q[2]-q[0],q[3]-q[1])+.4;q=[Math.min(q[0],...P.map(p=>p[0]-e)),Math.min(q[1],...P.map(p=>p[1]-e)),Math.max(q[2],...P.map(p=>p[0]+e)),Math.max(q[3],...P.map(p=>p[1]+e))];}}
   if(!q){const P=trPts(h).concat([[v[0]-4,v[1]-3],[v[0]+4,v[1]+3]]),xs=P.map(p=>p[0]),ys=P.map(p=>p[1]);q=[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)];}
   // coordenadas Mercator normalizadas (0–1)
   const mx=lon=>(lon+180)/360,my=lat=>(1-Math.log(Math.tan(Math.PI/4+lat*Math.PI/360))/Math.PI)/2;
@@ -1101,7 +1102,7 @@ function centerBrazil(dur){
   const wp=ws3Pad(),pad={top:44,bottom:44,left:wp.left+14,right:wp.right+14};
   if(E.globe){
     const w=Math.max(220,$("#mapbox").clientWidth-wp.left-wp.right),h=Math.max(220,$("#mapbox").clientHeight);
-    const z=Math.max(1.2,Math.min(2.6,Math.log2(Math.min(w,h)/195)));
+    const z=Math.max(1.2,Math.min(2.6,Math.log2(Math.min(w,h)/195)))+(FOCO?Math.log2(13/((BRFIT[1][0]-BRFIT[0][0])/2)):0);
     map.easeTo({center:[FCTR[0],FCTR[1]],zoom:z,pitch:0,bearing:0,padding:pad,duration:dur??750});
   }else{
     map.fitBounds(BRFIT,{padding:pad,pitch:0,bearing:0,duration:dur??750,essential:false});
