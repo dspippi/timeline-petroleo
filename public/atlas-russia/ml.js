@@ -53,7 +53,7 @@ function loadFonts(){
 }
 function loadTopo(){
   if(window.AtlasTopo)return Promise.resolve();
-  return new Promise(ok=>{const s=document.createElement("script");s.src=SHARED+"topo_map.js?v=sh1";s.onload=ok;s.onerror=ok;document.head.appendChild(s);});
+  return new Promise(ok=>{const s=document.createElement("script");s.src=SHARED+"topo_map.js?v=sh2";s.onload=ok;s.onerror=ok;document.head.appendChild(s);});
 }
 function glyphProto(){
   const b64=x=>{const t=atob(x),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return u.buffer;};

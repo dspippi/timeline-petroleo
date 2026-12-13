@@ -51,7 +51,7 @@ function loadFonts(){
 }
 function loadTopo(){
   if(window.AtlasTopo)return Promise.resolve();
-  return new Promise(ok=>{const s=document.createElement("script");s.src=SHARED+"topo_map.js?v=sh1";s.onload=ok;s.onerror=ok;document.head.appendChild(s);});
+  return new Promise(ok=>{const s=document.createElement("script");s.src=SHARED+"topo_map.js?v=sh2";s.onload=ok;s.onerror=ok;document.head.appendChild(s);});
 }
 function glyphProto(){
   const b64=x=>{const t=atob(x),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return u.buffer;};
@@ -142,7 +142,7 @@ async function histData(P){
   if(HD_IN[P.key])return HD_IN[P.key];
   HD_IN[P.key]=(async()=>{
     if(!FR)await loadFR();
-    const b=P.base?await fetchJson(SHARED+"base_"+P.base+".json"):null;
+    const b=null; // o mundo inteiro vem de fronteiras.json
     const [x0,y0,x1,y1]=FR.box,caixa={type:"Polygon",coordinates:[[[x0,y0],[x0,y1],[x1,y1],[x1,y0],[x0,y0]]]};
     const fora=c=>c[0]<x0||c[0]>x1||c[1]<y0||c[1]>y1;
     const e=estado(P.y),T=FR.topo,G=T.objects.p.geometries;
@@ -198,7 +198,7 @@ const trpSig=a=>a.map(f=>{const c=f.geometry.coordinates,p=f.properties;return p
 const ptlSig=a=>a.map(f=>{const c=f.geometry.coordinates,p=f.properties;return p.nm+","+c[0].toFixed(4)+","+c[1].toFixed(4)+","+p.anc+","+p.off;}).join(";");
 const labSig=(dec,extra)=>extra+"|"+dec.features.map(f=>{const p=f.properties;return (p.t||p.n)+","+(p.tc||0)+","+(p.tz||1)+","+(p.to??1)+","+(p.tr||0)+","+(p.rl||0)+","+(p.emp||0)+","+(p.rt||"");}).join(";");
 function mkLabs(P,dh,y){const R=P.base?(C.LR[P.base]||{}):{},out=[];
-  dh.raw.forEach(d=>{const r=P.base&&C.LBLY[d[0]];let off=!!r&&(y<r[0]||y>r[1]),t=d[0];const Pn=R[d[0]];
+  dh.raw.forEach(d=>{const nb=d[3]===undefined,r=nb&&P.base&&C.LBLY[d[0]];let off=!!r&&(y<r[0]||y>r[1]),t=d[0];const Pn=nb&&R[d[0]];
     if(Pn){const q=Pn.find(z=>y>=z[0]&&y<=z[1]);if(q){if(q[2]==null)off=true;else t=q[2];}}
     if(!off)out.push(feat({type:"Point",coordinates:d[1]},d[3]?{n:t,t,s:3000,emp:1}:{n:d[0],t,s:d[2]||1}));});
   return out;}

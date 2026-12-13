@@ -5,6 +5,7 @@
   const MODES = ["flat", "relief", "topo-relief", "topo", "night"];
   const isTopo = m => m === "topo" || m === "topo-relief";
   const isFull = m => m === "topo";
+  let prevBase = "flat";
 
   const CSS =
     "#topoAttr{position:absolute;left:10px;bottom:8px;z-index:6;display:flex;align-items:center;gap:7px;" +
@@ -15,6 +16,8 @@
     "#topoAttr .ta-logo{display:inline-flex;align-items:center;flex:none}" +
     "#topoAttr .ta-logo img{display:block;height:18px;width:auto}" +
     "#topoAttr a{color:inherit;text-decoration:underline;text-underline-offset:2px}" +
+    "#topoSeg[hidden]{display:none!important}" +
+    "body.mh .mzoom #topoQ{padding:0 4px;font-size:calc(11.5px*var(--fz))}" +
     "@media(max-width:700px){#topoAttr{bottom:42px;left:8px;max-width:calc(100% - 16px);font-size:9.5px}}";
 
   const ATTR_HTML =
@@ -53,6 +56,34 @@
         sel.appendChild(oRel);
         sel.appendChild(oFull);
       }
+    }
+    const pq = document.getElementById("projQ");
+    if (pq && pq.parentNode && !document.getElementById("topoSeg")) {
+      const seg = document.createElement("div");
+      seg.className = "seg";
+      seg.id = "topoSeg";
+      seg.setAttribute("role", "group");
+      seg.setAttribute("aria-label", "Mapa topográfico");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "topoQ";
+      btn.textContent = "Topográfico";
+      btn.title = "Ativar ou desativar relevo topográfico (Top-O-Map)";
+      btn.setAttribute("aria-pressed", "false");
+      btn.addEventListener("click", () => {
+        const s = document.getElementById("mlBaseSel");
+        if (!s) return;
+        if (s.value === "topo-relief") {
+          s.value = prevBase || "flat";
+        } else {
+          if (!isTopo(s.value)) prevBase = s.value || "flat";
+          s.value = "topo-relief";
+        }
+        s.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+      seg.appendChild(btn);
+      if (pq.nextSibling) pq.parentNode.insertBefore(seg, pq.nextSibling);
+      else pq.parentNode.appendChild(seg);
     }
     const mb = document.getElementById("mapbox");
     if (mb && !document.getElementById("topoAttr")) {
@@ -135,6 +166,14 @@
 
     const ta = document.getElementById("topoAttr");
     if (ta) ta.hidden = !o.on || !anyT;
+    const ts = document.getElementById("topoSeg");
+    if (ts) ts.hidden = !o.on;
+    const tq = document.getElementById("topoQ");
+    if (tq) {
+      tq.classList.toggle("on", tr);
+      tq.setAttribute("aria-pressed", String(tr));
+    }
+    if (!anyT) prevBase = bm;
     const bn = document.getElementById("mlBaseNote");
     if (bn) {
       bn.textContent = tp
@@ -165,6 +204,8 @@
   function hideUI() {
     const ta = document.getElementById("topoAttr");
     if (ta) ta.hidden = true;
+    const ts = document.getElementById("topoSeg");
+    if (ts) ts.hidden = true;
   }
 
   window.AtlasTopo = { MODES, isTopo, isFull, ensureUI, addLayers, apply, syncSlider, hideUI };

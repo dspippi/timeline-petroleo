@@ -198,7 +198,7 @@ h=rep(h,' D.rows.forEach((r,idx)=>{\n  const isF=r.name===HIL;\n  const x0=',
 // legenda do mapa: país em destaque e demais do Golfo
 h=rep(h,'<i class="mk-sq" style="background:var(--br);border-color:var(--brEdge)"></i>${FOCO_NOME}</span>',
   '<i class="mk-sq" style="background:light-dark(#00854270,#00a85280);border-color:var(--brEdge)"></i>${FOCO?FOCO_NOME:"Arábia Saudita"}</span><span class="mk-i"><i class="mk-sq" style="background:light-dark(#6fd99a40,#34d39924);border-color:var(--brEdge)"></i>Demais do Golfo</span>');
-h=rep(h,/ml\.js\?v=[a-z0-9]+/,'ml.js?v=om8');
+h=rep(h,/ml\.js\?v=[a-z0-9]+/,'ml.js?v=om9');
 // o Brasil passou a amarelo; aqui o território segue verde
 for(const [a,b] of [['--br:#fdc82f42','--br:#00854224'],['--br:#fdc82f3d','--br:#00854238'],['--brEdge:#b88600','--brEdge:#008542'],['--brEdge:#fbbf24','--brEdge:#34d399']])h=rep(h,a,b,true);
 // fronteiras históricas como no atlas da Rússia: protagonistas (Arábia Saudita e Irã) e anos de mudança do mapa na linha do tempo
@@ -278,7 +278,7 @@ m=rep(m,'key:m+"|"+base};}','y:Math.floor(Math.min(Y,2026)),key:m+"|"+base+"|"+(
 m=rep(m,'reqY=y;const P=period(y),','reqY=y;\n  if(C.borderMode()==="hist"&&!FR){try{await loadFR();}catch(err){console.warn("[ml] fronteiras.json:",err);}if(reqY!==y||!map)return;}\n  const P=period(y),');
 m=rep(m,/    const gs=wtopo\.objects\.countries\.geometries;\n    const shape=topojson[\s\S]*?bc:\[-52,-12\]\};\n/,
   '    if(!FR)await loadFR();\n'+
-  '    const b=P.base?await fetchJson(SHARED+"base_"+P.base+".json"):null;\n'+
+  '    const b=null; // o mundo inteiro vem de fronteiras.json\n'+
   '    const [x0,y0,x1,y1]=FR.box,caixa={type:"Polygon",coordinates:[[[x0,y0],[x0,y1],[x1,y1],[x1,y0],[x0,y0]]]};\n'+
   '    const fora=c=>c[0]<x0||c[0]>x1||c[1]<y0||c[1]>y1;\n'+
   // partilha do ano (fronteiras.json): cada peça é uma província do Natural Earth 1:10m, inteira ou cortada, com o seu Estado
@@ -305,6 +305,9 @@ m=rep(m,'if(!off)out.push(feat({type:"Point",coordinates:d[1]},{n:d[0],t,s:d[2]|
 m=rep(m,'let q=st&&st.q;\n','let q=st&&st.q;\n  if(q&&h){const P=trPts(h);if(P.length){const e=.05*Math.max(q[2]-q[0],q[3]-q[1])+.4;q=[Math.min(q[0],...P.map(p=>p[0]-e)),Math.min(q[1],...P.map(p=>p[1]-e)),Math.max(q[2],...P.map(p=>p[0]+e)),Math.max(q[3],...P.map(p=>p[1]+e))];}}\n');
 // globo: com um país em foco, o zoom sobe na proporção do enquadramento (antes ficava no zoom do mundo, <=2.6)
 m=rep(m,'const z=Math.max(1.2,Math.min(2.6,Math.log2(Math.min(w,h)/195)));','const z=Math.max(1.2,Math.min(2.6,Math.log2(Math.min(w,h)/195)))+(FOCO?Math.log2(13/((BRFIT[1][0]-BRFIT[0][0])/2)):0);');
+// os ajustes de nome dos mapas-base não valem para os nomes de fronteiras.json
+m=rep(m,'const r=P.base&&C.LBLY[d[0]];','const nb=d[3]===undefined,r=nb&&P.base&&C.LBLY[d[0]];');
+m=rep(m,'const Pn=R[d[0]];','const Pn=nb&&R[d[0]];');
 fs.writeFileSync(O+'ml.js',keys(m));
 // ---------------- modo estudar ----------------
 

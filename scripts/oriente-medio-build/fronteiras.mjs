@@ -9,7 +9,7 @@
 // Nenhum território fica sem nome: onde a fonte não tem Estado entram povos em traçado esquemático (COMPLEMENTO).
 // Leva cerca de 15 minutos.
 // Uso: npm i --no-save polygon-clipping topojson-server
-//      node --max-old-space-size=8192 scripts/oriente-medio-build/fronteiras.mjs cliopatria.geojson ne_10m_admin_1_states_provinces.geojson
+//      node --max-old-space-size=8192 scripts/oriente-medio-build/fronteiras.mjs cliopatria.geojson ne_10m_admin_1_states_provinces.geojson ne_10m_admin_0_countries.geojson
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
@@ -20,11 +20,12 @@ const require = createRequire(import.meta.url);
 const topojson = require(path.join(ROOT, "public/atlas-shared/vendor/topojson-client.min.js"));
 const pc = require("polygon-clipping");
 const { topology } = require("topojson-server");
-const src = process.argv[2], srcNE = process.argv[3];
-if (!src || !srcNE) throw new Error("informe os caminhos do cliopatria.geojson e do ne_10m_admin_1_states_provinces.geojson");
+import { NOMES_MUNDO, POVOS_MUNDO } from "./nomes_mundo.mjs";
+const src = process.argv[2], srcNE = process.argv[3], srcNE0 = process.argv[4];
+if (!src || !srcNE || !srcNE0) throw new Error("informe cliopatria.geojson, ne_10m_admin_1_states_provinces.geojson e ne_10m_admin_0_countries.geojson");
 
-const BOX = [8, 4, 75, 48]; // fora daqui o atlas usa os mapas-base comuns (a emenda fica longe do enquadramento normal)
-const NUCLEO = [22, 10, 70, 44]; // países que tocam o núcleo entram província por província; os demais, inteiros
+const BOX = [-180, -58, 180, 84]; // o mundo inteiro (sem a Antártida): nada de mapa-base, para não haver emenda
+const NUCLEO = [22, 10, 70, 44]; // países que tocam o núcleo entram província por província; os demais, inteiros e simplificados
 const Y0 = 1299, Y1 = 1991;
 const PROT = new Set(["sa", "ir"]); // protagonistas: preenchidos e com o nome grande, como a Rússia no atlas da Rússia
 
@@ -80,7 +81,7 @@ const N = {
   "Kingdom of Kartli-Kakheti": ["Cártlia-Caquécia", OUTRO], "Principality of Svaneti": ["Suanécia", OUTRO], Shirvan: ["Shirvan", OUTRO], "Khanates of the Caucasus": ["Canatos do Cáucaso", OUTRO], "Caucasian Imamate": ["Imamato do Cáucaso", OUTRO],
   "Azerbaijan Democratic Republic": ["Azerbaijão", OUTRO], Armenia: ["Armênia", OUTRO], Georgia: ["Geórgia", OUTRO],
   "Kingdom of Portugal": ["Portugal", "#38761d"], "Portuguese Empire": ["Portugal", "#38761d"], "Portuguese Africa": ["Portugal", "#38761d"], "Portuguese Colonies": ["Portugal", "#38761d"],
-  "Spanish Empire": ["Portugal", "#38761d"], "Iberian Union": ["Portugal", "#38761d"],
+  "Spanish Empire": ["Espanha", "#38761d"], "Iberian Union": ["Espanha", "#38761d"],
   "Republic of Venice": ["Veneza", "#a64d79"], "Republic of Genoa": ["Gênova", "#a64d79"], "Kingdom of Cyprus": ["Chipre", OUTRO], "Duchy of Athens": ["Ducado de Atenas", OUTRO], "Duchy of the Archipelago": ["Ducado do Arquipélago", OUTRO],
   "Catalan Company": ["Companhia Catalã", OUTRO], "Principality of Achaea": ["Acaia", OUTRO], "Crown of Aragon": ["Aragão", OUTRO], "House of Anjou-Sicily": ["Anjou", OUTRO],
   "Serbian Empire": ["Sérvia", OUTRO], "Despotate of Dobruja": ["Dobruja", OUTRO], "Second Bulgarian Empire": ["Bulgária", OUTRO], "Principality of Bulgaria": ["Bulgária", OUTRO], "Kingdom of Bulgaria": ["Bulgária", OUTRO],
@@ -165,7 +166,8 @@ const N = {
   "Malta": ["Malta", OUTRO],
   "Wadai Empire": ["Uadai", OUTRO], "Central African Republic": ["Rep. Centro-Africana", OUTRO],
 };
-const FORA = new Set(["Arab Federation", "Dutch East Indies", "British Cape Colony", "Palestinians", "Kapisa"]);
+for (const [k, v] of Object.entries(NOMES_MUNDO)) if (!N[k]) N[k] = [v, OUTRO];
+const FORA = new Set(["Arab Federation", "Palestinians", "Kapisa"]);
 // independências de 1971: a fonte troca de nome só em 1973
 const DATAS = { "Trucial States": [null, 1971], "United Arab Emirates": [1972, null], "State of Qatar": [1972, null], Qatar: [null, 1971], "Kingdom of Bahrain": [1972, null], Bahrain: [null, 1971] };
 
@@ -223,17 +225,41 @@ for (const f of JSON.parse(fs.readFileSync(srcNE, "utf8")).features) {
   if (a < 1e-4) continue;
   UN.push({ n: f.properties.name, p: f.properties.adm0_a3, g, a, bb: caixaDe(g) });
 }
-{ // países longe do núcleo: uma peça só (menos arquivo e menos nomes repetidos)
-  const perto = new Set(UN.filter((u) => cruza(u.bb, NUCLEO)).map((u) => u.p)), longe = new Map();
-  for (const u of UN) if (!perto.has(u.p)) (longe.get(u.p) || longe.set(u.p, []).get(u.p)).push(u);
+const NOME_PT = new Map(); // país atual de cada unidade (para nomear o que a fonte não cobre depois de 1930)
+{ // países longe do núcleo: uma peça por país (admin-0)
+  const perto = new Set(UN.filter((u) => cruza(u.bb, NUCLEO)).map((u) => u.p));
   const resto = UN.filter((u) => perto.has(u.p));
-  for (const [p, us] of longe) {
-    const g = seguro(pc.union, ...us.map((u) => u.g));
-    if (!g) { resto.push(...us); continue; }
-    const limpo = g.map((pg) => pg.filter((r, i) => !i || area(r) > 0.01));
-    resto.push({ n: p, p, g: limpo, a: A(limpo), bb: caixaDe(limpo) });
+  for (const f of JSON.parse(fs.readFileSync(srcNE0, "utf8")).features) {
+    const p = f.properties.ADM0_A3;
+    NOME_PT.set(p, f.properties.NAME_PT || f.properties.NAME);
+    if (perto.has(p)) continue;
+    const g0 = f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates;
+    let g = g0.filter((pg) => area(pg[0]) > 0.03);
+    if (!g.length) g = [g0.reduce((a, b) => (area(b[0]) > area(a[0]) ? b : a))];
+    g = g.map((pg) => pg.filter((r, i) => !i || area(r) > 0.05));
+    g = corta(g, CAIXA);
+    if (!g.length) continue;
+    resto.push({ n: p, p, g, a: A(g), longe: true });
   }
-  UN.length = 0; UN.push(...resto);
+  // simplificação por arcos: os dois vizinhos ficam com a mesma linha
+  const tp = topology({ u: { type: "GeometryCollection", geometries: resto.map((u) => ({ type: "MultiPolygon", coordinates: u.g })) } });
+  const dePerto = new Set();
+  tp.objects.u.geometries.forEach((gm, i) => { if (!resto[i].longe) gm.arcs.flat(2).forEach((a) => dePerto.add(a < 0 ? ~a : a)); });
+  tp.arcs = tp.arcs.map((a, i) => (dePerto.has(i) || a.length < 4 ? a : simplifica(a, 0.04)));
+  tp.objects.u.geometries.forEach((gm, i) => {
+    const u = resto[i];
+    if (u.longe) {
+      const g = topojson.feature(tp, gm).geometry, c = g.type === "Polygon" ? [g.coordinates] : g.coordinates;
+      const limpo = c.map((pg) => pg.map((r) => r.map(r3)).filter((r) => r.length > 3)).filter((pg) => pg.length);
+      if (limpo.length) u.g = limpo;
+      u.a = A(u.g);
+    }
+    u.bb = caixaDe(u.g);
+    const maior = u.g.reduce((a, b) => (area(b[0]) > area(a[0]) ? b : a));
+    const [x0, y0, x1, y1] = caixaDe([maior]);
+    u.c = [(x0 + x1) / 2, (y0 + y1) / 2];
+  });
+  UN.length = 0; UN.push(...resto.filter((u) => u.a > 1e-4));
 }
 console.log(`${UN.length} peças-base na caixa`);
 
@@ -247,7 +273,7 @@ for (const f of feats) {
   const polys = (f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates)
     // a fonte chama de "Bahrain" um trecho do litoral de Hasa: fica só o arquipélago
     .filter((pg) => !(p.Name === "Bahrain" && Math.min(...pg[0].map((c) => c[0])) < 50.3))
-    .map((pg) => pg.map(recorta).filter((r) => r.length > 2).map((r) => { const s = simplifica([...r, r[0]], 0.015).map(r3).slice(0, -1); return s; }).filter((r) => r.length > 2))
+    .map((pg) => pg.map(recorta).filter((r) => r.length > 2).map((r) => { const s = simplifica([...r, r[0]], cruza(caixaDe([[r]]), NUCLEO) ? 0.015 : 0.05).map(r3).slice(0, -1); return s; }).filter((r) => r.length > 2))
     .filter((pg) => pg.length && area(pg[0]) > 0.015);
   if (!polys.length) continue;
   if (!N[p.Name]) { semNome.add(p.Name); continue; }
@@ -276,9 +302,9 @@ for (const it of itens) {
   const resto = [];
   for (const pg of it.polys) {
     const b = cx(pg);
-    if (b[2] - b[0] > 12 && b[0] > 33 && b[1] > 26 && b[3] > 36) { // Iraque + Palestina + Transjordânia num só anel
+    if (b[2] - b[0] > 12 && b[0] > 33 && b[1] > 26 && b[3] > 36 && b[2] < 56) { // Iraque + Palestina + Transjordânia num só anel
       novos.push(extra("Iraque (mandato britânico)", CASA, it.de, it.ate, iraque, "iq"), extra("Palestina e Transjordânia (mandato)", BRIT, it.de, it.ate, [palestina]));
-    } else if (b[0] >= 38 && b[1] >= 26 && b[3] >= 30) novos.push(extra(it.de >= 1920 && it.de < 1932 ? "Iraque (mandato britânico)" : "Mesopotâmia (ocupação britânica)", CASA, it.de, it.ate, [pg], "iq"));
+    } else if (b[0] >= 38 && b[1] >= 26 && b[3] >= 30 && b[2] < 52 && b[3] < 40) novos.push(extra(it.de >= 1920 && it.de < 1932 ? "Iraque (mandato britânico)" : "Mesopotâmia (ocupação britânica)", CASA, it.de, it.ate, [pg], "iq"));
     else if (perto(b, [34, 29, 39, 33])) novos.push(extra("Palestina e Transjordânia (mandato)", BRIT, it.de, it.ate, [pg]));
     else if (b[0] > 42 && b[3] < 20 && b[2] < 54) novos.push(extra("Áden (Reino Unido)", BRIT, it.de, it.ate, [pg]));
     else if (b[0] > 31 && b[2] < 36 && b[1] > 34) novos.push(extra("Chipre (Reino Unido)", BRIT, it.de, it.ate, [pg]));
@@ -316,6 +342,9 @@ const COMPLEMENTO = [
   ["Nômades da estepe", OUTRO, ret(24, 43, 75, 48)],
 ];
 for (const [n, cor, polys] of COMPLEMENTO) itens.push({ src: "compl", de: Y0, ate: Y1, polys, fixo: [n, cor], prio: -10 });
+for (const [n, x0, y0, x1, y1] of POVOS_MUNDO) itens.push({ src: "povo", de: Y0, ate: 1929, polys: ret(x0, y0, x1, y1), fixo: [n, OUTRO], prio: -20 });
+// país atual: depois de 1930, o que a fonte não cobre leva o nome do país de hoje
+const ATUAL = new Map();
 // os xarifes de Meca (depois os hachemitas) governavam o Hejaz como vassalos; o reino próprio vem em 1916
 const HEJAZ = caixaPg([[34.6, 29], [36.8, 29.4], [39.6, 27], [41.8, 22.5], [42, 19.5], [40.8, 19.2], [38.8, 21], [37, 24.8]]);
 for (const [de, ate, n] of [[1299, 1516, "Xarifado de Meca (Hejaz)"], [1517, 1804, "Hejaz otomano (xarifes de Meca)"], [1814, 1833, "Hejaz otomano (xarifes de Meca)"], [1842, 1916, "Hejaz otomano (xarifes de Meca)"]])
@@ -325,6 +354,34 @@ for (const [de, ate, n, polys] of [
   [1885, 1921, "Egito (sob ocupação britânica)", caixaPg([[25, 22], [25, 31.8], [32, 31.6], [34.3, 31.2], [34.9, 29.4], [37, 22]])],
   [1899, 1921, "Sudão anglo-egípcio", caixaPg([[22, 10], [22, 22], [37, 22], [38, 18], [33, 12], [30, 10]])],
 ]) itens.push({ src: "compl", de, ate, polys, fixo: [n, "#c9a227"], prio: 10 });
+
+// ---------- impérios coloniais: longe da metrópole e fora do Oriente Médio, o nome diz que é colônia ----------
+// (antes o mesmo "Reino Unido" ou "França" aparecia escrito em vários continentes)
+const METRO = [
+  [/^(British (Empire|Africa|Colonial Empire)|English Colonial Empire)$/, "Colônia britânica", [-11, 49, 3, 61]],
+  [/^(French (Third|Fifth|Second|Fourth) Republic|French Africa|French Directory|French Consulate|Free French|Vichy France|Kingdom of France|First French Empire|Second French Empire|Bourbon Kingdom of France|French First Republic)$/, "Colônia francesa", [-6, 41, 10, 52]],
+  [/^(Kingdom of Portugal|Portuguese (Empire|Africa|Colonies|Republic)|Portugal|Estado Novo)$/, "Colônia portuguesa", [-10, 36, -6, 43]],
+  [/^(Spanish Empire|Iberian Union|Kingdom of Spain|Crown of Castile|Francoist Spain)$/, "Domínio espanhol", [-10, 35, 5, 44]],
+  [/^(Kingdom of Italy|Italian Africa|Republic of Italy)$/, "Colônia italiana", [6, 36, 19, 48]],
+  [/^(German Empire|German Africa|Nazi Germany|Weimar Republic)$/, "Colônia alemã", [-6, 40, 40, 72]],
+];
+itens = itens.flatMap((it) => {
+  const m = !it.fixo && METRO.find(([re]) => re.test(it.src));
+  if (!m) return [it];
+  const [, nome, casa] = m, grupos = { casa: [], fora: [], orm: [] };
+  for (const pg of it.polys) {
+    const [x0, y0, x1, y1] = caixaDe([pg]), c = [(x0 + x1) / 2, (y0 + y1) / 2];
+    const em = ([a, b, cc, d]) => c[0] >= a && c[0] <= cc && c[1] >= b && c[1] <= d;
+    // a fonte atribui à Espanha os fortes portugueses do Golfo durante a União Ibérica
+    if (em(NUCLEO)) grupos.orm.push(pg); else grupos[em(casa) ? "casa" : "fora"].push(pg);
+  }
+  const orm = /^(Spanish Empire|Iberian Union)$/.test(it.src) ? ["Portugal", "#38761d"] : null;
+  return [
+    grupos.casa.length && { ...it, polys: grupos.casa },
+    grupos.orm.length && { ...it, polys: grupos.orm, ...(orm ? { fixo: orm } : {}) },
+    grupos.fora.length && { ...it, polys: grupos.fora, fixo: [nome, N[it.src][1]] },
+  ].filter(Boolean);
+});
 
 // ---------- protagonistas: datas e nomes conforme a cronologia do atlas (modos Estudar e Explorar) ----------
 const acha = (s, de) => { const i = itens.find((x) => x.src === s && x.de === de); if (!i) throw new Error(`período não encontrado: ${s} ${de}`); return i; };
@@ -366,6 +423,10 @@ for (const it of itens) {
   for (const pg of it.polys) for (const r of pg) for (let k = 1; k < r.length; k++) segs.push([Math.min(r[k - 1][0], r[k][0]), Math.min(r[k - 1][1], r[k][1]), Math.max(r[k - 1][0], r[k][0]), Math.max(r[k - 1][1], r[k][1])]);
   UN.forEach((u, j) => {
     if (!cruza(bb, u.bb)) return;
+    if (it.src === "povo" || (it.src === "compl" && u.longe)) { // um único povo por unidade distante, sem recortes retos
+      if (it.polys.some((pg) => dentro(u.c, pg[0]))) it.cov.set(j, { a: 1, g: null });
+      return;
+    }
     if (it.src === "compl" && u.a < 15) { // grupos esquemáticos: província inteira, pelo centro (evita linhas retas)
       const p = [(u.bb[0] + u.bb[2]) / 2, (u.bb[1] + u.bb[3]) / 2];
       if (it.polys.some((pg) => dentro(p, pg[0]))) it.cov.set(j, { a: 1, g: null });
@@ -387,6 +448,13 @@ const PECAS = [], idPeca = new Map();
 const chave = (g) => { let h = 2166136261, n = 0; for (const pg of g) for (const r of pg) for (const p of r) { h = Math.imul(h ^ Math.round(p[0] * 1000), 16777619); h = Math.imul(h ^ Math.round(p[1] * 1000), 16777619); n++; } return (h >>> 0).toString(36) + ":" + n; };
 const peca = (g) => { const k = chave(g); if (!idPeca.has(k)) { idPeca.set(k, PECAS.length); PECAS.push(g); } return idPeca.get(k); };
 const inteira = UN.map((u) => peca(u.g));
+UN.forEach((u, j) => {
+  const n = NOME_PT.get(u.p);
+  if (!n) return;
+  let it = ATUAL.get(n);
+  if (it === undefined) { it = itens.push({ src: "atual", de: 1930, ate: Y1, polys: [], fixo: [n, OUTRO], prio: -15, cov: new Map() }) - 1; ATUAL.set(n, it); }
+  itens[it].cov.set(j, { a: 1, g: null });
+});
 const peso = (i, j) => itens[i].cov.get(j).a + (PROT.has(paisDe(itens[i])) ? 0.05 : 0) + (itens[i].prio || 0);
 const memo = new Map();
 function reparte(j, cands) {
@@ -429,7 +497,9 @@ const ESTADOS = anos.map((y) => {
   const ativos = itens.map((it, i) => (it.de <= y && it.ate >= y ? i : -1)).filter((i) => i >= 0);
   const g = [], o = [];
   UN.forEach((u, j) => {
-    const cands = ativos.filter((i) => itens[i].cov.has(j)).sort((a, b) => peso(b, j) - peso(a, j));
+    let cands = ativos.filter((i) => itens[i].cov.has(j)).sort((a, b) => peso(b, j) - peso(a, j));
+    const k = cands.findIndex((i) => itens[i].src === "povo" || itens[i].src === "atual");
+    if (k >= 0) cands = cands.slice(0, k + 1);
     for (const [dono, p] of reparte(j, cands)) { g.push(p); o.push(dono); }
   });
   return { y, g, o };
