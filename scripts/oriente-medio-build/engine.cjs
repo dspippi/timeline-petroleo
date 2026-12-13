@@ -128,7 +128,7 @@ h=rep(h,'Petróleo, Brasil','Petróleo, ${FOCO_NOME}',true);
 h=rep(h,/<script src="data\.js[\s\S]*?<script src="\.\.\/atlas-shared\/chart_style\.js\?v=sh1"><\/script>\n/,
   '<script src="data.js?v=om1"></script>\n<script>window.ATLAS_I2_CFG={prefix:"atlasOM"};</script>\n<script src="../atlas-shared/chart_style.js?v=sh1"></script>\n');
 h=rep(h,/<script src="capitulos\.js[\s\S]*<\/body>/,
-  '<script src="capitulos.js?v=om1"></script>\n<script src="modo_simples.js?v=om1"></script>\n<script src="../atlas-shared/interface2.js?v=sh1"></script>\n<script src="foco.js?v=om1"></script>\n<script src="boas_vindas.js?v=om1"></script>\n</body>');
+  '<script src="capitulos.js?v=om1"></script>\n<script src="fotos.js?v=om1"></script>\n<script src="modo_simples.js?v=om1"></script>\n<script src="../atlas-shared/interface2.js?v=sh1"></script>\n<script src="foco.js?v=om1"></script>\n<script src="boas_vindas.js?v=om1"></script>\n</body>');
 // coluna do total do Golfo no gráfico mundial (país em destaque + os outros 7)
 h=rep(h,' const rows=list.slice(0,4);\n',' const rows=list.slice(0,4);\n const main=FOCO?FOCO_NOME:"Arábia Saudita";\n if(!rows.some(r=>r.name==="Arábia Saudita")){const sa=list.find(r=>r.name==="Arábia Saudita");if(sa)rows.push(sa);}\n');
 h=rep(h,' return{yRef,clamped:Y>2024,fuel,',
