@@ -198,7 +198,7 @@ h=rep(h,' D.rows.forEach((r,idx)=>{\n  const isF=r.name===HIL;\n  const x0=',
 // legenda do mapa: país em destaque e demais do Golfo
 h=rep(h,'<i class="mk-sq" style="background:var(--br);border-color:var(--brEdge)"></i>${FOCO_NOME}</span>',
   '<i class="mk-sq" style="background:light-dark(#00854270,#00a85280);border-color:var(--brEdge)"></i>${FOCO?FOCO_NOME:"Arábia Saudita"}</span><span class="mk-i"><i class="mk-sq" style="background:light-dark(#6fd99a40,#34d39924);border-color:var(--brEdge)"></i>Demais do Golfo</span>');
-h=rep(h,/ml\.js\?v=[a-z0-9]+/,'ml.js?v=om9');
+h=rep(h,/ml\.js\?v=[a-z0-9]+/,'ml.js?v=om10');
 // o Brasil passou a amarelo; aqui o território segue verde
 for(const [a,b] of [['--br:#fdc82f42','--br:#00854224'],['--br:#fdc82f3d','--br:#00854238'],['--brEdge:#b88600','--brEdge:#008542'],['--brEdge:#fbbf24','--brEdge:#34d399']])h=rep(h,a,b,true);
 // fronteiras históricas como no atlas da Rússia: protagonistas (Arábia Saudita e Irã) e anos de mudança do mapa na linha do tempo
@@ -278,7 +278,7 @@ m=rep(m,'key:m+"|"+base};}','y:Math.floor(Math.min(Y,2026)),key:m+"|"+base+"|"+(
 m=rep(m,'reqY=y;const P=period(y),','reqY=y;\n  if(C.borderMode()==="hist"&&!FR){try{await loadFR();}catch(err){console.warn("[ml] fronteiras.json:",err);}if(reqY!==y||!map)return;}\n  const P=period(y),');
 m=rep(m,/    const gs=wtopo\.objects\.countries\.geometries;\n    const shape=topojson[\s\S]*?bc:\[-52,-12\]\};\n/,
   '    if(!FR)await loadFR();\n'+
-  '    const b=null; // o mundo inteiro vem de fronteiras.json\n'+
+  '    const b=P.base?await fetchJson(SHARED+"base_"+P.base+".json"):null;\n'+
   '    const [x0,y0,x1,y1]=FR.box,caixa={type:"Polygon",coordinates:[[[x0,y0],[x0,y1],[x1,y1],[x1,y0],[x0,y0]]]};\n'+
   '    const fora=c=>c[0]<x0||c[0]>x1||c[1]<y0||c[1]>y1;\n'+
   // partilha do ano (fronteiras.json): cada peça é uma província do Natural Earth 1:10m, inteira ou cortada, com o seu Estado

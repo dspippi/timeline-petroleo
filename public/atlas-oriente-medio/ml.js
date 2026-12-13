@@ -142,7 +142,7 @@ async function histData(P){
   if(HD_IN[P.key])return HD_IN[P.key];
   HD_IN[P.key]=(async()=>{
     if(!FR)await loadFR();
-    const b=null; // o mundo inteiro vem de fronteiras.json
+    const b=P.base?await fetchJson(SHARED+"base_"+P.base+".json"):null;
     const [x0,y0,x1,y1]=FR.box,caixa={type:"Polygon",coordinates:[[[x0,y0],[x0,y1],[x1,y1],[x1,y0],[x0,y0]]]};
     const fora=c=>c[0]<x0||c[0]>x1||c[1]<y0||c[1]>y1;
     const e=estado(P.y),T=FR.topo,G=T.objects.p.geometries;
