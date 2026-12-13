@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="flag-icons-cl" viewBox="0 0 640 480">
+  <path fill="#fff" d="M0 0h640v240H0z"/>
+  <path fill="#d52b1e" d="M0 240h640v240H0z"/>
+  <path fill="#0039a6" d="M0 0h240v240H0z"/>
+  <polygon fill="#fff" points="120.0,64.0 132.6,102.7 173.3,102.7 140.3,126.6 152.9,165.3 120.0,141.4 87.1,165.3 99.7,126.6 66.7,102.7 107.4,102.7"/>
+</svg>

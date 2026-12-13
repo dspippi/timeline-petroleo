@@ -1,0 +1,52 @@
+/* fluxos.css: modo "Fluxos" (Sankey) do gráfico. Só aparece com #chartSec.sk */
+#skBox{--sk-flow:light-dark(#a9a69f,#6c7388);position:absolute;inset:0;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);min-height:0}
+#skBox[hidden]{display:none}
+#chartSec.sk #chart,#chartSec.sk #readout{display:none!important}
+#chartSec.sk .chartbar{display:none!important}
+#chartSec.sk .fig{position:relative}
+#chartSec.sk h2{display:none}
+.sk-head{flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px;padding:2px 4px}
+#skTitle{font-size:calc(12.5px*var(--fz));color:var(--ink);white-space:nowrap}
+.sk-leg{flex:none;display:flex;flex-wrap:wrap;gap:2px 10px;padding:3px 6px 2px;margin:0;border-top:1px solid var(--line);font-size:calc(10px*var(--fz));line-height:1.25;color:var(--mute)}
+.sk-leg:empty{display:none}
+.sk-chip{display:inline-flex;align-items:center;gap:4px;cursor:default;white-space:nowrap}
+.sk-chip i{display:inline-block;width:10px;height:10px;border-radius:2px}
+.sk-sc{font:inherit;font-size:calc(10.5px*var(--fz));padding:1px 7px;min-height:0;border:1px solid var(--bdr,var(--line));border-radius:6px;background:var(--surf,var(--bg));color:var(--mute);cursor:pointer}
+.sk-sc.on{background:var(--verde);border-color:var(--verde);color:#fff}
+.sk-btns{display:flex;flex-wrap:wrap;gap:4px;margin-left:auto}.sk-sc:hover{color:var(--ink);border-color:var(--cbord)}.sk-sc.on:hover{color:#fff}
+body.ws3 #skTall{display:none!important}
+.sk-body{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
+#skSvg{flex:1;min-height:0;width:100%;display:block}
+#skInfoPop{position:absolute;top:4px;right:6px;left:6px;max-height:calc(100% - 10px);overflow:auto;z-index:12;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--verde);border-radius:8px;box-shadow:0 10px 26px #0004;padding:8px 10px;font-size:calc(11.5px*var(--fz));line-height:1.4;color:var(--ink)}
+#skInfoPop[hidden]{display:none!important}
+#skInfoPop .sk-ih{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+#skInfoPop .sk-ih b{font-size:calc(12.5px*var(--fz));color:var(--verde)}
+#skInfoPop .sk-ix{min-height:0;width:24px;height:24px;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font-size:15px;line-height:1;cursor:pointer}
+#skInfoPop p{margin:0 0 6px;color:var(--ink)}
+.sk-foot{padding:4px 0 0;border-top:1px solid var(--line);font-size:calc(10.5px*var(--fz));line-height:1.35;color:var(--mute)}
+.sk-lk{transition:stroke-opacity .15s}
+.sk-lk.lo{stroke-opacity:.08!important}
+.sk-lk.hi{stroke-opacity:.8!important}
+#skSvg rect{transition:opacity .15s}
+#skSvg rect.lo{opacity:.3!important}
+.sk-l{font-size:calc(12px*var(--fz));fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round;pointer-events:all}
+.sk-l .sk-n{font-weight:700}
+.sk-l .sk-v{fill:var(--mute);font-weight:400}
+.sk-go{cursor:pointer}.sk-l.sk-go:hover .sk-n{fill:var(--verde);text-decoration:underline}
+.sk-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:calc(14px*var(--fz));padding:20px;text-align:center}
+.sk-msg[hidden]{display:none}
+/* painel equilibrado neste modo: abaixo do mapa ocupa ~44% da altura (mantendo o mapa visível acima), ou ~68% quando expandido; no modo 3 colunas, a altura é livre pelo divisor */
+body:not(.ws3):not(.chart-float) #chartSec.sk{height:clamp(285px,44vh,440px)!important;max-height:80vh!important}
+body:not(.ws3):not(.chart-float) #chartSec.sk.sk-tall{height:68vh!important;max-height:82vh!important}
+body.ws3:not(.chart-fs) #chartSec.sk .sk-head{padding:2px 4px;gap:2px 8px}
+body.ws3:not(.chart-fs) #chartSec.sk .sk-t{flex:1 1 200px}
+body.ws3:not(.chart-fs) #chartSec.sk .sk-t b{font-size:calc(12.5px*var(--fz));margin-right:5px}
+body.ws3:not(.chart-fs) #chartSec.sk .sk-t span{font-size:calc(10px*var(--fz))}
+body.ws3:not(.chart-fs) #chartSec.sk .sk-leg{font-size:calc(10px*var(--fz));gap:1px 8px}
+body.ws3:not(.chart-fs) #chartSec.sk .sk-sc{font-size:calc(10px*var(--fz));padding:1px 6px}
+body.ws3:not(.chart-fs) #chartSec.sk .sk-l{font-size:calc(10.5px*var(--fz));stroke-width:2.5px}
+body.ws3:not(.chart-fs) #chartSec.sk .sk-foot{font-size:calc(9.5px*var(--fz));padding:1px 4px 2px}
+body.chart-float #chartSec.sk{width:min(1080px,94vw);height:min(700px,86vh);max-width:96vw;max-height:90vh}
+@media (max-width:700px){#chartSec.sk .fig{min-height:420px}}
+@media (prefers-reduced-motion:reduce){.sk-lk,#skSvg rect{transition:none}}
+body:has(#chartSec.sk) .ctip{display:none!important}
