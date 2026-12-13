@@ -280,6 +280,7 @@ function reparte(j, cands) {
       }
       const rest = acc ? menos(u.g, acc) : u.g, rk = rest.filter((pg) => !fino(pg));
       if (rk.length) kept.push([-1, rk]);
+      if (!kept.length) { out = [[cands[0], inteira[j]]]; memo.set(k, out); return out; } // tudo era faixa fina: a província inteira fica com o 1º candidato
       // faixas finas que sobraram ficam com a peça vizinha (a que se funde a elas)
       for (const pg of rest.filter(fino)) {
         let b = kept.findIndex(([, g]) => mais(g, [pg]).length <= g.length);
