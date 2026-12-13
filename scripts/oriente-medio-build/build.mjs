@@ -5,6 +5,7 @@ import path from "node:path";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import * as S from "./src.mjs";
+import * as SER from "./series.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const rd = (p) => fs.readFileSync(path.join(ROOT, p), "utf8");
@@ -86,7 +87,12 @@ const horario = (r) => {
   const ring = a > 0 ? r.slice().reverse() : r.slice();
   return [...ring, ring[0]];
 };
-const AREAS = S.AREAS.map(({ p, ...a }) => ({ ...a, geo: { type: "Polygon", coordinates: [horario(p)] } }));
+const areasPath = path.join(path.dirname(fileURLToPath(import.meta.url)), "areas.json");
+const areasGeo = fs.existsSync(areasPath) ? JSON.parse(fs.readFileSync(areasPath, "utf8")) : {};
+const AREAS = S.AREAS.map(({ p, suave, iso, ...a }) => ({
+  ...a,
+  geo: areasGeo[a.n] || { type: "Polygon", coordinates: [horario(p)] },
+}));
 
 // ---------- validação ----------
 const erros = [];
@@ -107,6 +113,124 @@ for (const r of S.RELACOES) for (const n of r[0]) {
   if (!g) { erros.push("país sem geometria: " + n); continue; }
   rel[n] = topojson.feature(world, g).geometry;
 }
+// ---------- séries de campos, dutos, empresas, comércio e câmbio ----------
+const fAt = (A, y) => {
+  if (!A || !A.length || y < A[0][0]) return 0;
+  for (let i = 1; i < A.length; i++) if (y <= A[i][0]) {
+    const [a, va] = A[i - 1], [b, vb] = A[i];
+    return va + (vb - va) * (y - a) / (b - a);
+  }
+  return A[A.length - 1][1];
+};
+
+// Reconcilia FPROD para que a soma dos campos de cada país nunca ultrapasse o total nacional
+const FPROD = structuredClone(SER.FPROD);
+for (const f of FIELDS) {
+  if (!FPROD[f.n]) erros.push(`campo sem FPROD: ${f.n}`);
+}
+for (const p of S.PAISES) {
+  for (const [kind, mult] of [["oil", KO], ["gas", KG]]) {
+    const fs = FIELDS.filter((f) => f.k === p.k && f.t === kind && FPROD[f.n]);
+    if (!fs.length) continue;
+    const natMap = prod[p.k][kind === "oil" ? "o" : "g"];
+    for (let y = 1912; y <= 2025; y++) {
+      const nat = (natMap[y] || 0) * mult;
+      const sum = fs.reduce((s, f) => s + fAt(FPROD[f.n], y), 0);
+      if (sum > nat * 1.005 && sum > 0.5) {
+        const fac = nat / sum;
+        for (const f of fs) {
+          const arr = FPROD[f.n];
+          const hit = arr.find((pt) => pt[0] === y);
+          if (hit) hit[1] = r4(hit[1] * fac);
+          else if (y > arr[0][0] && y < arr[arr.length - 1][0]) {
+            arr.push([y, r4(fAt(arr, y) * fac)]);
+            arr.sort((a, b) => a[0] - b[0]);
+          }
+        }
+      }
+    }
+  }
+}
+
+for (const fn of Object.keys(SER.FLOW)) {
+  if (!PIPES.some((p) => p.n === fn)) erros.push(`FLOW sem duto correspondente: ${fn}`);
+}
+
+// Empresas por país (óleo em Mt/ano, gás em bcm/ano) e soma regional
+const COMPPRODS = { "": {} };
+const COMPPRODS_G = { "": {} };
+const accReg = (dst, k, y, v) => {
+  if (!dst[k]) dst[k] = {};
+  dst[k][y] = r4((dst[k][y] || 0) + v);
+};
+const regO = {}, regG = {};
+for (const p of S.PAISES) {
+  const co = {}, cg = {};
+  for (const [ys, val] of Object.entries(prod[p.k].o)) {
+    const y = +ys;
+    const sh = SER.companyShare(p.k, y, "o");
+    for (const [ck, w] of Object.entries(sh)) {
+      if (w <= 0) continue;
+      const v = r4(val * w);
+      if (v <= 0) continue;
+      (co[ck] = co[ck] || []).push([y, v]);
+      accReg(regO, ck, y, v);
+    }
+  }
+  for (const [ys, val] of Object.entries(prod[p.k].g)) {
+    const y = +ys;
+    const sh = SER.companyShare(p.k, y, "g");
+    for (const [ck, w] of Object.entries(sh)) {
+      if (w <= 0) continue;
+      const v = r4(val * w);
+      if (v <= 0) continue;
+      (cg[ck] = cg[ck] || []).push([y, v]);
+      accReg(regG, ck, y, v);
+    }
+  }
+  COMPPRODS[p.k] = co;
+  COMPPRODS_G[p.k] = cg;
+}
+for (const [ck, ym] of Object.entries(regO)) {
+  COMPPRODS[""][ck] = Object.keys(ym).map(Number).sort((a, b) => a - b).map((y) => [y, ym[y]]);
+}
+for (const [ck, ym] of Object.entries(regG)) {
+  COMPPRODS_G[""][ck] = Object.keys(ym).map(Number).sort((a, b) => a - b).map((y) => [y, ym[y]]);
+}
+
+// Comércio total (TTOTS) derivado de TRADES (exportações listadas + pequeno residual não discriminado quando aplicável)
+const TTOTS = {};
+for (const [fk, rows] of Object.entries(SER.TRADES)) {
+  const to = {}, tg = {};
+  for (const r of rows) {
+    if (r.oe) {
+      const s = Object.values(r.oe).reduce((a, b) => a + b, 0);
+      const nat = (prod[fk]?.o[r.y] || 0) * KO;
+      const mult = fk === "" ? 1.09 : (fk === "bh" ? 1.04 : 1.06);
+      to[r.y] = Math.round(fk === "bh" ? s * mult : Math.min(nat || s * mult, s * mult));
+    }
+    if (r.ge) {
+      const s = Object.values(r.ge).reduce((a, b) => a + b, 0);
+      const nat = prod[fk]?.g[r.y] || 0;
+      tg[r.y] = r4(Math.min(nat || s * 1.04, s * 1.04));
+    }
+  }
+  TTOTS[fk] = { o: to, g: tg };
+}
+
+// Valida países de TRADES contra public/atlas-shared/flags.js
+const flagsJs = rd("public/atlas-shared/flags.js");
+const flagKeys = new Set([...flagsJs.matchAll(/"([^"]+)":\s*"[a-z]{2}"/g)].map((m) => m[1]));
+for (const [fk, rows] of Object.entries(SER.TRADES)) {
+  for (const r of rows) {
+    for (const dir of ["oe", "ge", "oi", "gi"]) {
+      for (const nm of Object.keys(r[dir] || {})) {
+        if (!flagKeys.has(nm)) erros.push(`TRADES[${fk}][${r.y}].${dir}: país "${nm}" ausente de flags.js`);
+      }
+    }
+  }
+}
+
 if (erros.length) { console.error(erros.join("\n")); process.exit(1); }
 
 const c = (nome, v) => `const ${nome}=${JSON.stringify(v)};`;
@@ -123,10 +247,17 @@ const js = [
   c("LIDERES", S.LIDERES), "const LEADERS=LIDERES[FOCO];",
   c("REG", S.REGIMES), c("REGLS", S.REGL), "const REGL=REGLS[FOCO];",
   c("FIELDS", FIELDS), c("PIPES", PIPES), c("HUBS", HUBS), c("LNG", LNG), c("SEA", S.ROTAS),
-  c("COMP", COMP), "COMP.forEach(x=>x.re=new RegExp(x.rx,\"i\"));", "const COMPPROD={};",
+  c("COMP", COMP), "COMP.forEach(x=>x.re=new RegExp(x.rx,\"i\"));",
+  c("COMPPRODS", COMPPRODS), c("COMPPRODS_G", COMPPRODS_G),
+  "const COMPPROD=COMPPRODS[FOCO]||{},COMPPRODG=COMPPRODS_G[FOCO]||{};",
   c("BASINS", BASINS), c("BPROD", BPROD), c("CITIES", CITIES), c("AREAS", AREAS),
   c("REL", S.RELACOES), c("GLOSS", S.GLOSSARIO), c("ERAS", S.ERAS), c("EVENTS", EVENTS), c("EVTAG", EVTAG), c("WMK_EV", WMK_EV),
-  c("DISC", DISC), "const DISC_EST={},FPROD={},FADJ_GZ={},FLOW={},EXP=[],TRAILS=[],READ=[],TRADE=[],TTOT={},TSRC=[],BIOFUELS={},FX={};",
+  c("DISC", DISC), "const DISC_EST={};",
+  c("FPROD", FPROD), c("FLOW", SER.FLOW),
+  c("TRADES", SER.TRADES), c("TTOTS", TTOTS), c("TSRC", SER.TSRC),
+  "const TRADE=TRADES[FOCO]||[],TTOT=TTOTS[FOCO]||{o:{},g:{}},EXP=[],TRAILS=[],READ=[],BIOFUELS={};",
+  c("FXS", SER.FXS), c("FX_UNITS", SER.FX_UNITS),
+  "const FX=FXS[FOCO]||{},FX_UNIT=FX_UNITS[FOCO]||\"\";",
   c("PRICE", BR.PRICE), c("PR", BR.PR), c("GASP", BR.GASP), c("GASPI", BR.GASPI), c("COUNTRIES", BR.COUNTRIES.map((x) => (LABEL_POS[x[0]] ? [x[0], LABEL_POS[x[0]], x[2]] : x))),
 ].join("\n") + "\n";
 

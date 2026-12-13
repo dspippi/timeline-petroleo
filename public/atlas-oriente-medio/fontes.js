@@ -1,0 +1,29 @@
+/* fontes.js — de onde vem cada número do Atlas Geopolítico do Oriente Médio. Lido por dados.html.
+   Cada fonte tem um código curto (k), usado nas células da tabela. Cada série diz, por intervalo de anos, qual fonte vale.
+   tipo: "of" = dado oficial publicado; "est" = estimativa (≈); "conf" = valor oficial, fonte exata a registrar. */
+var FONTES={
+ EI:{n:"Energy Institute, Statistical Review of World Energy 2026",d:"Produção de petróleo em Mt/ano (1 Mt ≈ 20,08 kbpd) e gás natural comercializado em bcm/ano (1 bcm ≈ 2,74 Mm³/d) para Arábia Saudita, Irã, Iraque, Kuwait, Emirados Árabes e Catar; preços internacionais (Brent, gás Europa/TTF e JKM)."},
+ OWID:{n:"Energy Institute via Our World in Data (antes de 1965, The Shift Data Portal)",d:"Usado nas séries históricas de longo prazo e na comparação mundial; convertido de Mtep para Mt/bcm."},
+ OPEC:{n:"OPEP — Annual Statistical Bulletin",d:"Histórico de produção, exportações e capacidade dos países membros do Golfo Pérsico."},
+ JODI:{n:"Joint Organisations Data Initiative (JODI Oil & Gas)",d:"Exportações, importações e refino mensais/anuais reportados pelos países do Golfo."},
+ GIIGNL:{n:"GIIGNL — The LNG Industry (relatórios anuais)",d:"Fluxos anuais de GNL por país exportador (Catar, Omã, Emirados) e importador (Kuwait, Ásia, Europa)."},
+ IMF:{n:"FMI / bancos centrais locais / taxas de referência",d:"Taxas de câmbio médias anuais aproximadas (moeda local por dólar) para cada país do Golfo."},
+ REL:{n:"Relatórios das estatais e operadoras (Saudi Aramco, NIOC, INOC/SOMO, KPC, ADNOC, QatarEnergy, PDO, Bapco)",d:"Âncoras de produção aproximada por campo e participação por empresa, reconciliadas ao total nacional."},
+ CAP:{n:"Estimativa do atlas pela capacidade dos dutos e balanço regional",d:"Fluxo médio anual aproximado para oleodutos e gasodutos (Dolphin usa dado publicado/EI)."},
+ TRD:{n:"Comércio por país: fonte do ano no quadro TSRC de data.js",d:"Veja a coluna “Fonte do ano”."}
+};
+var SERIES_SRC={
+ OIL:[[1912,1964,"OWID","of"],[1965,2024,"EI","of"],[2025,2025,"EI","est"]],
+ GAS:[[1955,1969,"OPEC","est"],[1970,2024,"EI","of"],[2025,2025,"EI","est"]],
+ PRICE:[[1900,2024,"EI","of"],[2025,2025,"EI","conf"]],
+ FX:[[1970,2025,"IMF","est"]],
+ GASEU:[[1992,2015,"EI","conf"],[2016,2025,"EI","of"]],
+ JKM:[[2009,2025,"EI","of"]],
+ TTOTO:[[1950,1978,"OPEC","est"],[1979,2025,"EI","est"]],
+ TTOTG:[[1970,2025,"GIIGNL","est"]],
+ COMP:[[1912,2025,"REL","est"]],
+ BAS:[[1912,2025,"EI","of"]],
+ FLD:[[1912,2025,"REL","est"]],
+ WORLD:[[1900,2024,"OWID","of"]]
+};
+function srcAt(key,y){var a=SERIES_SRC[key]||[];for(var i=0;i<a.length;i++)if(y>=a[i][0]&&y<=a[i][1])return {k:a[i][2],t:a[i][3]};return null;}

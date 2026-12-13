@@ -26,7 +26,7 @@ h=h.replace(/(<div class="pop" id="popHelp" hidden>)[\s\S]*?(<div class="pop" id
    <div class="hgrid">
     <section class="hc"><h3>🎓 Estudar</h3><p>Oito capítulos em ordem. O primeiro explica impérios, religiões e povos antes do petróleo.</p></section>
     <section class="hc"><h3>🗺 Camadas</h3><p>Em <b>⚙ Filtros</b>, ligue <b>Povos e religiões</b> e <b>Impérios e mandatos</b>, além de campos, dutos e rotas.</p></section>
-    <section class="hc"><h3>📈 Gráfico</h3><p><b>Geral</b> mostra a produção do país em foco, <b>Países</b> empilha os oito e <b>Mundo</b> compara com os grandes produtores.</p></section>
+    <section class="hc"><h3>📈 Gráfico</h3><p><b>Geral</b>, <b>Países</b>, <b>Comércio</b>, <b>Empresas</b>, <b>Fluxos</b> (Sankey de rotas) e <b>Mundo</b>.</p></section>
     <section class="hc"><h3>⏱ Linha do tempo</h3><p>De 1299 a hoje. As faixas mostram governantes e regimes do petróleo do país em foco.</p></section>
    </div>
   </div>
@@ -84,10 +84,17 @@ h=rep(h,'"<b>Brasil</b>")+','"<b>"+FOCO_NOME+"</b>")+');
 h=rep(h,'it(true,sw(C("--brEdge"),null,1.6),"<b>"+FOCO_NOME+"</b>")+','it(true,sw(C("--brEdge"),null,1.6),"<b>"+FOCO_NOME+"</b>"+(m==="hist"?"":""))+');
 h=rep(h,'title="Produção de petróleo do Brasil (kbpd)"','title="Produção de petróleo (kbpd)"');
 h=rep(h,'title="Produção de gás natural do Brasil (Mm³/d)"','title="Produção de gás natural (Mm³/d)"');
-h=rep(h,'Produção, preço, câmbio e governantes','Produção, preço e governantes');
-// modos do gráfico: Geral, Países, Mundo
+h=rep(h,'Petróleo — Brasil (kbpd)','Petróleo — Golfo (kbpd)');
+h=rep(h,'Gás — Brasil (Mm³/d)','Gás — Golfo (Mm³/d)');
+h=rep(h,'Taxa de câmbio (R$ por dólar)','Taxa de câmbio (moeda local por dólar)');
+h=rep(h,'e Brasil na produção mundial (%)','e destaque na produção mundial (%)');
+// modos do gráfico: Geral, Países, Comércio, Empresas, Fluxos, Mundo
 h=rep(h,/<button data-m="b" title="Produção empilhada por bacia sedimentar brasileira">Bacias<\/button>.*?<button data-m="w" title="[^"]*">Mundo<\/button>/,
-  '<button data-m="b" title="Produção empilhada dos 8 países">Países</button><button data-m="w" title="Os países do Golfo diante dos grandes produtores">Mundo</button>');
+  '<button data-m="b" title="Produção empilhada dos 8 países">Países</button>'+
+  '<button data-m="t" title="Exportações por país de destino (acima do zero) e importações por origem (abaixo do zero)">Comércio</button>'+
+  '<button data-m="e" title="Produção por empresa operadora. Passe o mouse para ver os ativos no mapa; clique para abrir a ficha">Empresas</button>'+
+  '<button data-m="s" title="Fluxos: origens, rotas e destinos no ano selecionado (petróleo em kbpd, gás em Mm³/d)">Fluxos</button>'+
+  '<button data-m="w" title="Os países do Golfo diante dos grandes produtores">Mundo</button>');
 // filtro "Onde": B vira o Golfo (o escopo mundial segue como W)
 h=rep(h,'data-sc value="B"> Brasil</label>','data-sc value="B"> Golfo</label>');
 // gráfico mundial: país em destaque
@@ -109,26 +116,54 @@ mid=mid.split('CountryColors.get(HIL)').join('HCOL').split('col:colOf(HIL)').joi
 mid=mid.replace('if(!rows.some(r=>r.name===HIL)){\n  const br=list.find(r=>r.name===HIL);\n  rows.push(br||{name:HIL,label:HIL,val:0,pct:0,rank:null,col:HCOL});\n }','if(FOCO&&!rows.some(r=>r.name===HIL)){\n  const br=list.find(r=>r.name===HIL);\n  const vH=wv(HIL,fuel,yRef)||0;\n  rows.push(br||{name:HIL,label:HIL,val:vH,pct:total>0?vH/total*100:0,rank:null,col:HCOL});\n }');
 if(!mid.includes('FOCO&&!rows.some'))misses.push('linha de destaque da coluna do mundo');
 h=[...L.slice(0,i0),mid,...L.slice(i1)].join('\n');
-h=rep(h,/return "<b>Geral\.<\/b> Produção de petróleo e gás do Brasil:[^\n]*/,'return "<b>Geral.</b> Produção de petróleo e gás: Energy Institute (via Our World in Data); Omã e Bahrein são estimativas. Brent: Energy Institute.";}');
-h=rep(h,/aria-label="Gráfico de produção de petróleo e gás do Brasil[^"]*"/,'aria-label="Gráfico de produção de petróleo e gás, preço do Brent e governantes"');
+h=rep(h,/if\(CMODE==="b"\)return "<b>Produção por bacia\.[\s\S]*?return "<b>Geral\.<\/b> Produção de petróleo e gás do Brasil:[^\n]*/,(
+  'if(CMODE==="b")return "<b>Produção por país.</b> Soma empilhada dos oito países do Golfo Pérsico (Energy Institute via Our World in Data; Omã e Bahrein incluem estimativas históricas).";\n'+
+  ' if(CMODE==="w")return "<b>Produção mundial por país.</b> Energy Institute, <i>Statistical Review of World Energy</i>, via Our World in Data (dados até 2024; antes de 1965, The Shift Data Portal). Petróleo em kbpd (1 Mtep/ano ≈ 20,08 kbpd); gás em Mm³/d (1 Mtep/ano ≈ 3,19 Mm³/d). Destaque para <b>"+HIL+"</b> ao lado de EUA, Arábia Saudita e Rússia (URSS tracejada até 1991).";\n'+
+  ' if(CMODE==="e")return "<b>Produção por empresa.</b> Participação estimada por operadora histórica e estatal nacional (Aramco, NIOC, INOC, KPC, ADNOC, QatarEnergy, PDO, Bapco e antigas concessionárias); “Outras” completa o total.";\n'+
+  ' return "<b>Geral.</b> Produção de petróleo e gás: Energy Institute (via Our World in Data); Omã e Bahrein são estimativas. Brent: Energy Institute.";}'));
+h=rep(h,/aria-label="Gráfico de produção de petróleo e gás do Brasil[^"]*"/,'aria-label="Gráfico de produção de petróleo e gás, preço do Brent, câmbio e governantes"');
+// empresas, eprod (óleo + gás por COMPPROD/COMPPRODG), sparkline desde 1912 e textos locais
+h=rep(h,/const CCOL=\{[\s\S]*?\n\};/,
+  'const CCOL={\n'+
+  ' aramco:"#008542",aioc:"#2563eb",ipc:"#8d6e63",nioc:"#c0392b",koc:"#0284c7",inoc:"#d97706",\n'+
+  ' adnoc:"#7c3aed",qe:"#8e2442",pdo:"#117a65",aoc:"#e11d48",iop:"#ea580c",dubaip:"#0d9488",\n'+
+  ' shell:"#f59e0b",bapco:"#475569",chevron:"#0097a7",north:"#65a30d",outras:"#c9cdd1"\n'+
+  '};');
+h=rep(h,'if(f==="o"&&typeof COMPPROD!=="undefined"&&Object.keys(COMPPROD).length){\n  const tv=typeof OIL!=="undefined"?interp(OIL,y):null,tot=tv?tv.v*20.08:0,M=new Map();\n  for(const k in COMPPROD){const v=cpAt(COMPPROD[k],y)*20.08;if(v>0.05)M.set(k,v);}',
+  'const _cp=f==="o"?(typeof COMPPROD!=="undefined"?COMPPROD:null):(typeof COMPPRODG!=="undefined"?COMPPRODG:null);\n if(_cp&&Object.keys(_cp).length){\n  const _fac=f==="o"?20.08:1000/365,tv=f==="o"?(typeof OIL!=="undefined"?interp(OIL,y):null):(typeof GAS!=="undefined"?interp(GAS,y):null),tot=tv?tv.v*_fac:0,M=new Map();\n  for(const k in _cp){const v=cpAt(_cp[k],y)*_fac;if(v>0.05)M.set(k,v);}');
+h=rep(h,'let V=d3.range(1939,2026).map','let V=d3.range(1912,2026).map');
+h=rep(h,'const y0=Math.max(1939,','const y0=Math.max(1912,');
+h=rep(h,'no Brasil: ${vo?','em ${FOCO_NOME}: ${vo?');
+h=rep(h,'Antes de 1953 o consumo brasileiro era suprido por importações de derivados (querosene, gasolina, óleo diesel) sem detalhe anual por país nesta série.','Antes de 1950 não há detalhe anual por país nesta série do Golfo Pérsico.');
+h=rep(h,'if(nm==="Brasil"||nm==="Mercado interno"){ll=[-52,-14];kz=1.6;}','if(nm==="Golfo Pérsico"||nm==="Mercado interno"||nm===FOCO_NOME){ll=FOCO?[FCTR[0],FCTR[1]]:[49,27];kz=FOCO?FCTR[2]:3.6;}');
+// câmbio (FX_UNIT dinâmico), eixo direito quando só câmbio estiver ativo e rótulos de leitura
+h=rep(h,'m={t:unitH,r:(!WM&&(showGasPx||showBrent))?Math.max(30,Math.round(5.2*cw)+10):10,','m={t:unitH,r:(!WM&&(showGasPx||showBrent||showFx))?Math.max(30,Math.round(5.2*cw)+10):10,');
+h=rep(h,'if(!WM&&(showGasPx||showBrent))ar.call(d3.axisRight(y$).ticks(rTicks));','if(!WM&&(showGasPx||showBrent||showFx))ar.call(d3.axisRight(showBrent||showGasPx?y$:yFx).ticks(rTicks));');
+h=rep(h,'if(!WM&&!PG&&showBrent){','if(!WM&&!PG&&(showBrent||showFx)){');
+h=rep(h,'const rLab=WM?"":showGasPx?"Gás US$/MMBtu":showBrent?"Brent US$/barril":"";','const rLab=WM?"":showGasPx?"Gás US$/MMBtu":showBrent&&showFx?("Brent / "+(FX_UNIT||"Câmbio")):showBrent?"Brent US$/barril":showFx?(FX_UNIT||"Câmbio"):"";');
+h=rep(h,'+" R$/US$"','+" "+(FX_UNIT||"")',true);
+h=rep(h,'R$/US$`))','${FX_UNIT||""}`))');
+h=rep(h,'Petróleo, Brasil ${ap(o)}','Petróleo, ${FOCO_NOME} ${ap(o)}');
+h=rep(h,'readout(null);eraPanel();','if(!Object.keys(FX).length){document.body.classList.add("no-fx");$("#cFx").checked=false;}else{const fxLb=$("#cFx").closest("label.opt");if(fxLb){fxLb.title="Taxa de câmbio ("+FX_UNIT+")";const lt=fxLb.querySelector(".lt");if(lt)lt.textContent="Câmbio ("+FX_UNIT+")";}}\n{const oLb=$("#cOil").closest("label.opt")?.querySelector(".lt"),gLb=$("#cGas").closest("label.opt")?.querySelector(".lt");if(oLb)oLb.textContent="Petróleo — "+FOCO_NOME+" (kbpd)";if(gLb)gLb.textContent="Gás — "+FOCO_NOME+" (Mm³/d)";}\nreadout(null);eraPanel();');
 // filtros: camadas próprias
 h=rep(h,/    <div class="ly"><label class="lyh" title="Área delimitada pela Lei 12\.351[^\n]*\n/,
   '    <div class="ly"><label class="lyh" title="Predomínio aproximado de povos e religiões (manchas esquemáticas)"><input type="checkbox" id="lPovos"><span class="lyk"><span class="sw" style="color:#2471a3;border-top-width:6px"></span></span><span class="lyn">Povos e religiões</span></label></div>\n'+
   '    <div class="ly"><label class="lyh" title="Zonas propostas pelo acordo secreto Sykes–Picot (1916–1919)"><input type="checkbox" id="lHist" checked><span class="lyk"><span class="sw" style="color:#8e6b3a;border-top-width:6px"></span></span><span class="lyn">Sykes–Picot (1916)</span></label></div>\n');
 h=rep(h,'"lBas","lPresal","lCtry"','"lBas","lPovos","lHist","lCtry"');
 h=rep(h,'Países vizinhos e parceiros','Nomes dos países');
-// esconde o que não existe aqui
-h=rep(h,'</style>\n<link rel="stylesheet" href="modo_simples.css','#cFx,label.opt:has(#cFx),label.opt:has(#cNet),.ly:has(#lBas),.ly:has(#lTrade),.ly:has(#lPlat),#cfuel[hidden]{display:none!important}\nbody{}\n</style>\n<link rel="stylesheet" href="modo_simples.css');
+h=rep(h,'(Brasil fica sempre)','(países do Golfo ficam sempre)');
+h=rep(h,'compravam e vendiam petróleo e gás do Brasil no ano','compravam e vendiam petróleo e gás do Golfo no ano');
+h=rep(h,'o:["🛢️","Petróleo no Brasil"],f:["🔥","Gás e biocombustíveis no Brasil"]','o:["🛢️","Petróleo no Golfo"],f:["🔥","Gás no Golfo"]');
+// esconde o que não existe aqui (bacias, plataformas; câmbio só some quando FOCO === "")
+h=rep(h,'</style>\n<link rel="stylesheet" href="modo_simples.css','body.no-fx #cFx,body.no-fx label.opt:has(#cFx),.ly:has(#lBas),.ly:has(#lPlat),#cfuel[hidden]{display:none!important}\nbody{}\n</style>\n<link rel="stylesheet" href="modo_simples.css');
 h=rep(h,'id="cFx" checked>','id="cFx">');
-h=rep(h,'id="lTrade" checked>','id="lTrade">');
 h=rep(h,'title="Voltar ao Brasil (tecla B ou R)">Brasil</button>','title="Voltar ao enquadramento inicial (tecla B ou R)">Golfo</button>');
 h=rep(h,'some(b=>basOn(b,Y)))items.push','some(b=>b.g&&basOn(b,Y)))items.push');
-h=rep(h,'Petróleo, Brasil','Petróleo, ${FOCO_NOME}',true);
 // scripts
 h=rep(h,/<script src="data\.js[\s\S]*?<script src="\.\.\/atlas-shared\/chart_style\.js\?v=sh1"><\/script>\n/,
-  '<script src="data.js?v=om1"></script>\n<script>window.ATLAS_I2_CFG={prefix:"atlasOM"};</script>\n<script src="../atlas-shared/chart_style.js?v=sh1"></script>\n');
+  '<script src="data.js?v=om1"></script>\n<script src="portraits.js?v=om1"></script>\n<script>window.ATLAS_I2_CFG={prefix:"atlasOM"};</script>\n<script src="../atlas-shared/chart_style.js?v=sh1"></script>\n');
 h=rep(h,/<script src="capitulos\.js[\s\S]*<\/body>/,
-  '<script src="capitulos.js?v=om1"></script>\n<script src="fotos.js?v=om1"></script>\n<script src="modo_simples.js?v=om1"></script>\n<script src="../atlas-shared/interface2.js?v=sh1"></script>\n<script src="foco.js?v=om1"></script>\n<script src="boas_vindas.js?v=om1"></script>\n</body>');
+  '<script src="capitulos.js?v=om1"></script>\n<script src="fotos.js?v=om1"></script>\n<script src="modo_simples.js?v=om1"></script>\n<script src="../atlas-shared/interface2.js?v=sh1"></script>\n<script src="fluxos.js?v=om1"></script>\n<script src="foco.js?v=om1"></script>\n<script src="boas_vindas.js?v=om1"></script>\n</body>');
 // coluna do total do Golfo no gráfico mundial (país em destaque + os outros 7)
 h=rep(h,' const rows=list.slice(0,4);\n',' const rows=list.slice(0,4);\n const main=FOCO?FOCO_NOME:"Arábia Saudita";\n if(!rows.some(r=>r.name==="Arábia Saudita")){const sa=list.find(r=>r.name==="Arábia Saudita");if(sa)rows.push(sa);}\n');
 h=rep(h,' return{yRef,clamped:Y>2024,fuel,',
@@ -267,7 +302,7 @@ fs.writeFileSync(O+'ml.js',keys(m));
 
 let ms=rd('modo_simples.js');
 ms=ms.replace(/var ORDEM_ANTIGA=\{[\s\S]*?\n \};/,'var ORDEM_ANTIGA={};');
-ms=rep(ms,/\/\* Link para a página de auditoria dos dados[\s\S]*$/,'');
+ms=rep(ms,'href="dados.html"','href="dados.html\'+(typeof FOCO!=="undefined"&&FOCO?\'?pais=\'+FOCO:\'\')+\'"');
 ms=rep(ms,'Oito capítulos e quatro trilhas:','Oito capítulos em ordem:');
 fs.writeFileSync(O+'modo_simples.js',keys(ms));
 fs.writeFileSync(O+'modo_simples.css',keys(rd('modo_simples.css')));

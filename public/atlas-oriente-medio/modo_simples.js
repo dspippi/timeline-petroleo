@@ -212,7 +212,8 @@
  var ALL_TR=(typeof TRAILS!=="undefined"&&Array.isArray(TRAILS))?TRAILS:[];
  var CAPS=(typeof CAPITULOS!=="undefined"&&Array.isArray(CAPITULOS))?CAPITULOS:ALL_TR.filter(function(t){return t.cap;});
  var LIST=CAPS.concat(ALL_TR.filter(function(t){return !t.cap;}));
- var modo=window.PERSIST_UI?LS.get("atlasOMModo","estudar"):"estudar";
+ var qsModo=(new URLSearchParams(location.search).get("modo")||"").toLowerCase();
+ var modo=(qsModo==="explorar"||qsModo==="estudar")?qsModo:(window.PERSIST_UI?LS.get("atlasOMModo","estudar"):"estudar");
  var ORDEM_ANTIGA={};
  function trilha(id){return ALL_TR.find(function(t){return t.id===id;})||CAPS.find(function(t){return t.id===id;});}
  function chavePasso(t,i){var s=t&&t.s[i];return s?s.y+"|"+s.t:null;}
@@ -497,3 +498,8 @@
  addEventListener("resize",limitar);
 })();
 
+/* Link para a página de auditoria dos dados (dados.html), no topo do painel Fontes */
+(function(){var p=document.getElementById("popSrc");if(!p||p.querySelector(".lnkDados"))return;
+ var d=document.createElement("p");d.className="lnkDados";
+ d.innerHTML='<b>Todos os números, ano a ano:</b> <a href="dados.html'+(typeof FOCO!=="undefined"&&FOCO?'?pais='+FOCO:'')+'" target="_blank" rel="noopener">abrir a tabela de dados com as fontes</a> (mesmos dados do atlas, com o que é valor lançado, interpolado ou estimado).';
+ var h=p.firstElementChild;if(h&&/^H\d$/.test(h.tagName))h.insertAdjacentElement("afterend",d);else p.insertBefore(d,p.firstChild);})();

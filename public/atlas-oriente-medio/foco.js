@@ -7,9 +7,9 @@
   if (typeof PAISES === "undefined") return;
   var st = document.createElement("style");
   st.textContent =
-    "header.top{flex-wrap:wrap}#focoBar{order:-1;flex:1 1 100%;width:100%;grid-column:1/-1;display:flex;flex-wrap:wrap;gap:5px;align-items:center;padding:0 0 4px;border-bottom:1px solid var(--line)}" +
-    "#focoBar b{font-size:calc(11px*var(--fz));color:var(--mute);margin-right:3px;text-transform:uppercase;letter-spacing:.06em}" +
-    "#focoBar button{display:inline-flex;align-items:center;gap:5px;min-height:0;padding:2px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:calc(12px*var(--fz));cursor:pointer}" +
+    "header.top,body.mh header.top.mhdr{flex-wrap:wrap!important;row-gap:4px}#focoBar{order:-1;flex:1 1 100%;width:100%;grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 5px;align-items:center;padding:0 0 5px;margin-bottom:1px;border-bottom:1px solid var(--line)}" +
+    "#focoBar b{font-size:calc(11px*var(--fz));color:var(--mute);margin-right:3px;text-transform:uppercase;letter-spacing:.06em;flex:none}" +
+    "#focoBar button{display:inline-flex;align-items:center;gap:5px;min-height:0;padding:2px 9px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:calc(11.5px*var(--fz));white-space:nowrap;cursor:pointer}" +
     "#focoBar button img{width:15px;height:11px;object-fit:cover;border-radius:2px}" +
     "#focoBar button[aria-pressed=true]{border-color:var(--verde);background:var(--verde);color:#fff;font-weight:700}";
   document.head.appendChild(st);

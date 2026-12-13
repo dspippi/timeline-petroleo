@@ -574,7 +574,7 @@ body.chart-fs #chartSec .fig{flex:1 1 auto!important;min-height:180px!important;
 #popSrc li{margin-bottom:3px}
 #popSrc p{margin:4px 0}
 html #bv .bv-globe .br{fill:var(--br);stroke:var(--brEdge)}
-#cFx,label.opt:has(#cFx),label.opt:has(#cNet),.ly:has(#lBas),.ly:has(#lTrade),.ly:has(#lPlat),#cfuel[hidden]{display:none!important}
+body.no-fx #cFx,body.no-fx label.opt:has(#cFx),.ly:has(#lBas),.ly:has(#lPlat),#cfuel[hidden]{display:none!important}
 body{}
 </style>
 <link rel="stylesheet" href="modo_simples.css?v=br1">
@@ -593,7 +593,7 @@ body{}
    <div class="hgrid">
     <section class="hc"><h3>🎓 Estudar</h3><p>Oito capítulos em ordem. O primeiro explica impérios, religiões e povos antes do petróleo.</p></section>
     <section class="hc"><h3>🗺 Camadas</h3><p>Em <b>⚙ Filtros</b>, ligue <b>Povos e religiões</b> e <b>Impérios e mandatos</b>, além de campos, dutos e rotas.</p></section>
-    <section class="hc"><h3>📈 Gráfico</h3><p><b>Geral</b> mostra a produção do país em foco, <b>Países</b> empilha os oito e <b>Mundo</b> compara com os grandes produtores.</p></section>
+    <section class="hc"><h3>📈 Gráfico</h3><p><b>Geral</b>, <b>Países</b>, <b>Comércio</b>, <b>Empresas</b>, <b>Fluxos</b> (Sankey de rotas) e <b>Mundo</b>.</p></section>
     <section class="hc"><h3>⏱ Linha do tempo</h3><p>De 1299 a hoje. As faixas mostram governantes e regimes do petróleo do país em foco.</p></section>
    </div>
   </div>
@@ -687,9 +687,9 @@ body{}
     <div class="ly"><label class="lyh" title="Zonas propostas pelo acordo secreto Sykes–Picot (1916–1919)"><input type="checkbox" id="lHist" checked><span class="lyk"><span class="sw" style="color:#8e6b3a;border-top-width:6px"></span></span><span class="lyn">Sykes–Picot (1916)</span></label></div>
     <div class="ly"><label class="lyh"><input type="checkbox" id="lCtry" checked><span class="lyk"><span class="ctyk"></span></span><span class="lyn">Nomes dos países</span></label><button type="button" class="lyx" aria-expanded="false" title="Detalhes dos países">▸</button>
      <div class="lysub">
-      <label class="opt" title="Os nomes dos outros países ficam ocultos e aparecem ao passar o mouse perto de cada um (Brasil fica sempre)"><input type="checkbox" id="lCtryHov"> Nomes só ao passar o mouse</label>
+      <label class="opt" title="Os nomes dos outros países ficam ocultos e aparecem ao passar o mouse perto de cada um (países do Golfo ficam sempre)"><input type="checkbox" id="lCtryHov"> Nomes só ao passar o mouse</label>
      </div></div>
-    <div class="ly"><label class="lyh" title="Quadro com os países que compravam e vendiam petróleo e gás do Brasil no ano; os nomes desses países ficam destacados no mapa"><input type="checkbox" id="lTrade"><span class="lyk">⇄</span><span class="lyn">Comércio exterior</span></label><button type="button" class="lyx" aria-expanded="false" title="Detalhes do comércio">▸</button>
+    <div class="ly"><label class="lyh" title="Quadro com os países que compravam e vendiam petróleo e gás do Golfo no ano; os nomes desses países ficam destacados no mapa"><input type="checkbox" id="lTrade" checked><span class="lyk">⇄</span><span class="lyn">Comércio exterior</span></label><button type="button" class="lyx" aria-expanded="false" title="Detalhes do comércio">▸</button>
      <div class="lysub">
       <label class="opt" title="Volume de petróleo e gás sob o nome dos 5 maiores parceiros do ano"><input type="checkbox" id="lTv"> Volume sob o nome dos parceiros</label>
      </div></div>
@@ -714,24 +714,24 @@ body{}
  <div class="grip" id="gripChart" role="separator" aria-orientation="horizontal" aria-label="Arraste para dividir o espaço entre mapa e gráfico" tabindex="0"></div>
  <section id="chartSec">
   <div class="chead">
-   <h2>Produção, preço e governantes</h2>
+   <h2>Produção, preço, câmbio e governantes</h2>
    <div class="chartbar">
-    <label class="opt ser" title="Produção de petróleo (kbpd)"><input type="checkbox" id="cOil" checked><span class="sw" style="color:var(--chOil)"></span> <span class="lt">Petróleo — Brasil (kbpd)</span><span class="ls">Petróleo</span></label>
-    <label class="opt ser" title="Produção de gás natural (Mm³/d)"><input type="checkbox" id="cGas" checked><span class="sw" style="color:var(--chGas)"></span> <span class="lt">Gás — Brasil (Mm³/d)</span><span class="ls">Gás</span></label>
+    <label class="opt ser" title="Produção de petróleo (kbpd)"><input type="checkbox" id="cOil" checked><span class="sw" style="color:var(--chOil)"></span> <span class="lt">Petróleo — Golfo (kbpd)</span><span class="ls">Petróleo</span></label>
+    <label class="opt ser" title="Produção de gás natural (Mm³/d)"><input type="checkbox" id="cGas" checked><span class="sw" style="color:var(--chGas)"></span> <span class="lt">Gás — Golfo (Mm³/d)</span><span class="ls">Gás</span></label>
     <label class="opt op" title="Preço do petróleo Brent (US$/barril)"><input type="checkbox" id="cPrice" checked><span class="sw" style="color:var(--chBrent)"></span> <span class="lt"><span class="gl" data-g="brent">Brent</span></span><span class="ls">Brent</span></label>
-    <label class="opt op" title="Taxa de câmbio (R$ por dólar)"><input type="checkbox" id="cFx"><span class="sw" style="color:var(--fx);border-top-style:dotted"></span> <span class="lt">Câmbio</span><span class="ls">Câmbio</span></label>
+    <label class="opt op" title="Taxa de câmbio (moeda local por dólar)"><input type="checkbox" id="cFx"><span class="sw" style="color:var(--fx);border-top-style:dotted"></span> <span class="lt">Câmbio</span><span class="ls">Câmbio</span></label>
     <label class="opt gp" hidden title="Preço de importação na fronteira alemã até 2015; TTF (Países Baixos) desde 2016. Fonte: FMI"><input type="checkbox" id="cEu" checked><span class="sw" style="color:var(--gEu)"></span> <span class="lt">Preço gás Europa (<span class="gl" data-g="ttf">TTF</span>, US$/MMBtu)</span><span class="ls">Preço gás Europa (TTF)</span></label>
     <label class="opt gp" hidden title="Platts JKM: GNL à vista entregue no Japão, Coreia, Taiwan e China, desde 2009"><input type="checkbox" id="cJkm" checked><span class="sw" style="color:var(--gJkm);border-top-style:dashed"></span> <span class="lt">Preço GNL Ásia (<span class="gl" data-g="jkm">JKM</span>, US$/MMBtu)</span><span class="ls">Preço GNL Ásia (JKM)</span></label>
     <label class="opt tp" hidden title="Saldo líquido comercial (exportação menos importação)"><input type="checkbox" id="cNet"><span class="sw" style="color:var(--ink);border-top-style:dashed"></span> <span class="lt">Saldo líquido</span><span class="ls">Saldo</span></label>
    </div>
    <button type="button" class="srcb" id="chartSrc" aria-label="Fontes e notas do gráfico" title="Fontes e notas">ⓘ</button>
-   <div class="seg" id="cmode" role="group" aria-label="O que o gráfico mostra"><button data-m="" class="on">Geral</button><button data-m="b" title="Produção empilhada dos 8 países">Países</button><button data-m="w" title="Os países do Golfo diante dos grandes produtores">Mundo</button></div>
-   <div class="seg" id="cfuel" role="group" aria-label="Combustível" hidden><button data-f="o" class="on">Petróleo</button><button data-f="g">Gás</button></div><div class="seg" id="cwv" role="group" aria-label="Países ou blocos" hidden><button data-v="p" class="on" title="Produção dos quatro países em destaque">Países</button><button data-v="b" title="Participação de OPEP, OPEP+, Oriente Médio e Brasil na produção mundial (%)">Blocos</button></div>
+   <div class="seg" id="cmode" role="group" aria-label="O que o gráfico mostra"><button data-m="" class="on">Geral</button><button data-m="b" title="Produção empilhada dos 8 países">Países</button><button data-m="t" title="Exportações por país de destino (acima do zero) e importações por origem (abaixo do zero)">Comércio</button><button data-m="e" title="Produção por empresa operadora. Passe o mouse para ver os ativos no mapa; clique para abrir a ficha">Empresas</button><button data-m="s" title="Fluxos: origens, rotas e destinos no ano selecionado (petróleo em kbpd, gás em Mm³/d)">Fluxos</button><button data-m="w" title="Os países do Golfo diante dos grandes produtores">Mundo</button></div>
+   <div class="seg" id="cfuel" role="group" aria-label="Combustível" hidden><button data-f="o" class="on">Petróleo</button><button data-f="g">Gás</button></div><div class="seg" id="cwv" role="group" aria-label="Países ou blocos" hidden><button data-v="p" class="on" title="Produção dos quatro países em destaque">Países</button><button data-v="b" title="Participação de OPEP, OPEP+, Oriente Médio e destaque na produção mundial (%)">Blocos</button></div>
    <button id="chartFsBtn" class="tb" type="button" title="Abrir gráfico em tela cheia">⤢ Tela cheia</button><button id="chartFloatBtn" class="tb" title="Alternar entre gráfico flutuante e abaixo do mapa">Flutuar</button><button id="chartHideBtn" class="tb" title="Ocultar o gráfico (volta pelo botão Gráfico no mapa)">Ocultar</button>
   </div>
   <div id="chartLeg" hidden></div>
   <div id="chartEmpty" hidden><span>Sem dados disponíveis para este modo no ano selecionado.</span></div>
-  <div class="fig" id="fig"><svg id="chart" role="img" aria-label="Gráfico de produção de petróleo e gás, preço do Brent e governantes"></svg></div>
+  <div class="fig" id="fig"><svg id="chart" role="img" aria-label="Gráfico de produção de petróleo e gás, preço do Brent, câmbio e governantes"></svg></div>
   <div id="readout"></div>
  </section>
 </main>
@@ -741,6 +741,7 @@ body{}
 <script src="../atlas-shared/vendor/topojson-client.min.js"></script>
 <script src="../atlas-shared/flags.js?v=sh1"></script>
 <script src="data.js?v=om1"></script>
+<script src="portraits.js?v=om1"></script>
 <script>window.ATLAS_I2_CFG={prefix:"atlasOM"};</script>
 <script src="../atlas-shared/chart_style.js?v=sh1"></script>
 <script>
@@ -977,7 +978,7 @@ function lineLeg(){const el=$("#lineLeg");if(el.hidden)return;const m=borderMode
  const sp=(dash,w,cap)=>`<svg width="34" height="8" aria-hidden="true">${[[1,16,C("--oil")],[18,33,C("--gas")]].map(([a,b,c])=>`<line x1="${a}" y1="4" x2="${b}" y2="4" stroke="${c}" stroke-width="${w}"${dash?` stroke-dasharray="${dash}"`:""}${cap?' stroke-linecap="round"':""}/>`).join("")}</svg>`;
  const psOn=Y>=2006&&$("#lPresal")&&$("#lPresal").checked;
  el.innerHTML=`<h3><span>Legenda das linhas</span><button type="button" class="pmin" data-llx aria-label="Fechar legenda" title="Fechar (Esc)">×</button></h3><ul>`+
-  (m==="hist"?it(true,sw("#15803d",null,2.4),"<b>Estado saudita</b>: Diriyah, Négede, Hejaz e Négede, Arábia Saudita")+it(true,sw("#b8322a",null,2.4),"<b>Pérsia / Irã</b>: safávidas, afsháridas, zand, Qajar, Pahlavi, República Islâmica"):it(true,sw(C("--brEdge"),null,1.6),"<b>"+FOCO_NOME+"</b>"))+
+  (m==="hist"?it(true,sw("#15803d",null,2.4),"<b>Estado saudita</b>: Diriyah, Négede, Hejaz e Négede, Arábia Saudita")+it(true,sw("#b8322a",null,2.4),"<b>Pérsia / Irã</b>: safávidas, afsháridas, zand, Qajar, Pahlavi, República Islâmica")+it(Y<=1950,`<svg width="34" height="12" aria-hidden="true"><rect x="1" y="1" width="32" height="10" fill="none" stroke="${C("--cbord")}" stroke-width="1"/><path d="M1,11L11,1M9,11L19,1M17,11L27,1M25,11L33,3" stroke="rgba(110,100,85,0.45)" stroke-width="1"/></svg>`,"<b>Território tribal / sem Estado central</b> na fonte histórica (desertos e zonas neutras)"):it(true,sw(C("--brEdge"),null,1.6),"<b>"+FOCO_NOME+"</b>"))+
   it(psOn,`<svg width="34" height="12" aria-hidden="true"><rect x="1" y="1" width="32" height="10" fill="#fdc82f" fill-opacity=".35" stroke="#8a6500" stroke-width="1.4" stroke-dasharray="4 2"/></svg>`,"<b>Polígono do Pré-Sal</b> (desde 2006)")+
   it(true,sw(C("--cbord"),null,1.2),(m==="hist"?"<b>Outros Estados</b> da época":"<b>Outros países</b>"))+
   it(true,`<svg width="34" height="12" aria-hidden="true"><rect x="1" y="1" width="32" height="10" fill="#8fcaff" fill-opacity=".6"/></svg>`,"<b>🤝 Parceria / acordo</b> no ano")+
@@ -1010,7 +1011,7 @@ let MKMIN=PERSIST_UI?(store.get("atlasOMMapKey")==="0"):false;
 function mapKeyUpdate(){
  const el=$("#mapKey");if(!el)return;
  const m=borderMode(),Y=Math.min(YEAR,2026),items=[];
- if(m==="hist")items.push(`<span class="mk-i"><i class="mk-sq" style="background:light-dark(#0a8a4a3d,#34d39930);border-color:light-dark(#006b35,#4ade80);border-width:2px"></i>Estado saudita</span><span class="mk-i"><i class="mk-sq" style="background:light-dark(#c0392b33,#ff7b6b30);border-color:light-dark(#9b2318,#ff8a7f);border-width:2px"></i>Pérsia / Irã</span>`);
+ if(m==="hist"){items.push(`<span class="mk-i"><i class="mk-sq" style="background:light-dark(#0a8a4a3d,#34d39930);border-color:light-dark(#006b35,#4ade80);border-width:2px"></i>Estado saudita</span><span class="mk-i"><i class="mk-sq" style="background:light-dark(#c0392b33,#ff7b6b30);border-color:light-dark(#9b2318,#ff8a7f);border-width:2px"></i>Pérsia / Irã</span>`);if(Y<=1950)items.push(`<span class="mk-i" title="Regiões sem controle estatal central na fonte Cliopatria (ex.: Rub' al-Khali, zonas tribais e Zona Neutra)"><i class="mk-sq" style="background:repeating-linear-gradient(-45deg,transparent,transparent 3px,rgba(110,100,85,.35) 3px,rgba(110,100,85,.35) 4px);border-color:var(--cbord)"></i>Sem Estado central</span>`);}
  else items.push(`<span class="mk-i"><i class="mk-sq" style="background:light-dark(#00854270,#00a85280);border-color:var(--brEdge)"></i>${FOCO?FOCO_NOME:"Arábia Saudita"}</span><span class="mk-i"><i class="mk-sq" style="background:light-dark(#6fd99a40,#34d39924);border-color:var(--brEdge)"></i>Demais do Golfo</span>`);
  if(Y>=2006&&$("#lPresal")&&$("#lPresal").checked)items.push(`<span class="mk-i"><i class="mk-sq" style="background:transparent;border-color:light-dark(#8a6500,#ffffff);border-width:1.5px;border-style:dotted"></i>Pré-Sal</span>`);
  const fOn=$("#lFld").checked,pOn=$("#lPip").checked,plOn=$("#lPlan").checked,sOn=$("#lSea").checked,{o,g,r}=prodState();
@@ -1189,17 +1190,18 @@ let _rb=-1;function placeRB(){const mb=$("#mapbox"),ih=$(".infohost"),ru=$("#rul
  const v=Math.round(rr.bottom-mbRect.top+8),key=v+":"+Math.round(rr.left);if(key!==_rb){_rb=key;ih.style.setProperty("--rb",v+"px");if(typeof fitCPanel==="function")fitCPanel();}}
 
 const CCOL={
- cnp:"#8d6e63",petrobras:"#008542",shell:"#f9a825",equinor:"#e11d48",total:"#e64a19",galp:"#ea580c",
- cnooc:"#0284c7",cnpc:"#d81b60",exxon:"#455a64",chevron:"#0097a7",prio:"#7c3aed",brava:"#16a34a",
- eneva:"#2563eb",repsol:"#dc2626",karoon:"#0d9488",transpetro:"#475569",tag:"#6366f1",nts:"#0891b2",tbg:"#65a30d",outras:"#c9cdd1"
+ aramco:"#008542",aioc:"#2563eb",ipc:"#8d6e63",nioc:"#c0392b",koc:"#0284c7",inoc:"#d97706",
+ adnoc:"#7c3aed",qe:"#8e2442",pdo:"#117a65",aoc:"#e11d48",iop:"#ea580c",dubaip:"#0d9488",
+ shell:"#f59e0b",bapco:"#475569",chevron:"#0097a7",north:"#65a30d",outras:"#c9cdd1"
 };
 const EPC=new Map();
 const cpAt=(A,y)=>{if(!A||!A.length||y<A[0][0])return 0;for(let i=1;i<A.length;i++)if(y<=A[i][0]){const[a,va]=A[i-1],[b,vb]=A[i];return va+(vb-va)*(y-a)/(b-a);}return A[A.length-1][1];};
 function eprod(y,f){
  const key=y+f;if(EPC.has(key))return EPC.get(key);
- if(f==="o"&&typeof COMPPROD!=="undefined"&&Object.keys(COMPPROD).length){
-  const tv=typeof OIL!=="undefined"?interp(OIL,y):null,tot=tv?tv.v*20.08:0,M=new Map();
-  for(const k in COMPPROD){const v=cpAt(COMPPROD[k],y)*20.08;if(v>0.05)M.set(k,v);}
+ const _cp=f==="o"?(typeof COMPPROD!=="undefined"?COMPPROD:null):(typeof COMPPRODG!=="undefined"?COMPPRODG:null);
+ if(_cp&&Object.keys(_cp).length){
+  const _fac=f==="o"?20.08:1000/365,tv=f==="o"?(typeof OIL!=="undefined"?interp(OIL,y):null):(typeof GAS!=="undefined"?interp(GAS,y):null),tot=tv?tv.v*_fac:0,M=new Map();
+  for(const k in _cp){const v=cpAt(_cp[k],y)*_fac;if(v>0.05)M.set(k,v);}
   if(M.size>0){
    const sum=d3.sum([...M.values()]);if(tot>sum)M.set("outras",tot-sum);
    const r={M,tot:Math.max(tot,sum)};if(GEOK)EPC.set(key,r);return r;
@@ -1221,8 +1223,8 @@ function eprod0(y,f){
  if(tot>sum)M.set("outras",(M.get("outras")||0)+tot-sum);
  const r={M,tot:Math.max(tot,sum)};if(GEOK)EPC.set(key,r);return r;
 }
-function compSpark(c){let V=d3.range(1939,2026).map(y=>{const o=eprod(y,"o").M.get(c.k)||0,g=(eprod(y,"g").M.get(c.k)||0)*5.9;return[y,o,g];});const mx=d3.max(V,v=>v[1]+v[2]);if(!mx)return"";
- const y0=Math.max(1939,V.find(v=>v[1]+v[2]>0)[0]-2);V=V.filter(v=>v[0]>=y0);
+function compSpark(c){let V=d3.range(1912,2026).map(y=>{const o=eprod(y,"o").M.get(c.k)||0,g=(eprod(y,"g").M.get(c.k)||0)*5.9;return[y,o,g];});const mx=d3.max(V,v=>v[1]+v[2]);if(!mx)return"";
+ const y0=Math.max(1912,V.find(v=>v[1]+v[2]>0)[0]-2);V=V.filter(v=>v[0]>=y0);
  const W=300,H=58,pl=4,pr=4,x=y=>pl+(y-y0)/Math.max(1,2025-y0)*(W-pl-pr),sy=v=>H-14-(v/mx)*(H-20);const ao=V.map(v=>`${x(v[0])},${sy(v[1])}`).join(" "),ag=V.map(v=>`${x(v[0])},${sy(v[1]+v[2])}`).join(" "),b0=`${x(2025)},${sy(0)} ${x(y0)},${sy(0)}`;
  const yc=Math.min(YEAR,2025),f=V.find(v=>v[1]+v[2]>0)[0];
  return `<div class="cspark bspark"><svg class="bsvg" data-c="${c.k}" data-y0="${y0}" data-y1="2025" data-pl="${pl}" data-pr="${pr}" data-w="${W}" viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="Produção da empresa ao longo do tempo"><line class="hv" y1="4" y2="${H-14}" stroke="var(--ink)" stroke-width=".8" stroke-dasharray="2 2" style="display:none"/><polygon points="${ag} ${[...V].reverse().map(v=>`${x(v[0])},${sy(v[1])}`).join(" ")}" fill="var(--gas)" opacity=".85"/><polygon points="${ao} ${b0}" fill="var(--oil)" opacity=".85"/><line x1="${x(yc)}" x2="${x(yc)}" y1="4" y2="${H-14}" stroke="var(--verde)" stroke-width="1.5"/><text x="${pl}" y="${H-2}" font-size="10" fill="var(--mute)">${f}</text><text x="${W-pr}" y="${H-2}" font-size="10" fill="var(--mute)" text-anchor="end">2025 · pico ≈ ${fmtN(mx)} mil bep/d</text></svg></div>`;}
@@ -1250,7 +1252,7 @@ function glossify(html){if(!GL.length)return html;const used=new Set(),hits=[];
  const out=html.split(/(<[^>]+>)/).map(part=>{if(part[0]==="<")return part;let s=part;for(const g of GL){if(used.has(g.k))continue;const m=s.match(g.re);if(m){used.add(g.k);hits.push([g.k,m[0]]);s=s.slice(0,m.index)+"\u0001"+(hits.length-1)+"\u0003"+s.slice(m.index+m[0].length);}}return s;}).join("");
  return out.replace(/\u0001(\d+)\u0003/g,(_,i)=>`<span class="gl" data-g="${hits[i][0]}" tabindex="0">${hits[i][1]}</span>`);}
 
-const EICON={g:["⚡","Marco mundial do petróleo e do gás"],m:["🌍","Mundo"],w:["⚔️","Conflito / ruptura"],p:["🏛️","Política e Estado"],o:["🛢️","Petróleo no Brasil"],f:["🔥","Gás e biocombustíveis no Brasil"]};
+const EICON={g:["⚡","Marco mundial do petróleo e do gás"],m:["🌍","Mundo"],w:["⚔️","Conflito / ruptura"],p:["🏛️","Política e Estado"],o:["🛢️","Petróleo no Golfo"],f:["🔥","Gás no Golfo"]};
 const KTAG={p:"P",w:"P",m:"P",o:"O",f:"G",g:"M"};
 const normSc=s=>String(s||"").replace(/R/g,"B");
 const eItem=t=>{const i=t.indexOf("|");let k="",tg="",sc="",x=t;if(i>0&&i<10){[k,tg="",sc=""]=t.slice(0,i).split(".");x=t.slice(i+1);}tg=tg||KTAG[k]||"P";sc=normSc(sc||(k==="g"||k==="m"?"W":"B"));const j=x.indexOf("|@");return j>=0?[k,x.slice(0,j),x.slice(j+2),tg,sc]:[k,x,"",tg,sc];};
@@ -1400,7 +1402,7 @@ function renderInfo(force){const s=state.sel;if(!s)return;const d=s.d;const el=$
  else if(s.k==="c"){const fs=FIELDS.filter(f=>f.ops.some(o=>d.re.test(o[2]))),ps=PIPES.filter(p=>p.ops.some(o=>d.re.test(o[2])));
   const hl=state.comp===d,Y=Math.min(YEAR,2025),on=o=>{const q=opAt(o.ops,Math.min(YEAR,2026));return !!q&&involves(d,q[2]);};
   const eo=eprod(Y,"o"),eg=eprod(Y,"g"),vo=eo.M.get(d.k)||0,vg=eg.M.get(d.k)||0,fmt=v=>fmtN(v);
-  const now=vo||vg?`<p class="cnow"><b>Em ${Y}</b>, no Brasil: ${vo?`petróleo ≈ ${fmt(vo)} kbpd (${Math.round(vo/eo.tot*100)}% do total)`:""}${vo&&vg?" · ":""}${vg?`gás ≈ ${fmt(vg)} Mm³/d (${Math.round(vg/eg.tot*100)}%)`:""}.</p>`:`<p class="cnow small">Sem produção registrada nos campos do atlas em ${Y}.</p>`;
+  const now=vo||vg?`<p class="cnow"><b>Em ${Y}</b>, em ${FOCO_NOME}: ${vo?`petróleo ≈ ${fmt(vo)} kbpd (${Math.round(vo/eo.tot*100)}% do total)`:""}${vo&&vg?" · ":""}${vg?`gás ≈ ${fmt(vg)} Mm³/d (${Math.round(vg/eg.tot*100)}%)`:""}.</p>`:`<p class="cnow small">Sem produção registrada nos campos do atlas em ${Y}.</p>`;
   el.innerHTML=head("Empresa","var(--azul)",d.n)+`<p class="meta">${esc(d.tp)} · ${esc(d.s)}</p>${now}${compSpark(d)}
   <button data-hl="${d.k}" class="${hl?"on":""}" style="margin:4px 0 8px" title="Fixa os ativos da empresa no mapa, marca no gráfico os períodos em que ela operou e faz a linha do tempo parar só nos anos em que entrou ou saiu de campos e dutos">${hl?"Sair da trajetória":"Fixar no mapa e na linha do tempo"}</button>
   <div class="note">${paras(d.t)}</div>
@@ -1461,7 +1463,7 @@ function tradePanel(){const el=$("#trade");const on=$("#lTrade").checked;const i
  if(!on||info){el.hidden=true;return;}el.hidden=false;el.classList.toggle("min",TRMIN);
  const Y=Math.min(YEAR,2026),t=tradeAt(Y);
  const head=`<h3><span>Comércio exterior em ${Y>=2026?"2025":Y}</span><button data-tmin="1" aria-label="${TRMIN?"Mostrar":"Recolher"}" title="${TRMIN?"Mostrar":"Recolher"}">${TRMIN?"+":"–"}</button></h3>`;
- if(!t){el.innerHTML=head+`<div class="tb2"><p class="tn">Antes de 1953 o consumo brasileiro era suprido por importações de derivados (querosene, gasolina, óleo diesel) sem detalhe anual por país nesta série.</p></div>`;return;}
+ if(!t){el.innerHTML=head+`<div class="tb2"><p class="tn">Antes de 1950 não há detalhe anual por país nesta série do Golfo Pérsico.</p></div>`;return;}
  const fmt=v=>(v>=100?Math.round(v/10)*10:v>=10?Math.round(v):Math.round(v*10)/10).toLocaleString("pt-BR");
  const flImg=n=>{const cc=FLAG_MAP[tNorm(n)];return cc?`<img class="tc-fl" src="${flagSrc(cc)}" alt="" loading="lazy" onerror="this.style.display='none'">`:"";};
  const sec=(title,rows,unit,cls,conv=1,tt=null)=>{if(!rows.length)return"";const R=rows.map(r=>[r[0],r[1]*conv]),mx=R[0][1],top=R.slice(0,7),rest=R.slice(7);let tot=R.reduce((s,r)=>s+r[1],0);const res=tt!=null&&tt*conv>tot*1.01?tt*conv-tot:0;tot+=res;const ro=rest.reduce((s,r)=>s+r[1],0)+res;
@@ -1933,7 +1935,7 @@ window.__atlasFocus=function(spec){
   const CALIAS={"Países Baixos":"Holanda","Reino Unido":"Reino Unido"};
   let nm=tNorm(String(spec.country||spec.name||"").replace(/\s*\(consumo interno\)/i,""));
   nm=CALIAS[nm]||nm;
-  if(nm==="Brasil"||nm==="Mercado interno"){ll=[-52,-14];kz=1.6;}
+  if(nm==="Golfo Pérsico"||nm==="Mercado interno"||nm===FOCO_NOME){ll=FOCO?[FCTR[0],FCTR[1]]:[49,27];kz=FOCO?FCTR[2]:3.6;}
   else if(Array.isArray(COUNTRIES)){
    const c=COUNTRIES.find(x=>Array.isArray(x)&&typeof x[0]==="string"&&(x[0]===nm||tNorm(x[0])===nm||x[0].includes(nm)||nm.includes(x[0])));
    if(c&&c[1]){ll=c[1];kz=3;}
@@ -1994,19 +1996,25 @@ function worldColData(y,fuel){
  const rows=list.slice(0,4);
  const main=FOCO?FOCO_NOME:"Arábia Saudita";
  if(!rows.some(r=>r.name==="Arábia Saudita")){const sa=list.find(r=>r.name==="Arábia Saudita");if(sa)rows.push(sa);}
+ let focoZero=false;
  if(FOCO&&!rows.some(r=>r.name===HIL)){
   const br=list.find(r=>r.name===HIL);
   const vH=wv(HIL,fuel,yRef)||0;
-  rows.push(br||{name:HIL,label:HIL,val:vH,pct:total>0?vH/total*100:0,rank:null,col:HCOL});
+  if(br||vH>0)rows.push(br||{name:HIL,label:HIL,val:vH,pct:total>0?vH/total*100:0,rank:null,col:HCOL});
+  else focoZero=true;
  }
  const gv=n=>{const p=((BPROD[n]||{})[fuel]||[]).find(a=>a[0]===yRef);return p?p[1]:0;};
  const gulf=PAISES.reduce((t,p)=>t+gv(p.n),0);
  rows.unshift({name:"__golfo",label:"O. Médio",val:gulf,pct:total>0?gulf/total*100:0,rank:null,col:colOf(main),seg:{n:main,v:gv(main)}});
- return{yRef,clamped:Y>2024,fuel,unit:fuel==="g"?"Mm³/d":"kbpd",total,rows};
+ return{yRef,clamped:Y>2024,fuel,unit:fuel==="g"?"Mm³/d":"kbpd",total,rows,focoZero};
 }
 function drawWorldCols(){
  const box=document.getElementById("worldColBox");
- if(!box||box.hidden||!document.body.classList.contains("ws3"))return;
+ if(!box||!document.body.classList.contains("ws3"))return;
+ const hasInfo=$("#info")&&!$("#info").hidden;
+ if(Math.round(YEAR)<1900){box.hidden=true;return;}
+ if(!hasInfo)box.hidden=false;
+ if(box.hidden)return;
  if(!box.__init){
   box.__init=true;
   box.innerHTML='<div class="wc-head"><div class="wc-tit"><b id="wcTitle">Produção mundial</b><span id="wcSub"></span></div><div class="seg wc-fuel" role="group" aria-label="Combustível"><button type="button" data-wf="o">Petróleo</button><button type="button" data-wf="g">Gás</button></div></div><div class="wc-body"><svg id="wcSvg" role="img" aria-label="Maiores produtores mundiais e destaque"></svg><div id="wcMsg" class="wc-msg" hidden></div></div>';
@@ -2023,7 +2031,7 @@ function drawWorldCols(){
  }
  msg.hidden=true;
  tit.textContent="Produção mundial · "+D.yRef+(D.clamped?" (último dado)":"");
- sub.innerHTML="Mundo: <b>≈ "+Math.round(D.total).toLocaleString("pt-BR")+" "+esc(D.unit)+"</b> · total do Golfo e maiores produtores";
+ sub.innerHTML="Mundo: <b>≈ "+Math.round(D.total).toLocaleString("pt-BR")+" "+esc(D.unit)+"</b>"+(D.focoZero?" · "+esc(HIL)+": sem produção neste ano":" · total do Golfo e maiores produtores");
  const W=svgEl.clientWidth,H=svgEl.clientHeight;
  if(W<80||H<60)return;
  s.attr("viewBox","0 0 "+W+" "+H);
@@ -2065,8 +2073,8 @@ function drawWorldCols(){
   inside(r.seg.n.split(" "),mid,hMain,"#fff");
   inside(["outros","7"],top,hRest,"#14432a");
   const yPct=Math.max(fsVal+fsPct+4,top-5);
-  bar.append("text").attr("x",cx).attr("y",yPct-fsPct-2).attr("text-anchor","middle").attr("font-size",fsVal).attr("font-weight",800).attr("fill",C("--ink")).text(fmtVal(r.val));
-  bar.append("text").attr("x",cx).attr("y",yPct).attr("text-anchor","middle").attr("font-size",fsPct).attr("font-weight",600).attr("fill",C("--mute")).text(fmtPct(r.pct));
+  bar.append("text").attr("x",cx).attr("y",yPct-fsPct-2).attr("text-anchor","middle").attr("font-size",fsVal).attr("font-weight",800).attr("fill",r.val>0?C("--ink"):C("--mute")).text(r.val>0?fmtVal(r.val):"sem prod.");
+  bar.append("text").attr("x",cx).attr("y",yPct).attr("text-anchor","middle").attr("font-size",fsPct).attr("font-weight",600).attr("fill",C("--mute")).text(r.val>0?fmtPct(r.pct):"—");
   bar.append("text").attr("x",cx).attr("y",yBase+fsName+4).attr("text-anchor","middle").attr("font-size",fsName).attr("font-weight",800).attr("fill",C("--ink")).text(r.label);
   bar.append("text").attr("x",cx).attr("y",yBase+fsName+fsRank+10).attr("text-anchor","middle").attr("font-size",fsRank).attr("font-weight",600).attr("fill",C("--mute")).text("8 países");
   const sx=x0+bw+(x.step()-bw)/2;
@@ -2114,9 +2122,9 @@ function srcBtn(html){return `<button type="button" class="srcb" data-src="${esc
 function chartSrcText(){const y=Math.min(COMMIT??YEAR,2025),F=CF==="g"?"gás":"petróleo";
  if(CMODE==="s"&&window.fluxosFonte)return window.fluxosFonte();
  if(CMODE==="t"){const sr=tsrc(y);return `<b>Comércio de ${F} em ${y}.</b> Fonte: ${esc(CF==="g"?sr[2]:sr[1])}.`;}
- if(CMODE==="b")return "<b>Produção por bacia.</b> Bacias sedimentares brasileiras (Santos, Campos, Espírito Santo, Recôncavo, Sergipe-Alagoas, Potiguar, Solimões, Parnaíba e outras), com séries da ANP e estimativas históricas interpoladas (≈).";
- if(CMODE==="w")return "<b>Produção mundial por país.</b> Energy Institute, <i>Statistical Review of World Energy</i>, via Our World in Data (dados até 2024; antes de 1965, The Shift Data Portal). Petróleo em kbpd (1 Mtep/ano ≈ 20,08 kbpd); gás em Mm³/d (1 Mtep/ano ≈ 3,19 Mm³/d). Destaque em verde para o <b>"+HIL+"</b> ao lado de EUA, Arábia Saudita e Rússia (URSS tracejada até 1991).";
- if(CMODE==="e")return "<b>Produção por empresa no Brasil.</b> Série por empresa operadora no petróleo (ANP / relatórios anuais) e agregação por campos no gás; “Outras” completa o total nacional.";
+ if(CMODE==="b")return "<b>Produção por país.</b> Soma empilhada dos oito países do Golfo Pérsico (Energy Institute via Our World in Data; Omã e Bahrein incluem estimativas históricas).";
+ if(CMODE==="w")return "<b>Produção mundial por país.</b> Energy Institute, <i>Statistical Review of World Energy</i>, via Our World in Data (dados até 2024; antes de 1965, The Shift Data Portal). Petróleo em kbpd (1 Mtep/ano ≈ 20,08 kbpd); gás em Mm³/d (1 Mtep/ano ≈ 3,19 Mm³/d). Destaque para <b>"+HIL+"</b> ao lado de EUA, Arábia Saudita e Rússia (URSS tracejada até 1991).";
+ if(CMODE==="e")return "<b>Produção por empresa.</b> Participação estimada por operadora histórica e estatal nacional (Aramco, NIOC, INOC, KPC, ADNOC, QatarEnergy, PDO, Bapco e antigas concessionárias); “Outras” completa o total.";
  return "<b>Geral.</b> Produção de petróleo e gás: Energy Institute (via Our World in Data); Omã e Bahrein são estimativas. Brent: Energy Institute.";}
 {const pop=document.createElement("div");pop.id="srcpop";pop.hidden=true;pop.setAttribute("role","dialog");document.body.appendChild(pop);
  document.addEventListener("click",e=>{const b=e.target.closest(".srcb");if(!b){if(!e.target.closest("#srcpop"))pop.hidden=true;return;}
@@ -2192,7 +2200,7 @@ function chartDraw(){lastHoverY=null;if(hovChartRaf){cancelAnimationFrame(hovCha
  const small=W<620,tinyH=H<145;const F=FZ,Ef=Math.min(F,Math.max(0.68,W/(compactWs3?500:560)));const fs=compactWs3?Math.max(9.5,Math.min(11.5,11*Ef)):Math.max(10.5,12.5*Ef);const cw=fs*0.58;
  const unitH=tinyH?Math.round(fs+8):Math.round(fs+12);
  const oW=FU==="g"?0:5.4*cw,gW=(gMax>0||WM==="g")?5.0*cw:0;
- const m={t:unitH,r:(!WM&&(showGasPx||showBrent))?Math.max(30,Math.round(5.2*cw)+10):10,b:tinyH?Math.round(12+8*Ef):Math.round((compactWs3?13:16)+(compactWs3?10:13)*Ef),l:Math.max(30,6+gW+(gW&&oW?8:2)+oW+2)};const oX=m.l-6-gW-(gW?8:0);
+ const m={t:unitH,r:(!WM&&(showGasPx||showBrent||showFx))?Math.max(30,Math.round(5.2*cw)+10):10,b:tinyH?Math.round(12+8*Ef):Math.round((compactWs3?13:16)+(compactWs3?10:13)*Ef),l:Math.max(30,6+gW+(gW&&oW?8:2)+oW+2)};const oX=m.l-6-gW-(gW?8:0);
  if(H<44||W-m.l-m.r<24)return;
  if(m.t+m.b>H-18)m.t=Math.max(Math.round(fs+4),H-m.b-18);
  const ph=Math.max(18,H-m.t-m.b),canLab=W>=260&&ph>=72,lfs=small?Math.max(9.5,fs*0.9):fs*0.92;
@@ -2227,16 +2235,16 @@ function chartDraw(){lastHoverY=null;if(hovChartRaf){cancelAnimationFrame(hovCha
  TI.forEach(i=>{const yy=yO(i*sO)+fs*0.35;if(FU!=="g")g.append("text").attr("x",oX).attr("y",yy).attr("text-anchor","end").attr("font-size",fs).attr("fill",C("--chOil")).text(nf(i*sO));
   if(gMax>0||WM==="g")g.append("text").attr("x",m.l-6).attr("y",yy).attr("text-anchor","end").attr("font-size",fs).attr("fill",C("--chGasTx")).text(nf(i*sG));});
  const rTicks=ph<70?1:ph<130?3:5;
- const ar=g.append("g").attr("transform",`translate(${W-m.r},0)`);if(!WM&&(showGasPx||showBrent))ar.call(d3.axisRight(y$).ticks(rTicks));
+ const ar=g.append("g").attr("transform",`translate(${W-m.r},0)`);if(!WM&&(showGasPx||showBrent||showFx))ar.call(d3.axisRight(showBrent||showGasPx?y$:yFx).ticks(rTicks));
  [ax,al,ar].forEach(a=>{a.selectAll("text").attr("fill",C("--mute")).attr("font-size",fs);a.selectAll("path,line").attr("stroke",C("--line"));});
- if(!WM&&!PG&&showBrent){
+ if(!WM&&!PG&&(showBrent||showFx)){
   ChartStyle.mutedText(ar.selectAll("text"),C);
  }
  al.select(".domain").remove();
  const hy=m.t-9;
  if(FU!=="g")g.append("text").attr("x",oX>=28?oX:2).attr("y",hy).attr("text-anchor",oX>=28?"end":"start").attr("font-size",fs).attr("font-weight",700).attr("fill",C("--chOil")).text(WB?"% da produção mundial":"kbpd");
  if(gMax>0||WM==="g")g.append("text").attr("x",m.l-6).attr("y",hy).attr("text-anchor","end").attr("font-size",fs).attr("font-weight",700).attr("fill",C("--chGasTx")).text(WB?"% da produção mundial":WM?(WM==="o"?"kbpd":"Mm³/d"):"Mm³/d");
- const rLab=WM?"":showGasPx?"Gás US$/MMBtu":showBrent?"Brent US$/barril":"";
+ const rLab=WM?"":showGasPx?"Gás US$/MMBtu":showBrent&&showFx?("Brent / "+(FX_UNIT||"Câmbio")):showBrent?"Brent US$/barril":showFx?(FX_UNIT||"Câmbio"):"";
  if(rLab)g.append("text").attr("x",W-4).attr("y",hy).attr("text-anchor","end").attr("font-size",fs).attr("font-weight",showGasPx?700:400).attr("fill",C(showGasPx?"--gEu":"--mute")).text(rLab);
  if(typeof EVENTS!=="undefined")Object.keys(EVENTS).map(Number).filter(v=>v>=FROM&&v<=TO).forEach(yv=>g.append("line").attr("x1",x(yv)).attr("x2",x(yv)).attr("y1",H-m.b).attr("y2",H-m.b-8).attr("stroke",C("--cinza")).attr("stroke-width",2));
  const rng=vis;const inD=y=>y>=FROM&&y<=TO;
@@ -2386,7 +2394,7 @@ function ctip(yv,e){const fig=$("#fig");let t=_ctipEl||document.querySelector("b
  const row=(col,lab,val,dash)=>rows.push(`<div><i style="border-color:${col};border-top-style:${dash||"solid"}"></i>${lab}<b>${val}</b></div>`);
  const gpD=typeof GASP!=="undefined"?GASP:{eu:{},jkm:{}},gpi=typeof GASPI!=="undefined"?GASPI:new Set();
  const pr=()=>{if(s.FU==="g"){const e2=gpD.eu&&gpD.eu[yv],j=gpD.jkm&&gpD.jkm[yv];if(e2!=null&&cEu)row("var(--gEu)",compact?"Gás Europa":"Gás Europa "+(yv<=2015?"(fronteira alemã)":"(TTF)"),"US$ "+df(e2));if(j!=null&&cJkm)row("var(--gJkm)",compact?"GNL Ásia (JKM)":"JKM, GNL Ásia",(gpi.has(yv)?"≈ ":"")+"US$ "+df(j),"dashed");if(e2==null&&!compact)rows.push('<div class="cs">Preço do gás: série desde 1992</div>');}
-  else{if(p!=null&&cPrice)row("var(--chBrent)","Brent","US$ "+df(p));if(fx&&cFx)row("var(--fx)","Câmbio",df(fx)+" R$/US$","dotted");}};
+  else{if(p!=null&&cPrice)row("var(--chBrent)","Brent","US$ "+df(p));if(fx&&cFx)row("var(--fx)","Câmbio",df(fx)+" "+(FX_UNIT||""),"dotted");}};
  if(s.EM){const E=eprod(yv,s.EM),u=s.EM==="o"?" kbpd":" Mm³/d",R=[...E.M.entries()].filter(r=>r[1]>0.1).sort((a,b)=>(a[0]==="outras")-(b[0]==="outras")||b[1]-a[1]);
   const list=compact?R.slice(0,4):R;
   list.forEach(([k,v])=>row(CCOL[k]||"#999",k==="outras"?"outras":esc((COMP.find(c=>c.k===k)||{n:k}).n.replace(/ \(.*\)$/,"")),"≈ "+fmtN(v)+u+(compact?"":` (${Math.round(v/E.tot*100)}%)`)));row("transparent","<b>Total</b>","≈ "+fmtN(E.tot)+u);pr();}
@@ -2416,7 +2424,7 @@ function ctip(yv,e){const fig=$("#fig");let t=_ctipEl||document.querySelector("b
  if(o&&cOil)row("var(--chOil)","Petróleo",ap(o)+nf(o.v*KO)+" kbpd");
  if(gq&&cGas)row("var(--chGas)","Gás",ap(gq)+nf(gq.v*KG)+" Mm³/d");
  if(p!=null&&cPrice)row("var(--chBrent)","Brent","US$ "+df(p));
- if(fx&&cFx)row("var(--fx)","Câmbio",df(fx)+" R$/US$","dotted");}
+ if(fx&&cFx)row("var(--fx)","Câmbio",df(fx)+" "+(FX_UNIT||""),"dotted");}
  const L=leaderAt(yv);t.innerHTML=`<div class="ch">${yv}${L?" · "+esc(L[0]):""}</div>`+rows.join("");t.hidden=false;
  t.classList.toggle("compact",compact);
  t.classList.remove("c2");const fh=fh0-(s.mt||24)-8,pw=s.x.range()[1]-s.x.range()[0];if(!compact&&t.offsetHeight>fh&&pw>460)t.classList.add("c2");
@@ -2445,7 +2453,7 @@ function readout(yv){const el=$("#readout");if(yv==null||yv<CH_MIN||yv>2025){el.
   if(o&&$("#cOil").checked)parts.push(`<span style="color:var(--chOil);font-weight:700">Petróleo, ${FOCO_NOME} ${ap(o)}<b>${nf(o.v*KO)}</b> kbpd</span>`);
   if(gq&&$("#cGas").checked)parts.push(`<span style="color:var(--chGasTx);font-weight:700">Gás ${ap(gq)}<b>${nf(gq.v*KG)}</b> Mm³/d</span>`);
   if(p!=null&&$("#cPrice").checked)parts.push(ChartStyle.readContext(`Brent US$ ${p.toFixed(2).replace(".",",")}`));
-  if(typeof FX!=="undefined"&&FX[yv]&&$("#cFx").checked&&!trNoFx())parts.push(ChartStyle.readContext(`Câmbio ${FX[yv].toFixed(2).replace(".",",")} R$/US$`));}
+  if(typeof FX!=="undefined"&&FX[yv]&&$("#cFx").checked&&!trNoFx())parts.push(ChartStyle.readContext(`Câmbio ${FX[yv].toFixed(2).replace(".",",")} ${FX_UNIT||""}`));}
  el.innerHTML=`<div class="rl"><b>${yv}</b>${L?" · "+esc(L[0]):""}${parts.length?" · "+parts.join(" · "):""}</div>`;el.title=el.textContent;}
 const cro=new ResizeObserver(()=>{chartDraw();fitCPanel();drawSvgMap();});cro.observe($("#fig"));const mro=new ResizeObserver(()=>{fitCPanel();drawSvgMap();});mro.observe($("#mapbox"));
 ["#cOil","#cGas","#cPrice","#cFx","#cEu","#cJkm","#cNet"].forEach(s=>$(s).addEventListener("change",chartDraw));
@@ -2463,6 +2471,8 @@ ChartStyle.bindHover(chartDraw);
  mqD.addEventListener("change",()=>{syncBtn();_CC.clear();update();chartDraw();});
  syncBtn();}
 const mo=new MutationObserver(()=>{_CC.clear();update();chartDraw();});mo.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+if(!Object.keys(FX).length){document.body.classList.add("no-fx");$("#cFx").checked=false;}else{const fxLb=$("#cFx").closest("label.opt");if(fxLb){fxLb.title="Taxa de câmbio ("+FX_UNIT+")";const lt=fxLb.querySelector(".lt");if(lt)lt.textContent="Câmbio ("+FX_UNIT+")";}}
+{const oLb=$("#cOil").closest("label.opt")?.querySelector(".lt"),gLb=$("#cGas").closest("label.opt")?.querySelector(".lt");if(oLb)oLb.textContent="Petróleo — "+FOCO_NOME+" (kbpd)";if(gLb)gLb.textContent="Gás — "+FOCO_NOME+" (Mm³/d)";}
 readout(null);eraPanel();
 }
 </script>
@@ -2470,6 +2480,7 @@ readout(null);eraPanel();
 <script src="fotos.js?v=om1"></script>
 <script src="modo_simples.js?v=om1"></script>
 <script src="../atlas-shared/interface2.js?v=sh1"></script>
+<script src="fluxos.js?v=om1"></script>
 <script src="foco.js?v=om1"></script>
 <script src="boas_vindas.js?v=om1"></script>
 </body>

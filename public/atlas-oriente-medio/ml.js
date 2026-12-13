@@ -125,12 +125,7 @@ let FR=null,frLoad=null;
 const loadFR=()=>frLoad||(frLoad=fetchJson("fronteiras.json").then(j=>{
   if(j.st&&j.st.length>1&&j.st[1].d!==undefined){
     const m=new Map();j.st[0].g.forEach((g,k)=>m.set(g,j.st[0].o[k]));
-    for(let i=1;i<j.st.length;i++){
-      const s=j.st[i];
-      if(s.r)for(const g of s.r)m.delete(g);
-      for(const [g,o] of (s.d||[]))m.set(g,o);
-      s.g=[...m.keys()];s.o=[...m.values()];delete s.d;delete s.r;
-    }
+    for(let i=1;i<j.st.length;i++){const s=j.st[i];if(s.r)for(const g of s.r)m.delete(g);for(const [g,o] of s.d||[])m.set(g,o);s.g=[...m.keys()];s.o=[...m.values()];}
   }
   FR=j;
 }).catch(e=>{frLoad=null;throw e;}));
@@ -150,10 +145,12 @@ async function histData(P){
     const donos=[...new Set(e.o.filter(protag))];
     const emp=fc(donos.map(o=>feat(topojson.merge(T,gs.filter(g=>g.properties.o===o)),{k:FR.pol[o].k})));
     const empl=fc(donos.map(o=>feat(lines(topojson.mesh(T,col,(a,b)=>a!==b&&(a.properties.o===o)!==(b.properties.o===o))),{k:FR.pol[o].k})));
+    const semDono=gs.filter(g=>g.properties.o<0);
+    const tribal=semDono.length?fc([feat(topojson.merge(T,semDono),{})]):EMPTY;
     const viz=lines(topojson.mesh(T,col,(a,b)=>a!==b&&a.properties.o!==b.properties.o&&!protag(a.properties.o)&&!protag(b.properties.o)));
     const bm=(b?clipBaseOutside(b.m,caixa,false):[]).concat(viz.coordinates);
     const L=(b?b.l.concat(C.LX[P.base]||[]):[]).filter(d=>fora(d[1])).map(x=>[x[0],x[1],x[2]]).concat(e.l.map(([o,x,y,s])=>[FR.pol[o].n,[x,y],s,protag(o)?1:0]));
-    return HD[P.key]={emp,empl,inner:EMPTY,base:feat({type:"MultiLineString",coordinates:bm},{}),raw:L,bc:[0,0]};
+    return HD[P.key]={emp,empl,tribal,inner:EMPTY,base:feat({type:"MultiLineString",coordinates:bm},{}),raw:L,bc:[0,0]};
   })();
   try{return await HD_IN[P.key];}finally{delete HD_IN[P.key];}
 }
@@ -276,6 +273,7 @@ function icons(){
     sw(Math.PI/4);sw(-Math.PI/4);}));
   setImg("relh",canvas(10,10,x=>{x.strokeStyle="rgba(211,47,47,.75)";x.lineWidth=2.2;x.beginPath();x.moveTo(0,0);x.lineTo(10,10);x.moveTo(-5,5);x.lineTo(5,15);x.moveTo(5,-5);x.lineTo(15,5);x.stroke();}));
   setImg("hatch",canvas(8,8,x=>{x.strokeStyle=mute;x.lineWidth=1;x.beginPath();x.moveTo(0,8);x.lineTo(8,0);x.moveTo(-1,1);x.lineTo(1,-1);x.moveTo(7,9);x.lineTo(9,7);x.stroke();}));
+  setImg("tribal",canvas(10,10,x=>{x.strokeStyle=dk?"rgba(180,190,210,0.22)":"rgba(110,100,85,0.24)";x.lineWidth=1;x.beginPath();x.moveTo(0,10);x.lineTo(10,0);x.moveTo(-2,2);x.lineTo(2,-2);x.moveTo(8,12);x.lineTo(12,8);x.stroke();}));
   const pill=(fill,stk)=>canvas(24,22,x=>{const px=2.5,py=2.5,pw=19,ph=17,r=6;
     x.save();x.shadowColor="rgba(0,0,0,0.32)";x.shadowBlur=3;x.shadowOffsetY=1;
     x.beginPath();x.moveTo(px+r,py);x.lineTo(px+pw-r,py);x.quadraticCurveTo(px+pw,py,px+pw,py+r);x.lineTo(px+pw,py+ph-r);x.quadraticCurveTo(px+pw,py+ph,px+pw-r,py+ph);x.lineTo(px+r,py+ph);x.quadraticCurveTo(px,py+ph,px,py+ph-r);x.lineTo(px,py+r);x.quadraticCurveTo(px,py,px+r,py);x.closePath();
@@ -306,9 +304,10 @@ function restyle(){
 const SZ=()=>13.2*Math.sqrt(C.FZ());
 function addLayers(){
   const lay=(extra)=>({"text-font":FONT,"text-optional":true,...extra});
-  ["grat","seamask","ctry","ctryl","hcoast","br","emp","empl","hbase","bas","basl","presal","presallab","rivers","ovl","ovll","trb","sea","pipes","hubs","lng","fields","cities","clab","ctrlab","seal","br-uf","br-l","h-lab","flow","hinner","rel","subbas","subbasl","exp","tv","trp","fxp","fxl","fxc","pdr","ptl","boom","esc","plat"].forEach(n=>map.addSource(n,{type:"geojson",data:EMPTY}));
+  ["grat","seamask","ctry","ctryl","hcoast","br","emp","empl","htribal","hbase","bas","basl","presal","presallab","rivers","ovl","ovll","trb","sea","pipes","hubs","lng","fields","cities","clab","ctrlab","seal","br-uf","br-l","h-lab","flow","hinner","rel","subbas","subbasl","exp","tv","trp","fxp","fxl","fxc","pdr","ptl","boom","esc","plat"].forEach(n=>map.addSource(n,{type:"geojson",data:EMPTY}));
   map.addSource("dem",{type:"raster-dem",tiles:["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],encoding:"terrarium",tileSize:256,maxzoom:10,attribution:"Relevo: Mapzen / NASA SRTM"});
   A({id:"ctry-f",type:"fill",source:"ctry",paint:{}},{"fill-color":()=>col("--land")});
+  A({id:"h-tribal",type:"fill",source:"htribal",layout:{visibility:"none"},paint:{"fill-pattern":"tribal","fill-opacity":0.85}});
   A({id:"h-base",type:"line",source:"hbase",layout:{visibility:"none","line-join":"round"},paint:{}},{"line-color":()=>col("--cbord"),"line-width":()=>night()?.95:1.15});
   A({id:"rel-a",type:"fill",source:"rel",filter:["==",["get","tp"],"a"],paint:{"fill-opacity":.45}},{"fill-color":()=>col("light-dark(#8fcaff,#3d6f99)")});
   A({id:"rel-e",type:"fill",source:"rel",filter:["!=",["get","tp"],"a"],paint:{"fill-pattern":"relh"}});
@@ -331,7 +330,7 @@ function addLayers(){
   A({id:"h-coast",type:"line",source:"hcoast",layout:{visibility:"none","line-join":"round"},paint:{}},{"line-color":()=>col("--cbord"),"line-width":()=>night()?.95:1.15});
   // rios destacados nas paradas do modo Estudar
   A({id:"ovl-f",type:"fill",source:"ovl",paint:{"fill-color":["get","col"],"fill-opacity":["get","op"]}});
-  A({id:"ovl-l",type:"line",source:"ovl",paint:{"line-color":["get","col"],"line-width":1.3,"line-dasharray":[3,2],"line-opacity":.9}});
+  A({id:"ovl-l",type:"line",source:"ovl",layout:{"line-join":"round","line-cap":"round"},paint:{"line-color":["get","col"],"line-width":1.3,"line-dasharray":[3,2],"line-opacity":.9}});
   A({id:"riv-glow",type:"line",source:"rivers",layout:{"line-cap":"round","line-join":"round"},paint:{"line-width":7.5,"line-opacity":.28,"line-blur":3}},{"line-color":()=>col("light-dark(#2563eb,#60a5fa)")});
   A({id:"riv-case",type:"line",source:"rivers",layout:{"line-cap":"round","line-join":"round"},paint:{"line-width":4.4,"line-opacity":.85}},{"line-color":()=>col("light-dark(#ffffff,#0f172a)")});
   A({id:"riv-line",type:"line",source:"rivers",layout:{"line-cap":"round","line-join":"round"},paint:{"line-width":2.6,"line-opacity":.95}},{"line-color":()=>col("light-dark(#1d6fd8,#56b4ff)")});
@@ -1009,13 +1008,13 @@ async function go(y){
   try{
     if(chg){
       if(hist){const d=await histData(P);if(reqY!==y||!map)return;
-        map.getSource("emp").setData(d.emp);map.getSource("empl").setData(d.empl);map.getSource("hinner").setData(d.inner);map.getSource("hbase").setData(d.base||EMPTY);}
+        map.getSource("emp").setData(d.emp);map.getSource("empl").setData(d.empl);map.getSource("htribal").setData(d.tribal||EMPTY);map.getSource("hinner").setData(d.inner);map.getSource("hbase").setData(d.base||EMPTY);}
       curP=P;mode=hist?"h":"now";fxY=null;
     }
     if(reqY!==y||!map)return;
     curY=y;
     if(chg||init){
-      vis(["ctry-l"],!hist||!P.base);vis(["br-f","br-l"],!hist);vis(["h-emp","h-empl"],hist);vis(["h-mask"],false);vis(["h-base","h-coast"],hist&&!!P.base);vis(["h-inner"],false);
+      vis(["ctry-l"],!hist||!P.base);vis(["br-f","br-l"],!hist);vis(["h-emp","h-empl","h-tribal"],hist);vis(["h-mask"],false);vis(["h-base","h-coast"],hist&&!!P.base);vis(["h-inner"],false);
       applyBase();
       if(hist)scheduleHistPreload();
     }
@@ -1086,20 +1085,28 @@ E.start=async function(){
     }
     const first=!E.shown;E.on=true;curY=null;reqY=null;curP=null;mode="now";srcSig.clear();ui(true);map.resize();if(first){E.shown=true;holdBrazil();}cc.clear();restyle();E.year(C.getYear());applyBase();
   }catch(err){console.error(err);E.on=false;$("#mlmap")&&($("#mlmap").hidden=true);ui(false);
-    const p=document.createElement("div");p.id="mlErr";p.className="panel";p.style.cssText="left:50%;top:50%;transform:translate(-50%,-50%);max-width:420px;z-index:10";
-    p.innerHTML='<b>Mapa interativo indisponível</b><p style="margin:6px 0 0">Exibindo o mapa vetorial simplificado (WebGL indisponível neste navegador).</p>';
+    const p=document.createElement("div");p.id="mlErr";p.className="panel";p.style.cssText="left:12px;bottom:14px;top:auto;right:auto;transform:none;max-width:340px;padding:8px 28px 8px 12px;font-size:12px;z-index:10";
+    p.innerHTML='<button type="button" aria-label="Fechar aviso" style="position:absolute;top:4px;right:6px;border:0;background:none;color:var(--mute);font-size:16px;line-height:1;cursor:pointer;padding:2px 4px" onclick="this.parentNode.remove()">×</button><b>Mapa vetorial simplificado</b><p style="margin:3px 0 0;color:var(--mute)">WebGL indisponível neste navegador.</p>';
     box.appendChild(p);}
   $("#lod").hidden=true;busy=false;
 };
 E.stop=function(){if(!E.on)return;E.on=false;C.untip();ui(false);const m=$("#map");if(m)m.style.visibility="";};
-E.fly=function(b){if(!map)return;E.free&&E.free();const wp=ws3Pad();map.fitBounds(b,{padding:{top:14,bottom:14,left:wp.left+14,right:wp.right+14},duration:1200,essential:false});};
+function safePad(p){
+  const el=$("#mapbox"),cw=(el&&el.clientWidth)||window.innerWidth||800,ch=(el&&el.clientHeight)||window.innerHeight||600;
+  let {top=0,bottom=0,left=0,right=0}=p||{};
+  const maxX=Math.max(0,cw-120),maxY=Math.max(0,ch-120);
+  if(left+right>maxX&&left+right>0){const s=maxX/(left+right);left=Math.floor(left*s);right=Math.floor(right*s);}
+  if(top+bottom>maxY&&top+bottom>0){const s=maxY/(top+bottom);top=Math.floor(top*s);bottom=Math.floor(bottom*s);}
+  return {top,bottom,left,right};
+}
+E.fly=function(b){if(!map)return;E.free&&E.free();const wp=ws3Pad();map.fitBounds(b,{padding:safePad({top:14,bottom:14,left:wp.left+14,right:wp.right+14}),duration:1200,essential:false});};
 
 /* ---------- controles ---------- */
 const ease=t=>1-Math.pow(1-t,3),STEP=Math.log2(1.6);
 const zb=d=>map.easeTo({zoom:map.getZoom()+d,duration:220,easing:ease});
 function centerBrazil(dur){
   if(!map)return;
-  const wp=ws3Pad(),pad={top:44,bottom:44,left:wp.left+14,right:wp.right+14};
+  const wp=ws3Pad(),pad=safePad({top:44,bottom:44,left:wp.left+14,right:wp.right+14});
   if(E.globe){
     const w=Math.max(220,$("#mapbox").clientWidth-wp.left-wp.right),h=Math.max(220,$("#mapbox").clientHeight);
     const z=Math.max(1.2,Math.min(2.6,Math.log2(Math.min(w,h)/195)))+(FOCO?Math.log2(13/((BRFIT[1][0]-BRFIT[0][0])/2)):0);
