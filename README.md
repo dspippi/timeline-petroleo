@@ -2,6 +2,10 @@
 
 Aplicação Next.js para visualizar uma timeline histórica do petróleo, com gráfico de preços, filtros, página de fontes e uma área administrativa local para manutenção dos dados.
 
+## Atlas geopolíticos
+
+Além da timeline, o repositório serve atlas estáticos em `public/atlas-*` (Rússia, Brasil e Oriente Médio), embutidos por iframe nas rotas `/russia`, `/brasil` e `/oriente-medio`. Arquitetura e ordem de build do Oriente Médio estão em [CLAUDE.md](CLAUDE.md).
+
 ## Manual principal
 
 O manual completo de uso da aplicação está em:
@@ -60,7 +64,7 @@ O admin salva localmente em:
 - `data/sources.json`
 - `app/globals.css`
 
-Por padrão, `/admin` e `/api/admin/*` ficam bloqueados em produção. Para expor isso online de forma intencional, configure `ALLOW_ADMIN_ONLINE=1`.
+Por padrão, `/admin` e `/api/admin/*` ficam bloqueados em produção. Para expor isso online de forma intencional, configure `ALLOW_ADMIN_ONLINE=1` **e** as variáveis `ADMIN_PASSWORD` e `ADMIN_SECRET` (não há valores padrão: sem elas o admin permanece desabilitado).
 
 ## Fluxo com Excel
 
@@ -108,6 +112,7 @@ Exemplos:
 
 ```bash
 npm test
+npm run lint
 npm run build
 ```
 

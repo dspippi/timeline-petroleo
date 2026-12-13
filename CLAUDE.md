@@ -6,12 +6,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ```bash
 npm run dev      # Start dev server at localhost:3000
-npm run build    # Production build (runs TypeScript + lint checks)
-npm run lint     # ESLint check
+npm run build    # Production build (Next roda checagem de tipos e lint)
+npm run lint     # ESLint (next/core-web-vitals, config em .eslintrc.json)
+npm test         # tsc -p tsconfig.test.json + node --test (testes da timeline em tests/)
 npm run admin    # Open admin panel at localhost:3000/admin + start dev server
 ```
 
-No test suite exists. Validate changes with `npm run build` before pushing.
+Os testes (`tests/*.test.ts`) cobrem **apenas a timeline** (`lib/`); não há teste para dados ou motor dos atlas. Valide com `npm test` e `npm run build` antes de dar push. `next build` precisa do binário SWC da plataforma (pode não rodar em ambientes sem acesso ao npm).
 
 ## Architecture
 
@@ -64,9 +65,13 @@ Events are laid out in lanes (`EventMarker`) to avoid vertical overlap. The `Oil
 
 Routes under `app/admin/` — protected by an HMAC cookie (`admin_token`).
 
-Required env vars:
-- `ADMIN_PASSWORD` — login password
-- `ADMIN_SECRET` — HMAC signing secret (defaults to `"dev-secret"` locally)
+Em desenvolvimento (`next dev`) o middleware não exige login. Fora dele, `/admin` e `/api/admin/*` respondem 404 a menos que `ALLOW_ADMIN_ONLINE=1`.
+
+Env vars (obrigatórias quando o admin é exposto online; **sem valor padrão**):
+- `ADMIN_PASSWORD` — senha de login
+- `ADMIN_SECRET` — segredo HMAC que assina o cookie
+
+Se `ALLOW_ADMIN_ONLINE=1` mas qualquer uma das duas faltar, o middleware responde 503 e o login retorna 500. Autenticação em `lib/adminAuth.ts` (HMAC via Web Crypto, comparação em tempo constante), usada por `middleware.ts` e `app/api/admin/login/route.ts`.
 
 Admin pages: **Eventos** (`/admin`) · **Novo evento** (`/admin/events/new`) · **Editar** (`/admin/events/[id]`) · **Categorias** (`/admin/categories`) · **Editor de Texto/Raw** (`/admin/raw`)
 
@@ -85,8 +90,34 @@ function parseLocalDate(s: string): Date {
 new Date("2023-05-15");
 ```
 
-## Atlas da Rússia e Atlas do Brasil (independentes)
+## Atlas (painéis estáticos)
 
-`public/atlas-russia/` é um painel estático separado, sem relação com o código da timeline. **Esta pasta do repositório é a referência**: edite os arquivos diretamente nela (não há pasta externa nem script de sincronização). Não leia nem edite o painel da Rússia ao trabalhar apenas na timeline ou no Atlas do Brasil, salvo o que for compartilhado. A exceção compartilhada com o Atlas do Brasil é `public/atlas-russia/chart_style.js`, que define a aparência do gráfico dos dois atlas (ajustes no bloco `CFG`). Pontos de contato: `app/russia/page.tsx` e um link em `app/page.tsx`.
+Os atlas **não** usam o código da timeline. São páginas estáticas em `public/atlas-*`, embutidas por iframe em componentes `components/*Frame.tsx` e rotas `app/<atlas>/page.tsx`. Cada atlas tem `index.html` (~2.400 linhas, motor + interface), `ml.js` (MapLibre + d3), `data.js`, `capitulos.js` (modo Estudar), `modo_simples.*`, `boas_vindas.*` e extras opcionais (`fotos.js`, `fluxos.js`, `quadros.js`, `dados.html`).
 
-`public/atlas-brasil/` é o painel estático desktop do **Atlas Geopolítico do Brasil** (`/brasil`, `app/brasil/page.tsx` + `components/BrasilFrame.tsx`), e `public/atlas-brasil-mobile/` é a versão mobile (`/brasil/mobile`, `app/brasil/mobile/page.tsx`, com roteamento automático em telas ≤ 700 px via `BrasilFrame.tsx`). Reutiliza diretamente de `../atlas-russia/` os ativos globais pesados (`vendor/`, `world_hi.json`, `world_prod.json`, `sea_mask.json`, `ml_fonts.js`, `base_*.json`) sem duplicá-los, e tem seus dados gerados por `scripts/brasil-build/`.
+| Atlas | Pasta | Dados | Motor |
+|---|---|---|---|
+| Rússia | `public/atlas-russia/` (+ `-mobile`) | `data.js` editado à mão, sem script de build | próprio, divergiu muito (~1.300 linhas de diferença do Brasil no `index.html`) |
+| Brasil | `public/atlas-brasil/` (+ `-mobile`) | `scripts/brasil-build/` (editorial, geo, estatísticas) | próprio; é a **referência** do Oriente Médio |
+| Oriente Médio | `public/atlas-oriente-medio/` | `scripts/oriente-medio-build/src.mjs` | **derivado do Brasil** por `engine.cjs` |
+
+- Cores: Rússia vermelho, Brasil amarelo, Oriente Médio verde (`engine.cjs`, função `VERDE`, converte as cores herdadas do Brasil).
+- Ativos compartilhados pesados (`vendor/` d3 e maplibre, `world_hi.json`, `world_prod.json`, `sea_mask.json`, `ml_fonts.js`, `base_AAAA.json`): historicamente em `public/atlas-russia/` e reutilizados pelo Brasil; o trabalho do Oriente Médio move os 17 mapas-base para `public/atlas-shared/`. Confira onde estão antes de referenciar.
+- `public/atlas-russia/chart_style.js` (bloco `CFG`) define a aparência do gráfico e é compartilhado entre atlas.
+- Pontos de contato com a timeline: `app/russia/`, `app/brasil/` (incl. `mobile/`), `app/oriente-medio/`, links em `app/page.tsx`. `BrasilFrame`/`RussiaFrame` fazem roteamento para tela ≤ 700 px e sincronizam o link por capítulo (`#c1-2`); `OrienteMedioFrame` ainda não.
+- Ao trabalhar só na timeline, não leia nem edite `public/atlas-*`.
+
+### Oriente Médio: ordem de build (importante)
+
+`index.html`, `ml.js`, `modo_simples.*` e `boas_vindas.js` do Oriente Médio são **gerados**; não edite à mão. Mudança de motor vai em `scripts/oriente-medio-build/engine.cjs`, conteúdo em `src.mjs`. Ordem segura:
+
+1. `node scripts/oriente-medio-build/fronteiras.mjs` — gera `fronteiras.json`; precisa do GeoJSON bruto do Cliopatria (não versionado).
+2. `node scripts/oriente-medio-build/engine.cjs` — sobrescreve `index.html`, `ml.js`, `modo_simples.*` e `boas_vindas.js` a partir do motor do Brasil. As substituições (`rep`) são por texto: se uma âncora sumir, o script só avisa "não encontrados"; leia a saída.
+3. `node scripts/oriente-medio-build/build.mjs` — gera `data.js` e `rel.json`; imprime avisos de operadores sem empresa cadastrada.
+
+Rodar o `engine.cjs` sem refazer `fronteiras.json` deixa `ml.js` esperando o formato novo (`FR.st`, `prot`, `hk`) e o JSON antigo sem ele. Qualquer mudança no motor do Brasil precisa ser repetida/regerada no Oriente Médio e conferida no navegador.
+
+### Convenções dos atlas
+
+- Chaves de armazenamento por atlas (`atlasBr`, `atlasOM`, …) evitam colisão de preferências no mesmo navegador.
+- `COMPPROD`, `TRADE`/`TTOT`/`TSRC`/`FLOW` vazios no Oriente Médio desligam as camadas de produção por empresa, comércio e fluxos.
+- Teste de atlas é manual (Chrome headless/navegador); o Brasil tem `assemble_and_validate.mjs`, o Oriente Médio só validações simples no `build.mjs`.
