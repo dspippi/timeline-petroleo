@@ -6,6 +6,8 @@
 // A Cliopatria tem um ponto a cada ~40 km; as províncias do Natural Earth, a cada ~3,5 km. Cada província é uma
 // peça: se um Estado a cobre (sobra só uma faixa fina, efeito do traçado grosseiro), entra a província inteira,
 // com o contorno detalhado; se dois Estados a dividem de fato, ela é cortada pela linha da Cliopatria.
+// Nenhum território fica sem nome: onde a fonte não tem Estado entram povos em traçado esquemático (COMPLEMENTO).
+// Leva cerca de 15 minutos.
 // Uso: npm i --no-save polygon-clipping topojson-server
 //      node --max-old-space-size=8192 scripts/oriente-medio-build/fronteiras.mjs cliopatria.geojson ne_10m_admin_1_states_provinces.geojson
 import fs from "node:fs";
@@ -255,7 +257,6 @@ for (const f of feats) {
   itens.push({ src: p.Name, de, ate: Math.min(Y1, ate), polys: polys.map((pg) => pg.map((r) => [...r, r[0]])) });
 }
 if (semNome.size) throw new Error("sem nome em português: " + [...semNome].join(", "));
-if (process.env.SO_NOMES) process.exit(0);
 // 1517: os otomanos tomam o Egito, a Síria e o Hejaz (a fonte só troca em 1519)
 for (const it of itens) {
   if (it.src === "Mamluk Sultanate" && it.ate === 1518) it.ate = 1516;
@@ -277,8 +278,7 @@ for (const it of itens) {
     const b = cx(pg);
     if (b[2] - b[0] > 12 && b[0] > 33 && b[1] > 26 && b[3] > 36) { // Iraque + Palestina + Transjordânia num só anel
       novos.push(extra("Iraque (mandato britânico)", CASA, it.de, it.ate, iraque, "iq"), extra("Palestina e Transjordânia (mandato)", BRIT, it.de, it.ate, [palestina]));
-    } else if (it.de >= 1882 && it.ate <= 1921 && b[0] >= 21 && b[0] < 32 && b[1] < 30 && b[2] <= 39 && b[3] <= 33) novos.push(extra("Egito e Sudão (sob os britânicos)", "#c9a227", it.de, it.ate, [pg]));
-    else if (b[0] >= 38 && b[1] >= 26 && b[3] >= 30) novos.push(extra(it.de >= 1920 && it.de < 1932 ? "Iraque (mandato britânico)" : "Mesopotâmia (ocupação britânica)", CASA, it.de, it.ate, [pg], "iq"));
+    } else if (b[0] >= 38 && b[1] >= 26 && b[3] >= 30) novos.push(extra(it.de >= 1920 && it.de < 1932 ? "Iraque (mandato britânico)" : "Mesopotâmia (ocupação britânica)", CASA, it.de, it.ate, [pg], "iq"));
     else if (perto(b, [34, 29, 39, 33])) novos.push(extra("Palestina e Transjordânia (mandato)", BRIT, it.de, it.ate, [pg]));
     else if (b[0] > 42 && b[3] < 20 && b[2] < 54) novos.push(extra("Áden (Reino Unido)", BRIT, it.de, it.ate, [pg]));
     else if (b[0] > 31 && b[2] < 36 && b[1] > 34) novos.push(extra("Chipre (Reino Unido)", BRIT, it.de, it.ate, [pg]));
@@ -320,6 +320,11 @@ for (const [n, cor, polys] of COMPLEMENTO) itens.push({ src: "compl", de: Y0, at
 const HEJAZ = caixaPg([[34.6, 29], [36.8, 29.4], [39.6, 27], [41.8, 22.5], [42, 19.5], [40.8, 19.2], [38.8, 21], [37, 24.8]]);
 for (const [de, ate, n] of [[1299, 1516, "Xarifado de Meca (Hejaz)"], [1517, 1804, "Hejaz otomano (xarifes de Meca)"], [1814, 1833, "Hejaz otomano (xarifes de Meca)"], [1842, 1916, "Hejaz otomano (xarifes de Meca)"]])
   itens.push({ src: "compl", de, ate, polys: HEJAZ, fixo: [n, CASA], prio: 10 });
+// a fonte junta o Egito e o Sudão no bloco britânico da África: nomeia os dois, que continuam sendo países à parte
+for (const [de, ate, n, polys] of [
+  [1885, 1921, "Egito (sob ocupação britânica)", caixaPg([[25, 22], [25, 31.8], [32, 31.6], [34.3, 31.2], [34.9, 29.4], [37, 22]])],
+  [1899, 1921, "Sudão anglo-egípcio", caixaPg([[22, 10], [22, 22], [37, 22], [38, 18], [33, 12], [30, 10]])],
+]) itens.push({ src: "compl", de, ate, polys, fixo: [n, "#c9a227"], prio: 10 });
 
 // ---------- protagonistas: datas e nomes conforme a cronologia do atlas (modos Estudar e Explorar) ----------
 const acha = (s, de) => { const i = itens.find((x) => x.src === s && x.de === de); if (!i) throw new Error(`período não encontrado: ${s} ${de}`); return i; };
@@ -525,7 +530,7 @@ const st = ESTADOS.map((e, x) => {
 const assin = (e) => e.o.map((d, i) => (d >= 0 && POL[d].k && PROT.has(POL[d].k) ? POL[d].n + "@" + e.g[i] : "")).filter(Boolean).sort().join(";");
 const hk = st.filter((e, i) => !i || assin(e) !== assin(st[i - 1])).map((e) => e.y);
 
-const out = process.env.OUT || path.join(ROOT, "public/atlas-oriente-medio/fronteiras.json");
+const out = path.join(ROOT, "public/atlas-oriente-medio/fronteiras.json");
 const delta = st.map((e, i) => {
   if (!i) return e;
   const antes = new Map(st[i - 1].g.map((g, k) => [g, st[i - 1].o[k]])), agora = new Set(e.g);
