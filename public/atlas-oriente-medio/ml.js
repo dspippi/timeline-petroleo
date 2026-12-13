@@ -123,7 +123,9 @@ function clipBaseOutside(baseLines,gm,is360){
 }
 let FR=null,frLoad=null;
 const loadFR=()=>frLoad||(frLoad=fetchJson("fronteiras.json").then(j=>{FR=j;}).catch(e=>{frLoad=null;throw e;}));
-const corte=y=>{let c=0;for(const v of FR.cortes){if(v>y)break;c=v;}return c;};
+const estado=y=>{let e=FR.st[0];for(const s of FR.st){if(s.y>y)break;e=s;}return e;};
+const corte=y=>estado(y).y;
+const protag=o=>o>=0&&FR.prot.includes(FR.pol[o].k);
 async function histData(P){
   if(HD[P.key])return HD[P.key];
   if(HD_IN[P.key])return HD_IN[P.key];
@@ -132,12 +134,15 @@ async function histData(P){
     const b=P.base?await fetchJson(SHARED+"base_"+P.base+".json"):null;
     const [x0,y0,x1,y1]=FR.box,caixa={type:"Polygon",coordinates:[[[x0,y0],[x0,y1],[x1,y1],[x1,y0],[x0,y0]]]};
     const fora=c=>c[0]<x0||c[0]>x1||c[1]<y0||c[1]>y1;
-    const at=FR.pol.filter(p=>p.de<=P.y&&p.ate>=P.y);
-    const L=(b?b.l.concat(C.LX[P.base]||[]):[]).filter(d=>fora(d[1])).map(x=>[x[0],x[1],x[2]]).concat(at.filter(p=>p.l).map(p=>[p.n,[p.l[0],p.l[1]],p.l[2]]));
-    const bm=b?clipBaseOutside(b.m,caixa,false):null;
-    const emp=fc(at.map(p=>feat({type:"MultiPolygon",coordinates:p.g},{col:p.c,op:FOCO&&p.k===FOCO?.6:.26})));
-    const linhas=[].concat(...at.map(p=>p.b));
-    return HD[P.key]={emp,empl:feat({type:"MultiLineString",coordinates:linhas},{}),inner:EMPTY,base:bm?feat({type:"MultiLineString",coordinates:bm},{}):null,raw:L,bc:[0,0]};
+    const e=estado(P.y),T=FR.topo,G=T.objects.p.geometries;
+    const gs=e.g.map((gi,i)=>({type:G[gi].type,arcs:G[gi].arcs,properties:{o:e.o[i]}})),col={type:"GeometryCollection",geometries:gs};
+    const donos=[...new Set(e.o.filter(protag))];
+    const emp=fc(donos.map(o=>feat(topojson.merge(T,gs.filter(g=>g.properties.o===o)),{k:FR.pol[o].k})));
+    const empl=fc(donos.map(o=>feat(lines(topojson.mesh(T,col,(a,b)=>a!==b&&(a.properties.o===o)!==(b.properties.o===o))),{k:FR.pol[o].k})));
+    const viz=lines(topojson.mesh(T,col,(a,b)=>a!==b&&a.properties.o!==b.properties.o&&!protag(a.properties.o)&&!protag(b.properties.o)));
+    const bm=(b?clipBaseOutside(b.m,caixa,false):[]).concat(viz.coordinates);
+    const L=(b?b.l.concat(C.LX[P.base]||[]):[]).filter(d=>fora(d[1])).map(x=>[x[0],x[1],x[2]]).concat(e.l.map(([o,x,y,s])=>[FR.pol[o].n,[x,y],s,protag(o)?1:0]));
+    return HD[P.key]={emp,empl,inner:EMPTY,base:feat({type:"MultiLineString",coordinates:bm},{}),raw:L,bc:[0,0]};
   })();
   try{return await HD_IN[P.key];}finally{delete HD_IN[P.key];}
 }
@@ -182,7 +187,7 @@ const labSig=(dec,extra)=>extra+"|"+dec.features.map(f=>{const p=f.properties;re
 function mkLabs(P,dh,y){const R=P.base?(C.LR[P.base]||{}):{},out=[];
   dh.raw.forEach(d=>{const r=P.base&&C.LBLY[d[0]];let off=!!r&&(y<r[0]||y>r[1]),t=d[0];const Pn=R[d[0]];
     if(Pn){const q=Pn.find(z=>y>=z[0]&&y<=z[1]);if(q){if(q[2]==null)off=true;else t=q[2];}}
-    if(!off)out.push(feat({type:"Point",coordinates:d[1]},{n:d[0],t,s:d[2]||1}));});
+    if(!off)out.push(feat({type:"Point",coordinates:d[1]},d[3]?{n:t,t,s:3000,emp:1}:{n:d[0],t,s:d[2]||1}));});
   return out;}
 
 const glyph=t=>String(t).replace(/[\u2013\u2014]/g,"-").replace(/\u2192/g,">").replace(/\u2248\s?/g,"~");
@@ -297,13 +302,13 @@ function addLayers(){
   A({id:"rel-a",type:"fill",source:"rel",filter:["==",["get","tp"],"a"],paint:{"fill-opacity":.45}},{"fill-color":()=>col("light-dark(#8fcaff,#3d6f99)")});
   A({id:"rel-e",type:"fill",source:"rel",filter:["!=",["get","tp"],"a"],paint:{"fill-pattern":"relh"}});
   A({id:"h-mask",type:"fill",source:"emp",layout:{visibility:"none"},paint:{}},{"fill-color":()=>col("--land")});
-  A({id:"h-emp",type:"fill",source:"emp",layout:{visibility:"none"},paint:{"fill-color":["get","col"],"fill-opacity":["get","op"]}});
-  A({id:"h-empl",type:"line",source:"empl",layout:{visibility:"none","line-join":"round"},paint:{}},{"line-color":()=>col("--cbord"),"line-width":()=>night()?.95:1.15});
+  A({id:"h-emp",type:"fill",source:"emp",layout:{visibility:"none"},paint:{}},{"fill-color":()=>["match",["get","k"],"sa",col("light-dark(#0a8a4a3d,#34d39930)"),col("light-dark(#c0392b33,#ff7b6b30)")]});
   A({id:"br-f",type:"fill",source:"br",paint:{}},{"fill-color":()=>["case",["==",["get","m"],1],col("light-dark(#00854270,#00a85280)"),col("light-dark(#6fd99a40,#34d39924)")]});
   A({id:"relief",type:"hillshade",source:"dem",layout:{visibility:"none"},paint:{"hillshade-exaggeration":relAmt}},{"hillshade-shadow-color":()=>night()?"#000000":"#4a4a4a","hillshade-highlight-color":()=>night()?"#56627a":"#ffffff","hillshade-accent-color":()=>night()?"#161b28":"#777777"});
   A({id:"seamask",type:"fill",source:"seamask",layout:{visibility:"none"},paint:{}},{"fill-color":()=>col("--sea")});
   A({id:"grat",type:"line",source:"grat",paint:{"line-width":.6}},{"line-color":()=>col("--line")});
   A({id:"ctry-l",type:"line",source:"ctryl",layout:{"line-join":"round"},paint:{}},{"line-color":()=>col("--cbord"),"line-width":()=>night()?.85:1.1});
+  A({id:"h-empl",type:"line",source:"empl",layout:{visibility:"none","line-join":"round"},paint:{"line-width":1.4,"line-opacity":.9}},{"line-color":()=>col("--brEdge")});
   A({id:"h-inner",type:"line",source:"hinner",layout:{visibility:"none","line-join":"round"},paint:{"line-width":.7,"line-dasharray":[2.9,4.3]}},{"line-color":()=>col("--mute")});
   A({id:"br-uf",type:"line",source:"br-uf",layout:{"line-join":"round","line-cap":"round"},paint:{"line-width":["interpolate",["linear"],["zoom"],2,0.55,5,0.9,8,1.2],"line-opacity":0.55}},{"line-color":()=>col("--brEdge")});
   A({id:"br-l",type:"line",source:"br-l",layout:{"line-join":"round"},paint:{"line-width":1.1,"line-opacity":.9}},{"line-color":()=>col("--brEdge")});

@@ -604,7 +604,7 @@ body{}
     <li><b>Campos, dutos e terminais:</b> posições e traçados aproximados, para estudo.</li>
     <li><b>Povos, religiões e partilhas:</b> manchas <b>esquemáticas</b> de predomínio. Não são fronteiras, há minorias e sobreposição em toda parte.</li>
     <li><b>Nome do golfo:</b> usamos "Golfo Pérsico", tradicional em português. Os países árabes usam "Golfo Arábico".</li>
-    <li><b>Fronteiras históricas (1299–1991):</b> <a href="https://github.com/Seshat-Global-History-Databank/cliopatria" target="_blank" rel="noopener">Cliopatria</a> (Seshat), licença CC BY 4.0, adaptada (recorte, simplificação, nomes e divisão dos mandatos). Antes do século XX, os limites no deserto são aproximados. Fora da região, mapas-base compartilhados entre os atlas do projeto (Natural Earth).</li>
+    <li><b>Fronteiras históricas (1299–1991):</b> <a href="https://github.com/Seshat-Global-History-Databank/cliopatria" target="_blank" rel="noopener">Cliopatria</a> (Seshat), licença CC BY 4.0, diz quem governa cada lugar em cada ano; o traçado vem das províncias do <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> 1:10m (ponto a cada ~3,5 km). Onde um Estado dividia uma província atual, a linha de corte é a da Cliopatria; no deserto, antes do século XX, esses limites eram fluidos. Datas e nomes da Arábia Saudita e do Irã ajustados à cronologia do atlas. Fora da região, mapas-base compartilhados entre os atlas do projeto (Natural Earth).</li>
     <li><b>Mapa base:</b> Natural Earth.</li>
    </ul>
    <p class="small">Versão inicial do atlas, em revisão.</p>
@@ -621,7 +621,7 @@ body{}
  <button type="button" id="anaBtn" class="mobonly" aria-expanded="false" aria-controls="ana">Filtros ▾</button>
  <div id="ana" class="ana" role="group" aria-label="Tipo de análise" title="Filtra os textos da era e os eventos da linha do tempo (não altera o mapa)">
   <span class="small">Onde:</span>
-  <label><input type="checkbox" data-sc value="B"> Brasil</label>
+  <label><input type="checkbox" data-sc value="B"> Golfo</label>
   <label><input type="checkbox" data-sc value="W"> 🌍 Mundo</label>
   <span class="small asep">Tema:</span>
   <label><input type="checkbox" value="P"> 🏛️ Política e geopolítica</label>
@@ -801,7 +801,7 @@ const presalGeom=()=>{
  return PRESAL_POLY;
 };
 const isFoco=id=>FOCO_ISO.includes(String(id).padStart(3,"0"));
-let TST=null;let world,countries,brShape,HIST={};let HK=[1880,1900,1914,1920,1938,1945,1960];const BASEY=[1500,1530,1600,1650,1700,1715,1783,1800,1815,1880,1900,1914,1920,1930,1938,1945,1960];
+let TST=null;let world,countries,brShape,HIST={};let HK=[1299,1501,1502,1507,1512,1516,1521,1526,1529,1534,1540,1547,1552,1556,1564,1579,1582,1588,1595,1600,1609,1612,1626,1636,1640,1648,1706,1709,1713,1718,1721,1727,1736,1738,1741,1744,1748,1752,1757,1762,1763,1769,1772,1775,1776,1778,1780,1783,1788,1791,1794,1796,1797,1799,1800,1803,1805,1806,1811,1812,1814,1815,1819,1822,1824,1825,1828,1830,1840,1846,1853,1856,1857,1866,1873,1877,1880,1885,1890,1892,1895,1898,1904,1905,1913,1915,1916,1917,1918,1919,1920,1921,1922,1924,1925,1926,1932,1935,1936,1942,1943,1946,1947,1956,1958,1960,1961,1967,1969,1973,1979,1990];const BASEY=[1500,1530,1600,1650,1700,1715,1783,1800,1815,1880,1900,1914,1920,1930,1938,1945,1960];
 const decH=h=>{if(!h||h.type!=="Topology")return h;const o={};for(const k in h.objects)o[k]=topojson.feature(h,h.objects[k]).geometry;return o;};
 function prepGeo(t,h){
  h=decH(h)||{};
@@ -977,9 +977,9 @@ function lineLeg(){const el=$("#lineLeg");if(el.hidden)return;const m=borderMode
  const sp=(dash,w,cap)=>`<svg width="34" height="8" aria-hidden="true">${[[1,16,C("--oil")],[18,33,C("--gas")]].map(([a,b,c])=>`<line x1="${a}" y1="4" x2="${b}" y2="4" stroke="${c}" stroke-width="${w}"${dash?` stroke-dasharray="${dash}"`:""}${cap?' stroke-linecap="round"':""}/>`).join("")}</svg>`;
  const psOn=Y>=2006&&$("#lPresal")&&$("#lPresal").checked;
  el.innerHTML=`<h3><span>Legenda das linhas</span><button type="button" class="pmin" data-llx aria-label="Fechar legenda" title="Fechar (Esc)">×</button></h3><ul>`+
-  it(true,sw(C("--brEdge"),null,1.6),"<b>"+FOCO_NOME+"</b>"+(m==="hist"?"":""))+
+  (m==="hist"?it(true,sw("#15803d",null,2.4),"<b>Estado saudita</b>: Diriyah, Négede, Hejaz e Négede, Arábia Saudita")+it(true,sw("#b8322a",null,2.4),"<b>Pérsia / Irã</b>: safávidas, afsháridas, zand, Qajar, Pahlavi, República Islâmica"):it(true,sw(C("--brEdge"),null,1.6),"<b>"+FOCO_NOME+"</b>"))+
   it(psOn,`<svg width="34" height="12" aria-hidden="true"><rect x="1" y="1" width="32" height="10" fill="#fdc82f" fill-opacity=".35" stroke="#8a6500" stroke-width="1.4" stroke-dasharray="4 2"/></svg>`,"<b>Polígono do Pré-Sal</b> (desde 2006)")+
-  it(true,sw(C("--cbord"),null,1.2),"<b>Outros países</b>"+(m==="hist"?" (base histórica)":""))+
+  it(true,sw(C("--cbord"),null,1.2),(m==="hist"?"<b>Outros Estados</b> da época":"<b>Outros países</b>"))+
   it(true,`<svg width="34" height="12" aria-hidden="true"><rect x="1" y="1" width="32" height="10" fill="#8fcaff" fill-opacity=".6"/></svg>`,"<b>🤝 Parceria / acordo</b> no ano")+
   it(true,`<svg width="34" height="12" aria-hidden="true"><rect x="1" y="1" width="32" height="10" fill="url(#relH)"/></svg>`,"<b>⚔️ Tensão / contencioso</b>")+
   it(true,sp(null,2.6),"<b>Duto em operação</b> (óleo / gás)")+
@@ -1010,7 +1010,8 @@ let MKMIN=PERSIST_UI?(store.get("atlasOMMapKey")==="0"):false;
 function mapKeyUpdate(){
  const el=$("#mapKey");if(!el)return;
  const m=borderMode(),Y=Math.min(YEAR,2026),items=[];
- items.push(`<span class="mk-i"><i class="mk-sq" style="background:light-dark(#00854270,#00a85280);border-color:var(--brEdge)"></i>${FOCO?FOCO_NOME:"Arábia Saudita"}</span><span class="mk-i"><i class="mk-sq" style="background:light-dark(#6fd99a40,#34d39924);border-color:var(--brEdge)"></i>Demais do Golfo</span>`);
+ if(m==="hist")items.push(`<span class="mk-i"><i class="mk-sq" style="background:light-dark(#0a8a4a3d,#34d39930);border-color:light-dark(#006b35,#4ade80);border-width:2px"></i>Estado saudita</span><span class="mk-i"><i class="mk-sq" style="background:light-dark(#c0392b33,#ff7b6b30);border-color:light-dark(#9b2318,#ff8a7f);border-width:2px"></i>Pérsia / Irã</span>`);
+ else items.push(`<span class="mk-i"><i class="mk-sq" style="background:light-dark(#00854270,#00a85280);border-color:var(--brEdge)"></i>${FOCO?FOCO_NOME:"Arábia Saudita"}</span><span class="mk-i"><i class="mk-sq" style="background:light-dark(#6fd99a40,#34d39924);border-color:var(--brEdge)"></i>Demais do Golfo</span>`);
  if(Y>=2006&&$("#lPresal")&&$("#lPresal").checked)items.push(`<span class="mk-i"><i class="mk-sq" style="background:transparent;border-color:light-dark(#8a6500,#ffffff);border-width:1.5px;border-style:dotted"></i>Pré-Sal</span>`);
  const fOn=$("#lFld").checked,pOn=$("#lPip").checked,plOn=$("#lPlan").checked,sOn=$("#lSea").checked,{o,g,r}=prodState();
  if((fOn||pOn||plOn||sOn)&&o)items.push(`<span class="mk-i"><i class="mk-ln" style="border-color:var(--oil)"></i>Petróleo</span>`);
@@ -1703,7 +1704,7 @@ let cRaf=0,cPend=null;function setYearSoon(y){cPend=y;if(!cRaf)cRaf=requestAnima
 let yRaf=0,yPend=null;
 function tStops(){if(TST&&TST.n===HK.length&&TST.c===state.comp)return TST.a;if(state.comp){const t=compTraj(state.comp);const a=[...new Set([...t.yrs,...t.seg.map(g=>g[0])])].filter(y=>y>=Y0&&y<=YE).sort((x,y)=>x-y);TST={n:HK.length,c:state.comp,a:a.length?a:[YE]};drawStops();return TST.a;}
  const ER=typeof ERAS!=="undefined"?ERAS:[];
- const S=new Set([Y0,YE,1501,1916,1932,1960,1973,...EVY,...ER.map(e=>e[0]),...LDR.map(r=>Math.round(r[1]))]);
+ const S=new Set([Y0,YE,1501,1916,1932,1960,1973,...EVY,...HK,...ER.map(e=>e[0]),...LDR.map(r=>Math.round(r[1]))]);
  const add=v=>{if(v!=null&&isFinite(v))S.add(Math.round(v));};
  (typeof FIELDS!=="undefined"?FIELDS:[]).forEach(f=>{add(f.dy);add(f.y);(f.ops||[]).forEach(o=>{add(o[0]);if(o[1])add(o[1]);});});
  (typeof PIPES!=="undefined"?PIPES:[]).forEach(p=>{add(p.y);add(p.yEnd);(p.ops||[]).forEach(o=>{add(o[0]);if(o[1])add(o[1]);});});
@@ -1711,7 +1712,7 @@ function tStops(){if(TST&&TST.n===HK.length&&TST.c===state.comp)return TST.a;if(
  (typeof BASINS!=="undefined"?BASINS:[]).forEach(b=>add(b.y));
  const ERA0=new Set(ER.map(e=>e[0])),RUL=new Set(LDR.map(r=>Math.round(r[1])));
  const evObj=typeof EVENTS!=="undefined"?EVENTS:{};
- const W=y=>(evObj[y]?8:0)+(ERA0.has(y)?8:0)+(RUL.has(y)?4:0)+(EVM.get(y)||[]).length+1;
+ const HKS=new Set(HK),W=y=>(evObj[y]?8:0)+(ERA0.has(y)?8:0)+(HKS.has(y)?4:0)+(RUL.has(y)?4:0)+(EVM.get(y)||[]).length+1;
  const all=[...S].filter(y=>y>=Y0&&y<=YE).sort((x,y)=>x-y),a=[];let grp=[];
  const flush=()=>{if(!grp.length)return;let b=grp[0];for(const y of grp)if(W(y)>W(b))b=y;a.push(b);grp=[];};
  for(const y of all){if(y===YE){flush();a.push(y);continue;}if(grp.length&&yearToPos(y)-yearToPos(grp[0])>=14)flush();grp.push(y);}flush();
@@ -1971,9 +1972,13 @@ function syncBar(){const FU=CMODE?CF:"";document.querySelectorAll("#chartSec .ch
 let WPD=null,WPL=null;const wpLoad=()=>WPL||(WPL=fetch("../atlas-shared/world_prod.json").then(r=>r.json()).then(d=>{WPD=d;chartDraw();if(window.__atlasWorldColDraw)window.__atlasWorldColDraw();}).catch(()=>{WPL=null;}));
 wpLoad();
 const WKO=20.08,WKG=3.1863;
-const wv=(c,k,y)=>{const d=WPD&&WPD.c[c]&&WPD.c[c][k];if(!d)return null;const i=y-d[0];const v=i>=0&&i<d[1].length?d[1][i]:null;return v==null?null:v*(k==="o"?WKO:WKG);};
-const HIL=["ir","iq","kw","ae","qa"].includes(FOCO)?FOCO_NOME:"Irã";
-const WHL=["Estados Unidos","Arábia Saudita","Rússia",HIL].map(c=>[c,CountryColors.get(c)]);
+const colOf0=c=>CountryColors.has(c)?CountryColors.get(c):((PAISES.find(p=>p.n===c)||{}).cor||(c==="Golfo Pérsico"?"#0d9488":CountryColors.OTHER));
+const SYN=(()=>{const o={};const mk=(nm,ns)=>{const r={};for(const k of ["o","g"]){const m={};for(const n of ns)for(const [y,v] of ((BPROD[n]||{})[k]||[]))m[y]=(m[y]||0)+v;const ys=Object.keys(m).map(Number).sort((a,b)=>a-b);if(!ys.length)continue;const y0=ys[0];r[k]=[y0,Array.from({length:ys[ys.length-1]-y0+1},(_,i)=>m[y0+i]==null?null:m[y0+i]/(k==="o"?20.08:3.1863))];}o[nm]=r;};PAISES.forEach(p=>mk(p.n,[p.n]));mk("Golfo Pérsico",PAISES.map(p=>p.n));return o;})();
+const wv=(c,k,y)=>{const d=(WPD&&WPD.c[c]&&WPD.c[c][k])||(SYN[c]&&SYN[c][k]);if(!d)return null;const i=y-d[0];const v=i>=0&&i<d[1].length?d[1][i]:null;return v==null?null:v*(k==="o"?WKO:WKG);};
+// país em destaque no gráfico mundial: o do foco (ou o conjunto do Golfo, na visão regional)
+const HIL=FOCO?FOCO_NOME:"Golfo Pérsico";
+const HCOL=colOf0(HIL);
+const WHL=[...new Set(["Estados Unidos","Arábia Saudita","Rússia",HIL])].map(c=>[c,colOf0(c)]);
 let WCOL_F="o";
 window.__atlasWorldColFuel=f=>{if(f==="o"||f==="g"){WCOL_F=f;drawWorldCols();}};
 function worldColData(y,fuel){
@@ -1981,7 +1986,7 @@ function worldColData(y,fuel){
  if(Y<1900)return{empty:true,msg:"Dados mundiais por país disponíveis a partir de 1900."};
  if(!WPD)return{loading:true,msg:"Carregando dados mundiais…"};
  const yRef=Math.min(Y,2024),total=wv("Mundo",fuel,yRef)||0;
- const colOf=c=>CountryColors.get(c);
+ const colOf=colOf0;
  const list=Object.keys(WPD.c).filter(c=>c!=="Mundo"&&!(c==="Rússia"&&yRef<=1991)&&!(c==="URSS"&&yRef>=1992)).map(c=>{
   const v=wv(c,fuel,yRef);return v!=null&&v>0?{name:c,label:(c==="URSS"&&yRef<=1917?"Imp. Russo":c),val:v,col:colOf(c)}:null;
  }).filter(Boolean).sort((a,b)=>b.val-a.val);
@@ -1989,9 +1994,10 @@ function worldColData(y,fuel){
  const rows=list.slice(0,4);
  const main=FOCO?FOCO_NOME:"Arábia Saudita";
  if(!rows.some(r=>r.name==="Arábia Saudita")){const sa=list.find(r=>r.name==="Arábia Saudita");if(sa)rows.push(sa);}
- if(!rows.some(r=>r.name===HIL)){
+ if(FOCO&&!rows.some(r=>r.name===HIL)){
   const br=list.find(r=>r.name===HIL);
-  rows.push(br||{name:HIL,label:HIL,val:0,pct:0,rank:null,col:colOf(HIL)});
+  const vH=wv(HIL,fuel,yRef)||0;
+  rows.push(br||{name:HIL,label:HIL,val:vH,pct:total>0?vH/total*100:0,rank:null,col:HCOL});
  }
  const gv=n=>{const p=((BPROD[n]||{})[fuel]||[]).find(a=>a[0]===yRef);return p?p[1]:0;};
  const gulf=PAISES.reduce((t,p)=>t+gv(p.n),0);
@@ -2003,7 +2009,7 @@ function drawWorldCols(){
  if(!box||box.hidden||!document.body.classList.contains("ws3"))return;
  if(!box.__init){
   box.__init=true;
-  box.innerHTML='<div class="wc-head"><div class="wc-tit"><b id="wcTitle">Produção mundial</b><span id="wcSub"></span></div><div class="seg wc-fuel" role="group" aria-label="Combustível"><button type="button" data-wf="o">Petróleo</button><button type="button" data-wf="g">Gás</button></div></div><div class="wc-body"><svg id="wcSvg" role="img" aria-label="Maiores produtores mundiais e Brasil"></svg><div id="wcMsg" class="wc-msg" hidden></div></div>';
+  box.innerHTML='<div class="wc-head"><div class="wc-tit"><b id="wcTitle">Produção mundial</b><span id="wcSub"></span></div><div class="seg wc-fuel" role="group" aria-label="Combustível"><button type="button" data-wf="o">Petróleo</button><button type="button" data-wf="g">Gás</button></div></div><div class="wc-body"><svg id="wcSvg" role="img" aria-label="Maiores produtores mundiais e destaque"></svg><div id="wcMsg" class="wc-msg" hidden></div></div>';
   box.querySelector(".wc-fuel").addEventListener("click",e=>{const b=e.target.closest("button[data-wf]");if(b){WCOL_F=b.dataset.wf;drawWorldCols();}});
  }
  box.querySelectorAll(".wc-fuel button").forEach(b=>b.classList.toggle("on",b.dataset.wf===WCOL_F));
@@ -2109,7 +2115,7 @@ function chartSrcText(){const y=Math.min(COMMIT??YEAR,2025),F=CF==="g"?"gás":"p
  if(CMODE==="s"&&window.fluxosFonte)return window.fluxosFonte();
  if(CMODE==="t"){const sr=tsrc(y);return `<b>Comércio de ${F} em ${y}.</b> Fonte: ${esc(CF==="g"?sr[2]:sr[1])}.`;}
  if(CMODE==="b")return "<b>Produção por bacia.</b> Bacias sedimentares brasileiras (Santos, Campos, Espírito Santo, Recôncavo, Sergipe-Alagoas, Potiguar, Solimões, Parnaíba e outras), com séries da ANP e estimativas históricas interpoladas (≈).";
- if(CMODE==="w")return "<b>Produção mundial por país.</b> Energy Institute, <i>Statistical Review of World Energy</i>, via Our World in Data (dados até 2024; antes de 1965, The Shift Data Portal). Petróleo em kbpd (1 Mtep/ano ≈ 20,08 kbpd); gás em Mm³/d (1 Mtep/ano ≈ 3,19 Mm³/d). Destaque em verde para o <b>${HIL}</b> ao lado de EUA, Arábia Saudita e Rússia (URSS tracejada até 1991).";
+ if(CMODE==="w")return "<b>Produção mundial por país.</b> Energy Institute, <i>Statistical Review of World Energy</i>, via Our World in Data (dados até 2024; antes de 1965, The Shift Data Portal). Petróleo em kbpd (1 Mtep/ano ≈ 20,08 kbpd); gás em Mm³/d (1 Mtep/ano ≈ 3,19 Mm³/d). Destaque em verde para o <b>"+HIL+"</b> ao lado de EUA, Arábia Saudita e Rússia (URSS tracejada até 1991).";
  if(CMODE==="e")return "<b>Produção por empresa no Brasil.</b> Série por empresa operadora no petróleo (ANP / relatórios anuais) e agregação por campos no gás; “Outras” completa o total nacional.";
  return "<b>Geral.</b> Produção de petróleo e gás: Energy Institute (via Our World in Data); Omã e Bahrein são estimativas. Brent: Energy Institute.";}
 {const pop=document.createElement("div");pop.id="srcpop";pop.hidden=true;pop.setAttribute("role","dialog");document.body.appendChild(pop);
@@ -2290,7 +2296,7 @@ function chartDraw(){lastHoverY=null;if(hovChartRaf){cancelAnimationFrame(hovCha
   for(let i=elab.length-1;i>=0;i--){const mxY=i===elab.length-1?H-m.b-3:elab[i+1][2]-(lfs+2);if(elab[i][2]>mxY)elab[i][2]=mxY;if(elab[i][2]<m.t+lfs)elab[i][2]=m.t+lfs;}
   if(elab.length*(lfs+2)<=ph)elab.forEach(([tx,cl,yy,xx])=>ChartStyle.endLabel(g.append("text"),tx).attr("x",xx).attr("y",yy).attr("text-anchor","end").attr("font-size",lfs).attr("fill",cl).attr("paint-order","stroke").attr("stroke",C("--bg")).attr("stroke-width",3).attr("pointer-events","none").text(tx));}
  if(WM){
-  legHtml=(WB?[...WBL,[HIL,CountryColors.get(HIL)]]:WHL).map(([n,col])=>`<span class="cl-i"><i class="cl-sw" style="background:${col}"></i>${n===HIL?"<b>${HIL}</b>":esc(n)}</span>`).join("")
+  legHtml=(WB?[...WBL,[HIL,HCOL]]:WHL).map(([n,col])=>`<span class="cl-i"><i class="cl-sw" style="background:${col}"></i>${n===HIL?"<b>"+HIL+"</b>":esc(n)}</span>`).join("")
    +(WB?"":`<span class="cl-i"><i class="cl-sw" style="width:14px;height:0;border-radius:0;border-top:2px dashed ${CountryColors.get("Rússia","#d32f2f")}"></i>URSS (até 1991)</span>`);
  }
  if(cleg){cleg.innerHTML=legHtml;cleg.hidden=!legHtml;}
@@ -2301,8 +2307,8 @@ function chartDraw(){lastHoverY=null;if(hovChartRaf){cancelAnimationFrame(hovCha
    WBL.forEach(([n,col])=>{if(n==="OPEP+"){gD.append("path").attr("d",L2(y=>bsh(n,WM,y),y=>y<=2017)).attr("fill","none").attr("stroke",col).attr("stroke-opacity",.45).attr("stroke-width",2).attr("stroke-dasharray","5 4").append("title").text("OPEP+ (antes de 2017: mesmo grupo, só como referência)");
      gD.append("path").attr("d",L2(y=>bsh(n,WM,y),y=>y>=2017)).attr("fill","none").attr("stroke",col).attr("stroke-width",3).append("title").text(n);}
     else gD.append("path").attr("d",L2(y=>bsh(n,WM,y),y=>n!=="OPEP"||y>=1960)).attr("fill","none").attr("stroke",col).attr("stroke-width",3).append("title").text(n);});
-   gD.append("path").attr("d",L2(y=>wBr(WM,y).b,()=>true)).attr("fill","none").attr("stroke",CountryColors.get(HIL)).attr("stroke-width",3.2).append("title").text(HIL);
-   if(canLab){const ye=Math.min(Math.floor(TO),2024),lab=[];[...WBL,[HIL,CountryColors.get(HIL)]].forEach(([n,col])=>{const v=n===HIL?wBr(WM,ye).b:bsh(n,WM,ye);if(v!=null)lab.push([n,col,sc(v)]);});
+   gD.append("path").attr("d",L2(y=>wBr(WM,y).b,()=>true)).attr("fill","none").attr("stroke",HCOL).attr("stroke-width",3.2).append("title").text(HIL);
+   if(canLab){const ye=Math.min(Math.floor(TO),2024),lab=[];[...WBL,[HIL,HCOL]].forEach(([n,col])=>{const v=n===HIL?wBr(WM,ye).b:bsh(n,WM,ye);if(v!=null)lab.push([n,col,sc(v)]);});
     lab.sort((a,b)=>a[2]-b[2]);for(let i=1;i<lab.length;i++)if(lab[i][2]-lab[i-1][2]<lfs+1)lab[i][2]=lab[i-1][2]+lfs+1;
     if(lab.length*(lfs+1)<=ph)lab.forEach(([c,col,yy])=>g.append("text").attr("x",x(ye)-4).attr("y",yy-5).attr("text-anchor","end").attr("font-size",lfs).attr("font-weight",700).attr("fill",col).attr("paint-order","stroke").attr("stroke",C("--bg")).attr("stroke-width",3).attr("pointer-events","none").text(c));}}
   else{const ln=c=>d3.line().defined(y=>wv(c,WM,y)!=null).x(y=>x(y)).y(y=>sc(wv(c,WM,y))).curve(d3.curveMonotoneX)(rng);
@@ -2389,7 +2395,7 @@ function ctip(yv,e){const fig=$("#fig");let t=_ctipEl||document.querySelector("b
   else{const pc=v=>(v/w*100).toFixed(1).replace(".",",")+"%";
    const bk=WBL.map(([n,col])=>{const v=bsh(n,k,yv);return v==null||(n==="OPEP"&&yv<1960)?null:`<span style="color:${col}">${n}${n==="OPEP+"&&yv<2017?" (ref.)":""} ${v.toFixed(0)}%</span>`;}).filter(Boolean);
    if(WV==="b"){WBL.forEach(([n,col])=>{const v=bv(n,k,yv);if(v!=null&&!(n==="OPEP"&&yv<1960))row(col,`<span style="font-weight:700;color:${col}">${n}${n==="OPEP+"&&yv<2017?(compact?" (ref.)":" (referência)"):""}</span>`,compact?pc(v):f(v)+" · "+pc(v),n==="OPEP+"&&yv<2017?"dashed":"");});
-    const bv0=wv(HIL,k,yv);if(bv0!=null)row(CountryColors.get(HIL),`<span style="font-weight:700;color:${CountryColors.get(HIL)}">${HIL}</span>`,compact?pc(bv0):f(bv0)+" · "+pc(bv0));
+    const bv0=wv(HIL,k,yv);if(bv0!=null)row(HCOL,`<span style="font-weight:700;color:${HCOL}">"+HIL+"</span>`,compact?pc(bv0):f(bv0)+" · "+pc(bv0));
     if(!compact&&yv>=1960){const om=(WPD.opec?Object.entries(WPD.opec).filter(([c,P])=>P.some(([a,b])=>a<=yv&&yv<=b)).length:0);if(om)rows.push(`<div class="cs">OPEP em ${yv}: ${om} membros</div>`);}
     row("transparent","Total mundial",f(w));}
    else{if(!compact&&bk.length)rows.push(`<div class="cs">${bk.join(" · ")}</div>`);
@@ -2431,7 +2437,7 @@ function readout(yv){const el=$("#readout");if(yv==null||yv<CH_MIN||yv>2025){el.
    parts.push(eTot||si?(eTot?`Exporta <b>≈ ${nf(eTot)} ${u}</b>`+(E.length?" · "+E.slice(0,4).map(([c,v])=>`${TC&&TC.get(c)?`<span style="color:${TC.get(c)}">●</span> `:""}${esc(c.replace(/ \(.*\)$/,""))} ${nf(v*cv)}`).join(" · "):""):"")+(eTot&&si?" · ":"")+(si?`Importa <b>≈ ${nf(si)} ${u}</b>`+(!eTot&&I.length?" · "+I.slice(0,4).map(([c,v])=>`${TC&&TC.get(c)?`<span style="color:${TC.get(c)}">●</span> `:""}${esc(c.replace(/ \(.*\)$/,""))} ${nf(v*cv)}`).join(" · "):""):""):'<span class="small">Sem comércio registrado neste ano</span>');}
   else parts.push('<span class="small">Sem dados de comércio neste ano</span>');}
  else if(CMODE==="w"&&WPD){const k=CF,z=wBr(k,yv),pc=v=>v.toFixed(1).replace(".",",")+"%";if(z.w){const F=k==="g"?"gás":"petróleo";
-  if(z.b!=null)parts.push(`<span style="color:${CountryColors.get(HIL)}"><b>Brasil: ${pc(z.b)}</b> do ${F} mundial</span>`);
+  if(z.b!=null)parts.push(`<span style="color:${HCOL}"><b>${HIL}: ${pc(z.b)}</b> do ${F} mundial</span>`);
   if(WV==="b")WBL.forEach(([n,col])=>{const v=bsh(n,k,yv);if(v!=null&&!(n==="OPEP"&&yv<1960))parts.push(`<span style="color:${col}">${n}${n==="OPEP+"&&yv<2017?" (ref.)":""}: ${pc(v)}</span>`);});
   else{const uv=yv<=1991?wv("URSS",k,yv):null;if(uv!=null)parts.push(`<span style="color:${CountryColors.get("Rússia","#d32f2f")}">URSS: ${pc(uv/z.w*100)}</span>`);
    WHL.forEach(([c,col])=>{if(c===HIL)return;const v=wv(c,k,yv);if(v!=null)parts.push(`<span style="color:${col}">${c}: ${pc(v/z.w*100)}</span>`);});}}else parts.push('<span class="small">produção mundial: dados até 2024</span>');}
