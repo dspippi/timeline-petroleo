@@ -7,8 +7,7 @@ const DS=window.DS||"../atlas-shared/";
 const QS=new URLSearchParams(location.search);
 const EMBEDDED=window.self!==window.top||QS.get("embed")==="1";
 if(QS.get("embed")==="1")document.body.classList.add("embedded");
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*([^*]+?)\*/g,"<i>$1</i>").replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+const {esc,md,flagSrc,trFoto:coreTrFoto,initLightbox,copyLinkBtn,initCopyLink}=window.AtlasMobileCore;
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const KO=20.08,KG=1000/365,YMIN=1858,YMAX=2026;
 const nf=v=>Math.round(v).toLocaleString("pt-BR");
@@ -32,7 +31,7 @@ function flowAt(d,Y){const F=FLOW[d.n];if(!F)return null;const ks=Object.keys(F.
  let v;if(Y>=ks[ks.length-1])v=F.p[ks[ks.length-1]];else{const a=ks.filter(k=>k<=Y).pop(),b=ks.find(k=>k>Y);v=F.p[a]+(F.p[b]-F.p[a])*(Y-a)/(b-a);}
  return{v:F.u==="bcm"?v*1000/365:v*KO,u:F.u==="bcm"?"Mm³/d":"kbpd",est:!(F.p[Y]!=null&&F.m==="d")};}
 const pL=(d,Y)=>d.py?d.L.filter((l,i)=>d.py[i]<=Y):d.L;
-const flagSrc=cc=>window.flagSrc?window.flagSrc(cc):(DS+"flags/"+cc+".svg");
+const trFoto=(T,st)=>coreTrFoto(T,st,D);
 
 // ---------- estado ----------
 let YEAR=+store.get("mBrYear")||YMAX;if(YEAR<YMIN||YEAR>YMAX)YEAR=YMAX;
@@ -188,21 +187,16 @@ function showChapters(){
  const caps=TRAILS.filter(t=>t.cap),thems=TRAILS.filter(t=>!t.cap);
  const item=(t,idx)=>`<button type="button" class="capitem" data-tid="${esc(t.id)}"><span><b>${t.cap?(idx+1)+" · ":""}${esc(t.t)}</b><small>${esc(t.sub||"")}</small></span><span class="cnum">${t.s.length} passos</span></button>`;
  openSheet(`<h3>Capítulos guiados</h3><div class="sub">Toque em um capítulo para ler passo a passo e acompanhar no mapa.</div><b style="font-size:12px;color:var(--mute);text-transform:uppercase">A história, em ordem</b><div class="caplist">${caps.map(item).join("")}</div><b style="font-size:12px;color:var(--mute);text-transform:uppercase">Temas</b><div class="caplist">${thems.map(item).join("")}</div>`);}
-function trFoto(T,st){
- const F=window.FOTOS&&window.FOTOS[T.id+":"+st.t];if(!F)return "";
- const src=/^(?:https?:|\/)/.test(F.f)?F.f:(D+F.f);
- const sty=(F.fit?`object-fit:${F.fit};`:"")+(F.pos?`object-position:${F.pos};`:"");
- const cred=F.src?`${F.a?esc(F.a)+", ":""}${F.u?`<a href="${esc(F.u)}" target="_blank" rel="noopener">${esc(F.src)}</a>`:esc(F.src)}`:`${esc(F.a||"")}, ${F.u?`<a href="${esc(F.u)}" target="_blank" rel="noopener">${esc(F.l||"")}</a>`:esc(F.l||"")}, via Wikimedia Commons`;
- return `<figure class="trf"><img src="${esc(src)}" alt="${esc(F.c||st.t)}" loading="lazy"${sty?` style="${sty}"`:""} onerror="this.closest('figure').remove()"><figcaption>${esc(F.c||"")} · ${cred}</figcaption></figure>`;}
 function showChapterStep(id,idx,silent){
  const T=typeof TRAILS!=="undefined"&&TRAILS.find(t=>t.id===id);if(!T)return;
  const i=Math.max(0,Math.min(T.s.length-1,idx)),st=T.s[i];
  TG.net=!!(st.ch&&st.ch.net);
  setYear(st.y);
- if(!silent)emitHash("#"+T.id+"-"+(i+1));
+ const hash="#"+T.id+"-"+(i+1);
+ if(!silent)emitHash(hash);
  const body=Array.isArray(st.x)?st.x.map(p=>`<p>${md(p)}</p>`).join(""):(st.b?`<p>${md(st.b)}</p>`:"");
  const obsHtml=(()=>{if(!st.o)return"";const m=/^(no gráfico[^,]*),\s*/i.exec(st.o);const rot=m?"Observe "+m[1]:"Observe no mapa";const txt=m?st.o.slice(m[0].length):st.o;return `<div class="capobs"><b>${esc(rot)}:</b> ${md(txt)}</div>`;})();
- openSheet(`<div class="caphead"><button type="button" data-caplist="1">← Capítulos</button><span>${esc(T.t)} · passo ${i+1} de ${T.s.length}</span></div><h3>${esc(st.t)}</h3><div class="sub">Ano ${st.y}</div>${trFoto(T,st)}${i===0&&T.ideia?`<div class="capobs"><b>Ideia central:</b> ${md(T.ideia)}</div>`:""}${body}${obsHtml}<div class="capnav"><button type="button" data-step="${esc(T.id)}:${i-1}"${i<=0?" disabled":""}>‹ Anterior</button><button type="button" class="pri" data-step="${esc(T.id)}:${i+1}"${i>=T.s.length-1?" disabled":""}>Próximo ›</button></div>`);
+ openSheet(`<div class="caphead"><button type="button" data-caplist="1">← Capítulos</button><span>${esc(T.t)} · passo ${i+1} de ${T.s.length}</span>${copyLinkBtn(hash)}</div><h3>${esc(st.t)}</h3><div class="sub">Ano ${st.y}</div>${trFoto(T,st)}${i===0&&T.ideia?`<div class="capobs"><b>Ideia central:</b> ${md(T.ideia)}</div>`:""}${body}${obsHtml}<div class="capnav"><button type="button" data-step="${esc(T.id)}:${i-1}"${i<=0?" disabled":""}>‹ Anterior</button><button type="button" class="pri" data-step="${esc(T.id)}:${i+1}"${i>=T.s.length-1?" disabled":""}>Próximo ›</button></div>`);
  $("#sheet").classList.add("step");CURQ=st.q||null;frameQ(900);}
 function gotoHash(h){
  const m=/^#([\w-]+)-(\d+)$/.exec(h||"");
@@ -927,7 +921,8 @@ $("#prev").onclick=()=>{stop();const y=[...MARCOS].reverse().find(m=>m<YEAR);if(
 $("#next").onclick=()=>{stop();const y=MARCOS.find(m=>m>YEAR);if(y)setYear(y);};
 let PL=null;function stop(){if(PL){clearInterval(PL);PL=null;$("#play").textContent="▶";}}
 $("#play").onclick=()=>{if(PL)return stop();if(YEAR>=YMAX)setYear(YMIN);$("#play").textContent="❚❚";PL=setInterval(()=>{const step=YEAR<1938?5:1;if(YEAR>=YMAX)return stop();setYear(Math.min(YMAX,YEAR+step));},VIEW==="chart"?(CM==="f"?340:150):260);};
-$("#view").onclick=e=>{const b=e.target.closest("button");if(!b)return;VIEW=b.dataset.v;store.set("mBrView",VIEW);applyView();};
+$("#view").onclick=e=>{const b=e.target.closest("button");if(!b)return;VIEW=b.dataset.v;store.set("mBrView",VIEW);initLightbox();initCopyLink("/brasil");
+applyView();};
 function applyView(){document.querySelectorAll("#view button").forEach(x=>x.classList.toggle("on",x.dataset.v===VIEW));$("#mapv").hidden=VIEW!=="map";$("#chartv").hidden=VIEW!=="chart";closeSheet();
  if(VIEW==="map"){if(skAnim){cancelAnimationFrame(skAnim);skAnim=0;}requestAnimationFrame(()=>{fit();});}else{buildChips();requestAnimationFrame(chart);}}
 $("#mapchips").onclick=e=>{if(e.target.closest("#capBtn")){showChapters();return;}const b=e.target.closest("button[data-k]");if(!b)return;const k=b.dataset.k;ON[k]=!ON[k];b.classList.toggle("on",ON[k]);layers();};
@@ -937,5 +932,6 @@ addEventListener("orientationchange",()=>setTimeout(()=>VIEW==="map"?fit():chart
 VIEW=store.get("mBrView")==="chart"?"chart":"map";
 $("#slider").value=Math.round(y2p(YEAR)*1000);$("#yr").textContent=YEAR;caption();
 initGeo().then(()=>{if(VIEW==="map")fit();if(location.hash)gotoHash(location.hash);}).catch(e=>{$("#mapnote").textContent="Não foi possível carregar o mapa.";console.error(e);});
+initLightbox();initCopyLink("/brasil");
 applyView();
 })();

@@ -27,7 +27,7 @@ const PORTRAITS = {
   "Artur da Costa e Silva": "portraits/artur-da-costa-e-silva.jpg",
   "Junta Militar": "portraits/junta-militar.jpg",
   "Emílio Garrastazu Médici": "portraits/emilio-garrastazu-medici.jpg",
-  "Ernesto Geisel": "portraits/ernesto-geisel.png",
+  "Ernesto Geisel": "portraits/ernesto-geisel.jpg",
   "João Figueiredo": "portraits/joao-figueiredo.jpg",
   "José Sarney": "portraits/jose-sarney.jpg",
   "Fernando Collor": "portraits/fernando-collor.jpg",

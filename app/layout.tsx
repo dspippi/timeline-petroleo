@@ -16,12 +16,23 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || "https://geopoliticadaenergia.vercel.app"
+  ),
   title: {
     default: "Geopolítica da Energia",
     template: "%s | Geopolítica da Energia",
   },
   description:
-    "Estudos interativos independentes sobre a geopolítica do petróleo e do gás: Timeline do Petróleo e Atlas Geopolítico da Rússia.",
+    "Estudos interativos independentes sobre a geopolítica do petróleo, do gás e dos biocombustíveis: Atlas do Brasil, da Rússia, do Oriente Médio e Linha do Tempo do Petróleo.",
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    siteName: "Geopolítica da Energia",
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
   verification: {
     google: "uPJ41I9rL3gBtLUvF77owQnmEZJ0MACZYP-iUTTscHU",
   },

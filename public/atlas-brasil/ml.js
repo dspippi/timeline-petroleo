@@ -491,9 +491,11 @@ function decor(src,LC){
 }
 function relPolys(Y,Yp){
   if(!g("lRel",true))return[];
+  const act=(C.REL||[]).filter(r=>Yp>=r[2]&&Yp<=r[3]);
+  if(!act.length)return[];
   if(!RELG&&!relLoad){relLoad=true;fetchJson("rel.json").then(j=>{RELG=j;if(E.on)refresh();}).catch(()=>{relLoad=false;});}
   const k=curP&&curP.base||"",G=RELG&&(RELG[k]||RELG[""])||{},seen=new Set(),o=[];
-  (C.REL||[]).forEach(r=>{if(Yp>=r[2]&&Yp<=r[3])r[0].forEach(n=>{if(G[n]&&!seen.has(n)){seen.add(n);o.push(feat(G[n],{tp:r[1],n}));}});});return o;
+  act.forEach(r=>{r[0].forEach(n=>{if(G[n]&&!seen.has(n)){seen.add(n);o.push(feat(G[n],{tp:r[1],n}));}});});return o;
 }
 function fxStart(neu){const t0=performance.now();fxItems=neu.slice(0,30).map((it,i)=>({...it,dl:Math.min(i,12)*60,t0}));if(!fxRaf)fxRaf=requestAnimationFrame(fxFrame);}
 const eIO=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,cl01=t=>Math.max(0,Math.min(1,t));

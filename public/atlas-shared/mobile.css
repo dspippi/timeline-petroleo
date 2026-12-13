@@ -63,9 +63,20 @@ footer{flex:none;background:var(--pn);border-top:1px solid var(--line);padding:6
 #sbody ul{padding-left:18px}
 #sbody li{margin:4px 0}
 #sbody .trf{margin:8px 0 10px;padding:0}
+#sbody .trf-w{position:relative;display:block;cursor:zoom-in}
 #sbody .trf img{width:100%;max-height:190px;object-fit:cover;display:block;border-radius:8px;background:var(--bg);border:1px solid var(--line)}
+#sbody .trf-z{position:absolute;right:6px;bottom:6px;width:24px;height:24px;border-radius:6px;background:rgba(0,0,0,.58);color:#fff;font-size:14px;line-height:24px;text-align:center;pointer-events:none;border:1px solid rgba(255,255,255,.22)}
 #sbody .trf figcaption{margin-top:4px;font-size:11px;line-height:1.35;color:var(--mute)}
 #sbody .trf figcaption a{color:var(--mute);text-decoration:underline}
+.capcopy{margin-left:auto;padding:3px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:13px;line-height:1.2;color:var(--ink);flex:none}
+.capcopy.ok{border-color:var(--verde);color:var(--verde)}
+#mlb{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.86);display:flex;align-items:center;justify-content:center;padding:16px env(safe-area-inset-right) calc(16px + env(safe-area-inset-bottom)) env(safe-area-inset-left)}
+#mlb[hidden]{display:none}
+#mlb .mlb-box{position:relative;max-width:min(92vw,720px);max-height:90dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 16px 48px rgba(0,0,0,.55)}
+#mlb .mlb-x{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:24px;line-height:1;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.25);z-index:2}
+#mlb .mlb-box img{display:block;max-width:100%;max-height:calc(90dvh - 88px);width:auto;height:auto;object-fit:contain;background:#000}
+#mlb .mlb-cap{padding:10px 14px;font-size:12px;line-height:1.4;color:var(--mute);background:var(--bg);border-top:1px solid var(--line);max-height:24dvh;overflow:auto}
+#mlb .mlb-cap a{color:var(--verde);text-decoration:underline}
 .lbl{font-size:9.5px;fill:var(--mute);paint-order:stroke;stroke:var(--sea);stroke-width:2.5px;pointer-events:none;text-anchor:middle}
 .rlbl{font-size:11px;font-weight:700;fill:var(--ink);letter-spacing:.5px;paint-order:stroke;stroke:var(--sea);stroke-width:3px;pointer-events:none;text-anchor:middle}
 #lg{margin:0 0 6px;line-height:1.5}

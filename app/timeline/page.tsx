@@ -6,10 +6,21 @@ import { DarkModeButton } from "@/components/ui/DarkModeButton";
 import { SerializedOilEvent } from "@/types";
 import { serializeLocalDate } from "@/lib/date";
 
+const titulo = "Timeline do Petróleo";
+const descricao =
+  "Visualização interativa da geopolítica do petróleo e correlação com preços históricos do Brent.";
+
 export const metadata: Metadata = {
-  title: "Timeline do Petróleo",
-  description:
-    "Visualização interativa da geopolítica do petróleo e correlação com preços históricos do Brent.",
+  title: titulo,
+  description: descricao,
+  openGraph: {
+    title: titulo,
+    description: descricao,
+    type: "website",
+    locale: "pt_BR",
+    url: "/timeline",
+  },
+  twitter: { card: "summary_large_image", title: titulo, description: descricao },
 };
 
 export default function TimelinePage() {

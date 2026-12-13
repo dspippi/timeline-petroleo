@@ -231,5 +231,110 @@ window.FOTOS = {
   "a": "Eagleamn",
   "l": "domínio público",
   "u": "https://commons.wikimedia.org/wiki/File:AramcoCoreArea.jpg"
+ },
+ "c1:Três grandes povos, várias fés": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Exterior_of_Sultan_Ahmed_I_Mosque_in_Istanbul%2C_Turkey_002.jpg/960px-Exterior_of_Sultan_Ahmed_I_Mosque_in_Istanbul%2C_Turkey_002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "c": "Istambul, capital otomana e ponto de encontro histórico entre turcos, árabes e persas",
+  "a": "Moonik",
+  "l": "CC BY-SA 3.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Exterior_of_Sultan_Ahmed_I_Mosque_in_Istanbul,_Turkey_002.jpg"
+ },
+ "c3:Kirkuk e a Linha Vermelha": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Eternal_Fire_of_Baba_Gurgur%2C_Kirkuk%2C_Iraq_-_P3110004.jpg/960px-Eternal_Fire_of_Baba_Gurgur%2C_Kirkuk%2C_Iraq_-_P3110004.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "c": "Baba Gurgur, no campo iraquiano de Kirkuk, onde o petróleo jorrou em 1927 sob o regime da Linha Vermelha",
+  "a": "Chad.r.hill",
+  "l": "domínio público",
+  "u": "https://commons.wikimedia.org/wiki/File:Eternal_Fire_of_Baba_Gurgur,_Kirkuk,_Iraq_-_P3110004.jpg"
+ },
+ "c4:Os britânicos saem; Teerã e Trípoli": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Sheikh-Zaid-of-Abu-Dhabi_1971_stamps_of_Sharjah.jpg/960px-Sheikh-Zaid-of-Abu-Dhabi_1971_stamps_of_Sharjah.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "c": "Selo de 1971 em celebração à formação dos Emirados Árabes Unidos após a saída militar britânica do Golfo",
+  "a": "Government of Sharjah",
+  "l": "domínio público",
+  "u": "https://commons.wikimedia.org/wiki/File:Sheikh-Zaid-of-Abu-Dhabi_1971_stamps_of_Sharjah.jpg"
+ },
+ "c4:O petróleo como arma": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/U.S._gas_rationing_stamps_1974.jpg/960px-U.S._gas_rationing_stamps_1974.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "c": "Cupons de racionamento de gasolina preparados nos EUA após o embargo petrolífero árabe de 1973",
+  "a": "Warren K. Leffler / U.S. News & World Report",
+  "l": "domínio público",
+  "u": "https://commons.wikimedia.org/wiki/File:U.S._gas_rationing_stamps_1974.jpg"
+ },
+ "c5:Cotas e contra-choque de preços": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Wien_-_OPEC-Zentrale%2C_Portal.JPG/960px-Wien_-_OPEC-Zentrale%2C_Portal.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "c": "Sede da OPEP em Viena, palco das disputas sobre cotas e do contrachoque de 1986",
+  "a": "C.Stadler / Bwag",
+  "l": "CC BY-SA 4.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Wien_-_OPEC-Zentrale,_Portal.JPG"
+ },
+ "c5:Óleo de xisto e nova guerra de preços": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Helmerich_%26_Payne_Flex_Rig_drilling_the_Bakken.jpg/960px-Helmerich_%26_Payne_Flex_Rig_drilling_the_Bakken.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "c": "Sonda perfurando petróleo de xisto em Bakken (EUA), cuja expansão desencadeou a guerra de preços de 2014",
+  "a": "Joshua Doubek",
+  "l": "CC BY-SA 3.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Helmerich_%26_Payne_Flex_Rig_drilling_the_Bakken.jpg"
+ },
+ "c5:Abqaiq sob ataque": {
+  "f": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Sunset_at_Abqaiq%2C_Saudi_Arabia_in_the_1960s_16.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "c": "Complexo de processamento de petróleo de Abqaiq, na Arábia Saudita, atacado por drones e mísseis em 2019",
+  "a": "Aramco",
+  "l": "domínio público",
+  "u": "https://commons.wikimedia.org/wiki/File:Sunset_at_Abqaiq,_Saudi_Arabia_in_the_1960s_16.jpg"
+ },
+ "c6:O bloqueio ao Catar": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Doha_skyline_in_the_morning_%2812544910974%29.jpg/960px-Doha_skyline_in_the_morning_%2812544910974%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "c": "Doha, capital do Catar, que manteve as exportações marítimas de GNL durante o bloqueio regional (2017–2021)",
+  "a": "Francisco Anzola",
+  "l": "CC BY 2.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Doha_skyline_in_the_morning_(12544910974).jpg"
+ },
+ "c6:Expansão do North Field": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Ras_Laffan_LNG_terminal_in_2012.jpg/960px-Ras_Laffan_LNG_terminal_in_2012.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "c": "Complexo exportador de GNL de Ras Laffan, no Catar, base dos megaprojetos North Field East e South",
+  "a": "Matthew Smith",
+  "l": "CC BY 2.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Ras_Laffan_LNG_terminal_in_2012.jpg"
+ },
+ "c7:Sanções americanas ao Irã": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Asaluyeh_Petrochemical_Complex_2019-12-29_18.jpg/960px-Asaluyeh_Petrochemical_Complex_2019-12-29_18.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "c": "Complexo de gás e petroquímica em Assaluyeh (South Pars), no Irã, travado pelo embargo americano de 1995–1996",
+  "a": "Milad Rafat",
+  "l": "CC BY 4.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Asaluyeh_Petrochemical_Complex_2019-12-29_18.jpg"
+ },
+ "c7:Sanções da ONU e embargo europeu": {
+  "f": "https://upload.wikimedia.org/wikipedia/commons/8/82/Bushehr_Nuclear_Plant.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "c": "Usina nuclear de Bushehr, no Irã — a disputa nuclear levou às sanções da ONU (2006) e ao embargo europeu (2012)",
+  "a": "Hossein Heidarpour",
+  "l": "CC BY-SA 4.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Bushehr_Nuclear_Plant.jpg"
+ },
+ "c7:A Ásia como mercado do Golfo": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Supertanker_AbQaiq.jpg/960px-Supertanker_AbQaiq.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "c": "Superpetroleiro VLCC AbQaiq, símbolo dos fluxos marítimos do Golfo Pérsico rumo à Ásia",
+  "a": "autor desconhecido",
+  "l": "domínio público",
+  "u": "https://commons.wikimedia.org/wiki/File:Supertanker_AbQaiq.jpg"
+ },
+ "c7:Pequim aproxima Riad e Teerã": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Great_Hall_of_the_People_Beijing_China.jpg/960px-Great_Hall_of_the_People_Beijing_China.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "c": "Grande Salão do Povo, em Pequim, onde a China mediou o acordo diplomático entre Arábia Saudita e Irã em 2023",
+  "a": "Philip Nalangan",
+  "l": "CC BY 4.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Great_Hall_of_the_People_Beijing_China.jpg"
+ },
+ "c8:A pandemia e o corte recorde": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/United_States_Strategic_Petroleum_Reserve_061.jpg/960px-United_States_Strategic_Petroleum_Reserve_061.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "c": "Tanques de armazenagem petrolífera durante o colapso de demanda de abril de 2020 e o corte recorde da OPEP+",
+  "a": "ENERGY.GOV",
+  "l": "domínio público",
+  "u": "https://commons.wikimedia.org/wiki/File:United_States_Strategic_Petroleum_Reserve_061.jpg"
+ },
+ "c8:Metas climáticas e a COP28 em Dubai": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/IAEA_at_COP28_%28cop28_0710%29.jpg/960px-IAEA_at_COP28_%28cop28_0710%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "c": "Conferência do Clima da ONU (COP28) realizada em Dubai em 2023",
+  "a": "IAEA Imagebank",
+  "l": "CC BY 2.0",
+  "u": "https://commons.wikimedia.org/wiki/File:IAEA_at_COP28_(cop28_0710).jpg"
  }
 };

@@ -349,6 +349,52 @@ window.FOTOS = {
     "a": "Ricardo Stuckert",
     "l": "CC BY-SA 4.0",
     "u": "https://commons.wikimedia.org/wiki/File:17.08.2026_-_Visita_ao_navio-sonda_da_Petrobras.jpg"
+  },
+  "c4:Albacora abre as águas profundas": {
+    "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Floating_production%2C_storage_and_offloading_%28FPSO%29_unit_near_the_Bridge%2C_Singapore%2C_April_16_2014._%2814048316718%29.jpg/960px-Floating_production%2C_storage_and_offloading_%28FPSO%29_unit_near_the_Bridge%2C_Singapore%2C_April_16_2014._%2814048316718%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Navio-plataforma FPSO, solução tecnológica adotada nos campos gigantes de águas profundas descobertos em Campos a partir de Albacora (1984)",
+    "a": "Andrew Thomas",
+    "l": "CC BY-SA 2.0",
+    "u": "https://commons.wikimedia.org/wiki/File:Floating_production,_storage_and_offloading_(FPSO)_unit_near_the_Bridge,_Singapore,_April_16_2014._(14048316718).jpg"
+  },
+  "c6:A disputa dos royalties": {
+    "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Brazilian_National_Congress.jpg/960px-Brazilian_National_Congress.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Congresso Nacional em Brasília, onde a Lei nº 12.734/2012 redefiniu as regras de distribuição dos royalties do petróleo",
+    "a": "Eurico Zimbres",
+    "l": "CC BY-SA 2.5",
+    "u": "https://commons.wikimedia.org/wiki/File:Brazilian_National_Congress.jpg",
+    "fit": "cover",
+    "pos": "50% 60%"
+  },
+  "c7:Venda dos gasodutos e Rota 2": {
+    "f": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Map_Gas_Brazil-Bolivia.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "c": "Malha brasileira de gasodutos de transporte no Centro-Sul e Sudeste (NTS, TAG e TBG)",
+    "a": "LeonardoG",
+    "l": "CC BY-SA 3.0",
+    "u": "https://commons.wikimedia.org/wiki/File:Map_Gas_Brazil-Bolivia.png",
+    "fit": "contain",
+    "pos": "50% 50%"
+  },
+  "c7:Independentes revitalizam campos maduros": {
+    "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Oil_pumpjack_in_the_Permian_Basin.jpg/960px-Oil_pumpjack_in_the_Permian_Basin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Unidade de bombeio mecânico em campo maduro terrestre, segmento assumido por operadoras independentes após os desinvestimentos",
+    "a": "Quintin Soloviev",
+    "l": "CC BY 4.0",
+    "u": "https://commons.wikimedia.org/wiki/File:Oil_pumpjack_in_the_Permian_Basin.jpg"
+  },
+  "c8:Leilão de Pelotas no extremo sul": {
+    "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Porto_de_Rio_Grande_%288423604097%29.jpg/960px-Porto_de_Rio_Grande_%288423604097%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Porto do Rio Grande (RS), principal polo logístico próximo à Bacia de Pelotas",
+    "a": "Davi Sanchez",
+    "l": "CC BY 2.0",
+    "u": "https://commons.wikimedia.org/wiki/File:Porto_de_Rio_Grande_(8423604097).jpg"
+  },
+  "c8:Novos projetos de gás e conexão argentina": {
+    "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Remediaci%C3%B3n_de_gasoduto_de_30%22.JPG/960px-Remediaci%C3%B3n_de_gasoduto_de_30%22.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "c": "Gasoduto argentino de grande diâmetro ligado ao escoamento de gás de Vaca Muerta para o Cone Sul",
+    "a": "Gelpgim22 (Sergio Moises Panei Pitrau)",
+    "l": "CC BY-SA 4.0",
+    "u": "https://commons.wikimedia.org/wiki/File:Remediaci%C3%B3n_de_gasoduto_de_30%22.JPG"
   }
 };
 

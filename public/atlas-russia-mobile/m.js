@@ -7,9 +7,8 @@ const DS=window.DS||"../atlas-shared/";
 const QS=new URLSearchParams(location.search);
 const EMBEDDED=window.self!==window.top||QS.get("embed")==="1";
 if(QS.get("embed")==="1")document.body.classList.add("embedded");
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*([^*]+?)\*/g,"<i>$1</i>").replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
-const flagSrc=cc=>window.flagSrc?window.flagSrc(cc):(DS+"flags/"+cc+".svg");
+const {esc,md,flagSrc,trFoto:coreTrFoto,initLightbox,copyLinkBtn,initCopyLink}=window.AtlasMobileCore;
+const trFoto=(T,st)=>coreTrFoto(T,st,D);
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const KO=20.08,KG=1000/365,YMAX=2026;
 const nf=v=>Math.round(v).toLocaleString("pt-BR");
@@ -83,7 +82,7 @@ function frameQ(ms){
 $("#reset").onclick=()=>(CURQ=null,svg).transition().duration(350).call(zoom.transform,d3.zoomIdentity);
 
 function baseKey(Y){if(Y<1946)return BASEY.filter(b=>b<=Math.min(Y,1945)).pop()||1500;return Y<1992?(Y<1948?1945:1960):null;}
-async function loadBase(k){if(BASE[k])return BASE[k];const p=fetch("../atlas-shared/base_"+k+".json").then(r=>{if(!r.ok)throw new Error("base_"+k+" HTTP "+r.status);return r.json();}).catch(e=>{delete BASE[k];throw e;});return BASE[k]=p;}
+async function loadBase(k){if(BASE[k])return BASE[k];const p=fetch(DS+"base_"+k+".json").then(r=>{if(!r.ok)throw new Error("base_"+k+" HTTP "+r.status);return r.json();}).catch(e=>{delete BASE[k];throw e;});return BASE[k]=p;}
 async function initGeo(){
  const fj=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+" HTTP "+r.status);return r.json();});
  const [t,h]=await Promise.all([fj(DS+"world_hi.json"),fj(D+"hist_hi.json")]);
@@ -219,21 +218,16 @@ function emitHash(h){
   else if(location.hash!==h)history.replaceState(null,"",location.pathname+location.search+h);
  }catch(e){}
 }
-function trFoto(T,st){
- const F=window.FOTOS&&window.FOTOS[T.id+":"+st.t];if(!F)return "";
- const src=/^(?:https?:|\/)/.test(F.f)?F.f:(D+F.f);
- const sty=(F.fit?`object-fit:${F.fit};`:"")+(F.pos?`object-position:${F.pos};`:"");
- const cred=F.src?`${F.a?esc(F.a)+", ":""}${F.u?`<a href="${esc(F.u)}" target="_blank" rel="noopener">${esc(F.src)}</a>`:esc(F.src)}`:`${esc(F.a||"")}, ${F.u?`<a href="${esc(F.u)}" target="_blank" rel="noopener">${esc(F.l||"")}</a>`:esc(F.l||"")}, via Wikimedia Commons`;
- return `<figure class="trf"><img src="${esc(src)}" alt="${esc(F.c||st.t)}" loading="lazy"${sty?` style="${sty}"`:""} onerror="this.closest('figure').remove()"><figcaption>${esc(F.c||"")} · ${cred}</figcaption></figure>`;}
 function showChapterStep(id,idx,silent){
  const T=typeof TRAILS!=="undefined"&&TRAILS.find(t=>t.id===id);if(!T)return;
  const i=Math.max(0,Math.min(T.s.length-1,idx)),st=T.s[i];
  TG.net=!!(st.ch&&st.ch.net);
  setYear(st.y);
- if(!silent)emitHash("#"+T.id+"-"+(i+1));
+ const hash="#"+T.id+"-"+(i+1);
+ if(!silent)emitHash(hash);
  const body=Array.isArray(st.x)?st.x.map(p=>`<p>${md(p)}</p>`).join(""):(st.b?`<p>${md(st.b)}</p>`:"");
  const obsHtml=(()=>{if(!st.o)return"";const m=/^(no gráfico[^,]*),\s*/i.exec(st.o);const rot=m?"Observe "+m[1]:"Observe no mapa";const txt=m?st.o.slice(m[0].length):st.o;return `<div class="capobs"><b>${esc(rot)}:</b> ${md(txt)}</div>`;})();
- openSheet(`<div class="caphead"><button type="button" data-caplist="1">← Capítulos</button><span>${esc(T.t)} · passo ${i+1} de ${T.s.length}</span></div><h3>${esc(st.t)}</h3><div class="sub">Ano ${st.y}</div>${trFoto(T,st)}${i===0&&T.ideia?`<div class="capobs"><b>Ideia central:</b> ${md(T.ideia)}</div>`:""}${body}${obsHtml}<div class="capnav"><button type="button" data-step="${esc(T.id)}:${i-1}"${i<=0?" disabled":""}>‹ Anterior</button><button type="button" class="pri" data-step="${esc(T.id)}:${i+1}"${i>=T.s.length-1?" disabled":""}>Próximo ›</button></div>`);
+ openSheet(`<div class="caphead"><button type="button" data-caplist="1">← Capítulos</button><span>${esc(T.t)} · passo ${i+1} de ${T.s.length}</span>${copyLinkBtn(hash)}</div><h3>${esc(st.t)}</h3><div class="sub">Ano ${st.y}</div>${trFoto(T,st)}${i===0&&T.ideia?`<div class="capobs"><b>Ideia central:</b> ${md(T.ideia)}</div>`:""}${body}${obsHtml}<div class="capnav"><button type="button" data-step="${esc(T.id)}:${i-1}"${i<=0?" disabled":""}>‹ Anterior</button><button type="button" class="pri" data-step="${esc(T.id)}:${i+1}"${i>=T.s.length-1?" disabled":""}>Próximo ›</button></div>`);
  $("#sheet").classList.add("step");CURQ=st.q||null;frameQ(900);}
 function gotoHash(h){
  const m=/^#([\w-]+)-(\d+)$/.exec(h||"");
@@ -913,7 +907,8 @@ $("#prev").onclick=()=>{stop();const y=[...MARCOS].reverse().find(m=>m<YEAR);if(
 $("#next").onclick=()=>{stop();const y=MARCOS.find(m=>m>YEAR);if(y)setYear(y);};
 let PL=null;function stop(){if(PL){clearInterval(PL);PL=null;$("#play").textContent="▶";}}
 $("#play").onclick=()=>{if(PL)return stop();if(YEAR>=YMAX)setYear(1480);$("#play").textContent="❚❚";PL=setInterval(()=>{const step=YEAR<1700?10:YEAR<1900?5:1;if(YEAR>=YMAX)return stop();setYear(Math.min(YMAX,YEAR+step));},VIEW==="chart"?(CM==="f"?340:150):260);};
-$("#view").onclick=e=>{const b=e.target.closest("button");if(!b)return;VIEW=b.dataset.v;store.set("mView",VIEW);applyView();};
+$("#view").onclick=e=>{const b=e.target.closest("button");if(!b)return;VIEW=b.dataset.v;store.set("mView",VIEW);initLightbox();initCopyLink("/russia");
+applyView();};
 function applyView(){document.querySelectorAll("#view button").forEach(x=>x.classList.toggle("on",x.dataset.v===VIEW));$("#mapv").hidden=VIEW!=="map";$("#chartv").hidden=VIEW!=="chart";closeSheet();
  if(VIEW==="map"){if(skAnim){cancelAnimationFrame(skAnim);skAnim=0;}requestAnimationFrame(()=>{fit();});}else{buildChips();requestAnimationFrame(chart);}}
 $("#mapchips").onclick=e=>{if(e.target.closest("#capBtn")){showChapters();return;}const b=e.target.closest("button[data-k]");if(!b)return;const k=b.dataset.k;ON[k]=!ON[k];b.classList.toggle("on",ON[k]);layers();};
@@ -923,5 +918,6 @@ addEventListener("orientationchange",()=>setTimeout(()=>VIEW==="map"?fit():chart
 VIEW=store.get("mView")==="chart"?"chart":"map";
 $("#slider").value=Math.round(y2p(YEAR)*1000);$("#yr").textContent=YEAR;caption();
 initGeo().then(()=>{if(VIEW==="map")fit();if(location.hash)gotoHash(location.hash);}).catch(e=>{$("#mapnote").textContent="Não foi possível carregar o mapa.";console.error(e);});
+initLightbox();initCopyLink("/russia");
 applyView();
 })();

@@ -9,6 +9,8 @@ body.mh .mapbox{border:0;border-radius:0}
 body.mh .mhdr{padding:5px 14px;background:var(--surf);border-bottom:1px solid var(--bdr);box-shadow:0 1px 0 var(--bdr);flex-wrap:nowrap}
 body.mh .mhdr .mhdr-home{display:inline-flex;align-items:center;gap:4px;height:calc(28px*var(--fz));padding:0 9px;border-radius:8px;border:1px solid var(--bdr);background:var(--bg);color:var(--ink);text-decoration:none;font-size:calc(12.5px*var(--fz));font-weight:700;flex:none;white-space:nowrap;transition:background .14s ease,border-color .14s ease,color .14s ease}
 body.mh .mhdr .mhdr-home:hover{background:var(--surf2);border-color:var(--verde);color:var(--verde)}
+body.mh .mhdr .mhdr-sw{height:calc(28px*var(--fz));padding:0 8px;border-radius:8px;border:1px solid var(--bdr);background:var(--bg);color:var(--ink);font:inherit;font-size:calc(12.5px*var(--fz));font-weight:600;flex:none;cursor:pointer;transition:background .14s ease,border-color .14s ease,color .14s ease}
+body.mh .mhdr .mhdr-sw:hover,body.mh .mhdr .mhdr-sw:focus-visible{background:var(--surf2);border-color:var(--verde);color:var(--verde)}
 body.mh .mhdr h1{padding-left:10px;border-left:3px solid var(--verde);letter-spacing:-.01em}
 body.mh .mhdr .mseg{border:1px solid var(--bdr);background:var(--surf2);padding:2px;border-radius:9px;gap:2px}
 body.mh .mhdr .mseg button{border:0;border-radius:7px;background:transparent;color:var(--mute);padding:0 12px;min-height:calc(26px*var(--fz));height:calc(26px*var(--fz));transition:background .14s ease,color .14s ease}
@@ -127,6 +129,10 @@ body.ws3 #wsLeft #rcol #cpanel{border:1px solid var(--bdr);border-top:3px solid 
 body.ws3 #wsLeft #mcap,body.ws3 #wsLeft #trail{border-top:3px solid var(--verde)}
 body.ws3 #wsLeft #era{border-top:3px solid var(--verde);overflow:visible}
 body.ws3 #wsLeft #trail .tro{display:block!important;background:color-mix(in srgb,var(--amarelo) 16%,transparent);border-radius:7px}
+body.mh #trail h3:has(>.tr-copy){display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+body.mh #trail .tr-copy{flex:none;min-height:0;padding:2px 7px;margin-top:1px;border-radius:6px;border:1px solid var(--bdr);background:var(--surf,var(--bg));color:var(--mute);font-size:calc(11.5px*var(--fz));font-weight:600;line-height:1.25;cursor:pointer;opacity:.78;transition:opacity .14s ease,border-color .14s ease,color .14s ease,background .14s ease}
+body.mh #trail .tr-copy:hover,body.mh #trail .tr-copy:focus-visible{opacity:1;border-color:var(--verde);color:var(--verde);background:var(--bg)}
+body.mh #trail .tr-copy.copied{opacity:1;border-color:var(--verde);color:var(--verde);background:color-mix(in srgb,var(--verde) 12%,var(--bg))}
 body.ws3.estudar #wsLeft #era,body.ws3.estudar #wsLeft #rcol{display:none!important}
 body.ws3.explorar #wsLeft #mcap,body.ws3.explorar #wsLeft #trail{display:none!important}
 

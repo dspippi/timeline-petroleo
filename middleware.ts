@@ -19,6 +19,20 @@ async function computeToken(secret: string, password: string): Promise<string> {
     .join("");
 }
 
+/** Constant-time equality check over UTF-8 bytes (Edge-compatible) */
+function constantTimeEqual(a: string | undefined, b: string): boolean {
+  if (typeof a !== "string") return false;
+  const enc = new TextEncoder();
+  const bufA = enc.encode(a);
+  const bufB = enc.encode(b);
+  const len = Math.max(bufA.length, bufB.length);
+  let diff = bufA.length ^ bufB.length;
+  for (let i = 0; i < len; i++) {
+    diff |= (bufA[i] ?? 0) ^ (bufB[i] ?? 0);
+  }
+  return diff === 0;
+}
+
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
@@ -38,12 +52,19 @@ export async function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  const secret = process.env.ADMIN_SECRET ?? "dev-secret";
-  const password = process.env.ADMIN_PASSWORD ?? "admin";
+  const secret = process.env.ADMIN_SECRET;
+  const password = process.env.ADMIN_PASSWORD;
+  if (!secret || !password) {
+    if (pathname.startsWith("/api/")) {
+      return NextResponse.json({ error: "Admin misconfigured" }, { status: 503 });
+    }
+    return new NextResponse("Service Unavailable", { status: 503 });
+  }
+
   const expected = await computeToken(secret, password);
 
   const token = request.cookies.get("admin_token")?.value;
-  if (token !== expected) {
+  if (!constantTimeEqual(token, expected)) {
     if (pathname.startsWith("/api/")) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }

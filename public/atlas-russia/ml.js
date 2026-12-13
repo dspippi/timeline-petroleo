@@ -26,6 +26,9 @@ const BORDERS={
 };
 const PERSIST_UI=false;
 let sov=false,fxPrev=null,fxY=null,fxItems=[],fxRaf=0,drawSet=new Set(),drawT=null,PDl=[],pulseRaf=0,RELG=null,relLoad=false,baseMode="flat",relAmt=0.4,map=null,busy=false,wtopo=null,CL=null,curY=null,reqY=null,mode="now",HD={},HD_IN={},hovN="",hovRaf=0,STY=[],pickL=[];
+const srcSig=new Map();
+let scrubbing=false,lastV=[],lastPp=[],lastS=[],lastPulse=false;
+let pulseFlags={trp:false,fld:false,lng:false,hub:false,exp:false,pipe:false,sea:false,bas:false,boom:false};
 const fetchJson=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+" HTTP "+r.status);return r.json();});
 
 /* ---------- cores: resolve as variáveis do tema (inclusive light-dark) ---------- */
@@ -147,6 +150,23 @@ function mkLabs(P,dh,y){const R=P.base?(C.LR[P.base]||{}):{},out=[];
     if((P.base==="1920"||P.base==="1930")&&d[0]==="Manchúria"){off=false;t=y>=1932?"Manchukuo (Japão)":"Manchúria";}
     if(!off)out.push(feat({type:"Point",coordinates:d[1]},{n:d[0],t,s:d[2]||1}));});
   return out;}
+function setSrc(name,feats,sig){
+  const s=feats.length?sig:"EMPTY";
+  if(srcSig.get(name)===s)return;
+  srcSig.set(name,s);
+  const src=map.getSource(name);
+  if(src)src.setData(feats.length?fc(feats):EMPTY);
+}
+function setSrcFC(name,data,sig){
+  const s=data.features.length?sig:"EMPTY";
+  if(srcSig.get(name)===s)return;
+  srcSig.set(name,s);
+  const src=map.getSource(name);
+  if(src)src.setData(data.features.length?data:EMPTY);
+}
+const trpSig=a=>a.map(f=>{const c=f.geometry.coordinates,p=f.properties;return p.k+","+p.t+","+c[0].toFixed(4)+","+c[1].toFixed(4)+","+(p.anc||"")+","+(p.off||"");}).join(";");
+const ptlSig=a=>a.map(f=>{const c=f.geometry.coordinates,p=f.properties;return p.nm+","+c[0].toFixed(4)+","+c[1].toFixed(4)+","+p.anc+","+p.off;}).join(";");
+const labSig=(dec,extra)=>extra+"|"+dec.features.map(f=>{const p=f.properties;return (p.t||p.n)+","+(p.tc||0)+","+(p.tz||1)+","+(p.to??1)+","+(p.tr||0)+","+(p.rl||0)+","+(p.emp||0)+","+(p.rt||"");}).join(";");
 
 // as fontes locais (ml_fonts.js) só têm os glifos 0–255: travessão, seta e ≈ somem dos rótulos do mapa
 const glyph=t=>String(t).replace(/[\u2013\u2014]/g,"-").replace(/\u2192/g,">").replace(/\u2248\s?/g,"~");
@@ -250,7 +270,7 @@ function A(spec,dyn,before){
   map.addLayer(spec,before);
 }
 function restyle(){
-  if(!map)return;cc.clear();icons();
+  if(!map)return;cc.clear();srcSig.clear();icons();
   STY.forEach(([id,dyn])=>{if(!map.getLayer(id))return;for(const k in dyn)map.setPaintProperty(id,k,dyn[k]());});
 }
 const SZ=()=>13.2*Math.sqrt(C.FZ());
@@ -479,9 +499,11 @@ function decor(src,LC){
 }
 function relPolys(Y,Yp){
   if(!g("lRel",true))return[];
+  const act=(C.REL||[]).filter(r=>Yp>=r[2]&&Yp<=r[3]);
+  if(!act.length)return[];
   if(!RELG&&!relLoad){relLoad=true;fetchJson("rel.json").then(j=>{RELG=j;if(E.on)refresh();}).catch(()=>{relLoad=false;});}
-  const k=curP&&curP.base||"",G=RELG&&RELG[k]||{},seen=new Set(),o=[];
-  C.REL.forEach(r=>{if(Yp>=r[2]&&Yp<=r[3])r[0].forEach(n=>{if(G[n]&&!seen.has(n)){seen.add(n);o.push(feat(G[n],{tp:r[1],n}));}});});return o;
+  const k=curP&&curP.base||"",G=RELG&&(RELG[k]||RELG[""])||{},seen=new Set(),o=[];
+  act.forEach(r=>{r[0].forEach(n=>{if(G[n]&&!seen.has(n)){seen.add(n);o.push(feat(G[n],{tp:r[1],n}));}});});return o;
 }
 // entrada de campos, dutos e bacias novos no ano
 function fxStart(neu){const t0=performance.now();fxItems=neu.slice(0,30).map((it,i)=>({...it,dl:Math.min(i,12)*60,t0}));if(!fxRaf)fxRaf=requestAnimationFrame(fxFrame);}
@@ -505,43 +527,67 @@ function cut(co,f){const len=a=>{let s=0;for(let i=1;i<a.length;i++)s+=Math.hypo
     if(r.length>1)out.push(r);break;}return out;}
 function drawFrame(){
   const src=map&&map.getSource("pdr");if(!src)return;
-  if(!PDl.length||drawT==null){src.setData(EMPTY);return;}
+  if(scrubbing)return;
+  if(!PDl.length||drawT==null){if(srcSig.get("pdr")!=="EMPTY"){srcSig.set("pdr","EMPTY");src.setData(EMPTY);}return;}
   const t=performance.now()-drawT-900,f=t<0?0:ease(cl01(t/1800));
+  srcSig.delete("pdr");
   src.setData(fc(PDl.map(ft=>({type:"Feature",geometry:{type:"MultiLineString",coordinates:cut(ft.geometry.coordinates,f)},properties:ft.properties}))));
-  if(t>=1800){drawSet.clear();drawT=null;PDl=[];src.setData(EMPTY);refresh();return;}
+  if(t>=1800){drawSet.clear();drawT=null;PDl=[];srcSig.set("pdr","EMPTY");src.setData(EMPTY);refresh();return;}
   requestAnimationFrame(drawFrame);
 }
 E.draw=function(P,prevY){
-  if(!map||!E.on||C.FXRM)return;
+  if(!map||!E.on||C.FXRM||scrubbing)return;
   const L=C.PIPES.filter(d=>d.L&&P.has(d.n)&&(prevY==null||!(d.y<=prevY)));if(!L.length)return;
   drawSet=new Set(L);drawT=performance.now();refresh();
 };
 // pulso e anel radar dos itens destacados (Estudar, ficha selecionada e paradas do Explorar)
 function pulse(active){
   if(pulseRaf){cancelAnimationFrame(pulseRaf);pulseRaf=0;}
-  if(!active||C.FXRM||!map)return;
+  const pf0=pulseFlags,anyFlag=pf0.trp||pf0.fld||pf0.lng||pf0.hub||pf0.exp||pf0.pipe||pf0.sea||pf0.bas||pf0.boom;
+  if(!active||!anyFlag||scrubbing||C.FXRM||!map)return;
   let last=0;const step=now=>{const onPin=C.getPin&&C.getPin();
-    if(!E.on||(!C.TRL&&!C.getSel()&&!onPin)){pulseRaf=0;return;}
+    if(scrubbing||!E.on||(!C.TRL&&!C.getSel()&&!onPin&&!pulseFlags.boom)){pulseRaf=0;return;}
     if(now-last>33){last=now;const u=(now%1800)/1800,eu=ease(u),ro=.9*(1-u),s=(1-Math.cos(2*Math.PI*u))/2;
       const sp=(id,prop,val)=>map.getLayer(id)&&map.setPaintProperty(id,prop,val);
-      sp("trp-ring","circle-radius",9+eu*22);sp("trp-ring","circle-stroke-opacity",ro);
-      sp("trp-glow","circle-radius",16+s*7);sp("trp-glow","circle-opacity",.2+.2*s);
-      sp("fld-ring","circle-radius",["+",["get","r"],3+eu*19]);sp("fld-ring","circle-stroke-opacity",ro);
-      sp("fld-pu","circle-radius",["+",["get","r"],6+s*6]);sp("fld-pu","circle-opacity",.22+.22*s);
-      sp("lng-ring","circle-radius",10+eu*18);sp("lng-ring","circle-stroke-opacity",ro);
-      sp("lng-pu","circle-radius",13+s*6);sp("lng-pu","circle-opacity",.22+.22*s);
-      sp("hub-ring","circle-radius",9+eu*18);sp("hub-ring","circle-stroke-opacity",ro);
-      sp("hub-pu","circle-radius",12+s*6);sp("hub-pu","circle-opacity",.22+.22*s);
-      sp("exp-ring","circle-radius",9+eu*18);sp("exp-ring","circle-stroke-opacity",ro);
-      ["pipe-tg3","pipe-g3","sea-tg3","sea-g3"].forEach(id=>sp(id,"line-opacity",.4+.25*s));
-      sp("bas-hi-glow","line-opacity",.3+.25*s);
-      // animação da explosão (duas ondas de choque defasadas + clarão pulsante)
-      const bu1=(now%1350)/1350,bu2=((now+675)%1350)/1350,be1=ease(bu1),be2=ease(bu2),fl=.55+.45*Math.abs(Math.sin(now*.013));
-      sp("boom-wave1","circle-radius",6+be1*34);sp("boom-wave1","circle-stroke-opacity",.95*(1-bu1));sp("boom-wave1","circle-stroke-width",3.4*(1-bu1*.55));
-      sp("boom-wave2","circle-radius",6+be2*44);sp("boom-wave2","circle-stroke-opacity",.82*(1-bu2));sp("boom-wave2","circle-stroke-width",3.0*(1-bu2*.6));
-      sp("boom-glow","circle-radius",14+fl*14);sp("boom-glow","circle-opacity",.36+.34*fl);
-      sp("boom-core","circle-radius",5+fl*4.5);sp("boom-core","circle-opacity",.78+.22*fl);
-      if(map.getLayer("boom-ic"))map.setLayoutProperty("boom-ic","icon-size",.78+.34*fl);}
+      const pf=pulseFlags;
+      if(pf.trp){
+        sp("trp-ring","circle-radius",9+eu*22);sp("trp-ring","circle-stroke-opacity",ro);
+        sp("trp-glow","circle-radius",16+s*7);sp("trp-glow","circle-opacity",.2+.2*s);
+      }
+      if(pf.fld){
+        sp("fld-ring","circle-radius",["+",["get","r"],3+eu*19]);sp("fld-ring","circle-stroke-opacity",ro);
+        sp("fld-pu","circle-radius",["+",["get","r"],6+s*6]);sp("fld-pu","circle-opacity",.22+.22*s);
+      }
+      if(pf.lng){
+        sp("lng-ring","circle-radius",10+eu*18);sp("lng-ring","circle-stroke-opacity",ro);
+        sp("lng-pu","circle-radius",13+s*6);sp("lng-pu","circle-opacity",.22+.22*s);
+      }
+      if(pf.hub){
+        sp("hub-ring","circle-radius",9+eu*18);sp("hub-ring","circle-stroke-opacity",ro);
+        sp("hub-pu","circle-radius",12+s*6);sp("hub-pu","circle-opacity",.22+.22*s);
+      }
+      if(pf.exp){
+        sp("exp-ring","circle-radius",9+eu*18);sp("exp-ring","circle-stroke-opacity",ro);
+      }
+      if(pf.pipe){
+        sp("pipe-tg3","line-opacity",.4+.25*s);sp("pipe-g3","line-opacity",.4+.25*s);
+      }
+      if(pf.sea){
+        sp("sea-tg3","line-opacity",.4+.25*s);sp("sea-g3","line-opacity",.4+.25*s);
+      }
+      if(pf.bas){
+        sp("bas-hi-glow","line-opacity",.3+.25*s);
+      }
+      if(pf.boom){
+        // animação da explosão (duas ondas de choque defasadas + clarão pulsante)
+        const bu1=(now%1350)/1350,bu2=((now+675)%1350)/1350,be1=ease(bu1),be2=ease(bu2),fl=.55+.45*Math.abs(Math.sin(now*.013));
+        sp("boom-wave1","circle-radius",6+be1*34);sp("boom-wave1","circle-stroke-opacity",.95*(1-bu1));sp("boom-wave1","circle-stroke-width",3.4*(1-bu1*.55));
+        sp("boom-wave2","circle-radius",6+be2*44);sp("boom-wave2","circle-stroke-opacity",.82*(1-bu2));sp("boom-wave2","circle-stroke-width",3.0*(1-bu2*.6));
+        sp("boom-glow","circle-radius",14+fl*14);sp("boom-glow","circle-opacity",.36+.34*fl);
+        sp("boom-core","circle-radius",5+fl*4.5);sp("boom-core","circle-opacity",.78+.22*fl);
+        if(map.getLayer("boom-ic"))map.setLayoutProperty("boom-ic","icon-size",.78+.34*fl);
+      }
+    }
     pulseRaf=requestAnimationFrame(step);};
   pulseRaf=requestAnimationFrame(step);
 }
@@ -624,7 +670,8 @@ function at(P,d){const c=P.cum;let lo=0,hi=c.length-1;while(hi-lo>1){const m=(lo
   const a=P.co[lo],b=P.co[hi],u=(d-c[lo])/((c[hi]-c[lo])||1),la=(a[1]+b[1])/2*Math.PI/180;
   return [a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,Math.atan2((b[0]-a[0])*Math.cos(la),b[1]-a[1])*180/Math.PI];}
 function flowFrame(now){
-  flowRaf=0;if(!E.on||!FL.length||!flowOn()){const sr=map&&map.getSource("flow");if(sr)sr.setData(EMPTY);return;}
+  flowRaf=0;if(scrubbing)return;
+  if(!E.on||!FL.length||!flowOn()){const sr=map&&map.getSource("flow");if(sr)sr.setData(EMPTY);return;}
   flowRaf=requestAnimationFrame(flowFrame);
   if(document.hidden||now-flowLast<45)return;flowLast=now;
   const z=map.getZoom(),dpp=360/(512*Math.pow(2,z)),shipSz=Math.min(0.92,Math.max(0.42,0.42+(z-1.5)*0.11)),b=map.getBounds(),w=b.getWest(),e=b.getEast(),so=b.getSouth(),no=b.getNorth(),t=now/1000,out=[],mg=3;
@@ -737,8 +784,9 @@ function layoutStudyLabels(pinFeats,rivList,brList,basLabs){
 function relayoutStudy(){
   if(!map||!E.on||!lastStudy||!map.getSource("trp"))return;
   const lay=layoutStudyLabels(lastStudy.pins,lastStudy.rivs,lastStudy.brs,lastStudy.bl);
-  map.getSource("trp").setData(fc(lay.feats));
-  if(map.getSource("ptl"))map.getSource("ptl").setData(fc(placePipeLabels(lastStudy.pt||[],lay.placed)));
+  setSrc("trp",lay.feats,trpSig(lay.feats));
+  const ptlFeats=placePipeLabels(lastStudy.pt||[],lay.placed);
+  setSrc("ptl",ptlFeats,ptlSig(ptlFeats));
 }
 /* ---------- dados do ano: usa as mesmas regras do modo Atual ---------- */
 function refresh(){
@@ -786,29 +834,77 @@ function refresh(){
   const cm=($("#lCity")||{}).value||"off";
   if(cm!=="off")C.CITIES.forEach(d=>{if(!(d.f<=Y&&(cm==="all"||d.t===1)))return;let n=d.n;for(const [y,nm] of d.h)if(y<=Y)n=nm;else break;if(d.h.length&&Y<d.h[0][0])n=d.h[0][0]===d.f?d.h[0][1]:n;
     CT.push(feat({type:"Point",coordinates:d.c},{n,t:d.t}));});
-  const set=(n,d)=>map.getSource(n).setData(d);
   const em=($("#lExp")||{}).value||"imp";
   if(em!=="off")C.EXP.forEach((d,i)=>{if(!d.c||!C.expVisible(d))return;V.push({d,k:"pt",c:d.c,col:col("--verde")});EX.push(feat({type:"Point",coordinates:d.c},{i,n:d.n,t:names?d.n+" · "+d.y:"",op:TR?.1:1,sel:sD===d?1:0,tp:d.n+" · "+d.y}));});
   const LC=labCtx(Yp,TR);
-  if(mode==="h"){const dh=curP&&HD[curP.key];if(dh){LABS=mkLabs(curP,dh,Yp);const bn=bigName(curP);map.getSource("h-lab").setData(decor(fc(LABS.concat([feat({type:"Point",coordinates:dh.bc},{n:bn,t:bn,s:3000,emp:1})])),LC));}}
-  else{LABS=CL.features;map.getSource("clab").setData(decor(CL,LC));}
+  if(mode==="h"){const dh=curP&&HD[curP.key];if(dh){LABS=mkLabs(curP,dh,Yp);const bn=bigName(curP);const dec=decor(fc(LABS.concat([feat({type:"Point",coordinates:dh.bc},{n:bn,t:bn,s:3000,emp:1})])),LC);setSrcFC("h-lab",dec,labSig(dec,curP.key));}}
+  else{LABS=CL.features;const dec=decor(CL,LC);setSrcFC("clab",dec,labSig(dec,"now"));}
   const rivList=((TR&&TR.h&&TR.h.r)||[]).map(k=>RIVERS[k]).filter(Boolean);
   const brList=((TR&&TR.h&&TR.h.br)||[]).map(k=>BORDERS[k]).filter(Boolean);
   const pinFeats=pins(TR,sel,pin,Y);
   lastStudy=(TR||pinFeats.length||rivList.length||brList.length||PT.length)?{pins:pinFeats,rivs:rivList,brs:brList,pt:PT,bl:BL}:null;
   const lay=layoutStudyLabels(pinFeats,rivList,brList,BL);
-  set("tv",fc(LC.tv));set("rel",fc(relPolys(Y,Yp)));set("exp",fc(EX));set("trp",fc(lay.feats));
+  const relFeats=relPolys(Y,Yp);
+  setSrc("tv",LC.tv,LC.tv.map(f=>f.geometry.coordinates[0]+","+f.geometry.coordinates[1]+","+f.properties.txt+","+f.properties.tz).join(";"));
+  setSrc("rel",relFeats,(curP&&curP.base||"")+"|"+relFeats.map(f=>f.properties.tp+":"+f.properties.n).join(";"));
+  setSrc("exp",EX,EX.map(f=>{const p=f.properties;return p.i+","+p.t+","+p.op+","+p.sel;}).join(";"));
+  setSrc("trp",lay.feats,trpSig(lay.feats));
   PDl=PD;drawFrame();
   const BM=((TR&&TR.h&&TR.h.boom)||[]).map(z=>feat(pt([z[0],z[1]]),{t:glyph(z[2]||"")}));
   const RV=rivList.map(rv=>feat({type:"LineString",coordinates:rv.c},{n:glyph(rv.n)}));
   const BR=brList.map(br=>feat({type:"LineString",coordinates:br.c},{n:glyph(br.n)}));
-  set("fields",fc(F));set("pipes",fc(Pp));set("ptl",fc(placePipeLabels(PT,lay.placed)));set("sea",fc(S));set("lng",fc(L));set("hubs",fc(H));set("bas",fc(B));set("basl",fc(BL));set("rivers",fc(RV));set("trb",fc(BR));set("cities",fc(CT));set("boom",fc(BM));
-  mkFlow(Pp,S,TR);
+  const ptlFeats=placePipeLabels(PT,lay.placed);
+  setSrc("fields",F,F.map(f=>{const p=f.properties;return p.i+","+p.r.toFixed(2)+","+p.fill+","+p.stk+","+p.op+","+p.to+","+p.tg+","+p.sel+","+p.fo+","+p.hl+","+p.z+","+p.n2+","+p.ops+","+p.tp;}).join(";"));
+  setSrc("pipes",Pp,Pp.map(f=>{const p=f.properties;return p.i+","+p.s+","+p.w+","+p.c+","+p.op+","+p.sel+","+p.hl+","+p.tg+","+p.nm+","+p.tp;}).join(";"));
+  setSrc("ptl",ptlFeats,ptlSig(ptlFeats));
+  setSrc("sea",S,S.map(f=>{const p=f.properties;return p.i+","+p.w+","+p.op+","+p.tg+","+p.c+","+p.sel;}).join(";"));
+  setSrc("lng",L,L.map(f=>{const p=f.properties;return p.i+","+p.pl+","+p.op+","+p.tg+","+p.sel+","+p.nm;}).join(";"));
+  setSrc("hubs",H,H.map(f=>{const p=f.properties;return p.i+","+p.rf+","+p.op+","+p.tg+","+p.sel+","+p.k+","+p.nm;}).join(";"));
+  setSrc("bas",B,B.map(f=>{const p=f.properties;return p.i+","+p.col+","+p.op+","+p.lw+","+p.tg+","+p.sel;}).join(";"));
+  setSrc("basl",BL,BL.map(f=>f.properties.n+","+f.properties.col).join(";"));
+  setSrc("rivers",RV,RV.map(f=>f.properties.n).join(";"));
+  setSrc("trb",BR,BR.map(f=>f.properties.n).join(";"));
+  setSrc("cities",CT,CT.map(f=>f.properties.n+","+f.properties.t).join(";"));
+  setSrc("boom",BM,BM.map(f=>f.geometry.coordinates[0]+","+f.geometry.coordinates[1]+","+f.properties.t).join(";"));
+  pulseFlags={
+    trp:lay.feats.some(f=>f.properties.k==="m"||f.properties.k==="pin"),
+    fld:F.some(f=>f.properties.tg===1||f.properties.sel===1),
+    lng:L.some(f=>f.properties.tg===1||f.properties.sel===1),
+    hub:H.some(f=>f.properties.tg===1||f.properties.sel===1),
+    exp:EX.some(f=>f.properties.sel===1),
+    pipe:Pp.some(f=>(f.properties.tg===1&&f.properties.s==="on")||f.properties.sel===1),
+    sea:S.some(f=>f.properties.tg===1||f.properties.sel===1),
+    bas:B.some(f=>f.properties.tg===1||f.properties.sel===1),
+    boom:BM.length>0
+  };
+  lastV=V;lastPp=Pp;lastS=S;lastPulse=!!(TR||sD||pin||BM.length);
   E.apply();
+  if(scrubbing){
+    if(flowRaf){cancelAnimationFrame(flowRaf);flowRaf=0;}
+    if(pulseRaf){cancelAnimationFrame(pulseRaf);pulseRaf=0;}
+    return;
+  }
+  mkFlow(Pp,S,TR);
   if(fxPrev&&fxY!=null&&fxY!==Y&&!C.FXRM){const neu=V.filter(x=>!fxPrev.has(x.d));if(neu.length)fxStart(neu);}
   fxPrev=new Set(V.map(x=>x.d));fxY=Y;
-  pulse(!!(TR||sD||pin||BM.length));
+  pulse(lastPulse);
 }
+E.setScrubbing=function(on){
+  const next=!!on;
+  if(next===scrubbing)return;
+  scrubbing=next;
+  if(scrubbing){
+    if(flowRaf){cancelAnimationFrame(flowRaf);flowRaf=0;}
+    if(pulseRaf){cancelAnimationFrame(pulseRaf);pulseRaf=0;}
+    return;
+  }
+  if(map&&E.on&&curY!=null){
+    if(fxPrev&&fxY!=null&&fxY!==curY&&!C.FXRM){const neu=lastV.filter(x=>!fxPrev.has(x.d));if(neu.length)fxStart(neu);}
+    fxPrev=new Set(lastV.map(x=>x.d));fxY=curY;
+    mkFlow(lastPp,lastS,trSets());
+    pulse(lastPulse);
+  }
+};
 /* ---------- base do mapa: plano | relevo | noturno ---------- */
 const store={get:k=>{try{return localStorage.getItem(k);}catch(_){return null;}},set:(k,v)=>{try{localStorage.setItem(k,v);}catch(_){}}};
 let maskDone=false,prevThemeBeforeNight=null,inBase=false;
@@ -947,9 +1043,9 @@ E.start=async function(){
 }
         new MutationObserver(()=>{if(E.on&&!inBase){cc.clear();restyle();refresh();applyBase();}}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme","class"]});
         matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(E.on){cc.clear();restyle();refresh();applyBase();}});
-      }catch(initErr){try{m.remove();}catch(_){}map=window.__mlMap=null;STY=[];throw initErr;}
+      }catch(initErr){try{m.remove();}catch(_){}map=window.__mlMap=null;STY=[];srcSig.clear();throw initErr;}
     }
-    E.on=true;curY=null;reqY=null;curP=null;mode="now";ui(true);map.resize();cc.clear();restyle();E.year(C.getYear());applyBase();
+    E.on=true;curY=null;reqY=null;curP=null;mode="now";srcSig.clear();ui(true);map.resize();cc.clear();restyle();E.year(C.getYear());applyBase();
   }catch(err){console.error(err);E.on=false;$("#mlmap")&&($("#mlmap").hidden=true);ui(false);
     const p=document.createElement("div");p.id="mlErr";p.className="panel";p.style.cssText="left:50%;top:50%;transform:translate(-50%,-50%);max-width:420px;z-index:10";
     p.innerHTML='<b>Mapa interativo indisponível</b><p style="margin:6px 0 0">Não foi possível iniciar o MapLibre (este navegador ou ambiente está sem suporte a WebGL).</p>';

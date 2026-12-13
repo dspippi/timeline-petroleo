@@ -20,6 +20,39 @@ const nextConfig = {
     // — they are only accessible in server-side code (API routes, middleware).
     NEXT_PUBLIC_EIA_API_KEY: process.env.NEXT_PUBLIC_EIA_API_KEY ?? "",
   },
+  async headers() {
+    // Next.js applies matching header rules in order (later rules override earlier ones),
+    // so the general /atlas-shared/:path* rule comes before the immutable subpaths.
+    return [
+      {
+        source: "/atlas-shared/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=86400, stale-while-revalidate=604800",
+          },
+        ],
+      },
+      {
+        source: "/atlas-shared/vendor/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
+        source: "/atlas-shared/flags/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+    ];
+  },
 };
 
 export default nextConfig;

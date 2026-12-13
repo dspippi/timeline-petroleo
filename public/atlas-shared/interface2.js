@@ -20,8 +20,8 @@
  dock.appendChild(yw);
  var trk=$(".yrtrack");if(trk)dock.appendChild(trk);
  stage.parentNode.insertBefore(dock,stage.nextSibling);
- var CFG=window.ATLAS_I2_CFG||{};var PFX=CFG.prefix||(/atlas-brasil/.test(location.pathname)?"atlasBr":"atlas");var PAL_D=Object.assign({"pré-cnp":"#3f4236","cnp":"#4b4330","monopólio":"#214434","abertura":"#253c52","pré-sal":"#4c4226","moscóvia":"#46403a","império":"#4b4330","urss":"#4f3135","rússia":"#2c3e55"},CFG.palD||{}),CIC_D=["#3a3f4b","#3b4a44","#4a3b4a","#3a4552","#4b4636"];
- var PAL_L=Object.assign({"pré-cnp":"#e7e7d8","cnp":"#efe5c8","monopólio":"#d5ebe0","abertura":"#d6e4f2","pré-sal":"#f5ecc8","moscóvia":"#e6dfd7","império":"#efe5c8","urss":"#f0d6d8","rússia":"#d5e2f2"},CFG.palL||{}),CIC_L=["#e1e5ec","#dbe8e2","#e8dfeb","#dbe5f0","#ebe6d6"];
+ var CFG=window.ATLAS_I2_CFG||{};var PFX=CFG.prefix||(/atlas-brasil/.test(location.pathname)?"atlasBr":"atlas");var PAL_D=Object.assign({"pré-cnp":"#3f4236","cnp":"#4b4330","monopólio":"#214434","abertura":"#253c52","pré-sal":"#4c4226","moscóvia":"#46403a","império":"#4b4330","urss":"#4f3135","rússia":"#2c3e55","impérios":"#444427","sykes–picot":"#423150","concessões":"#253c52","choques":"#4e3922","guerras e opep+":"#214434"},CFG.palD||{}),CIC_D=["#3a3f4b","#3b4a44","#4a3b4a","#3a4552","#4b4636"];
+ var PAL_L=Object.assign({"pré-cnp":"#e7e7d8","cnp":"#efe5c8","monopólio":"#d5ebe0","abertura":"#d6e4f2","pré-sal":"#f5ecc8","moscóvia":"#e6dfd7","império":"#efe5c8","urss":"#f0d6d8","rússia":"#d5e2f2","impérios":"#ececd0","sykes–picot":"#e9dff2","concessões":"#d6e6f2","choques":"#f5e4cd","guerras e opep+":"#d5ebe0"},CFG.palL||{}),CIC_L=["#e1e5ec","#dbe8e2","#e8dfeb","#dbe5f0","#ebe6d6"];
  var band=$("#eraband");
  function eras(){
   if(!band)return;var n=0;
@@ -345,7 +345,7 @@
   }).observe(info,{childList:true,attributes:true,attributeFilter:["hidden"]});
  }
 
- // botão para voltar à página inicial da aplicação (oculto apenas quando ?embed=1, pois o frame pai já exibe a barra)
+ // botão para voltar à página inicial da aplicação e seletor rápido (ocultos apenas quando ?embed=1, pois o frame pai já exibe a barra)
  (function(){
   if(new URLSearchParams(location.search).get("embed")==="1")return;
   var hdr=$(".mhdr");if(!hdr||hdr.querySelector(".mhdr-home"))return;
@@ -354,7 +354,76 @@
   a.setAttribute("aria-label","Voltar à página inicial");
   a.title="Voltar à página inicial da aplicação";
   a.textContent="← Portal";
-  hdr.insertBefore(a,hdr.firstChild);
+  var cur=/atlas-brasil/.test(location.pathname)?"/brasil":(/atlas-russia/.test(location.pathname)?"/russia":(/atlas-oriente-medio/.test(location.pathname)?"/oriente-medio":""));
+  var sel=document.createElement("select");
+  sel.className="mhdr-sw";
+  sel.setAttribute("aria-label","Trocar de atlas");
+  sel.title="Trocar de atlas";
+  [["/brasil","Brasil"],["/russia","Rússia"],["/oriente-medio","Oriente Médio"],["/timeline","Linha do Tempo"]].forEach(function(it){
+   var o=document.createElement("option");o.value=it[0];o.textContent=it[1];
+   if(it[0]===cur)o.selected=true;
+   sel.appendChild(o);
+  });
+  sel.addEventListener("change",function(){if(this.value&&this.value!==cur)window.top.location.href=this.value;});
+  var first=hdr.firstChild;
+  hdr.insertBefore(a,first);
+  hdr.insertBefore(sel,first);
+ })();
+
+ // botão "Copiar link desta parada" (🔗) junto ao título no painel #trail
+ (function(){
+  if(!trail)return;
+  var portalPath=/atlas-brasil/.test(location.pathname)?"/brasil":(/atlas-russia/.test(location.pathname)?"/russia":(/atlas-oriente-medio/.test(location.pathname)?"/oriente-medio":""));
+  if(!portalPath)return;
+  function stopHash(){
+   if(/^#[\w-]+-\d+$/.test(location.hash))return location.hash;
+   var m=/^([\w-]+):(\d+)$/.exec(trail.dataset.stepKey||"");
+   if(m)return "#"+m[1]+"-"+(+m[2]+1);
+   var t=window.__mlCtx&&window.__mlCtx.TRL;
+   if(t&&t.T&&t.i>=0)return "#"+t.T.id+"-"+(t.i+1);
+   return "";
+  }
+  function fallbackCopy(txt){
+   var ta=document.createElement("textarea");ta.value=txt;ta.setAttribute("readonly","");
+   ta.style.cssText="position:fixed;left:-9999px;top:-9999px;opacity:0";
+   document.body.appendChild(ta);ta.select();
+   try{document.execCommand("copy");}catch(e){}
+   ta.remove();
+  }
+  function copyText(txt,cb){
+   if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(cb,function(){fallbackCopy(txt);cb();});
+   }else{fallbackCopy(txt);cb();}
+  }
+  var copyTm=0;
+  function syncCopy(){
+   var h3=trail.querySelector("h3");if(!h3)return;
+   var hash=stopHash();
+   var ex=h3.querySelector(".tr-copy");
+   if(!hash){if(ex)ex.remove();return;}
+   if(ex){ex.dataset.hash=hash;return;}
+   var btn=document.createElement("button");
+   btn.type="button";btn.className="tr-copy";
+   btn.title="Copiar link direto desta parada";
+   btn.setAttribute("aria-label","Copiar link direto desta parada");
+   btn.textContent="🔗";
+   btn.dataset.hash=hash;
+   btn.addEventListener("click",function(ev){
+    ev.stopPropagation();
+    var h=btn.dataset.hash||stopHash();if(!h)return;
+    var url=location.origin+portalPath+h;
+    copyText(url,function(){
+     clearTimeout(copyTm);
+     btn.textContent="✓ Copiado";btn.classList.add("copied");
+     copyTm=setTimeout(function(){btn.textContent="🔗";btn.classList.remove("copied");},1800);
+    });
+   });
+   h3.appendChild(btn);
+  }
+  syncCopy();
+  new MutationObserver(syncCopy).observe(trail,{childList:true});
+  document.addEventListener("atlas:trail-step",syncCopy);
+  window.addEventListener("hashchange",syncCopy);
  })();
 
  // oculta o botão de Derivados automaticamente quando o país não tem dados com t==="ref"

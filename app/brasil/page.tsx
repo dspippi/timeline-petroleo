@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     locale: "pt_BR",
     url: "/brasil",
   },
-  twitter: { card: "summary", title: titulo, description: descricao },
+  twitter: { card: "summary_large_image", title: titulo, description: descricao },
 };
 
 // Permite ampliar a página (WCAG 1.4.4); o layout raiz fixa maximumScale 1 para a timeline.

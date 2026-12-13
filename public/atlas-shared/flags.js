@@ -3,7 +3,7 @@
 (function () {
   var BASE = "../atlas-shared/flags/";
   var MAP = {
-    "Afeganistão": "af", "Alemanha": "de", "Alemanha Ocidental": "de", "Alemanha Oriental": "de",
+    "Afeganistão": "af", "Albânia": "al", "Alemanha": "de", "Alemanha Ocidental": "de", "Alemanha Oriental": "de",
     "Angola": "ao", "Arábia Saudita": "sa", "Argélia": "dz", "Argentina": "ar", "Armênia": "am",
     "Áustria": "at", "Belarus": "by", "Bielorrússia": "by", "Bélgica": "be", "Bolívia": "bo",
     "Brasil": "br", "Bulgária": "bg", "Canadá": "ca", "Catar": "qa", "Kuwait": "kw", "Omã": "om", "Bahrein": "bh", "Cazaquistão": "kz",
@@ -11,10 +11,10 @@
     "Dinamarca": "dk", "Egito": "eg", "Emirados Árabes": "ae", "Emirados Árabes Unidos": "ae",
     "Eslováquia": "sk", "Espanha": "es", "Estados Unidos": "us", "EUA": "us", "Estônia": "ee",
     "Finlândia": "fi", "França": "fr", "Geórgia": "ge", "Grécia": "gr", "Guiana": "gy",
-    "Holanda": "nl", "Hungria": "hu", "Índia": "in", "Irã": "ir", "Iraque": "iq", "Itália": "it",
-    "Japão": "jp", "Letônia": "lv", "Lituânia": "lt", "Malásia": "my", "Marrocos": "ma",
+    "Holanda": "nl", "Hungria": "hu", "Império Otomano": "tr", "Império Qing": "cn", "Índia": "in", "Irã": "ir", "Iraque": "iq", "Itália": "it", "Iugoslávia": "rs",
+    "Japão": "jp", "Letônia": "lv", "Líbia": "ly", "Lituânia": "lt", "Malásia": "my", "Marrocos": "ma",
     "México": "mx", "Moldávia": "md", "Mongólia": "mn", "Nigéria": "ng", "Noruega": "no",
-    "Países Baixos": "nl", "Paraguai": "py", "Peru": "pe", "Polônia": "pl", "Portugal": "pt",
+    "Países Baixos": "nl", "Paraguai": "py", "Pérsia": "ir", "Peru": "pe", "Polônia": "pl", "Portugal": "pt",
     "Quirguistão": "kg", "Reino Unido": "gb", "República Tcheca": "cz", "Tchéquia": "cz",
     "Tchecoslováquia": "cz", "Romênia": "ro", "Rússia": "ru", "Sérvia": "rs", "Singapura": "sg",
     "Suécia": "se", "Suíça": "ch", "Suriname": "sr", "Taiwan": "tw", "Tajiquistão": "tj",

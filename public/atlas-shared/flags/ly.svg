@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="flag-icons-ly" viewBox="0 0 640 480">
+  <path fill="#e70013" d="M0 0h640v120H0z"/>
+  <path fill="#000" d="M0 120h640v240H0z"/>
+  <path fill="#239e46" d="M0 360h640v120H0z"/>
+  <circle cx="320" cy="240" r="60" fill="#fff"/>
+  <circle cx="336" cy="240" r="48" fill="#000"/>
+  <path fill="#fff" d="m343 240 20.2-6.6 12.5-17.2v21.3l20.3 6.5-20.3 6.5v21.3l-12.5-17.2z"/>
+</svg>

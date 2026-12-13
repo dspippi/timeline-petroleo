@@ -110,7 +110,7 @@ export function CategoriesEditor({ initial }: { initial: Category[] }) {
       <div className="bg-white rounded-2xl shadow-sm border border-black/[0.06] overflow-hidden">
         <div className="px-5 py-4 border-b border-black/[0.06]">
           <h2 className="font-semibold text-gray-800 text-sm">Categorias existentes</h2>
-          <p className="text-xs text-gray-400 mt-0.5">Clique em "Editar" para alterar nome ou cor.</p>
+          <p className="text-xs text-gray-400 mt-0.5">Clique em &quot;Editar&quot; para alterar nome ou cor.</p>
         </div>
 
         <ul className="divide-y divide-black/[0.04]">

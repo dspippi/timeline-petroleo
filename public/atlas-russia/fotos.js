@@ -409,6 +409,55 @@ window.FOTOS={
   "fit": "contain",
   "pos": "50% 50%"
  },
+ "c6:O gás da Ásia Central": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Darvasa_gas_crater_panorama_crop.jpg/960px-Darvasa_gas_crater_panorama_crop.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "c": "Bacia gasífera de Karakum, na Ásia Central — o gás de Gazli e do Turcomenistão passou a abastecer os Urais nos anos 1960",
+  "a": "Tormod Sandtorv / Hellbus",
+  "l": "CC BY-SA 2.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Darvasa_gas_crater_panorama_crop.jpg"
+ },
+ "c8:Rotas novas, menos dependência do trânsito": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Novotrans_Ust-Luga_4.jpg/960px-Novotrans_Ust-Luga_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "c": "Complexo portuário de Ust-Luga, no Mar Báltico, erguido para escoar óleo russo sem depender de países de trânsito",
+  "a": "Novotrans",
+  "l": "CC BY-SA 4.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Novotrans_Ust-Luga_4.jpg"
+ },
+ "c9:Sacalina: o primeiro GNL": {
+  "f": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/%D0%9A%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81_%C2%AB%D0%9F%D1%80%D0%B8%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%BD%D0%BE%D0%B5%C2%BB.jpg/960px-%D0%9A%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81_%C2%AB%D0%9F%D1%80%D0%B8%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%BD%D0%BE%D0%B5%C2%BB.jpg",
+  "c": "Planta de liquefação de gás natural (GNL) de Sakhalin-2 em Prigorodnoye, no Extremo Oriente russo",
+  "a": "JukoFF",
+  "l": "CC BY-SA 4.0",
+  "u": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81_%C2%AB%D0%9F%D1%80%D0%B8%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%BD%D0%BE%D0%B5%C2%BB.jpg"
+ },
+ "c10:O GNL do Ártico sob sanções": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Natural_gas_pipelines_and_LNG_terminals.webp/960px-Natural_gas_pipelines_and_LNG_terminals.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "c": "Complexo industrial de liquefação de gás natural (GNL) voltado à exportação marítima",
+  "a": "Wikideas1",
+  "l": "CC0",
+  "u": "https://commons.wikimedia.org/wiki/File:Natural_gas_pipelines_and_LNG_terminals.webp"
+ },
+ "c10:Drones nos terminais de exportação": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Primorsk.jpg/960px-Primorsk.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "c": "Terminal petrolífero de Primorsk, no Golfo da Finlândia (Mar Báltico), visado por ataques de drones",
+  "a": "Islander",
+  "l": "domínio público",
+  "u": "https://commons.wikimedia.org/wiki/File:Primorsk.jpg"
+ },
+ "c10:Drones nas refinarias": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Gas_flare_at_ryazan_oil_refinery_oct_2020.jpg/960px-Gas_flare_at_ryazan_oil_refinery_oct_2020.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "c": "Refinaria de petróleo de Ryazan, uma das principais unidades russas atingidas por drones a partir de 2024",
+  "a": "Svtk44",
+  "l": "CC BY-SA 4.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Gas_flare_at_ryazan_oil_refinery_oct_2020.jpg"
+ },
+ "destino:Petróleo pelo mar: os portos": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/VSTO_opening_%282009-12-28%29_17.jpg/960px-VSTO_opening_%282009-12-28%29_17.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "c": "Inauguração do terminal marítimo de Kozmino (ESPO), marco da virada russa para exportação por portos",
+  "a": "premier.gov.ru",
+  "l": "CC BY 4.0",
+  "u": "https://commons.wikimedia.org/wiki/File:VSTO_opening_(2009-12-28)_17.jpg"
+ },
  "c10:A aposta na China": {
   "f": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Vladimir_Putin_and_Xi_Jinping_%282019-06-05%29_02.jpg/960px-Vladimir_Putin_and_Xi_Jinping_%282019-06-05%29_02.jpg",
   "c": "Vladimir Putin e Xi Jinping em Moscou, 2019",
