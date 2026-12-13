@@ -87,22 +87,7 @@ const SEAN=[["Oceano Atlântico Norte",-40,32,0],["Oceano Atlântico Sul",-15,-2
 /* ---------- períodos históricos: Estado russo, base do mundo e nomes de cada ano ---------- */
 const BIGN={"GRÃO-PRINCIPADO DE MOSCOU":"Grão-Principado de Moscou","CZARADO DA RÚSSIA":"Czarado da Rússia","IMPÉRIO RUSSO":"Império Russo","RÚSSIA SOVIÉTICA":"Rússia Soviética","URSS":"URSS"};
 let curP=null,LABS=[],hjC=null;
-// ---------- piloto Cliopatria: "clio" usa a fonte para tudo; "hib" mantém o território russo do atlas ----------
-let CLP=null;
-const pil=()=>{const e=document.getElementById("bd"),v=e&&e.value;return v==="clio"||v==="hib"?v:"";};
-const clEstado=y=>{let e=CLP.st[0];for(const s of CLP.st){if(s.y>y)break;e=s;}return e;};
-const RUSSOS=new Set(["Moscou","Czarado da Rússia","Império Russo","Rússia","Repúblicas soviéticas","URSS"]);
-// nome que o atlas usa (alianças, comércio, trilhas) para o Estado que a Cliopatria chama de outro jeito
-function doAtlas(n,y){
-  if(/^(Pérsia|Irã)\b/.test(n)||n==="Império Safávida")return y<1935?"Pérsia":"Irã";
-  if(/^Japão/.test(n)&&y>=1868&&y<=1945)return "Império do Japão";
-  if(n==="Alemanha"&&y>=1871&&y<=1918)return "Império Alemão";
-  if(n==="Alemanha"&&y>=1949&&y<=1990)return "Alemanha Ocidental";
-  if(n==="Monarquia Habsburgo")return "Monarquia de Habsburgo";
-  if(n==="China"&&y>=1644&&y<=1911)return "Império Qing";
-  return n;}
-function period(Y){const m=C.borderMode(),hk=C.histKey(),base=C.baseKey(m,hk,Math.min(Y,2026));return {m,hk,base,hist:!(m==="ru"&&!base),key:m+"|"+hk+"|"+base+(pil()&&!(m==="ru"&&!base)?"|"+pil()+"|"+(CLP?clEstado(Math.floor(Math.min(Y,2026))).y:Math.floor(Math.min(Y,2026))):""),
-  pil:pil(),y:Math.floor(Math.min(Y,2026))};}
+function period(Y){const m=C.borderMode(),hk=C.histKey(),base=C.baseKey(m,hk,Math.min(Y,2026));return {m,hk,base,hist:!(m==="ru"&&!base),key:m+"|"+hk+"|"+base};}
 const bigName=P=>P.m==="emp"?BIGN[(P.hk===1920&&C.getYear()>=1922)?"URSS":C.HNAME[P.hk]]:"URSS";
 function clipBaseOutside(baseLines,gm,is360){
   if(!baseLines||!gm)return baseLines;
@@ -150,35 +135,22 @@ async function histData(P){
   if(HD[P.key])return HD[P.key];
   if(HD_IN[P.key])return HD_IN[P.key];
   HD_IN[P.key]=(async()=>{
-    if(P.pil&&!CLP)CLP=await fetchJson(SHARED+"fronteiras_clio.json");
-    if(P.pil==="clio")return HD[P.key]=cliopatria(P);
     let shape,inner=null;
     if(P.m==="emp"){shape=C.HIST[String(P.hk)];}
     else{const gs=wtopo.objects.countries.geometries;shape=topojson.merge(wtopo,gs.filter(x=>C.USSR_IDS.has(x.id)));
       inner=lines(topojson.mesh(wtopo,wtopo.objects.countries,(a,b)=>a!==b&&C.USSR_IDS.has(a.id)&&C.USSR_IDS.has(b.id)));}
-    const c=P.pil?cliopatria(P):null; // híbrido: vizinhos da Cliopatria, território russo do atlas
-    const b=c?{m:c.viz,l:c.raw}:P.base?await fetchJson(SHARED+"base_"+P.base+".json"):null;
-    let L=c?c.raw:b?b.l.map(x=>[x[0],x[1],x[2]]).concat(C.LX[P.base]||[]):C.COUNTRIES.map(x=>[x[0],x[1],x[2]]);
-    if(P.m==="emp"||c)L=L.filter(d=>C.KEEPIN.has(d[0])||!d3.geoContains(shape,d[1]));
+    const b=P.base?await fetchJson(SHARED+"base_"+P.base+".json"):null;
+    let L=b?b.l.map(x=>[x[0],x[1],x[2]]).concat(C.LX[P.base]||[]):C.COUNTRIES.map(x=>[x[0],x[1],x[2]]);
+    if(P.m==="emp")L=L.filter(d=>C.KEEPIN.has(d[0])||!d3.geoContains(shape,d[1]));
     const bc=P.m==="emp"&&P.hk<=1600?d3.geoCentroid(shape):[88,61];
     const bm=b?clipBaseOutside(b.m,shape,P.m==="emp"):null;
     return HD[P.key]={emp:feat(splitAM(shape),{}),empl:feat(lines(rings(shape)),{}),inner:inner?feat(inner,{}):EMPTY,base:bm?feat({type:"MultiLineString",coordinates:bm},{}):null,raw:L,bc};
   })();
   try{return await HD_IN[P.key];}finally{delete HD_IN[P.key];}
 }
-// Estados da época na Cliopatria, no formato do motor: os russos preenchidos, os demais em linha e nome
-function cliopatria(P){
-  const e=clEstado(P.y),gs=e.i.map(k=>({...CLP.geo[k],n:CLP.pol[CLP.geo[k].o].n}));
-  const ru=gs.filter(g=>RUSSOS.has(g.n)),viz=gs.filter(g=>!RUSSOS.has(g.n)).flatMap(g=>g.g.flat());
-  const raw=gs.filter(g=>!RUSSOS.has(g.n)).flatMap(g=>g.l.map(([x,y,s])=>[doAtlas(g.n,P.y),[x,y],s,0,g.n]))
-    .concat((e.g||[]).filter(([,,n])=>!RUSSOS.has(n)).map(([x,y,n])=>[n,[x,y],1,0,n]));
-  const gm={type:"MultiPolygon",coordinates:ru.flatMap(g=>g.g)};
-  const maior=ru.flatMap(g=>g.l).sort((a,b)=>b[2]-a[2])[0];
-  return {viz,raw,emp:feat(splitAM(gm),{}),empl:feat(lines(rings(gm)),{}),inner:EMPTY,base:feat({type:"MultiLineString",coordinates:viz},{}),bc:P.m==="emp"&&P.hk<=1600&&maior?[maior[0],maior[1]]:[88,61]};
-}
 function mkLabs(P,dh,y){const R=P.base?(C.LR[P.base]||{}):{},out=[];
-  dh.raw.forEach(d=>{const nb=d[3]===undefined,r=nb&&P.base&&C.LBLY[d[0]];let off=!!r&&(y<r[0]||y>r[1]),t=d[4]||d[0];const Pn=R[d[0]];
-    if(nb&&Pn){const q=Pn.find(z=>y>=z[0]&&y<=z[1]);if(q){if(q[2]==null)off=true;else t=q[2];}}
+  dh.raw.forEach(d=>{const r=P.base&&C.LBLY[d[0]];let off=!!r&&(y<r[0]||y>r[1]),t=d[0];const Pn=R[d[0]];
+    if(Pn){const q=Pn.find(z=>y>=z[0]&&y<=z[1]);if(q){if(q[2]==null)off=true;else t=q[2];}}
     if((P.base==="1920"||P.base==="1930")&&d[0]==="Manchúria"){off=false;t=y>=1932?"Manchukuo (Japão)":"Manchúria";}
     if(!off)out.push(feat({type:"Point",coordinates:d[1]},{n:d[0],t,s:d[2]||1}));});
   return out;}
@@ -535,11 +507,7 @@ function relPolys(Y,Yp){
   const act=(C.REL||[]).filter(r=>Yp>=r[2]&&Yp<=r[3]);
   if(!act.length)return[];
   if(!RELG&&!relLoad){relLoad=true;fetchJson("rel.json").then(j=>{RELG=j;if(E.on)refresh();}).catch(()=>{relLoad=false;});}
-  const k=curP&&curP.base||"",seen=new Set(),o=[];
-  let G=RELG&&(RELG[k]||RELG[""])||{};
-  if(curP&&curP.pil&&curP.hist&&CLP){ // no piloto as manchas seguem as fronteiras da Cliopatria
-    G={};clEstado(curP.y).i.forEach(i=>{const g=CLP.geo[i],n=CLP.pol[g.o].n;new Set([n,doAtlas(n,curP.y)]).forEach(a=>{(G[a]=G[a]||{type:"MultiPolygon",coordinates:[]}).coordinates.push(...g.g);});});
-  }
+  const k=curP&&curP.base||"",G=RELG&&(RELG[k]||RELG[""])||{},seen=new Set(),o=[];
   act.forEach(r=>{r[0].forEach(n=>{if(G[n]&&!seen.has(n)){seen.add(n);o.push(feat(G[n],{tp:r[1],n}));}});});return o;
 }
 // entrada de campos, dutos e bacias novos no ano
@@ -883,7 +851,7 @@ function refresh(){
   const lay=layoutStudyLabels(pinFeats,rivList,brList,BL);
   const relFeats=relPolys(Y,Yp);
   setSrc("tv",LC.tv,LC.tv.map(f=>f.geometry.coordinates[0]+","+f.geometry.coordinates[1]+","+f.properties.txt+","+f.properties.tz).join(";"));
-  setSrc("rel",relFeats,(curP&&(curP.pil?curP.key:curP.base)||"")+"|"+relFeats.map(f=>f.properties.tp+":"+f.properties.n).join(";"));
+  setSrc("rel",relFeats,(curP&&curP.base||"")+"|"+relFeats.map(f=>f.properties.tp+":"+f.properties.n).join(";"));
   setSrc("exp",EX,EX.map(f=>{const p=f.properties;return p.i+","+p.t+","+p.op+","+p.sel;}).join(";"));
   setSrc("trp",lay.feats,trpSig(lay.feats));
   PDl=PD;drawFrame();

@@ -710,7 +710,7 @@ body.chart-fs #chartSec .fig{flex:1 1 auto!important;min-height:180px!important;
    </div>
    <details id="aparDet" class="advdet"><summary>Aparência <span class="small mut">· fronteiras, fundo e relevo</span></summary>
     <label class="opt sel"><span>Fronteiras</span><select id="bd" aria-label="Fronteiras">
-    <option value="auto" selected>Histórica, pelo ano</option><option value="emp">Império (1914)</option><option value="ussr">URSS</option><option value="ru">Rússia atual</option><option value="hib">Cliopatria, com a Rússia do atlas (piloto)</option><option value="clio">Só Cliopatria (piloto)</option></select></label>
+    <option value="auto" selected>Histórica, pelo ano</option><option value="emp">Império (1914)</option><option value="ussr">URSS</option><option value="ru">Rússia atual</option></select></label>
     <div id="mlBase" hidden>
     <label class="opt sel"><span>Fundo</span><select id="mlBaseSel" aria-label="Fundo do mapa"><option value="flat" selected>Plano</option><option value="relief">Relevo</option><option value="night">Noturno</option></select></label>
     <div class="opt aprow" id="mlRelRow"><label title="Intensidade do sombreado do relevo"><span>Relevo</span><input type="range" id="mlRelAmt" aria-label="Intensidade do relevo" min="0" max="100" value="40"><span class="small mut" id="mlRelV">40%</span></label></div>
@@ -925,7 +925,7 @@ $("#zLeg").addEventListener("click",e=>{
 });
 $("#mapPanel").addEventListener("click",e=>{if(e.target.closest("[data-close-map]"))mapPanelShow(false);});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!document.body.classList.contains("ws3")&&!$("#mapPanel").hidden)mapPanelShow(false);});
-function borderMode(){const bd=$("#bd").value;if(bd!=="auto"&&bd!=="hib"&&bd!=="clio")return bd;return YEAR<1946?"emp":YEAR<1992?"ussr":"ru";}
+function borderMode(){const bd=$("#bd").value;if(bd!=="auto")return bd;return YEAR<1946?"emp":YEAR<1992?"ussr":"ru";}
 function histKey(){const bd=$("#bd").value;if(bd==="emp")return 1914;let k=HK[0];for(const h of HK)if(h<=YEAR)k=h;return k;}
 const HNAME=new Proxy({},{get:(o,k)=>{k=+k;return k<1547?"GRÃO-PRINCIPADO DE MOSCOU":k<1721?"CZARADO DA RÚSSIA":k<1918?"IMPÉRIO RUSSO":k<1922?"RÚSSIA SOVIÉTICA":"URSS";}});
 let curHK=null;let gC=null;
@@ -1728,7 +1728,7 @@ window.__mlCtx={get FIELDS(){return FIELDS},get PIPES(){return PIPES},get LNG(){
  get EXP(){return EXP},get REL(){return REL},tradeAt,tNorm,BCMD,expVisible,bprod,fmtN,trNm,
  get relMap(){return RELNOW},get BASEK(){return BASEK||""},get TRL(){return TRL},relUpdate,
  get FXRM(){return FXRM.matches},infoOpen:()=>!$("#info").hidden,borderMode,histKey,baseKey,HNAME,get LR(){return LR},get LBLY(){return LBLY},USSR_IDS,get WT(){return GEOW},get HIST(){return HIST}};
-function loadML(){if(window.mlEngine&&mlEngine.start)return mlEngine.start();const sc=document.createElement("script");sc.src="ml.js?v=ws27";sc.onload=()=>mlEngine.start();document.head.appendChild(sc);}
+function loadML(){if(window.mlEngine&&mlEngine.start)return mlEngine.start();const sc=document.createElement("script");sc.src="ml.js?v=ws26";sc.onload=()=>mlEngine.start();document.head.appendChild(sc);}
 $("#bd").addEventListener("change",update);
 // menus suspensos (Camadas, Como usar, Fontes)
 document.querySelectorAll("[data-pop]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();const el=$("#"+b.dataset.pop);const open=el.hidden;

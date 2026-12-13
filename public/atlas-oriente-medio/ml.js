@@ -141,13 +141,17 @@ const protag=o=>o>=0&&FR.prot.includes(FR.pol[o].k);
 let CLP=null;
 const CLIO=()=>{const e=document.getElementById("bd");return !!e&&e.value==="clio";};
 const clEstado=y=>{let e=CLP.st[0];for(const s of CLP.st){if(s.y>y)break;e=s;}return e;};
+// o mesmo nome escrito várias vezes lado a lado polui o mapa: num raio de 15° fica só o do maior pedaço
+const semRepetir=L=>{const f=[];return [...L].sort((a,b)=>b[2]-a[2]).filter(([n,[x,y]])=>!f.some(([m,u,v])=>m===n&&Math.hypot((x-u)*Math.cos(y*Math.PI/180),y-v)<15)&&f.push([n,x,y]));};
 async function clioData(P){
   if(!CLP)CLP=await fetchJson(SHARED+"fronteiras_clio.json");
+  // cada linha vem uma vez só (TopoJSON); aqui volta a ser um MultiPolygon por Estado e período
+  if(CLP.topo){const G=CLP.topo.objects.r.geometries;CLP.geo.forEach((g,i)=>{g.g=topojson.feature(CLP.topo,G[i]).geometry.coordinates;});delete CLP.topo;}
   const gs=clEstado(P.y).i.map(k=>CLP.geo[k]),pr=o=>CLP.prot.includes(CLP.pol[o].k),prot=gs.filter(g=>pr(g.o));
   const emp=fc(prot.map(g=>feat({type:"MultiPolygon",coordinates:g.g},{k:CLP.pol[g.o].k})));
   const empl=fc(prot.map(g=>feat({type:"MultiLineString",coordinates:g.g.flat()},{k:CLP.pol[g.o].k})));
   const viz=gs.filter(g=>!pr(g.o)).flatMap(g=>g.g.flat());
-  const raw=gs.flatMap(g=>g.l.map(([x,y,s])=>[CLP.pol[g.o].n,[x,y],s,pr(g.o)?1:0])).concat((clEstado(P.y).g||[]).map(([x,y,n])=>[n,[x,y],1,0]));
+  const raw=semRepetir(gs.flatMap(g=>g.l.map(([x,y,s])=>[CLP.pol[g.o].n,[x,y],s,pr(g.o)?1:0])).concat((clEstado(P.y).g||[]).map(([x,y,n])=>[n,[x,y],1,0])));
   return {emp,empl,tribal:EMPTY,inner:EMPTY,base:feat({type:"MultiLineString",coordinates:viz},{}),raw,bc:[0,0]};
 }
 async function histData(P){

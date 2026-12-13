@@ -198,7 +198,7 @@ h=rep(h,' D.rows.forEach((r,idx)=>{\n  const isF=r.name===HIL;\n  const x0=',
 // legenda do mapa: país em destaque e demais do Golfo
 h=rep(h,'<i class="mk-sq" style="background:var(--br);border-color:var(--brEdge)"></i>${FOCO_NOME}</span>',
   '<i class="mk-sq" style="background:light-dark(#00854270,#00a85280);border-color:var(--brEdge)"></i>${FOCO?FOCO_NOME:"Arábia Saudita"}</span><span class="mk-i"><i class="mk-sq" style="background:light-dark(#6fd99a40,#34d39924);border-color:var(--brEdge)"></i>Demais do Golfo</span>');
-h=rep(h,/ml\.js\?v=[a-z0-9]+/,'ml.js?v=om13');
+h=rep(h,/ml\.js\?v=[a-z0-9]+/,'ml.js?v=om15');
 // o Brasil passou a amarelo; aqui o território segue verde
 for(const [a,b] of [['--br:#fdc82f42','--br:#00854224'],['--br:#fdc82f3d','--br:#00854238'],['--brEdge:#b88600','--brEdge:#008542'],['--brEdge:#fbbf24','--brEdge:#34d399']])h=rep(h,a,b,true);
 // fronteiras históricas como no atlas da Rússia: protagonistas (Arábia Saudita e Irã) e anos de mudança do mapa na linha do tempo
@@ -216,9 +216,10 @@ h=rep(h,"<b>Derivados</b> (diesel e polidutos)","<b>Derivados</b> (diesel, QAV, 
 h=rep(h,"Rota marítima · derivados (diesel)","Rota marítima · derivados (diesel, QAV, nafta e GLP)");
 h=rep(h,'title="Derivados (diesel, gasolina e polidutos)"','title="Derivados (diesel, gasolina, QAV, nafta, GLP e polidutos)"');
 h=rep(h,"const el=$(\"#evTxt\");const t0=evAt(YEAR),t=t0.length?t0:null,","const el=$(\"#evTxt\");const t0=evAt(YEAR).map(s=>String(s).replace(/^\\*\\*\\d{4}\\*\\*:\\s*/,\"\").replace(/\\*\\*/g,\"\")),t=t0.length?t0:null,");
-// piloto "só Cliopatria" no menu de fronteiras
-h=rep(h,"<option value=\"auto\" selected>Pelo ano (histórica até 1991)</option>","<option value=\"auto\" selected>Pelo ano (histórica até 1991)</option><option value=\"clio\">Histórica só Cliopatria (piloto)</option>");
+// "só Cliopatria" é o padrão do menu de fronteiras
+h=rep(h,"<option value=\"auto\" selected>Pelo ano (histórica até 1991)</option>","<option value=\"clio\" selected>Pelo ano (histórica até 1991)</option><option value=\"auto\">Pelo ano, versão anterior</option>");
 h=rep(h,"return bd===\"auto\"&&YEAR<1992?\"hist\":\"br\";}","return bd!==\"atual\"&&YEAR<1992?\"hist\":\"br\";}");
+h=rep(h,'$("#bd").value="auto";setProdMode','$("#bd").value="clio";setProdMode');
 fs.writeFileSync(O+'index.html',keys(h));
 
 // ---------------- ml.js ----------------
@@ -317,7 +318,7 @@ m=rep(m,'d.k==="Refinaria"?1:0','/^Refin|GTL/i.test(d.k)?1:0',true);
 m=rep(m,'/^(Tupi|Mero|Búzios)( \\(|$)/','/^(Ghawar|Burgan|North Field|South Pars|Safaniya|Rumaila|Ahvaz|Kirkuk|Zakum)( \\(|$)/');
 m=rep(m,'const r=P.base&&C.LBLY[d[0]];','const nb=d[3]===undefined,r=nb&&P.base&&C.LBLY[d[0]];');
 m=rep(m,'const Pn=R[d[0]];','const Pn=nb&&R[d[0]];');
-m=rep(m,"async function histData(P){","// piloto \"só Cliopatria\": polígonos da própria fonte, escolhidos no menu de fronteiras\nlet CLP=null;\nconst CLIO=()=>{const e=document.getElementById(\"bd\");return !!e&&e.value===\"clio\";};\nconst clEstado=y=>{let e=CLP.st[0];for(const s of CLP.st){if(s.y>y)break;e=s;}return e;};\nasync function clioData(P){\n  if(!CLP)CLP=await fetchJson(SHARED+\"fronteiras_clio.json\");\n  const gs=clEstado(P.y).i.map(k=>CLP.geo[k]),pr=o=>CLP.prot.includes(CLP.pol[o].k),prot=gs.filter(g=>pr(g.o));\n  const emp=fc(prot.map(g=>feat({type:\"MultiPolygon\",coordinates:g.g},{k:CLP.pol[g.o].k})));\n  const empl=fc(prot.map(g=>feat({type:\"MultiLineString\",coordinates:g.g.flat()},{k:CLP.pol[g.o].k})));\n  const viz=gs.filter(g=>!pr(g.o)).flatMap(g=>g.g.flat());\n  const raw=gs.flatMap(g=>g.l.map(([x,y,s])=>[CLP.pol[g.o].n,[x,y],s,pr(g.o)?1:0])).concat((clEstado(P.y).g||[]).map(([x,y,n])=>[n,[x,y],1,0]));\n  return {emp,empl,tribal:EMPTY,inner:EMPTY,base:feat({type:\"MultiLineString\",coordinates:viz},{}),raw,bc:[0,0]};\n}\nasync function histData(P){");
+m=rep(m,"async function histData(P){","// piloto \"só Cliopatria\": polígonos da própria fonte, escolhidos no menu de fronteiras\nlet CLP=null;\nconst CLIO=()=>{const e=document.getElementById(\"bd\");return !!e&&e.value===\"clio\";};\nconst clEstado=y=>{let e=CLP.st[0];for(const s of CLP.st){if(s.y>y)break;e=s;}return e;};\n// o mesmo nome escrito várias vezes lado a lado polui o mapa: num raio de 15° fica só o do maior pedaço\nconst semRepetir=L=>{const f=[];return [...L].sort((a,b)=>b[2]-a[2]).filter(([n,[x,y]])=>!f.some(([m,u,v])=>m===n&&Math.hypot((x-u)*Math.cos(y*Math.PI/180),y-v)<15)&&f.push([n,x,y]));};\nasync function clioData(P){\n  if(!CLP)CLP=await fetchJson(SHARED+\"fronteiras_clio.json\");\n  if(CLP.topo){const G=CLP.topo.objects.r.geometries;CLP.geo.forEach((g,i)=>{g.g=topojson.feature(CLP.topo,G[i]).geometry.coordinates;});delete CLP.topo;}\n  const gs=clEstado(P.y).i.map(k=>CLP.geo[k]),pr=o=>CLP.prot.includes(CLP.pol[o].k),prot=gs.filter(g=>pr(g.o));\n  const emp=fc(prot.map(g=>feat({type:\"MultiPolygon\",coordinates:g.g},{k:CLP.pol[g.o].k})));\n  const empl=fc(prot.map(g=>feat({type:\"MultiLineString\",coordinates:g.g.flat()},{k:CLP.pol[g.o].k})));\n  const viz=gs.filter(g=>!pr(g.o)).flatMap(g=>g.g.flat());\n  const raw=semRepetir(gs.flatMap(g=>g.l.map(([x,y,s])=>[CLP.pol[g.o].n,[x,y],s,pr(g.o)?1:0])).concat((clEstado(P.y).g||[]).map(([x,y,n])=>[n,[x,y],1,0])));\n  return {emp,empl,tribal:EMPTY,inner:EMPTY,base:feat({type:\"MultiLineString\",coordinates:viz},{}),raw,bc:[0,0]};\n}\nasync function histData(P){");
 m=rep(m,"+(FR?corte(Math.floor(Y)):\"\")","+(FR?corte(Math.floor(Y)):\"\")+(CLIO()?\"|clio\"+(CLP?clEstado(Math.floor(Y)).y:Math.floor(Y)):\"\")");
 m=rep(m,"  HD_IN[P.key]=(async()=>{\n","  HD_IN[P.key]=(async()=>{\n    if(CLIO())return HD[P.key]=await clioData(P);\n");
 fs.writeFileSync(O+'ml.js',keys(m));

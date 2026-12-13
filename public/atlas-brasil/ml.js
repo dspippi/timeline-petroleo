@@ -81,7 +81,7 @@ const SEAN=[["Oceano Atlântico Norte",-40,32,0],["Oceano Atlântico Sul",-22,-2
 
 /* ---------- base histórica opcional ---------- */
 let curP=null,LABS=[];
-function period(Y){const m=C.borderMode(),hk=C.histKey(),base=C.baseKey(m,hk,Math.min(Y,2026));return {m,hk,base,hist:m==="hist"&&!!base,key:m+"|"+base};}
+function period(Y){const m=C.borderMode(),hk=C.histKey(),base=C.baseKey(m,hk,Math.min(Y,2026));const semAcre=m==="hist"&&!!base&&Y<1903;return {m,hk,base,semAcre,hist:m==="hist"&&!!base,key:m+"|"+base+(semAcre?"|semAcre":"")};}
 function clipBaseOutside(baseLines,gm,is360){
   if(!baseLines||!gm)return baseLines;
   const polys=gm.type==="Polygon"?[gm.coordinates]:gm.coordinates,R=[];
@@ -129,7 +129,8 @@ async function histData(P){
   if(HD_IN[P.key])return HD_IN[P.key];
   HD_IN[P.key]=(async()=>{
     const gs=wtopo.objects.countries.geometries;
-    const shape=topojson.merge(wtopo,gs.filter(x=>String(x.id)==="076"||Number(x.id)===76));
+    // antes do Tratado de Petrópolis (1903) o Acre era boliviano
+    const shape=P.semAcre?await fetchJson("br_sem_acre.json"):topojson.merge(wtopo,gs.filter(x=>String(x.id)==="076"||Number(x.id)===76));
     const b=P.base?await fetchJson(SHARED+"base_"+P.base+".json"):null;
     let L=b?b.l.map(x=>[x[0],x[1],x[2]]).concat(C.LX[P.base]||[]):C.COUNTRIES.map(x=>[x[0],x[1],x[2]]);
     L=L.filter(d=>d[0]!=="Brasil");

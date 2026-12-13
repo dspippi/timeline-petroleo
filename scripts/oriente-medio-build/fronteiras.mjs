@@ -273,6 +273,11 @@ const semNome = new Set();
 let itens = [];
 for (const f of feats) {
   const p = f.properties;
+  // erro da fonte: de 1895 a 1897 o polígono do Irã vem com o nome das Índias Orientais Holandesas
+  if (p.Name === "Dutch East Indies") {
+    const P = f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates;
+    if (P.every((pg) => pg[0].every(([x]) => x < 70))) p.Name = "Qajar Dynasty";
+  }
   if (p.Type !== "POLITY" || p.Components || p.FromYear > Y1 || p.ToYear < Y0 || FORA.has(p.Name)) continue;
   const polys = (f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates)
     // a fonte chama de "Bahrain" um trecho do litoral de Hasa: fica só o arquipélago
@@ -419,6 +424,84 @@ itens = itens.flatMap((it) => {
 itens = itens.filter((i) => i.de <= i.ate && i.polys.length);
 const nomeDe = (it) => (it.fixo || N[it.src])[0], paisDe = (it) => (it.fixo || N[it.src])[2] || "";
 
+// ---------- correções editoriais sobre a Cliopatria (soberania no Oriente Médio) ----------
+if (PURO) {
+  const PERSAS = /^(Safavid|Hotaki|Afsharid|Zand|Qajar|Pahlavi)|^Islamic Republic of Iran$/;
+  const real = (i) => i.src !== "compl" && i.src !== "povo";
+  const limpa = (g) => g.filter((pg) => !fino(pg));
+  // recorte e união só nos pedaços que tocam a área: o resto do Estado fica exatamente como na fonte
+  const toca = (pg, m) => cruza(caixaDe([pg]), caixaDe(m)) && corta([pg], m).length > 0;
+  const tira = (g, m) => g.flatMap((pg) => (toca(pg, m) ? limpa(menos([pg], m)) : [pg]));
+  const junta = (g, m) => {
+    const perto = g.filter((pg) => toca(pg, m));
+    return perto.length ? [...g.filter((pg) => !perto.includes(pg)), ...mais(perto, m)] : g;
+  };
+  // aplica f aos polígonos de it só entre os anos a e b; fora deles, fica como estava
+  const noPeriodo = (it, a, b, f) => {
+    if (it.ate < a || it.de > b) return [it];
+    const g = f(it.polys);
+    return [
+      it.de < a && { ...it, ate: a - 1 },
+      g.length && { ...it, de: Math.max(it.de, a), ate: Math.min(it.ate, b), polys: g },
+      it.ate > b && { ...it, de: b + 1 },
+    ].filter(Boolean);
+  };
+  // um Estado segue soberano apesar de ocupado: a fonte entrega (ou esburaca) o território de a até b
+  const continua = (re, ref, a, b) => {
+    const refs = itens.filter((i) => re.test(i.src || "") && i.de <= ref && i.ate >= ref);
+    if (!refs.length) throw new Error(`sem referência em ${ref}: ${re}`);
+    const area0 = refs.flatMap((i) => i.polys).reduce((s, pg) => (s ? mais(s, [pg]) : [pg]), null);
+    itens = itens.flatMap((it) => {
+      if (!real(it)) return [it];
+      if (re.test(it.src || "")) return noPeriodo(it, a, b, () => []);
+      return noPeriodo(it, a, b, (g) => tira(g, area0));
+    });
+    itens.push(...refs.map((i) => ({ ...i, de: a, ate: b })));
+  };
+  continua(PERSAS, 1914, 1915, 1921); // Irã na 1ª Guerra
+  continua(PERSAS, 1940, 1942, 1945); // ocupação anglo-soviética
+  continua(/^(Kingdom of Iraq|Iraqi Republic)$/, 1940, 1943, 1946); // o mandato acabou em 1932
+  continua(/^Mahdist/, 1890, 1885, 1889); // Cartum caiu para os mahdistas em 1885
+  { // 1501: os Aq Qoyunlu ainda governam o que Ismail I não tomou (o ajuste de datas deixava um buraco)
+    const safavida = itens.filter((i) => i.src === "Safavid Dynasty" && i.de <= 1501 && i.ate >= 1501).flatMap((i) => i.polys);
+    for (const i of itens.filter((i) => i.src === "Aq Qoyunlu" && i.ate === 1500)) {
+      const g = tira(i.polys, safavida);
+      if (g.length) itens.push({ ...i, de: 1501, ate: 1501, polys: g });
+    }
+  }
+
+  const paises = JSON.parse(fs.readFileSync(srcNE0, "utf8")).features;
+  const paisNE = (...siglas) => paises.filter((f) => siglas.includes(f.properties.ADM0_A3))
+    .flatMap((f) => (f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates));
+  // margem persa do Xatt al-Arab (Abadan, Khorramshahr): persa desde o tratado de Zuhab (1639)
+  const MARGEM = corta(paisNE("IRN"), [[[47.5, 29.8], [49.6, 29.8], [49.6, 31.6], [47.5, 31.6], [47.5, 29.8]]]);
+  if (!MARGEM.length) throw new Error("margem persa do Xatt al-Arab vazia");
+  itens = itens.flatMap((it) => {
+    if (!real(it) || !cruza(caixaDe(it.polys), caixaDe(MARGEM))) return [it];
+    // só as dinastias cujo território chega à região (as demais fases são do leste do país)
+    return noPeriodo(it, 1639, Y1, (g) => (PERSAS.test(it.src || "") ? junta(g, MARGEM) : tira(g, MARGEM)));
+  });
+
+  // ocupação britânica: Iraque, Egito e Sudão levam nome e contorno próprios
+  for (const [nome, de, ate, area0] of [
+    ["Iraque (ocupação britânica)", 1915, 1919, paisNE("IRQ")],
+    ["Egito (sob ocupação britânica)", 1885, 1921, paisNE("EGY")],
+    ["Sudão anglo-egípcio", 1899, 1955, paisNE("SDN", "SDS")],
+  ]) {
+    const novos = [];
+    itens = itens.flatMap((it) => {
+      const brit = /^British/.test(it.src || "") || /mandato britânico|ocupação britânica\)|^Mesopotâmia/.test(it.fixo?.[0] || "");
+      if (!brit || (it.fixo?.[0] || "") === nome || it.ate < de || it.de > ate || !cruza(caixaDe(it.polys), caixaDe(area0))) return [it];
+      const dentroP = limpa(corta(it.polys, area0));
+      if (!dentroP.length) return [it];
+      novos.push({ de: Math.max(it.de, de), ate: Math.min(it.ate, ate), polys: dentroP, fixo: [nome, "#c9a227", it.fixo?.[2]] });
+      return noPeriodo(it, de, ate, (g) => tira(g, area0));
+    });
+    if (!novos.length) throw new Error("sem território britânico em " + nome);
+    itens.push(...novos);
+  }
+}
+
 // ---------- piloto: os polígonos da própria Cliopatria, ano a ano ----------
 if (PURO) {
   const F = itens.filter((i) => i.src !== "compl" && i.src !== "povo");
@@ -462,7 +545,7 @@ if (PURO) {
   for (const e of st) {
     const coberto = new Uint8Array(LG * AL), usados = new Set();
     for (const k of e.i) { for (const pg of geo[k].g) pinta(coberto, pg, 1); if (geo[k].l.length) usados.add(POL[geo[k].o].n); }
-    const nome = povoCel.map((p, c) => (p === null || coberto[c] ? null : e.y <= 1929 ? p : PAIS[terra[c]]));
+    const nome = povoCel.map((p, c) => (p === null || coberto[c] ? null : e.y <= 1929 || (e.y <= 1931 && PAIS[terra[c]] === "Arábia Saudita") ? p : PAIS[terra[c]]));
     const visto = new Uint8Array(LG * AL);
     e.g = [];
     for (let c = 0; c < LG * AL; c++) {
@@ -476,11 +559,16 @@ if (PURO) {
       e.g.push([...centro(fila.length ? fila[fila.length - 1] : c), nome[c]]);
     }
   }
+  // o Hejaz não tem polígono próprio na fonte antes de 1916: entra só o nome, sobre o território do suserano
+  for (const [de, ate] of [[1299, 1804], [1814, 1833], [1842, 1916]]) for (const e of st) if (e.y >= de && e.y <= ate) e.g.push([39.4, 21.8, "Hejaz (xarifes de Meca)"]);
+  for (const y of [1805, 1814, 1834, 1842, 1917]) if (!st.some((e) => e.y === y)) throw new Error("sem mudança em " + y + " para o rótulo do Hejaz");
   console.log("nomes genéricos por época: " + [1299, 1517, 1800, 1914, 1950].map((y) => y + ":" + st.filter((e) => e.y <= y).at(-1).g.length).join(" "));
   const assin = (e) => e.i.filter((k) => PROT.has(POL[geo[k].o].k)).join();
   const hk = st.filter((e, i) => !i || assin(e) !== assin(st[i - 1])).map((e) => e.y);
   const out = path.join(ROOT, "public/atlas-shared/fronteiras_clio.json");
-  fs.writeFileSync(out, JSON.stringify({ fonte: "Cliopatria (Seshat), CC BY 4.0", prot: [...PROT], hk, pol: POL, geo, st }));
+  // cada linha de fronteira é gravada uma vez (TopoJSON): o mesmo traçado se repete entre Estados e períodos
+  const topo = topology({ r: { type: "GeometryCollection", geometries: geo.map((g) => ({ type: "MultiPolygon", coordinates: JSON.parse(JSON.stringify(g.g)) })) } }, 1e5);
+  fs.writeFileSync(out, JSON.stringify({ fonte: "Cliopatria (Seshat), CC BY 4.0, com correções editoriais no Oriente Médio", prot: [...PROT], hk, pol: POL, geo: geo.map(({ o, l }) => ({ o, l })), st, topo }));
   console.log(`piloto: ${POL.length} Estados · ${geo.length} polígonos · ${st.length} mudanças · ${(fs.statSync(out).size / 1024).toFixed(0)} KB`);
   process.exit(0);
 }
