@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="flag-icons-py" viewBox="0 0 640 480">
+  <path fill="#d52b1e" d="M0 0h640v160H0z"/>
+  <path fill="#fff" d="M0 160h640v160H0z"/>
+  <path fill="#0038a8" d="M0 320h640v160H0z"/>
+  <circle cx="320" cy="240" r="46" fill="none" stroke="#009b3a" stroke-width="6"/>
+  <polygon fill="#f6d000" points="320.0,218.0 324.9,233.2 340.9,233.2 328.0,242.6 332.9,257.8 320.0,248.4 307.1,257.8 312.0,242.6 299.1,233.2 315.1,233.2"/>
+</svg>

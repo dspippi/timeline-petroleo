@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="flag-icons-tt" viewBox="0 0 640 480">
+  <path fill="#ce1126" d="M0 0h640v480H0z"/>
+  <path fill="#fff" d="M0 0h140L640 480H500z"/>
+  <path fill="#000" d="M26 0h88L614 480h-88z"/>
+</svg>
