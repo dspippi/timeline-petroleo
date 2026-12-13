@@ -1,4 +1,4 @@
-/* fluxos.js: modo "Fluxos" do gráfico (Sankey de países/campos → rotas e estreitos → destinos),
+/* fluxos.js: modo "Fluxos" do gráfico (Sankey em 4 colunas: origens → saída do Golfo/dutos → corredor marítimo → destinos),
    para petróleo (kbpd) e gás (Mm³/d) no Atlas do Oriente Médio.
    Usa os dados de data.js: BPROD/FPROD, OIL/GAS, TTOT/TRADE, FLOW.
    Acompanha o ano da linha do tempo (aria-valuetext de #year) e anima larguras, posições e números entre anos. */
@@ -73,27 +73,23 @@ function tradeAt(y){
  return out;
 }
 
-/* ---------- origens e rotas do Golfo Pérsico ---------- */
+/* ---------- origens, saídas do Golfo (col 1) e corredores marítimos (col 2) ---------- */
 const PORD=PAISES.map(p=>p.n);
 const ROUTES={
  o:[
-  {id:"ormuz",sea:1,key:"ormuz",lab:"Estreito de Ormuz",desc:"Principal gargalo energético do mundo: petroleiros cruzando Ormuz rumo à Ásia e ao Ocidente (via Cabo da Boa Esperança e rotas oceânicas)",
+  {id:"ormuz",sea:1,key:"ormuz",lab:"Estreito de Ormuz",desc:"Principal gargalo energético do mundo: volume total de petróleo que cruza Ormuz rumo à Ásia, a Bab al-Mandeb/Suez e ao Cabo da Boa Esperança",
    F:null,y0:1912,min:5,foco:["sa","ir","iq","kw","ae","qa","bh"],
-   dst:{"China":9,"Índia":9,"Japão":9,"Coreia do Sul":9,"Taiwan":9,"Singapura":9,"Malásia":8,"Estados Unidos":8,"Brasil":8,"Canadá":8,"Reino Unido":4,"Países Baixos":4,"França":3,"Alemanha":3,"Bélgica":3,"Espanha":2,"Itália":1,"Marrocos":4},
+   dst:{"China":9,"Índia":9,"Japão":9,"Coreia do Sul":9,"Taiwan":9,"Singapura":9,"Malásia":8,"Estados Unidos":8,"Brasil":8,"Canadá":8,"Reino Unido":8,"Países Baixos":9,"França":8,"Alemanha":8,"Bélgica":8,"Espanha":7,"Itália":7,"Grécia":6,"Polônia":8,"Egito":6,"Marrocos":7,"Turquia":4},
    src:{"Arábia Saudita":8,"Irã":8,"Iraque":7,"Kuwait":9,"Emirados Árabes":7,"Catar":9,"Bahrein":6}},
-  {id:"suez",sea:1,key:"suez",lab:"Bab al-Mandeb · Mar Vermelho · Suez",desc:"Corredor marítimo Bab al-Mandeb, Mar Vermelho, Canal de Suez e oleoduto SUMED — ligação com o Mediterrâneo, Europa e Atlântico",
-   F:null,y0:1912,min:5,foco:["sa","ir","iq","kw","ae","qa","bh","om"],
-   dst:{"Egito":10,"Itália":9,"Grécia":9,"Espanha":8,"França":7,"Reino Unido":6,"Países Baixos":6,"Alemanha":6,"Bélgica":6,"Polônia":7,"Marrocos":7,"Turquia":5,"Estados Unidos":3,"Brasil":2},
-   src:{"Arábia Saudita":7,"Iraque":7,"Irã":5,"Kuwait":6,"Emirados Árabes":5,"Catar":5,"Omã":3,"Bahrein":3}},
-  {id:"petroline",lab:"Petroline / Yanbu (Mar Vermelho)",desc:"Oleoduto Leste–Oeste (1.200 km) de Abqaiq até Yanbu, contornando Ormuz",
+  {id:"petroline",lab:"Petroline / Yanbu (Mar Vermelho)",desc:"Oleoduto Leste–Oeste (1.200 km) de Abqaiq até Yanbu, contornando Ormuz para alcançar o Mar Vermelho e Suez",
    F:y=>flowOf("Petroline (Leste–Oeste)",y),y0:1981,min:20,foco:["sa"],
-   dst:{"Egito":9,"Estados Unidos":6,"Países Baixos":6,"França":6,"Itália":6,"Espanha":6,"Polônia":7,"Grécia":6,"Brasil":5,"China":2,"Índia":2},
+   dst:{"Egito":10,"Estados Unidos":7,"Países Baixos":8,"França":8,"Itália":8,"Espanha":8,"Polônia":8,"Grécia":8,"Brasil":5,"China":0.4,"Índia":0.4},
    src:{"Arábia Saudita":10}},
   {id:"fujairah",sea:1,lab:"Golfo de Omã (Fujairah e Mina al-Fahal)",desc:"Oleoduto Habshan–Fujairah (EAU) e linha principal de Omã com embarque direto fora de Ormuz",
    F:y=>sumFlow(["Habshan – Fujairah","Omã: Linha Principal (Marmul–Fahud–Mina al-Fahal)"],y),y0:1967,min:10,foco:["ae","om"],
-   dst:{"China":8,"Japão":7,"Índia":7,"Coreia do Sul":6,"Singapura":6,"Taiwan":6,"Estados Unidos":2},
+   dst:{"China":8,"Japão":7,"Índia":7,"Coreia do Sul":6,"Singapura":6,"Taiwan":6,"Estados Unidos":2,"Países Baixos":2,"Itália":2},
    src:{"Emirados Árabes":6,"Omã":10}},
-  {id:"med_pipe",lab:"Oleodutos ao Mediterrâneo (IPC / Tapline / Ceyhan)",desc:"Dutos históricos pelo Levante (Haifa, Trípoli, Sidon, Baniyas) e rota atual Kirkuk–Ceyhan (Turquia)",
+  {id:"med_pipe",lab:"Oleodutos ao Mediterrâneo (IPC / Tapline / Ceyhan)",desc:"Dutos históricos pelo Levante (Haifa, Trípoli, Sidon, Baniyas) e rota atual Kirkuk–Ceyhan (Turquia), contornando Ormuz e Suez",
    F:y=>sumFlow(["Kirkuk – Haifa (IPC)","Kirkuk – Trípoli (IPC)","Tapline (Trans-Arabian)","Kirkuk – Baniyas","Kirkuk – Ceyhan","Curdistão Iraquiano – Fishkhabur (KRI)"],y),y0:1934,min:10,foco:["sa","iq"],
    dst:{"Turquia":10,"Itália":8,"Grécia":8,"França":7,"Espanha":7,"Reino Unido":6,"Alemanha":6,"Estados Unidos":5,"Brasil":4},
    src:{"Iraque":9,"Arábia Saudita":4}},
@@ -107,17 +103,13 @@ const ROUTES={
    src:{"Arábia Saudita":10}}
  ],
  g:[
-  {id:"gnl_ormuz",sea:1,key:"ormuz",lab:"Estreito de Ormuz (GNL)",desc:"Exportação de GNL de Ras Laffan (Catar) e Das Island (EAU) pelo Estreito de Ormuz rumo à Ásia e ao Ocidente (via Cabo)",
+  {id:"gnl_ormuz",sea:1,key:"ormuz",lab:"Estreito de Ormuz (GNL)",desc:"Volume total de GNL de Ras Laffan (Catar) e Das Island (EAU) que cruza o Estreito de Ormuz rumo à Ásia, a Suez e ao Cabo",
    F:null,y0:1977,min:0.5,foco:["qa","ae"],
-   dst:{"China":9,"Índia":9,"Japão":9,"Coreia do Sul":9,"Taiwan":9,"Kuwait":8,"Reino Unido":3,"Bélgica":3,"Polônia":3,"Espanha":2,"Itália":1},
+   dst:{"China":9,"Índia":9,"Japão":9,"Coreia do Sul":9,"Taiwan":9,"Reino Unido":9,"Itália":9,"Espanha":9,"Bélgica":9,"Polônia":9,"Kuwait":8,"Turquia":4,"Egito":6},
    src:{"Catar":10,"Emirados Árabes":6}},
-  {id:"gnl_suez",sea:1,key:"suez",lab:"Bab al-Mandeb · Mar Vermelho · Suez (GNL)",desc:"Navios metaneiros rumo à Europa e ao Mediterrâneo pelo corredor Bab al-Mandeb, Mar Vermelho e Canal de Suez",
-   F:null,y0:2005,min:0.5,foco:["qa","ae","om"],
-   dst:{"Itália":9,"Reino Unido":8,"Bélgica":8,"Polônia":8,"Espanha":8,"Turquia":5,"Egito":9},
-   src:{"Catar":10,"Emirados Árabes":3,"Omã":2}},
-  {id:"gnl_om",sea:1,lab:"GNL de Qalhat (Omã, fora de Ormuz)",desc:"Liquefação em Sur (Omã), com saída direta para o Mar Arábico",
+  {id:"gnl_om",sea:1,lab:"GNL de Qalhat (Omã, fora de Ormuz)",desc:"Liquefação em Sur (Omã), com saída direta para o Mar Arábico fora de Ormuz",
    F:null,y0:2000,min:0.5,foco:["om"],
-   dst:{"Coreia do Sul":8,"Japão":8,"China":5,"Índia":4,"Taiwan":4},
+   dst:{"Coreia do Sul":8,"Japão":8,"China":5,"Índia":4,"Taiwan":4,"Itália":2},
    src:{"Omã":10}},
   {id:"dolphin",lab:"Gasoduto Dolphin (Catar → EAU/Omã)",desc:"Gasoduto submarino de Ras Laffan para Taweelah (EAU) e Sohar (Omã)",
    F:y=>flowOf("Dolphin (Catar–Emirados–Omã)",y),y0:2007,min:1,foco:["qa"],
@@ -129,9 +121,40 @@ const ROUTES={
    src:{"Irã":10}}
  ]
 };
+const CORRIDORS={
+ o:[
+  {id:"indico",sea:1,lab:"Oceano Índico / Malaca (Ásia)",desc:"Rota marítima pelo Oceano Índico e Estreito de Malaca rumo aos mercados asiáticos",
+   from:["ormuz","fujairah","jask","petroline"],oth:6,
+   dst:{"China":10,"Índia":10,"Japão":10,"Coreia do Sul":10,"Taiwan":10,"Singapura":10,"Malásia":10}},
+  {id:"suez",sea:1,key:"suez",lab:"Bab al-Mandeb · Mar Vermelho · Suez",desc:"Corredor marítimo Bab al-Mandeb, Mar Vermelho, Canal de Suez e oleoduto SUMED — recebe navios vindos de Ormuz, Fujairah e da Petroline (Yanbu)",
+   from:["ormuz","petroline","fujairah"],oth:2,
+   dst:{"Egito":10,"Itália":9,"Grécia":9,"Espanha":8,"França":7,"Reino Unido":6,"Países Baixos":6,"Alemanha":6,"Bélgica":6,"Polônia":7,"Marrocos":7,"Turquia":7,"Estados Unidos":3,"Brasil":2}},
+  {id:"cabo",sea:1,lab:"Cabo da Boa Esperança (Atlântico)",desc:"Rota oceânica de superpetroleiros (VLCCs) contornando a África rumo às Américas e à Europa Atlântica",
+   from:["ormuz","fujairah"],oth:2,
+   dst:{"Estados Unidos":7,"Brasil":8,"Canadá":8,"Reino Unido":4,"Países Baixos":4,"França":3,"Alemanha":3,"Bélgica":3,"Espanha":2,"Itália":1,"Marrocos":3}},
+  {id:"med_term",sea:0,lab:"Mediterrâneo / Dutos regionais",desc:"Saída direta por dutos ao Mediterrâneo (Ceyhan/Levante) e entregas regionais no Golfo sem cruzar Suez ou Malaca",
+   from:["med_pipe","ab_pipe","ormuz","jask"],oth:0,
+   dst:{"Bahrein":10,"Emirados Árabes":10,"Kuwait":10,"Omã":10,"Arábia Saudita":10,"Irã":10,"Iraque":10,"Catar":10}}
+ ],
+ g:[
+  {id:"indico",sea:1,lab:"Oceano Índico / Malaca (Ásia)",desc:"Navios metaneiros pelo Oceano Índico rumo a China, Índia, Japão, Coreia do Sul e Taiwan",
+   from:["gnl_ormuz","gnl_om"],oth:6,
+   dst:{"China":10,"Índia":10,"Japão":10,"Coreia do Sul":10,"Taiwan":10}},
+  {id:"suez",sea:1,key:"suez",lab:"Bab al-Mandeb · Mar Vermelho · Suez",desc:"Corredor Bab al-Mandeb, Mar Vermelho e Canal de Suez para metaneiros rumo à Europa e ao Mediterrâneo",
+   from:["gnl_ormuz","gnl_om"],oth:2,
+   dst:{"Itália":9,"Reino Unido":7,"Bélgica":7,"Polônia":7,"Espanha":8,"Turquia":7,"Egito":10}},
+  {id:"cabo",sea:1,lab:"Cabo da Boa Esperança (Atlântico)",desc:"Metaneiros contornando a África rumo à Europa Atlântica",
+   from:["gnl_ormuz","gnl_om"],oth:1,
+   dst:{"Reino Unido":3,"Bélgica":3,"Polônia":3,"Espanha":2,"Itália":1}},
+  {id:"med_term",sea:0,lab:"Dutos regionais / Golfo",desc:"Entregas por gasodutos terrestres/submarinos (Dolphin, Irã) e comércio intra-Golfo",
+   from:["dolphin","ir_pipe","gnl_ormuz"],oth:0,
+   dst:{"Kuwait":10,"Emirados Árabes":10,"Omã":10,"Turquia":10,"Iraque":10,"Rússia":10}}
+ ]
+};
+const COR_ORDER=["indico","suez","cabo","med_term"];
 const ROUTE_ORDER={
- o:["int","ormuz","suez","petroline","fujairah","med_pipe","jask","ab_pipe"],
- g:["int","gnl_ormuz","gnl_suez","gnl_om","dolphin","ir_pipe"]
+ o:["int","ormuz","petroline","fujairah","med_pipe","jask","ab_pipe"],
+ g:["int","gnl_ormuz","gnl_om","dolphin","ir_pipe"]
 };
 const ROUTE_LAB={int:{o:"Refino e consumo interno",g:"Consumo interno e geração elétrica"}};
 const SHORT_LAB={
@@ -139,14 +162,17 @@ const SHORT_LAB={
  "Consumo interno e geração elétrica":"Consumo interno",
  "Estreito de Ormuz":"Estreito de Ormuz",
  "Bab al-Mandeb · Mar Vermelho · Suez":"Bab al-Mandeb / Suez",
+ "Oceano Índico / Malaca (Ásia)":"Índico / Ásia",
+ "Cabo da Boa Esperança (Atlântico)":"Cabo / Atlântico",
+ "Mediterrâneo / Dutos regionais":"Medit. / Regional",
+ "Dutos regionais / Golfo":"Dutos / Regional",
  "Petroline / Yanbu (Mar Vermelho)":"Petroline (Yanbu)",
  "Golfo de Omã (Fujairah e Mina al-Fahal)":"Golfo de Omã",
  "Oleodutos ao Mediterrâneo (IPC / Tapline / Ceyhan)":"Dutos Mediterrâneo",
  "Goreh–Jask (Golfo de Omã)":"Goreh–Jask",
- "Oleoduto Arábia Saudita–Bahrein (AB)":"Duto Saudita–Bahrein",
+ "Oleoduto Arábia Saudita–Bahrein (AB)":"Duto SA–BH",
  "Estreito de Ormuz (GNL)":"Ormuz (GNL)",
- "Bab al-Mandeb · Mar Vermelho · Suez (GNL)":"Bab al-Mandeb / Suez",
- "GNL de Qalhat (Omã, fora de Ormuz)":"GNL de Qalhat (Omã)",
+ "GNL de Qalhat (Omã, fora de Ormuz)":"GNL de Qalhat",
  "Gasoduto Dolphin (Catar → EAU/Omã)":"Gasoduto Dolphin",
  "Gasodutos do Irã (Turquia, Iraque, Cáspio)":"Dutos do Irã"
 };
@@ -255,42 +281,86 @@ function build(f,y,dom,sea){
  });
  const GL={asia:"Outros da Ásia",eu:"Outros da Europa",us:"Outros das Américas",mena:"Outros do O. Médio/África",om:"Outros",oth:"Outros"};
  Object.keys(groups).forEach(c=>{const it=groups[c];if(it.length===1)dest.push({id:"d:"+it[0][0],lab:it[0][0],cls:c,items:it,flag:flagOf(it[0][0])});else dest.push({id:"d:g"+c,lab:GL[c]||"Outros",cls:c,items:it,flag:null,group:true});});
- dest.forEach(d=>{d.v=d.items.reduce((a,r)=>a+r[1],0);nodes.push({id:d.id,col:2,lab:d.lab,v:d.v,cls:d.cls,flag:d.flag,items:d.items.length>1?d.items.map(r=>[r[0],r[1]]):null});});
+ dest.forEach(d=>{d.v=d.items.reduce((a,r)=>a+r[1],0);nodes.push({id:d.id,col:3,lab:d.lab,v:d.v,cls:d.cls,flag:d.flag,items:d.items.length>1?d.items.map(r=>[r[0],r[1]]):null});});
 
+ /* corredores marítimos / acesso ao mercado (col 2) */
+ const cors=CORRIDORS[f]||[];
+ const corV=new Map(),l12=new Map(),l23=new Map();
+ const addMap=(m,k,v,meta)=>{const curM=m.get(k);if(curM)curM.v+=v;else m.set(k,Object.assign({v},meta));};
  if(D>0.05)links.push({s:"r:int",t:"d:Interno",v:D,k:"md",cls:"om"});
- mids.forEach(m=>{if(m.routeIdx<0)return;dest.forEach(d=>{let v=0;d.items.forEach(it=>{if(it[2]>=0)v+=X[m.routeIdx][it[2]];});if(v>0.01)links.push({s:"r:"+m.id,t:d.id,v,k:"md",cls:d.cls});});});
+ mids.forEach(m=>{
+  if(m.routeIdx<0)return;
+  const elig=cors.filter(c=>c.from.includes(m.id));
+  dest.forEach(d=>{
+   d.items.forEach(it=>{
+    if(it[2]<0)return;
+    const v=X[m.routeIdx][it[2]];
+    if(v<=0.01)return;
+    const cn=it[0];
+    let ws=elig.map(c=>cn==="Outros (sem detalhe)"?(c.oth||0):(c.dst[cn]||0));
+    let sw=ws.reduce((a,b)=>a+b,0);
+    if(sw<=0){
+     const fb=elig.findIndex(c=>c.id==="med_term"&&!m.sea)||0;
+     ws=elig.map((_,k)=>k===fb?1:0);sw=1;
+    }
+    elig.forEach((c,ci)=>{
+     if(ws[ci]<=0)return;
+     const vc=v*ws[ci]/sw;
+     if(vc<=0.01)return;
+     corV.set(c.id,(corV.get(c.id)||0)+vc);
+     addMap(l12,"r:"+m.id+">c:"+c.id,vc,{s:"r:"+m.id,t:"c:"+c.id,k:"mc",cls:"om"});
+     addMap(l23,"c:"+c.id+">"+d.id,vc,{s:"c:"+c.id,t:d.id,k:"md",cls:d.cls});
+    });
+   });
+  });
+ });
+ cors.forEach(c=>{const v=corV.get(c.id)||0;if(v>0.4)nodes.push({id:"c:"+c.id,col:2,lab:c.lab,desc:c.desc,v,cls:"om",sea:!!c.sea,key:c.key||null});});
+ const corKeep=new Set(nodes.filter(n=>n.col===2).map(n=>n.id));
+ l12.forEach(l=>{if(corKeep.has(l.t))links.push(l);});
+ l23.forEach(l=>{if(corKeep.has(l.s))links.push(l);});
  links.forEach(l=>{if(l.k==="md"&&!l.cls)l.cls="om";});
 
  const drop=new Set();
  if(!dom){drop.add("r:int");drop.add("d:Interno");}
- if(!sea)routes.forEach(r=>{if(r.sea)drop.add("r:"+r.id);});
+ if(!sea){routes.forEach(r=>{if(r.sea)drop.add("r:"+r.id);});cors.forEach(c=>{if(c.sea)drop.add("c:"+c.id);});}
  if(drop.size){
-  const L2=links.filter(l=>!drop.has(l.s)&&!drop.has(l.t));
-  const N2=nodes.filter(n=>!drop.has(n.id));
-  N2.forEach(n=>{n.v=n.col===2?L2.filter(l=>l.t===n.id).reduce((x,l)=>x+l.v,0):L2.filter(l=>l.s===n.id).reduce((x,l)=>x+l.v,0);});
-  const keep=new Set(N2.filter(n=>n.v>0.01).map(n=>n.id));
-  const N3=N2.filter(n=>keep.has(n.id)),L3=L2.filter(l=>keep.has(l.s)&&keep.has(l.t));
-  const Ex=N3.filter(n=>n.col===2&&n.id!=="d:Interno").reduce((x,n)=>x+n.v,0),Pn=N3.filter(n=>n.col===2).reduce((x,n)=>x+n.v,0);
+  let L2=links.filter(l=>!drop.has(l.s)&&!drop.has(l.t));
+  let N2=nodes.filter(n=>!drop.has(n.id));
+  for(let pass=0;pass<3;pass++){
+   const keep=new Set();
+   N2.forEach(n=>{
+    const vIn=L2.filter(l=>l.t===n.id).reduce((x,l)=>x+l.v,0);
+    const vOut=L2.filter(l=>l.s===n.id).reduce((x,l)=>x+l.v,0);
+    if(n.col===0)n.v=vOut;
+    else if(n.col===3)n.v=vIn;
+    else n.v=Math.min(vIn,vOut);
+    if(n.v>0.01)keep.add(n.id);
+   });
+   N2=N2.filter(n=>keep.has(n.id));
+   L2=L2.filter(l=>keep.has(l.s)&&keep.has(l.t));
+  }
+  const Ex=N2.filter(n=>n.col===3&&n.id!=="d:Interno").reduce((x,n)=>x+n.v,0),Pn=N2.filter(n=>n.col===3).reduce((x,n)=>x+n.v,0);
   if(Pn<0.5)return {empty:true,f,y,unit,msg:"Sem fluxos ativos para este filtro neste ano.",P,E,D:Dreal};
-  return {f,y,unit,P:Pn,Pall:P,E,Ex,D,Dreal,dom,sea,nodes:N3,links:L3,ndest:dest.length};
+  return {f,y,unit,P:Pn,Pall:P,E,Ex,D,Dreal,dom,sea,nodes:N2,links:L2,ndest:dest.length};
  }
  return {f,y,unit,P,Pall:P,E,Ex:E,D,Dreal,dom,sea,nodes,links,ndest:dest.length};
 }
 
 function summarizeModel(M){
  if(!M||M.empty||!M.nodes)return M;
- const byC=[[],[],[]];M.nodes.forEach(n=>byC[n.col].push(n));
+ const byC=[[],[],[],[]];M.nodes.forEach(n=>byC[n.col].push(n));
  const bKeep=new Set(byC[0].filter(n=>n.id!=="b:Outros campos").sort((a,b)=>b.v-a.v).slice(0,5).map(n=>n.id));
  const rKey=byC[1].filter(n=>n.key).map(n=>n.id);
  const rEx=byC[1].filter(n=>n.id!=="r:int"&&!n.key).sort((a,b)=>b.v-a.v);
- const rKeep=new Set([...(byC[1].some(n=>n.id==="r:int")?["r:int"]:[]),...rKey,...rEx.slice(0,Math.max(0,5-rKey.length)).map(n=>n.id)]);
+ const rKeep=new Set([...(byC[1].some(n=>n.id==="r:int")?["r:int"]:[]),...rKey,...rEx.slice(0,Math.max(0,4-rKey.length)).map(n=>n.id)]);
  const dKeep=new Set();
- byC[2].forEach(n=>{if(n.id==="d:Interno")dKeep.add(n.id);});
- byC[2].filter(n=>n.id!=="d:Interno"&&n.id!=="d:oth"&&!n.id.startsWith("d:g")).sort((a,b)=>b.v-a.v).slice(0,6).forEach(n=>dKeep.add(n.id));
+ byC[3].forEach(n=>{if(n.id==="d:Interno")dKeep.add(n.id);});
+ byC[3].filter(n=>n.id!=="d:Interno"&&n.id!=="d:oth"&&!n.id.startsWith("d:g")).sort((a,b)=>b.v-a.v).slice(0,6).forEach(n=>dKeep.add(n.id));
  const mapId=new Map(),nodes=[],bOth=[],rOth=[],dOth=[];
  byC[0].forEach(n=>{if(bKeep.has(n.id)){mapId.set(n.id,n.id);nodes.push(n);}else{mapId.set(n.id,"b:Outros");bOth.push(n);}});
  byC[1].forEach(n=>{if(rKeep.has(n.id)){mapId.set(n.id,n.id);nodes.push(n);}else{mapId.set(n.id,"r:out");rOth.push(n);}});
- byC[2].forEach(n=>{if(dKeep.has(n.id)){mapId.set(n.id,n.id);nodes.push(n);}else{mapId.set(n.id,"d:out");dOth.push(n);}});
+ byC[2].forEach(n=>{mapId.set(n.id,n.id);nodes.push(n);});
+ byC[3].forEach(n=>{if(dKeep.has(n.id)){mapId.set(n.id,n.id);nodes.push(n);}else{mapId.set(n.id,"d:out");dOth.push(n);}});
  const addGrp=(id,col,lab,cls,arr)=>{if(!arr.length)return;
   if(arr.length===1&&id!=="b:Outros"&&arr[0].id!=="b:Outros campos"&&!arr[0].id.startsWith("d:g")&&arr[0].id!=="d:oth"){
    mapId.set(arr[0].id,arr[0].id);nodes.push(arr[0]);return;}
@@ -300,7 +370,7 @@ function summarizeModel(M){
  };
  addGrp("b:Outros",0,FOCO?"Outros campos":"Outros países","om",bOth);
  addGrp("r:out",1,"Outras rotas","om",rOth);
- addGrp("d:out",2,"Outros países","oth",dOth);
+ addGrp("d:out",3,"Outros países","oth",dOth);
  const lMap=new Map();
  M.links.forEach(l=>{
   const s=mapId.get(l.s)||l.s,t=mapId.get(l.t)||l.t,k=s+">"+t;
@@ -313,31 +383,43 @@ function summarizeModel(M){
 
 /* ---------- layout ---------- */
 function layout(M,W,H,fixedMax){
- const cols=[[],[],[]];
+ const cols=[[],[],[],[]];
  const ordB=n=>{if(n.id==="b:Outros"||n.id==="b:Outros campos")return 999;const i=PORD.indexOf(n.lab);return i<0?99:i;};
  M.nodes.forEach(n=>cols[n.col].push(n));
  cols[0].sort((a,b)=>(!FOCO?ordB(a)-ordB(b):b.v-a.v));
  cols[1].sort((a,b)=>{if(a.id==="r:out")return 1;if(b.id==="r:out")return -1;const o=ROUTE_ORDER[M.f];return o.indexOf(a.id.slice(2))-o.indexOf(b.id.slice(2));});
- cols[2].sort((a,b)=>{
+ cols[2].sort((a,b)=>COR_ORDER.indexOf(a.id.slice(2))-COR_ORDER.indexOf(b.id.slice(2)));
+ cols[3].sort((a,b)=>{
   if(a.id==="d:Interno")return -1;if(b.id==="d:Interno")return 1;
   if(a.id==="d:out")return 1;if(b.id==="d:out")return -1;
   if(M.summarized)return b.v-a.v;
   const ca=CORDER.indexOf(a.cls),cb=CORDER.indexOf(b.cls);if(ca!==cb)return ca-cb;return b.v-a.v;
  });
  const gap=n=>Math.max(3,Math.min(10,H/(Math.max(1,n)*4)));
+ const hasInt=cols[1].some(n=>n.id==="r:int");
+ const intV=hasInt?cols[1].find(n=>n.id==="r:int").v:0;
  let ky=Infinity;
- cols.forEach(c=>{if(!c.length)return;const g=gap(c.length);ky=Math.min(ky,(H-g*(c.length-1))/Math.max(1e-9,c.reduce((a,n)=>a+n.v,0)));});
+ cols.forEach((c,ci)=>{if(!c.length)return;const extra=ci===2&&hasInt?1:0;const g=gap(c.length+extra);const totV=c.reduce((a,n)=>a+n.v,0)+(ci===2&&hasInt?intV:0);ky=Math.min(ky,(H-g*(c.length+extra-1))/Math.max(1e-9,totV));});
  if(fixedMax)ky=Math.min(ky,Math.max(40,H-6*20)/fixedMax);
  const geo={nodes:{},links:{}};
- const NODE_W=W<440?9:12,pad=W<440?5:8;
- const xs=[pad,Math.round(W*(W<560?0.50:0.46)),W-pad-NODE_W];
- cols.forEach((c,ci)=>{const g=gap(c.length);const hh=c.reduce((a,n)=>a+Math.max(1.5,n.v*ky),0)+g*(c.length-1);let y=(H-hh)/2;
-  c.forEach(n=>{const h=Math.max(1.5,n.v*ky);geo.nodes[n.id]={x:xs[ci],w:NODE_W,y,h,v:n.v,col:ci,node:n};y+=h+g;});});
+ const NODE_W=W<440?8:11,pad=W<440?4:8;
+ const xs=[pad,Math.round(W*0.36),Math.round(W*0.67),W-pad-NODE_W];
+ cols.forEach((c,ci)=>{
+  const g=gap(c.length);
+  const hh=c.reduce((a,n)=>a+Math.max(1.5,n.v*ky),0)+g*(c.length-1);
+  let y=(H-hh)/2;
+  if(ci===2&&geo.nodes["r:int"]){
+   const topY=geo.nodes["r:int"].y+geo.nodes["r:int"].h+gap(cols[1].length);
+   y=topY+Math.max(0,(H-topY-hh)/2);
+  }
+  c.forEach(n=>{const h=Math.max(1.5,n.v*ky);geo.nodes[n.id]={x:xs[ci],w:NODE_W,y,h,v:n.v,col:ci,node:n};y+=h+g;});
+ });
  const twoLineMid=W<560,padTop=10,padBot=8;
  cols.forEach((c,ci)=>{let prev=-1e9;
-  const baseMin=ci===1&&twoLineMid?24:(ci===2?15:14);
-  const capMin=ci===1&&twoLineMid?28:(ci===2?18:16);
-  const avail=Math.floor((H-(ci===1?14:12))/Math.max(1,c.length));
+  const isMid=ci===1||ci===2;
+  const baseMin=isMid&&twoLineMid?24:(ci===3?15:14);
+  const capMin=isMid&&twoLineMid?28:(ci===3?18:16);
+  const avail=Math.floor((H-(isMid?14:12))/Math.max(1,c.length));
   const min=Math.max(baseMin,Math.min(capMin,avail));
   c.forEach((n,i)=>{const g=geo.nodes[n.id];let ly=g.y+g.h/2;if(i===0&&ly<padTop)ly=padTop;if(ly<prev+min)ly=prev+min;g.ly=ly;prev=ly;});
   const over=(c.length?geo.nodes[c[c.length-1].id].ly:0)-(H-padBot);if(over>0){for(let i=c.length-1;i>=0;i--){const g=geo.nodes[c[i].id];const mx=i===c.length-1?H-padBot:geo.nodes[c[i+1].id].ly-min;if(g.ly>mx)g.ly=mx;}c.forEach((n,i)=>{const g=geo.nodes[n.id];const mn=i===0?padTop:geo.nodes[c[i-1].id].ly+min;if(g.ly<mn)g.ly=mn;});}});
@@ -363,20 +445,21 @@ let ON=false,DOM=true,SEA=true,RESUMIDO=true,FUEL="o",YR=2026,FIXED=false,cur=nu
 const ROUTE_FOCUS={
  ormuz:{kind:"s",name:"Golfo → Ásia por Ormuz (petróleo)",fuel:"o"},
  suez:{kind:"s",name:"Golfo → Europa por Suez (petróleo)",fuel:"o"},
+ indico:{kind:"s",name:"Golfo → Ásia por Ormuz (petróleo)",fuel:"o"},
+ cabo:{kind:"s",name:"Golfo → Europa pelo Cabo da Boa Esperança (petróleo)",fuel:"o"},
  petroline:{kind:"p",name:"Petroline (Leste–Oeste)",fuel:"o"},
  fujairah:{kind:"p",name:FOCO==="om"?"Omã: Linha Principal (Marmul–Fahud–Mina al-Fahal)":"Habshan – Fujairah",fuel:"o"},
  med_pipe:{kind:"p",name:FOCO==="sa"?"Tapline (Trans-Arabian)":"Kirkuk – Ceyhan",fuel:"o"},
  jask:{kind:"p",name:"Goreh – Jask",fuel:"o"},
  ab_pipe:{kind:"p",name:"Arábia Saudita – Bahrein (AB)",fuel:"o"},
  gnl_ormuz:{kind:"g",name:FOCO==="ae"?"GNL de Das Island":"GNL de Ras Laffan",fuel:"g"},
- gnl_suez:{kind:"s",name:"Catar → Europa por Suez (GNL)",fuel:"g"},
  gnl_om:{kind:"g",name:"GNL de Qalhat (Sur)",fuel:"g"},
  dolphin:{kind:"p",name:"Dolphin (Catar–Emirados–Omã)",fuel:"g"},
  ir_pipe:{kind:"p",name:"Tabriz – Ancara (Irã–Turquia)",fuel:"g"}
 };
 function focusNode(n){
  if(!n||!window.__atlasFocus)return;
- if(n.id==="b:Outros"||n.id==="b:Outros campos"||n.id==="r:out"||n.id==="d:out"||n.id==="d:oth"||n.id.startsWith("d:g"))return;
+ if(n.id==="b:Outros"||n.id==="b:Outros campos"||n.id==="r:out"||n.id==="c:med_term"||n.id==="d:out"||n.id==="d:oth"||n.id.startsWith("d:g"))return;
  if(n.col===0){
   if(FOCO)window.__atlasFocus({kind:"f",name:n.lab,fuel:FUEL});
   else window.__atlasFocus({kind:"c",country:n.lab});
@@ -388,6 +471,15 @@ function focusNode(n){
    else window.__atlasFocus({kind:"p",route:n.lab,fuel:FUEL});
   }
  }else if(n.col===2){
+  const k=n.id.slice(2);
+  if(FUEL==="g"){
+   if(k==="suez"||k==="cabo")window.__atlasFocus({kind:"s",name:"Catar → Europa por Suez (GNL)",fuel:"g"});
+   else if(k==="indico")window.__atlasFocus({kind:"s",name:"Catar → Ásia (GNL)",fuel:"g"});
+  }else{
+   const spec=ROUTE_FOCUS[k];
+   if(spec)window.__atlasFocus(spec);
+  }
+ }else if(n.col===3){
   window.__atlasFocus({kind:"c",country:n.id==="d:Interno"?(FOCO?FOCO_NOME:"Golfo Pérsico"):n.lab});
  }
 }
@@ -408,20 +500,20 @@ function apply(){
    const onClick=()=>{const gNow=cur&&cur.nodes[id];if(gNow)focusNode(gNow.node);};
    e.rect.addEventListener("click",onClick);e.lab.addEventListener("click",onClick);
    e.tspan1=el("tspan",{class:"sk-n"},e.lab);e.tspan2=el("tspan",{class:"sk-v"},e.lab);e.tt=el("title",{},e.rect);}
-  const n=g.node;const c=n.col===2?CL[n.cls]:(n.col===1?(n.key==="ormuz"?"var(--sk-ormuz)":(n.key==="suez"?"var(--sk-suez)":(n.dom?"#8a8880":"#5c5a55"))):"#5c5a55");
-  const canFocus=!(id==="b:Outros"||id==="b:Outros campos"||id==="r:out"||id==="d:out"||id==="d:oth"||id.startsWith("d:g"));
+  const n=g.node;const c=n.col===3?CL[n.cls]:((n.col===1||n.col===2)?(n.key==="ormuz"?"var(--sk-ormuz)":(n.key==="suez"?"var(--sk-suez)":(n.dom?"#8a8880":"#5c5a55"))):"#5c5a55");
+  const canFocus=!(id==="b:Outros"||id==="b:Outros campos"||id==="r:out"||id==="c:med_term"||id==="d:out"||id==="d:oth"||id.startsWith("d:g"));
   e.rect.classList.toggle("sk-go",canFocus);e.lab.classList.toggle("sk-go",canFocus);
   e.lab.classList.toggle("sk-key-ormuz",n.key==="ormuz");e.lab.classList.toggle("sk-key-suez",n.key==="suez");
   e.rect.setAttribute("x",g.x);e.rect.setAttribute("y",g.y);e.rect.setAttribute("width",g.w);e.rect.setAttribute("height",Math.max(0,g.h));e.rect.setAttribute("fill",c);e.rect.setAttribute("opacity",g.op==null?1:g.op);
-  const col=n.col,compact=SIZE.w<620,twoLineMid=col===1&&SIZE.w<560;
-  const fw=SIZE.w<560?16:20,fh=SIZE.w<560?12:15;
+  const col=n.col,compact=SIZE.w<760,twoLineMid=(col===1||col===2)&&SIZE.w<560;
+  const fw=SIZE.w<560?15:19,fh=SIZE.w<560?11:14;
   let tx,anchor;
-  if(col===0){tx=g.x+g.w+6;anchor="start";}
-  else if(col===1){tx=g.x-6;anchor="end";}
-  else{tx=g.x-(n.flag?fw+6:6);anchor="end";}
+  if(col===0){tx=g.x+g.w+5;anchor="start";}
+  else if(col===1||col===2){tx=g.x-5;anchor="end";}
+  else{tx=g.x-(n.flag?fw+5:5);anchor="end";}
   e.lab.setAttribute("x",tx);e.lab.setAttribute("text-anchor",anchor);e.lab.setAttribute("opacity",g.op==null?1:g.op);
   const rawLab=compact&&SHORT_LAB[n.lab]?SHORT_LAB[n.lab]:n.lab;
-  const maxCh=SIZE.w<440?(col===1?18:14):(SIZE.w<560?(col===1?20:17):99);
+  const maxCh=SIZE.w<440?((col===1||col===2)?15:12):(SIZE.w<620?((col===1||col===2)?19:16):99);
   const labTxt=rawLab.length>maxCh?rawLab.slice(0,maxCh-1)+"…":rawLab;
   if(twoLineMid){
    e.lab.setAttribute("y",g.ly);
@@ -447,8 +539,8 @@ function apply(){
   const xm=(g.x0+g.x1)/2,ya=g.y0+g.w/2,yb=g.y1+g.w/2;
   e.setAttribute("d","M"+g.x0+","+ya+"C"+xm+","+ya+" "+xm+","+yb+" "+g.x1+","+yb);
   e.setAttribute("stroke-width",Math.max(0,g.w));
-  const colr=g.kind==="bm"?"var(--sk-flow)":CL[g.cls||"om"];e.setAttribute("stroke",colr);
-  e.setAttribute("stroke-opacity",(g.kind==="bm"?.55:.5)*(g.op==null?1:g.op));
+  const colr=(g.kind==="bm"||g.kind==="mc")?"var(--sk-flow)":CL[g.cls||"om"];e.setAttribute("stroke",colr);
+  e.setAttribute("stroke-opacity",(g.kind==="bm"?.55:(g.kind==="mc"?.48:.5))*(g.op==null?1:g.op));
   e.tt.textContent=tipLink(g);
  });
  linkEls.forEach((e,k)=>{if(!lids.has(k)){e.remove();linkEls.delete(k);}});
@@ -511,7 +603,7 @@ function render(instant){
  const W=Math.round(r.width),H=Math.round(r.height);SIZE={w:W,h:H};
  svg.setAttribute("viewBox","0 0 "+W+" "+H);
  $("#skMsg").hidden=true;
- const L=legend(),present=new Set(M.nodes.filter(n=>n.col===2).map(n=>n.cls));
+ const L=legend(),present=new Set(M.nodes.filter(n=>n.col===3).map(n=>n.cls));
  leg.innerHTML=CORDER.filter(c=>present.has(c)).map(c=>'<span class="sk-chip" data-c="'+c+'"><i style="background:'+CL[c]+'"></i>'+esc(L[c])+'</span>').join("");
  $("#skSub").textContent="Largura proporcional à vazão, em "+(FUEL==="g"?"milhões de m³ por dia (Mm³/d)":"milhares de barris por dia (kbpd)")+". Produção ≈ "+fmt(M.Pall)+" "+M.unit+(M.dom?"":"; exportação ≈ "+fmt(M.E)+", interno ≈ "+fmt(M.Dreal)+" (fora do desenho)")+(M.sea?"":"; rotas marítimas ocultas")+".";
  $("#skFoot").innerHTML=foot();
@@ -521,9 +613,12 @@ function render(instant){
 window.fluxosRender=render;
 function foot(){
  const g=FUEL==="g";
- const base=g?"Produção comercializada: Energy Institute (Statistical Review 2026); distribuição por rotas de GNL (GIIGNL) e gasodutos regionais (Dolphin, Tabriz–Ancara, Irã–Iraque) estimada."
-  :"Produção por país/campo e exportações: Energy Institute (Statistical Review 2026), OPEP e JODI; divisão entre Ormuz, Bab al-Mandeb/Suez, Petroline, Fujairah, oleodutos mediterrâneos e Goreh–Jask estimada.";
- return "<b>Fontes e premissas.</b> "+base+" Valores anuais interpolados entre anos de referência. "+(g?"1 bcm/ano ≈ 2,74 Mm³/d. ":"1 Mt/ano ≈ 20,08 kbpd. ")+"Bandeiras: flag-icons (MIT).";
+ const regra=g
+  ?"<b>Regra das 4 colunas (sem dupla contagem).</b> <b>(1) Origens</b> → <b>(2) Saída do Golfo e gasodutos</b> (volume total real de GNL que cruza o <b>Estreito de Ormuz</b>, além de Qalhat/Omã, Dolphin e dutos do Irã) → <b>(3) Corredor marítimo / acesso</b> (divide o transporte marítimo entre <b>Bab al-Mandeb · Mar Vermelho · Suez</b> rumo à Europa/Mediterrâneo, <b>Oceano Índico / Malaca</b> rumo à Ásia, <b>Cabo da Boa Esperança</b> e entregas regionais) → <b>(4) Destinos</b>. Um metaneiro do Catar para a Europa aparece em Ormuz e em seguida em Bab al-Mandeb/Suez sem duplicar o volume total."
+  :"<b>Regra das 4 colunas (sem dupla contagem).</b> <b>(1) Origens</b> → <b>(2) Saída do Golfo e dutos</b> (mostra o volume total real que cruza o <b>Estreito de Ormuz</b>, além dos desvios: Petroline/Yanbu, Golfo de Omã/Fujairah, oleodutos ao Mediterrâneo e Goreh–Jask, limitados às capacidades reais em <code>FLOW</code>) → <b>(3) Corredor marítimo / acesso</b> (divide o fluxo marítimo entre <b>Bab al-Mandeb · Mar Vermelho · Suez</b>, <b>Oceano Índico / Malaca</b> rumo à Ásia, <b>Cabo da Boa Esperança</b> rumo ao Atlântico e <b>Mediterrâneo / dutos regionais</b>) → <b>(4) Destinos</b>. Assim, um petroleiro do Golfo para a Europa cruza primeiro Ormuz e depois Bab al-Mandeb/Suez — e o petróleo da Petroline (Yanbu) também alimenta Suez — sem contar o mesmo barril duas vezes.";
+ const base=g?"Produção comercializada: Energy Institute (Statistical Review 2026); distribuição por rotas de GNL (GIIGNL) e gasodutos regionais (Dolphin, Tabriz–Ancara, Irã–Iraque) estimada por afinidade de destino e balanceamento iterativo (IPF)."
+  :"Produção por país/campo e exportações: Energy Institute (Statistical Review 2026), OPEP e JODI; divisão entre saídas do Golfo e corredores marítimos estimada a partir das capacidades dos dutos, afinidade geográfica por destino e balanceamento iterativo (IPF).";
+ return regra+"<br><br><b>Fontes e premissas.</b> "+base+" Valores anuais interpolados entre anos de referência. "+(g?"1 bcm/ano ≈ 2,74 Mm³/d. ":"1 Mt/ano ≈ 20,08 kbpd. ")+"Bandeiras: flag-icons (MIT).";
 }
 window.fluxosFonte=()=>"<b>Fluxos.</b> "+foot();
 
