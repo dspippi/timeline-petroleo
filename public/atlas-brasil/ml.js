@@ -793,13 +793,13 @@ function refresh(){
       tk:/^(Tupi|Mero|Búzios)( \(|$)/.test(d.n)?-1e7-b:-b,
       tp:d.n+(d.st==="und"?" · não desenvolvido":d.st==="dev"?` · previsto ≈${d.y}`:(early&&!(d.y<=Y)?` · ainda sem produção (início ≈${d.y||"indefinido"})`:` · produção desde ${d.e?"≈":""}${d.y}`))+(pr&&C.fprodTxt(d,Y)?` · ${Yp}: ${C.fprodTxt(d,Y)}`:"")}));});
   (C.PIPES||[]).forEach((d,i)=>{if(!d.L)return;let s=C.pipeStatus(d,Y);const early=s==="hide"&&!!TR&&TR.P.has(d.n)&&!(d.yHide&&Y>=d.yHide);if(early)s="plan";if(s==="hide"||!(d.t==="ref"?pr2:d.t==="oil"?po:pg))return;
-    const se=sD===d,fl=C.flowAt&&C.flowAt(d,Math.min(Y,2025)),hasFlow=!!(fl&&fl.v>=0.5);
+    const se=sD===d,fl=C.flowAt&&C.flowAt(d,Math.min(Y,2026)),hasFlow=!!(fl&&fl.v>=0.5);
     if(s==="on"?!g("lPip",true):!(pl||se||early||(s==="dead"&&hasFlow&&g("lPip",true))))return;
     const ac=C.activeBy(d.ops),hl=ac&&C.hlOn(),fw=C.flowWidth(d,Y),tn=!TR||TR.P.has(d.n)||hl,w0=(s==="dead"?Math.max(fw??0,3.4):(fw??2.2))+(se?2.3:0),w=TR&&tn?Math.max(w0,4.0):w0,t=C.flowText(d,Y),co=C.pL(d).map(unw);
     const nm=g("lPname",false)&&tn?glyph(d.n.replace(/ \(.*\)$/,"")):"";if((nm&&TR)||(!TR&&se))PT.push({co,nm:glyph(d.n.replace(/ \(.*\)$/,""))});
     const pc=d.t==="ref"?rf:d.t==="oil"?oil:gas;
     const ft=feat({type:"MultiLineString",coordinates:co},{i,n:d.n,nm:TR?"":nm,s,w,c:pc,op:(s==="on"?.9:s==="plan"?.85:.7)*(ac?1:.12)*(tn?1:.1),sel:se?1:0,hl:hl?1:0,tg:TR&&tn?1:0,
-      tp:d.n+(early?` · ainda não em operação (desde ${d.y||d.yp||"data indefinida"})`:"")+(t?` · ${Math.min(Y,2025)}: ${t}`:"")});
+      tp:d.n+(early?` · ainda não em operação (desde ${d.y||d.yp||"data indefinida"})`:"")+(t?` · ${Math.min(Y,2026)}: ${t}`:"")});
     V.push({d,k:"ln",co,col:pc});
     (drawSet.has(d)?PD:Pp).push(ft);});
   const on=g("lSea",true),po2=g("pOil",true),pg2=g("pGas",true),prS=g("pRef",true);

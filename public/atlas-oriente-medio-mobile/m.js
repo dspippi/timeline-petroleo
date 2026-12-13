@@ -174,11 +174,11 @@ function showField(d){
  ${notes.length?notes.map(p=>`<p>${md(p)}</p>`).join(""):(d.d?`<p>${esc(d.d)}</p>`:"")}${d.ops&&d.ops.length?`<b style="font-size:13px">Operadores</b>${opList(d.ops,YEAR)}`:""}`);
 }
 function showPipe(d){
- const s=pipeStatus(d,Math.min(YEAR,YMAX)),fl=flowAt(d,Math.min(YEAR,2025));
+ const s=pipeStatus(d,Math.min(YEAR,YMAX)),fl=flowAt(d,Math.min(YEAR,2026));
  const st={on:"em operação",dead:"parado ou desativado",plan:"planejado"}[s]||"";
  const ds=(Array.isArray(d.desc)?d.desc:[d.desc]).filter(Boolean);
  openSheet(`<h3>${esc(d.n)}</h3><div class="sub">${d.t==="oil"?"Oleoduto":"Gasoduto"} · desde ${d.y} · ${st}</div>
- ${fl&&fl.v>=0.2?`<div class="big ${d.t==="oil"?"o":"g"}">${fl.est?"≈ ":""}${fmtN(fl.v)} ${fl.u} <small style="font-size:12px;color:var(--mute);font-weight:400">(${Math.min(YEAR,2025)})</small></div>`:""}
+ ${fl&&fl.v>=0.2?`<div class="big ${d.t==="oil"?"o":"g"}">${fl.est?"≈ ":""}${fmtN(fl.v)} ${fl.u} <small style="font-size:12px;color:var(--mute);font-weight:400">(${Math.min(YEAR,2026)})</small></div>`:""}
  ${ds.slice(0,2).map(p=>`<p>${md(p)}</p>`).join("")}${d.ops&&d.ops.length?`<b style="font-size:13px">Operadores</b>${opList(d.ops,YEAR)}`:""}`);
 }
 function showSea(d){
@@ -237,8 +237,8 @@ $("#cap").onclick=()=>{const e=eraOf(YEAR),it=eraItems();openSheet(`<h3>${esc(e[
 
 // ---------- gráfico ----------
 const cs=$("#chart");
-const DMIN=1900,DMAX=2025,GKM=3.1863;// 1 Mtep/ano ≈ 3,186 Mm³/d (fator do Energy Institute)
-let FROM=1900,TO=2025;
+const DMIN=1900,DMAX=2026,GKM=3.1863;// 1 Mtep/ano ≈ 3,186 Mm³/d (fator do Energy Institute)
+let FROM=1900,TO=2026;
 const HAS_FX=typeof FX!=="undefined"&&Object.keys(FX).length>0;
 const TG={o:true,g:true,p:false,fx:false,eu:true,jkm:false,net:false};
 let WV="p";
@@ -287,7 +287,7 @@ const BC=n=>P_COL.get(n)||BCOLS[Math.max(0,BASINS.findIndex(b=>b.n===n))%BCOLS.l
 // comércio por país
 const TPAL=["#4e79a7","#f28e2b","#e15759","#76b7b2","#edc948","#ff9da7","#9c755f","#2f6497","#d37295","#a0cbe8","#8cd17d","#b6992d"];
 const tNorm=n=>String(n||"").replace(/\s*\(.*\)\s*$/,"").trim();
-function tradeAt(y){const T=typeof TRADE!=="undefined"?TRADE:[];y=Math.min(y,2025);let i=-1;T.forEach((b,j)=>{if(b.y<=y)i=j;});if(i<0)return null;
+function tradeAt(y){const T=typeof TRADE!=="undefined"?TRADE:[];y=Math.min(y,2026);let i=-1;T.forEach((b,j)=>{if(b.y<=y)i=j;});if(i<0)return null;
  let s0=0;for(let j=i;j>=0;j--)if(T[j].brk){s0=j;break;}
  const out={};
  ["oe","ge","oi","gi"].forEach(k=>{let p=-1;for(let j=i;j>=s0;j--)if(T[j][k]){p=j;break;}if(p<0){out[k]=[];return;}
@@ -579,7 +579,7 @@ const SK_SHORT_LAB={
  "Gasodutos do Irã (Turquia, Iraque, Cáspio)":"Dutos do Irã"
 };
 function skOrigins(f,y,P){
- const yRef=Math.min(y,2025);
+ const yRef=Math.min(y,2026);
  if(!FOCO){
   let bv=PAISES.map(p=>[p.n,bAt((BPROD[p.n]||{})[f],yRef)]).filter(r=>r[1]>0.05);
   let sb=bv.reduce((a,r)=>a+r[1],0);
@@ -768,10 +768,10 @@ if(skSvgEl){skSvgEl.innerHTML='<g id="skL"></g><g id="skN"></g><g id="skT"></g>'
 const skMk=(tag,attrs,parent)=>{const e=document.createElementNS(SVGNS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;};
 const skFmt=v=>(v>=10?Math.round(v):Math.round(v*10)/10).toLocaleString("pt-BR");
 const skEase=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-function skFixedMax(){if(!SK_FIXED)return null;let m=0;const a=CFUEL==="o"?1912:1955;for(let y=a;y<=2025;y++){const p=skProd(CFUEL,y);if(p&&p>m)m=p;}return m;}
+function skFixedMax(){if(!SK_FIXED)return null;let m=0;const a=CFUEL==="o"?1912:1955;for(let y=a;y<=2026;y++){const p=skProd(CFUEL,y);if(p&&p>m)m=p;}return m;}
 function skOpenNodeSheet(id){
  if(!SK_CUR||!SK_CUR.nodes[id]||!SK_MODEL)return;
- const g=SK_CUR.nodes[id],n=g.node,u=SK_MODEL.unit,yShow=Math.min(YEAR,2025);
+ const g=SK_CUR.nodes[id],n=g.node,u=SK_MODEL.unit,yShow=Math.min(YEAR,2026);
  let extra="";
  if(n.desc)extra+=`<p>${esc(n.desc)}</p>`;
  if(n.col===1&&n.known&&n.F!=null)extra+=`<p>Capacidade/vazão de referência: <b>≈ ${skFmt(n.F)} ${u}</b></p>`;
@@ -788,7 +788,7 @@ function skOpenNodeSheet(id){
 function skReadout(){
  const el=$("#readout");if(!el)return;
  const M=SK_MODEL;if(!M){el.innerHTML="";return;}
- const yShow=Math.min(YEAR,2025);
+ const yShow=Math.min(YEAR,2026);
  if(M.empty){el.innerHTML=`<b>${YEAR}</b> · ${esc(M.msg)}`;return;}
  const u=M.unit;
  if(SK_SEL&&SK_CUR){
@@ -899,7 +899,7 @@ function skTweenTo(tgt,instant){
 }
 function skRender(instant){
  if(VIEW!=="chart"||CM!=="f"||!skSvgEl)return;
- let M=skBuild(CFUEL,Math.min(YEAR,2025),SK_DOM,SK_SEA);
+ let M=skBuild(CFUEL,Math.min(YEAR,2026),SK_DOM,SK_SEA);
  if(SK_RESUMIDO&&!M.empty)M=skSummarize(M);
  SK_MODEL=M;
  if(M.empty){

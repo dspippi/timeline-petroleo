@@ -100,7 +100,7 @@ const interp=(T,y)=>{if(!T||T[y]!=null)return T&&T[y]!=null?{v:T[y],i:false}:nul
 const arrAt=(A,y)=>{if(!A||!A.length||y<A[0][0])return 0;y=Math.min(y,2026);for(let i=1;i<A.length;i++)if(y<=A[i][0]){const [a,va]=A[i-1],[b,vb]=A[i];return va+(vb-va)*(y-a)/(b-a);}return A[A.length-1][1];};
 const cpAt=(A,y)=>{if(!A||!A.length||y<A[0][0])return 0;for(let i=1;i<A.length;i++)if(y<=A[i][0]){const[a,va]=A[i-1],[b,vb]=A[i];return va+(vb-va)*(y-a)/(b-a);}return A[A.length-1][1];};
 function flowAt(n,Y){const F=typeof FLOW!=="undefined"&&FLOW[n];if(!F)return null;const ks=Object.keys(F.p).map(Number).sort((a,b)=>a-b);if(!ks.length||Y<ks[0])return null;let v;if(Y>=ks[ks.length-1])v=F.p[ks[ks.length-1]];else{const a=ks.filter(k=>k<=Y).pop(),b=ks.find(k=>k>Y);v=F.p[a]+(F.p[b]-F.p[a])*(Y-a)/(b-a);}return F.u==="bcm"?v*KG:v*KO;}
-function tradeAt(y){const T=typeof TRADE!=="undefined"?TRADE:[];y=Math.min(y,2025);let i=-1;T.forEach((b,j)=>{if(b.y<=y)i=j;});if(i<0)return null;
+function tradeAt(y){const T=typeof TRADE!=="undefined"?TRADE:[];y=Math.min(y,2026);let i=-1;T.forEach((b,j)=>{if(b.y<=y)i=j;});if(i<0)return null;
  let s0=0;for(let j=i;j>=0;j--)if(T[j].brk){s0=j;break;}
  const out={y,ref:T[i].y,ref2:null};
  ["oe","ge","oi","gi"].forEach(k=>{let p=-1;for(let j=i;j>=s0;j--)if(T[j][k]){p=j;break;}if(p<0){out[k]=[];return;}
@@ -135,7 +135,7 @@ const SYN=(()=>{const o={};const mk=(nm,ns)=>{const r={};for(const k of ["o","g"
 const wv=(c,k,y)=>{const d=(WPD&&WPD.c&&WPD.c[c]&&WPD.c[c][k])||(SYN[c]&&SYN[c][k]);if(!d)return null;const i=y-d[0];const v=i>=0&&i<d[1].length?d[1][i]:null;return v==null?null:v*(k==="o"?WKO:WKG);};
 
 const TABS=[];
-TABS.push({id:"nac",t:`Séries (${FOCO_NOME})`,y0:1912,y1:2025,showSup:true,
+TABS.push({id:"nac",t:`Séries (${FOCO_NOME})`,y0:1912,y1:2026,showSup:true,
  d:`Totais de ${FOCO_NOME} usados nos gráficos e no comércio exterior. Petróleo guardado em Mt/ano e mostrado em kbpd (× 20,08); gás natural em bcm/ano mostrado em Mm³/d (× 1000/365). Preços internacionais (Brent, TTF, JKM) em dólares; câmbio em moeda local por US$ quando um país está selecionado.`,
  cols:()=>{
   const oilD=typeof OIL!=="undefined"?OIL:{},gasD=typeof GAS!=="undefined"?GAS:{},toD=typeof TTOT!=="undefined"&&TTOT.o?TTOT.o:{},tgD=typeof TTOT!=="undefined"&&TTOT.g?TTOT.g:{};
@@ -154,7 +154,7 @@ TABS.push({id:"nac",t:`Séries (${FOCO_NOME})`,y0:1912,y1:2025,showSup:true,
   }
   return cols;
  }});
-function fieldTab(id,t,kind,unit,y0){TABS.push({id,t,y0,y1:2025,
+function fieldTab(id,t,kind,unit,y0){TABS.push({id,t,y0,y1:2026,
  d:`Produção aproximada de cada campo do atlas (${unit}), filtrada pelo foco atual (${FOCO_NOME}). Colunas cinza comparam a soma dos campos listados com o total.`,
  cols:()=>{const FL=typeof FIELDS!=="undefined"?FIELDS:[],FP=typeof FPROD!=="undefined"?FPROD:{};
   const F=FL.filter(f=>f.t===kind&&(!FOCO||f.k===FOCO)&&FP[f.n]).sort((a,b)=>(FP[a.n][0]?FP[a.n][0][0]:9999)-(FP[b.n][0]?FP[b.n][0][0]:9999));
@@ -167,7 +167,7 @@ function fieldTab(id,t,kind,unit,y0){TABS.push({id,t,y0,y1:2025,
    {id:"pc",label:"Campos / Total",unit:"%",sum:1,get:y=>{const n=nat(y);return n?{v:100*sumR(y)/n,a:false,over:sumR(y)>n*1.02}:null;}},...cs];}});}
 fieldTab("fo","Campos de petróleo","oil","kbpd",1912);
 fieldTab("fg","Campos de gás","gas","Mm³/d",1991);
-function basTab(id,t,f,unit,y0){TABS.push({id,t,y0,y1:2025,
+function basTab(id,t,f,unit,y0){TABS.push({id,t,y0,y1:2026,
  d:`Produção dos 8 países do Golfo (${unit}), baseada no Energy Institute (via OWID) e estimativas históricas para Omã e Bahrein.`,
  cols:()=>{const BP=typeof BPROD!=="undefined"?BPROD:{};const B=Object.keys(BP);const k=f==="o"?KO:KG,N=f==="o"?PROD[""].o:PROD[""].g;
   const cs=B.map(b=>{const A=anchors(BP[b][f]);return {id:b,label:b,unit,src:y=>sAt("BAS",y)||{k:"EI",t:"of"},get:y=>{const v=arrAt(BP[b][f],y);return v>0?{v,a:A.has(y),raw:fmt(v)+" "+unit}:null;}};});
@@ -178,7 +178,7 @@ function basTab(id,t,f,unit,y0){TABS.push({id,t,y0,y1:2025,
 basTab("bo","Países, petróleo","o","kbpd",1912);
 basTab("bg","Países, gás","g","Mm³/d",1955);
 function compTab(id,t,fuel,unit,y0){
- TABS.push({id,t,y0,y1:2025,
+ TABS.push({id,t,y0,y1:2026,
   d:`Participação aproximada por empresa operadora em ${FOCO_NOME} (${unit}). “Outras” é a diferença entre o total e as empresas listadas.`,
   cols:()=>{const CP=fuel==="o"?(typeof COMPPROD!=="undefined"?COMPPROD:{}):(typeof COMPPRODG!=="undefined"?COMPPRODG:{}),CM=typeof COMP!=="undefined"?COMP:[];
    const fac=fuel==="o"?KO:KG,rawU=fuel==="o"?"Mt/ano":"bcm/ano";
@@ -192,7 +192,7 @@ function compTab(id,t,fuel,unit,y0){
 }
 compTab("empo","Empresas (petróleo)","o","kbpd",1912);
 compTab("empg","Empresas (gás)","g","Mm³/d",1955);
-function tradeTab(id,t,k,dir,unit,y0){const fk=k+dir;TABS.push({id,t,y0,y1:2025,showSrcCol:true,
+function tradeTab(id,t,k,dir,unit,y0){const fk=k+dir;TABS.push({id,t,y0,y1:2026,showSrcCol:true,
  d:`Comércio exterior de ${FOCO_NOME} por país parceiro (${unit}). Anos intermediários interpolados; “Fonte do ano” repete TSRC.`,
  cols:()=>{const TR=typeof TRADE!=="undefined"?TRADE:[];const cv=k==="g"?KG:1;const names=new Set();TR.forEach(r=>Object.keys(r[fk]||{}).forEach(n=>names.add(n)));
   const tot={};[...names].forEach(n=>tot[n]=0);TR.forEach(r=>Object.entries(r[fk]||{}).forEach(([n,v])=>tot[n]+=v));
@@ -213,7 +213,7 @@ tradeTab("co","Comércio, petróleo (exp.)","o","e","kbpd",1950);
 tradeTab("coi","Comércio, petróleo (imp.)","o","i","kbpd",1950);
 tradeTab("cg","Comércio, gás (exp.)","g","e","Mm³/d",1970);
 tradeTab("cgi","Comércio, gás (imp.)","g","i","Mm³/d",1970);
-TABS.push({id:"dut",t:"Dutos",y0:1912,y1:2025,
+TABS.push({id:"dut",t:"Dutos",y0:1912,y1:2026,
  d:"Vazão média anual estimada de cada duto, como a espessura no mapa e a ficha do duto: gás em Mm³/d, petróleo em kbpd.",
  cols:()=>{const FL=typeof FLOW!=="undefined"?FLOW:{};return Object.keys(FL).map(n=>{const F=FL[n];return {id:n,label:n,unit:(F.u==="bcm"?"Mm³/d":"kbpd")+(F.m==="d"?" · dado":" · ≈"),src:()=>F.m==="d"?{k:"EI",t:"of"}:{k:"CAP",t:"est"},get:y=>{const v=flowAt(n,y);return v!=null&&v>0?{v,a:F.p[y]!=null,raw:fmt(F.p[y]!=null?F.p[y]:null)+(F.u==="bcm"?" bcm/ano":" Mt/ano")}:null;}};});}});
 TABS.push({id:"wld",t:"Mundo (EI)",y0:1900,y1:2024,

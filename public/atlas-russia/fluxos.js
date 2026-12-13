@@ -47,7 +47,7 @@ const FLAG={"Rússia":"ru","Belarus":"by","Cazaquistão":"kz","Quirguistão":"kg
 const flagOf=(n,y)=>n==="Rússia"&&y<=1991?null:(FLAG[n]||null);
 
 /* ---------- séries ---------- */
-const Y_MAX=2025;
+const Y_MAX=2026;
 function ip(T,y){ // T: objeto ano→valor; interpola, mantém o último valor depois do fim
  if(!T)return null;const ks=Object.keys(T).map(Number).sort((a,b)=>a-b);if(!ks.length||y<ks[0])return null;
  if(y>=ks[ks.length-1])return T[ks[ks.length-1]];
@@ -176,7 +176,7 @@ function build(f,y,dom,sea){
 
  /* bacias */
  let bas=BASINS.map(b=>b.n).filter(n=>BPROD[n]);
- const raw=n=>{const v=bAt(BPROD[n][f],Math.min(y,2025));return v;};
+ const raw=n=>{const v=bAt(BPROD[n][f],Math.min(y,2026));return v;};
  const elig=y>=1992?bas.filter(n=>RUSSIAN.has(n)):bas;
  let bv=elig.map(n=>[n,raw(n)]).filter(r=>r[1]>0.01);
  let sb=bv.reduce((a,r)=>a+r[1],0);
@@ -296,7 +296,7 @@ box.innerHTML='<div class="sk-head"><b id="skTitle"></b><div class="sk-btns"><bu
 let svg,gl,gn,gt,gf;
 function attach(){const fig=$("#fig");if(!fig)return;fig.appendChild(box);svg=box.querySelector("#skSvg");
  svg.innerHTML='<g id="skL"></g><g id="skN"></g><g id="skT"></g>';gl=svg.querySelector("#skL");gn=svg.querySelector("#skN");gt=svg.querySelector("#skT");}
-let ON=false,DOM=true,SEA=true,RESUMIDO=true,FUEL="o",YR=2025,FIXED=false,cur=null,anim=null,TARGET=null,MODEL=null,SIZE={w:0,h:0};
+let ON=false,DOM=true,SEA=true,RESUMIDO=true,FUEL="o",YR=2026,FIXED=false,cur=null,anim=null,TARGET=null,MODEL=null,SIZE={w:0,h:0};
 const ROUTE_FOCUS={
  // Petróleo (o)
  dr:{kind:"p",name:"Druzhba",fuel:"o"},
@@ -337,7 +337,7 @@ const el=(tag,attrs,parent)=>{const e=document.createElementNS(SVGNS,tag);for(co
 const fmt=v=>{const r=v>=10?Math.round(v):Math.round(v*10)/10;return r.toLocaleString("pt-BR");};
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 
-function fixedMax(){if(!FIXED)return null;let m=0;const a=FUEL==="o"?1900:1960;for(let y=a;y<=2025;y++){const p=production(FUEL,y);if(p&&p>m)m=p;}return m;}
+function fixedMax(){if(!FIXED)return null;let m=0;const a=FUEL==="o"?1900:1960;for(let y=a;y<=2026;y++){const p=production(FUEL,y);if(p&&p>m)m=p;}return m;}
 
 function snapshot(){ // estado atual interpolado
  return cur?JSON.parse(JSON.stringify(cur)):{nodes:{},links:{}};}
@@ -423,7 +423,7 @@ function titleOf(M){const F=FUEL==="g"?"Gás":"Petróleo";return F+" da "+(M.y<=
 function render(instant){
  if(!ON||!svg)return;
  let M=build(FUEL,YR,DOM,SEA);if(RESUMIDO&&!M.empty)M=summarizeModel(M);MODEL=M;
- const yShow=(YR>=2026?2025:YR),fLab=(FUEL==="g"?"Fluxos de gás (Mm³/d)":"Fluxos de petróleo (kbpd)");
+ const yShow=Math.min(YR,2026),fLab=(FUEL==="g"?"Fluxos de gás (Mm³/d)":"Fluxos de petróleo (kbpd)");
  $("#skTitle").textContent=fLab+" · "+yShow;
  const it=$("#skInfoTitle");if(it)it.textContent=titleOf(M)+" · "+yShow;
  const leg=$("#skLeg");
@@ -448,7 +448,7 @@ function foot(M){
 window.fluxosFonte=()=>"<b>Fluxos.</b> "+foot(MODEL||{});
 
 /* ---------- ligação com o resto do atlas ---------- */
-function readYear(){const i=$("#year");if(!i)return 2025;const t=i.getAttribute("aria-valuetext")||"";const m=t.match(/\d{4}/);let y=m?+m[0]:(/hoje/i.test(t)?2025:2025);return Math.min(y,2025);}
+function readYear(){const i=$("#year");if(!i)return 2026;const t=i.getAttribute("aria-valuetext")||"";const m=t.match(/\d{4}/);let y=m?+m[0]:(/hoje/i.test(t)?2026:2026);return Math.min(y,2026);}
 function readFuel(){const b=document.querySelector("#cfuel button.on");return b&&b.dataset.f==="g"?"g":"o";}
 function readMode(){const b=document.querySelector("#cmode button.on");return b?b.dataset.m:"";}
 let pend=0,pollTimer=0;

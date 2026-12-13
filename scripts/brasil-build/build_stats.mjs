@@ -81,6 +81,8 @@ for (let y = 1965; y <= 2024; y++) {
 }
 // 2025 estimate: ANP record ~3,775 kbpd (~188.0 Mt at KO=20.08) as Búzios reaches 1 Mbpd
 OIL[2025] = 188.0;
+// 2026 estimate: ANP Jan-Oct 2026 ~4,350 kbpd (~216.6 Mt) driven by Búzios/Mero FPSOs
+OIL[2026] = 216.6;
 
 // Historical pre-1970 marketed associated gas (Recôncavo local industrial use) + EI 1970-2024 + 2025 est.
 const HIST_GAS_BCM = {
@@ -97,12 +99,15 @@ for (let y = 1970; y <= 2024; y++) {
 }
 // 2025 estimate: Rota 3 / Itaboraí UPGN ramp-up lifts marketed gas to ~24.5 bcm (~67.1 Mm3/d)
 GAS[2025] = 24.5;
+// 2026 estimate: ~28.5 bcm (~78 Mm3/d) with Rota 3 full ramp-up
+GAS[2026] = 28.5;
 
 const BIOFUELS = {};
 for (let y = 1990; y <= 2024; y++) {
   BIOFUELS[y] = Number(eiBioKboed[y].toFixed(2));
 }
 BIOFUELS[2025] = 528.0; // EPE/ANP 2025 ethanol + biodiesel growth
+BIOFUELS[2026] = 550.0; // 2026 est.
 
 const OILT = {};
 const GAST = {};
@@ -116,7 +121,7 @@ const FX = {
   2006: 2.18, 2007: 1.95, 2008: 1.83, 2009: 2.00, 2010: 1.76, 2011: 1.67,
   2012: 1.95, 2013: 2.16, 2014: 2.35, 2015: 3.33, 2016: 3.49, 2017: 3.19,
   2018: 3.65, 2019: 3.94, 2020: 5.16, 2021: 5.39, 2022: 5.16, 2023: 5.00,
-  2024: 5.39, 2025: 5.65
+  2024: 5.39, 2025: 5.65, 2026: 5.55
 };
 
 // ---------------------------------------------------------------------------

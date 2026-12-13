@@ -100,7 +100,7 @@ const interp=(T,y)=>{if(T[y]!=null)return{v:T[y],i:false};const ks=Object.keys(T
 const arrAt=(A,y)=>{if(!A||!A.length||y<A[0][0])return 0;y=Math.min(y,2026);for(let i=1;i<A.length;i++)if(y<=A[i][0]){const [a,va]=A[i-1],[b,vb]=A[i];return va+(vb-va)*(y-a)/(b-a);}return A[A.length-1][1];};// fprodAt e bAt
 const cpAt=(A,y)=>{if(!A||y<A[0][0])return 0;for(let i=1;i<A.length;i++)if(y<=A[i][0]){const[a,va]=A[i-1],[b,vb]=A[i];return va+(vb-va)*(y-a)/(b-a);}return A[A.length-1][1];};
 function flowAt(n,Y){const F=FLOW[n];if(!F)return null;const ks=Object.keys(F.p).map(Number).sort((a,b)=>a-b);if(Y<ks[0])return null;let v;if(Y>=ks[ks.length-1])v=F.p[ks[ks.length-1]];else{const a=ks.filter(k=>k<=Y).pop(),b=ks.find(k=>k>Y);v=F.p[a]+(F.p[b]-F.p[a])*(Y-a)/(b-a);}return F.u==="bcm"?v*KG:v*KO;}
-function tradeAt(y){const T=TRADE;y=Math.min(y,2025);let i=-1;T.forEach((b,j)=>{if(b.y<=y)i=j;});if(i<0)return null;
+function tradeAt(y){const T=TRADE;y=Math.min(y,2026);let i=-1;T.forEach((b,j)=>{if(b.y<=y)i=j;});if(i<0)return null;
  let s0=0;for(let j=i;j>=0;j--)if(T[j].brk){s0=j;break;}
  const out={y,ref:T[i].y,ref2:null};
  ["oe","ge","oi","gi"].forEach(k=>{let p=-1;for(let j=i;j>=s0;j--)if(T[j][k]){p=j;break;}if(p<0){out[k]=[];return;}
@@ -121,7 +121,7 @@ const anchors=A=>new Set((A||[]).map(r=>r[0]));
 const dictCol=(id,label,unit,T,k,src,opt={})=>({id,label,unit,src:y=>srcAt(src,y),get:y=>{const r=interp(T,y);return r?{v:r.v*k,a:!r.i,raw:`${fmt(r.v)} ${opt.raw||""}`}:null;},cls:opt.cls});
 /* ---------- abas ---------- */
 const TABS=[];
-TABS.push({id:"nac",t:"Séries nacionais",y0:1895,y1:2025,showSup:true,
+TABS.push({id:"nac",t:"Séries nacionais",y0:1895,y1:2026,showSup:true,
  d:"Totais usados nos gráficos de linha (modo Rússia) e no comércio. Petróleo guardado em Mt/ano e mostrado em kbpd (× 20,08); gás guardado em bcm/ano e mostrado em Mm³/d (× 1000/365). Petróleo e gás nacionais na base do Energy Institute desde 1985 (Rússia) e 1965–1970 (URSS), por decisão de 30/11/2026. O gás fica cerca de 8% abaixo do Rosstat; o petróleo, cerca de 3% acima, porque o Energy Institute inclui o LGN. Na URSS de 1985 a 1991 soma-se a Ucrânia, que o Energy Institute não separa no petróleo.",
  cols:()=>[
   dictCol("oil","Petróleo, Rússia","kbpd",OIL,KO,"OIL",{raw:"Mt/ano"}),
@@ -135,7 +135,7 @@ TABS.push({id:"nac",t:"Séries nacionais",y0:1895,y1:2025,showSup:true,
   {id:"jkm",label:"JKM, GNL Ásia",unit:"US$/MMBtu",src:y=>srcAt("JKM",y),get:y=>GASP.jkm[y]!=null?{v:GASP.jkm[y],a:true,raw:GASP.jkm[y]+" US$/MMBtu"}:null},
   {id:"fx",label:"Câmbio",unit:"rublos/US$",src:y=>srcAt("FX",y),get:y=>FX[y]!=null?{v:FX[y],a:true,raw:FX[y]+" rublos/US$"}:null}
  ]});
-function fieldTab(id,t,kind,unit){TABS.push({id,t,y0:1871,y1:2025,
+function fieldTab(id,t,kind,unit){TABS.push({id,t,y0:1871,y1:2026,
  d:`Produção de cada campo como o atlas mostra no mapa e nas fichas (${unit}). Todos são estimativas (≈) interpoladas entre anos de referência, de relatórios das empresas, Rosstat e literatura; os marcados com ≈ no cabeçalho são estimativas mais grosseiras. Campos fora da Rússia atual levam “fora”. As colunas cinza comparam a soma dos campos com o total do país. Os campos da Gazprom de 2022 a 2025 foram ajustados à produção anual do grupo (código GZA, veja a aba Fontes).`,
  cols:()=>{const F=FIELDS.filter(f=>f.t===kind&&FPROD[f.n]).sort((a,b)=>FPROD[a.n][0][0]-FPROD[b.n][0][0]);
   const cs=F.map(f=>{const A=anchors(FPROD[f.n]);return {id:f.n,label:f.n+(FORA.test(f.b)?" (fora)":""),unit:(f.e?"≈ ":"")+unit,head:f.b,get:y=>{const v=arrAt(FPROD[f.n],y);return v>0?{v,a:A.has(y),raw:fmt(v)+" "+unit}:null;},src:y=>(typeof FADJ_GZ!=="undefined"&&FADJ_GZ.has(f.n)&&y>=2022&&y<=2025)?{k:"GZA",t:"est"}:{k:"REL",t:"est"},fora:FORA.test(f.b)};});
@@ -148,7 +148,7 @@ function fieldTab(id,t,kind,unit){TABS.push({id,t,y0:1871,y1:2025,
    {id:"sa",label:"Soma de todos os campos",unit,sum:1,get:y=>({v:sumA(y),a:false,over:tot(y)!=null&&sumA(y)>tot(y)})},
    {id:"tot",label:"Total do Império/URSS",unit,sum:1,get:y=>{const v=tot(y);return v==null?null:{v,a:false};}},...cs];}});}
 fieldTab("fo","Campos de petróleo","oil","kbpd");fieldTab("fg","Campos de gás","gas","Mm³/d");
-function basTab(id,t,f,unit){TABS.push({id,t,y0:1871,y1:2025,
+function basTab(id,t,f,unit){TABS.push({id,t,y0:1871,y1:2026,
  d:`Produção de cada bacia geológica (${unit}), em toda a bacia, inclusive a parte fora da Rússia depois de 1991. Estimativas (≈) a partir de dados regionais (Rosstat, CIA, Energy Institute) e literatura. Exceções: de 1895 a 1913 o Cáspio e Cáucaso recebe o total do Império (NK13); a Sibéria Ocidental de 1965 a 1985 vem dos dados regionais de Tiumen (TIU).`,
  cols:()=>{const B=Object.keys(BPROD);const k=f==="o"?KO:KG,N=f==="o"?OIL:GAS,T=f==="o"?OILT:GAST;
   const cs=B.map(b=>{const A=anchors(BPROD[b][f]);return {id:b,label:b+(RU_BAS.includes(b)?"":" *"),unit,src:y=>f==="o"&&b==="Cáspio e Cáucaso"&&y>=1895&&y<=1913?{k:"NK13",t:"of"}:f==="o"&&b==="Sibéria Ocidental"&&y>=1965&&y<=1985?{k:"TIU",t:"of"}:{k:"REL",t:"est"},get:y=>{const v=arrAt(BPROD[b][f],y);return v>0?{v,a:A.has(y),raw:fmt(v)+" "+unit}:null;},ru:RU_BAS.includes(b)};});
@@ -159,7 +159,7 @@ function basTab(id,t,f,unit){TABS.push({id,t,y0:1871,y1:2025,
    {id:"sa",label:"Soma de todas as bacias",unit,sum:1,get:y=>({v:sA(y),a:false,over:tot(y)!=null&&y<=1991&&sA(y)>tot(y)*1.005})},
    {id:"tot",label:"Total do Império/URSS",unit,sum:1,get:y=>{const v=tot(y);return v==null?null:{v,a:false};}},...cs];}});}
 basTab("bo","Bacias, petróleo","o","kbpd");basTab("bg","Bacias, gás","g","Mm³/d");
-TABS.push({id:"emp",t:"Empresas",y0:1879,y1:2025,
+TABS.push({id:"emp",t:"Empresas",y0:1879,y1:2026,
  d:"Petróleo e condensado por empresa na Rússia, como no gráfico de empresas: guardado em Mt/ano e mostrado em kbpd (× 20,08). De 1920 a 1992 todo o petróleo é do Estado soviético. “Outras” é a diferença entre o total nacional e a soma das empresas; o gráfico não deixa esse valor ficar negativo.",
  cols:()=>{const CS={2016:"CDU",2021:"CDU",1997:"GS",1999:"GS",2000:"GS",2002:"GS",2003:"GS"};
   const K=Object.keys(COMPPROD);const nm=k=>{const c=(typeof COMP!=="undefined"?COMP:[]).find(c=>c.k===k);return c?c.n:k;};
@@ -167,7 +167,7 @@ TABS.push({id:"emp",t:"Empresas",y0:1879,y1:2025,
   const s=y=>cs.reduce((t,c)=>t+((c.get(y)||{}).v||0),0),nat=y=>{const r=interp(y<=1991?OILT:OIL,y);return r?r.v*KO:null;};
   return [{id:"s",label:"Soma das empresas",unit:"kbpd",sum:1,get:y=>({v:s(y),a:false})},{id:"n",label:"Total nacional (até 1991 Império/URSS)",unit:"kbpd",sum:1,get:y=>{const v=nat(y);return v==null?null:{v,a:false};}},
    {id:"o",label:"Outras (total − soma)",unit:"kbpd",sum:1,get:y=>{const v=nat(y);if(v==null||y<1993)return null;const d=v-s(y);return {v:d,a:false,neg:d<0};}},...cs];}});
-function tradeTab(id,t,k,unit){TABS.push({id,t,y0:1900,y1:2025,showSrcCol:true,
+function tradeTab(id,t,k,unit){TABS.push({id,t,y0:1900,y1:2026,showSrcCol:true,
  d:`Exportação por país como no quadro e no gráfico de comércio (${unit}). Anos sem referência própria são interpolados entre os anos lançados; a coluna “Fonte do ano” repete o quadro TSRC de data.js. “Outros” é o total da exportação menos a soma dos países: quando fica negativo, os países somam mais que o total.`,
  cols:()=>{const cv=k==="g"?KG:1;const names=new Set();TRADE.forEach(r=>Object.keys(r[k+"e"]||{}).forEach(n=>names.add(n)));
   const tot={};[...names].forEach(n=>tot[n]=0);TRADE.forEach(r=>Object.entries(r[k+"e"]||{}).forEach(([n,v])=>tot[n]+=v));
@@ -181,7 +181,7 @@ function tradeTab(id,t,k,unit){TABS.push({id,t,y0:1900,y1:2025,showSrcCol:true,
    {id:"ou",label:"Outros (total − soma)",unit,sum:1,get:y=>{const v=T(y);if(v==null)return null;const d=v-s(y);return {v:d,a:false,neg:d<-0.05};}},
    ...ord.map(n=>({id:n,label:n,unit,get:y=>{const v=val(y,n);return v?{v,a:ref.has(y),raw:fmt(v/cv)+(k==="g"?" bcm/ano":" kbpd")}:null;}}))];}});}
 tradeTab("co","Comércio, petróleo","o","kbpd");tradeTab("cg","Comércio, gás","g","Mm³/d");
-TABS.push({id:"dut",t:"Dutos",y0:1906,y1:2025,
+TABS.push({id:"dut",t:"Dutos",y0:1906,y1:2026,
  d:"Fluxo médio anual de cada duto, como a espessura no mapa e a ficha do duto: gás em Mm³/d, petróleo em kbpd. “dado” = série publicada pela operadora; “≈” = estimativa pela capacidade e pelas exportações totais. Depois do último ano lançado, o atlas repete o último valor.",
  cols:()=>Object.keys(FLOW).map(n=>{const F=FLOW[n];return {id:n,label:n,unit:(F.u==="bcm"?"Mm³/d":"kbpd")+(F.m==="d"?" · dado":" · ≈"),src:()=>F.m==="d"?{k:"OPD",t:"of"}:{k:"CAP",t:"est"},get:y=>{const v=flowAt(n,y);return v!=null&&v>0?{v,a:F.p[y]!=null,raw:fmt(F.p[y]!=null?F.p[y]:null)+(F.u==="bcm"?" bcm/ano":" Mt/ano")}:null;}};})});
 TABS.push({id:"src",t:"Fontes",src:1});

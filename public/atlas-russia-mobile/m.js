@@ -166,7 +166,7 @@ function layers(){
  // dutos
  const ps=[];if(ON.pipe)for(const d of PIPES){const s=pipeStatus(d,YY);if(s==="hide")continue;if(d.t==="oil"?!ON.oil:!ON.gas)continue;ps.push({d,s});}
  const sel=gPipe.selectAll("g.pp").data(ps,x=>x.d.n).join(e=>{const g=e.append("g").attr("class","pp");g.append("path").attr("class","v").attr("fill","none").attr("stroke-linecap","round").attr("vector-effect","non-scaling-stroke");g.append("path").attr("class","hit").attr("fill","none").attr("stroke","transparent").attr("stroke-width",16).attr("vector-effect","non-scaling-stroke").on("click",(ev,x)=>{ev.stopPropagation();showPipe(x.d);});return g;});
- sel.each(function(x){const {d,s}=x;const geo={type:"MultiLineString",coordinates:pL(d,YY)};const f=flowAt(d,Math.min(YY,2025));const mx=d.t==="oil"?2000:300;const w=f?1.4+5*Math.min(1,f.v/mx):1.6;
+ sel.each(function(x){const {d,s}=x;const geo={type:"MultiLineString",coordinates:pL(d,YY)};const f=flowAt(d,Math.min(YY,2026));const mx=d.t==="oil"?2000:300;const w=f?1.4+5*Math.min(1,f.v/mx):1.6;
   d3.select(this).select(".v").attr("d",path(geo)).attr("stroke",d.t==="oil"?"var(--oil)":"var(--gas)").attr("stroke-width",s==="on"?w:1.4).attr("stroke-dasharray",s==="on"?null:"4 4").attr("opacity",s==="on"?.9:.55).attr("vector-effect","non-scaling-stroke");
   d3.select(this).select(".hit").attr("d",path(geo));});
  // campos
@@ -197,11 +197,11 @@ function showField(d){const Y=Math.min(YEAR,YMAX),v=fprodAt(d,Y),u=d.t==="oil"?"
  openSheet(`<h3>${esc(d.n)}</h3><div class="sub">${d.t==="oil"?"Petróleo":"Gás"} · ${esc(d.b||"")}${d.dy?` · descoberto em ${d.dy}`:""}${d.y?` · produz desde ${d.y}`:""}</div>
  <div class="big ${d.t==="oil"?"o":"g"}">${v>0?"≈ "+fmtN(v)+" "+u:"sem dado de produção"}</div><div class="sub">em ${YEAR}${cur?" · "+esc(cur[2]):""}</div>
  ${d.d?`<p>${esc(d.d)}</p>`:""}${notes.map(p=>`<p>${md(p)}</p>`).join("")}<b style="font-size:13px">Operadores</b>${opList(d.ops,YEAR)}`);}
-function showPipe(d){const Y=Math.min(YEAR,YMAX),f=flowAt(d,Math.min(Y,2025)),s=pipeStatus(d,Y);
+function showPipe(d){const Y=Math.min(YEAR,YMAX),f=flowAt(d,Math.min(Y,2026)),s=pipeStatus(d,Y);
  const st={on:"em operação",dead:"parado ou destruído",plan:"planejado"}[s]||"";
  const ds=(Array.isArray(d.desc)?d.desc:[d.desc]).filter(Boolean);
  openSheet(`<h3>${esc(d.n)}</h3><div class="sub">${d.t==="oil"?"Oleoduto":"Gasoduto"} · desde ${d.y} · ${st}</div>
- ${f?`<div class="big ${d.t==="oil"?"o":"g"}">${f.v<0.5?"sem fluxo":(f.est?"≈ ":"")+nf(f.v)+" "+f.u}</div><div class="sub">fluxo médio em ${Math.min(YEAR,2025)}${f.est?" (estimado)":""}</div>`:""}
+ ${f?`<div class="big ${d.t==="oil"?"o":"g"}">${f.v<0.5?"sem fluxo":(f.est?"≈ ":"")+nf(f.v)+" "+f.u}</div><div class="sub">fluxo médio em ${Math.min(YEAR,2026)}${f.est?" (estimado)":""}</div>`:""}
  ${ds.slice(0,2).map(p=>`<p>${md(p)}</p>`).join("")}${d.ops?`<b style="font-size:13px">Operadores</b>${opList(d.ops,YEAR)}`:""}`);}
 function showSea(d){
  openSheet(`<h3>${esc(d.n)}</h3><div class="sub">${d.t==="oil"?"Rota marítima · petróleo":"Rota marítima · GNL"} · ${d.y}${d.y1?"–"+d.y1:"–hoje"}</div><p>${md(d.d||"")}</p>`);}
@@ -253,8 +253,8 @@ $("#cap").onclick=()=>{const e=eraOf(YEAR),it=eraItems();openSheet(`<h3>${esc(e[
 
 // ---------- gráfico ----------
 const cs=$("#chart");
-const DMIN=1895,DMAX=2025,GKM=3.1863;// 1 Mtep/ano ≈ 11,63 TWh ÷ 36 TWh/bcm × 1000/365 ≈ 3,186 Mm³/d (fator do Energy Institute)
-let FROM=1900,TO=2025;
+const DMIN=1895,DMAX=2026,GKM=3.1863;// 1 Mtep/ano ≈ 11,63 TWh ÷ 36 TWh/bcm × 1000/365 ≈ 3,186 Mm³/d (fator do Energy Institute)
+let FROM=1900,TO=2026;
 const TG={o:true,g:true,p:false,fx:false,eu:true,jkm:false,net:false};
 let WV="p";
 const BCMD=1000/365;
@@ -269,7 +269,7 @@ const WBL=[["OPEP","#7b3fa0"],["OPEP+","#a0522d"],["Oriente Médio","#e07b00"]];
 const WMK=typeof WMK_EV!=="undefined"?WMK_EV:[];
 // comércio por país
 const TPAL=["#4e79a7","#f28e2b","#e15759","#76b7b2","#edc948","#ff9da7","#9c755f","#2f6497","#d37295","#a0cbe8","#8cd17d","#b6992d"];
-function tradeAt(y){const T=TRADE;y=Math.min(y,2025);let i=-1;T.forEach((b,j)=>{if(b.y<=y)i=j;});if(i<0)return null;
+function tradeAt(y){const T=TRADE;y=Math.min(y,2026);let i=-1;T.forEach((b,j)=>{if(b.y<=y)i=j;});if(i<0)return null;
  let s0=0;for(let j=i;j>=0;j--)if(T[j].brk){s0=j;break;}
  const out={};
  ["oe","ge","oi","gi"].forEach(k=>{let p=-1;for(let j=i;j>=s0;j--)if(T[j][k]){p=j;break;}if(p<0){out[k]=[];return;}
@@ -573,7 +573,7 @@ function skBuild(f,y,dom,sea){
  routes.forEach((r,i)=>{if(Rt[i]>0.05)mids.push({id:r.id,lab:r.lab,desc:r.desc,v:Rt[i],routeIdx:i,F:r.F,known:known[i]});});
  mids.sort((a,b)=>SK_ROUTE_ORDER[f].indexOf(a.id)-SK_ROUTE_ORDER[f].indexOf(b.id));
  let bas=BASINS.map(b=>b.n).filter(n=>BPROD[n]);
- const raw=n=>bAt(BPROD[n][f],Math.min(y,2025));
+ const raw=n=>bAt(BPROD[n][f],Math.min(y,2026));
  const elig=y>=1992?bas.filter(n=>SK_RUSSIAN.has(n)):bas;
  let bv=elig.map(n=>[n,raw(n)]).filter(r=>r[1]>0.01);
  let sb=bv.reduce((a,r)=>a+r[1],0);
@@ -684,10 +684,10 @@ if(skSvgEl){skSvgEl.innerHTML='<g id="skL"></g><g id="skN"></g><g id="skT"></g>'
 const skMk=(tag,attrs,parent)=>{const e=document.createElementNS(SVGNS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;};
 const skFmt=v=>(v>=10?Math.round(v):Math.round(v*10)/10).toLocaleString("pt-BR");
 const skEase=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-function skFixedMax(){if(!SK_FIXED)return null;let m=0;const a=CFUEL==="o"?1900:1960;for(let y=a;y<=2025;y++){const p=skProd(CFUEL,y);if(p&&p>m)m=p;}return m;}
+function skFixedMax(){if(!SK_FIXED)return null;let m=0;const a=CFUEL==="o"?1900:1960;for(let y=a;y<=2026;y++){const p=skProd(CFUEL,y);if(p&&p>m)m=p;}return m;}
 function skOpenNodeSheet(id){
  if(!SK_CUR||!SK_CUR.nodes[id]||!SK_MODEL)return;
- const g=SK_CUR.nodes[id],n=g.node,u=SK_MODEL.unit,yShow=Math.min(YEAR,2025);
+ const g=SK_CUR.nodes[id],n=g.node,u=SK_MODEL.unit,yShow=Math.min(YEAR,2026);
  let extra="";
  if(n.desc)extra+=`<p>${esc(n.desc)}</p>`;
  if(n.col===1&&n.known&&n.F!=null)extra+=`<p>Vazão publicada do duto: <b>≈ ${skFmt(n.F)} ${u}</b></p>`;
@@ -703,7 +703,7 @@ function skOpenNodeSheet(id){
 function skReadout(){
  const el=$("#readout");if(!el)return;
  const M=SK_MODEL;if(!M){el.innerHTML="";return;}
- const yShow=Math.min(YEAR,2025);
+ const yShow=Math.min(YEAR,2026);
  if(M.empty){el.innerHTML=`<b>${YEAR}</b> · ${esc(M.msg)}`;return;}
  const u=M.unit;
  if(SK_SEL&&SK_CUR){
@@ -797,7 +797,7 @@ function skTweenTo(tgt,instant){
  step(performance.now());}
 function skRender(instant){
  if(VIEW!=="chart"||CM!=="f"||!skSvgEl)return;
- let M=skBuild(CFUEL,Math.min(YEAR,2025),SK_DOM,SK_SEA);
+ let M=skBuild(CFUEL,Math.min(YEAR,2026),SK_DOM,SK_SEA);
  if(SK_RESUMIDO&&!M.empty)M=skSummarize(M);
  SK_MODEL=M;
  if(M.empty){
@@ -829,9 +829,9 @@ document.addEventListener("click",e=>{
 // ---------- zoom (pinça, botões e duplo toque) ----------
 function setRange(a,b){const sp=Math.max(8,Math.min(DMAX-DMIN,b-a));a=Math.max(DMIN,Math.min(a,DMAX-sp));if(Math.round(a)===FROM&&Math.round(a+sp)===TO)return;FROM=Math.round(a);TO=Math.round(a+sp);chart();}
 function zoomBy(f){const c=Math.max(FROM,Math.min(TO,YEAR)),sp=TO-FROM,ns=Math.max(8,Math.min(DMAX-DMIN,sp*f)),t=(c-FROM)/sp;setRange(c-t*ns,c-t*ns+ns);}
-$("#zc").onclick=e=>{const b=e.target.closest("button");if(!b)return;const z=b.dataset.z;if(z==="in")zoomBy(.6);else if(z==="out")zoomBy(1.6);else{FROM=1900;TO=2025;chart();}};
+$("#zc").onclick=e=>{const b=e.target.closest("button");if(!b)return;const z=b.dataset.z;if(z==="in")zoomBy(.6);else if(z==="out")zoomBy(1.6);else{FROM=1900;TO=2026;chart();}};
 const PT=new Map();let PIN=null,PINNED=false,LASTTAP=0,DOWN=null;
-const zoomed=()=>!(FROM<=1900&&TO>=2025);
+const zoomed=()=>!(FROM<=1900&&TO>=2026);
 const yAtX=cx=>{if(!CHX)return null;const r=cs.getBoundingClientRect();return CHX.invert(cx-r.left);};
 function pickAt(e){const y=yAtX(e.clientX);if(y==null)return;stop();setYear(Math.max(CHW[0],Math.min(CHW[1],Math.round(y))));}
 // um dedo: com zoom, arrastar desloca o período e tocar escolhe o ano; sem zoom, arrastar escolhe o ano. Dois dedos: pinça.
@@ -848,7 +848,7 @@ cs.addEventListener("pointermove",e=>{if(!PT.has(e.pointerId))return;PT.set(e.po
 const pend=e=>{const was=PT.size,d=DOWN;PT.delete(e.pointerId);if(PT.size<2)PIN=null;
  if(was===1&&!PINNED&&e.type==="pointerup"){
   if(d&&zoomed()&&!d.moved)pickAt(e);
-  const t=Date.now();if(!(d&&d.moved)){if(t-LASTTAP<320){FROM=1900;TO=2025;chart();LASTTAP=0;}else LASTTAP=t;}}
+  const t=Date.now();if(!(d&&d.moved)){if(t-LASTTAP<320){FROM=1900;TO=2026;chart();LASTTAP=0;}else LASTTAP=t;}}
  if(PT.size===0){PINNED=false;DOWN=null;}};
 cs.addEventListener("pointerup",pend);cs.addEventListener("pointercancel",pend);
 // botões de modo e séries

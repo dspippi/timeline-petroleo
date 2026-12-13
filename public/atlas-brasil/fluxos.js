@@ -38,7 +38,7 @@ const flagOf=n=>FLAG[n]||null;
 const flagHref=cc=>typeof window.flagSrc==="function"?window.flagSrc(cc):("../atlas-shared/flags/"+cc+".svg");
 
 /* ---------- séries ---------- */
-const Y_MAX=2025;
+const Y_MAX=2026;
 function ip(T,y){
  if(!T)return null;const ks=Object.keys(T).map(Number).sort((a,b)=>a-b);if(!ks.length||y<ks[0])return null;
  if(y>=ks[ks.length-1])return T[ks[ks.length-1]];
@@ -138,7 +138,7 @@ function build(f,y,dom,sea){
 
  /* bacias */
  const bas=BASINS.map(b=>b.n).filter(n=>BPROD[n]);
- const raw=n=>bAt(BPROD[n][f],Math.min(y,2025));
+ const raw=n=>bAt(BPROD[n][f],Math.min(y,2026));
  let bv=bas.map(n=>[n,raw(n)]).filter(r=>r[1]>0.01);
  let sb=bv.reduce((a,r)=>a+r[1],0);
  if(sb>P){bv=bv.map(r=>[r[0],r[1]*P/sb]);sb=P;}
@@ -321,7 +321,7 @@ box.innerHTML='<div class="sk-head"><b id="skTitle"></b><div class="sk-btns"><bu
 let svg,gl,gn,gt;
 function attach(){const fig=$("#fig");if(!fig)return;fig.appendChild(box);svg=box.querySelector("#skSvg");
  svg.innerHTML='<g id="skL"></g><g id="skN"></g><g id="skT"></g>';gl=svg.querySelector("#skL");gn=svg.querySelector("#skN");gt=svg.querySelector("#skT");}
-let ON=false,DOM=true,SEA=true,RESUMIDO=true,FUEL="o",YR=2025,FIXED=false,cur=null,anim=null,MODEL=null,SIZE={w:0,h:0};
+let ON=false,DOM=true,SEA=true,RESUMIDO=true,FUEL="o",YR=2026,FIXED=false,cur=null,anim=null,MODEL=null,SIZE={w:0,h:0};
 const ROUTE_FOCUS={
  ex_se:{kind:"h",name:"Porto do Açu (T-OIL, RJ)",fuel:"o"},
  ex_ne:{kind:"h",name:"TEMADRE (Madre de Deus, BA)",fuel:"o"},
@@ -446,7 +446,7 @@ function titleOf(){const F=FUEL==="g"?"Gás natural":"Petróleo";return F+" do B
 function render(instant){
  if(!ON||!svg)return;
  let M=build(FUEL,YR,DOM,SEA);if(RESUMIDO&&!M.empty)M=summarizeModel(M);MODEL=M;
- const yShow=(YR>=2026?2025:YR),fLab=(FUEL==="g"?"Fluxos de gás (Mm³/d)":"Fluxos de petróleo (kbpd)");
+ const yShow=Math.min(YR,2026),fLab=(FUEL==="g"?"Fluxos de gás (Mm³/d)":"Fluxos de petróleo (kbpd)");
  $("#skTitle").textContent=fLab+" · "+yShow;
  const it=$("#skInfoTitle");if(it)it.textContent=titleOf()+" · "+yShow;
  const leg=$("#skLeg");
@@ -471,7 +471,7 @@ function foot(){
 window.fluxosFonte=()=>"<b>Fluxos.</b> "+foot();
 
 /* ---------- ligação com o resto do atlas ---------- */
-function readYear(){const i=$("#year");if(!i)return 2025;const t=i.getAttribute("aria-valuetext")||"";const m=t.match(/\d{4}/);let y=m?+m[0]:(/hoje/i.test(t)?2025:2025);return Math.min(y,2025);}
+function readYear(){const i=$("#year");if(!i)return 2026;const t=i.getAttribute("aria-valuetext")||"";const m=t.match(/\d{4}/);let y=m?+m[0]:(/hoje/i.test(t)?2026:2026);return Math.min(y,2026);}
 function readFuel(){const b=document.querySelector("#cfuel button.on");return b&&b.dataset.f==="g"?"g":"o";}
 function readMode(){const b=document.querySelector("#cmode button.on");return b?b.dataset.m:"";}
 let pend=0,pollTimer=0;

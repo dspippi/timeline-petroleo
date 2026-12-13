@@ -820,12 +820,12 @@ function flowAt(d,Y){const F=FLOW[d.n];if(!F)return null;const ks=Object.keys(F.
  let v;if(Y>=ks[ks.length-1])v=F.p[ks[ks.length-1]];else{const a=ks.filter(k=>k<=Y).pop(),b=ks.find(k=>k>Y);v=F.p[a]+(F.p[b]-F.p[a])*(Y-a)/(b-a);}
  const exact=F.p[Y]!=null&&F.m==="d";return{v:F.u==="bcm"?v*1000/365:v*KO,u:F.u==="bcm"?"Mm³/d":"kbpd",est:!exact};}
 // espessura proporcional ao fluxo: até ~10 px para 300 Mm³/d (gás) ou 2.000 kbpd (petróleo)
-function flowWidth(d,Y){if(!$("#lFlow").checked)return null;const f=flowAt(d,Math.min(Y,2025));if(!f)return null;const max=d.t==="oil"?2000:300;return 1.2+9*Math.min(1,f.v/max);}
+function flowWidth(d,Y){if(!$("#lFlow").checked)return null;const f=flowAt(d,Math.min(Y,2026));if(!f)return null;const max=d.t==="oil"?2000:300;return 1.2+9*Math.min(1,f.v/max);}
 // caixa recolhível que explica por que um fluxo é estimado
 const EST_IC='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="4.6" r="1" fill="currentColor"/><rect x="7.2" y="6.6" width="1.6" height="5.4" rx=".8" fill="currentColor"/></svg>';
-function estBox(F){const w=F.w||"<b>"+Math.min(YEAR,2025)+"</b>: o operador não publica a vazão deste duto. O valor foi estimado a partir da capacidade, da produção dos campos que o abastecem e das exportações do ano; trate como ordem de grandeza.";
+function estBox(F){const w=F.w||"<b>"+Math.min(YEAR,2026)+"</b>: o operador não publica a vazão deste duto. O valor foi estimado a partir da capacidade, da produção dos campos que o abastecem e das exportações do ano; trate como ordem de grandeza.";
  return `<details class="est"><summary>${EST_IC}<span>Por que é estimativa</span></summary><p>${w}</p></details>`;}
-function flowText(d,Y){const f=flowAt(d,Math.min(Y,2025));if(!f)return "";if(f.v<0.5)return "sem fluxo";return `${f.est?"≈ ":""}${Math.round(f.v).toLocaleString("pt-BR")} ${f.u}`;}
+function flowText(d,Y){const f=flowAt(d,Math.min(Y,2026));if(!f)return "";if(f.v<0.5)return "sem fluxo";return `${f.est?"≈ ":""}${Math.round(f.v).toLocaleString("pt-BR")} ${f.u}`;}
 function expVisible(d){const m=$("#lExp").value;return m!=="off"&&d.y<=YEAR&&(m==="all"||YEAR<1917);}
 // a empresa participa da operação? (ignora menções como "Shell saiu"; o Estado soviético só quando nenhuma empresa é citada)
 function involves(c,t){const m=t.match(c.re);if(!m)return false;if(/^.{0,12}sa(iu|íram)/.test(t.slice(m.index+m[0].length)))return false;
@@ -842,7 +842,7 @@ const bprod=(b,y)=>{const P=typeof BPROD!=="undefined"&&BPROD[b.n];return P?{o:b
 const BCOL={"Sibéria Ocidental":"#1b9e77","Lena-Tunguska (Sibéria Oriental)":"#7a7f00","Yenisei-Khatanga":"#76cdb2","Volga-Urais":"#7570b3","Timan-Pechora":"#a9a5e3","Cáspio e Cáucaso":"#8c510a","Amu Darya":"#e7298a","Dnieper-Donets":"#d95f02","Cárpatos":"#fdae6b","Sacalina Norte":"#1f78b4"};
 const fmtN=v=>(v>=100?Math.round(v/10)*10:v>=10?Math.round(v):Math.round(v*10)/10).toLocaleString("pt-BR");
 // minigráfico da produção da bacia (petróleo e gás, cada um na sua escala) com o ano atual marcado
-function basinSpark(b){const P=typeof BPROD!=="undefined"&&BPROD[b.n];if(!P)return"";const Y=Math.min(YEAR,2025),y0=1870,y1=2025,W=300,H=78,pl=4,pr=4,pt=14,pb=14;
+function basinSpark(b){const P=typeof BPROD!=="undefined"&&BPROD[b.n];if(!P)return"";const Y=Math.min(YEAR,2026),y0=1870,y1=2026,W=300,H=78,pl=4,pr=4,pt=14,pb=14;
  const xs=y=>pl+(y-y0)/(y1-y0)*(W-pl-pr),yrs=d3.range(y0,y1+1);const mo=d3.max(yrs,y=>bAt(P.o,y))||1,mg=d3.max(yrs,y=>bAt(P.g,y))||1;
  const ln=(A,m)=>d3.line().x(y=>xs(y)).y(y=>H-pb-(bAt(A,y)/m)*(H-pt-pb))(yrs);const p=bprod(b,Y);
  const ticks=[1900,1950,2000].map(t=>`<line x1="${xs(t)}" x2="${xs(t)}" y1="${pt}" y2="${H-pb}" stroke="var(--line)"/><text x="${xs(t)}" y="${H-2}" text-anchor="middle" font-size="9" fill="var(--mute)">${t}</text>`).join("");
@@ -961,7 +961,7 @@ $("#mapKey").addEventListener("click",e=>{
 function kpiUpdate(){
  const el=$("#kpiBar");if(!el)return;
  if(TRL||document.body.classList.contains("estudar")){el.hidden=true;schedulePlaceBars();return;}
- const Y=Math.min(YEAR,2025);
+ const Y=Math.min(YEAR,2026);
  if(Y<1871){el.hidden=false;el.innerHTML=`<span class="kp-mut"><b>${YEAR}</b> · Era pré-petróleo (indústria comercial começa em Baku, 1871)</span>`;schedulePlaceBars();return;}
  const o=interp(Y<=1991?OILT:OIL,Y),g=Y>=1960?interp(Y<=1991&&typeof GAST!=="undefined"?GAST:GAS,Y):null,p=PRICE[Y];
  const nf=v=>Math.round(v).toLocaleString("pt-BR"),ps=[];
@@ -1051,7 +1051,7 @@ const fy=v=>Math.floor(v);
 function rulerBadge(){$("#ruler").hidden=!$("#pRuler").checked;const y=Math.min(YEAR,2026)+0.5;const r=RULERS.find(x=>y>=x[2]&&y<x[3])||RULERS[RULERS.length-1];
  const ph=typeof PORTRAITS!=="undefined"&&PORTRAITS[r[0]];$("#ruler").classList.toggle("ph",!!ph);$("#ruler").innerHTML=(ph?`<img src="${ph}" alt="${esc(r[0])}" width="52" height="52"${typeof PORTRAIT_SRC!=="undefined"&&PORTRAIT_SRC[r[0]]?` title="Retrato em domínio público · ${esc(PORTRAIT_SRC[r[0]])}"`:""}>`:"")+`<span><span class="small">Governante em ${YEAR>=2026?"2026":YEAR}</span><b>${esc(r[0])}</b><span class="small">${esc(r[1])} · ${fy(r[2])}–${r[3]>2027?"hoje":fy(r[3])}</span>${topComps()}</span>`;placeRB();}
 // principais empresas do ano (petróleo + gás em óleo equivalente, campos do atlas): links para a ficha
-function topComps(){const Y=Math.min(YEAR,2025);if(Y<1871)return"";const S=new Map();[["o",1],["g",5.9]].forEach(([f,k])=>eprod(Y,f).M.forEach((v,c)=>{if(c!=="outras")S.set(c,(S.get(c)||0)+v*k);}));
+function topComps(){const Y=Math.min(YEAR,2026);if(Y<1871)return"";const S=new Map();[["o",1],["g",5.9]].forEach(([f,k])=>eprod(Y,f).M.forEach((v,c)=>{if(c!=="outras")S.set(c,(S.get(c)||0)+v*k);}));
  const top=[...S.entries()].filter(e=>e[1]>1).sort((a,b)=>b[1]-a[1]).slice(0,4).map(e=>COMP.find(c=>c.k===e[0])).filter(Boolean);
  return top.length?`<span class="rco small">Principais empresas: ${top.map(c=>`<button data-c="${c.k}">${esc(c.n.replace(/ \(.*\)$/,"").replace(/ \/ .*/,""))}</button>`).join(", ")}</span>`:"";}
 let _rb=-1;function placeRB(){const mb=$("#mapbox"),ih=$(".infohost"),ru=$("#ruler");if(!ru||matchMedia("(max-width:700px)").matches){ih.style.removeProperty("--rb");_rb=-1;return;}
@@ -1075,11 +1075,11 @@ function eprod0(y,f){const key=y+f+"0";if(EPC.has(key))return EPC.get(key);const
  const tv=f==="o"?interp(y<=1991?OILT:OIL,y):interp(y<=1991&&typeof GAST!=="undefined"?GAST:GAS,y),tot=tv?tv.v*(f==="o"?20.08:1000/365):0,sum=d3.sum([...M.values()]);
  if(tot>sum)M.set("outras",(M.get("outras")||0)+tot-sum);const r={M,tot:Math.max(tot,sum)};if(GEOK)EPC.set(key,r);return r;}
 // minigráfico da produção da empresa nos campos do atlas (petróleo + gás em óleo equivalente), 1900–2025
-function compSpark(c){let V=d3.range(1871,2026).map(y=>{const o=eprod(y,"o").M.get(c.k)||0,g=(eprod(y,"g").M.get(c.k)||0)*5.9;return[y,o,g];});const mx=d3.max(V,v=>v[1]+v[2]);if(!mx)return"";
+function compSpark(c){let V=d3.range(1871,2027).map(y=>{const o=eprod(y,"o").M.get(c.k)||0,g=(eprod(y,"g").M.get(c.k)||0)*5.9;return[y,o,g];});const mx=d3.max(V,v=>v[1]+v[2]);if(!mx)return"";
  const y0=Math.max(1871,V.find(v=>v[1]+v[2]>0)[0]-2);V=V.filter(v=>v[0]>=y0);
- const W=300,H=58,pl=4,pr=4,x=y=>pl+(y-y0)/Math.max(1,2025-y0)*(W-pl-pr),sy=v=>H-14-(v/mx)*(H-20);const ao=V.map(v=>`${x(v[0])},${sy(v[1])}`).join(" "),ag=V.map(v=>`${x(v[0])},${sy(v[1]+v[2])}`).join(" "),b0=`${x(2025)},${sy(0)} ${x(y0)},${sy(0)}`;
- const yc=Math.min(YEAR,2025),f=V.find(v=>v[1]+v[2]>0)[0];
- return `<div class="cspark bspark"><svg class="bsvg" data-c="${c.k}" data-y0="${y0}" data-y1="2025" data-pl="${pl}" data-pr="${pr}" data-w="${W}" viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="Produção da empresa ao longo do tempo"><line class="hv" y1="4" y2="${H-14}" stroke="var(--ink)" stroke-width=".8" stroke-dasharray="2 2" style="display:none"/><polygon points="${ag} ${[...V].reverse().map(v=>`${x(v[0])},${sy(v[1])}`).join(" ")}" fill="var(--gas)" opacity=".85"/><polygon points="${ao} ${b0}" fill="var(--oil)" opacity=".85"/><line x1="${x(yc)}" x2="${x(yc)}" y1="4" y2="${H-14}" stroke="var(--verde)" stroke-width="1.5"/><text x="${pl}" y="${H-2}" font-size="10" fill="var(--mute)">${f}</text><text x="${W-pr}" y="${H-2}" font-size="10" fill="var(--mute)" text-anchor="end">2025 · pico ≈ ${fmtN(mx)} mil bep/d</text></svg></div>`;}
+ const W=300,H=58,pl=4,pr=4,x=y=>pl+(y-y0)/Math.max(1,2026-y0)*(W-pl-pr),sy=v=>H-14-(v/mx)*(H-20);const ao=V.map(v=>`${x(v[0])},${sy(v[1])}`).join(" "),ag=V.map(v=>`${x(v[0])},${sy(v[1]+v[2])}`).join(" "),b0=`${x(2026)},${sy(0)} ${x(y0)},${sy(0)}`;
+ const yc=Math.min(YEAR,2026),f=V.find(v=>v[1]+v[2]>0)[0];
+ return `<div class="cspark bspark"><svg class="bsvg" data-c="${c.k}" data-y0="${y0}" data-y1="2026" data-pl="${pl}" data-pr="${pr}" data-w="${W}" viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="Produção da empresa ao longo do tempo"><line class="hv" y1="4" y2="${H-14}" stroke="var(--ink)" stroke-width=".8" stroke-dasharray="2 2" style="display:none"/><polygon points="${ag} ${[...V].reverse().map(v=>`${x(v[0])},${sy(v[1])}`).join(" ")}" fill="var(--gas)" opacity=".85"/><polygon points="${ao} ${b0}" fill="var(--oil)" opacity=".85"/><line x1="${x(yc)}" x2="${x(yc)}" y1="4" y2="${H-14}" stroke="var(--verde)" stroke-width="1.5"/><text x="${pl}" y="${H-2}" font-size="10" fill="var(--mute)">${f}</text><text x="${W-pr}" y="${H-2}" font-size="10" fill="var(--mute)" text-anchor="end">2026 · pico ≈ ${fmtN(mx)} mil bep/d</text></svg></div>`;}
 function compOf(str){const sov=COMP[0];if(sov.re.test(str))return sov;let best=null,bi=1e9;
  for(const c of COMP){if(c===sov)continue;const m=str.match(c.re);if(m&&m.index<bi){bi=m.index;best=c;}}return best;}
 function compPanel(){$("#cpanel").hidden=true;$("#cshow").hidden=true;}
@@ -1221,7 +1221,7 @@ function renderInfo(force){const s=state.sel;if(!s)return;const d=s.d;const el=$
  if(s.k==="f"){const disc=d.nd?"Ano de descoberta não confirmado":"Descoberto em "+(DISC_EST.has(d.n)?"≈ ":"")+d.dy;const start=disc+" · "+(d.st==="und"?"não desenvolvido":(d.st==="dev"?"início previsto ≈ "+d.y:"produção desde "+(d.e?"≈ ":"")+d.y));
   el.innerHTML=head(d.t==="oil"?"Campo de petróleo":"Campo de gás",col,d.n)+`<p class="meta">${esc(d.b)}<br>${esc(start)}${d.d?" ("+esc(d.d)+")":""}${producing(d,YEAR)&&fprodTxt(d,YEAR)?`<br>Produção média em ${Math.min(YEAR,2026)}: <b>${fprodTxt(d,YEAR)}</b> (estimativa)`:""}</p><div class="note">${paras(d.note)}</div><b style="font-size:13px">Operadoras</b>${opsList(d.ops)}${compChips(d.ops)}`;}
  else if(s.k==="p"){const S={parcial:"Operação parcial",parado:"Sem fluxo de exportação hoje",destruido:"Destruído em 2022",nunca:"Nunca operou",plan:"Planejado"};
-  const ft=flowText(d,YEAR);el.innerHTML=head(d.t==="oil"?"Oleoduto":"Gasoduto",col,d.n)+`<p class="meta">${d.y?"Início da operação: "+(d.e?"≈ ":"")+d.y:"Ainda não construído"}${d.d?" ("+esc(d.d)+")":""}<br>${esc(d.st?S[d.st]:"Em operação")}${ft?`<br>Fluxo médio em ${Math.min(YEAR,2025)}: ${ft}${FLOW[d.n].m==="e"?" (estimativa)":""}`:""}</p>${ft&&FLOW[d.n].m==="e"?estBox(FLOW[d.n]):""}<div class="note">${paras(d.desc)}</div><b style="font-size:13px">Operadoras</b>${opsList(d.ops)}${compChips(d.ops)}`;}
+  const ft=flowText(d,YEAR);el.innerHTML=head(d.t==="oil"?"Oleoduto":"Gasoduto",col,d.n)+`<p class="meta">${d.y?"Início da operação: "+(d.e?"≈ ":"")+d.y:"Ainda não construído"}${d.d?" ("+esc(d.d)+")":""}<br>${esc(d.st?S[d.st]:"Em operação")}${ft?`<br>Fluxo médio em ${Math.min(YEAR,2026)}: ${ft}${FLOW[d.n].m==="e"?" (estimativa)":""}`:""}</p>${ft&&FLOW[d.n].m==="e"?estBox(FLOW[d.n]):""}<div class="note">${paras(d.desc)}</div><b style="font-size:13px">Operadoras</b>${opsList(d.ops)}${compChips(d.ops)}`;}
  else if(s.k==="h"){const ps=d.p.map(n=>PIPES.findIndex(p=>p.n===n)).filter(i=>i>=0);
   el.innerHTML=head(d.k,d.t==="oil"?"var(--oil)":d.t==="gas"?"var(--gas)":"var(--ink)",d.n)+`<p class="meta">Em uso desde ${d.y}</p><div class="note">${paras(d.d)}</div>${ps.length?`<b style="font-size:13px">Dutos que passam aqui</b><div class="chips">${ps.map(i=>`<button data-p="${i}">${esc(PIPES[i].n)}</button>`).join("")}</div>`:""}`;}
  else if(s.k==="b"){const Y=Math.min(YEAR,2026);const fl=d.fl||FIELDS.filter(f=>f.b&&f.b.split(",").map(z=>z.trim()).includes(d.n));const on=fl.filter(f=>f.y!=null&&f.y<=Y&&f.st!=="und"),off=fl.filter(f=>!on.includes(f));
@@ -1247,7 +1247,7 @@ function renderInfo(force){const s=state.sel;if(!s)return;const d=s.d;const el=$
  else if(s.k==="r"){const r=d.r;el.innerHTML=head(r.tp==="a"?"Aliança":"Guerra ou conflito",r.tp==="a"?"#1565c0":"#c62828",d.c)+`<p class="meta">${r.a===r.b?r.a:r.a+"–"+(r.b>=2026?"hoje":r.b)} · ${esc(r.n)}</p><div class="note"><p>${esc(r.t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")}</p></div>`;}
  else if(s.k==="x"){el.innerHTML=head("Formação do Império","#000",d.n+" · "+d.y)+`<div class="note">${paras(d.t)}</div>`;}
  else if(s.k==="c"){const fs=FIELDS.filter(f=>f.ops.some(o=>d.re.test(o[2]))),ps=PIPES.filter(p=>p.ops.some(o=>d.re.test(o[2])));
-  const hl=state.comp===d,Y=Math.min(YEAR,2025),on=o=>{const q=opAt(o.ops,Math.min(YEAR,2026));return !!q&&involves(d,q[2]);};
+  const hl=state.comp===d,Y=Math.min(YEAR,2026),on=o=>{const q=opAt(o.ops,Math.min(YEAR,2026));return !!q&&involves(d,q[2]);};
   const eo=eprod(Y,"o"),eg=eprod(Y,"g"),vo=eo.M.get(d.k)||0,vg=eg.M.get(d.k)||0,fmt=v=>fmtN(v);
   const now=vo||vg?`<p class="cnow"><b>Em ${Y}</b>, nos campos do atlas: ${vo?`petróleo ≈ ${fmt(vo)} kbpd (${Math.round(vo/eo.tot*100)}% do total)`:""}${vo&&vg?" · ":""}${vg?`gás ≈ ${fmt(vg)} Mm³/d (${Math.round(vg/eg.tot*100)}%)`:""}.</p>`:`<p class="cnow small">Sem produção nos campos do atlas em ${Y}.</p>`;
   el.innerHTML=head("Empresa","var(--azul)",d.n)+`<p class="meta">${esc(d.tp)} · ${esc(d.s)}</p>${now}${compSpark(d)}
@@ -1295,7 +1295,7 @@ TST=null;tStops();compChip();chartDraw();evText();
  update();if(state.sel)renderInfo();}
 // ---------- comércio exterior ----------
 const BCMD=1000/365;// bilhões de m³/ano → milhões de m³/dia
-function tradeAt(y){const T=typeof TRADE!=="undefined"?TRADE:[];y=Math.min(y,2025);let i=-1;T.forEach((b,j)=>{if(b.y<=y)i=j;});if(i<0)return null;
+function tradeAt(y){const T=typeof TRADE!=="undefined"?TRADE:[];y=Math.min(y,2026);let i=-1;T.forEach((b,j)=>{if(b.y<=y)i=j;});if(i<0)return null;
  let s0=0;for(let j=i;j>=0;j--)if(T[j].brk){s0=j;break;}
  const out={y,ref:T[i].y,ref2:null,note:T[i].n||""};
  ["oe","ge","oi","gi"].forEach(k=>{let p=-1;for(let j=i;j>=s0;j--)if(T[j][k]){p=j;break;}if(p<0){out[k]=[];return;}
@@ -1310,7 +1310,7 @@ let TRMIN=PERSIST_UI?store.get("atlasTradeMin")==="1":true;
 function tradePanel(){const el=$("#trade");const on=$("#lTrade").checked;const info=!$("#info").hidden&&!document.body.classList.contains("ws3");
  if(!on||info){el.hidden=true;return;}el.hidden=false;el.classList.toggle("min",TRMIN);
  const Y=Math.min(YEAR,2026),t=tradeAt(Y);
- const head=`<h3><span>Comércio exterior em ${Y>=2026?"2025":Y}</span><button data-tmin="1" aria-label="${TRMIN?"Mostrar":"Recolher"}" title="${TRMIN?"Mostrar":"Recolher"}">${TRMIN?"+":"–"}</button></h3>`;
+ const head=`<h3><span>Comércio exterior em ${Y>=2026?"2026 (est.)":Y}</span><button data-tmin="1" aria-label="${TRMIN?"Mostrar":"Recolher"}" title="${TRMIN?"Mostrar":"Recolher"}">${TRMIN?"+":"–"}</button></h3>`;
  if(!t){el.innerHTML=head+`<div class="tb2"><p class="tn">Antes de 1900 não há dados por país. Desde os anos 1880, o Império já exportava querosene de Baku pelo mar Negro.</p></div>`;return;}
  const fmt=v=>(v>=100?Math.round(v/10)*10:v>=10?Math.round(v):Math.round(v*10)/10).toLocaleString("pt-BR");
  const flImg=n=>typeof window.flagImg==="function"?window.flagImg(n,"tc-fl"):"";
@@ -1461,7 +1461,7 @@ function setYear(y,fromChart,scrub){if(state.pin&&state.pin.y!==Math.min(y,2026)
   if(SCRUBBING){SCRUBBING=false;setMlScrubbing(false);}
   update(false);evText();eraBtns();
  }
- if(!fromChart){const yc=Math.min(y,2025);if(yc<FROM||yc>TO){const sp=TO-FROM,a=Math.round(Math.max(CH_MIN,yc)-sp/2);setRange(a,a+sp);}markChart(y);}if(typeof markTimelineLeader==="function")markTimelineLeader(y);}
+ if(!fromChart){const yc=Math.min(y,2026);if(yc<FROM||yc>TO){const sp=TO-FROM,a=Math.round(Math.max(CH_MIN,yc)-sp/2);setRange(a,a+sp);}markChart(y);}if(typeof markTimelineLeader==="function")markTimelineLeader(y);}
 function fitBandLabels(){
  const eb=$("#eraband");if(!eb)return;
  /* nomes mais curtos, do mais longo ao mais curto, para o texto continuar visível quando o trecho é estreito */
@@ -1493,7 +1493,7 @@ function markTimelineLeader(yv){
   _tlGuide=eb.querySelector(".yrguide");
  }
  const y=Math.min(yv!=null?yv:YEAR,2026);
- const yClamped=Math.min(y,2025);
+ const yClamped=Math.min(y,2026);
  const li=(yClamped>=1894)?LEADERS.indexOf(leaderAt(yClamped)):-1;
  const ri=REGL.findIndex(([a,b])=>y>=a&&y<=b);
  const nextL=_tlLMap.get(li)||null;
@@ -1510,7 +1510,7 @@ function markTimelineLeader(yv){
  const TK=[[1721,"1721"],[1871,"1871 · petróleo"],[1917,"1917"],[1991,"1991"]];
  const RS={otkup:"Otkup",priv:"Privado",guerra:"Guerra",conc:"NEP",sov:"Plano soviético",trans:"Transição",privat:"Privatização",estat:"Capitalismo de Estado",decreto:"Sanções"};
  const ldrH=LEADERS.map((L,i)=>{const a=Math.max(Y0,L[1]),b=Math.min(YE,L[2]);if(b<=a)return"";
-  const fromY=Math.floor(L[1]),toY=L[2]>2026?2025:Math.floor(L[2]);
+  const fromY=Math.floor(L[1]),toY=L[2]>2026?2026:Math.floor(L[2]);
   const per=fromY+"–"+(L[2]>2026?"hoje":toY);
   return `<span class="tld${i%2?" odd":""}" data-i="${i}" data-y="${Math.round(a)}" data-from="${fromY}" data-to="${toY}" data-tip-h="${esc(L[0]+" ("+per+")")}" data-tip-d="${esc(L[3])}" style="left:${pc(a)};width:calc(${pc(b)} - ${pc(a)})"><i>${esc(L[0])}</i></span>`;}).join("");
  const regH=REGL.map(([a0,b0,k,t],ri)=>{const a=Math.max(Y0,a0),b=Math.min(YE,b0+1),R0=REG[k]||{c:"#999"};if(b<=a)return"";
@@ -1642,8 +1642,8 @@ function trRange(st){const c=st.ch;if(!c||!c.r)return undefined;
  (c.a||[]).forEach(a=>{lo=Math.min(lo,a[0]);hi=Math.max(hi,a[0]);});
  const span=Math.max(1,hi-lo);
  const padL=Math.max(5,Math.round(span*0.35)),padR=Math.max(3,Math.round(span*0.22));
- let a=Math.max(CH_MIN,c.r[0],lo-padL),b=Math.min(2025,c.r[1],hi+padR);
- if(b-a<10){const need=10-(b-a);a=Math.max(CH_MIN,c.r[0],a-Math.ceil(need*0.6));b=Math.min(2025,c.r[1],a+10);}
+ let a=Math.max(CH_MIN,c.r[0],lo-padL),b=Math.min(2026,c.r[1],hi+padR);
+ if(b-a<10){const need=10-(b-a);a=Math.max(CH_MIN,c.r[0],a-Math.ceil(need*0.6));b=Math.min(2026,c.r[1],a+10);}
  if(b-a<10)a=Math.max(CH_MIN,b-10);
  return [a,b];}
 const trNm=t=>t.replace(/^[^\p{L}]+/u,"").trim();
@@ -1657,7 +1657,7 @@ const trNoPx=()=>false;const trNoFx=()=>false;
 function trDeco(g,x,m,W,H,fs,st,inD){const c=st.ch||{},top=m.t,bot=H-m.b,rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
  if(c.k){const K=new Set([].concat(c.k));ch.selectAll("path.barea,path.tarea").attr("fill-opacity",d=>d&&K.has(d.key)?.95:.14);
   ch.selectAll("path").each(function(){const t=this.querySelector("title");if(!t||this.classList.contains("barea"))return;const on=K.has(t.textContent),s0=d3.select(this);s0.attr("opacity",on?1:.22);if(on){s0.attr("stroke-width",(+s0.attr("stroke-width")||2)+2);this.parentNode.appendChild(this);}});}
-  if(c.k&&CMODE==="e"&&typeof eprod==="function"&&!Array.isArray(c.k)){const yy=Math.min(st.y,2025);if(inD(yy)){const E=eprod(yy,CF),v=E.M.get(c.k)||0,cc=COMP.find(z=>z.k===c.k);if(cc&&E.tot){const u=CF==="o"?" kbpd":" Mm³/d",tx=`${cc.n.replace(/ \(.*\)$/,"").replace(/ \/ .*/,"")} em ${yy}: ≈ ${fmtN(v)}${u} (${Math.round(v/E.tot*100)}%)`,xx=x(yy),al=xx>(m.l+W-m.r)/2;
+  if(c.k&&CMODE==="e"&&typeof eprod==="function"&&!Array.isArray(c.k)){const yy=Math.min(st.y,2026);if(inD(yy)){const E=eprod(yy,CF),v=E.M.get(c.k)||0,cc=COMP.find(z=>z.k===c.k);if(cc&&E.tot){const u=CF==="o"?" kbpd":" Mm³/d",tx=`${cc.n.replace(/ \(.*\)$/,"").replace(/ \/ .*/,"")} em ${yy}: ≈ ${fmtN(v)}${u} (${Math.round(v/E.tot*100)}%)`,xx=x(yy),al=xx>(m.l+W-m.r)/2;
    g.append("text").attr("class","trk").attr("x",al?xx-6:xx+6).attr("y",top+fs*5).attr("text-anchor",al?"end":"start").attr("font-size",fs*1.05).attr("font-weight",700).attr("fill",CCOL[c.k]||C("--ink")).attr("paint-order","stroke").attr("stroke",C("--bg")).attr("stroke-width",4).text(tx);}}}
  if(c.b){const a=Math.max(FROM,c.b[0]),b=Math.min(TO,c.b[1]);if(b>=a&&bot>top){const x0=Math.max(m.l,x(a)),x1=Math.min(W-m.r,Math.max(x(b),x0+4));g.insert("rect",":first-child").attr("x",x0).attr("y",top).attr("width",Math.max(0,x1-x0)).attr("height",Math.max(0,bot-top)).attr("fill","#f5a300").attr("opacity",.16);}}
  // (sem véu sobre os anos seguintes: o zoom do período já faz esse papel)
@@ -1825,8 +1825,8 @@ applyChartMode(PERSIST_UI?(store.get("atlasChartMode")||(store.get("atlasChart")
 // ---------- GRÁFICO ----------
 // Conversões: 1 Mt de petróleo/ano ≈ 20,08 kbpd (7,33 barris por tonelada); 1 bcm/ano = 1.000/365 milhões de m³/d
 const KO=20.08,KG=1000/365;
-const CH_MIN=1870,CH_SPAN=2025-CH_MIN;
-const ch=d3.select("#chart");let lockYear=null,FROM=1965,TO=2025,HOVER=false,DRAG=null,lastHoverY=null,hovChartRaf=0,hovChartEv=null,_ctipEl=null,_ctipKey=null,_ctipGeom=null;let CMODE="",CF="o";window.ATLAS_CH={fromTo:()=>[FROM,TO],setRange:(a,b)=>setRange(a,b),modo:()=>CMODE,interp:interp,KO:KO,KG:KG};
+const CH_MIN=1870,CH_SPAN=2026-CH_MIN;
+const ch=d3.select("#chart");let lockYear=null,FROM=1965,TO=2026,HOVER=false,DRAG=null,lastHoverY=null,hovChartRaf=0,hovChartEv=null,_ctipEl=null,_ctipKey=null,_ctipGeom=null;let CMODE="",CF="o";window.ATLAS_CH={fromTo:()=>[FROM,TO],setRange:(a,b)=>setRange(a,b),modo:()=>CMODE,interp:interp,KO:KO,KG:KG};
 function syncBar(){const FU=CMODE?CF:"";document.querySelectorAll("#chartSec .chartbar label.op,#chartSec .chartbar label.gp").forEach(l=>l.style.display=CMODE==="w"?"none":"");document.querySelectorAll("#chartSec .chartbar label.ser").forEach(l=>l.hidden=!!FU);document.querySelectorAll("#chartSec .chartbar label.op").forEach(l=>l.hidden=FU==="g");document.querySelectorAll("#chartSec .chartbar label.gp").forEach(l=>l.hidden=FU!=="g");document.querySelectorAll("#chartSec .chartbar label.tp").forEach(l=>l.hidden=CMODE!=="t");$("#cfuel").hidden=!CMODE;$("#cwv").hidden=CMODE!=="w";$("#chartSec").classList.toggle("bmode",!!CMODE);}
 // produção mundial por país (Energy Institute via Our World in Data, em Mtep): pré-carregada para alimentar o gráfico de colunas
 let WPD=null,WPL=null;const wpLoad=()=>WPL||(WPL=fetch("../atlas-shared/world_prod.json").then(r=>r.json()).then(d=>{WPD=d;chartDraw();if(window.__atlasWorldColDraw)window.__atlasWorldColDraw();}).catch(()=>{WPL=null;}));
@@ -1841,7 +1841,7 @@ function worldColData(y,fuel){
  const Y=Math.round(y);
  if(Y<1900)return{empty:true,msg:"Dados mundiais por país disponíveis a partir de 1900."};
  if(!WPD)return{loading:true,msg:"Carregando dados mundiais…"};
- const yRef=Math.min(Y,2024),total=wv("Mundo",fuel,yRef)||0;
+ const yRef=Math.min(Y,2026),total=wv("Mundo",fuel,yRef)||0;
  const colOf=c=>CountryColors.get(c);
  const list=Object.keys(WPD.c).filter(c=>c!=="Mundo"&&!(c==="Rússia"&&yRef<=1991)&&!(c==="URSS"&&yRef>=1992)).map(c=>{
   const v=wv(c,fuel,yRef);return v!=null&&v>0?{name:c,label:(c==="URSS"&&yRef<=1917?"Imp. Russo":c),val:v,col:colOf(c)}:null;
@@ -1852,7 +1852,7 @@ function worldColData(y,fuel){
   const br=list.find(r=>r.name==="Brasil");
   rows.push(br||{name:"Brasil",label:"Brasil",val:0,pct:0,rank:null,col:colOf("Brasil")});
  }
- return{yRef,clamped:Y>2024,fuel,unit:fuel==="g"?"Mm³/d":"kbpd",total,rows};
+ return{yRef,est:yRef>=2026,fuel,unit:fuel==="g"?"Mm³/d":"kbpd",total,rows};
 }
 function drawWorldCols(){
  const box=document.getElementById("worldColBox");
@@ -1872,7 +1872,7 @@ function drawWorldCols(){
   return;
  }
  msg.hidden=true;
- tit.textContent="Produção mundial · "+D.yRef+(D.clamped?" (último dado)":"");
+ tit.textContent="Produção mundial · "+D.yRef+(D.est?" (est.)":"");
  sub.innerHTML="Mundo: <b>≈ "+Math.round(D.total).toLocaleString("pt-BR")+" "+esc(D.unit)+"</b> · 4 maiores + Brasil";
  const W=svgEl.clientWidth,H=svgEl.clientHeight;
  if(W<80||H<60)return;
@@ -1946,11 +1946,11 @@ const TPAL=["#4e79a7","#76b7b2","#ff9da7","#9c755f","#d37295","#a0cbe8","#8cd17d
 function tsrc(y){return TSRC.find(r=>y<=r[0])||TSRC[TSRC.length-1];}
 // fontes e notas ficam numa janela que abre por um ícone discreto (ⓘ)
 function srcBtn(html){return `<button type="button" class="srcb" data-src="${esc(html)}" aria-label="Fonte e notas" title="Fonte e notas">ⓘ</button>`;}
-function chartSrcText(){const y=Math.min(COMMIT??YEAR,2025),F=CF==="g"?"gás":"petróleo";
+function chartSrcText(){const y=Math.min(COMMIT??YEAR,2026),F=CF==="g"?"gás":"petróleo";
  if(CMODE==="s"&&window.fluxosFonte)return window.fluxosFonte();
  if(CMODE==="t"){const sr=tsrc(y);return `<b>Comércio de ${F} em ${y}.</b> Fonte: ${esc(CF==="g"?sr[2]:sr[1])}.`;}
  if(CMODE==="b")return "<b>Produção por bacia.</b> Toda a bacia, inclusive fora da Rússia depois de 1991. Estimativas (≈) interpoladas entre anos de referência, a partir de Energy Institute, Rosstat e da literatura (Gustafson, Yergin); Império 1895–1913: <i>Народное хозяйство в 1913 году</i>.";
- if(CMODE==="w")return "<b>Produção mundial por país.</b> Energy Institute, <i>Statistical Review of World Energy</i>, via Our World in Data (dados até 2024; antes de 1965, The Shift Data Portal). Petróleo em kbpd, convertido de milhões de toneladas equivalentes de petróleo (1 Mtep por ano ≈ 20,08 kbpd); gás em Mm³/d, com o fator do próprio Energy Institute (1 Mtep por ano ≈ 3,19 Mm³/d). O gás bate com a série da Rússia nos outros modos; o petróleo pode diferir um pouco, porque vem de energia (TWh; 1 Mtep = 11,63 TWh). A Rússia aparece desde 1985; até 1991 a linha tracejada é a URSS inteira. Países: só EUA, Rússia (URSS até 1991), Arábia Saudita e Brasil no gráfico; a dica do ano traz o ranking. Blocos: OPEP somada com os membros de cada ano (entradas e saídas, desde 1960); OPEP+ = OPEP do ano mais os 10 sócios do acordo de dezembro de 2016 (Rússia, Cazaquistão, México, Omã, Azerbaijão, Malásia, Bahrein, Brunei, Sudão e Sudão do Sul), com o trecho anterior a 2017 só como referência e a URSS no lugar de Rússia, Cazaquistão e Azerbaijão antes de 1985; Oriente Médio conforme o Energy Institute.";
+ if(CMODE==="w")return "<b>Produção mundial por país.</b> Energy Institute, <i>Statistical Review of World Energy</i>, via Our World in Data (dados até 2025; estimativas 2026 via EIA STEO/ANP/OPEP; antes de 1965, The Shift Data Portal). Petróleo em kbpd, convertido de milhões de toneladas equivalentes de petróleo (1 Mtep por ano ≈ 20,08 kbpd); gás em Mm³/d, com o fator do próprio Energy Institute (1 Mtep por ano ≈ 3,19 Mm³/d). O gás bate com a série da Rússia nos outros modos; o petróleo pode diferir um pouco, porque vem de energia (TWh; 1 Mtep = 11,63 TWh). A Rússia aparece desde 1985; até 1991 a linha tracejada é a URSS inteira. Países: só EUA, Rússia (URSS até 1991), Arábia Saudita e Brasil no gráfico; a dica do ano traz o ranking. Blocos: OPEP somada com os membros de cada ano (entradas e saídas, desde 1960); OPEP+ = OPEP do ano mais os 10 sócios do acordo de dezembro de 2016 (Rússia, Cazaquistão, México, Omã, Azerbaijão, Malásia, Bahrein, Brunei, Sudão e Sudão do Sul), com o trecho anterior a 2017 só como referência e a URSS no lugar de Rússia, Cazaquistão e Azerbaijão antes de 1985; Oriente Médio conforme o Energy Institute.";
  if(CMODE==="e")return "<b>Produção por empresa.</b> Soma dos campos do atlas pela operadora do ano no gás; no petróleo, produção total de cada empresa na Rússia desde 1993 (≈), todo o total para o Estado de 1920 a 1992 e a Branobel estimada antes de 1918. “Outras” completa o total nacional.";
  return "<b>Geral.</b> Produção: Energy Institute (Statistical Review 2026), anuários soviéticos e EIA; petróleo e gás da Rússia desde 1985 e da URSS desde 1965 (petróleo) e 1970 (gás) no Energy Institute; Império 1895–1913: <i>Народное хозяйство в 1913 году</i>. Brent: Energy Institute. Câmbio: OECD via FRED. Gás na Europa: FMI via FRED (fronteira alemã, 1992–2015) e TTF (desde 2016); JKM: Energy Institute.";}
 {const pop=document.createElement("div");pop.id="srcpop";pop.hidden=true;pop.setAttribute("role","dialog");document.body.appendChild(pop);
@@ -1971,14 +1971,14 @@ let chDrawRaf=0,chAnimRaf=0;
 function schedChartDraw(){if(chDrawRaf)return;chDrawRaf=requestAnimationFrame(()=>{chDrawRaf=0;chartDraw();});}
 function zoomChartPeriod(a,b){
  if(!isFinite(a)||!isFinite(b)||b<=CH_MIN)return;
- const lo=Math.max(CH_MIN,a),hi=Math.min(2025,b);
+ const lo=Math.max(CH_MIN,a),hi=Math.min(2026,b);
  setRange(lo,Math.max(lo+2,hi),true);
 }
 function setRange(a,b,smooth){
  const sp=Math.max(2,Math.min(CH_SPAN,b-a));
  if(a<CH_MIN)a=CH_MIN;
- if(a+sp>2025)a=2025-sp;
- a=Math.max(CH_MIN,a);const nb=Math.min(2025,a+sp);
+ if(a+sp>2026)a=2026-sp;
+ a=Math.max(CH_MIN,a);const nb=Math.min(2026,a+sp);
  if(chAnimRaf){cancelAnimationFrame(chAnimRaf);chAnimRaf=0;}
  if(smooth&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
   const f0=FROM,t0=TO,dur=220,st0=performance.now();
@@ -2004,7 +2004,7 @@ function setChartEmpty(on,msg){
 window.__atlasSetChartEmpty=setChartEmpty;
 window.__atlasChartDraw=()=>chartDraw();
 function chartDraw(){lastHoverY=null;if(hovChartRaf){cancelAnimationFrame(hovChartRaf);hovChartRaf=0;}hovChartEv=null;_ctipKey=null;const s=ch.node(),cleg=$("#chartLeg");if(!s)return;ch.selectAll("*").remove();if(CMODE==="s"){if(cleg)cleg.hidden=true;return;}
- const f0=Math.max(CH_MIN,Math.floor(FROM)),t0=Math.min(2025,Math.ceil(TO));
+ const f0=Math.max(CH_MIN,Math.floor(FROM)),t0=Math.min(2026,Math.ceil(TO));
  const vis=d3.range(f0,t0+1),mx=(T,k,on)=>on?d3.max(vis,y=>{const v=interp(T,y);return v?v.v*k:0})||0:0;
  const BM=CMODE==="b"?CF:"",TM=CMODE==="t"?CF:"",EM=CMODE==="e"?CF:"",WM=CMODE==="w"&&WPD?CF:"",FU=BM||TM||EM||WM,PG=FU==="g",BS=BM?BASINS.filter(b=>BPROD[b.n]):[],btot=y=>d3.sum(BS,b=>bprod(b,y)[BM]);
  const showBrent=!WM&&!PG&&$("#cPrice").checked,showFx=!WM&&!PG&&$("#cFx").checked&&!trNoFx(),showGasPx=!WM&&PG&&!trNoPx()&&($("#cEu").checked||$("#cJkm").checked),dualR=showBrent&&showFx;
@@ -2173,7 +2173,7 @@ function chartDraw(){lastHoverY=null;if(hovChartRaf){cancelAnimationFrame(hovCha
  if(CMODE==="w"&&!WPD)g.append("text").attr("x",(m.l+W-m.r)/2).attr("y",(m.t+H-m.b)/2).attr("text-anchor","middle").attr("font-size",fs).attr("fill",C("--mute")).text("Carregando a produção mundial…");
  g.append("line").attr("class","cur").attr("y1",m.t).attr("y2",H-m.b).attr("stroke",C("--ink")).attr("stroke-width",1).style("display","none");
  [["cO","--chOil"],["cT","--chOil"],["cG","--chGas"],["cP","--chBrent"],["cF","--fx"]].forEach(([c,v])=>ChartStyle.dot(g.append("circle").attr("class",c),c).attr("fill",C(v)).style("display","none"));
- const yearAt=e=>{const [mx]=d3.pointer(e);const yv=Math.round(x.invert(mx));return yv<Math.floor(FROM)||yv>Math.ceil(TO)||yv<CH_MIN||yv>2025?null:yv;};
+ const yearAt=e=>{const [mx]=d3.pointer(e);const yv=Math.round(x.invert(mx));return yv<Math.floor(FROM)||yv>Math.ceil(TO)||yv<CH_MIN||yv>2026?null:yv;};
  // arrastar desloca o período de forma contínua; roda aproxima/afasta mantendo o ano sob o cursor; clique escolhe o ano (no modo Estudar, move apenas o gráfico sem alterar a timeline do mapa)
  const ppy=(x.range()[1]-x.range()[0])/Math.max(1,TO-FROM);
  ch.style("cursor",TO-FROM<CH_SPAN-0.1?"grab":null);
@@ -2196,11 +2196,11 @@ function chartDraw(){lastHoverY=null;if(hovChartRaf){cancelAnimationFrame(hovCha
    const span=Math.max(2,Math.min(CH_SPAN,span0*factor));
    const a=c-(c-FROM)*(span/span0);
    setRange(a,a+span);},{passive:false})
-   .on("dblclick",()=>setRange(YEAR<1900?CH_MIN:YEAR<1965?1900:1965,2025,true));
+   .on("dblclick",()=>setRange(YEAR<1900?CH_MIN:YEAR<1965?1900:1965,2026,true));
  ch.node().__s={x,yO,yG,y$,yFx,BM,TM,EM,WM,FU,TR,mt:m.t};
  markChart(YEAR);
 }
-function markChart(yv){const s=ch.node().__s;if(!s)return;if(yv!=null&&yv>2025)yv=2025;if(!HOVER)ctip(null);
+function markChart(yv){const s=ch.node().__s;if(!s)return;if(yv!=null&&yv>2026)yv=2026;if(!HOVER)ctip(null);
  if(typeof markTimelineLeader==="function")markTimelineLeader(TRL?YEAR:(yv!=null?yv:YEAR));
  if(yv==null||yv>TO||yv<FROM){ch.selectAll(".cur,.cO,.cT,.cG,.cP,.cF").style("display","none");readout(yv!=null&&yv>=CH_MIN?yv:null);return;}
  ch.select(".cur").attr("x1",s.x(yv)).attr("x2",s.x(yv)).style("display",null);
@@ -2273,7 +2273,7 @@ function ctip(yv,e){const fig=$("#fig");let t=_ctipEl||document.querySelector("b
  // janela no canto esquerdo; se o mouse passa por cima dela, vai para a direita (e volta quando o mouse sai do lado esquerdo)
  if(e&&e.clientX!=null){if(!ctip.r&&e.clientX<XL+tw+16)ctip.r=true;else if(ctip.r&&e.clientX>XR-16)ctip.r=false;}
  t.style.left=(ctip.r?XR:XL)+"px";t.style.top=Math.max(8,Math.min(innerHeight-th-8,fr.top+(s.mt||24)+4))+"px";}
-function readout(yv){const el=$("#readout");if(yv==null||yv<CH_MIN||yv>2025){el.innerHTML='<div class="rl small">Passe o mouse no gráfico para pré-visualizar um ano; clique para escolhê-lo.</div>';return;}
+function readout(yv){const el=$("#readout");if(yv==null||yv<CH_MIN||yv>2026){el.innerHTML='<div class="rl small">Passe o mouse no gráfico para pré-visualizar um ano; clique para escolhê-lo.</div>';return;}
  const o=interp(OIL,yv),ot=interp(OILT,yv),gq=interp(GAS,yv),p=PRICE[yv],L=leaderAt(yv),s=ch.node().__s;
  const parts=[],nf=v=>Math.round(v).toLocaleString("pt-BR"),ap=v=>v.i?"≈ ":"",u=CF==="g"?"Mm³/d":"kbpd";
  if(CMODE==="b"){const R=BASINS.filter(b=>BPROD[b.n]).map(b=>[b.n,bprod(b,yv)[CF]]).filter(r=>r[1]>0.2).sort((a,b)=>b[1]-a[1]),tot=d3.sum(R,r=>r[1]);

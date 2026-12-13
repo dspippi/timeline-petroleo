@@ -20,6 +20,10 @@
  dock.appendChild(yw);
  var trk=$(".yrtrack");if(trk)dock.appendChild(trk);
  stage.parentNode.insertBefore(dock,stage.nextSibling);
+ function syncDockH(){var h=dock.offsetHeight||0;document.documentElement.style.setProperty("--fs-dock-h",h+"px");}
+ syncDockH();
+ if(window.ResizeObserver)new ResizeObserver(syncDockH).observe(dock);
+ window.addEventListener("resize",syncDockH);
  var CFG=window.ATLAS_I2_CFG||{};var PFX=CFG.prefix||(/atlas-brasil/.test(location.pathname)?"atlasBr":"atlas");var PAL_D=Object.assign({"pré-cnp":"#3f4236","cnp":"#4b4330","monopólio":"#214434","abertura":"#253c52","pré-sal":"#4c4226","moscóvia":"#46403a","império":"#4b4330","urss":"#4f3135","rússia":"#2c3e55","impérios":"#444427","sykes–picot":"#423150","concessões":"#253c52","choques":"#4e3922","guerras e opep+":"#214434"},CFG.palD||{}),CIC_D=["#3a3f4b","#3b4a44","#4a3b4a","#3a4552","#4b4636"];
  var PAL_L=Object.assign({"pré-cnp":"#e7e7d8","cnp":"#efe5c8","monopólio":"#d5ebe0","abertura":"#d6e4f2","pré-sal":"#f5ecc8","moscóvia":"#e6dfd7","império":"#efe5c8","urss":"#f0d6d8","rússia":"#d5e2f2","impérios":"#ececd0","sykes–picot":"#e9dff2","concessões":"#d6e6f2","choques":"#f5e4cd","guerras e opep+":"#d5ebe0"},CFG.palL||{}),CIC_L=["#e1e5ec","#dbe8e2","#e8dfeb","#dbe5f0","#ebe6d6"];
  var band=$("#eraband");
