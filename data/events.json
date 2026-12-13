@@ -829,7 +829,7 @@
   },
   {
     "id": "eua-a-100-da-producao-1971",
-    "title": "EUA à 100% da produção",
+    "title": "EUA a 100% da produção",
     "start_date": "1971-03-01",
     "end_date": null,
     "country": "Estados Unidos",
@@ -1424,7 +1424,7 @@
     "region": "América Central e do Sul",
     "type": "war",
     "company": null,
-    "wikipedia": "https://www.reuters.com/business/energy/venezuelas-oil-exports-jump-highest-since-2018-with-more-sales-us-india-2026-05-01/?utm_source=chatgpt.com",
+    "wikipedia": "https://en.wikipedia.org/wiki/2026_United_States_intervention_in_Venezuela",
     "description": "A captura de Nicolás Maduro em 3 de janeiro de 2026 marcou uma ruptura política e energética na Venezuela. Preso e levado a Nova York sob acusações ligadas a narcoterrorismo e tráfico, Maduro deixou um vácuo preenchido por Delcy Rodríguez como presidente interina. A mudança decisiva veio no petróleo: Caracas retomou exportações aos EUA e iniciou reformas para ampliar a participação estrangeira no setor. Com as maiores reservas provadas do mundo, a Venezuela voltou ao centro da disputa energética global."
   },
   {
@@ -1500,6 +1500,30 @@
     "description": "A plataforma P-79, integrante do projeto Búzios 8, inicia produção no pré-sal da Bacia de Santos."
   },
   {
+    "id": "islamabad-memorandum-ormuz-2026",
+    "title": "Memorando de Islamabad: Trégua e Reabertura de Ormuz",
+    "start_date": "2026-06-17",
+    "end_date": "2026-07-08",
+    "country": "Irã",
+    "region": "Oriente Médio",
+    "type": "policy",
+    "company": null,
+    "wikipedia": "https://www.aljazeera.com/news/2026/6/17/iran-confirms-that-mou-has-been-signed-electronically-by-both-sides",
+    "description": "Estados Unidos e Irã assinam um memorando de 14 pontos que estende a trégua por 60 dias, prevê a reabertura do Estreito de Ormuz ao tráfego comercial sem pedágio e o início da suspensão do bloqueio naval americano. O Brent, que teve média de US$ 107 em maio, cai para US$ 85 na média de junho. O alívio dura pouco: em 8 de julho o cessar-fogo se rompe após ataques iranianos a navios comerciais."
+  },
+  {
+    "id": "brazil-6-million-boed-2026",
+    "title": "Brasil Supera 6 Milhões de Barris de Óleo Equivalente por Dia",
+    "start_date": "2026-08-01",
+    "end_date": null,
+    "country": "Brasil",
+    "region": "América Central e do Sul",
+    "type": "discovery",
+    "company": "Petrobras",
+    "wikipedia": "https://eixos.com.br/petroleo-e-gas/producao-de-petroleo-e-gas-natural-no-brasil-alcanca-novo-recorde-em-setembro-mostra-anp/",
+    "description": "Segundo a ANP, a produção brasileira de petróleo e gás ultrapassa pela primeira vez 6 milhões de barris de óleo equivalente por dia em agosto de 2026. Em setembro há novo recorde: 6,12 milhões, sendo 4,71 milhões de barris diários de petróleo, cerca de 20% acima de setembro de 2025."
+  },
+  {
     "id": "foz-do-amazonas-morpho-discovery-2026",
     "title": "Descoberta na Foz do Amazonas (Poço Morpho)",
     "start_date": "2026-08-14",
@@ -1510,6 +1534,30 @@
     "company": "Petrobras",
     "wikipedia": "https://agencia.petrobras.com.br/",
     "description": "A Petrobras confirma a descoberta de petróleo de alta qualidade no poço pioneiro Morpho (bloco FZA-M-59), em águas ultraprofundas (2.886 m) na Bacia da Foz do Amazonas, a 175 km da costa do Amapá. Em outubro de 2026 a estatal confirma uma 2ª e uma 3ª camadas de óleo no mesmo poço, consolidando a Margem Equatorial como nova fronteira exploratória."
+  },
+  {
+    "id": "hormuz-escalation-september-2026",
+    "title": "Nova Escalada em Ormuz: Brent Passa de US$ 130",
+    "start_date": "2026-09-05",
+    "end_date": "2026-10-31",
+    "country": "Irã",
+    "region": "Oriente Médio",
+    "type": "war",
+    "company": null,
+    "wikipedia": "https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_crisis",
+    "description": "Os Estados Unidos atacam navios iranianos, e o Irã responde com mísseis contra navios de guerra americanos e declara uma zona proibida em torno do estreito. Seguem-se semanas de ataques e minas contra petroleiros e navios de GNL, e outubro se torna o mês com mais ataques a navios comerciais desde o início da guerra. O Brent à vista chega a US$ 135 em 2 de outubro e fecha o mês com média de US$ 124."
+  },
+  {
+    "id": "saudi-east-west-pipeline-attack-2026",
+    "title": "Ataque Paralisa o Oleoduto Leste-Oeste Saudita",
+    "start_date": "2026-09-10",
+    "end_date": "2026-09-22",
+    "country": "Arábia Saudita",
+    "region": "Oriente Médio",
+    "type": "war",
+    "company": "Saudi Aramco",
+    "wikipedia": "https://en.wikipedia.org/wiki/East%E2%80%93West_Crude_Oil_Pipeline",
+    "description": "Drones lançados do território iraquiano incendeiam estações de bombeamento do oleoduto que leva o petróleo saudita até o Mar Vermelho, a principal rota para contornar Ormuz. A Arábia Saudita desliga todo o duto, os carregamentos em Yanbu param e refinarias europeias ficam sem parte das cargas. A operação é retomada em 22 de setembro, com volume reduzido."
   },
   {
     "id": "iea-weo-2026-hormuz-shock-2026",
@@ -1524,6 +1572,18 @@
     "description": "Em meio a nova escalada militar no Estreito de Ormuz em novembro, a Agência Internacional de Energia publica o World Energy Outlook 2026 classificando o bloqueio como a maior ameaça à segurança energética da história, com perdas acumuladas estimadas em 2,8 bilhões de barris de petróleo e 60 bilhões de m³ de gás."
   },
   {
+    "id": "petrobras-business-plan-2027-2031",
+    "title": "Petrobras Aprova Plano de Negócios 2027-2031",
+    "start_date": "2026-11-23",
+    "end_date": null,
+    "country": "Brasil",
+    "region": "América Central e do Sul",
+    "type": "company",
+    "company": "Petrobras",
+    "wikipedia": "https://agencia.petrobras.com.br/en/w/negocio/petrobras-aprova-plano-de-neg%C3%B3cios-2027-2031",
+    "description": "O Conselho de Administração aprova investimentos de US$ 122 bilhões em cinco anos. O plano prevê ampliar a capacidade de refino para cerca de 2,17 milhões de barris por dia até 2031, sem novas refinarias, e aumentar a oferta de diesel S-10."
+  },
+  {
     "id": "opec-plus-42nd-meeting-impasse-2026",
     "title": "Impasse na 42ª Reunião da OPEP+ sobre Cotas de 2027",
     "start_date": "2026-11-29",
@@ -1534,5 +1594,17 @@
     "company": null,
     "wikipedia": "https://www.opec.org/",
     "description": "A 42ª reunião ministerial da OPEP+ termina sem consenso para as cotas anuais de 2027 após divergências de Iraque e Cazaquistão sobre revisões independentes de capacidade produtiva. O grupo congela metas para o 1º trimestre e adia a definição para junho de 2027, enquanto o Brent recua para cerca de US$ 95 após o repique de outubro acima de US$ 117."
+  },
+  {
+    "id": "venezuela-continental-orinoco-2026",
+    "title": "Venezuela Entrega Bloco do Orinoco à Americana Continental",
+    "start_date": "2026-12-02",
+    "end_date": null,
+    "country": "Venezuela",
+    "region": "América Central e do Sul",
+    "type": "company",
+    "company": "PDVSA; Continental Resources",
+    "wikipedia": "https://www.worldoil.com/news/2026/12/7/venezuela-says-continental-s-ayacucho-2-project-foresees-6-4-billion-investment/",
+    "description": "A PDVSA e a Continental Resources assinam contrato para desenvolver o bloco Ayacucho 2, na Faixa do Orinoco, com investimento estimado pelo governo venezuelano em US$ 6,4 bilhões. É parte da onda de contratos com empresas estrangeiras aberta após a captura de Maduro: Caracas diz já ter assinado 85 acordos de óleo e gás com 44 companhias."
   }
 ]
