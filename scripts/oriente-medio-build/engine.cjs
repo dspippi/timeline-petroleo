@@ -88,11 +88,26 @@ h=rep(h,'Produção, preço, câmbio e governantes','Produção, preço e govern
 // modos do gráfico: Geral, Países, Mundo
 h=rep(h,/<button data-m="b" title="Produção empilhada por bacia sedimentar brasileira">Bacias<\/button>.*?<button data-m="w" title="[^"]*">Mundo<\/button>/,
   '<button data-m="b" title="Produção empilhada dos 8 países">Países</button><button data-m="w" title="Os países do Golfo diante dos grandes produtores">Mundo</button>');
+// filtro "Onde": B vira o Golfo (o escopo mundial segue como W)
+h=rep(h,'data-sc value="B"> Brasil</label>','data-sc value="B"> Golfo</label>');
 // gráfico mundial: país em destaque
+// Omã, Bahrein e o conjunto do Golfo não constam do world_prod.json: séries sintéticas a partir do BPROD (fora do ranking, que lê só WPD.c)
+h=rep(h,'const wv=(c,k,y)=>{const d=WPD&&WPD.c[c]&&WPD.c[c][k];',
+ 'const colOf0=c=>CountryColors.has(c)?CountryColors.get(c):((PAISES.find(p=>p.n===c)||{}).cor||(c==="Golfo Pérsico"?"#0d9488":CountryColors.OTHER));\n'+
+ 'const SYN=(()=>{const o={};const mk=(nm,ns)=>{const r={};for(const k of ["o","g"]){const m={};for(const n of ns)for(const [y,v] of ((BPROD[n]||{})[k]||[]))m[y]=(m[y]||0)+v;const ys=Object.keys(m).map(Number).sort((a,b)=>a-b);if(!ys.length)continue;const y0=ys[0];r[k]=[y0,Array.from({length:ys[ys.length-1]-y0+1},(_,i)=>m[y0+i]==null?null:m[y0+i]/(k==="o"?20.08:3.1863))];}o[nm]=r;};PAISES.forEach(p=>mk(p.n,[p.n]));mk("Golfo Pérsico",PAISES.map(p=>p.n));return o;})();\n'+
+ 'const wv=(c,k,y)=>{const d=(WPD&&WPD.c[c]&&WPD.c[c][k])||(SYN[c]&&SYN[c][k]);');
 let L=h.split('\n');const i0=L.findIndex(l=>l.startsWith('const WHL=')),i1=L.findIndex(l=>l.startsWith('const cro=new ResizeObserver'));
 let mid=L.slice(i0,i1).join('\n');
-mid=mid.replace('const WHL=["Estados Unidos","Arábia Saudita","Rússia","Brasil"]','const HIL=["ir","iq","kw","ae","qa"].includes(FOCO)?FOCO_NOME:"Irã";\nconst WHL=["Estados Unidos","Arábia Saudita","Rússia",HIL]');
-mid=mid.split('<b>Brasil</b>').join('<b>${HIL}</b>').split('"Brasil"').join('HIL').split('>Brasil</span>').join('>${HIL}</span>').split('4 maiores + Brasil').join('4 maiores + "+HIL+"');
+mid=mid.replace('const WHL=["Estados Unidos","Arábia Saudita","Rússia","Brasil"].map(c=>[c,CountryColors.get(c)]);',
+`// país em destaque no gráfico mundial: o do foco (ou o conjunto do Golfo, na visão regional)
+const HIL=FOCO?FOCO_NOME:"Golfo Pérsico";
+const HCOL=colOf0(HIL);
+const WHL=[...new Set(["Estados Unidos","Arábia Saudita","Rússia",HIL])].map(c=>[c,colOf0(c)]);`);
+mid=mid.split('<b>Brasil</b>').join('<b>"+HIL+"</b>').split('>Brasil</span>').join('>"+HIL+"</span>').split('<b>Brasil: ').join('<b>${HIL}: ').split('4 maiores + Brasil').join('4 maiores + "+HIL+"').split('mundiais e Brasil').join('mundiais e destaque').split('"Brasil"').join('HIL');
+mid=mid.split('CountryColors.get(HIL)').join('HCOL').split('col:colOf(HIL)').join('col:HCOL').split('const colOf=c=>CountryColors.get(c);').join('const colOf=colOf0;');
+// com foco em país fora do top, o destaque entra com o valor real (Omã e Bahrein vêm do BPROD); na visão regional a coluna "O. Médio" já mostra o conjunto
+mid=mid.replace('if(!rows.some(r=>r.name===HIL)){\n  const br=list.find(r=>r.name===HIL);\n  rows.push(br||{name:HIL,label:HIL,val:0,pct:0,rank:null,col:HCOL});\n }','if(FOCO&&!rows.some(r=>r.name===HIL)){\n  const br=list.find(r=>r.name===HIL);\n  const vH=wv(HIL,fuel,yRef)||0;\n  rows.push(br||{name:HIL,label:HIL,val:vH,pct:total>0?vH/total*100:0,rank:null,col:HCOL});\n }');
+if(!mid.includes('FOCO&&!rows.some'))misses.push('linha de destaque da coluna do mundo');
 h=[...L.slice(0,i0),mid,...L.slice(i1)].join('\n');
 h=rep(h,/return "<b>Geral\.<\/b> Produção de petróleo e gás do Brasil:[^\n]*/,'return "<b>Geral.</b> Produção de petróleo e gás: Energy Institute (via Our World in Data); Omã e Bahrein são estimativas. Brent: Energy Institute.";}');
 h=rep(h,/aria-label="Gráfico de produção de petróleo e gás do Brasil[^"]*"/,'aria-label="Gráfico de produção de petróleo e gás, preço do Brent e governantes"');
@@ -113,7 +128,7 @@ h=rep(h,'Petróleo, Brasil','Petróleo, ${FOCO_NOME}',true);
 h=rep(h,/<script src="data\.js[\s\S]*?<script src="\.\.\/atlas-shared\/chart_style\.js\?v=sh1"><\/script>\n/,
   '<script src="data.js?v=om1"></script>\n<script>window.ATLAS_I2_CFG={prefix:"atlasOM"};</script>\n<script src="../atlas-shared/chart_style.js?v=sh1"></script>\n');
 h=rep(h,/<script src="capitulos\.js[\s\S]*<\/body>/,
-  '<script src="capitulos.js?v=om1"></script>\n<script src="modo_simples.js?v=om1"></script>\n<script src="../atlas-shared/interface2.js?v=sh1"></script>\n<script src="foco.js?v=om1"></script>\n<script src="boas_vindas.js?v=om1"></script>\n</body>');
+  '<script src="capitulos.js?v=om1"></script>\n<script src="fotos.js?v=om1"></script>\n<script src="modo_simples.js?v=om1"></script>\n<script src="../atlas-shared/interface2.js?v=sh1"></script>\n<script src="foco.js?v=om1"></script>\n<script src="boas_vindas.js?v=om1"></script>\n</body>');
 // coluna do total do Golfo no gráfico mundial (país em destaque + os outros 7)
 h=rep(h,' const rows=list.slice(0,4);\n',' const rows=list.slice(0,4);\n const main=FOCO?FOCO_NOME:"Arábia Saudita";\n if(!rows.some(r=>r.name==="Arábia Saudita")){const sa=list.find(r=>r.name==="Arábia Saudita");if(sa)rows.push(sa);}\n');
 h=rep(h,' return{yRef,clamped:Y>2024,fuel,',
