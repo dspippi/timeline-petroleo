@@ -706,7 +706,7 @@ function mkFlow(Pp,S){
     const tot=cum[cum.length-1];if(tot>0)FL.push({co,cum,tot,kind,sp,bb:[minx,miny,maxx,maxy],ph:(co[0][0]*7.3+co[0][1]*3.1)%1});});
   const rfc=refC();
   Pp.forEach(f=>{const p=f.properties;if(p.s!=="on"||p.op<.3)return;add(f.geometry.coordinates,p.c===rfc?"ref":p.c===oilC()?"oil":"gas",16);});
-  S.forEach(f=>{const p=f.properties;if(p.op<.3)return;add([f.geometry.coordinates],p.c===rfc?"ship-ref":p.c===oilC()?"ship-oil":"ship-gas",26);});
+  S.forEach(f=>{const p=f.properties;if(p.op<.3)return;add(f.geometry.coordinates,p.c===rfc?"ship-ref":p.c===oilC()?"ship-oil":"ship-gas",26);});
   if(FL.length&&!flowRaf)flowRaf=requestAnimationFrame(flowFrame);
   if(!FL.length)map.getSource("flow")&&map.getSource("flow").setData(EMPTY);
 }
@@ -857,10 +857,13 @@ function refresh(){
     V.push({d,k:"ln",co,col:pc});
     (drawSet.has(d)?PD:Pp).push(ft);});
   const on=g("lSea",true),po2=g("pOil",true),pg2=g("pGas",true),prS=g("pRef",true),seaSel=!!(sD&&(C.SEA||[]).includes(sD));
+  const visto=new Set(),trechos=(d,inteira)=>{if(inteira)return [unw(d.L)];const L=unw(d.L),out=[];let cur=null;
+    for(let k=1;k<L.length;k++){const id=(d.t||"oil")+"|"+L[k-1]+"|"+L[k];if(visto.has(id)){cur=null;continue;}visto.add(id);if(!cur)out.push(cur=[L[k-1]]);cur.push(L[k]);}
+    return out;}; // rotas do mesmo produto: o trecho comum é desenhado uma vez só
   (C.SEA||[]).forEach((d,i)=>{const yEnd=d.y1??d.yEnd;if(!d.L||!on||!(d.t==="ref"?prS:d.t==="oil"?po2:pg2)||!(Y>=d.y&&(yEnd==null||Y<=yEnd)))return;const se=sD===d;
     visSea.add(d.n);
     const sc=d.t==="ref"?rf:d.t==="oil"?oil:gas;
-    const tn=!TR||TR.Sr.has(d.n);if((TR&&tn&&TR.Sr.has(d.n))||(!TR&&se))PT.push({co:[unw(d.L)],nm:glyph(d.n.replace(/ \(.*\)$/,""))});S.push(feat({type:"LineString",coordinates:unw(d.L)},{i,n:d.n,t:d.t||"oil",off:d.off||0,w:se?3.6:(TR&&tn?3.2:1.9),op:(se?.98:(seaSel?.18:(TR&&tn?.92:.72)))*(tn?1:.12),tg:TR&&tn?1:0,c:sc,sel:se?1:0,tp:d.n+" · clique para detalhes"}));});
+    const tn=!TR||TR.Sr.has(d.n);if((TR&&tn&&TR.Sr.has(d.n))||(!TR&&se))PT.push({co:[unw(d.L)],nm:glyph(d.n.replace(/ \(.*\)$/,""))});S.push(feat({type:"MultiLineString",coordinates:trechos(d,se||!!(TR&&tn))},{i,n:d.n,t:d.t||"oil",off:d.off||0,w:se?3.6:(TR&&tn?3.2:1.9),op:(se?.98:(seaSel?.18:(TR&&tn?.92:.72)))*(tn?1:.12),tg:TR&&tn?1:0,c:sc,sel:se?1:0,tp:d.n+" · clique para detalhes"}));});
   (C.LNG||[]).forEach((d,i)=>{if(!d.c||!on||!pg2)return;const lEarly=!(d.st==="plan"?Y>=2026&&g("lPlan",true):Y>=d.y);if(lEarly&&!(TR&&TR.Lg.has(d.n)))return;
     const tn=!TR||TR.Lg.has(d.n);L.push(feat({type:"Point",coordinates:d.c},{i,n:d.n,pl:d.st==="plan"||lEarly?1:0,nm:g("lHubN",true)?d.n.replace(/ \(.*\)$/,""):"",op:tn?1:.1,tg:TR&&tn?1:0,sel:sD===d?1:0,tp:d.n+" · "+d.k+(lEarly?" · ainda não em operação":"")+(d.y?" · desde "+d.y:" · previsto")}));});
   if(g("lHub",true))(C.HUBS||[]).forEach((d,i)=>{const inTr=!!(TR&&TR.Hs.has(d.n)),isSel=sD===d;const hEarly=!(d.y<=Y);if(!d.c||(hEarly&&!inTr))return;if(d.yEnd!=null&&Y>d.yEnd&&!inTr&&!isSel)return;if((d.pipes||d.sea)&&!inTr&&!isSel){const okP=d.pipes&&d.pipes.some(n=>visPipes.has(n));const okS=d.sea&&d.sea.some(n=>visSea.has(n));if(!okP&&!okS)return;}const hubOn=d.t==="oil"?po2:d.t==="gas"?pg2:d.t==="ref"?prS:(po2||pg2);if(!hubOn)return;const tn=!TR||TR.Hs.has(d.n);V.push({d,k:"pt",c:d.c,col:d.t==="oil"?oil:d.t==="gas"?gas:col("--verde"),t:d.t});H.push(feat({type:"Point",coordinates:d.c},{i,n:d.n,rf:/^Refin|GTL/i.test(d.k)?1:0,nm:g("lHubN",true)?d.n.replace(/ \(.*\)$/,""):"",op:tn?1:.1,tg:TR&&TR.Hs.has(d.n)?1:0,sel:isSel?1:0,k:d.t==="oil"?"oil":d.t==="gas"?"gas":"ink",tp:d.n+" · "+d.k}));});

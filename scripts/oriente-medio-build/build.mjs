@@ -126,6 +126,8 @@ const PIPES = S.DUTOS.map((d) => ({
 }));
 
 // Catmull-Rom centrípeta para suavizar rotas marítimas sem perder precisão nos estreitos
+// trecho repetido em outra rota reaproveita a mesma curva, para as linhas coincidirem exatamente
+const CURVAS = new Map();
 function suavizarRota(pts, sub = 3) {
   if (!pts || pts.length < 3) return pts;
   const r2 = (v) => Math.round(v * 100) / 100;
@@ -138,35 +140,24 @@ function suavizarRota(pts, sub = 3) {
     const segLen = Math.hypot(p2[0] - p1[0], p2[1] - p1[1]);
     // em estreitos curtos (< 1.5°), mantém 1 subdivisão para não desviar sobre a terra
     const steps = segLen < 1.5 ? 1 : segLen < 4 ? 2 : sub;
+    const chave = p1 + "|" + p2, ini = out.length;
+    if (CURVAS.has(chave)) { out.push(...CURVAS.get(chave)); continue; }
     for (let s = 1; s <= steps; s++) {
       const t = s / steps, t2 = t * t, t3 = t2 * t;
       const x = 0.5 * ((2 * p1[0]) + (-p0[0] + p2[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3);
       const y = 0.5 * ((2 * p1[1]) + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3);
       out.push([r2(x), r2(y)]);
     }
+    CURVAS.set(chave, out.slice(ini));
   }
   return out;
 }
-// faixas paralelas (line-offset em px) para evitar sobreposição em Ormuz, Suez, Índico e Malaca
-const SEA_OFF = {
-  "Golfo → Índia (petróleo)": -6.2,
-  "Golfo de Omã → Ásia (petróleo fora de Ormuz)": -4.6,
-  "Golfo → Ásia por Ormuz (petróleo)": -3.0,
-  "Golfo → Ásia Oriental (nafta e GLP)": -1.2,
-  "Catar → Ásia (GNL)": 3.0,
-  "Yanbu → SUMED e Suez → Europa (petróleo)": -4.4,
-  "Golfo → Europa por Suez (petróleo)": -2.6,
-  "Golfo e Mar Vermelho → Europa (diesel e QAV)": 0.2,
-  "Catar → Europa por Suez (GNL)": 2.6,
-  "Mediterrâneo Oriental (Ceyhan e SUMED) → Europa (petróleo)": 4.2,
-  "Catar e Omã → Europa pelo Cabo da Boa Esperança (GNL)": 3.8,
-  "Golfo → Europa pelo Cabo da Boa Esperança (petróleo)": 5.8,
-  "Golfo → Estados Unidos e Brasil pelo Cabo (petróleo)": 8.0,
-};
+// uma faixa por produto (line-offset em px): no máximo três linhas lado a lado em cada corredor
+const SEA_OFF = { oil: -3, gas: 0, ref: 3 };
 const SEA = S.ROTAS.map((r) => ({
   ...r,
   L: suavizarRota(r.L, 3),
-  off: SEA_OFF[r.n] ?? 0,
+  off: SEA_OFF[r.t] ?? 0,
 }));
 const HUBS = S.HUBS.map(([n, lon, lat, t, k, y, d, extra]) => ({
   n,
