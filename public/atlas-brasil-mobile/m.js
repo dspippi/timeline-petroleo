@@ -145,10 +145,10 @@ function layers(){
  // terminais de GNL (LNG)
  LMK=[];if(ON.gas&&ON.pipe&&typeof LNG!=="undefined")for(const d of LNG){if(!d.c||d.st==="plan"||d.y==null||d.y>Y)continue;LMK.push({d,xy:proj(d.c)});}
  const lm=gLng.selectAll("g.lmk").data(LMK,x=>x.d.n).join(e=>{const g=e.append("g").attr("class","lmk");g.append("circle").attr("r",15).attr("fill","transparent");g.append("path").attr("d","M0,-6.5L6,5L-6,5Z").attr("fill","var(--gas)").attr("stroke","var(--gasEdge)").attr("stroke-width",1.2);g.on("click",(ev,x)=>{ev.stopPropagation();showLng(x.d);});return g;});
- lm.order();
+ lm.attr("opacity",x=>x.d.fim&&Y>=x.d.fim?.4:1);lm.order();
  placeMarkers();
  const nO=MK.filter(x=>x.d.t==="oil").length,nG=MK.length-nO;
- $("#mapnote").textContent=`${nO} ${nO===1?"campo":"campos"} de petróleo · ${nG} de gás${LMK.length?" · "+LMK.length+" GNL":""}${MK.some(x=>x.v>0)?" · círculo = produção":""}`;}
+ $("#mapnote").textContent=`${nO} ${nO===1?"campo":"campos"} de petróleo · ${nG} de gás${LMK.length?" · "+LMK.filter(x=>!(x.d.fim&&Y>=x.d.fim)).length+" GNL":""}${MK.some(x=>x.v>0)?" · círculo = produção":""}`;}
 function placeMarkers(){
  gMk.selectAll("g.mk").attr("transform",x=>{const p=x.xy&&TR.apply(x.xy);return p?`translate(${p[0]},${p[1]})`:"translate(-99,-99)";});
  gLng.selectAll("g.lmk").attr("transform",x=>{const p=x.xy&&TR.apply(x.xy);return p?`translate(${p[0]},${p[1]})`:"translate(-99,-99)";});
@@ -171,7 +171,7 @@ function showPipe(d){const Y=Math.min(YEAR,YMAX),f=flowAt(d,Math.min(Y,2026)),s=
 function showSea(d){
  openSheet(`<h3>${esc(d.n)}</h3><div class="sub">${d.t==="oil"?"Rota marítima · petróleo":"Rota marítima · GNL"} · ${d.y}${d.y1?"–"+d.y1:"–hoje"}</div><p>${md(d.d||"")}</p>`);}
 function showLng(d){const o=d.op&&opAt(d.op,Math.min(YEAR,YMAX));
- openSheet(`<h3>${esc(d.n)}</h3><div class="sub">Terminal de GNL · ${esc(d.k||"")} · desde ${d.y}${d.cap?" · "+esc(d.cap):""}</div>${o?`<div class="sub">${esc(o[2])}</div>`:""}<p>${md(d.d||"")}</p>`);}
+ openSheet(`<h3>${esc(d.n)}</h3><div class="sub">Terminal de GNL · ${esc(d.k||"")} · ${d.fim?"parado desde "+d.fim:"desde "+d.y}${d.cap?" · "+esc(d.cap):""}</div>${o?`<div class="sub">${esc(o[2])}</div>`:""}<p>${md(d.d||"")}</p>`);}
 function showPresal(){
  openSheet(`<h3>Polígono do Pré-Sal</h3><div class="sub">Lei nº 12.351/2010 · Bacias de Santos e Campos</div><p>Área de cerca de <b>149 mil km²</b> em águas profundas e ultraprofundas no litoral do Sudeste, sob uma camada de sal de até 2 km de espessura.</p><p>Revelado em <b>Tupi (2006–2007)</b> e hoje liderado por <b>Búzios</b> (acima de 1 milhão bpd desde 2025), combina contratos de concessão, Cessão Onerosa e partilha de produção e responde por cerca de 80% do petróleo brasileiro.</p>`);}
 
