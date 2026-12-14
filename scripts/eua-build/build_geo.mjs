@@ -12,9 +12,16 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "../..");
 const BUILD_DIR = path.resolve(ROOT, "scripts/eua-build");
 const CONTRACT_PATH = path.join(BUILD_DIR, "contract.json");
+const CONTOURS_PATH = path.join(BUILD_DIR, "contours.json");
+const PIPES_GEO_PATH = path.join(BUILD_DIR, "pipes.json");
+const SEA_GEO_PATH = path.join(BUILD_DIR, "sea.json");
+const WORLD_HI_PATH = path.resolve(ROOT, "public/atlas-shared/world_hi.json");
 const OUT_PATH = path.join(BUILD_DIR, "out_geo.json");
 
 const contract = JSON.parse(fs.readFileSync(CONTRACT_PATH, "utf8"));
+const contours = JSON.parse(fs.readFileSync(CONTOURS_PATH, "utf8"));
+const pipesGeo = JSON.parse(fs.readFileSync(PIPES_GEO_PATH, "utf8"));
+const seaGeo = JSON.parse(fs.readFileSync(SEA_GEO_PATH, "utf8"));
 
 // ---------- Geometry Helpers ----------
 const roundCoord = ([lon, lat], dec = 3) => {
@@ -60,7 +67,7 @@ function cleanLine(pts, dec = 3) {
   return pts.map((c) => roundCoord(c, dec));
 }
 
-// ---------- 1. BASINS (12) ----------
+// ---------- 1. BASINS (12) — official EIA / BOEM / Alaska DNR contours from contours.json ----------
 const BASINS = [
   {
     n: "Apalaches (Marcellus / Utica)",
@@ -68,21 +75,7 @@ const BASINS = [
     grp: "Shale Gás e Apalaches",
     l: [-79.6, 40.2],
     d: "Berço da indústria petrolífera moderna com o Poço Drake em Titusville (1859). Após um século como bacia madura, renasceu a partir de 2004–2008 com o shale gas de Marcellus e Utica, tornando os Apalaches a maior região produtora de gás natural dos Estados Unidos (cerca de um terço da oferta nacional).",
-    g: multiPoly([
-      [
-        [-76.2, 42.5],
-        [-75.4, 41.9],
-        [-76.4, 40.9],
-        [-78.2, 39.4],
-        [-80.2, 38.0],
-        [-82.2, 37.1],
-        [-83.3, 37.7],
-        [-82.3, 39.3],
-        [-81.6, 41.3],
-        [-80.3, 42.1],
-        [-78.7, 42.6],
-      ],
-    ]),
+    g: contours.basins["Apalaches (Marcellus / Utica)"],
   },
   {
     n: "Haynesville",
@@ -90,17 +83,7 @@ const BASINS = [
     grp: "Shale Gás e Apalaches",
     l: [-93.75, 32.15],
     d: "Província jurássica profunda e de alta pressão entre o noroeste da Louisiana e o leste do Texas. Desbloqueada pelo fraturamento hidráulico em 2008, destaca-se pela proximidade imediata aos terminais de exportação de GNL do Golfo do México e aos polos industriais de Sabine Pass e Lake Charles.",
-    g: multiPoly([
-      [
-        [-94.55, 32.65],
-        [-93.55, 32.95],
-        [-92.75, 32.55],
-        [-92.70, 31.65],
-        [-93.45, 31.25],
-        [-94.45, 31.40],
-        [-94.65, 32.05],
-      ],
-    ]),
+    g: contours.basins["Haynesville"],
   },
   {
     n: "Permian (Midland / Delaware)",
@@ -108,18 +91,7 @@ const BASINS = [
     grp: "Texas, Meio-Continente e Shale",
     l: [-102.6, 31.9],
     d: "Maior bacia petrolífera dos Estados Unidos, dividida entre as sub-bacias Delaware e Midland no oeste do Texas e sudeste do Novo México. Explorada desde os anos 1920 (Yates, Wasson), viveu uma explosão histórica na década de 2010 com o tight oil em múltiplas camadas empilhadas, superando 6 Mbpd de óleo além de vasto gás associado.",
-    g: multiPoly([
-      [
-        [-104.35, 32.85],
-        [-103.05, 33.45],
-        [-101.65, 33.30],
-        [-101.05, 32.35],
-        [-101.10, 31.05],
-        [-101.85, 30.55],
-        [-103.35, 30.75],
-        [-104.25, 31.60],
-      ],
-    ]),
+    g: contours.basins["Permian (Midland / Delaware)"],
   },
   {
     n: "Eagle Ford",
@@ -127,19 +99,7 @@ const BASINS = [
     grp: "Texas, Meio-Continente e Shale",
     l: [-98.5, 28.7],
     d: "Faixa cretácea do sul do Texas descoberta como play não convencional em 2008. Apresenta janelas distintas de gás seco, condensado e tight oil leve próximas aos portos e refinarias de Corpus Christi e Houston, tendo liderado a primeira onda de crescimento do óleo de xisto americano.",
-    g: multiPoly([
-      [
-        [-100.45, 28.85],
-        [-99.65, 29.25],
-        [-98.25, 29.65],
-        [-96.75, 30.25],
-        [-96.45, 29.75],
-        [-97.35, 28.85],
-        [-98.65, 28.05],
-        [-99.85, 27.55],
-        [-100.25, 28.15],
-      ],
-    ]),
+    g: contours.basins["Eagle Ford"],
   },
   {
     n: "Fort Worth (Barnett)",
@@ -147,17 +107,7 @@ const BASINS = [
     grp: "Texas, Meio-Continente e Shale",
     l: [-97.65, 32.75],
     d: "Laboratório mundial da revolução do shale gas no centro-norte do Texas. Ali George Mitchell testou por quase duas décadas (1981–1998) a combinação de fraturamento hidráulico com slickwater e perfuração horizontal, provando a viabilidade comercial dos folhelhos impermeáveis.",
-    g: multiPoly([
-      [
-        [-98.55, 33.55],
-        [-97.25, 33.65],
-        [-96.85, 33.05],
-        [-96.95, 32.15],
-        [-97.75, 31.75],
-        [-98.65, 32.25],
-        [-98.75, 33.00],
-      ],
-    ]),
+    g: contours.basins["Fort Worth (Barnett)"],
   },
   {
     n: "East Texas / Gulf Coast",
@@ -165,27 +115,7 @@ const BASINS = [
     grp: "Texas, Meio-Continente e Shale",
     l: [-94.4, 30.2],
     d: "Eixo histórico que deslocou o centro de gravidade do petróleo americano da Pensilvânia para o Golfo com Spindletop (1901) e East Texas (1930). Além de campos convencionais clássicos em domos salinos, concentra o maior complexo de refino, petroquímica, dutos e terminais dos EUA.",
-    g: multiPoly([
-      [
-        [-95.55, 32.85],
-        [-94.65, 32.85],
-        [-94.45, 31.40],
-        [-93.45, 31.25],
-        [-92.25, 30.85],
-        [-90.35, 30.25],
-        [-89.55, 29.55],
-        [-90.85, 29.18],
-        [-92.45, 29.55],
-        [-93.90, 29.72],
-        [-95.15, 29.05],
-        [-96.65, 28.25],
-        [-97.55, 27.45],
-        [-97.75, 28.05],
-        [-96.95, 28.95],
-        [-96.15, 29.85],
-        [-95.75, 31.25],
-      ],
-    ]),
+    g: contours.basins["East Texas / Gulf Coast"],
   },
   {
     n: "Anadarko / Mid-Continent",
@@ -193,25 +123,7 @@ const BASINS = [
     grp: "Texas, Meio-Continente e Shale",
     l: [-98.5, 36.2],
     d: "Vasta província entre Oklahoma, Kansas, Panhandle do Texas e Arkansas (incluindo o arco de Arkoma/Fayetteville). Impulsionou a corrida de Glenn Pool e Oklahoma City no início do século XX, abrigou o megacampo de gás Hugoton e hoje combina o hub WTI de Cushing com os plays tight oil/gás SCOOP/STACK e Fayetteville Shale.",
-    g: multiPoly([
-      [
-        [-102.05, 38.25],
-        [-100.25, 38.35],
-        [-98.15, 37.35],
-        [-95.65, 36.65],
-        [-95.55, 35.25],
-        [-96.85, 34.15],
-        [-99.65, 34.45],
-        [-101.95, 35.25],
-        [-102.25, 36.85],
-      ],
-      [
-        [-94.35, 35.85],
-        [-91.45, 35.85],
-        [-91.25, 35.05],
-        [-94.25, 34.95],
-      ],
-    ]),
+    g: contours.basins["Anadarko / Mid-Continent"],
   },
   {
     n: "Williston (Bakken)",
@@ -219,16 +131,7 @@ const BASINS = [
     grp: "Planícies e Rochosas",
     l: [-103.3, 47.9],
     d: "Bacia das Grandes Planícies entre Dakota do Norte e Montana. Descoberta em 1951, transformou-se nos anos 2006–2014 com o tight oil das formações Bakken e Three Forks, elevando a Dakota do Norte à vice-liderança nacional e exigindo oleodutos como o Dakota Access (DAPL).",
-    g: multiPoly([
-      [
-        [-105.45, 48.95],
-        [-101.35, 48.95],
-        [-101.15, 47.25],
-        [-102.35, 46.25],
-        [-104.35, 46.35],
-        [-105.55, 47.65],
-      ],
-    ]),
+    g: contours.basins["Williston (Bakken)"],
   },
   {
     n: "Denver–Julesburg / Niobrara",
@@ -236,28 +139,7 @@ const BASINS = [
     grp: "Planícies e Rochosas",
     l: [-104.2, 40.8],
     d: "Província das Montanhas Rochosas centrada no eixo Denver–Julesburg (Colorado e Wyoming), onde a formação Niobrara/Wattenberg tornou-se importante polo de tight oil e gás úmido. Este recorte regional inclui também os grandes polos de gás tight de Pinedale/Jonah (WY) e de carvão metano (CBM) da Bacia San Juan (NM/CO).",
-    g: multiPoly([
-      [
-        [-105.25, 42.35],
-        [-103.15, 42.35],
-        [-102.25, 40.95],
-        [-102.65, 39.65],
-        [-104.95, 39.65],
-        [-105.35, 41.05],
-      ],
-      [
-        [-110.65, 43.15],
-        [-108.45, 43.15],
-        [-108.25, 41.35],
-        [-110.55, 41.35],
-      ],
-      [
-        [-108.65, 37.35],
-        [-106.85, 37.35],
-        [-106.85, 36.15],
-        [-108.65, 36.15],
-      ],
-    ]),
+    g: contours.basins["Denver–Julesburg / Niobrara"],
   },
   {
     n: "Golfo do México (Offshore)",
@@ -265,23 +147,7 @@ const BASINS = [
     grp: "Offshore, Alasca e Costa Oeste",
     l: [-91.5, 27.5],
     d: "Principal província marítima dos EUA, berço mundial da exploração offshore com Ship Shoal 32 (1947). Avançou para águas profundas (Mars, 1996) e ultraprofundas sob domos de sal (Thunder Horse, Atlantis, Mad Dog, Whale/Anchor), respondendo por cerca de 14% a 15% do petróleo americano com baixa emissão por barril.",
-    g: multiPoly([
-      [
-        [-97.15, 26.05],
-        [-97.10, 27.55],
-        [-95.15, 28.95],
-        [-93.85, 29.68],
-        [-92.25, 29.48],
-        [-90.85, 29.08],
-        [-89.35, 29.02],
-        [-88.65, 29.95],
-        [-87.35, 30.15],
-        [-87.25, 27.65],
-        [-89.05, 26.35],
-        [-92.25, 25.85],
-        [-95.85, 25.85],
-      ],
-    ]),
+    g: contours.basins["Golfo do México (Offshore)"],
   },
   {
     n: "North Slope (Alasca)",
@@ -289,19 +155,7 @@ const BASINS = [
     grp: "Offshore, Alasca e Costa Oeste",
     l: [-151.0, 69.8],
     d: "Província ártica no extremo norte do Alasca, revelada em 1968 pelo megacampo convencional de Prudhoe Bay. Escoada ao Pacífico pelo oleoduto Trans-Alaska (TAPS) desde 1977, atingiu pico de 2 Mbpd em 1988 e hoje busca estabilização com novos projetos na reserva NPR-A, como Alpine e Willow.",
-    g: multiPoly([
-      [
-        [-162.5, 70.1],
-        [-156.5, 71.2],
-        [-151.5, 70.5],
-        [-148.0, 70.3],
-        [-143.5, 70.1],
-        [-143.5, 69.2],
-        [-150.5, 68.9],
-        [-157.5, 68.9],
-        [-162.5, 69.3],
-      ],
-    ]),
+    g: contours.basins["North Slope (Alasca)"],
   },
   {
     n: "Califórnia (San Joaquin / LA)",
@@ -309,99 +163,12 @@ const BASINS = [
     grp: "Offshore, Alasca e Costa Oeste",
     l: [-119.2, 35.3],
     d: "Província histórica da Costa Oeste que reúne o Vale de San Joaquin (Midway-Sunset, Kern River) e a Bacia de Los Angeles (Wilmington). Rica em óleos pesados explorados por injeção térmica de vapor desde os anos 1960, encontra-se em declínio estrutural diante de restrições ambientais estaduais.",
-    g: multiPoly([
-      [
-        [-120.45, 36.45],
-        [-119.35, 36.65],
-        [-118.65, 35.45],
-        [-118.95, 34.85],
-        [-119.85, 34.95],
-      ],
-      [
-        [-119.45, 34.45],
-        [-118.05, 34.25],
-        [-117.75, 33.65],
-        [-118.45, 33.65],
-        [-119.35, 34.10],
-      ],
-    ]),
+    g: contours.basins["Califórnia (San Joaquin / LA)"],
   },
 ];
 
 // ---------- 2. PRESAL_POLY (US Shale Gas & Tight Oil Formations, visible >= 2003) ----------
-const PRESAL_POLY = multiPoly([
-  // 1. Marcellus / Utica (Appalachian Shale)
-  [
-    [-76.4, 42.3],
-    [-75.7, 41.8],
-    [-76.8, 40.7],
-    [-78.6, 39.2],
-    [-80.4, 38.1],
-    [-81.9, 37.5],
-    [-82.4, 38.6],
-    [-81.5, 40.9],
-    [-80.2, 41.8],
-    [-78.4, 42.3],
-  ],
-  // 2. Haynesville Shale
-  [
-    [-94.45, 32.55],
-    [-93.55, 32.85],
-    [-92.85, 32.45],
-    [-92.85, 31.70],
-    [-93.55, 31.35],
-    [-94.35, 31.50],
-  ],
-  // 3. Barnett Shale
-  [
-    [-98.35, 33.45],
-    [-97.30, 33.55],
-    [-96.95, 33.00],
-    [-97.05, 32.25],
-    [-97.80, 31.90],
-    [-98.45, 32.40],
-  ],
-  // 4. Eagle Ford Shale
-  [
-    [-100.30, 28.80],
-    [-99.50, 29.20],
-    [-98.20, 29.55],
-    [-96.85, 30.15],
-    [-96.60, 29.75],
-    [-97.50, 28.85],
-    [-98.70, 28.10],
-    [-99.85, 27.65],
-  ],
-  // 5. Permian Tight Oil (Delaware + Midland)
-  [
-    [-104.20, 32.75],
-    [-103.00, 33.25],
-    [-101.65, 33.10],
-    [-101.20, 32.25],
-    [-101.25, 31.20],
-    [-101.95, 30.75],
-    [-103.30, 30.90],
-    [-104.10, 31.65],
-  ],
-  // 6. Bakken / Three Forks (Williston)
-  [
-    [-105.10, 48.85],
-    [-101.70, 48.85],
-    [-101.55, 47.45],
-    [-102.60, 46.65],
-    [-104.35, 46.75],
-    [-105.20, 47.85],
-  ],
-  // 7. Niobrara / Wattenberg (DJ Basin)
-  [
-    [-105.10, 42.10],
-    [-103.40, 42.10],
-    [-102.65, 40.90],
-    [-102.95, 39.85],
-    [-104.85, 39.85],
-    [-105.15, 41.00],
-  ],
-]);
+const PRESAL_POLY = contours.presal;
 
 // ---------- 3. FIELDS (36) ----------
 const FIELDS = [
@@ -1536,6 +1303,16 @@ const PIPES = [
   },
 ];
 
+// Apply refined EIA/geographic tracks (pipes.json) and parallel corridor offsets
+const PIPE_OFF = {
+  "Big Inch (Texas–NY/PA)": -1.6,
+  "Little Big Inch (derivados)": 1.6,
+};
+for (const p of PIPES) {
+  if (pipesGeo[p.n]) p.L = pipesGeo[p.n];
+  if (PIPE_OFF[p.n]) p.off = PIPE_OFF[p.n];
+}
+
 // ---------- 6. HUBS (18) ----------
 const HUBS = [
   {
@@ -1828,208 +1605,10 @@ const LNG = [
   },
 ];
 
-// ---------- 8. SEA (8) ----------
-const SEA = [
-  {
-    n: "Golfo dos EUA → Europa (GNL)",
-    t: "gas",
-    y: 2016,
-    off: -2,
-    d: "Principal rota do GNL americano a partir de Sabine Pass, Cameron, Corpus Christi e Plaquemines pelo Estreito da Flórida rumo ao Reino Unido, Países Baixos, França, Espanha e Alemanha — âncora da segurança energética europeia após 2022.",
-    L: cleanLine([
-      [-93.7, 29.5],
-      [-88.5, 26.5],
-      [-83.5, 24.1],
-      [-80.2, 24.4],
-      [-76.5, 26.8],
-      [-68.0, 33.5],
-      [-50.0, 41.5],
-      [-28.0, 47.2],
-      [-8.0, 49.2],
-      [-4.5, 49.6],
-      [-1.5, 50.1],
-      [1.4, 51.0],
-      [3.2, 51.9],
-    ]),
-  },
-  {
-    n: "Golfo dos EUA → Ásia via Panamá (GNL)",
-    t: "gas",
-    y: 2016,
-    off: -2,
-    d: "Rota aberta pela ampliação das eclusas Neopanamax do Canal do Panamá em 2016, reduzindo pela metade o tempo de viagem de metaneiros do Golfo dos EUA até Japão, Coreia do Sul, China e Taiwan.",
-    L: cleanLine([
-      [-94.2, 29.0],
-      [-89.5, 25.0],
-      [-85.4, 21.8],
-      [-82.2, 16.5],
-      [-79.92, 9.38],
-      [-79.52, 8.88],
-      [-79.2, 7.8],
-      [-80.5, 6.8],
-      [-92.0, 10.5],
-      [-115.0, 16.5],
-      [-145.0, 23.0],
-      [-175.0, 28.5],
-      [175.0, 30.5],
-      [155.0, 32.8],
-      [142.0, 34.0],
-      [136.0, 32.8],
-      [130.5, 30.8],
-      [128.5, 33.8],
-    ]),
-  },
-  {
-    n: "Golfo dos EUA → América Latina (GNL)",
-    t: "gas",
-    y: 2016,
-    off: 2,
-    d: "Embarques de GNL do Golfo do México pelo Caribe e Atlântico Sul rumo a terminais do Brasil, Argentina, Chile (via Panamá), Colômbia e Caribe.",
-    L: cleanLine([
-      [-95.0, 28.7],
-      [-89.2, 24.5],
-      [-85.2, 21.6],
-      [-78.0, 17.5],
-      [-72.0, 14.5],
-      [-62.0, 11.5],
-      [-52.0, 7.0],
-      [-42.0, 1.0],
-      [-34.0, -5.0],
-      [-34.0, -10.0],
-      [-37.5, -16.0],
-      [-40.5, -22.2],
-      [-42.0, -23.2],
-      [-43.1, -23.1],
-    ]),
-  },
-  {
-    n: "Golfo dos EUA → Europa (petróleo WTI)",
-    t: "oil",
-    y: 2016,
-    off: 2,
-    d: "Fluxo transformado após o fim do veto de 40 anos às exportações em dezembro de 2015: óleo leve WTI de Corpus Christi, Houston e LOOP passou a compor a cesta do Brent datado em Roterdã e nas refinarias europeias.",
-    L: cleanLine([
-      [-96.8, 27.6],
-      [-93.5, 27.9],
-      [-88.0, 25.8],
-      [-83.3, 23.9],
-      [-80.0, 24.2],
-      [-76.0, 26.5],
-      [-67.5, 33.0],
-      [-49.5, 41.0],
-      [-27.5, 46.8],
-      [-7.5, 49.0],
-      [-4.2, 49.4],
-      [-1.2, 50.0],
-      [1.5, 51.0],
-      [3.6, 52.0],
-    ]),
-  },
-  {
-    n: "Golfo dos EUA → Ásia (petróleo)",
-    t: "oil",
-    y: 2016,
-    off: 2,
-    d: "Exportação de petróleo WTI em superpetroleiros VLCC (com transbordo ao largo do Texas ou embarque em Ingleside/LOOP) contornando o Cabo da Boa Esperança e cruzando o Estreito de Malaca rumo à Índia, Coreia do Sul e China.",
-    L: cleanLine([
-      [-96.8, 27.6],
-      [-91.0, 26.2],
-      [-84.5, 23.8],
-      [-80.1, 24.3],
-      [-71.0, 22.5],
-      [-52.0, 14.0],
-      [-34.0, 2.0],
-      [-24.0, -14.0],
-      [-5.0, -28.0],
-      [18.0, -35.5],
-      [40.0, -32.0],
-      [68.0, -18.0],
-      [93.5, 6.0],
-      [98.5, 5.2],
-      [101.0, 2.5],
-      [103.8, 1.15],
-      [104.5, 1.4],
-      [110.0, 10.0],
-      [116.0, 18.0],
-      [122.5, 23.0],
-      [124.0, 30.5],
-      [122.5, 31.3],
-    ]),
-  },
-  {
-    n: "Alasca (Valdez) → Costa Oeste (petróleo)",
-    t: "oil",
-    y: 1977,
-    off: 0,
-    d: "Rota de cabotagem regulada pelo Jones Act desde 1977, ligando o terminal de Valdez (Alasca) às refinarias do estreito de Puget (Washington), Baía de São Francisco e Los Angeles/Long Beach.",
-    L: cleanLine([
-      [-146.45, 61.06],
-      [-146.9, 60.4],
-      [-146.6, 59.8],
-      [-143.0, 57.5],
-      [-134.0, 51.0],
-      [-126.5, 48.3],
-      [-125.8, 43.0],
-      [-125.0, 38.0],
-      [-122.8, 36.5],
-      [-121.2, 34.3],
-      [-118.6, 33.75],
-    ]),
-  },
-  {
-    n: "Golfo dos EUA → América Latina / Europa (derivados)",
-    t: "ref",
-    y: 2011,
-    off: 0,
-    d: "Maior fluxo mundial de derivados refinados (diesel, gasolina, nafta e GLP), exportados pelo parque competitivo de Houston/Port Arthur/Louisiana para México, Brasil, Caribe e Europa desde 2011.",
-    L: cleanLine([
-      [-94.5, 29.2],
-      [-90.0, 25.8],
-      [-85.6, 21.8],
-      [-81.0, 18.0],
-      [-75.5, 11.5],
-      [-65.0, 12.5],
-      [-50.0, 6.0],
-      [-38.0, -4.0],
-      [-34.0, -5.0],
-      [-34.0, -10.0],
-      [-37.5, -16.0],
-      [-40.5, -22.2],
-      [-42.0, -23.2],
-      [-43.1, -23.1],
-    ]),
-  },
-  {
-    n: "Oriente Médio → EUA (importação histórica)",
-    t: "oil",
-    y: 1950,
-    off: 0,
-    d: "Corredor oceânico pelo Cabo da Boa Esperança que sustentou a dependência energética americana do Golfo Pérsico entre os anos 1970 e 2005 — reduzido a uma fração residual após a explosão do tight oil.",
-    L: cleanLine([
-      [50.2, 26.7],
-      [56.5, 26.35],
-      [57.2, 25.8],
-      [59.8, 24.5],
-      [61.5, 22.0],
-      [58.5, 15.0],
-      [52.0, 5.0],
-      [46.0, -10.0],
-      [41.0, -22.0],
-      [35.5, -29.0],
-      [28.0, -34.5],
-      [18.5, -35.8],
-      [0.0, -26.0],
-      [-22.0, -10.0],
-      [-42.0, 6.0],
-      [-62.0, 18.0],
-      [-79.8, 24.4],
-      [-84.5, 24.5],
-      [-90.2, 28.6],
-    ]),
-  },
-];
+// ---------- 8. SEA (8) — smoothed, multi-branch, zero-land-crossing routes from sea.json ----------
+const SEA = seaGeo;
 
-// ---------- 9. CITIES (30) ----------
+// ---------- 9. CITIES (31) ----------
 const CITIES = [
   { n: "Washington, D.C.", c: [-77.04, 38.91], f: 1790, t: 1, h: [] },
   { n: "Nova York", c: [-74.01, 40.71], f: 1624, t: 1, h: [] },
@@ -2061,6 +1640,7 @@ const CITIES = [
   { n: "Seattle", c: [-122.33, 47.61], f: 1851, t: 2, h: [] },
   { n: "Miami", c: [-80.19, 25.76], f: 1896, t: 2, h: [] },
   { n: "Detroit", c: [-83.05, 42.33], f: 1701, t: 2, h: [] },
+  { n: "Monterrey", c: [-100.31, 25.69], f: 1596, t: 2, h: [] },
 ];
 
 // ---------- Validation against contract.json ----------
@@ -2149,9 +1729,13 @@ for (const l of LNG) {
 assert.deepEqual(SEA.map((s) => s.n), contract.sea, "SEA must match contract.sea exactly");
 for (const s of SEA) {
   assert(["oil", "gas", "ref"].includes(s.t), `SEA ${s.n} invalid type ${s.t}`);
-  assert(Array.isArray(s.L) && s.L.length >= 4, `SEA ${s.n} needs multi-point L`);
-  for (const pt of s.L) {
-    assert(pt[0] >= -180 && pt[0] <= 180 && pt[1] >= -90 && pt[1] <= 90, `SEA ${s.n} out-of-bounds pt`);
+  assert(Array.isArray(s.L) && s.L.length >= 1, `SEA ${s.n} missing L`);
+  const branches = Array.isArray(s.L[0][0]) ? s.L : [s.L];
+  for (const br of branches) {
+    assert(br.length >= 2, `SEA ${s.n} branch too short`);
+    for (const pt of br) {
+      assert(pt[0] >= -180 && pt[0] <= 180 && pt[1] >= -90 && pt[1] <= 90, `SEA ${s.n} out-of-bounds pt`);
+    }
   }
 }
 

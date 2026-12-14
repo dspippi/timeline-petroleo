@@ -21,7 +21,7 @@ const RIVERS={
 };
 const BORDERS={};
 const PERSIST_UI=false;
-let fxPrev=null,fxY=null,fxItems=[],fxRaf=0,drawSet=new Set(),drawT=null,PDl=[],pulseRaf=0,RELG=null,relLoad=false,baseMode="flat",relAmt=0.4,topoAmt=0.85,map=null,busy=false,wtopo=null,CL=null,curY=null,reqY=null,mode="now",HD={},HD_IN={},hovN="",hovRaf=0,STY=[],pickL=[];
+let fxPrev=null,fxY=null,fxItems=[],fxRaf=0,drawSet=new Set(),drawT=null,PDl=[],pulseRaf=0,RELG=null,relLoad=false,SEC_P=null,secLoad=false,baseMode="flat",relAmt=0.4,topoAmt=0.85,map=null,busy=false,wtopo=null,CL=null,curY=null,reqY=null,mode="now",HD={},HD_IN={},hovN="",hovRaf=0,STY=[],pickL=[];
 const srcSig=new Map();
 let scrubbing=false,lastV=[],lastPp=[],lastS=[],lastPulse=false;
 let pulseFlags={trp:false,fld:false,lng:false,hub:false,exp:false,pipe:false,sea:false,bas:false,boom:false};
@@ -287,7 +287,7 @@ function restyle(){
 const SZ=()=>13.2*Math.sqrt(C.FZ());
 function addLayers(){
   const lay=(extra)=>({"text-font":FONT,"text-optional":true,...extra});
-  ["grat","seamask","ctry","ctryl","hcoast","br","emp","empl","hbase","bas","basl","presal","presallab","rivers","trb","sea","pipes","hubs","lng","fields","cities","clab","ctrlab","seal","br-uf","br-l","h-lab","flow","hinner","rel","subbas","subbasl","exp","tv","trp","fxp","fxl","fxc","pdr","ptl","boom","esc","plat"].forEach(n=>map.addSource(n,{type:"geojson",data:EMPTY}));
+  ["grat","seamask","ctry","ctryl","hcoast","br","emp","empl","hbase","bas","basl","presal","presallab","rivers","trb","sea","pipes-sec","pipes","hubs","lng","fields","cities","clab","ctrlab","seal","br-uf","br-l","h-lab","flow","hinner","rel","subbas","subbasl","exp","tv","trp","fxp","fxl","fxc","pdr","ptl","boom","esc","plat"].forEach(n=>map.addSource(n,{type:"geojson",data:EMPTY}));
   map.addSource("dem",{type:"raster-dem",tiles:["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],encoding:"terrarium",tileSize:256,maxzoom:10,attribution:"Relevo: Mapzen / NASA SRTM"});
   A({id:"ctry-f",type:"fill",source:"ctry",paint:{}},{"fill-color":()=>col("--land")});
   if(window.AtlasTopo)window.AtlasTopo.addLayers(map,topoAmt);
@@ -338,10 +338,12 @@ function addLayers(){
   A({id:"pipe-tgp1",type:"line",source:"pipes",filter:TG_PLAN,layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":"#ffffff","line-width":["+",["get","w"],3.5],"line-opacity":.88,"line-blur":.5}});
   A({id:"sea-l",type:"line",source:"sea",layout:{"line-cap":"round","line-join":"round"},paint:{"line-width":["get","w"],"line-opacity":["get","op"],"line-dasharray":[4.2,3.0],"line-color":["get","c"]}});
   ["sea-tg3","sea-tg1","sea-g3","sea-g2","sea-g1","sea-l"].forEach(id=>map.getLayer(id)&&map.setPaintProperty(id,"line-offset",["get","off"])); // faixas paralelas das rotas (SEA_OFF)
+  A({id:"pipe-sec",type:"line",source:"pipes-sec",layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":["get","c"],"line-width":["interpolate",["linear"],["zoom"],2,0.55,5,1.0,8,1.55],"line-opacity":["get","op"]}});
   const pl=(id,st,dash)=>A({id,type:"line",source:"pipes",filter:["==",["get","s"],st],layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":["get","c"],"line-width":["get","w"],"line-opacity":["get","op"],...(dash?{"line-dasharray":dash}:{})}});
   A({id:"pipe-dead-bg",type:"line",source:"pipes",filter:["==",["get","s"],"dead"],layout:{"line-cap":"round","line-join":"round"},paint:{"line-width":["+",["get","w"],1.6],"line-opacity":["*",.32,["get","op"]],"line-dasharray":[0,2.5]}},{"line-color":()=>col("light-dark(#7a1c1c,#ff6b6b)")});
   A({id:"esc-l",type:"line",source:"esc",layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":["get","c"],"line-width":["interpolate",["linear"],["zoom"],4,.9,9,2.2],"line-opacity":.85,"line-dasharray":[3,1.5]}});
   pl("pipe-dead","dead",[0,2.5]);pl("pipe-plan","plan",[2.8,2.1]);pl("pipe-on","on",null);
+  ["pipe-on","pipe-tg3","pipe-tg1","pipe-g3","pipe-g2","pipe-g1"].forEach(id=>map.getLayer(id)&&map.setPaintProperty(id,"line-offset",["coalesce",["get","off"],0]));
   A({id:"pipe-dr",type:"line",source:"pdr",layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":["get","c"],"line-width":["get","w"],"line-opacity":["get","op"]}});
   A({id:"pipe-t",type:"symbol",source:"pipes",filter:["!=",["get","nm"],""],layout:lay({"symbol-placement":"line","text-field":["get","nm"],"text-size":11.5,"symbol-spacing":380,"text-max-angle":60}),paint:{"text-halo-width":1.5}},{"text-color":()=>col("--mute"),"text-halo-color":()=>col("--sea")});
   // nós, GNL, campos
@@ -416,9 +418,9 @@ function addLayers(){
   A({id:"boom-core",type:"circle",source:"boom",paint:{"circle-radius":7,"circle-color":"#fff3a1","circle-opacity":.95,"circle-blur":.25}});
   A({id:"boom-ic",type:"symbol",source:"boom",layout:{"icon-image":"boom-star","icon-size":.95,"icon-allow-overlap":true,"icon-ignore-placement":true}});
   A({id:"boom-t",type:"symbol",source:"boom",filter:["!=",["get","t"],""],layout:{"icon-image":"pill-acc","icon-text-fit":"both","icon-text-fit-padding":[3,8,3,8],"icon-allow-overlap":true,"icon-ignore-placement":true,"text-field":["get","t"],"text-font":FBOLD,"text-size":12.5,"text-anchor":"bottom","text-offset":[0,-1.55],"text-allow-overlap":true,"text-ignore-placement":true},paint:{"text-color":"#ffffff"}});
-  pickL=[["exp-i","x"],["fld-c","f"],["lng-i","g"],["hub-i","h"],["pipe-on","p"],["pipe-plan","p"],["pipe-dead","p"],["sea-l","s"],["bas-f","b"]];
+  pickL=[["exp-i","x"],["fld-c","f"],["lng-i","g"],["hub-i","h"],["pipe-on","p"],["pipe-plan","p"],["pipe-dead","p"],["sea-l","s"],["pipe-sec","ps"],["bas-f","b"]];
 }
-const KIND={x:()=>C.EXP||[],f:()=>C.FIELDS||[],g:()=>C.LNG||[],h:()=>C.HUBS||[],p:()=>C.PIPES||[],s:()=>C.SEA||[],b:()=>C.BASINS||[]};
+const KIND={x:()=>C.EXP||[],f:()=>C.FIELDS||[],g:()=>C.LNG||[],h:()=>C.HUBS||[],p:()=>C.PIPES||[],ps:()=>SEC_P||[],s:()=>C.SEA||[],b:()=>C.BASINS||[]};
 
 /* ---------- trilha, comércio, alianças, colunas, animações ---------- */
 const pt=c=>({type:"Point",coordinates:c});
@@ -663,7 +665,7 @@ function mkFlow(Pp,S){
     const tot=cum[cum.length-1];if(tot>0)FL.push({co,cum,tot,kind,sp,bb:[minx,miny,maxx,maxy],ph:(co[0][0]*7.3+co[0][1]*3.1)%1});});
   const rfc=refC();
   Pp.forEach(f=>{const p=f.properties;if(p.s!=="on"||p.op<.3)return;add(f.geometry.coordinates,p.c===rfc?"ref":p.c===oilC()?"oil":"gas",16);});
-  S.forEach(f=>{const p=f.properties;if(p.op<.3)return;add([f.geometry.coordinates],p.c===rfc?"ship-ref":p.c===oilC()?"ship-oil":"ship-gas",26);});
+  S.forEach(f=>{const p=f.properties;if(p.op<.3)return;const parts=f.geometry.type==="MultiLineString"?f.geometry.coordinates:[f.geometry.coordinates];add(parts,p.c===rfc?"ship-ref":p.c===oilC()?"ship-oil":"ship-gas",26);});
   if(FL.length&&!flowRaf)flowRaf=requestAnimationFrame(flowFrame);
   if(!FL.length)map.getSource("flow")&&map.getSource("flow").setData(EMPTY);
 }
@@ -803,20 +805,34 @@ function refresh(){
       tp:d.n+(d.st==="und"?" · não desenvolvido":d.st==="dev"?` · previsto ≈${d.y}`:(early&&!(d.y<=Y)?` · ainda sem produção (início ≈${d.y||"indefinido"})`:` · produção desde ${d.e?"≈":""}${d.y}`))+(pr&&C.fprodTxt(d,Y)?` · ${Yp}: ${C.fprodTxt(d,Y)}`:"")}));});
   (C.PIPES||[]).forEach((d,i)=>{if(!d.L)return;let s=C.pipeStatus(d,Y);const early=s==="hide"&&!!TR&&TR.P.has(d.n)&&!(d.yHide&&Y>=d.yHide);if(early)s="plan";if(s==="hide"||!(d.t==="ref"?pr2:d.t==="oil"?po:pg))return;
     const se=sD===d,fl=C.flowAt&&C.flowAt(d,Math.min(Y,2026)),hasFlow=!!(fl&&fl.v>=0.5);
-    if(s==="on"?!g("lPip",true):!(pl||se||early||(s==="dead"&&hasFlow&&g("lPip",true))))return;
+    const pipMain=g("lPipMain",true);
+    if(s==="on"?!(g("lPip",true)&&(pipMain||se||(TR&&TR.P.has(d.n)))):!(pl||se||early||(s==="dead"&&hasFlow&&g("lPip",true)&&pipMain)))return;
     const ac=C.activeBy(d.ops),hl=ac&&C.hlOn(),fw=C.flowWidth(d,Y),tn=!TR||TR.P.has(d.n)||hl,w0=(s==="dead"?Math.max(fw??0,3.4):(fw??2.2))+(se?2.3:0),w=TR&&tn?Math.max(w0,4.0):w0,t=C.flowText(d,Y),co=C.pL(d).map(unw);
     const pk=TR&&TR.h.pk&&TR.h.pk[d.n];
     const nm=g("lPname",false)&&tn?glyph(d.n.replace(/ \(.*\)$/,"")):"";if(pk){if(pk[1])PT.push({co,nm:glyph(pk[1])});}else if((nm&&TR)||(!TR&&se))PT.push({co,nm:glyph(d.n.replace(/ \(.*\)$/,""))});
     // hl.pk da parada: cor e rótulo próprios por duto, ex. para separar operadoras
     const pc=pk?pk[0]:d.t==="ref"?rf:d.t==="oil"?oil:gas;
-    const ft=feat({type:"MultiLineString",coordinates:co},{i,n:d.n,nm:TR?"":nm,s,w,c:pc,op:(s==="on"?.9:s==="plan"?.85:.7)*(ac?1:.12)*(tn?1:.1),sel:se?1:0,hl:hl?1:0,tg:TR&&tn?1:0,
+    const ft=feat({type:"MultiLineString",coordinates:co},{i,n:d.n,nm:TR?"":nm,s,w,c:pc,off:d.off||0,op:(s==="on"?.9:s==="plan"?.85:.7)*(ac?1:.12)*(tn?1:.1),sel:se?1:0,hl:hl?1:0,tg:TR&&tn?1:0,
       tp:d.n+(early?` · ainda não em operação (desde ${d.y||d.yp||"data indefinida"})`:"")+(t?` · ${Math.min(Y,2026)}: ${t}`:"")});
     V.push({d,k:"ln",co,col:pc});
     (drawSet.has(d)?PD:Pp).push(ft);});
-  const on=g("lSea",true),po2=g("pOil",true),pg2=g("pGas",true),prS=g("pRef",true);
+  const secOn=g("lPip",true)&&g("lPipSec",false);
+  const Psec=[];
+  if(secOn){
+    if(!SEC_P&&!secLoad){secLoad=true;fetchJson("dutos_sec.json?v=us2").then(j=>{SEC_P=j;if(E.on)refresh();}).catch(()=>{secLoad=false;});}
+    if(SEC_P){
+      const secOp=TR?.12:.44;
+      SEC_P.forEach((d,i)=>{if(!(d.t==="ref"?pr2:d.t==="oil"?po:pg))return;
+        const pc=d.t==="ref"?rf:d.t==="oil"?oil:gas;
+        Psec.push(feat({type:"MultiLineString",coordinates:d.L},{i,n:d.n,c:pc,op:secOp,tp:d.n+" · malha secundária (EIA)"}));});
+    }
+  }
+  const on=g("lSea",true),po2=g("pOil",true),pg2=g("pGas",true),prS=g("pRef",true),seaSel=!!(sD&&(C.SEA||[]).includes(sD));
   (C.SEA||[]).forEach((d,i)=>{const yEnd=d.y1??d.yEnd;if(!d.L||!on||!(d.t==="ref"?prS:d.t==="oil"?po2:pg2)||!(Y>=d.y&&(yEnd==null||Y<=yEnd)))return;const se=sD===d;
     const sc=d.t==="ref"?rf:d.t==="oil"?oil:gas;
-    const tn=!TR||TR.Sr.has(d.n);if((TR&&tn&&TR.Sr.has(d.n))||(!TR&&se))PT.push({co:[unw(d.L)],nm:glyph(d.n.replace(/ \(.*\)$/,""))});S.push(feat({type:"LineString",coordinates:unw(d.L)},{i,n:d.n,w:se?3.6:(TR&&tn?3.2:1.5),op:(se?.98:(TR&&tn?.9:.56))*(tn?1:.1),tg:TR&&tn?1:0,c:sc,sel:se?1:0,tp:d.n+" · clique para detalhes"}));});
+    const multi=Array.isArray(d.L[0]&&d.L[0][0]);const sco=multi?d.L.map(unw):[unw(d.L)];
+    const tn=!TR||TR.Sr.has(d.n);if((TR&&tn&&TR.Sr.has(d.n))||(!TR&&se))PT.push({co:sco,nm:glyph(d.n.replace(/ \(.*\)$/,""))});
+    S.push(feat({type:"MultiLineString",coordinates:sco},{i,n:d.n,off:d.off||0,w:se?3.6:(TR&&tn?3.2:1.9),op:(se?.98:(seaSel?.18:(TR&&tn?.92:.74)))*(tn?1:.12),tg:TR&&tn?1:0,c:sc,sel:se?1:0,tp:d.n+" · clique para detalhes"}));});
   (C.LNG||[]).forEach((d,i)=>{if(!d.c||!on||!pg2)return;const lEarly=!(d.st==="plan"?Y>=2026&&g("lPlan",true):Y>=d.y);if(lEarly&&!(TR&&TR.Lg.has(d.n)))return;
     const tn=!TR||TR.Lg.has(d.n),off=!!d.fim&&Y>=d.fim;L.push(feat({type:"Point",coordinates:d.c},{i,n:d.n,pl:d.st==="plan"||lEarly||off?1:0,nm:g("lHubN",true)?d.n.replace(/ \(.*\)$/,""):"",op:tn?1:.1,tg:TR&&tn?1:0,sel:sD===d?1:0,tp:d.n+" · "+d.k+(lEarly?" · ainda não em operação":"")+(off?" · parado desde "+d.fim:d.st==="plan"?" · previsto para "+d.y:" · desde "+d.y)}));});
   if(g("lHub",true))(C.HUBS||[]).forEach((d,i)=>{const hEarly=!(d.y<=Y);if(!d.c||(hEarly&&!(TR&&TR.Hs.has(d.n))))return;const hubOn=d.t==="oil"?po2:d.t==="gas"?pg2:d.t==="ref"?prS:(po2||pg2);if(!hubOn)return;const tn=!TR||TR.Hs.has(d.n),off=!!d.fim&&Y>=d.fim;V.push({d,k:"pt",c:d.c,col:d.t==="oil"?oil:d.t==="gas"?gas:col("--verde"),t:d.t});H.push(feat({type:"Point",coordinates:d.c},{i,n:d.n,rf:d.k==="Refinaria"?1:0,sz:d.k==="Refinaria"?+(.4+.8*Math.sqrt((d.kbd||0)/434)).toFixed(2):1,nm:g("lHubN",true)?d.n.replace(/ \(.*\)$/,"")+(off?" (desativada)":""):"",op:tn?(off?.45:1):.1,tg:TR&&TR.Hs.has(d.n)?1:0,sel:sD===d?1:0,k:d.t==="oil"?"oil":d.t==="gas"?"gas":"ink",tp:d.n+" · "+d.k+(off?" · desativada desde "+d.fim:"")}));});
@@ -856,6 +872,7 @@ function refresh(){
   const BR=brList.map(br=>feat({type:"LineString",coordinates:br.c},{n:glyph(br.n)}));
   const ptlFeats=placePipeLabels(PT,lay.placed);
   setSrc("fields",F,F.map(f=>{const p=f.properties;return p.i+","+p.r.toFixed(2)+","+p.fill+","+p.stk+","+p.op+","+p.to+","+p.tg+","+p.sel+","+p.fo+","+p.hl+","+p.z+","+p.n2+","+p.ops+","+p.tp;}).join(";"));
+  setSrc("pipes-sec",Psec,secOn&&SEC_P?(po?1:0)+","+(pr2?1:0)+","+(pg?1:0)+","+(TR?1:0)+","+oil+rf+gas:"EMPTY");
   setSrc("pipes",Pp,Pp.map(f=>{const p=f.properties;return p.i+","+p.s+","+p.w+","+p.c+","+p.op+","+p.sel+","+p.hl+","+p.tg+","+p.nm+","+p.tp;}).join(";"));
   setSrc("ptl",ptlFeats,ptlSig(ptlFeats));
 
@@ -972,7 +989,7 @@ function pick(pt0){
   return null;
 }
 function wire(){
-  map.on("click",e=>{const p=pick(e.point);if(p&&p.d)C.select({k:p.k,d:p.d});else if(C.getSel())C.closeInfo();});
+  map.on("click",e=>{const p=pick(e.point);if(p&&p.d&&p.k!=="ps")C.select({k:p.k,d:p.d});else if(C.getSel())C.closeInfo();});
   map.on("mousemove",e=>{hoverLab(e.point);const p=pick(e.point);map.getCanvas().style.cursor=p?"pointer":"";
     if(p&&p.f.properties.tp)C.tip(e.originalEvent,p.f.properties.tp);else C.untip();});
   map.on("mouseout",()=>{C.untip();if(hovN){hovN="";E.apply();}});

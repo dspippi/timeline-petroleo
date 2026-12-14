@@ -613,7 +613,7 @@ body.no-fx #cFx,body.no-fx label.opt:has(#cFx),.ly:has(#lPlat){display:none!impo
    <h4>Mapas e imagens</h4>
    <ul>
     <li><b>Fronteiras:</b> <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (atuais); antes de 1992, <a href="https://github.com/aourednik/historical-basemaps" target="_blank" rel="noopener">historical-basemaps</a> como base mundial opcional.</li>
-    <li><b>Geologia e Shale:</b> bacias sedimentares e principais formações de shale (Marcellus, Permian, Bakken, Eagle Ford, Haynesville, Barnett) a partir de mapeamentos da EIA e do USGS.</li>
+    <li><b>Geologia e Shale:</b> bacias sedimentares, formações de shale e áreas offshore a partir de bases geoespaciais oficiais da EIA, BOEM (Golfo do México) e Alaska DNR/DGGS (North Slope), além da malha de dutos interestaduais da EIA.</li>
     <li><b>Imagens:</b> fotos do Wikimedia Commons e retratos presidenciais em domínio público / Library of Congress (autor e licença em cada imagem).</li>
    </ul>
    <h4>Bibliografia</h4>
@@ -682,6 +682,8 @@ body.no-fx #cFx,body.no-fx label.opt:has(#cFx),.ly:has(#lPlat){display:none!impo
      </div></div>
     <div class="ly"><label class="lyh"><input type="checkbox" id="lPip" checked><span class="lyk"><span class="sw" style="color:var(--oil);border-top-style:solid;border-top-width:3px"></span><span class="sw" style="color:var(--gas);border-top-style:solid;border-top-width:3px"></span></span><span class="lyn">Dutos em operação</span></label><button type="button" class="lyx" aria-expanded="false" title="Detalhes dos dutos">▸</button>
      <div class="lysub">
+      <label class="opt" title="24 corredores históricos e estruturais principais de petróleo, derivados e gás dos EUA"><input type="checkbox" id="lPipMain" checked> Malha principal</label>
+      <label class="opt" title="Rede interestadual completa de gasodutos, oleodutos e polidutos da EIA (camada de fundo)"><input type="checkbox" id="lPipSec"> Malha secundária <span class="small mut">· EIA</span></label>
       <label class="opt"><input type="checkbox" id="lPname" checked> Nomes dos dutos</label>
       <label class="opt"><input type="checkbox" id="lFlow" checked> Espessura pelo fluxo do ano</label>
       <label class="opt" title="Barris, chamas e navios percorrendo dutos e rotas em operação, da origem ao destino"><input type="checkbox" id="lMove" checked> Movimento nos dutos e rotas</label>
@@ -693,7 +695,7 @@ body.no-fx #cFx,body.no-fx label.opt:has(#cFx),.ly:has(#lPlat){display:none!impo
      </div></div>
     <div class="ly"><label class="lyh" title="Plataformas em operação (quadrado) e dutos marítimos de escoamento (linhas finas, na cor do produto). Ano dos dutos estimado pela plataforma conectada."><input type="checkbox" id="lPlat"><span class="lyk"><span class="sw" style="color:var(--ink);border-top-style:solid;border-top-width:2px"></span></span><span class="lyn">Plataformas e escoamento</span></label></div>
     <div class="ly"><label class="lyh" title="Terminais de GNL (triângulo) e principais rotas marítimas (traço-ponto), na cor do produto"><input type="checkbox" id="lSea" checked><span class="lyk"><span class="lngk"></span><span class="sw" style="color:var(--gas);border-top-style:dashed;border-top-width:2px"></span></span><span class="lyn">GNL e rotas marítimas</span></label></div>
-    <div class="ly"><label class="lyh"><input type="checkbox" id="lBas" checked><span class="lyk"><span class="bask"></span></span><span class="lyn">Bacias sedimentares <span class="small mut">· EIA / USGS</span></span></label><button type="button" class="lyx" aria-expanded="false" title="Detalhes das bacias">▸</button>
+    <div class="ly"><label class="lyh"><input type="checkbox" id="lBas" checked><span class="lyk"><span class="bask"></span></span><span class="lyn">Bacias sedimentares <span class="small mut">· EIA / BOEM / DGGS</span></span></label><button type="button" class="lyx" aria-expanded="false" title="Detalhes das bacias">▸</button>
      <div class="lysub">
       <span class="small lnote" id="basLeg"></span>
       <div class="opt" style="display:flex;align-items:center;gap:6px;min-height:25px"><label title="Opacidade do preenchimento das bacias" style="display:flex;align-items:center;gap:6px;flex:1">Cor <input type="range" id="bOp" aria-label="Opacidade das bacias" min="10" max="70" step="5" value="20" style="flex:1;height:18px;accent-color:var(--verde)"><span id="bOpV" class="small mut" style="width:2.6em">20%</span></label></div>
@@ -755,7 +757,7 @@ body.no-fx #cFx,body.no-fx label.opt:has(#cFx),.ly:has(#lPlat){display:none!impo
 <script src="../atlas-shared/vendor/d3.min.js"></script>
 <script src="../atlas-shared/vendor/topojson-client.min.js"></script>
 <script src="../atlas-shared/flags.js?v=sh2"></script>
-<script src="data.js?v=us1"></script>
+<script src="data.js?v=us2"></script>
 <script src="portraits.js?v=us1"></script>
 <script>window.ATLAS_I2_CFG={prefix:"atlasEua"};</script>
 <script src="../atlas-shared/chart_style.js?v=sh2"></script>
@@ -957,7 +959,7 @@ function drawSvgMap(){
   g.append("g").selectAll("path").data(PIPES.filter(d=>{
    if(!d.L||!(d.t==="ref"?pr2:d.t==="oil"?po:pg2))return false;
    const st=pipeStatus(d,Y);
-   return st==="on"?$("#lPip").checked:st!=="hide"&&$("#lPlan").checked;
+   return st==="on"?($("#lPip").checked&&(!$("#lPipMain")||$("#lPipMain").checked)):st!=="hide"&&$("#lPlan").checked;
   })).join("path")
    .attr("d",d=>P({type:"MultiLineString",coordinates:pL(d)}))
    .attr("fill","none").attr("stroke",d=>C(d.t==="ref"?"--ref":d.t==="oil"?"--oil":"--gas")).attr("stroke-width",2)
@@ -1752,11 +1754,11 @@ window.__atlasSetProd=setProdMode;
 function syncProd(){const f=$("#lFld").checked,p=$("#lPip").checked||$("#lPlan").checked,{o,g,r}=prodState();
  $("#lOil").checked=f&&o;$("#lGas").checked=f&&g;$("#lPo").checked=p&&o;$("#lPr").checked=p&&r;$("#lPg").checked=p&&g;}
 
-const UIK=["pOil","pGas","pRef","lFld","lReg","lPip","lPlan","lHub","lHubN","lSea","lBas","lPresal","lCtry","lTrade","lTv","lRel","lNames","lOps","lFsz","lFlow","lPname","lCtryHov","lMove"],UIS=["bd","lCity","bOp"];
-const VIEWS={geral:{p:"a",on:["lNames","lOps","lHubN","lFld","lPip","lHub","lSea","lBas","lCtry","lTrade","lFsz","lFlow","lPname","lMove"],bd:"auto",lCity:"off",bOp:"20"},
- oil:{p:"o",on:["lNames","lOps","lHubN","lFld","lPip","lHub","lSea","lBas","lCtry","lFsz","lFlow","lPname","lMove"],bd:"auto",lCity:"off",bOp:"20"},
- gas:{p:"g",on:["lNames","lOps","lHubN","lFld","lPip","lHub","lSea","lBas","lCtry","lFsz","lFlow","lPname","lMove"],bd:"auto",lCity:"off",bOp:"20"},
- geo:{p:"a",on:["lHubN","lPip","lHub","lSea","lCtry","lTrade","lRel","lFlow"],bd:"auto",lCity:"main"},
+const UIK=["pOil","pGas","pRef","lFld","lReg","lPip","lPipMain","lPipSec","lPlan","lHub","lHubN","lSea","lBas","lPresal","lCtry","lTrade","lTv","lRel","lNames","lOps","lFsz","lFlow","lPname","lCtryHov","lMove"],UIS=["bd","lCity","bOp"];
+const VIEWS={geral:{p:"a",on:["lNames","lOps","lHubN","lFld","lPip","lPipMain","lHub","lSea","lBas","lCtry","lTrade","lFsz","lFlow","lPname","lMove"],bd:"auto",lCity:"off",bOp:"20"},
+ oil:{p:"o",on:["lNames","lOps","lHubN","lFld","lPip","lPipMain","lHub","lSea","lBas","lCtry","lFsz","lFlow","lPname","lMove"],bd:"auto",lCity:"off",bOp:"20"},
+ gas:{p:"g",on:["lNames","lOps","lHubN","lFld","lPip","lPipMain","lHub","lSea","lBas","lCtry","lFsz","lFlow","lPname","lMove"],bd:"auto",lCity:"off",bOp:"20"},
+ geo:{p:"a",on:["lHubN","lPip","lPipMain","lHub","lSea","lCtry","lTrade","lRel","lFlow"],bd:"auto",lCity:"main"},
  limpo:{p:"a",on:["lCtry"],bd:"auto",lCity:"off"}};
 let VIEW=PERSIST_UI?(store.get("atlasEuaView")||"geral"):"geral";
 function markView(){document.querySelectorAll("#views button").forEach(b=>b.classList.toggle("on",b.dataset.v===VIEW));}
@@ -1882,7 +1884,7 @@ window.__mlCtx={get PLATS(){return typeof PLATS!=="undefined"?PLATS:[]},get ESC(
  get EXP(){return typeof EXP!=="undefined"?EXP:[]},get REL(){return typeof REL!=="undefined"?REL:[]},tradeAt,tNorm,BCMD,expVisible,bprod,fmtN,trNm,
  get relMap(){return RELNOW},get BASEK(){return BASEK||""},get TRL(){return TRL},relUpdate,
  get FXRM(){return FXRM.matches},infoOpen:()=>!$("#info").hidden,borderMode,histKey,baseKey,get LR(){return LR},get LBLY(){return LBLY},get WT(){return GEOW},get HIST(){return HIST}};
-function loadML(){if(window.mlEngine&&mlEngine.start)return mlEngine.start();const sc=document.createElement("script");sc.src="ml.js?v=us1";sc.onload=()=>mlEngine.start();document.head.appendChild(sc);}
+function loadML(){if(window.mlEngine&&mlEngine.start)return mlEngine.start();const sc=document.createElement("script");sc.src="ml.js?v=us2";sc.onload=()=>mlEngine.start();document.head.appendChild(sc);}
 $("#bd").addEventListener("change",update);
 document.querySelectorAll("[data-pop]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();const el=$("#"+b.dataset.pop);const open=el.hidden;
  document.querySelectorAll(".pop").forEach(x=>x.hidden=true);document.querySelectorAll("[data-pop]").forEach(x=>x.setAttribute("aria-expanded","false"));

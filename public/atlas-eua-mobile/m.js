@@ -121,16 +121,16 @@ let MK=[],LMK=[];
 function layers(){
  const Y=YEAR,YY=Math.min(Y,YMAX);
  // rotas marítimas (SEA)
- const ss=[];if(ON.pipe&&typeof SEA!=="undefined")for(const d of SEA){if(!d.L||Y<d.y||(d.y1!=null&&Y>d.y1))continue;if(d.t==="oil"?!ON.oil:!ON.gas)continue;ss.push(d);}
+ const ss=[];if(ON.pipe&&typeof SEA!=="undefined")for(const d of SEA){if(!d.L||Y<d.y||(d.y1!=null&&Y>d.y1))continue;if(d.t==="gas"?!ON.gas:!ON.oil)continue;ss.push(d);}
  const ssel=gSea.selectAll("g.sr").data(ss,d=>d.n).join(e=>{const g=e.append("g").attr("class","sr");g.append("path").attr("class","v").attr("fill","none").attr("stroke-linecap","round").attr("vector-effect","non-scaling-stroke");g.append("path").attr("class","hit").attr("fill","none").attr("stroke","transparent").attr("stroke-width",14).attr("vector-effect","non-scaling-stroke").on("click",(ev,d)=>{ev.stopPropagation();showSea(d);});return g;});
- ssel.each(function(d){const geo={type:"LineString",coordinates:d.L};
-  d3.select(this).select(".v").attr("d",path(geo)).attr("stroke",d.t==="oil"?"var(--oil)":"var(--gas)").attr("stroke-width",1.5).attr("stroke-dasharray","6 3 1.5 3").attr("opacity",.75).attr("vector-effect","non-scaling-stroke");
+ ssel.each(function(d){const multi=Array.isArray(d.L[0]&&d.L[0][0]);const geo=multi?{type:"MultiLineString",coordinates:d.L}:{type:"LineString",coordinates:d.L};
+  d3.select(this).select(".v").attr("d",path(geo)).attr("stroke",d.t==="ref"?"var(--ref)":d.t==="oil"?"var(--oil)":"var(--gas)").attr("stroke-width",1.6).attr("stroke-dasharray","6 3 1.5 3").attr("opacity",.78).attr("vector-effect","non-scaling-stroke");
   d3.select(this).select(".hit").attr("d",path(geo));});
  // dutos
- const ps=[];if(ON.pipe)for(const d of PIPES){const s=pipeStatus(d,YY);if(s==="hide")continue;if(d.t==="oil"?!ON.oil:!ON.gas)continue;ps.push({d,s});}
+ const ps=[];if(ON.pipe)for(const d of PIPES){const s=pipeStatus(d,YY);if(s==="hide")continue;if(d.t==="gas"?!ON.gas:!ON.oil)continue;ps.push({d,s});}
  const sel=gPipe.selectAll("g.pp").data(ps,x=>x.d.n).join(e=>{const g=e.append("g").attr("class","pp");g.append("path").attr("class","v").attr("fill","none").attr("stroke-linecap","round").attr("vector-effect","non-scaling-stroke");g.append("path").attr("class","hit").attr("fill","none").attr("stroke","transparent").attr("stroke-width",16).attr("vector-effect","non-scaling-stroke").on("click",(ev,x)=>{ev.stopPropagation();showPipe(x.d);});return g;});
  sel.each(function(x){const {d,s}=x;const geo={type:"MultiLineString",coordinates:pL(d,YY)};const f=flowAt(d,Math.min(YY,2026));const mx=d.t==="oil"?2000:300;const w=f?1.4+5*Math.min(1,f.v/mx):1.6;
-  d3.select(this).select(".v").attr("d",path(geo)).attr("stroke",d.t==="oil"?"var(--oil)":"var(--gas)").attr("stroke-width",s==="on"?w:1.4).attr("stroke-dasharray",s==="on"?null:"4 4").attr("opacity",s==="on"?.9:.55).attr("vector-effect","non-scaling-stroke");
+  d3.select(this).select(".v").attr("d",path(geo)).attr("stroke",d.t==="ref"?"var(--ref)":d.t==="oil"?"var(--oil)":"var(--gas)").attr("stroke-width",s==="on"?w:1.4).attr("stroke-dasharray",s==="on"?null:"4 4").attr("opacity",s==="on"?.9:.55).attr("vector-effect","non-scaling-stroke");
   d3.select(this).select(".hit").attr("d",path(geo));});
  // campos
  MK=[];for(const d of FIELDS){if(d.st==="und"||d.st==="dev"||d.y==null||d.y>Y)continue;if(!fieldBasOn(d,YY))continue;if(d.t==="oil"?!ON.oil:!ON.gas)continue;

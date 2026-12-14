@@ -129,7 +129,7 @@ h=rep(h,/(<div class="pop" id="popSrc" hidden>)[\s\S]*?(<\/header>)/,(m0,a,b)=>a
    <h4>Mapas e imagens</h4>
    <ul>
     <li><b>Fronteiras:</b> <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (atuais); antes de 1992, <a href="https://github.com/aourednik/historical-basemaps" target="_blank" rel="noopener">historical-basemaps</a> como base mundial opcional.</li>
-    <li><b>Geologia e Shale:</b> bacias sedimentares e principais formações de shale (Marcellus, Permian, Bakken, Eagle Ford, Haynesville, Barnett) a partir de mapeamentos da EIA e do USGS.</li>
+    <li><b>Geologia e Shale:</b> bacias sedimentares, formações de shale e áreas offshore a partir de bases geoespaciais oficiais da EIA, BOEM (Golfo do México) e Alaska DNR/DGGS (North Slope), além da malha de dutos interestaduais da EIA.</li>
     <li><b>Imagens:</b> fotos do Wikimedia Commons e retratos presidenciais em domínio público / Library of Congress (autor e licença em cada imagem).</li>
    </ul>
    <h4>Bibliografia</h4>
@@ -145,7 +145,9 @@ h=rep(h,/(<div class="pop" id="popSrc" hidden>)[\s\S]*?(<\/header>)/,(m0,a,b)=>a
 // controles superiores, filtros e gráfico
 h=rep(h,'data-sc value="B"> Brasil</label>','data-sc value="B"> EUA</label>');
 h=rep(h,'title="Voltar ao Brasil (tecla B ou R)">Brasil</button>','title="Voltar aos EUA (tecla B ou R)">EUA</button>');
-h=rep(h,'<span class="lyn">Bacias sedimentares <span class="small mut">· ANP</span></span>','<span class="lyn">Bacias sedimentares <span class="small mut">· EIA / USGS</span></span>');
+h=rep(h,'<label class="opt"><input type="checkbox" id="lPname" checked> Nomes dos dutos</label>',
+  '<label class="opt" title="24 corredores históricos e estruturais principais de petróleo, derivados e gás dos EUA"><input type="checkbox" id="lPipMain" checked> Malha principal</label>\n      <label class="opt" title="Rede interestadual completa de gasodutos, oleodutos e polidutos da EIA (camada de fundo)"><input type="checkbox" id="lPipSec"> Malha secundária <span class="small mut">· EIA</span></label>\n      <label class="opt"><input type="checkbox" id="lPname" checked> Nomes dos dutos</label>');
+h=rep(h,'<span class="lyn">Bacias sedimentares <span class="small mut">· ANP</span></span>','<span class="lyn">Bacias sedimentares <span class="small mut">· EIA / BOEM / DGGS</span></span>');
 h=rep(h,'<div class="ly"><label class="lyh" title="Área delimitada pela Lei 12.351/2010 para o regime de Partilha de Produção (visível a partir de 2006)"><input type="checkbox" id="lPresal"><span class="lyk"><span class="sw" style="color:#b07a00;border-top-style:dashed;border-top-width:3px"></span></span><span class="lyn">Polígono do Pré-Sal <span class="small mut">· desde 2006</span></span></label></div>',
   '<div class="ly"><label class="lyh" title="Principais formações e bacias de folhelho (shale gas e tight oil: Marcellus, Permian, Bakken, Eagle Ford, Haynesville, Barnett; visível a partir de 2003)"><input type="checkbox" id="lPresal"><span class="lyk"><span class="sw" style="color:var(--presal);border-top-style:dashed;border-top-width:3px"></span></span><span class="lyn">Formações de Shale (gás e óleo) <span class="small mut">· desde 2003</span></span></label></div>');
 h=rep(h,'(Brasil fica sempre)','(EUA ficam sempre)');
@@ -172,7 +174,7 @@ h=rep(h,'aria-label="Gráfico de produção de petróleo e gás do Brasil, preç
 
 // scripts locais
 h=rep(h,/<script src="data\.js[\s\S]*?<script src="\.\.\/atlas-shared\/chart_style\.js\?v=sh\d+"><\/script>/,
-  '<script src="data.js?v=us1"></script>\n<script src="portraits.js?v=us1"></script>\n<script>window.ATLAS_I2_CFG={prefix:"atlasEua"};</script>\n<script src="../atlas-shared/chart_style.js?v=sh2"></script>');
+  '<script src="data.js?v=us2"></script>\n<script src="portraits.js?v=us1"></script>\n<script>window.ATLAS_I2_CFG={prefix:"atlasEua"};</script>\n<script src="../atlas-shared/chart_style.js?v=sh2"></script>');
 h=rep(h,/<script src="capitulos\.js[\s\S]*<\/body>/,
   '<script src="capitulos.js?v=us1"></script>\n<script src="quadros.js?v=us1"></script>\n<script src="fotos.js?v=us1"></script>\n<script src="modo_simples.js?v=us1"></script>\n<script src="../atlas-shared/interface2.js?v=sh2"></script>\n<script src="fluxos.js?v=us1"></script>\n<script src="boas_vindas.js?v=us1"></script>\n</body>');
 
@@ -246,7 +248,16 @@ h=rep(h,'for(let y=1938;y<=2026;y++)','for(let y=1859;y<=2026;y++)');
 h=rep(h,'Antes de 1953 o consumo brasileiro era suprido por importações de derivados (querosene, gasolina, óleo diesel) sem detalhe anual por país nesta série.',
   'Antes de 1913 não há detalhe anual por país nesta série comercial dos Estados Unidos.');
 h=rep(h,'if(nm==="Brasil"||nm==="Mercado interno"){ll=[-52,-14];kz=1.6;}','if(nm==="Estados Unidos"||nm==="EUA"||nm==="Mercado interno"){ll=[-98,39];kz=1.6;}');
-h=rep(h,'ml.js?v=br22','ml.js?v=us1');
+h=rep(h,'ml.js?v=br22','ml.js?v=us2');
+// filtro malha principal / secundária em UIK, VIEWS e fallback SVG
+h=rep(h,'const UIK=["pOil","pGas","pRef","lFld","lReg","lPip","lPlan",',
+  'const UIK=["pOil","pGas","pRef","lFld","lReg","lPip","lPipMain","lPipSec","lPlan",');
+h=rep(h,'"lFld","lPip","lHub"',
+  '"lFld","lPip","lPipMain","lHub"',true);
+h=rep(h,'"lHubN","lPip","lHub"',
+  '"lHubN","lPip","lPipMain","lHub"');
+h=rep(h,'return st==="on"?$("#lPip").checked:st!=="hide"&&$("#lPlan").checked;',
+  'return st==="on"?($("#lPip").checked&&(!$("#lPipMain")||$("#lPipMain").checked)):st!=="hide"&&$("#lPlan").checked;');
 
 // linha do tempo 1859-2026
 h=rep(h,'const Y0=1858,YE=2026,PM=1000,BP=[[1858,0],[1938,65],[1953,195],[1974,360],[1997,590],[2006,715],[2026,1000]];',
@@ -341,7 +352,32 @@ m=rep(m,'[1858,1880,1900,1914,1920,1930,1938,1945,1960]','[1859,1880,1900,1914,1
 m=rep(m,'// bacias e Polígono do Pré-Sal','// bacias e Formações de Shale');
 m=rep(m,'  A({id:"presal-f",type:"fill",source:"presal",layout:{visibility:"none"},paint:{"fill-opacity":0}},{"fill-color":()=>col("light-dark(#2f6fd6,#2f6fd6)")});\n  A({id:"presal-l",type:"line",source:"presal",layout:{visibility:"none","line-join":"round","line-cap":"round"},paint:{"line-width":1.8,"line-dasharray":[0,2.4]}},{"line-color":()=>col("light-dark(#8a6500,#ffffff)")});',
   '  A({id:"presal-f",type:"fill",source:"presal",layout:{visibility:"none"},paint:{"fill-opacity":0.14}},{"fill-color":()=>col("--presal")});\n  A({id:"presal-l",type:"line",source:"presal",layout:{visibility:"none","line-join":"round","line-cap":"round"},paint:{"line-width":1.8,"line-dasharray":[2,2]}},{"line-color":()=>col("--presal")});');
-m=rep(m,/(  A\(\{id:"sea-l",[^\n]*\n)/,'$1  ["sea-tg3","sea-tg1","sea-g3","sea-g2","sea-g1","sea-l"].forEach(id=>map.getLayer(id)&&map.setPaintProperty(id,"line-offset",["get","off"])); // faixas paralelas das rotas (SEA_OFF)\n');
+m=rep(m,'let fxPrev=null,fxY=null,fxItems=[],fxRaf=0,drawSet=new Set(),drawT=null,PDl=[],pulseRaf=0,RELG=null,relLoad=false,',
+  'let fxPrev=null,fxY=null,fxItems=[],fxRaf=0,drawSet=new Set(),drawT=null,PDl=[],pulseRaf=0,RELG=null,relLoad=false,SEC_P=null,secLoad=false,');
+m=rep(m,'"trb","sea","pipes","hubs"',
+  '"trb","sea","pipes-sec","pipes","hubs"');
+m=rep(m,/(  A\(\{id:"sea-l",[^\n]*\n)/,'$1  ["sea-tg3","sea-tg1","sea-g3","sea-g2","sea-g1","sea-l"].forEach(id=>map.getLayer(id)&&map.setPaintProperty(id,"line-offset",["get","off"])); // faixas paralelas das rotas (SEA_OFF)\n  A({id:"pipe-sec",type:"line",source:"pipes-sec",layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":["get","c"],"line-width":["interpolate",["linear"],["zoom"],2,0.55,5,1.0,8,1.55],"line-opacity":["get","op"]}});\n');
+m=rep(m,'pl("pipe-dead","dead",[0,2.5]);pl("pipe-plan","plan",[2.8,2.1]);pl("pipe-on","on",null);',
+  'pl("pipe-dead","dead",[0,2.5]);pl("pipe-plan","plan",[2.8,2.1]);pl("pipe-on","on",null);\n  ["pipe-on","pipe-tg3","pipe-tg1","pipe-g3","pipe-g2","pipe-g1"].forEach(id=>map.getLayer(id)&&map.setPaintProperty(id,"line-offset",["coalesce",["get","off"],0]));');
+m=rep(m,'pickL=[["exp-i","x"],["fld-c","f"],["lng-i","g"],["hub-i","h"],["pipe-on","p"],["pipe-plan","p"],["pipe-dead","p"],["sea-l","s"],["bas-f","b"]];',
+  'pickL=[["exp-i","x"],["fld-c","f"],["lng-i","g"],["hub-i","h"],["pipe-on","p"],["pipe-plan","p"],["pipe-dead","p"],["sea-l","s"],["pipe-sec","ps"],["bas-f","b"]];');
+m=rep(m,'const KIND={x:()=>C.EXP||[],f:()=>C.FIELDS||[],g:()=>C.LNG||[],h:()=>C.HUBS||[],p:()=>C.PIPES||[],s:()=>C.SEA||[],b:()=>C.BASINS||[]};',
+  'const KIND={x:()=>C.EXP||[],f:()=>C.FIELDS||[],g:()=>C.LNG||[],h:()=>C.HUBS||[],p:()=>C.PIPES||[],ps:()=>SEC_P||[],s:()=>C.SEA||[],b:()=>C.BASINS||[]};');
+m=rep(m,'if(p&&p.d)C.select({k:p.k,d:p.d});',
+  'if(p&&p.d&&p.k!=="ps")C.select({k:p.k,d:p.d});');
+// mkFlow suporta MultiLineString nas rotas marítimas (navios em todos os ramos)
+m=rep(m,'S.forEach(f=>{const p=f.properties;if(p.op<.3)return;add([f.geometry.coordinates],p.c===rfc?"ship-ref":p.c===oilC()?"ship-oil":"ship-gas",26);});',
+  'S.forEach(f=>{const p=f.properties;if(p.op<.3)return;const parts=f.geometry.type==="MultiLineString"?f.geometry.coordinates:[f.geometry.coordinates];add(parts,p.c===rfc?"ship-ref":p.c===oilC()?"ship-oil":"ship-gas",26);});');
+// filtro Malha Principal vs Malha Secundária (EIA) e offset em dutos
+m=rep(m,'    if(s==="on"?!g("lPip",true):!(pl||se||early||(s==="dead"&&hasFlow&&g("lPip",true))))return;',
+  '    const pipMain=g("lPipMain",true);\n    if(s==="on"?!(g("lPip",true)&&(pipMain||se||(TR&&TR.P.has(d.n)))):!(pl||se||early||(s==="dead"&&hasFlow&&g("lPip",true)&&pipMain)))return;');
+m=rep(m,'    const ft=feat({type:"MultiLineString",coordinates:co},{i,n:d.n,nm:TR?"":nm,s,w,c:pc,op:(s==="on"?.9:s==="plan"?.85:.7)*(ac?1:.12)*(tn?1:.1),sel:se?1:0,hl:hl?1:0,tg:TR&&tn?1:0,',
+  '    const ft=feat({type:"MultiLineString",coordinates:co},{i,n:d.n,nm:TR?"":nm,s,w,c:pc,off:d.off||0,op:(s==="on"?.9:s==="plan"?.85:.7)*(ac?1:.12)*(tn?1:.1),sel:se?1:0,hl:hl?1:0,tg:TR&&tn?1:0,');
+// rotas marítimas com suporte a MultiLineString, faixas paralelas (off) e destaque ao selecionar
+m=rep(m,'  const on=g("lSea",true),po2=g("pOil",true),pg2=g("pGas",true),prS=g("pRef",true);\n  (C.SEA||[]).forEach((d,i)=>{const yEnd=d.y1??d.yEnd;if(!d.L||!on||!(d.t==="ref"?prS:d.t==="oil"?po2:pg2)||!(Y>=d.y&&(yEnd==null||Y<=yEnd)))return;const se=sD===d;\n    const sc=d.t==="ref"?rf:d.t==="oil"?oil:gas;\n    const tn=!TR||TR.Sr.has(d.n);if((TR&&tn&&TR.Sr.has(d.n))||(!TR&&se))PT.push({co:[unw(d.L)],nm:glyph(d.n.replace(/ \\(.*\\)$/,""))});S.push(feat({type:"LineString",coordinates:unw(d.L)},{i,n:d.n,w:se?3.6:(TR&&tn?3.2:1.5),op:(se?.98:(TR&&tn?.9:.56))*(tn?1:.1),tg:TR&&tn?1:0,c:sc,sel:se?1:0,tp:d.n+" · clique para detalhes"}));});',
+  '  const secOn=g("lPip",true)&&g("lPipSec",false);\n  const Psec=[];\n  if(secOn){\n    if(!SEC_P&&!secLoad){secLoad=true;fetchJson("dutos_sec.json?v=us2").then(j=>{SEC_P=j;if(E.on)refresh();}).catch(()=>{secLoad=false;});}\n    if(SEC_P){\n      const secOp=TR?.12:.44;\n      SEC_P.forEach((d,i)=>{if(!(d.t==="ref"?pr2:d.t==="oil"?po:pg))return;\n        const pc=d.t==="ref"?rf:d.t==="oil"?oil:gas;\n        Psec.push(feat({type:"MultiLineString",coordinates:d.L},{i,n:d.n,c:pc,op:secOp,tp:d.n+" · malha secundária (EIA)"}));});\n    }\n  }\n  const on=g("lSea",true),po2=g("pOil",true),pg2=g("pGas",true),prS=g("pRef",true),seaSel=!!(sD&&(C.SEA||[]).includes(sD));\n  (C.SEA||[]).forEach((d,i)=>{const yEnd=d.y1??d.yEnd;if(!d.L||!on||!(d.t==="ref"?prS:d.t==="oil"?po2:pg2)||!(Y>=d.y&&(yEnd==null||Y<=yEnd)))return;const se=sD===d;\n    const sc=d.t==="ref"?rf:d.t==="oil"?oil:gas;\n    const multi=Array.isArray(d.L[0]&&d.L[0][0]);const sco=multi?d.L.map(unw):[unw(d.L)];\n    const tn=!TR||TR.Sr.has(d.n);if((TR&&tn&&TR.Sr.has(d.n))||(!TR&&se))PT.push({co:sco,nm:glyph(d.n.replace(/ \\(.*\\)$/,""))});\n    S.push(feat({type:"MultiLineString",coordinates:sco},{i,n:d.n,off:d.off||0,w:se?3.6:(TR&&tn?3.2:1.9),op:(se?.98:(seaSel?.18:(TR&&tn?.92:.74)))*(tn?1:.12),tg:TR&&tn?1:0,c:sc,sel:se?1:0,tp:d.n+" · clique para detalhes"}));});');
+m=rep(m,'  setSrc("pipes",Pp,Pp.map(f=>{const p=f.properties;return p.i+","+p.s+","+p.w+","+p.c+","+p.op+","+p.sel+","+p.hl+","+p.tg+","+p.nm+","+p.tp;}).join(";"));',
+  '  setSrc("pipes-sec",Psec,secOn&&SEC_P?(po?1:0)+","+(pr2?1:0)+","+(pg?1:0)+","+(TR?1:0)+","+oil+rf+gas:"EMPTY");\n  setSrc("pipes",Pp,Pp.map(f=>{const p=f.properties;return p.i+","+p.s+","+p.w+","+p.c+","+p.op+","+p.sel+","+p.hl+","+p.tg+","+p.nm+","+p.tp;}).join(";"));');
 m=rep(m,'A({id:"presal-t",type:"symbol",source:"presallab",layout:{visibility:"none","text-field":["get","n"],"text-font":FBOLD,"text-size":11.5,"text-letter-spacing":.03,"text-optional":true},paint:{"text-halo-width":2.4}},{"text-color":()=>col("light-dark(#8a6500,#ffffff)"),"text-halo-color":()=>col("light-dark(#ffffff,#0f172a)")});',
   'A({id:"presal-t",type:"symbol",source:"presallab",layout:{visibility:"none","text-field":["get","n"],"text-font":FBOLD,"text-size":11.5,"text-letter-spacing":.03,"text-optional":true},paint:{"text-halo-width":2.4}},{"text-color":()=>col("--presal"),"text-halo-color":()=>col("light-dark(#ffffff,#0f172a)")});');
 m=rep(m,'  [/brasil/i,["Brasil"]]',
@@ -446,11 +482,11 @@ mh=rep(mh,'<div class="ttl"><b>Atlas Geopolítico do Brasil</b><small id="era"><
 mh=rep(mh,'<span id="legPresal"><i class="mps"></i>Pré-Sal</span>','<span id="legPresal"><i class="mps"></i>Shale</span>');
 mh=rep(mh,'aria-label="Fluxos de bacias, rotas e destinos do Brasil"','aria-label="Fluxos de bacias, rotas e destinos dos Estados Unidos"');
 mh=rep(mh,'<script>window.D="/atlas-brasil/";window.DS="../atlas-shared/";</script>','<script>window.D="/atlas-eua/";window.DS="../atlas-shared/";</script>');
-mh=rep(mh,'/atlas-brasil/data.js?v=br20','/atlas-eua/data.js?v=us1');
+mh=rep(mh,'/atlas-brasil/data.js?v=br20','/atlas-eua/data.js?v=us2');
 mh=rep(mh,'/atlas-brasil/capitulos.js?v=br9','/atlas-eua/capitulos.js?v=us1');
 mh=rep(mh,'/atlas-brasil/fotos.js?v=br7','/atlas-eua/fotos.js?v=us1');
 mh=rep(mh,'/atlas-brasil/quadros.js?v=br2','/atlas-eua/quadros.js?v=us1');
-mh=rep(mh,'<script src="m.js?v=sh3"></script>','<script src="m.js?v=us1"></script>');
+mh=rep(mh,'<script src="m.js?v=sh3"></script>','<script src="m.js?v=us2"></script>');
 mh=rep(mh,'/atlas-brasil/boas_vindas.js?v=br2','/atlas-eua/boas_vindas.js?v=us1');
 fs.writeFileSync(OM+'index.html',mh);
 
@@ -472,6 +508,9 @@ mj=rep(mj,'async function initGeo(){\n const [r,st]=await Promise.all([\n  fetch
   'async function initGeo(){\n const [r]=await Promise.all([fetch(DS+"world_hi.json")]);\n if(!r.ok)throw new Error("world_hi.json HTTP "+r.status);\n const t=await r.json();\n const gs=t.objects.countries.geometries;\n G={t,land:topojson.merge(t,gs),br:topojson.merge(t,gs.filter(g=>String(g.id)==="840"||Number(g.id)===840)),\n  brStates:null,');
 mj=rep(mj,'const BR_LBL=[-53,-12];','const BR_LBL=[-98,39];');
 mj=rep(mj,'const ps=YEAR>=2006?presalGeom():null;','const ps=YEAR>=2003?presalGeom():null;');
+// rotas marítimas multi-ramo e cor de derivados (ref) no mobile
+mj=rep(mj,' const ss=[];if(ON.pipe&&typeof SEA!=="undefined")for(const d of SEA){if(!d.L||Y<d.y||(d.y1!=null&&Y>d.y1))continue;if(d.t==="oil"?!ON.oil:!ON.gas)continue;ss.push(d);}\n const ssel=gSea.selectAll("g.sr").data(ss,d=>d.n).join(e=>{const g=e.append("g").attr("class","sr");g.append("path").attr("class","v").attr("fill","none").attr("stroke-linecap","round").attr("vector-effect","non-scaling-stroke");g.append("path").attr("class","hit").attr("fill","none").attr("stroke","transparent").attr("stroke-width",14).attr("vector-effect","non-scaling-stroke").on("click",(ev,d)=>{ev.stopPropagation();showSea(d);});return g;});\n ssel.each(function(d){const geo={type:"LineString",coordinates:d.L};\n  d3.select(this).select(".v").attr("d",path(geo)).attr("stroke",d.t==="oil"?"var(--oil)":"var(--gas)").attr("stroke-width",1.5).attr("stroke-dasharray","6 3 1.5 3").attr("opacity",.75).attr("vector-effect","non-scaling-stroke");\n  d3.select(this).select(".hit").attr("d",path(geo));});\n // dutos\n const ps=[];if(ON.pipe)for(const d of PIPES){const s=pipeStatus(d,YY);if(s==="hide")continue;if(d.t==="oil"?!ON.oil:!ON.gas)continue;ps.push({d,s});}\n const sel=gPipe.selectAll("g.pp").data(ps,x=>x.d.n).join(e=>{const g=e.append("g").attr("class","pp");g.append("path").attr("class","v").attr("fill","none").attr("stroke-linecap","round").attr("vector-effect","non-scaling-stroke");g.append("path").attr("class","hit").attr("fill","none").attr("stroke","transparent").attr("stroke-width",16).attr("vector-effect","non-scaling-stroke").on("click",(ev,x)=>{ev.stopPropagation();showPipe(x.d);});return g;});\n sel.each(function(x){const {d,s}=x;const geo={type:"MultiLineString",coordinates:pL(d,YY)};const f=flowAt(d,Math.min(YY,2026));const mx=d.t==="oil"?2000:300;const w=f?1.4+5*Math.min(1,f.v/mx):1.6;\n  d3.select(this).select(".v").attr("d",path(geo)).attr("stroke",d.t==="oil"?"var(--oil)":"var(--gas)").attr("stroke-width",s==="on"?w:1.4).attr("stroke-dasharray",s==="on"?null:"4 4").attr("opacity",s==="on"?.9:.55).attr("vector-effect","non-scaling-stroke");',
+  ' const ss=[];if(ON.pipe&&typeof SEA!=="undefined")for(const d of SEA){if(!d.L||Y<d.y||(d.y1!=null&&Y>d.y1))continue;if(d.t==="gas"?!ON.gas:!ON.oil)continue;ss.push(d);}\n const ssel=gSea.selectAll("g.sr").data(ss,d=>d.n).join(e=>{const g=e.append("g").attr("class","sr");g.append("path").attr("class","v").attr("fill","none").attr("stroke-linecap","round").attr("vector-effect","non-scaling-stroke");g.append("path").attr("class","hit").attr("fill","none").attr("stroke","transparent").attr("stroke-width",14).attr("vector-effect","non-scaling-stroke").on("click",(ev,d)=>{ev.stopPropagation();showSea(d);});return g;});\n ssel.each(function(d){const multi=Array.isArray(d.L[0]&&d.L[0][0]);const geo=multi?{type:"MultiLineString",coordinates:d.L}:{type:"LineString",coordinates:d.L};\n  d3.select(this).select(".v").attr("d",path(geo)).attr("stroke",d.t==="ref"?"var(--ref)":d.t==="oil"?"var(--oil)":"var(--gas)").attr("stroke-width",1.6).attr("stroke-dasharray","6 3 1.5 3").attr("opacity",.78).attr("vector-effect","non-scaling-stroke");\n  d3.select(this).select(".hit").attr("d",path(geo));});\n // dutos\n const ps=[];if(ON.pipe)for(const d of PIPES){const s=pipeStatus(d,YY);if(s==="hide")continue;if(d.t==="gas"?!ON.gas:!ON.oil)continue;ps.push({d,s});}\n const sel=gPipe.selectAll("g.pp").data(ps,x=>x.d.n).join(e=>{const g=e.append("g").attr("class","pp");g.append("path").attr("class","v").attr("fill","none").attr("stroke-linecap","round").attr("vector-effect","non-scaling-stroke");g.append("path").attr("class","hit").attr("fill","none").attr("stroke","transparent").attr("stroke-width",16).attr("vector-effect","non-scaling-stroke").on("click",(ev,x)=>{ev.stopPropagation();showPipe(x.d);});return g;});\n sel.each(function(x){const {d,s}=x;const geo={type:"MultiLineString",coordinates:pL(d,YY)};const f=flowAt(d,Math.min(YY,2026));const mx=d.t==="oil"?2000:300;const w=f?1.4+5*Math.min(1,f.v/mx):1.6;\n  d3.select(this).select(".v").attr("d",path(geo)).attr("stroke",d.t==="ref"?"var(--ref)":d.t==="oil"?"var(--oil)":"var(--gas)").attr("stroke-width",s==="on"?w:1.4).attr("stroke-dasharray",s==="on"?null:"4 4").attr("opacity",s==="on"?.9:.55).attr("vector-effect","non-scaling-stroke");');
 mj=rep(mj,'l[0]!=="Brasil"','l[0]!=="Estados Unidos"');
 mj=rep(mj,'t:"BRASIL"','t:"ESTADOS UNIDOS"');
 mj=rep(mj,/function showPresal\(\)\{[\s\S]*?\n\}/,
