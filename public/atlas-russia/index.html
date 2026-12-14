@@ -700,6 +700,7 @@ body.chart-fs #chartSec .fig{flex:1 1 auto!important;min-height:180px!important;
       <label class="opt" title="Barris, chamas e navios percorrendo dutos e rotas em operação, da origem ao destino"><input type="checkbox" id="lMove" checked> Movimento nos dutos e rotas</label>
      </div></div>
     <div class="ly"><label class="lyh" title="Planejado: tracejado. Parado ou destruído: pontilhado. Sempre na cor do produto."><input type="checkbox" id="lPlan"><span class="lyk"><span class="sw" style="color:var(--oil);border-top-style:dashed;border-top-width:3px"></span><span class="sw" style="color:var(--gas);border-top-style:dotted;border-top-width:4px"></span></span><span class="lyn">Projetos planejados e parados</span></label></div>
+    <div class="ly"><label class="lyh" title="Linhas de latitude e longitude a cada 10°, no Mercator e no globo"><input type="checkbox" id="lGrat"><span class="lyk">#</span><span class="lyn">Linhas de latitude e longitude</span></label></div>
     <div class="ly"><label class="lyh"><input type="checkbox" id="lHub" checked><span class="lyk"><span class="hubk"></span></span><span class="lyn">Nós e terminais</span></label></div>
     <div class="ly"><label class="lyh" title="Terminais de GNL (triângulo) e principais rotas de navios-tanque (traço-ponto), na cor do produto"><input type="checkbox" id="lSea" checked><span class="lyk"><span class="lngk"></span><span class="sw" style="color:var(--gas);border-top-style:dashed;border-top-width:2px"></span></span><span class="lyn">GNL e rotas marítimas</span></label></div>
     <div class="ly"><label class="lyh"><input type="checkbox" id="lBas" checked><span class="lyk"><span class="bask"></span></span><span class="lyn">Bacias sedimentares <span class="small mut">· províncias do USGS</span></span></label><button type="button" class="lyx" aria-expanded="false" title="Detalhes das bacias">▸</button>
@@ -1599,7 +1600,7 @@ window.__atlasSetProd=setProdMode;
 function syncProd(){const f=$("#lFld").checked,p=$("#lPip").checked||$("#lPlan").checked,{o,g,r}=prodState();
  $("#lOil").checked=f&&o;$("#lGas").checked=f&&g;$("#lPo").checked=p&&o;$("#lPg").checked=p&&g;if($("#lPr"))$("#lPr").checked=p&&r;}
 // visões prontas: um clique ajusta todas as camadas
-const UIK=["pOil","pGas","pRef","lFld","lReg","lPip","lPlan","lHub","lSea","lBas","lCtry","lTrade","lTv","lRel","lNames","lOps","lFsz","lFlow","lPname","lCtryHov","lMove"],UIS=["bd","lExp","lCity","bOp"];
+const UIK=["pOil","pGas","pRef","lFld","lReg","lPip","lPlan","lHub","lSea","lBas","lCtry","lTrade","lTv","lRel","lNames","lGrat","lOps","lFsz","lFlow","lPname","lCtryHov","lMove"],UIS=["bd","lExp","lCity","bOp"];
 const VIEWS={geral:{p:"a",on:["lFld","lPip","lHub","lSea","lBas","lCtry","lTrade","lFsz","lFlow","lPname","lMove"],bd:"auto",lExp:"imp",lCity:"off",bOp:"20"},
  oil:{p:"o",on:["lFld","lPip","lHub","lSea","lBas","lCtry","lFsz","lFlow","lPname","lMove"],bd:"auto",lExp:"off",lCity:"off",bOp:"20"},
  gas:{p:"g",on:["lFld","lPip","lHub","lSea","lBas","lCtry","lFsz","lFlow","lPname","lMove"],bd:"auto",lExp:"off",lCity:"off",bOp:"20"},
@@ -1739,7 +1740,7 @@ window.__mlCtx={get FIELDS(){return FIELDS},get PIPES(){return PIPES},get LNG(){
  get EXP(){return EXP},get REL(){return REL},tradeAt,tNorm,BCMD,expVisible,bprod,fmtN,trNm,
  get relMap(){return RELNOW},get BASEK(){return BASEK||""},get TRL(){return TRL},relUpdate,
  get FXRM(){return FXRM.matches},infoOpen:()=>!$("#info").hidden,borderMode,histKey,baseKey,HNAME,get LR(){return LR},get LBLY(){return LBLY},USSR_IDS,get WT(){return GEOW},get HIST(){return HIST}};
-function loadML(){if(window.mlEngine&&mlEngine.start)return mlEngine.start();const sc=document.createElement("script");sc.src="ml.js?v=ws26";sc.onload=()=>mlEngine.start();document.head.appendChild(sc);}
+function loadML(){if(window.mlEngine&&mlEngine.start)return mlEngine.start();const sc=document.createElement("script");sc.src="ml.js?v=ws27";sc.onload=()=>mlEngine.start();document.head.appendChild(sc);}
 $("#bd").addEventListener("change",update);
 // menus suspensos (Camadas, Como usar, Fontes)
 document.querySelectorAll("[data-pop]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();const el=$("#"+b.dataset.pop);const open=el.hidden;

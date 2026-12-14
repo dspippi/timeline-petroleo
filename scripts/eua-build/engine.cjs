@@ -248,7 +248,7 @@ h=rep(h,'for(let y=1938;y<=2026;y++)','for(let y=1859;y<=2026;y++)');
 h=rep(h,'Antes de 1953 o consumo brasileiro era suprido por importações de derivados (querosene, gasolina, óleo diesel) sem detalhe anual por país nesta série.',
   'Antes de 1913 não há detalhe anual por país nesta série comercial dos Estados Unidos.');
 h=rep(h,'if(nm==="Brasil"||nm==="Mercado interno"){ll=[-52,-14];kz=1.6;}','if(nm==="Estados Unidos"||nm==="EUA"||nm==="Mercado interno"){ll=[-98,39];kz=1.6;}');
-h=rep(h,'ml.js?v=br22','ml.js?v=us2');
+h=rep(h,'ml.js?v=br23','ml.js?v=us3');
 // filtro malha principal / secundária em UIK, VIEWS e fallback SVG
 h=rep(h,'const UIK=["pOil","pGas","pRef","lFld","lReg","lPip","lPlan",',
   'const UIK=["pOil","pGas","pRef","lFld","lReg","lPip","lPipMain","lPipSec","lPlan",');

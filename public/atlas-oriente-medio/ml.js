@@ -833,7 +833,7 @@ function refresh(){
   const oil=oilC(),rf=refC(),gas=gasC(),sea=col("--sea"),ge=col("--gasEdge");
   const po=g("lPo",true),pr2=g("lPr",true),pg=g("lPg",true),pl=g("lPlan",true);
   const F=[],Pp=[],PT=[],S=[],L=[],H=[],B=[],BL=[],CT=[],EX=[],V=[],PD=[],TR=trSets();
-  const fsz=g("lFsz",false),showOps=g("lOps",true),lreg=g("lReg",false),names=g("lNames",true);
+  const fsz=g("lFsz",false),showOps=g("lOps",true),lreg=g("lReg",false),names=g("lNames",true);if(map.getLayer("grat"))map.setLayoutProperty("grat","visibility",g("lGrat",false)?"visible":"none");
   (C.FIELDS||[]).forEach((d,i)=>{if(!d.c)return;const vis0=C.fieldVisible(d,Y),early=!vis0&&!!TR&&TR.F.has(d.n);if(!vis0&&!early)return;
     const ac=C.fieldActive(d),hl=ac&&C.hlOn(),s=sD===d,pr=C.producing(d,Y),b=C.fBoe(d,Yp),o=d.ops&&C.opAt(d.ops,Yp);
     const rg=lreg&&o&&o[3]&&C.REG[o[3]]?col(C.REG[o[3]].c):null,cl=rg||(d.t==="oil"?oil:gas),hollow=!pr;
