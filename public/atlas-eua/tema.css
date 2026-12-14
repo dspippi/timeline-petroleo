@@ -1,0 +1,40 @@
+/* Tema azul do Atlas dos Estados Unidos (desktop e celular). */
+html body .trailp .trd button.on{background:#2563eb!important;color:#ffffff!important;border-color:#1d4ed8!important}
+html body .evb .erab{background:#2563eb!important;color:#ffffff!important;border-color:#1d4ed8!important}
+html body button.on:not(.trg){background:#2563eb!important;color:#ffffff!important;border-color:#1d4ed8!important}
+html body #zLeg[aria-expanded=true]{background:#2563eb!important;color:#ffffff!important;border-color:#1d4ed8!important}
+html body .mseg button.on{background:#2563eb!important;color:#ffffff!important;border-color:#1d4ed8!important}
+html body .mhdr .mseg button.on{background:#2563eb!important;color:#ffffff!important;border-color:#1d4ed8!important}
+html body .mzoom button.on{background:#2563eb!important;color:#ffffff!important;border-color:#1d4ed8!important}
+html body .mcap .mcont{background:#2563eb!important;color:#ffffff!important;border-color:#1d4ed8!important}
+html body #trail .mqnext{background:#2563eb!important;color:#ffffff!important;border-color:#1d4ed8!important}
+html body #sideTab:hover{background:#2563eb!important;color:#ffffff!important;border-color:#1d4ed8!important}
+html body #rightTab:hover{background:#2563eb!important;color:#ffffff!important;border-color:#1d4ed8!important}
+html body #rFilterBtn:hover{background:#2563eb!important;color:#ffffff!important;border-color:#1d4ed8!important}
+html body #rFilterBtn.on{background:#2563eb!important;color:#ffffff!important;border-color:#1d4ed8!important}
+html body .wc-fuel button.on{background:#2563eb!important;color:#ffffff!important;border-color:#1d4ed8!important}
+html body .seg button.on{background:#2563eb!important;color:#ffffff!important;border-color:#1d4ed8!important}
+html body .sk-sc.on{background:#2563eb!important;color:#ffffff!important;border-color:#1d4ed8!important}
+html body .capnav button.pri{background:#2563eb!important;color:#ffffff!important;border-color:#1d4ed8!important}
+html #bv .bv-go{background:#2563eb!important;color:#ffffff!important;border-color:#1d4ed8!important}
+html body .grip:hover::before{background:#2563eb!important}
+html body .ws-split:hover{background:#2563eb!important}
+html body .ws-split.drag{background:#2563eb!important}
+html body .pdock::before{background:#2563eb!important}
+html body .eraband .yrguide{background:#2563eb!important}
+html #slider::-webkit-slider-thumb{background:#2563eb!important}
+html #slider::-moz-range-thumb{background:#2563eb!important}
+html body input[type=range],html body input[type=checkbox],html #bv .bv-nv input{accent-color:#2563eb!important}
+html #bv .bv-card{border-top-color:#2f6fd6}
+@media (prefers-color-scheme:dark){
+ :root:not([data-theme=light]) html body button.on:not(.trg),
+ :root:not([data-theme=light]) html body .seg button.on,
+ :root:not([data-theme=light]) html body .mseg button.on,
+ :root:not([data-theme=light]) html body .mhdr .mseg button.on,
+ :root:not([data-theme=light]) html #bv .bv-go{background:#3b82f6!important;border-color:#2563eb!important;color:#ffffff!important}
+}
+:root[data-theme=dark] body button.on:not(.trg),
+:root[data-theme=dark] body .seg button.on,
+:root[data-theme=dark] body .mseg button.on,
+:root[data-theme=dark] body .mhdr .mseg button.on,
+:root[data-theme=dark] #bv .bv-go{background:#3b82f6!important;border-color:#2563eb!important;color:#ffffff!important}

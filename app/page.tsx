@@ -23,11 +23,11 @@ export default function HomePage() {
               Geopolítica da Energia
             </h1>
             <p className="mt-3 text-sm sm:text-base text-content-secondary leading-relaxed">
-              Escolha um dos estudos interativos abaixo para explorar a cronologia histórica do petróleo ou os atlas cartográficos da Rússia, do Brasil e do Oriente Médio.
+              Escolha um dos estudos interativos abaixo para explorar a cronologia histórica do petróleo ou os atlas cartográficos da Rússia, do Brasil, do Oriente Médio e dos Estados Unidos.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
             {/* Card 1: Timeline do Petróleo */}
             <Link
               href="/timeline"
@@ -201,6 +201,58 @@ export default function HomePage() {
                   </span>
                 </span>
                 <span className="text-xs text-content-tertiary">Versão inicial</span>
+              </div>
+            </Link>
+
+            {/* Card 5: Atlas Geopolítico dos Estados Unidos */}
+            <Link
+              href="/eua"
+              className="group relative flex flex-col justify-between rounded-2xl border border-line bg-surface p-6 sm:p-8 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-line-strong hover:shadow-panel focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563eb]"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-4 mb-6">
+                  <span className="h-1 w-12 rounded-full bg-[#2563eb]" aria-hidden="true" />
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="w-5 h-5 text-[#2563eb] dark:text-[#60a5fa]"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 3c-2.6 3-2.6 15 0 18" />
+                    <path d="M12 3c2.6 3 2.6 15 0 18" />
+                    <path d="M3.5 9.5h17" />
+                    <path d="M3.5 14.5h17" />
+                  </svg>
+                </div>
+
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-content-tertiary">
+                  Atlas Cartográfico · 1859–Hoje
+                </p>
+                <h2 className="mt-2 text-xl sm:text-2xl font-bold tracking-tight text-content-primary">
+                  Atlas Geopolítico dos Estados Unidos
+                </h2>
+                <p className="mt-3 text-sm text-content-secondary leading-relaxed">
+                  Da Standard Oil ao Golfo do México e à revolução do{" "}
+                  <strong className="font-semibold text-content-primary">shale gas &amp; tight oil</strong>
+                  : bacias Permian e Marcellus, dutos, Cushing, Henry Hub e exportações de GNL.
+                </p>
+              </div>
+
+              <div className="mt-8 pt-5 border-t border-line-subtle flex items-center justify-between">
+                <span className="text-sm font-semibold text-[#2563eb] dark:text-[#60a5fa] inline-flex items-center gap-1.5">
+                  Acessar Atlas
+                  <span className="transition-transform group-hover:translate-x-1" aria-hidden="true">
+                    →
+                  </span>
+                </span>
+                <span className="text-xs text-content-tertiary">
+                  Mapa &amp; Capítulos
+                </span>
               </div>
             </Link>
           </div>

@@ -1,0 +1,366 @@
+{
+  "country": {
+    "id": "840",
+    "namePt": "Estados Unidos",
+    "nameEn": "United States of America",
+    "yearMin": 1859,
+    "yearMax": 2026,
+    "chartMax": 2025,
+    "currency": "US$",
+    "homeBounds": [
+      [-126, 23],
+      [-65, 50]
+    ],
+    "mercatorBounds": [
+      [-132, 20],
+      [-62, 53]
+    ],
+    "center": [-98, 39]
+  },
+  "basins": [
+    { "n": "Apalaches (Marcellus / Utica)", "group": "Shale Gás e Apalaches", "y": 1859 },
+    { "n": "Haynesville", "group": "Shale Gás e Apalaches", "y": 2008 },
+    { "n": "Permian (Midland / Delaware)", "group": "Texas, Meio-Continente e Shale", "y": 1920 },
+    { "n": "Eagle Ford", "group": "Texas, Meio-Continente e Shale", "y": 2008 },
+    { "n": "Fort Worth (Barnett)", "group": "Texas, Meio-Continente e Shale", "y": 1981 },
+    { "n": "East Texas / Gulf Coast", "group": "Texas, Meio-Continente e Shale", "y": 1901 },
+    { "n": "Anadarko / Mid-Continent", "group": "Texas, Meio-Continente e Shale", "y": 1905 },
+    { "n": "Williston (Bakken)", "group": "Planícies e Rochosas", "y": 1951 },
+    { "n": "Denver–Julesburg / Niobrara", "group": "Planícies e Rochosas", "y": 1970 },
+    { "n": "Golfo do México (Offshore)", "group": "Offshore, Alasca e Costa Oeste", "y": 1947 },
+    { "n": "North Slope (Alasca)", "group": "Offshore, Alasca e Costa Oeste", "y": 1968 },
+    { "n": "Califórnia (San Joaquin / LA)", "group": "Offshore, Alasca e Costa Oeste", "y": 1876 }
+  ],
+  "regimes": {
+    "capt": "Regra da Captura e Propriedade Privada do Subsolo (1859–1911)",
+    "anti": "Pós-Antitruste e Corrida da Produção (1911–1931)",
+    "trrc": "Prorationing — Texas Railroad Commission (1932–1972)",
+    "ctrl": "Controles de Preços, Veto de Exportação e SPR (1973–1981)",
+    "desr": "Desregulamentação, Henry Hub e WTI (1981–2007)",
+    "shale": "Revolução Shale, Fim do Veto (2015) e Potência Exportadora (2008–hoje)"
+  },
+  "companies": [
+    "standard",
+    "exxon",
+    "chevron",
+    "conocophillips",
+    "oxy",
+    "eog",
+    "eqt",
+    "expand",
+    "mitchell",
+    "cheniere",
+    "devon",
+    "diamondback",
+    "shell",
+    "bp",
+    "texaco",
+    "venture"
+  ],
+  "fields": [
+    "Titusville (Poço Drake)",
+    "Marcellus (Pensilvânia / WV)",
+    "Utica (Ohio / PA)",
+    "Barnett Shale (Fort Worth)",
+    "Haynesville–Bossier",
+    "Fayetteville Shale",
+    "Hugoton–Panhandle",
+    "Permian — Bacia Delaware",
+    "Permian — Bacia Midland",
+    "Yates",
+    "Wasson / Slaughter",
+    "Spraberry Trend",
+    "Spindletop",
+    "East Texas (Black Giant)",
+    "Eagle Ford",
+    "Katy / King Ranch",
+    "Glenn Pool / Cushing",
+    "Oklahoma City",
+    "SCOOP / STACK",
+    "Bakken / Three Forks",
+    "Niobrara / Wattenberg",
+    "Pinedale / Jonah",
+    "San Juan (Coalbed Methane)",
+    "Ship Shoal 32 (Kermac 16)",
+    "Eugene Island 330",
+    "Mars / Ursa",
+    "Thunder Horse",
+    "Atlantis",
+    "Mad Dog / Argos",
+    "Whale / Anchor",
+    "Prudhoe Bay",
+    "Kuparuk River",
+    "Alpine / Willow (NPR-A)",
+    "Midway-Sunset",
+    "Kern River",
+    "Wilmington"
+  ],
+  "pipes": [
+    "Big Inch (Texas–NY/PA)",
+    "Little Big Inch (derivados)",
+    "Trans-Alaska Pipeline (TAPS)",
+    "Keystone (Canadá–Cushing/Golfo)",
+    "Keystone XL (cancelado)",
+    "Dakota Access (DAPL — Bakken–IL)",
+    "Capline (Golfo–Midwest)",
+    "Seaway (Cushing–Freeport)",
+    "Permian Express / BridgeTex",
+    "EPIC / Gray Oak (Permian–Corpus Christi)",
+    "Enbridge Mainline / Line 3",
+    "Colonial Pipeline (Houston–NY)",
+    "Transco (Golfo–Nova York)",
+    "Tennessee Gas Pipeline",
+    "Texas Eastern (TETCO)",
+    "Henry Hub–Sabine Pass Feeder",
+    "Permian Highway Pipeline (PHP)",
+    "Matterhorn Express (Permian–Golfo)",
+    "Mountain Valley Pipeline (MVP)",
+    "Rover Pipeline (Marcellus–Midwest)",
+    "NET Mexico / Valley Crossing",
+    "Northern Border / Alliance",
+    "El Paso Natural Gas (Permian–CA)",
+    "Columbia Gas Appalachian"
+  ],
+  "hubs": [
+    "Cushing (Oklahoma — Hub WTI)",
+    "Henry Hub (Erath, Louisiana)",
+    "Waha Hub (Permian, TX)",
+    "Reserva Estratégica — SPR (TX/LA)",
+    "Motiva Port Arthur (TX)",
+    "Galveston Bay / Texas City (TX)",
+    "ExxonMobil Beaumont (TX)",
+    "ExxonMobil Baytown (TX)",
+    "Marathon Garyville (LA)",
+    "ExxonMobil Baton Rouge (LA)",
+    "BP Whiting (IN)",
+    "Citgo Lake Charles (LA)",
+    "Complexo de Refino Corpus Christi (TX)",
+    "Chevron El Segundo (CA)",
+    "Bayway / Filadélfia (NJ/PA)",
+    "Valdez Marine Terminal (AK)",
+    "LOOP — Louisiana Offshore Oil Port",
+    "Houston Ship Channel (TX)"
+  ],
+  "lng": [
+    "Sabine Pass LNG (LA)",
+    "Corpus Christi LNG (TX)",
+    "Cove Point LNG (MD)",
+    "Cameron LNG (LA)",
+    "Freeport LNG (TX)",
+    "Elba Island LNG (GA)",
+    "Calcasieu Pass LNG (LA)",
+    "Plaquemines LNG (LA)",
+    "Golden Pass LNG (TX)"
+  ],
+  "sea": [
+    "Golfo dos EUA → Europa (GNL)",
+    "Golfo dos EUA → Ásia via Panamá (GNL)",
+    "Golfo dos EUA → América Latina (GNL)",
+    "Golfo dos EUA → Europa (petróleo WTI)",
+    "Golfo dos EUA → Ásia (petróleo)",
+    "Alasca (Valdez) → Costa Oeste (petróleo)",
+    "Golfo dos EUA → América Latina / Europa (derivados)",
+    "Oriente Médio → EUA (importação histórica)"
+  ],
+  "chapters": [
+    {
+      "id": "c1",
+      "t": "De Titusville à Standard Oil",
+      "sub": "1859–1911 · Poço Drake, Spindletop e quebra do monopólio",
+      "stops": [
+        "Poço Drake inaugura a indústria na Pensilvânia",
+        "Rockefeller e o império da Standard Oil",
+        "Spindletop desloca o centro para o Texas",
+        "Glenn Pool e o petróleo de Oklahoma",
+        "A Califórnia entra na era do combustível",
+        "Suprema Corte dissolve a Standard Oil"
+      ]
+    },
+    {
+      "id": "c2",
+      "t": "Motor, East Texas e guerras mundiais",
+      "sub": "1911–1945 · Ford T, Black Giant, Texas RRC e dutos Big Inch",
+      "stops": [
+        "Automóveis, Sete Irmãs e o Permian nascente",
+        "East Texas e o colapso dos preços em 1930",
+        "Texas Railroad Commission impõe cotas",
+        "Gasodutos pioneiros e o gás de Hugoton",
+        "Big Inch vence os submarinos na Guerra",
+        "Pacto com Ibn Saud e o pós-guerra"
+      ]
+    },
+    {
+      "id": "c3",
+      "t": "Do mar raso ao pico convencional",
+      "sub": "1945–1973 · Offshore no Golfo, Alasca e o pico de 1970",
+      "stops": [
+        "Ship Shoal 32 abre a fronteira marítima",
+        "Malha transcontinental leva gás ao Nordeste",
+        "Prudhoe Bay revela gigante no Ártico",
+        "O pico histórico de 1970 e a aposta de Hubbert",
+        "Fim do excesso ocioso e dependência externa",
+        "Embargo de 1973 e choque nos postos"
+      ]
+    },
+    {
+      "id": "c4",
+      "t": "Choques, SPR e mercados de referência",
+      "sub": "1973–1998 · TAPS, Reserva Estratégica, Cushing WTI e Henry Hub",
+      "stops": [
+        "Reserva Estratégica e veto às exportações",
+        "Oleoduto Trans-Alaska chega a Valdez",
+        "Desregulamentação e criação do WTI em Cushing",
+        "Contracorrente de 1986 e fusões das majors",
+        "Henry Hub unifica o preço do gás",
+        "Águas profundas renascem com Mars no Golfo"
+      ]
+    },
+    {
+      "id": "c5",
+      "t": "George Mitchell e o nascimento do shale gas",
+      "sub": "1981–2009 · Barnett Shale, fraturamento e a virada do gás não convencional",
+      "stops": [
+        "Barnett Shale: a teimosia de George Mitchell",
+        "Slickwater e perfuração horizontal destravam a rocha",
+        "Marcellus transforma os Apalaches em potência",
+        "Haynesville e Fayetteville aceleram o gás",
+        "Henry Hub despenca e descola da Europa e Ásia",
+        "Térmicas a gás substituem o carvão"
+      ]
+    },
+    {
+      "id": "c6",
+      "t": "Tight oil e a corrida pelo Permian",
+      "sub": "2008–2016 · Bakken, Eagle Ford, Permian e queda do WTI",
+      "stops": [
+        "Bakken leva um novo boom à Dakota do Norte",
+        "Eagle Ford une óleo, condensado e gás",
+        "Permian ressuscita em Midland e Delaware",
+        "Gargalos em Cushing e veto a Keystone XL",
+        "OPEP tenta conter o shale na guerra de preços",
+        "Congresso derruba o veto de 40 anos"
+      ]
+    },
+    {
+      "id": "c7",
+      "t": "Sabine Pass e a virada exportadora de GNL",
+      "sub": "2016–2021 · Terminais revertidos, Panamá ampliado e pandemia",
+      "stops": [
+        "Sabine Pass embarca o primeiro GNL do Lower 48",
+        "Canal do Panamá ampliado abre a Ásia",
+        "Corpus Christi e o corredor de saída do Permian",
+        "Preços negativos em Waha e disciplina de capital",
+        "EUA tornam-se exportadores líquidos totais",
+        "WTI negativo na pandemia e recuperação rápida"
+      ]
+    },
+    {
+      "id": "c8",
+      "t": "Maior produtor e exportador global",
+      "sub": "2022–hoje · Crise europeia, consolidação no Permian e liderança de GNL",
+      "stops": [
+        "Guerra na Ucrânia faz do GNL dos EUA âncora da Europa",
+        "Liberação histórica da SPR contém a disparada",
+        "Megafusões consolidam o Permian e Haynesville",
+        "EUA atingem recorde absoluto de 13+ Mbpd de óleo",
+        "Liderança mundial em GNL e novos projetos no Golfo",
+        "Mountain Valley, Willow e os limites da transição"
+      ]
+    }
+  ],
+  "trails": [
+    {
+      "id": "shale-gas",
+      "t": "Revolução do shale gas: do Barnett ao GNL global",
+      "sub": "1981–2026 · como o folhelho derrubou o Henry Hub e redesenhou o mapa mundial do gás",
+      "ideia": "Em três décadas, a combinação de fraturamento hidráulico com slickwater e perfuração horizontal transformou rochas impermeáveis no Barnett, Marcellus e Haynesville na maior fonte de gás do planeta.",
+      "stops": [
+        "O laboratório de Mitchell no Barnett Shale",
+        "A combinação fracking + perfuração horizontal",
+        "Marcellus e Utica reerguem os Apalaches",
+        "Haynesville e o gás associado do Permian",
+        "Henry Hub a 2 dólares e o fim do carvão",
+        "De importadores a maiores exportadores de GNL"
+      ]
+    },
+    {
+      "id": "permian-tight",
+      "t": "Do Poço Drake ao Permian: a volta ao topo",
+      "sub": "1859–2026 · ascensão, pico de 1970, declínio e renascimento pelo tight oil",
+      "ideia": "Os Estados Unidos lideraram o petróleo por um século, entraram em declínio após 1970 e voltaram ao primeiro lugar mundial ao aplicar o fraturamento em Bakken, Eagle Ford e na Bacia Permian.",
+      "stops": [
+        "Titusville e Spindletop inauguram a escala industrial",
+        "East Texas e a regulação da oferta",
+        "Pico de 1970 e dependência crescente de importações",
+        "Alasca e Golfo profundo apenas freiam a queda",
+        "Bakken e Eagle Ford provam o tight oil",
+        "Permian leva os EUA acima de qualquer rival"
+      ]
+    },
+    {
+      "id": "mercados-dutos",
+      "t": "Dutos, Cushing e Henry Hub: a infraestrutura do preço",
+      "sub": "1870–2026 · como oleodutos, gasodutos e estocagem formam os preços globais",
+      "ideia": "A logística privada americana — com subsolo dos proprietários e redes abertas pela FERC — criou os dois referenciais mais líquidos da energia: WTI em Cushing e gás em Henry Hub.",
+      "stops": [
+        "Standard Oil e o poder sobre oleodutos e ferrovias",
+        "Big Inch e Colonial ligam o Golfo ao Atlântico",
+        "Cushing torna-se o ponto de entrega do WTI",
+        "Henry Hub e a desregulamentação dos gasodutos",
+        "Gargalos no Permian e novos dutos ao Golfo",
+        "Sabine Pass e Corpus Christi conectam ao mundo"
+      ]
+    },
+    {
+      "id": "geopolitica-eua",
+      "t": "Da vulnerabilidade à independência energética",
+      "sub": "1945–2026 · OPEP, choques, SPR, Oriente Médio e o novo poder do GNL",
+      "ideia": "Do pacto com a Arábia Saudita aos embargos dos anos 1970, os EUA moldaram sua política externa pela segurança do petróleo — até o shale inverter sua balança comercial em 2019.",
+      "stops": [
+        "Segurança energética e o elo saudita no pós-guerra",
+        "Embargo de 1973, veto de exportação e SPR",
+        "Crises do Golfo Pérsico e dependência de 2005",
+        "Fim do veto em 2015 muda a geopolítica",
+        "Balança energética positiva e exportação de WTI",
+        "GNL americano substitui o gás russo na Europa"
+      ]
+    }
+  ],
+  "countries": [
+    "Canadá",
+    "México",
+    "Arábia Saudita",
+    "Venezuela",
+    "Nigéria",
+    "Iraque",
+    "Kuwait",
+    "Colômbia",
+    "Brasil",
+    "China",
+    "Japão",
+    "Coreia do Sul",
+    "Índia",
+    "Países Baixos",
+    "Reino Unido",
+    "França",
+    "Espanha",
+    "Alemanha",
+    "Itália",
+    "Bélgica",
+    "Polônia",
+    "Turquia",
+    "Taiwan",
+    "Singapura",
+    "Catar",
+    "Rússia",
+    "Noruega",
+    "Angola",
+    "Argélia",
+    "Trinidad e Tobago",
+    "Guiana",
+    "Chile",
+    "Argentina",
+    "Peru",
+    "Emirados Árabes Unidos"
+  ]
+}

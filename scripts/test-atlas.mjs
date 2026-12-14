@@ -51,9 +51,19 @@ const jsFiles = [
   "atlas-oriente-medio/ml.js",
   "atlas-oriente-medio/boas_vindas.js",
   "atlas-oriente-medio/modo_simples.js",
+  "atlas-eua/data.js",
+  "atlas-eua/capitulos.js",
+  "atlas-eua/fotos.js",
+  "atlas-eua/quadros.js",
+  "atlas-eua/portraits.js",
+  "atlas-eua/ml.js",
+  "atlas-eua/boas_vindas.js",
+  "atlas-eua/fluxos.js",
+  "atlas-eua/modo_simples.js",
   "atlas-brasil-mobile/m.js",
   "atlas-russia-mobile/m.js",
   "atlas-oriente-medio-mobile/m.js",
+  "atlas-eua-mobile/m.js",
 ];
 
 for (const rel of jsFiles) {
@@ -78,9 +88,12 @@ const htmlFiles = [
   "atlas-russia/dados.html",
   "atlas-oriente-medio/index.html",
   "atlas-oriente-medio/dados.html",
+  "atlas-eua/index.html",
+  "atlas-eua/dados.html",
   "atlas-brasil-mobile/index.html",
   "atlas-russia-mobile/index.html",
   "atlas-oriente-medio-mobile/index.html",
+  "atlas-eua-mobile/index.html",
 ];
 
 const sharedRefs = new Set();
@@ -125,15 +138,18 @@ pass(`Verified ${htmlFiles.length} HTML files and ${sharedRefs.size} shared asse
 
 // 3. No cross-imports between country folders
 const crossChecks = [
-  ["atlas-brasil", /(?:\.\.\/|\/)atlas-(?:russia|oriente-medio)\//g],
-  ["atlas-brasil-mobile", /(?:\.\.\/|\/)atlas-(?:russia|oriente-medio)\//g],
-  ["atlas-russia", /(?:\.\.\/|\/)atlas-(?:brasil|oriente-medio)\//g],
-  ["atlas-russia-mobile", /(?:\.\.\/|\/)atlas-(?:brasil|oriente-medio)\//g],
-  ["atlas-oriente-medio", /(?:\.\.\/|\/)atlas-(?:brasil|russia)\//g],
-  ["atlas-oriente-medio-mobile", /(?:\.\.\/|\/)atlas-(?:brasil|russia)\//g],
+  ["atlas-brasil", /(?:\.\.\/|\/)atlas-(?:russia|oriente-medio|eua)\//g],
+  ["atlas-brasil-mobile", /(?:\.\.\/|\/)atlas-(?:russia|oriente-medio|eua)\//g],
+  ["atlas-russia", /(?:\.\.\/|\/)atlas-(?:brasil|oriente-medio|eua)\//g],
+  ["atlas-russia-mobile", /(?:\.\.\/|\/)atlas-(?:brasil|oriente-medio|eua)\//g],
+  ["atlas-oriente-medio", /(?:\.\.\/|\/)atlas-(?:brasil|russia|eua)\//g],
+  ["atlas-oriente-medio-mobile", /(?:\.\.\/|\/)atlas-(?:brasil|russia|eua)\//g],
+  ["atlas-eua", /(?:\.\.\/|\/)atlas-(?:brasil|russia|oriente-medio)\//g],
+  ["atlas-eua-mobile", /(?:\.\.\/|\/)atlas-(?:brasil|russia|oriente-medio)\//g],
 ];
 for (const [folder, badRe] of crossChecks) {
   const dir = path.join(PUB, folder);
+  if (!fs.existsSync(dir)) continue;
   for (const fn of fs.readdirSync(dir)) {
     if (!/\.(html|js|css)$/.test(fn)) continue;
     const txt = fs.readFileSync(path.join(dir, fn), "utf8");
@@ -158,7 +174,7 @@ for (const [countryName, code] of Object.entries(FLAG_MAP)) {
 if (!missingFlagSvgs) pass(`Verified ${Object.keys(FLAG_MAP).length} FLAG_MAP entries map to existing SVGs`);
 
 // 5. Country dataset integrity: highlights, fotos, quadros, portraits, flags
-for (const country of ["atlas-brasil", "atlas-russia", "atlas-oriente-medio"]) {
+for (const country of ["atlas-brasil", "atlas-russia", "atlas-oriente-medio", "atlas-eua"]) {
   const dir = path.join(PUB, country);
   const ctx = { window: {}, location: { search: "" }, URLSearchParams };
   const load = (f) => {

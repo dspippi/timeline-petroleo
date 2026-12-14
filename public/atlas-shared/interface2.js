@@ -24,8 +24,8 @@
  syncDockH();
  if(window.ResizeObserver)new ResizeObserver(syncDockH).observe(dock);
  window.addEventListener("resize",syncDockH);
- var CFG=window.ATLAS_I2_CFG||{};var PFX=CFG.prefix||(/atlas-brasil/.test(location.pathname)?"atlasBr":"atlas");var PAL_D=Object.assign({"pré-cnp":"#3f4236","cnp":"#4b4330","monopólio":"#214434","abertura":"#253c52","pré-sal":"#4c4226","moscóvia":"#46403a","império":"#4b4330","urss":"#4f3135","rússia":"#2c3e55","impérios":"#444427","sykes–picot":"#423150","concessões":"#253c52","choques":"#4e3922","guerras e opep+":"#214434"},CFG.palD||{}),CIC_D=["#3a3f4b","#3b4a44","#4a3b4a","#3a4552","#4b4636"];
- var PAL_L=Object.assign({"pré-cnp":"#e7e7d8","cnp":"#efe5c8","monopólio":"#d5ebe0","abertura":"#d6e4f2","pré-sal":"#f5ecc8","moscóvia":"#e6dfd7","império":"#efe5c8","urss":"#f0d6d8","rússia":"#d5e2f2","impérios":"#ececd0","sykes–picot":"#e9dff2","concessões":"#d6e6f2","choques":"#f5e4cd","guerras e opep+":"#d5ebe0"},CFG.palL||{}),CIC_L=["#e1e5ec","#dbe8e2","#e8dfeb","#dbe5f0","#ebe6d6"];
+ var CFG=window.ATLAS_I2_CFG||{};var PFX=CFG.prefix||(/atlas-brasil/.test(location.pathname)?"atlasBr":(/atlas-eua/.test(location.pathname)?"atlasEua":"atlas"));var PAL_D=Object.assign({"pré-cnp":"#3f4236","cnp":"#4b4330","monopólio":"#214434","abertura":"#253c52","pré-sal":"#4c4226","moscóvia":"#46403a","império":"#4b4330","urss":"#4f3135","rússia":"#2c3e55","impérios":"#444427","sykes–picot":"#423150","concessões":"#253c52","choques":"#4e3922","guerras e opep+":"#214434","standard oil":"#4b4330","motor e guerra":"#3f4236","sete irmãs":"#253c52","choques e spr":"#4e3922","revolução shale":"#214434"},CFG.palD||{}),CIC_D=["#3a3f4b","#3b4a44","#4a3b4a","#3a4552","#4b4636"];
+ var PAL_L=Object.assign({"pré-cnp":"#e7e7d8","cnp":"#efe5c8","monopólio":"#d5ebe0","abertura":"#d6e4f2","pré-sal":"#f5ecc8","moscóvia":"#e6dfd7","império":"#efe5c8","urss":"#f0d6d8","rússia":"#d5e2f2","impérios":"#ececd0","sykes–picot":"#e9dff2","concessões":"#d6e6f2","choques":"#f5e4cd","guerras e opep+":"#d5ebe0","standard oil":"#efe5c8","motor e guerra":"#e7e7d8","sete irmãs":"#d6e4f2","choques e spr":"#f5e4cd","revolução shale":"#d5ebe0"},CFG.palL||{}),CIC_L=["#e1e5ec","#dbe8e2","#e8dfeb","#dbe5f0","#ebe6d6"];
  var band=$("#eraband");
  function eras(){
   if(!band)return;var n=0;
@@ -367,12 +367,12 @@
   a.title="Voltar à página inicial";
   a.textContent="← Início";
   a.addEventListener("click",function(e){if(inIframe){e.preventDefault();goTop("/");}});
-  var cur=/atlas-brasil/.test(location.pathname)?"/brasil":(/atlas-russia/.test(location.pathname)?"/russia":(/atlas-oriente-medio/.test(location.pathname)?"/oriente-medio":""));
+  var cur=/atlas-brasil/.test(location.pathname)?"/brasil":(/atlas-russia/.test(location.pathname)?"/russia":(/atlas-oriente-medio/.test(location.pathname)?"/oriente-medio":(/atlas-eua/.test(location.pathname)?"/eua":"")));
   var sel=document.createElement("select");
   sel.className="mhdr-sw";
   sel.setAttribute("aria-label","Trocar de atlas");
   sel.title="Trocar de estudo";
-  [["/brasil","Brasil"],["/russia","Rússia"],["/oriente-medio","Oriente Médio"],["/timeline","Linha do Tempo"]].forEach(function(it){
+  [["/brasil","Brasil"],["/russia","Rússia"],["/oriente-medio","Oriente Médio"],["/eua","Estados Unidos"],["/timeline","Linha do Tempo"]].forEach(function(it){
    var o=document.createElement("option");o.value=it[0];o.textContent=it[1];
    if(it[0]===cur)o.selected=true;
    sel.appendChild(o);
@@ -386,7 +386,7 @@
  // botão "Copiar link desta parada" (🔗) junto ao título no painel #trail
  (function(){
   if(!trail)return;
-  var portalPath=/atlas-brasil/.test(location.pathname)?"/brasil":(/atlas-russia/.test(location.pathname)?"/russia":(/atlas-oriente-medio/.test(location.pathname)?"/oriente-medio":""));
+  var portalPath=/atlas-brasil/.test(location.pathname)?"/brasil":(/atlas-russia/.test(location.pathname)?"/russia":(/atlas-oriente-medio/.test(location.pathname)?"/oriente-medio":(/atlas-eua/.test(location.pathname)?"/eua":"")));
   if(!portalPath)return;
   function stopHash(){
    if(/^#[\w-]+-\d+$/.test(location.hash))return location.hash;
