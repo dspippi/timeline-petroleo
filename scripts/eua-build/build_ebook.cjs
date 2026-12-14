@@ -26,7 +26,7 @@ ctx.CAP.forEach((c, n) => {
     s.x.forEach((p) => md.push(p, ""));
     if (s.o) md.push(`> **Observe no mapa:** ${s.o}`, "");
     const mp = `img/mapa/${c.id}-${i + 1}.png`;
-    if (has(mp)) md.push(`![Mapa: ${s.t}](${mp})`, "");
+    if (has(mp)) md.push(`![Tela do atlas: ${s.t}](${mp})`, "", "*Tela do atlas nesta parada: mapa com os pontos em destaque, texto e gráfico.*", "");
     if ((s.ref && s.ref.length) || s.fn) {
       md.push("**Para ler mais**", "");
       (s.ref || []).forEach((r) => md.push(`- *${r.b}*, cap. ${r.c}: ${r.n}${r.v ? "" : " (contexto)"}`));
