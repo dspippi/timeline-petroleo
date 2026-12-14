@@ -632,7 +632,7 @@ const REG = {
 const REGL = [
   [1859, 1910, "capt", "Regra da Captura e direitos privados do subsolo (1859–1911): Titusville, Standard Oil e Spindletop"],
   [1911, 1931, "anti", "Dissolução da Standard Oil (1911) e corrida da produção até East Texas (1930)"],
-  [1932, 1972, "trrc", "Prorationing da Texas Railroad Commission (1932–1971): cotas estaduais estabilizam oferta"],
+  [1932, 1971, "trrc", "Prorationing da Texas Railroad Commission (1932–1971): cotas estaduais estabilizam oferta"],
   [1973, 1980, "ctrl", "Controles de preços pós-embargo, criação da SPR e veto à exportação de óleo bruto (1975)"],
   [1981, 2007, "desr", "Desregulamentação (Reagan), acesso aberto da FERC aos gasodutos, WTI (1983) e Henry Hub (1990)"],
   [2008, 2026, "shale", "Revolução do shale gas e tight oil, fim do veto ao petróleo (2015) e liderança mundial em GNL"]

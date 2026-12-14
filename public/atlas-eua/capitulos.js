@@ -293,7 +293,7 @@ var CAPITULOS = [
         fn: "",
         o: "com Texas e Louisiana no limite físico de capacidade, a diferença entre consumo e produção passa a ser coberta por importações.",
         hl: { b: ["East Texas / Gulf Coast", "Permian (Midland / Delaware)"], c: ["Arábia Saudita", "Venezuela", "Canadá"] },
-        ch: { m: "", f: "o", r: [1960, 1978], a: [[1972, "RRC 100%"]] }
+        ch: { m: "", f: "o", r: [1960, 1978], a: [[1971, "RRC 100%"]] }
       },
       {
         y: 1973,
