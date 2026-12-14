@@ -326,6 +326,10 @@ h=rep(h,'WHL.forEach(([c,col])=>{if(c==="Brasil")return;',
 h=rep(h,'Petróleo, Brasil ${ap(o)}','Petróleo, EUA ${ap(o)}');
 h=rep(h,'["#cOil","#cGas","#cPrice","#cFx","#cEu","#cJkm","#cNet"]','["#cOil","#cGas","#cPrice","#cFx","#cHh","#cEu","#cJkm","#cNet"]');
 
+// "Para ler mais": livro e capítulo de Yergin por parada (campos ref e fn de capitulos.js)
+h=rep(h,'function trObs(o){','function trRef(st){const r=st.ref||[];if(!r.length&&!st.fn)return"";const li=r.map(z=>`<li><i>${esc(z.b)}</i>, cap. ${esc(z.c)}: ${esc(z.n)}${z.v?"":" (contexto)"}</li>`).join("");\n return `<div class="trref"><b>Para ler mais</b>${li?`<ul>${li}</ul>`:""}${st.fn?`<div class="trfn">Dados e fontes complementares: ${esc(st.fn)}</div>`:""}</div>`;}\nfunction trObs(o){');
+h=rep(h,'${st.o?trObs(st.o):""}\n <div class="trn">','${st.o?trObs(st.o):""}${trRef(st)}\n <div class="trn">');
+h=rep(h,'.trailp .tro{','.trailp .trref{margin:8px 0;font-size:.86em;opacity:.85}.trailp .trref ul{margin:4px 0 4px 18px;padding:0}.trailp .trfn{margin-top:4px;opacity:.8}\n.trailp .tro{');
 fs.writeFileSync(O+'index.html',keys(h));
 
 // ---------------- 3. public/atlas-eua/ml.js ----------------
@@ -966,6 +970,8 @@ mj=rep(mj,'if(CM==="s")h+=tg("o","Prod. petróleo","oil")+tg("g","Prod. gás","g
 mj=rep(mj,'else if(CFUEL==="o")h+=tg("p","Brent")+tg("fx","Câmbio");\n else h+=tg("eu","Gás UE")+tg("jkm","GNL Ásia");',
   'else if(CFUEL==="o")h+=tg("p","Brent");\n else h+=tg("hh","Henry Hub")+tg("eu","Gás UE")+tg("jkm","GNL Ásia");');
 mj=rep(mj,'const step=YEAR<1938?5:1;','const step=YEAR<1900?5:1;');
+mj=rep(mj,'return `<div class="capobs"><b>${esc(rot)}:</b> ${md(txt)}</div>`;})();',
+  'return `<div class="capobs"><b>${esc(rot)}:</b> ${md(txt)}</div>`;})()+(()=>{const r=st.ref||[];if(!r.length&&!st.fn)return"";return `<div class="capobs"><b>Para ler mais</b>${r.map(z=>`<div><i>${esc(z.b)}</i>, cap. ${esc(z.c)}: ${esc(z.n)}${z.v?"":" (contexto)"}</div>`).join("")}${st.fn?`<div style="opacity:.8;margin-top:4px">Fontes complementares: ${esc(st.fn)}</div>`:""}</div>`;})();');
 fs.writeFileSync(OM+'m.js',mj);
 
 console.log('não encontrados:',misses);

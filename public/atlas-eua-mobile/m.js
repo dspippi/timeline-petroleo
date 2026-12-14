@@ -185,7 +185,7 @@ function showChapterStep(id,idx,silent){
  const hash="#"+T.id+"-"+(i+1);
  if(!silent)emitHash(hash);
  const body=Array.isArray(st.x)?st.x.map(p=>`<p>${md(p)}</p>`).join(""):(st.b?`<p>${md(st.b)}</p>`:"");
- const obsHtml=(()=>{if(!st.o)return"";const m=/^(no gráfico[^,]*),\s*/i.exec(st.o);const rot=m?"Observe "+m[1]:"Observe no mapa";const txt=m?st.o.slice(m[0].length):st.o;return `<div class="capobs"><b>${esc(rot)}:</b> ${md(txt)}</div>`;})();
+ const obsHtml=(()=>{if(!st.o)return"";const m=/^(no gráfico[^,]*),\s*/i.exec(st.o);const rot=m?"Observe "+m[1]:"Observe no mapa";const txt=m?st.o.slice(m[0].length):st.o;return `<div class="capobs"><b>${esc(rot)}:</b> ${md(txt)}</div>`;})()+(()=>{const r=st.ref||[];if(!r.length&&!st.fn)return"";return `<div class="capobs"><b>Para ler mais</b>${r.map(z=>`<div><i>${esc(z.b)}</i>, cap. ${esc(z.c)}: ${esc(z.n)}${z.v?"":" (contexto)"}</div>`).join("")}${st.fn?`<div style="opacity:.8;margin-top:4px">Fontes complementares: ${esc(st.fn)}</div>`:""}</div>`;})();
  openSheet(`<div class="caphead"><button type="button" data-caplist="1">← Capítulos</button><span>${esc(T.t)} · passo ${i+1} de ${T.s.length}</span>${copyLinkBtn(hash)}</div><h3>${esc(st.t)}</h3><div class="sub">Ano ${st.y}</div>${trFoto(T,st)}${i===0&&T.ideia?`<div class="capobs"><b>Ideia central:</b> ${md(T.ideia)}</div>`:""}${body}${obsHtml}<div class="capnav"><button type="button" data-step="${esc(T.id)}:${i-1}"${i<=0?" disabled":""}>‹ Anterior</button><button type="button" class="pri" data-step="${esc(T.id)}:${i+1}"${i>=T.s.length-1?" disabled":""}>Próximo ›</button></div>`);
  $("#sheet").classList.add("step");CURQ=st.q||null;frameQ(900);}
 function gotoHash(h){
