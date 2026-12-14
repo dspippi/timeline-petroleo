@@ -326,6 +326,9 @@ h=rep(h,'WHL.forEach(([c,col])=>{if(c==="Brasil")return;',
 h=rep(h,'Petróleo, Brasil ${ap(o)}','Petróleo, EUA ${ap(o)}');
 h=rep(h,'["#cOil","#cGas","#cPrice","#cFx","#cEu","#cJkm","#cNet"]','["#cOil","#cGas","#cPrice","#cFx","#cHh","#cEu","#cJkm","#cNet"]');
 
+// Antes de 1900 não há série mundial por país: mostra o dado dos EUA no lugar de um painel vazio
+h=rep(h,'if(Y<1900)return{empty:true,msg:"Dados mundiais por país disponíveis a partir de 1900."};',
+  'if(Y<1900){const o=typeof OIL!=="undefined"&&OIL[Y]!=null?OIL[Y]*KO:null;return{empty:true,msg:"Dados mundiais por país estão disponíveis a partir de 1900. "+(o==null?"":o>=1?"Nos EUA, em "+Y+", a produção de petróleo era de ≈ "+fmtN(o)+" kbpd.":"Nos EUA, em "+Y+", a produção de petróleo era de poucas dezenas de barris por dia.")};}');
 // "Para ler mais": livro e capítulo de Yergin por parada (campos ref e fn de capitulos.js)
 h=rep(h,'function trObs(o){','function trRef(st){const r=st.ref||[];if(!r.length&&!st.fn)return"";const li=r.map(z=>`<li><i>${esc(z.b)}</i>, cap. ${esc(z.c)}: ${esc(z.n)}${z.v?"":" (contexto)"}</li>`).join("");\n return `<div class="trref"><b>Para ler mais</b>${li?`<ul>${li}</ul>`:""}${st.fn?`<div class="trfn">Dados e fontes complementares: ${esc(st.fn)}</div>`:""}</div>`;}\nfunction trObs(o){');
 h=rep(h,'${st.o?trObs(st.o):""}\n <div class="trn">','${st.o?trObs(st.o):""}${trRef(st)}\n <div class="trn">');
