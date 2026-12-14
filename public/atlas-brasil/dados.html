@@ -119,7 +119,7 @@ const supOf=s=>s?`<sup class="${s.t==="est"?"est":s.t==="conf"?"conf":""}" title
 const anchors=A=>new Set((A||[]).map(r=>r[0]));
 const dictCol=(id,label,unit,T,k,src,opt={})=>({id,label,unit,src:y=>sAt(src,y),get:y=>{const r=interp(T,y);return r?{v:r.v*k,a:!r.i,raw:`${fmt(r.v)} ${opt.raw||""}`}:null;},cls:opt.cls});
 let WPD=null;
-fetch("../atlas-shared/world_prod.json").then(r=>r.json()).then(d=>{WPD=d;if(CUR&&CUR.id==="wld")render();}).catch(()=>{});
+fetch("../atlas-shared/world_prod.json?v=sh2").then(r=>r.json()).then(d=>{WPD=d;if(CUR&&CUR.id==="wld")render();}).catch(()=>{});
 const wv=(c,k,y)=>{const d=WPD&&WPD.c&&WPD.c[c]&&WPD.c[c][k];if(!d)return null;const i=y-d[0];const v=i>=0&&i<d[1].length?d[1][i]:null;return v==null?null:v*(k==="o"?WKO:WKG);};
 
 const TABS=[];

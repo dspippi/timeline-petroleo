@@ -144,7 +144,7 @@ const clEstado=y=>{let e=CLP.st[0];for(const s of CLP.st){if(s.y>y)break;e=s;}re
 // o mesmo nome escrito várias vezes lado a lado polui o mapa: num raio de 15° fica só o do maior pedaço
 const semRepetir=L=>{const f=[];return [...L].sort((a,b)=>b[2]-a[2]).filter(([n,[x,y]])=>!f.some(([m,u,v])=>m===n&&Math.hypot((x-u)*Math.cos(y*Math.PI/180),y-v)<15)&&f.push([n,x,y]));};
 async function clioData(P){
-  if(!CLP)CLP=await fetchJson(SHARED+"fronteiras_clio.json");
+  if(!CLP)CLP=await fetchJson(SHARED+"fronteiras_clio.json?v=sh2");
   // cada linha vem uma vez só (TopoJSON); aqui volta a ser um MultiPolygon por Estado e período
   if(CLP.topo){const G=CLP.topo.objects.r.geometries;CLP.geo.forEach((g,i)=>{g.g=topojson.feature(CLP.topo,G[i]).geometry.coordinates;});delete CLP.topo;}
   const gs=clEstado(P.y).i.map(k=>CLP.geo[k]),pr=o=>CLP.prot.includes(CLP.pol[o].k),prot=gs.filter(g=>pr(g.o));
