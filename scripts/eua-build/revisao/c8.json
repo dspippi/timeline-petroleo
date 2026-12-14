@@ -1,0 +1,105 @@
+{
+  "c8": [
+    {
+      "x": [
+        "Quando a Rússia invadiu a Ucrânia, em **fevereiro de 2022**, a Europa descobriu o tamanho da própria dependência: uma parte grande do gás que aquecia casas e movia fábricas vinha por gasoduto de Moscou. Ao longo do ano os fluxos foram sendo cortados, e em setembro as explosões no Nord Stream fecharam de vez essa porta. Os governos europeus passaram a procurar gás em qualquer lugar do mundo, e rápido.",
+        "Os terminais americanos já existiam, e foi para eles que a Europa se virou. Cargas de GNL que antes iam para a Ásia foram redirecionadas a Roterdã, ao Reino Unido, à França e à Espanha, e a Alemanha, que não tinha um único terminal de regaseificação, montou unidades flutuantes em poucos meses. Segundo a EIA, mais de 60% do GNL exportado pelos EUA em 2022 foi para a Europa. Washington, por sua vez, proibiu a importação de petróleo russo em março, e em 2023 o WTI Midland entrou na cesta que forma o preço do Brent.",
+        "Para o leitor de Yergin, o desfecho tem uma ironia: o gás de xisto, que parecia apenas uma solução para a indústria americana, virou instrumento de política externa. Em *The New Map*, Yergin trata dessa mudança de lugar dos EUA no mapa como uma das grandes transformações da década anterior; a invasão de 2022 veio depois do livro e é história recente, sem capítulo correspondente."
+      ],
+      "r": [
+        [
+          "N",
+          "8",
+          "The Rebalancing of Geopolitics (contexto)",
+          "m"
+        ]
+      ],
+      "f": "EIA (destino do GNL dos EUA em 2022), Comissão Europeia e S&P Global Platts (WTI Midland no Dated Brent, jun. 2023). Percentual exato a conferir antes de usar em apresentação."
+    },
+    {
+      "x": [
+        "No começo de 2022 o barril chegou perto de US$ 130 e a gasolina passou de US$ 5 o galão nos postos americanos. Era ano de eleição legislativa, e o governo de **Joe Biden** queria um alívio rápido que não dependesse de nenhuma sonda nova.",
+        "A resposta foi abrir a **Reserva Estratégica de Petróleo (SPR)**, as cavernas de sal no Texas e na Louisiana criadas depois do embargo de 1973 justamente para uma emergência assim. Em março o governo anunciou a venda de cerca de **180 milhões de barris**, a um ritmo de até 1 milhão de barris por dia, a maior liberação já feita. Com isso os estoques caíram para perto de 350 milhões de barris, o menor nível desde o começo dos anos 1980.",
+        "A medida ajudou a segurar o preço no verão, mas deixou um efeito colateral: a reserva ficou mais vazia justamente quando o mundo estava mais tenso. Nos anos seguintes o governo passou a recomprar petróleo aos poucos, e a discussão sobre o tamanho certo da reserva voltou ao debate de segurança energética."
+      ],
+      "r": [
+        [
+          "P",
+          "37",
+          "Crisis in the Gulf (origem da SPR e uso em 1991)",
+          "m"
+        ]
+      ],
+      "f": "DOE/Office of Petroleum Reserves e EIA (volume liberado e nível de estoque). Ano do menor nível histórico a conferir (1983 ou 1984 conforme a série)."
+    },
+    {
+      "x": [
+        "Depois de mais de uma década de xisto, os melhores trechos do Permian já estavam mapeados e perfurados. O que sobrava era trabalho de escala: poços cada vez mais longos, em áreas contínuas, com custo baixo e capital barato. Quem tinha as melhores áreas e o balanço mais forte passou a comprar o vizinho.",
+        "Entre 2023 e 2024 a indústria fez uma onda de fusões comparável à dos anos 1990. A **ExxonMobil** comprou a **Pioneer** por cerca de US$ 60 bilhões, a mesma Pioneer que em 2011 tinha decidido apostar nos poços horizontais do Permian. A **Chevron** fechou a compra da **Hess**, a **Occidental** comprou a **CrownRock**, a **ConocoPhillips** comprou a **Marathon Oil**, e a **Diamondback** se uniu à **Endeavor**. No gás, a **Chesapeake** e a **Southwestern** formaram a **Expand Energy**.",
+        "A leitura histórica é quase um círculo. O xisto nasceu nas mãos de independentes como Mitchell e Pioneer, que as grandes empresas tinham ignorado. Duas décadas depois, as grandes voltaram para comprá-las. Na prática, o petróleo americano ficou mais concentrado e mais disciplinado com o capital, e menos disposto a crescer a qualquer custo."
+      ],
+      "r": [
+        [
+          "N",
+          "7",
+          "The Shale Era (origem da Pioneer, contexto)",
+          "m"
+        ]
+      ],
+      "f": "Comunicados das empresas e SEC (valores e datas de fechamento das operações). Chevron–Hess só fechou em 2025, depois de arbitragem; conferir antes de citar a data."
+    },
+    {
+      "x": [
+        "Em 2018 os EUA já tinham ultrapassado a Arábia Saudita e a Rússia como maior produtor de petróleo do mundo. O que mudou depois foi a margem. Segundo a EIA, a produção de petróleo bruto chegou a 12,9 milhões de barris por dia em 2023 e a **13,2 milhões em 2024**, um recorde para qualquer país, e passa de 20 milhões se contarmos líquidos de gás natural e biocombustíveis.",
+        "O mais curioso é que isso veio com menos sondas do que em 2014 ou 2018. Poços laterais de três a cinco quilômetros, fraturas em várias etapas e anos de aprendizado fizeram cada sonda render muito mais. O **Permian** responde por quase metade do óleo americano, e o Golfo do México ganhou fôlego com projetos como **Mad Dog 2 (Argos)**, **Whale** e **Anchor**, este último em águas profundas.",
+        "Os EUA produzem hoje bem mais petróleo bruto do que a Arábia Saudita ou a Rússia, e a diferença é de vários milhões de barris por dia. Quem leu Yergin lembra o ponto de partida: em 2007 a produção do Permian estava em 850 mil barris por dia, a menor em décadas, e tudo parecia em declínio. Em *The New Map*, Yergin conta essa virada, do declínio ao novo recorde, no capítulo sobre a era do xisto."
+      ],
+      "r": [
+        [
+          "N",
+          "7",
+          "The Shale Era",
+          "m"
+        ],
+        [
+          "N",
+          "2",
+          "The \"Discovery\" of Shale Oil",
+          "a"
+        ]
+      ],
+      "f": "EIA (Monthly Energy Review / Petroleum Supply Monthly) para produção de 2023 e 2024; BOEM para os projetos do Golfo. Ano de primeira produção de Anchor a conferir."
+    },
+    {
+      "x": [
+        "O gás de xisto também mudou de lado no mercado externo. Depois de Sabine Pass, vieram Cameron, Freeport, Corpus Christi, Calcasieu Pass e outros, e a capacidade americana de liquefação cresceu a ponto de, em **2023**, os EUA passarem o Catar e a Austrália e se tornarem o **maior exportador de GNL do mundo**.",
+        "A fila de novos projetos continuou na Louisiana e no Texas. A **Venture Global** colocou o **Calcasieu Pass** em operação em 2022 e iniciou as primeiras cargas de **Plaquemines**, ao sul de Nova Orleans, no fim de 2024. O **Golden Pass**, sociedade da QatarEnergy com a ExxonMobil, segue em construção perto de Sabine Pass, e as empresas falavam em início de operação em 2026 (a conferir).",
+        "A política foi pendular. Em janeiro de 2024 o governo Biden suspendeu a aprovação de novas licenças de exportação para rever o impacto climático. Em 2025, já com **Donald Trump** de volta à Casa Branca, o Departamento de Energia retomou as autorizações. Para quem compra, a mensagem prática é que o gás americano, indexado ao Henry Hub, passou a ser uma peça fixa do mercado global e não uma sobra ocasional."
+      ],
+      "r": [
+        [
+          "N",
+          "4",
+          "The New Gas Exporter",
+          "a"
+        ],
+        [
+          "Q",
+          "16",
+          "The Natural Gas Revolution",
+          "m"
+        ]
+      ],
+      "f": "EIA (liderança em GNL em 2023), DOE (pausa de jan. 2024 e retomada em 2025) e comunicados da Venture Global e da QatarEnergy. Status do Golden Pass a conferir."
+    },
+    {
+      "x": [
+        "Os EUA são, ao mesmo tempo, a maior potência de petróleo e gás do planeta e um grande investidor em energia limpa, desde a lei de 2022 chamada *Inflation Reduction Act (IRA)*. Essa dupla identidade aparece em disputas muito concretas sobre onde passa um duto ou quem recebe uma licença de perfuração.",
+        "O **Mountain Valley Pipeline**, que leva gás dos Apalaches para a Virgínia, passou anos travado na Justiça e só entrou em operação em **2024**, depois de o Congresso ter intervindo para destravar as licenças. No Alasca, o projeto **Willow**, da **ConocoPhillips**, na reserva NPR-A, a oeste de Prudhoe Bay, foi aprovado pelo governo federal em 2023 e começou as obras logo depois. Em 2025, o novo governo passou a priorizar a abertura de mais áreas e licenças para óleo, gás e GNL.",
+        "Um fio liga essa disputa às paradas anteriores do atlas: Prudhoe Bay, Keystone, o xisto. Cada nova fronteira americana de energia vem com uma briga de licença e de meio ambiente. O que mudou em 2025 é a demanda: os centros de dados de IA e a reindustrialização estão fazendo a eletricidade e o gás subirem na lista de prioridades do país."
+      ],
+      "r": [],
+      "f": "FERC e Congresso (Mountain Valley, 2023–24), DOI/BLM (Willow, 2023), EIA (demanda de eletricidade de centros de dados). Sem cobertura de Yergin; conferir datas das ações de 2025."
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "c7": [
+    {
+      "x": [
+        "Charif Souki cresceu em Beirute, filho de um correspondente da Newsweek, e chegou ao negócio do petróleo vindo de banco de investimento e restaurantes no Colorado. Não tinha cara de homem do petróleo. No começo dos anos 2000, acreditando que os EUA ficariam sem gás, levantou centenas de milhões de dólares para construir em Sabine Pass, na divisa entre Texas e Louisiana, um terminal para importar GNL.",
+        "Em 2009 recebeu duas ligações, uma da Chesapeake, na ponta do xisto, e outra da Shell, com a mesma pergunta: dava para transformar o terminal em uma planta de exportação? Souki tinha apostado na escassez, e a escassez tinha acabado. Fez o contrário do que planejara. Depois de um investimento que chegou a US$ 20 bilhões, o primeiro navio de GNL americano saiu de Sabine Pass para o Brasil em **24 de fevereiro de 2016**.",
+        "O contrato era novidade: o preço era ligado ao Henry Hub, o gás americano, e não ao petróleo, e o comprador podia revender a carga para onde quisesse. A partir dali, a cada poucos dias, um navio de quase 300 metros deixava o cais rumo ao resto do mundo, e o terminal foi seguido por Cove Point, Cameron, Freeport e Elba Island."
+      ],
+      "r": [["N", "4", "The New Gas Exporter", "a"], ["Q", "15", "Gas on Water", "a"]],
+      "f": "Cove Point, Cameron, Freeport e Elba Island: DOE e FERC."
+    },
+    {
+      "x": [
+        "Até 2016 poucos navios metaneiros modernos cabiam nas eclusas do Canal do Panamá, e a carga do Golfo rumo ao Japão ou à Coreia do Sul tinha de dar a volta pelo Cabo da Boa Esperança ou pelo Cabo Horn.",
+        "Em **junho de 2016**, quatro meses depois da primeira carga de Sabine Pass, o Canal do Panamá ampliado, com eclusas novas para navios “neopanamax”, entrou em operação e passou a aceitar a grande maioria da frota de GNL do mundo. A viagem da Costa do Golfo ao Nordeste da Ásia ficou bem mais curta (a conferir com a Autoridade do Canal o número de dias poupados).",
+        "Com o frete menor, compradores do Japão, da Coreia do Sul e da China assinaram contratos de longo prazo com projetos americanos, e os EUA passaram a competir pelo mercado asiático."
+      ],
+      "r": [["N", "4", "The New Gas Exporter", "m"]],
+      "f": "Eclusas e frota: Autoridade do Canal do Panamá."
+    },
+    {
+      "x": [
+        "A produção do Permian disparou, e o litoral do Texas não estava pronto. O veto às exportações de petróleo bruto tinha caído em 2015, mas faltavam dutos entre o oeste árido do estado e os portos do Golfo.",
+        "Entre 2018 e 2020 uma onda de obras privadas ligou o Permian ao litoral. O terminal **Corpus Christi LNG**, da Cheniere, começou a exportar no fim de 2018, o primeiro projeto de GNL construído do zero. Os oleodutos **EPIC**, **Gray Oak**, **Permian Express** e **BridgeTex** fizeram de **Corpus Christi** o maior porto exportador de petróleo dos EUA.",
+        "Gasodutos como o NET Mexico e o Valley Crossing levaram gás do sul do Texas direto à rede elétrica e à indústria do **México**, que se tornou o maior cliente do gás americano por duto."
+      ],
+      "r": [["N", "5", "Closing and Opening: Mexico and Brazil", "m"]],
+      "f": "Dutos e terminais: EIA, FERC e relatórios das empresas."
+    },
+    {
+      "x": [
+        "Cada barril de petróleo de xisto extraído do Permian traz junto gás natural, o gás associado. Em 2018 e 2019 a produção de óleo disparou muito antes dos novos gasodutos para o litoral.",
+        "Sem saída física, e com restrições à queima, o preço do gás em **Waha**, o ponto de negociação do oeste do Texas, caiu abaixo de zero em **2019**: os produtores pagavam para que as transportadoras levassem o gás. O alívio chegou com novos gasodutos, como o Permian Highway Pipeline, em 2021, e o Matterhorn Express, em 2024.",
+        "Ao mesmo tempo, os investidores, cansados de anos de endividamento, passaram a cobrar das empresas de xisto **disciplina de capital**: gerar caixa, pagar dividendos e recomprar ações, em vez de crescer a qualquer custo."
+      ],
+      "r": [],
+      "f": "Fontes: EIA, Federal Reserve Bank of Dallas e relatórios das empresas (Yergin não trata do episódio)."
+    },
+    {
+      "x": [
+        "Desde 1953 os EUA consumiam mais energia do que produziam, e fechavam a conta com importações líquidas de petróleo e derivados.",
+        "Em **2019**, na média do ano, pela primeira vez em 67 anos, os EUA exportaram mais energia do que importaram, somando petróleo bruto, derivados, GNL, gás por duto e carvão. O país seguiu importando muito petróleo pesado do Canadá, mas compensou com embarques de petróleo leve, derivados e gás.",
+        "Segundo Yergin, o petróleo de xisto tinha reposicionado os EUA no mapa: em quatro anos de OPEP+, de 2016 a 2020, a produção americana de petróleo tinha subido 60%, o que os colocou como o primeiro produtor do mundo."
+      ],
+      "r": [["N", "36", "The Plague", "a"], ["N", "8", "The Rebalancing of Geopolitics", "m"]],
+      "f": "Balança energética: EIA (Monthly Energy Review)."
+    },
+    {
+      "x": [
+        "A pandemia derrubou a demanda de petróleo em poucas semanas. Em abril de 2020 a queda era de 27 milhões de barris por dia, mais de um quarto do consumo mundial. E o mercado, que já estava abalado pelo coronavírus, sofreu antes um golpe político: em **6 de março**, em Viena, a Arábia Saudita e a Rússia não chegaram a acordo sobre novos cortes, e a OPEP+ explodiu. Os sauditas anunciaram que iriam produzir de 9,7 para 12,3 milhões de barris por dia. Começava uma guerra de preços.",
+        "Em abril, depois de uma mediação de Washington, a OPEP+ fechou o maior corte de oferta da história. Não foi suficiente. Os tanques foram enchendo, e em **20 de abril** o contrato futuro do WTI para maio, a poucas horas do vencimento, fechou em **−US$ 37,63**: quem tinha de receber o petróleo, sem lugar para guardá-lo, pagava para se livrar do contrato.",
+        "A indústria americana de xisto cortou a produção por conta própria (os maiores cortes de mercado foram nos EUA e no Canadá), mas voltou em 2021 com balanços muito mais enxutos e com poços já perfurados e ainda não completados (os DUCs) para acelerar."
+      ],
+      "r": [["N", "36", "The Plague", "a"]],
+      "f": "Fechamento de −US$ 37,63: CME e EIA."
+    }
+  ]
+}

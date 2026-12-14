@@ -1,0 +1,59 @@
+{
+  "c3": [
+    {
+      "x": [
+        "Com as áreas terrestres mais fáceis já mapeadas, pequenas empresas começaram a olhar para as formações de sal que continuavam sob as águas rasas do Golfo do México, onde a Louisiana e o Texas já produziam em terra e nos pântanos.",
+        "Em **1947** a Kerr-McGee, uma independente de Oklahoma, concluiu o poço **Kermac 16**, no bloco **Ship Shoal 32**, a cerca de 17 km da costa da Louisiana, em uns 6 metros de água. Foi o primeiro poço comercial fora da vista da terra firme.",
+        "O Golfo virou uma nova província petrolífera, e a disputa sobre de quem eram as águas, dos estados ou da União, acabou nos tribunais e no Congresso: em 1953, o Submerged Lands Act deu aos estados as águas rasas e o Outer Continental Shelf Lands Act pôs os blocos mais afastados sob a administração federal."
+      ],
+      "r": [],
+      "f": "Fontes: BOEM e Tyler Priest, The Offshore Imperative (Yergin não trata do episódio)."
+    },
+    {
+      "x": [
+        "Depois da guerra, Nova York, Filadélfia e Boston ainda cozinhavam e aqueciam as casas com gás fabricado a partir do carvão, enquanto no Texas e na Louisiana grandes volumes de gás natural eram queimados nos campos. Faltava o duto.",
+        "Os dutos de guerra Big Inch e Little Inch, vendidos em 1947 à Texas Eastern, foram convertidos para gás natural. Ao lado deles, o Tennessee Gas Pipeline e o Transco, que em 1951 ligou o Golfo a Nova York, cruzaram mais de 2.900 km até a Costa Leste. A escassez de aço da época e a pressão para poupar petróleo ajudaram: uma agência do governo chegou a recomendar que o gás ganhasse prioridade no aço.",
+        "O gás virou energia de massa no Nordeste. Em 1954, porém, a Suprema Corte, no caso Phillips, submeteu o preço do gás vendido no poço à regulação federal, e os preços congelados desestimularam a oferta e ajudaram a produzir as faltas regionais dos anos 1970."
+      ],
+      "r": [["P", "21", "The Postwar Petroleum Order", "a"]],
+      "f": "Gasodutos e decisão Phillips (1954): FERC e EIA."
+    },
+    {
+      "x": [
+        "Nos anos 1960 as maiores empresas americanas procuravam o próximo campo grande, e uma parte foi para o Alasca. Em 1965 a Atlantic Richfield (futura ARCO), associada à Humble, do grupo Jersey, ganhou cerca de dois terços das áreas na estrutura de Prudhoe Bay, na costa ártica. Era uma aposta cara: a BP já tinha furado seis poços secos na região, e um poço da ARCO ao sul, também seco, levou o presidente da empresa, Robert Anderson, a decidir se valia insistir.",
+        "Anderson mandou furar mais uma vez. O poço encontrou óleo e gás, com um rugido que um geólogo comparou ao de quatro jatos, e em 1968 um poço vizinho confirmou um campo gigante. A consultoria DeGolyer and MacNaughton estimou até 10 bilhões de barris recuperáveis, o maior campo já descoberto na América do Norte (as estimativas atuais chegam a cerca de 13 bilhões).",
+        "O problema era levar o óleo ao mercado: Prudhoe Bay fica no Ártico, a mais de mil quilômetros do porto livre de gelo mais próximo, e o óleo só sairia por um oleoduto que ninguém tinha construído."
+      ],
+      "r": [["P", "28", "The Hinge Years: Countries Versus Companies", "a"]],
+      "f": "Estimativa atual de 13 bilhões de barris: EIA e Alaska Oil and Gas Conservation Commission."
+    },
+    {
+      "x": [
+        "Em 1956, numa reunião em San Antonio, King Hubbert, geólogo da Shell, declarou que a produção de petróleo dos EUA chegaria ao pico entre 1965 e 1970 e depois cairia. Ele mesmo contou, anos mais tarde, que não tinha certeza de que não iam pendurá-lo no primeiro poste. A dúvida lhe viera ao ouvir um colega dizer que ainda havia 500 anos de petróleo no subsolo, o que lhe parecia impossível.",
+        "Em **1970** o pico chegou: a produção americana de petróleo bruto atingiu cerca de 9,6 milhões de barris por dia (11,3 milhões contando os líquidos de gás natural) e, a partir dali, só caiu.",
+        "Três anos depois o embargo mostrou que ele tinha razão, e Hubbert virou profeta. A ideia do pico americano marcou a política e a economia por quase quatro décadas, até o xisto desmontá-la."
+      ],
+      "r": [["Q", "11", "Is the World Running Out of Oil?", "a"], ["P", "28", "The Hinge Years: Countries Versus Companies", "a"]],
+      "f": "Produção de petróleo bruto (9,6 Mbpd): EIA; 11,3 Mbpd com LGN: Yergin."
+    },
+    {
+      "y": 1971,
+      "x": [
+        "Durante décadas o Texas foi o seguro do mundo ocidental. Os poços do estado produziam abaixo da capacidade, por ordem da Railroad Commission, e bastava liberá-los para cobrir um corte no Oriente Médio, como em 1951, 1956 e 1967. De 1957 a 1963 a folga americana somava cerca de 4 milhões de barris por dia.",
+        "Em 1970 só restava 1 milhão de barris por dia de capacidade ociosa, e foi o ano em que a produção americana chegou ao pico. Em **março de 1971**, pela primeira vez em um quarto de século, a comissão liberou os poços do Texas a 100% da capacidade. O presidente do órgão disse que era uma ocasião “histórica”, e triste: o velho guerreiro que sempre respondia à convocação já não conseguia se levantar.",
+        "Sem folga em casa, os EUA passaram a depender do mercado mundial, e o poder de fixar preço migrou para quem ainda tinha capacidade sobrando, sobretudo a Arábia Saudita e o Golfo. Dois anos e meio depois, o embargo mostrou o tamanho da mudança."
+      ],
+      "r": [["P", "28", "The Hinge Years: Countries Versus Companies", "a"], ["P", "24", "The Suez Crisis", "a"], ["P", "26", "OPEC and the Surge Pot", "m"]],
+      "f": ""
+    },
+    {
+      "x": [
+        "Em outubro de 1973, durante a Guerra do Yom Kippur, os países do Golfo negociavam preços com as companhias em Viena e depois no Kuwait. No dia **16 de outubro**, sem esperar resposta, os cinco exportadores árabes e o Irã anunciaram por conta própria uma alta de 70% no preço de referência, para US$ 5,11 o barril. Foi uma decisão unilateral, de um tipo que as companhias nunca tinham visto.",
+        "No dia seguinte, os ministros árabes decretaram cortes de produção e, logo depois, um embargo contra os países que apoiavam Israel, os EUA à frente, que tinham montado uma ponte aérea para reabastecer os israelenses. Para Henry Kissinger, o embargo mudou de forma irreversível o mundo construído depois da guerra. O petróleo tinha virado arma.",
+        "Em poucos meses o barril foi de cerca de US$ 3 para perto de US$ 12. Vieram as filas nos postos, o medo de faltar combustível e a inflação, e a segurança energética virou assunto central de governo: controles de preço, a reserva estratégica e a ideia de que os EUA já não podiam produzir tudo o que consumiam."
+      ],
+      "r": [["P", "29", "The Oil Weapon", "a"], ["P", "30", "Bidding for Our Life", "a"]],
+      "f": "Barril a cerca de US$ 12 em janeiro de 1974: preço de referência anunciado no fim de 1973."
+    }
+  ]
+}

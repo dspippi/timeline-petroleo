@@ -1,0 +1,58 @@
+{
+  "c4": [
+    {
+      "x": [
+        "Depois do embargo, Washington queria um seguro contra o próximo corte, e queria também manter o óleo nacional dentro do país. O Congresso, de maioria democrata, brigava com o presidente Gerald Ford sobre como fazer isso: preços controlados, metas de consumo, estoques. Em dezembro de 1975 o presidente sancionou o **Energy Policy and Conservation Act**, o EPCA.",
+        "A lei criou a **Reserva Estratégica de Petróleo (SPR)**, guardada em cavernas de sal na Costa do Golfo, no Texas e na Louisiana, e também impôs as primeiras metas de eficiência dos carros (de 13 para 27,5 milhas por galão em dez anos) e restringiu a exportação de petróleo bruto, um veto que duraria 40 anos. No mesmo período, os países consumidores criaram a Agência Internacional de Energia para coordenar estoques de emergência.",
+        "A reserva chegaria a mais de 700 milhões de barris de capacidade. Já o controle de preços, mantido até 1981, agravou o segundo choque, depois da Revolução Iraniana de **1979**: as filas voltaram."
+      ],
+      "r": [["P", "32", "The Adjustment", "a"], ["P", "33", "The Second Shock: The Great Panic", "m"]],
+      "f": "Capacidade nominal da SPR e detalhes do veto à exportação: DOE e EIA."
+    },
+    {
+      "x": [
+        "Depois de Prudhoe Bay, o óleo ficou preso no Ártico por cinco anos. Em 1970 uma liminar federal, obtida por ambientalistas animados pelo vazamento de Santa Bárbara (1969), paralisou o projeto do oleoduto, e havia ainda a negociação das terras dos povos nativos do Alasca.",
+        "O embargo de 1973 desbloqueou a obra: o Congresso autorizou o **Trans-Alaska Pipeline System (TAPS)**, um duto de **1.288 km** que cruza três cadeias de montanhas, sustentado sobre apoios que não deixam o calor do óleo derreter o permafrost, até **Valdez**, no Pacífico. O custo foi de cerca de US$ 10 bilhões. O óleo começou a correr em **junho de 1977**, e o TAPS chegaria a mais de 2 milhões de barris por dia em 1988.",
+        "Yergin o chama de a mais importante contribuição nova para o suprimento de energia americano desde o East Texas de Dad Joiner. O fluxo ártico segurou a queda: a produção nacional subiu para cerca de 9 milhões de barris por dia em 1985, mas o declínio natural de Prudhoe Bay a derrubou de novo nos anos 1990."
+      ],
+      "r": [["P", "28", "The Hinge Years: Countries Versus Companies", "a"], ["P", "32", "The Adjustment", "m"]],
+      "f": "Extensão, vazão máxima e produção nacional de 1985: Alyeska e EIA."
+    },
+    {
+      "x": [
+        "Nos anos 1970 o governo fixou o preço do petróleo produzido no país, com valores diferentes para o óleo “velho” e o “novo”, e montou um sistema de cotas e direitos de compra que, nas palavras de Yergin, fazia o antigo regime de cotas de importação parecer simples como um haicai. O resultado foram distorções e filas.",
+        "Jimmy Carter começou a desmontar o controle, e uma das primeiras decisões de Ronald Reagan, em janeiro de 1981, foi acelerar o processo. Sem o controle, os EUA deixaram de ser uma ilha: passaram a estar ligados ao mercado mundial.",
+        "Em **30 de março de 1983** a bolsa NYMEX, em Nova York, lançou o contrato futuro do petróleo **WTI**, entregue em **Cushing**, Oklahoma. Antes, o petróleo se vendia sobretudo em contratos de longo prazo, a preço combinado entre as empresas e os governos. A partir dali virou mais uma mercadoria negociada todos os dias, e o preço do WTI passou a ser o que se vê nos noticiários."
+      ],
+      "r": [["P", "35", "Just Another Commodity?", "a"], ["P", "34", "“We’re Going Down”", "m"]],
+      "f": "Data de lançamento do contrato (30/03/1983): NYMEX/CME."
+    },
+    {
+      "x": [
+        "Depois dos preços altos de 1979 a 1981, o consumo recuou e o petróleo do Alasca, do Mar do Norte e do México tomou mercado da OPEP. Desde 1983 a Arábia Saudita cumpria o papel de produtor “regulador”, cortando a própria produção para sustentar o preço dos outros. Em 1985 o custo disso tinha ficado alto demais.",
+        "No fim de 1985 os sauditas mudaram de estratégia: passaram a defender volume, não preço, com contratos “netback” que pagavam às companhias o que o refinador obtivesse no mercado. A produção saudita subiu e o petróleo desabou, de cerca de US$ 30 para menos de US$ 12 no WTI em 1986. Milhares de pequenos produtores do Texas quebraram, e as importações americanas voltaram a crescer.",
+        "O choque acelerou uma onda de aquisições de empresas de petróleo, que já corria desde 1984 (a Chevron comprou a Gulf, por exemplo), e de reestruturação das majors. Com o barril barato e os poços convencionais em queda, quase ninguém apostava numa nova fronteira de produção em terra nos EUA."
+      ],
+      "r": [["P", "36", "The Good Sweating: How Low Can It Go?", "a"], ["P", "35", "Just Another Commodity?", "a"]],
+      "f": "Preços do WTI: EIA."
+    },
+    {
+      "x": [
+        "O gás natural também tinha sido preso por regulação: com os preços controlados na boca do poço, os invernos dos anos 1970 trouxeram faltas, e o Congresso, em 1978, aprovou uma lei (NGPA) que previa liberar os preços aos poucos. Yergin descreve o resultado como um compromisso de categorias de preço tão intrincado que só especialistas o entendiam.",
+        "Entre 1985 e 1992, as Ordens 436 e 636 da FERC separaram a venda do gás do aluguel do duto, o chamado acesso aberto. Em **abril de 1990**, a NYMEX lançou o contrato futuro de gás natural em **Henry Hub**, em Erath, na Louisiana, onde se cruzam 13 gasodutos.",
+        "O mercado aberto e transparente criou o que os produtores de xisto precisariam duas décadas depois: um ponto de preço de referência onde qualquer pequeno produtor podia vender seu gás."
+      ],
+      "r": [],
+      "f": "Fontes: FERC, EIA e CME Group (Yergin quase não cobre a regulação do gás natural)."
+    },
+    {
+      "x": [
+        "Com os campos rasos do Golfo do México em declínio e o barril abaixo de US$ 20, as grandes empresas precisavam de um incentivo para ir para águas profundas. A sísmica 3D mostrava melhor o que havia embaixo do sal, e o Congresso ajudou: o **Deep Water Royalty Relief Act**, de 1995, isentou de royalties os blocos profundos.",
+        "Em **1996** a **Shell** começou a produzir no gigante **Mars**, a cerca de 900 m de lâmina d’água, seguido por **Ursa**, **Atlantis** e **Thunder Horse** (BP, 2008). O Golfo profundo chegou a produzir perto de 2 milhões de barris por dia de óleo de boa qualidade.",
+        "Mas não bastou: as importações americanas bateram recorde em 2005, ano do furacão Katrina, que paralisou a produção offshore e mostrou como o Golfo era também um ponto frágil."
+      ],
+      "r": [["Q", "6", "Aggregate Disruption", "a"]],
+      "f": "Mars, Ursa, Atlantis e Thunder Horse: BOEM e Shell/BP (Yergin 1991 não cobre o período). Katrina: Quest, cap. 6."
+    }
+  ]
+}

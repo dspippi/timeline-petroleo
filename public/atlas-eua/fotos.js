@@ -52,7 +52,7 @@ window.FOTOS = {
     "l": "CC BY-SA 4.0",
     "u": "https://commons.wikimedia.org/wiki/File:Assembly_line_Ford_T,_1923.jpg"
   },
-  "c2:East Texas e o colapso dos preços em 1930": {
+  "c2:East Texas e a inundação de petróleo": {
     "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/OIL_DERRICKS_IN_CEMETERY_-_NARA_-_546204.jpg/960px-OIL_DERRICKS_IN_CEMETERY_-_NARA_-_546204.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "c": "Floresta de torres de perfuração em Kilgore, no campo gigante de East Texas (1930), cujo excesso de oferta derrubou o preço do barril",
     "a": "Marc St. Gil",
