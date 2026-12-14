@@ -87,9 +87,41 @@ const PIPE_OFF = {
   "Poliduto Dhahran – Riad": -2.4,
   "Poliduto Yanbu – Medina – Jeddah": 2.0,
 };
+// Ligações das pontas aos campos e terminais: o trajeto original fica intacto; só se acrescenta o trecho final.
+// ini/fim: ponto antes/depois do trecho [seg]; ramal: trecho novo (só em dutos com vários trechos).
+const LIGACOES = {
+  "Kirkuk – Trípoli (IPC)": [{ ini: [44.35, 35.55] }], // Kirkuk
+  "Kirkuk – Baniyas": [{ ini: [44.35, 35.55] }], // Kirkuk
+  "Curdistão Iraquiano – Fishkhabur (KRI)": [{ ini: [44.12, 35.98] }], // Khurmala
+  "Tapline (Trans-Arabian)": [{ fim: [35.34, 33.49] }], // Zahrani
+  "Sistema Kharg (Khuzistão–Ilha de Kharg)": [
+    { ini: [48.7, 31.35] }, // Ahvaz
+    { seg: 1, fim: [50.417, 29.901] }, // ramal de Gachsaran até o tronco, em Goreh
+    { ramal: [[49.83, 30.7], [49.897, 30.516]] }, // Agha Jari
+  ],
+  "Oleoduto Estratégico (Iraque Norte–Sul)": [
+    { seg: 1, fim: [48.8, 29.8] }, // Al Faw
+    { ramal: [[47.35, 30.2], [47.315, 30.497], [47.352, 30.554]] }, // Rumaila
+  ],
+  "IPSA (Iraque–Arábia Saudita)": [{ ini: [47.7, 30.4] }], // Zubair
+  "SUMED (Suez–Mediterrâneo)": [{ fim: [29.68, 31.05] }], // Sidi Kerir
+  "Petroline (Leste–Oeste)": [{ fim: [38.06, 24.09] }], // Yanbu
+  "Master Gas System (Shedgum – Yanbu)": [{ fim: [38.06, 24.09] }], // Yanbu
+};
+function ligar(nome, L) {
+  if (!LIGACOES[nome]) return L;
+  const multi = typeof L[0][0] !== "number";
+  const segs = (multi ? L : [L]).map((t) => [...t]);
+  for (const { seg = 0, ini, fim, ramal } of LIGACOES[nome]) {
+    if (ramal) segs.push(ramal);
+    if (ini) segs[seg].unshift(ini);
+    if (fim) segs[seg].push(fim);
+  }
+  return multi || segs.length > 1 ? segs : segs[0];
+}
 const PIPES = S.DUTOS.map((d) => ({
   ...d,
-  L: dutosGeo[d.n] || d.L,
+  L: ligar(d.n, dutosGeo[d.n] || d.L),
   ...(PIPE_OFF[d.n] ? { off: PIPE_OFF[d.n] } : {}),
 }));
 
