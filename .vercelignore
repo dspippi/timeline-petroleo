@@ -1,5 +1,7 @@
 dist/
-scripts/
+scripts/*
+!scripts/mundo-build/
+!scripts/mundo-build/**
 docs/
 data/events.xlsx
 data/*.bak-*
