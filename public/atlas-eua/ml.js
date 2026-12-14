@@ -287,7 +287,7 @@ function restyle(){
 const SZ=()=>13.2*Math.sqrt(C.FZ());
 function addLayers(){
   const lay=(extra)=>({"text-font":FONT,"text-optional":true,...extra});
-  ["grat","seamask","ctry","ctryl","hcoast","br","emp","empl","hbase","bas","basl","presal","presallab","rivers","trb","sea","pipes-sec","pipes","hubs","lng","fields","cities","clab","ctrlab","seal","br-uf","br-l","h-lab","flow","hinner","rel","subbas","subbasl","exp","tv","trp","fxp","fxl","fxc","pdr","ptl","boom","esc","plat"].forEach(n=>map.addSource(n,{type:"geojson",data:EMPTY}));
+  ["grat","seamask","ctry","ctryl","hcoast","br","emp","empl","hbase","bas","basl","presal","presallab","rivers","trb","sea","sea-end","pipes-sec","pipes","hubs","lng","fields","cities","clab","ctrlab","seal","br-uf","br-l","h-lab","flow","hinner","rel","subbas","subbasl","exp","tv","trp","fxp","fxl","fxc","pdr","ptl","boom","esc","plat"].forEach(n=>map.addSource(n,{type:"geojson",data:EMPTY}));
   map.addSource("dem",{type:"raster-dem",tiles:["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],encoding:"terrarium",tileSize:256,maxzoom:10,attribution:"Relevo: Mapzen / NASA SRTM"});
   A({id:"ctry-f",type:"fill",source:"ctry",paint:{}},{"fill-color":()=>col("--land")});
   if(window.AtlasTopo)window.AtlasTopo.addLayers(map,topoAmt);
@@ -303,13 +303,13 @@ function addLayers(){
   A({id:"ctry-l",type:"line",source:"ctryl",layout:{"line-join":"round"},paint:{}},{"line-color":()=>col("--cbord"),"line-width":()=>night()?.85:1.1});
   A({id:"h-empl",type:"line",source:"empl",layout:{visibility:"none","line-join":"round"},paint:{"line-width":1.4,"line-opacity":.9}},{"line-color":()=>col("--brEdge")});
   A({id:"h-inner",type:"line",source:"hinner",layout:{visibility:"none","line-join":"round"},paint:{"line-width":.7,"line-dasharray":[2.9,4.3]}},{"line-color":()=>col("--mute")});
-  A({id:"br-uf",type:"line",source:"br-uf",layout:{"line-join":"round","line-cap":"round"},paint:{"line-width":["interpolate",["linear"],["zoom"],2,0.55,5,0.9,8,1.2],"line-opacity":0.55}},{"line-color":()=>col("--brEdge")});
+  A({id:"br-uf",type:"line",source:"br-uf",layout:{"line-join":"round","line-cap":"round"},paint:{"line-width":["interpolate",["linear"],["zoom"],2,0.5,5,0.85,8,1.15],"line-opacity":0.26}},{"line-color":()=>col("--brEdge")});
   A({id:"br-l",type:"line",source:"br-l",layout:{"line-join":"round"},paint:{"line-width":1.1,"line-opacity":.9}},{"line-color":()=>col("--brEdge")});
   // bacias e Formações de Shale
   A({id:"bas-f",type:"fill",source:"bas",paint:{"fill-color":["get","col"],"fill-opacity":["get","op"]}});
   A({id:"bas-l",type:"line",source:"bas",layout:{"line-join":"round"},paint:{"line-color":["get","col"],"line-width":["get","lw"],"line-opacity":["get","lo"]}});
-  A({id:"presal-f",type:"fill",source:"presal",layout:{visibility:"none"},paint:{"fill-opacity":0.14}},{"fill-color":()=>col("--presal")});
-  A({id:"presal-l",type:"line",source:"presal",layout:{visibility:"none","line-join":"round","line-cap":"round"},paint:{"line-width":1.8,"line-dasharray":[2,2]}},{"line-color":()=>col("--presal")});
+  A({id:"presal-f",type:"fill",source:"presal",layout:{visibility:"none"},paint:{"fill-opacity":0.14}},{"fill-color":()=>["case",["==",["get","st"],"gas"],col("light-dark(#d97706,#fbbf24)"),col("--presal")]});
+  A({id:"presal-l",type:"line",source:"presal",layout:{visibility:"none","line-join":"round","line-cap":"round"},paint:{"line-width":1.8,"line-dasharray":[2,2]}},{"line-color":()=>["case",["==",["get","st"],"gas"],col("light-dark(#b45309,#f59e0b)"),col("--presal")]});
   A({id:"h-coast",type:"line",source:"hcoast",layout:{visibility:"none","line-join":"round"},paint:{}},{"line-color":()=>col("--cbord"),"line-width":()=>night()?.95:1.15});
   // rios destacados nas paradas do modo Estudar
   A({id:"riv-glow",type:"line",source:"rivers",layout:{"line-cap":"round","line-join":"round"},paint:{"line-width":7.5,"line-opacity":.28,"line-blur":3}},{"line-color":()=>col("light-dark(#2563eb,#60a5fa)")});
@@ -338,8 +338,9 @@ function addLayers(){
   A({id:"pipe-tgp1",type:"line",source:"pipes",filter:TG_PLAN,layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":"#ffffff","line-width":["+",["get","w"],3.5],"line-opacity":.88,"line-blur":.5}});
   A({id:"sea-l",type:"line",source:"sea",layout:{"line-cap":"round","line-join":"round"},paint:{"line-width":["get","w"],"line-opacity":["get","op"],"line-dasharray":[4.2,3.0],"line-color":["get","c"]}});
   ["sea-tg3","sea-tg1","sea-g3","sea-g2","sea-g1","sea-l"].forEach(id=>map.getLayer(id)&&map.setPaintProperty(id,"line-offset",["get","off"])); // faixas paralelas das rotas (SEA_OFF)
+  A({id:"sea-end",type:"circle",source:"sea-end",paint:{"circle-radius":["interpolate",["linear"],["zoom"],2,3.2,5,4.8],"circle-stroke-color":["get","c"],"circle-stroke-width":2,"circle-opacity":["get","op"],"circle-stroke-opacity":["get","op"]}},{"circle-color":()=>col("--sea")});
   A({id:"pipe-sec",type:"line",source:"pipes-sec",layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":["get","c"],"line-width":["interpolate",["linear"],["zoom"],2,0.55,5,1.0,8,1.55],"line-opacity":["get","op"]}});
-  const pl=(id,st,dash)=>A({id,type:"line",source:"pipes",filter:["==",["get","s"],st],layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":["get","c"],"line-width":["get","w"],"line-opacity":["get","op"],...(dash?{"line-dasharray":dash}:{})}});
+  const pl=(id,st,dash)=>A({id,type:"line",source:"pipes",filter:["==",["get","s"],st],layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":["get","c"],"line-width":["interpolate",["linear"],["zoom"],2.5,["*",.55,["get","w"]],4.2,["*",.75,["get","w"]],5.8,["get","w"]],"line-opacity":["get","op"],...(dash?{"line-dasharray":dash}:{})}});
   A({id:"pipe-dead-bg",type:"line",source:"pipes",filter:["==",["get","s"],"dead"],layout:{"line-cap":"round","line-join":"round"},paint:{"line-width":["+",["get","w"],1.6],"line-opacity":["*",.32,["get","op"]],"line-dasharray":[0,2.5]}},{"line-color":()=>col("light-dark(#7a1c1c,#ff6b6b)")});
   A({id:"esc-l",type:"line",source:"esc",layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":["get","c"],"line-width":["interpolate",["linear"],["zoom"],4,.9,9,2.2],"line-opacity":.85,"line-dasharray":[3,1.5]}});
   pl("pipe-dead","dead",[0,2.5]);pl("pipe-plan","plan",[2.8,2.1]);pl("pipe-on","on",null);
@@ -356,7 +357,7 @@ function addLayers(){
   A({id:"hub-pu",type:"circle",source:"hubs",filter:HI,paint:{"circle-radius":14,"circle-color":"#1d4ed8","circle-opacity":.34,"circle-blur":.55}});
   A({id:"hub-ring",type:"circle",source:"hubs",filter:HI,paint:{"circle-radius":12,"circle-color":"rgba(47,111,214,0)","circle-stroke-color":"#1d4ed8","circle-stroke-width":2.4,"circle-stroke-opacity":.85}});
   A({id:"hub-case",type:"circle",source:"hubs",filter:HI,paint:{"circle-radius":["case",["==",["get","rf"],1],["*",17,["get","sz"]],9.5],"circle-color":"#ffffff","circle-stroke-color":"#1d4ed8","circle-stroke-width":2.2}});
-  A({id:"hub-i",type:"symbol",source:"hubs",layout:{"icon-image":["case",["==",["get","rf"],1],"hub-ref-plant",["concat","hub-",["get","k"]]],"icon-allow-overlap":true,"symbol-sort-key":["case",["==",["get","rf"],1],["-",3,["get","sz"]],0],"icon-size":["interpolate",["linear"],["zoom"],2,["case",["==",["get","rf"],1],["*",.5,["get","sz"]],.8],5,["case",["==",["get","rf"],1],["*",1,["get","sz"]],1],8,["case",["==",["get","rf"],1],["*",1.2,["get","sz"]],1.1]]},paint:{"icon-opacity":["coalesce",["get","op"],1]}});
+  A({id:"hub-i",type:"symbol",source:"hubs",layout:{"icon-image":["case",["==",["get","rf"],1],"hub-ref-plant",["concat","hub-",["get","k"]]],"icon-allow-overlap":true,"symbol-sort-key":["case",["==",["get","rf"],1],["-",3,["get","sz"]],0],"icon-size":["interpolate",["linear"],["zoom"],2,["case",["==",["get","rf"],1],["*",.42,["get","sz"]],.75],4.5,["case",["==",["get","rf"],1],["*",.75,["get","sz"]],.95],8,["case",["==",["get","rf"],1],["*",1.15,["get","sz"]],1.1]]},paint:{"icon-opacity":["coalesce",["get","op"],1]}});
   A({id:"lng-pu",type:"circle",source:"lng",filter:HI,paint:{"circle-radius":15,"circle-color":"#1d4ed8","circle-opacity":.34,"circle-blur":.55}});
   A({id:"lng-ring",type:"circle",source:"lng",filter:HI,paint:{"circle-radius":13,"circle-color":"rgba(47,111,214,0)","circle-stroke-color":"#1d4ed8","circle-stroke-width":2.4,"circle-stroke-opacity":.85}});
   A({id:"lng-case",type:"circle",source:"lng",filter:HI,paint:{"circle-radius":10.5,"circle-color":"#ffffff","circle-stroke-color":"#1d4ed8","circle-stroke-width":2.2}});
@@ -370,6 +371,7 @@ function addLayers(){
   A({id:"fld-pu",type:"circle",source:"fields",filter:HI,paint:{"circle-radius":["+",["get","r"],8],"circle-color":"#1d4ed8","circle-opacity":.34,"circle-blur":.55}});
   A({id:"fld-ring",type:"circle",source:"fields",filter:HI,paint:{"circle-radius":["+",["get","r"],8],"circle-color":"rgba(47,111,214,0)","circle-stroke-color":"#1d4ed8","circle-stroke-width":2.4,"circle-stroke-opacity":.85}});
   A({id:"fld-case",type:"circle",source:"fields",filter:HI,paint:{"circle-radius":["+",["get","r"],3.2],"circle-color":"#ffffff","circle-stroke-color":"#1d4ed8","circle-stroke-width":2.2}});
+  A({id:"fld-sh",type:"circle",source:"fields",filter:["==",["get","sh"],1],layout:{"circle-sort-key":["get","z"]},paint:{"circle-radius":["+",["get","r"],2.7],"circle-color":"rgba(0,0,0,0)","circle-stroke-width":2,"circle-stroke-opacity":["get","op"]}},{"circle-stroke-color":()=>col("--presal")});
   A({id:"fld-c",type:"circle",source:"fields",layout:{"circle-sort-key":["get","z"]},paint:{"circle-radius":["get","r"],"circle-color":["get","fill"],"circle-stroke-color":["get","stk"],"circle-stroke-width":1.5,"circle-opacity":["*",["get","op"],["get","fo"]],"circle-stroke-opacity":["get","op"]}});
   // rótulos
   A({id:"cit-c",type:"circle",source:"cities",paint:{"circle-radius":2}},{"circle-color":()=>col("--ink")});
@@ -391,10 +393,11 @@ function addLayers(){
   // sub-bacias das bacias fundidas (divisas internas e nomes): só aparecem com zoom
   A({id:"subbas-l",type:"line",source:"subbas",minzoom:4.4,layout:{"line-join":"round"},paint:{"line-color":["get","col"],"line-width":1,"line-dasharray":[3,2],"line-opacity":["interpolate",["linear"],["zoom"],4.4,0,5.4,.75]}});
   A({id:"subbas-t",type:"symbol",source:"subbasl",minzoom:5.2,layout:lay({"text-field":["get","n"],"text-size":11.5,"text-max-width":6,"text-letter-spacing":.02}),paint:{"text-color":["get","col"],"text-halo-width":2,"text-opacity":["interpolate",["linear"],["zoom"],5.2,0,5.8,1]}},{"text-halo-color":()=>col("light-dark(#ffffff,#0f172a)")});
-  A({id:"presal-t",type:"symbol",source:"presallab",layout:{visibility:"none","text-field":["get","n"],"text-font":FBOLD,"text-size":11.5,"text-letter-spacing":.03,"text-optional":true},paint:{"text-halo-width":2.4}},{"text-color":()=>col("--presal"),"text-halo-color":()=>col("light-dark(#ffffff,#0f172a)")});
-  A({id:"fld-t",type:"symbol",source:"fields",layout:{"text-field":["format",["get","n2"],{"text-font":["literal",FBOLD]},["get","ops"],{"text-font":["literal",FONT],"font-scale":.875}],"text-font":FONT,"text-size":12,"text-variable-anchor-offset":["top-left",[.67,-.55],"top-right",[-.67,-.55],"bottom",[0,-.8],"top",[0,.8]],"text-justify":"auto","text-optional":true,"symbol-sort-key":["get","tk"]},paint:{"text-halo-width":1.5,"text-opacity":["coalesce",["get","to"],1]}},{"text-color":()=>col("--ink"),"text-halo-color":()=>col("--sea")});
-  A({id:"lng-t",type:"symbol",source:"lng",layout:lay({"text-field":["get","nm"],"text-font":FBOLD,"text-size":10.5,"text-anchor":"left","text-offset":[1,0]}),paint:{"text-halo-width":1.5,"text-opacity":["coalesce",["get","op"],1]}},{"text-color":()=>col("--ink"),"text-halo-color":()=>col("--sea")});
-  A({id:"hub-t",type:"symbol",source:"hubs",minzoom:2.2,layout:lay({"text-field":["get","nm"],"text-font":FBOLD,"text-size":["case",["==",["get","rf"],1],13,10.5],"text-variable-anchor":["left","right","top","bottom"],"text-radial-offset":["case",["==",["get","rf"],1],["*",1.4,["get","sz"]],.8],"text-justify":"auto","text-max-width":9,"symbol-sort-key":["case",["==",["get","rf"],1],["-",0,["get","sz"]],1]}),paint:{"text-halo-width":1.8,"text-opacity":["coalesce",["get","op"],1]}},{"text-color":()=>col("--ink"),"text-halo-color":()=>col("--sea")});
+  A({id:"presal-t",type:"symbol",source:"presallab",layout:{visibility:"none","text-field":["get","n"],"text-font":FBOLD,"text-size":11,"text-letter-spacing":.02,"text-optional":true},paint:{"text-halo-width":2.4}},{"text-color":()=>["case",["==",["get","st"],"gas"],col("light-dark(#b45309,#fbbf24)"),col("--presal")],"text-halo-color":()=>col("light-dark(#ffffff,#0f172a)")});
+  A({id:"fld-t",type:"symbol",source:"fields",layout:{"text-field":["step",["zoom"],["format",["get","n2"],{"text-font":["literal",FBOLD]}],4.8,["format",["get","n2"],{"text-font":["literal",FBOLD]},["get","ops"],{"text-font":["literal",FONT],"font-scale":.875}]],"text-font":FONT,"text-size":12,"text-variable-anchor-offset":["top-left",[.67,-.55],"top-right",[-.67,-.55],"bottom",[0,-.8],"top",[0,.8]],"text-justify":"auto","text-optional":true,"symbol-sort-key":["get","tk"]},paint:{"text-halo-width":1.5,"text-opacity":["coalesce",["get","to"],1]}},{"text-color":()=>col("--ink"),"text-halo-color":()=>col("--sea")});
+  A({id:"lng-t",type:"symbol",source:"lng",layout:lay({"text-field":["step",["zoom"],["case",["any",["==",["get","pri"],1],["==",["get","sel"],1],["==",["get","tg"],1],["==",["get","lm"],"all"]],["get","nm"],""],4.5,["case",["==",["get","lm"],"min"],["case",["any",["==",["get","pri"],1],["==",["get","sel"],1],["==",["get","tg"],1]],["get","nm"],""],["get","nm"]]], "text-font":FBOLD,"text-size":10.5,"text-anchor":"left","text-offset":[1,0]}),paint:{"text-halo-width":1.5,"text-opacity":["coalesce",["get","op"],1]}},{"text-color":()=>col("--ink"),"text-halo-color":()=>col("--sea")});
+  A({id:"hub-t",type:"symbol",source:"hubs",minzoom:2.2,layout:lay({"text-field":["step",["zoom"],["case",["any",["==",["get","pri"],1],["==",["get","sel"],1],["==",["get","tg"],1],["==",["get","lm"],"all"]],["get","nm"],""],4.5,["case",["==",["get","lm"],"min"],["case",["any",["==",["get","pri"],1],["==",["get","sel"],1],["==",["get","tg"],1]],["get","nm"],""],["get","nm"]]], "text-font":FBOLD,"text-size":["case",["==",["get","rf"],1],12.5,10.5],"text-variable-anchor":["left","right","top","bottom"],"text-radial-offset":["case",["==",["get","rf"],1],["*",1.35,["get","sz"]],.8],"text-justify":"auto","text-max-width":9,"symbol-sort-key":["case",["==",["get","pri"],1],-10,["==",["get","rf"],1],["-",0,["get","sz"]],1]}),paint:{"text-halo-width":1.8,"text-opacity":["coalesce",["get","op"],1]}},{"text-color":()=>col("--ink"),"text-halo-color":()=>col("--sea")});
+  A({id:"sea-end-t",type:"symbol",source:"sea-end",minzoom:2.8,layout:lay({"text-field":["get","nm"],"text-font":FBOLD,"text-size":10,"text-variable-anchor":["left","right","top","bottom"],"text-radial-offset":.7,"text-max-width":9}),paint:{"text-halo-width":1.5,"text-opacity":["get","op"]}},{"text-color":()=>col("--ink"),"text-halo-color":()=>col("--sea")});
   A({id:"c-tv",type:"symbol",source:"tv",layout:lay({"text-field":["get","txt"],"text-size":10.5,"text-allow-overlap":true,"text-ignore-placement":true,"text-offset":["case",["==",["get","tz"],1.5],["literal",[0,1.7]],["==",["get","tz"],1.25],["literal",[0,1.45]],["literal",[0,1.15]]]}),paint:{"text-halo-width":1.5}},{"text-color":()=>col("--mute"),"text-halo-color":()=>col("--sea")});
   A({id:"pipe-tp",type:"symbol",source:"ptl",layout:{"icon-image":"pill-light","icon-text-fit":"both","icon-text-fit-padding":[2,6,2,6],"icon-allow-overlap":true,"text-field":["get","nm"],"text-font":FBOLD,"text-size":12.5,"text-anchor":["coalesce",["get","anc"],"bottom"],"text-offset":["coalesce",["get","off"],["literal",[0,-.65]]],"text-allow-overlap":true,"text-optional":false}},{"text-color":()=>col("--ink")});
   const K_=["get","k"],PIN_K=["in",K_,["literal",["m","pin"]]];
@@ -418,9 +421,56 @@ function addLayers(){
   A({id:"boom-core",type:"circle",source:"boom",paint:{"circle-radius":7,"circle-color":"#fff3a1","circle-opacity":.95,"circle-blur":.25}});
   A({id:"boom-ic",type:"symbol",source:"boom",layout:{"icon-image":"boom-star","icon-size":.95,"icon-allow-overlap":true,"icon-ignore-placement":true}});
   A({id:"boom-t",type:"symbol",source:"boom",filter:["!=",["get","t"],""],layout:{"icon-image":"pill-acc","icon-text-fit":"both","icon-text-fit-padding":[3,8,3,8],"icon-allow-overlap":true,"icon-ignore-placement":true,"text-field":["get","t"],"text-font":FBOLD,"text-size":12.5,"text-anchor":"bottom","text-offset":[0,-1.55],"text-allow-overlap":true,"text-ignore-placement":true},paint:{"text-color":"#ffffff"}});
-  pickL=[["exp-i","x"],["fld-c","f"],["lng-i","g"],["hub-i","h"],["pipe-on","p"],["pipe-plan","p"],["pipe-dead","p"],["sea-l","s"],["pipe-sec","ps"],["bas-f","b"]];
+  pickL=[["exp-i","x"],["fld-c","f"],["lng-i","g"],["hub-i","h"],["sea-end","se"],["pipe-on","p"],["pipe-plan","p"],["pipe-dead","p"],["sea-l","s"],["pipe-sec","ps"],["bas-f","b"]];
 }
-const KIND={x:()=>C.EXP||[],f:()=>C.FIELDS||[],g:()=>C.LNG||[],h:()=>C.HUBS||[],p:()=>C.PIPES||[],ps:()=>SEC_P||[],s:()=>C.SEA||[],b:()=>C.BASINS||[]};
+const KIND={x:()=>C.EXP||[],f:()=>C.FIELDS||[],g:()=>C.LNG||[],h:()=>C.HUBS||[],p:()=>C.PIPES||[],ps:()=>SEC_P||[],s:()=>C.SEA||[],se:()=>C.SEA||[],b:()=>C.BASINS||[]};
+const SHORT_MAP={
+  "Complexo de Refino Corpus Christi (TX)":"Corpus Christi",
+  "ExxonMobil Beaumont (TX)":"Beaumont",
+  "Motiva Port Arthur (TX)":"Port Arthur",
+  "ExxonMobil Baytown (TX)":"Baytown",
+  "Marathon Garyville (LA)":"Garyville",
+  "ExxonMobil Baton Rouge (LA)":"Baton Rouge",
+  "Galveston Bay / Texas City (TX)":"Texas City",
+  "Citgo Lake Charles (LA)":"Lake Charles",
+  "Reserva Estratégica — SPR (TX/LA)":"SPR",
+  "LOOP — Louisiana Offshore Oil Port":"LOOP",
+  "Houston Ship Channel (TX)":"Houston",
+  "Permian — Bacia Delaware":"Permian (Delaware)",
+  "Permian — Bacia Midland":"Permian (Midland)",
+  "Boston / Nova Inglaterra (MA)":"Boston",
+  "Detroit / Sarnia (MI/ON)":"Detroit / Sarnia",
+  "Puget Sound / Seattle (WA)":"Puget Sound",
+  "Baía de São Francisco (CA)":"São Francisco",
+  "Transco Station 165 (VA)":"Station 165 (VA)",
+  "Cushing (Oklahoma — Hub WTI)":"Cushing",
+  "Henry Hub (Erath, Louisiana)":"Henry Hub",
+  "Waha Hub (Permian, TX)":"Waha Hub",
+  "BP Whiting (IN)":"BP Whiting",
+  "Chevron El Segundo (CA)":"El Segundo",
+  "Bayway / Filadélfia (NJ/PA)":"Bayway / Filadélfia",
+  "Valdez Marine Terminal (AK)":"Valdez",
+  "Titusville (Poço Drake)":"Titusville",
+  "Barnett Shale (Fort Worth)":"Barnett Shale",
+  "East Texas (Black Giant)":"East Texas",
+  "Alpine / Willow (NPR-A)":"Alpine / Willow",
+  "San Juan (Coalbed Methane)":"San Juan",
+  "Ship Shoal 32 (Kermac 16)":"Ship Shoal 32"
+};
+const shortMapName=n=>glyph(SHORT_MAP[n]||String(n||"").replace(/\s*\([^)]*\)\s*$/,"").trim());
+const PRI_HUBS=new Set([
+  "Cushing (Oklahoma — Hub WTI)","Henry Hub (Erath, Louisiana)","Waha Hub (Permian, TX)",
+  "Reserva Estratégica — SPR (TX/LA)","BP Whiting (IN)","Chevron El Segundo (CA)",
+  "Bayway / Filadélfia (NJ/PA)","Hardisty (Alberta, Canadá)","Valdez Marine Terminal (AK)"
+]);
+const PRI_LNG=new Set(["Sabine Pass LNG (LA)"]);
+const SEA_PORTS=[
+  [4.05,51.96,"Roterdã"],[-3.10,43.38,"Bilbao"],[5.25,43.20,"Marselha"],
+  [139.85,35.45,"Baía de Tóquio"],[129.10,35.05,"Busan"],[122.00,31.15,"Xangai"],
+  [68.90,21.80,"Jamnagar"],[-43.15,-22.90,"Rio de Janeiro"],[-46.30,-23.96,"Santos"],
+  [-57.60,-34.95,"Buenos Aires"],[-71.65,-32.80,"Quintero"],[-96.10,19.22,"Veracruz"],
+  [50.20,26.70,"Ras Tanura"],[-73.85,40.48,"Nova York / NJ"]
+];
 
 /* ---------- trilha, comércio, alianças, colunas, animações ---------- */
 const pt=c=>({type:"Point",coordinates:c});
@@ -591,7 +641,7 @@ function pulse(active){
   pulseRaf=requestAnimationFrame(step);
 }
 function fzApply(){
-  if(!map)return;const q=Math.sqrt(C.FZ()),T={"fld-t":12,"lng-t":10.5,"cit-t":11,"pipe-t":11,"pipe-tp":12.5,"exp-t":11.5,"c-tv":10.5,"bas-t":13.5,"subbas-t":11.5,"presal-t":11.5,"c-br":22,"h-emp-t":22,"sea-n0":15,"sea-n1":12,"sea-n2":11,"trp-t-pin":13.5,"trp-t-sub":12,"trp-t-c":17.5};
+  if(!map)return;const q=Math.sqrt(C.FZ()),T={"fld-t":12,"lng-t":10.5,"hub-t":11,"sea-end-t":10,"cit-t":11,"pipe-t":11,"pipe-tp":12.5,"exp-t":11.5,"c-tv":10.5,"bas-t":13.5,"subbas-t":11.5,"presal-t":11.5,"c-br":22,"h-emp-t":22,"sea-n0":15,"sea-n1":12,"sea-n2":11,"trp-t-pin":13.5,"trp-t-sub":12,"trp-t-c":17.5};
   for(const id in T)if(map.getLayer(id))map.setLayoutProperty(id,"text-size",T[id]*q);
   const zs=f=>["interpolate",["linear"],["zoom"],1.5,f(.68),3.6,f(1)];
   ["c-lab","c-hov","h-lab","h-hov"].forEach(id=>map.getLayer(id)&&map.setLayoutProperty(id,"text-size",zs(k=>["*",["coalesce",["get","tz"],1],13.2*q*k])));
@@ -791,18 +841,29 @@ function refresh(){
   if(!map||!E.on||curY==null||!curP||(mode==="h"&&!HD[curP.key]))return;const Y=curY,Yp=Math.min(Y,2026),sel=C.getSel(),sD=sel&&sel.d,pin=C.getPin?C.getPin():null,sq=Math.sqrt(C.FZ());
   const oil=oilC(),rf=refC(),gas=gasC(),sea=col("--sea"),ge=col("--gasEdge");
   const po=g("lPo",true),pr2=g("lPr",true),pg=g("lPg",true),pl=g("lPlan",true);
-  const F=[],Pp=[],PT=[],S=[],L=[],H=[],B=[],BL=[],CT=[],EX=[],V=[],PD=[],TR=trSets();
-  const fsz=g("lFsz",false),showOps=g("lOps",true),lreg=g("lReg",false),names=g("lNames",true);if(map.getLayer("grat"))map.setLayoutProperty("grat","visibility",g("lGrat",false)?"visible":"none");
+  const F=[],Pp=[],PT=[],S=[],SE=[],L=[],H=[],B=[],BL=[],CT=[],EX=[],V=[],PD=[],TR=trSets();
+  const fsz=g("lFsz",false),showOps=g("lOps",true),lreg=g("lReg",false),names=g("lNames",true),lm=window.__euaLabelMode||"auto",showConv=g("lConv",true),showShale=g("lShale",true);
+  if(map.getLayer("grat"))map.setLayoutProperty("grat","visibility",g("lGrat",false)?"visible":"none");
+  if(map.getLayer("fld-t")){
+    const tfAll=["format",["get","n2"],{"text-font":["literal",FBOLD]},["get","ops"],{"text-font":["literal",FONT],"font-scale":.875}];
+    const tfAuto=["step",["zoom"],["format",["get","n2"],{"text-font":["literal",FBOLD]}],4.8,tfAll];
+    map.setLayoutProperty("fld-t","text-field",lm==="all"?tfAll:tfAuto);
+  }
   (C.FIELDS||[]).forEach((d,i)=>{if(!d.c)return;const vis0=C.fieldVisible(d,Y),early=!vis0&&!!TR&&TR.F.has(d.n);if(!vis0&&!early)return;
-    const ac=C.fieldActive(d),hl=ac&&C.hlOn(),s=sD===d,pr=C.producing(d,Y),b=C.fBoe(d,Yp),o=d.ops&&C.opAt(d.ops,Yp);
+    const ac=C.fieldActive(d),hl=ac&&C.hlOn(),s=sD===d,tn=!TR||TR.F.has(d.n)||hl;
+    if(!(s||(TR&&TR.F.has(d.n)))&&!(d.sh?showShale:showConv))return;
+    const pr=C.producing(d,Y),b=C.fBoe(d,Yp),o=d.ops&&C.opAt(d.ops,Yp);
     const rg=lreg&&o&&o[3]&&C.REG[o[3]]?col(C.REG[o[3]].c):null,cl=rg||(d.t==="oil"?oil:gas),hollow=!pr;
-    const tn=!TR||TR.F.has(d.n)||hl;V.push({d,k:"pt",c:d.c,col:d.t==="oil"?oil:gas,t:d.t});
+    V.push({d,k:"pt",c:d.c,col:d.t==="oil"?oil:gas,t:d.t});
     const r=(fsz&&pr?((b?2.6+.26*Math.sqrt(b):3)+(s||(TR&&tn)?2:0)):(s||(TR&&tn)?7.5:5))*sq;
-    F.push(feat({type:"Point",coordinates:d.c},{i,n:d.n,n2:names?d.n+(d.st==="und"?" (não desenvolvido)":d.st==="dev"?" (previsto)":""):"",ops:names&&showOps&&o?"\n"+o[2].split(" (")[0]:"",
+    const showName=names&&lm!=="off"||(s||!!(TR&&tn&&TR.F.has(d.n)));
+    const opsTxt=showName&&showOps&&lm!=="min"&&lm!=="off"&&o?"\n"+o[2].split(" (")[0]:"";
+    const shTag=d.sh?(d.t==="oil"?" · Tight oil (shale)":" · Shale gas"):"";
+    F.push(feat({type:"Point",coordinates:d.c},{i,n:d.n,sh:d.sh?1:0,n2:showName?shortMapName(d.n)+(d.st==="und"?" (não desenvolvido)":d.st==="dev"?" (previsto)":""):"",ops:opsTxt,
       r,fill:hollow?sea:cl,stk:hollow?cl:(d.t==="gas"?ge:sea),op:(ac?1:.15)*(tn?1:.1),to:tn?1:.1,tg:TR&&tn?1:0,sel:s?1:0,fo:fsz?.82:1,hl:hl?1:0,z:fsz&&pr?-b:0,
-      // prioridade do nome quando há sobreposição: maior produção no ano (Tupi, Mero e Búzios sempre à frente)
+      // prioridade do nome quando há sobreposição: maior produção no ano
       tk:/^(Permian — Bacia (Delaware|Midland)|Marcellus|Haynesville|Eagle Ford|Bakken|Prudhoe Bay|East Texas|Spindletop|Barnett)/.test(d.n)?-1e7-b:-b,
-      tp:d.n+(d.st==="und"?" · não desenvolvido":d.st==="dev"?` · previsto ≈${d.y}`:(early&&!(d.y<=Y)?` · ainda sem produção (início ≈${d.y||"indefinido"})`:` · produção desde ${d.e?"≈":""}${d.y}`))+(pr&&C.fprodTxt(d,Y)?` · ${Yp}: ${C.fprodTxt(d,Y)}`:"")}));});
+      tp:d.n+shTag+(d.st==="und"?" · não desenvolvido":d.st==="dev"?` · previsto ≈${d.y}`:(early&&!(d.y<=Y)?` · ainda sem produção (início ≈${d.y||"indefinido"})`:` · produção desde ${d.e?"≈":""}${d.y}`))+(pr&&C.fprodTxt(d,Y)?` · ${Yp}: ${C.fprodTxt(d,Y)}`:"")}));});
   (C.PIPES||[]).forEach((d,i)=>{if(!d.L)return;let s=C.pipeStatus(d,Y);const early=s==="hide"&&!!TR&&TR.P.has(d.n)&&!(d.yHide&&Y>=d.yHide);if(early)s="plan";if(s==="hide"||!(d.t==="ref"?pr2:d.t==="oil"?po:pg))return;
     const se=sD===d,fl=C.flowAt&&C.flowAt(d,Math.min(Y,2026)),hasFlow=!!(fl&&fl.v>=0.5);
     const pipMain=g("lPipMain",true);
@@ -812,7 +873,8 @@ function refresh(){
     const nm=g("lPname",false)&&tn?glyph(d.n.replace(/ \(.*\)$/,"")):"";if(pk){if(pk[1])PT.push({co,nm:glyph(pk[1])});}else if((nm&&TR)||(!TR&&se))PT.push({co,nm:glyph(d.n.replace(/ \(.*\)$/,""))});
     // hl.pk da parada: cor e rótulo próprios por duto, ex. para separar operadoras
     const pc=pk?pk[0]:d.t==="ref"?rf:d.t==="oil"?oil:gas;
-    const ft=feat({type:"MultiLineString",coordinates:co},{i,n:d.n,nm:TR?"":nm,s,w,c:pc,off:d.off||0,op:(s==="on"?.9:s==="plan"?.85:.7)*(ac?1:.12)*(tn?1:.1),sel:se?1:0,hl:hl?1:0,tg:TR&&tn?1:0,
+    const opBase=(s==="on"?((se||(TR&&tn))?.94:.74):s==="plan"?.85:.7);
+    const ft=feat({type:"MultiLineString",coordinates:co},{i,n:d.n,nm:TR?"":nm,s,w,c:pc,off:d.off||0,op:opBase*(ac?1:.12)*(tn?1:.1),sel:se?1:0,hl:hl?1:0,tg:TR&&tn?1:0,
       tp:d.n+(early?` · ainda não em operação (desde ${d.y||d.yp||"data indefinida"})`:"")+(t?` · ${Math.min(Y,2026)}: ${t}`:"")});
     V.push({d,k:"ln",co,col:pc});
     (drawSet.has(d)?PD:Pp).push(ft);});
@@ -827,15 +889,23 @@ function refresh(){
         Psec.push(feat({type:"MultiLineString",coordinates:d.L},{i,n:d.n,c:pc,op:secOp,tp:d.n+" · malha secundária (EIA)"}));});
     }
   }
-  const on=g("lSea",true),po2=g("pOil",true),pg2=g("pGas",true),prS=g("pRef",true),seaSel=!!(sD&&(C.SEA||[]).includes(sD));
+  const on=g("lSea",true),po2=g("pOil",true),pg2=g("pGas",true),prS=g("pRef",true),seaSel=!!(sD&&(C.SEA||[]).includes(sD)),seenSE=new Set();
   (C.SEA||[]).forEach((d,i)=>{const yEnd=d.y1??d.yEnd;if(!d.L||!on||!(d.t==="ref"?prS:d.t==="oil"?po2:pg2)||!(Y>=d.y&&(yEnd==null||Y<=yEnd)))return;const se=sD===d;
     const sc=d.t==="ref"?rf:d.t==="oil"?oil:gas;
     const multi=Array.isArray(d.L[0]&&d.L[0][0]);const sco=multi?d.L.map(unw):[unw(d.L)];
     const tn=!TR||TR.Sr.has(d.n);if((TR&&tn&&TR.Sr.has(d.n))||(!TR&&se))PT.push({co:sco,nm:glyph(d.n.replace(/ \(.*\)$/,""))});
-    S.push(feat({type:"MultiLineString",coordinates:sco},{i,n:d.n,off:d.off||0,w:se?3.6:(TR&&tn?3.2:1.9),op:(se?.98:(seaSel?.18:(TR&&tn?.92:.74)))*(tn?1:.12),tg:TR&&tn?1:0,c:sc,sel:se?1:0,tp:d.n+" · clique para detalhes"}));});
+    const sop=(se?.98:(seaSel?.18:(TR&&tn?.92:.74)))*(tn?1:.12);
+    S.push(feat({type:"MultiLineString",coordinates:sco},{i,n:d.n,off:d.off||0,w:se?3.6:(TR&&tn?3.2:1.9),op:sop,tg:TR&&tn?1:0,c:sc,sel:se?1:0,tp:d.n+" · clique para detalhes"}));
+    const rawSegs=multi?d.L:[d.L];
+    rawSegs.forEach(seg=>{if(!seg||seg.length<2)return;[seg[0],seg[seg.length-1]].forEach(pt0=>{
+      const port=SEA_PORTS.find(sp=>Math.hypot(sp[0]-pt0[0],sp[1]-pt0[1])<0.15);
+      if(!port)return;
+      const pk=port[2]+"|"+sc;if(seenSE.has(pk))return;seenSE.add(pk);
+      SE.push(feat(pt([port[0],port[1]]),{i,nm:g("lHubN",true)&&lm!=="off"?port[2]:"",c:sc,op:Math.min(1,sop+0.15),tp:port[2]+" · "+d.n}));
+    });});});
   (C.LNG||[]).forEach((d,i)=>{if(!d.c||!on||!pg2)return;const lEarly=!(d.st==="plan"?Y>=2026&&g("lPlan",true):Y>=d.y);if(lEarly&&!(TR&&TR.Lg.has(d.n)))return;
-    const tn=!TR||TR.Lg.has(d.n),off=!!d.fim&&Y>=d.fim;L.push(feat({type:"Point",coordinates:d.c},{i,n:d.n,pl:d.st==="plan"||lEarly||off?1:0,nm:g("lHubN",true)?d.n.replace(/ \(.*\)$/,""):"",op:tn?1:.1,tg:TR&&tn?1:0,sel:sD===d?1:0,tp:d.n+" · "+d.k+(lEarly?" · ainda não em operação":"")+(off?" · parado desde "+d.fim:d.st==="plan"?" · previsto para "+d.y:" · desde "+d.y)}));});
-  if(g("lHub",true))(C.HUBS||[]).forEach((d,i)=>{const hEarly=!(d.y<=Y);if(!d.c||(hEarly&&!(TR&&TR.Hs.has(d.n))))return;const hubOn=d.t==="oil"?po2:d.t==="gas"?pg2:d.t==="ref"?prS:(po2||pg2);if(!hubOn)return;const tn=!TR||TR.Hs.has(d.n),off=!!d.fim&&Y>=d.fim;V.push({d,k:"pt",c:d.c,col:d.t==="oil"?oil:d.t==="gas"?gas:col("--verde"),t:d.t});H.push(feat({type:"Point",coordinates:d.c},{i,n:d.n,rf:d.k==="Refinaria"?1:0,sz:d.k==="Refinaria"?+(.4+.8*Math.sqrt((d.kbd||0)/434)).toFixed(2):1,nm:g("lHubN",true)?d.n.replace(/ \(.*\)$/,"")+(off?" (desativada)":""):"",op:tn?(off?.45:1):.1,tg:TR&&TR.Hs.has(d.n)?1:0,sel:sD===d?1:0,k:d.t==="oil"?"oil":d.t==="gas"?"gas":"ink",tp:d.n+" · "+d.k+(off?" · desativada desde "+d.fim:"")}));});
+    const tn=!TR||TR.Lg.has(d.n),off=!!d.fim&&Y>=d.fim,se=sD===d,showN=(g("lHubN",true)&&lm!=="off")||se||!!(TR&&TR.Lg.has(d.n));L.push(feat({type:"Point",coordinates:d.c},{i,n:d.n,pl:d.st==="plan"||lEarly||off?1:0,pri:PRI_LNG.has(d.n)?1:0,lm,nm:showN?shortMapName(d.n):"",op:tn?1:.1,tg:TR&&tn?1:0,sel:se?1:0,tp:d.n+" · "+d.k+(lEarly?" · ainda não em operação":"")+(off?" · parado desde "+d.fim:d.st==="plan"?" · previsto para "+d.y:" · desde "+d.y)}));});
+  if(g("lHub",true))(C.HUBS||[]).forEach((d,i)=>{const hEarly=!(d.y<=Y);if(!d.c||(hEarly&&!(TR&&TR.Hs.has(d.n))))return;const hubOn=d.t==="oil"?po2:d.t==="gas"?pg2:d.t==="ref"?prS:(po2||pg2);if(!hubOn)return;const tn=!TR||TR.Hs.has(d.n),off=!!d.fim&&Y>=d.fim,se=sD===d,showN=(g("lHubN",true)&&lm!=="off")||se||!!(TR&&TR.Hs.has(d.n));V.push({d,k:"pt",c:d.c,col:d.t==="oil"?oil:d.t==="gas"?gas:col("--verde"),t:d.t});H.push(feat({type:"Point",coordinates:d.c},{i,n:d.n,rf:d.k==="Refinaria"?1:0,pri:PRI_HUBS.has(d.n)?1:0,lm,sz:d.k==="Refinaria"?+(.38+.72*Math.sqrt((d.kbd||0)/640)).toFixed(2):1,nm:showN?shortMapName(d.n)+(off?" (desativada)":""):"",op:tn?(off?.45:1):.1,tg:TR&&TR.Hs.has(d.n)?1:0,sel:se?1:0,k:d.t==="oil"?"oil":d.t==="gas"?"gas":"ink",tp:d.n+" · "+d.k+(off?" · desativada desde "+d.fim:"")}));});
   if(g("lBas",true)){const o=(+($("#bOp")||{}).value||45)*.4/100,bl=false;
     const hasBs=!!(TR&&TR.Bs&&TR.Bs.size>0);
     (C.BASINS||[]).forEach((d,i)=>{if(!d.g||!C.basOn(d,Y))return;const s=sD===d,cl=col(C.basCol(d));
@@ -846,9 +916,30 @@ function refresh(){
       V.push({d,k:"pg",g:d.g,col:cl,grp:d.grp});
       B.push(feat(d.g,{i,n:d.n,col:cl,op,lw,lo,tg:hlB?1:0,sel:s?1:0,tp:d.n}));
       if(d.l&&(!TR||hlB||!hasBs))BL.push(feat({type:"Point",coordinates:d.l},{n:d.n,col:cl}));});}
-  // Formações de Shale (visível a partir de 2003 quando ligado)
+  // Formações de Shale (visível a partir de 2003 quando ligado, separado em Tight Oil vs. Shale Gas)
   const presalOn=Yp>=2003&&g("lPresal",false)&&!!C.PRESAL_POLY;
   vis(["presal-f","presal-l","presal-t"],presalOn);
+  if(presalOn&&C.PRESAL_POLY&&C.PRESAL_POLY.coordinates){
+    const SHALE_META=[
+      ["Marcellus / Utica · Shale Gas","gas",[-79.0,40.5]],
+      ["Haynesville · Shale Gas","gas",[-94.1,32.0]],
+      ["Barnett · Shale Gas","gas",[-98.5,32.4]],
+      ["Eagle Ford · Tight Oil","oil",[-98.8,28.8]],
+      ["Permian · Tight Oil","oil",[-102.0,31.8]],
+      ["Bakken · Tight Oil","oil",[-103.4,47.4]],
+      ["Niobrara · Tight Oil","oil",[-104.3,41.0]]
+    ];
+    const PS=[],PSL=[];
+    C.PRESAL_POLY.coordinates.forEach((coords,idx)=>{
+      const meta=SHALE_META[idx]||["Formação de Shale","oil",[-99.5,32.5]];
+      const st=meta[1];
+      if(st==="oil"?!po2:!pg2)return;
+      PS.push(feat({type:"Polygon",coordinates:coords},{n:meta[0],st}));
+      PSL.push(feat(pt(meta[2]),{n:meta[0],st}));
+    });
+    setSrc("presal",PS,"ps:"+PS.length+","+(po2?1:0)+","+(pg2?1:0));
+    setSrc("presallab",PSL,"psl:"+PSL.length+","+(po2?1:0)+","+(pg2?1:0));
+  }
   const cm=($("#lCity")||{}).value||"off";
   if(cm!=="off")(C.CITIES||[]).forEach(d=>{if(!(d.f<=Y&&(cm==="all"||d.t===1)))return;let n=d.n;for(const [y,nm] of (d.h||[]))if(y<=Y)n=nm;else break;if(d.h&&d.h.length&&Y<d.h[0][0])n=d.h[0][0]===d.f?d.h[0][1]:n;
     CT.push(feat({type:"Point",coordinates:d.c},{n,t:d.t}));});
@@ -871,7 +962,7 @@ function refresh(){
   const RV=rivList.map(rv=>feat({type:"LineString",coordinates:rv.c},{n:glyph(rv.n)}));
   const BR=brList.map(br=>feat({type:"LineString",coordinates:br.c},{n:glyph(br.n)}));
   const ptlFeats=placePipeLabels(PT,lay.placed);
-  setSrc("fields",F,F.map(f=>{const p=f.properties;return p.i+","+p.r.toFixed(2)+","+p.fill+","+p.stk+","+p.op+","+p.to+","+p.tg+","+p.sel+","+p.fo+","+p.hl+","+p.z+","+p.n2+","+p.ops+","+p.tp;}).join(";"));
+  setSrc("fields",F,F.map(f=>{const p=f.properties;return p.i+","+p.sh+","+p.r.toFixed(2)+","+p.fill+","+p.stk+","+p.op+","+p.to+","+p.tg+","+p.sel+","+p.fo+","+p.hl+","+p.z+","+p.n2+","+p.ops+","+p.tp;}).join(";"));
   setSrc("pipes-sec",Psec,secOn&&SEC_P?(po?1:0)+","+(pr2?1:0)+","+(pg?1:0)+","+(TR?1:0)+","+oil+rf+gas:"EMPTY");
   setSrc("pipes",Pp,Pp.map(f=>{const p=f.properties;return p.i+","+p.s+","+p.w+","+p.c+","+p.op+","+p.sel+","+p.hl+","+p.tg+","+p.nm+","+p.tp;}).join(";"));
   setSrc("ptl",ptlFeats,ptlSig(ptlFeats));
@@ -881,8 +972,9 @@ function refresh(){
    const EF=!on||TR?[]:(C.ESC||[]).filter(e=>(e.t==="oil"?o2:g2)&&Y>=(e.y??2025)).map(e=>feat({type:"LineString",coordinates:e.L},{c:e.t==="oil"?oil:gas}));
    setSrc("plat",PF,"p"+PF.length+"|"+dim);setSrc("esc",EF,"e"+EF.length+"|"+oil+gas+o2+g2);}
   setSrc("sea",S,S.map(f=>{const p=f.properties;return p.i+","+p.w+","+p.op+","+p.tg+","+p.c+","+p.sel;}).join(";"));
-  setSrc("lng",L,L.map(f=>{const p=f.properties;return p.i+","+p.pl+","+p.op+","+p.tg+","+p.sel+","+p.nm;}).join(";"));
-  setSrc("hubs",H,H.map(f=>{const p=f.properties;return p.i+","+p.rf+","+p.op+","+p.tg+","+p.sel+","+p.k+","+p.nm;}).join(";"));
+  setSrc("sea-end",SE,SE.map(f=>{const p=f.properties;return p.nm+","+p.c+","+p.op;}).join(";"));
+  setSrc("lng",L,L.map(f=>{const p=f.properties;return p.i+","+p.pl+","+p.op+","+p.tg+","+p.sel+","+p.lm+","+p.nm;}).join(";"));
+  setSrc("hubs",H,H.map(f=>{const p=f.properties;return p.i+","+p.rf+","+p.op+","+p.tg+","+p.sel+","+p.k+","+p.lm+","+p.nm;}).join(";"));
   setSrc("bas",B,B.map(f=>{const p=f.properties;return p.i+","+p.col+","+p.op+","+p.lw+","+p.lo+","+p.tg+","+p.sel;}).join(";"));
   setSrc("basl",BL,BL.map(f=>f.properties.n+","+f.properties.col).join(";"));
   {const SB=typeof SUBBAS!=="undefined"?SUBBAS:{},SL=[],SN=[];
@@ -983,7 +1075,7 @@ function hoverLab(pt0){
 function labRel(nm){const Yp=Math.min(curY,2026),k=C.tNorm(nm);let o=null;(C.REL||[]).forEach(r=>{if(Yp>=r[2]&&Yp<=r[3]&&r[0].some(n=>C.tNorm(n)===k))o={tp:r[1],n:r[4],t:r[5],a:r[2],b:r[3],names:r[0]};});return o;}
 function pick(pt0){
   const ls=pickL.map(x=>x[0]).filter(l=>map.getLayer(l)),r=map.queryRenderedFeatures([[pt0.x-7,pt0.y-7],[pt0.x+7,pt0.y+7]],{layers:ls});
-  for(const [L,k] of pickL){const f=r.find(x=>x.layer.id===L);if(f)return {k,d:KIND[k]()[f.properties.i],f};}
+  for(const [L,k] of pickL){const f=r.find(x=>x.layer.id===L);if(f)return {k:k==="se"?"s":k,d:KIND[k]()[f.properties.i],f};}
   const ll=["c-lab","h-lab"].filter(l=>map.getLayer(l)&&map.getLayoutProperty(l,"visibility")!=="none"),lr=ll.length?map.queryRenderedFeatures([[pt0.x-6,pt0.y-6],[pt0.x+6,pt0.y+6]],{layers:ll}).find(x=>x.properties.rl>0):null;
   if(lr){const nm=lr.properties.n,rel=labRel(nm);if(rel)return {k:"r",d:{c:nm,r:rel},f:{properties:{tp:lr.properties.rt}}};}
   return null;
@@ -1053,11 +1145,12 @@ E.start=async function(){
         {const bg=topojson.feature(wtopo,{type:"GeometryCollection",geometries:wtopo.objects.countries.geometries.filter(x=>String(x.id)==="840"||Number(x.id)===840)}).features;
          const br=fc(bg);map.getSource("br").setData(br);map.getSource("br-l").setData(fc(bg.map(f=>feat(lines(rings(f.geometry)),{}))));}
         {const setUf=uf=>{if(uf&&map&&map.getSource("br-uf"))map.getSource("br-uf").setData(feat(lines(uf),{}));};
-         if(C.BR_STATES)setUf(C.BR_STATES);}
+         if(C.BR_STATES)setUf(C.BR_STATES);
+         else fetchJson("us_states.json").then(st=>{if(st&&st.objects&&st.objects.states)setUf(topojson.mesh(st,st.objects.states,(a,b)=>a!==b));}).catch(()=>{});}
         if(C.PRESAL_POLY){
-          map.getSource("presal").setData(feat(C.PRESAL_POLY,{n:"Formações de Shale"}));
+          map.getSource("presal").setData(feat(C.PRESAL_POLY,{n:"Formações de Shale",st:"oil"}));
           const c0=[-99.5,32.5];
-          if(c0&&isFinite(c0[0])&&isFinite(c0[1]))map.getSource("presallab").setData(feat(pt(c0),{n:"Formações de Shale"}));
+          if(c0&&isFinite(c0[0])&&isFinite(c0[1]))map.getSource("presallab").setData(feat(pt(c0),{n:"Formações de Shale",st:"oil"}));
         }
         CL=fc((C.COUNTRIES||[]).filter(d=>d[0]!=="Estados Unidos").map(d=>feat({type:"Point",coordinates:d[1]},{n:d[0],s:d[2]||1})));map.getSource("clab").setData(CL);
         map.getSource("ctrlab").setData(feat({type:"Point",coordinates:[-98,39.5]},{n:"Estados Unidos"}));

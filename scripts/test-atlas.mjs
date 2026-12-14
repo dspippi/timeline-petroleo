@@ -60,6 +60,9 @@ const jsFiles = [
   "atlas-eua/boas_vindas.js",
   "atlas-eua/fluxos.js",
   "atlas-eua/modo_simples.js",
+  "atlas-mundo/data.js",
+  "atlas-mundo/subbacias.js",
+  "atlas-mundo/ml.js",
   "atlas-brasil-mobile/m.js",
   "atlas-russia-mobile/m.js",
   "atlas-oriente-medio-mobile/m.js",
@@ -90,6 +93,7 @@ const htmlFiles = [
   "atlas-oriente-medio/dados.html",
   "atlas-eua/index.html",
   "atlas-eua/dados.html",
+  "atlas-mundo/index.html",
   "atlas-brasil-mobile/index.html",
   "atlas-russia-mobile/index.html",
   "atlas-oriente-medio-mobile/index.html",
@@ -155,6 +159,17 @@ for (const [folder, badRe] of crossChecks) {
     const txt = fs.readFileSync(path.join(dir, fn), "utf8");
     const m = txt.match(badRe);
     if (m) fail(`Cross-import found in ${folder}/${fn}: ${m[0]}`);
+  }
+}
+// atlas-mundo engine files (index.html, ml.js, tema.css) must not cross-import country JS/HTML/CSS
+{
+  const dir = path.join(PUB, "atlas-mundo");
+  const badRe = /(?:\.\.\/|\/)atlas-(?:brasil|russia|oriente-medio|eua)\//g;
+  for (const fn of ["index.html", "ml.js", "tema.css"]) {
+    const fp = path.join(dir, fn);
+    if (!fs.existsSync(fp)) continue;
+    const m = fs.readFileSync(fp, "utf8").match(badRe);
+    if (m) fail(`Cross-import found in atlas-mundo/${fn}: ${m[0]}`);
   }
 }
 pass("Verified zero cross-imports between country atlas folders");

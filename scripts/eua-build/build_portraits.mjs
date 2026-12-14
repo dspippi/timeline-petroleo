@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Baixa miniaturas de retratos dos presidentes dos Estados Unidos (1859–2026)
-// via Wikipedia API (330 px) e gera public/atlas-eua/portraits.js.
+// via Wikipedia API (800 px) e gera public/atlas-eua/portraits.js.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -9,6 +9,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 const ATLAS_DIR = path.join(ROOT, "public/atlas-eua");
 const PORTRAITS_DIR = path.join(ATLAS_DIR, "portraits");
 const UA = "AtlasGeopoliticoEnergia/1.0 (https://www.timelinedopetroleo.com.br; contact@timelinedopetroleo.com.br)";
+const FORCE = process.argv.includes("--force");
 
 fs.mkdirSync(PORTRAITS_DIR, { recursive: true });
 
@@ -74,7 +75,7 @@ try {
   for (let i = 0; i < LEADERS.length; i += 15) {
     const batch = LEADERS.slice(i, i + 15);
     const titles = batch.map(([, t]) => t).join("|");
-    const api = `https://en.wikipedia.org/w/api.php?action=query&prop=pageimages&piprop=thumbnail&pithumbsize=330&redirects=1&format=json&titles=${encodeURIComponent(titles)}`;
+    const api = `https://en.wikipedia.org/w/api.php?action=query&prop=pageimages&piprop=thumbnail&pithumbsize=800&redirects=1&format=json&titles=${encodeURIComponent(titles)}`;
     const data = await fetchWithRetry(api, false);
     const pages = Object.values(data?.query?.pages || {});
     const normMap = new Map();
@@ -90,7 +91,7 @@ try {
     for (const [leaderName, wikiTitle] of batch) {
       const slug = slugOf(leaderName);
       const outFile = path.join(PORTRAITS_DIR, `${slug}.jpg`);
-      if (fs.existsSync(outFile) && fs.statSync(outFile).size > 1024) {
+      if (!FORCE && fs.existsSync(outFile) && fs.statSync(outFile).size > 1024) {
         continue;
       }
       const resolved = resolveTitle(wikiTitle);

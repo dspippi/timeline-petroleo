@@ -15,7 +15,7 @@
  --bg:#ffffff;--surf:#f6f7f9;--surf2:#eceff3;--glass:rgba(255,255,255,.88);--bdr:rgba(15,23,42,.12);--sh:0 8px 26px rgba(15,23,42,.12);
  --ldr1:#eaedf2;--ldr2:#dce1e9;
  --ink:#111418;--mute:#5a6069;--line:#e4e7ec;--sea:#f8fafc;--land:#e5e8ee;
- --cbord:#6b727a;--br:#2f6fd638;--brEdge:#1d4ed8;--presal:#0e7490;--presalFill:#0891b224;--empInk:#111418;--card:#fffffff2;
+ --cbord:#6b727a;--br:#2f6fd61e;--brEdge:#1d4ed8;--presal:#0e7490;--presalFill:#0891b224;--empInk:#111418;--card:#fffffff2;
  --oil:#232629;--ref:#d95f02;--gasEdge:#6b4c00;--gas:#ffbf00;--price:#2f6fd6;--fx:#8a3ffc;--chOil:#111418;--chGas:#f7b500;--chGasTx:#8a6500;--chBrent:#2a6f97;--gHh:#0284c7;--gEu:#c2185b;--gJkm:#1565c0;--plan:#75787b;--hist:#2f6fd6;--histInk:#111418;--border:#1d4ed8}
 @media (prefers-color-scheme:dark){
  :root:not([data-theme=light]){
@@ -30,7 +30,7 @@
  --bg:#ffffff;--surf:#f6f7f9;--surf2:#eceff3;--glass:rgba(255,255,255,.88);--bdr:rgba(15,23,42,.12);--sh:0 8px 26px rgba(15,23,42,.12);
  --ldr1:#eaedf2;--ldr2:#dce1e9;
  --ink:#111418;--mute:#5a6069;--line:#e4e7ec;--sea:#f8fafc;--land:#e5e8ee;
- --cbord:#6b727a;--br:#2f6fd638;--brEdge:#1d4ed8;--presal:#0e7490;--presalFill:#0891b224;
+ --cbord:#6b727a;--br:#2f6fd61e;--brEdge:#1d4ed8;--presal:#0e7490;--presalFill:#0891b224;
  --empInk:#111418;--card:#fffffff2;--oil:#232629;--ref:#d95f02;--gasEdge:#6b4c00;--gas:#ffbf00;
  --fx:#8a3ffc;--chOil:#111418;--chGas:#f7b500;--chGasTx:#8a6500;--chBrent:#2a6f97;--gHh:#0284c7;--gEu:#c2185b;--gJkm:#1565c0;--plan:#75787b;--histInk:#111418}
 :root[data-theme=dark]{color-scheme:dark;
@@ -670,58 +670,133 @@ body.no-fx #cFx,body.no-fx label.opt:has(#cFx),.ly:has(#lPlat){display:none!impo
    <div id="hint3d" class="small" hidden style="position:absolute;left:12px;bottom:12px;background:var(--card);border:1px solid var(--line);padding:3px 8px;z-index:3">Arraste para girar · roda do mouse para zoom</div>
    <div id="rcol"><div id="ruler" aria-live="polite"></div><div id="pbRuler" aria-live="polite" hidden></div><div id="cpanel"></div><button type="button" id="cshow" hidden title="Mostrar empresas">+ Empresas</button></div>
   <div class="panel" id="mapPanel" hidden>
-   <h3 aria-level="2"><span>Camadas do mapa</span><span class="lyhd"><button type="button" id="lyReset" title="Voltar à visão padrão">↺ Restaurar</button><button type="button" class="pmin" data-close-map aria-label="Fechar">–</button></span></h3>
-   <div class="vrow"><div class="seg" id="views" role="group" aria-label="Visões prontas"><button data-v="geral" title="Tudo o que importa ligado">Geral</button><button data-v="oil" title="Só petróleo: campos, oleodutos e bacias">Petróleo</button><button data-v="gas" title="Só gás: campos, gasodutos e bacias">Gás</button><button data-v="geo" title="Fronteiras, comércio e dutos; sem campos nem bacias">Geopolítica</button><button data-v="limpo" title="Só o território e os vizinhos">Limpo</button></div><span class="vcust small" title="Você alterou camadas da visão escolhida. Use ↺ Restaurar para voltar ao padrão.">Personalizada</span></div>
-   <div class="lyl" id="lyList">
-    <div class="ly"><label class="lyh"><input type="checkbox" id="lFld" checked><span class="lyk"><span class="dot" style="background:var(--oil)"></span><span class="dot" style="background:var(--gas);margin-left:-4px"></span></span><span class="lyn">Campos de petróleo e gás <span class="small mut">· vazado: não desenvolvido</span></span></label><button type="button" class="lyx" aria-expanded="false" title="Detalhes dos campos">▸</button>
-     <div class="lysub">
-      <label class="opt" title="Esconde do mapa os campos de importância média e baixa. A produção deles continua nos gráficos e totais."><input type="checkbox" id="lFimp" checked> <span>Só campos principais <span class="small mut">· os demais seguem somados na produção</span></span></label>
-      <label class="opt" title="Dono do recurso, risco e renda do Estado em cada regime"><input type="checkbox" id="lReg"> <span>Cor pelo <b>regime</b> <span class="small mut">· dono, risco e renda</span></span></label><div id="regLeg" class="small" hidden></div>
-      <label class="opt"><input type="checkbox" id="lNames" checked> Nomes dos campos</label>
-      <label class="opt"><input type="checkbox" id="lOps" checked> Operadora no ano</label>
-      <label class="opt" title="Área do marcador proporcional à produção média aproximada do campo no ano (gás convertido em barris de óleo equivalente)"><input type="checkbox" id="lFsz" checked> Tamanho pela produção do ano</label>
-     </div></div>
-    <div class="ly"><label class="lyh"><input type="checkbox" id="lPip" checked><span class="lyk"><span class="sw" style="color:var(--oil);border-top-style:solid;border-top-width:3px"></span><span class="sw" style="color:var(--gas);border-top-style:solid;border-top-width:3px"></span></span><span class="lyn">Dutos em operação</span></label><button type="button" class="lyx" aria-expanded="false" title="Detalhes dos dutos">▸</button>
-     <div class="lysub">
-      <label class="opt" title="24 corredores históricos e estruturais principais de petróleo, derivados e gás dos EUA"><input type="checkbox" id="lPipMain" checked> Malha principal</label>
-      <label class="opt" title="Rede interestadual completa de gasodutos, oleodutos e polidutos da EIA (camada de fundo)"><input type="checkbox" id="lPipSec"> Malha secundária <span class="small mut">· EIA</span></label>
-      <label class="opt"><input type="checkbox" id="lPname" checked> Nomes dos dutos</label>
-      <label class="opt"><input type="checkbox" id="lFlow" checked> Espessura pelo fluxo do ano</label>
-      <label class="opt" title="Barris, chamas e navios percorrendo dutos e rotas em operação, da origem ao destino"><input type="checkbox" id="lMove" checked> Movimento nos dutos e rotas</label>
-     </div></div>
-    <div class="ly"><label class="lyh" title="Dutos planejados (tracejado), parados ou desativados (pontilhado) e campos ainda não desenvolvidos. Sempre na cor do produto."><input type="checkbox" id="lPlan"><span class="lyk"><span class="sw" style="color:var(--oil);border-top-style:dashed;border-top-width:3px"></span><span class="sw" style="color:var(--gas);border-top-style:dotted;border-top-width:4px"></span></span><span class="lyn">Projetos planejados e parados</span></label></div>
-    <div class="ly"><label class="lyh" title="Linhas de latitude e longitude a cada 10°, no Mercator e no globo"><input type="checkbox" id="lGrat"><span class="lyk">#</span><span class="lyn">Linhas de latitude e longitude</span></label></div>
-    <div class="ly"><label class="lyh"><input type="checkbox" id="lHub" checked><span class="lyk"><svg class="refk" viewBox="0 0 30 30" width="15" height="15" aria-hidden="true" style="vertical-align:middle"><rect x="1" y="1" width="28" height="28" rx="7" fill="#8a2d12" stroke="#fff" stroke-width="2"/><path d="M5 24V15l5 3v-3l5 3V8h3v16zM20 24V5h3v19z" fill="#fff"/></svg><span class="hubk"></span></span><span class="lyn" title="O tamanho do ícone de cada refinaria acompanha a capacidade atual de refino">Refinarias, nós e terminais</span></label><button type="button" class="lyx" aria-expanded="false" title="Detalhes das instalações">▸</button>
-     <div class="lysub">
-      <label class="opt" title="Nomes das refinarias, terminais, complexos de gás e terminais de GNL"><input type="checkbox" id="lHubN" checked> Nomes das instalações em terra</label>
-     </div></div>
-    <div class="ly"><label class="lyh" title="Plataformas em operação (quadrado) e dutos marítimos de escoamento (linhas finas, na cor do produto). Ano dos dutos estimado pela plataforma conectada."><input type="checkbox" id="lPlat"><span class="lyk"><span class="sw" style="color:var(--ink);border-top-style:solid;border-top-width:2px"></span></span><span class="lyn">Plataformas e escoamento</span></label></div>
-    <div class="ly"><label class="lyh" title="Terminais de GNL (triângulo) e principais rotas marítimas (traço-ponto), na cor do produto"><input type="checkbox" id="lSea" checked><span class="lyk"><span class="lngk"></span><span class="sw" style="color:var(--gas);border-top-style:dashed;border-top-width:2px"></span></span><span class="lyn">GNL e rotas marítimas</span></label></div>
-    <div class="ly"><label class="lyh"><input type="checkbox" id="lBas" checked><span class="lyk"><span class="bask"></span></span><span class="lyn">Bacias sedimentares <span class="small mut">· EIA / BOEM / DGGS</span></span></label><button type="button" class="lyx" aria-expanded="false" title="Detalhes das bacias">▸</button>
-     <div class="lysub">
-      <span class="small lnote" id="basLeg"></span>
-      <div class="opt" style="display:flex;align-items:center;gap:6px;min-height:25px"><label title="Opacidade do preenchimento das bacias" style="display:flex;align-items:center;gap:6px;flex:1">Cor <input type="range" id="bOp" aria-label="Opacidade das bacias" min="10" max="70" step="5" value="20" style="flex:1;height:18px;accent-color:var(--verde)"><span id="bOpV" class="small mut" style="width:2.6em">20%</span></label></div>
-     </div></div>
-    <div class="ly"><label class="lyh" title="Principais formações e bacias de folhelho (shale gas e tight oil: Marcellus, Permian, Bakken, Eagle Ford, Haynesville, Barnett; visível a partir de 2003)"><input type="checkbox" id="lPresal"><span class="lyk"><span class="sw" style="color:var(--presal);border-top-style:dashed;border-top-width:3px"></span></span><span class="lyn">Formações de Shale (gás e óleo) <span class="small mut">· desde 2003</span></span></label></div>
-    <div class="ly"><label class="lyh"><input type="checkbox" id="lCtry" checked><span class="lyk"><span class="ctyk"></span></span><span class="lyn">Países vizinhos e parceiros</span></label><button type="button" class="lyx" aria-expanded="false" title="Detalhes dos países">▸</button>
-     <div class="lysub">
-      <label class="opt" title="Os nomes dos outros países ficam ocultos e aparecem ao passar o mouse perto de cada um (EUA ficam sempre)"><input type="checkbox" id="lCtryHov"> Nomes só ao passar o mouse</label>
-     </div></div>
-    <div class="ly"><label class="lyh" title="Quadro com os países que compravam e vendiam petróleo e gás dos EUA no ano; os nomes desses países ficam destacados no mapa"><input type="checkbox" id="lTrade" checked><span class="lyk">⇄</span><span class="lyn">Comércio exterior</span></label><button type="button" class="lyx" aria-expanded="false" title="Detalhes do comércio">▸</button>
-     <div class="lysub">
-      <label class="opt" title="Volume de petróleo e gás sob o nome dos 5 maiores parceiros do ano"><input type="checkbox" id="lTv"> Volume sob o nome dos parceiros</label>
-     </div></div>
-    <div class="ly"><label class="lyh" title="Acordos, parcerias (🤝, azul claro) e contenciosos/tensões (⚔️, hachurado vermelho) no ano; clique no nome para ler"><input type="checkbox" id="lRel"><span class="lyk">🤝</span><span class="lyn">Alianças e tensões</span></label></div>
-    <div class="ly"><label class="lyh lysel" title="Principais: capitais e grandes centros. Todas: também polos de petróleo e gás, portos e refinarias."><span class="lyk"><span class="cityk"></span></span><span class="lyn">Cidades</span><select id="lCity" aria-label="Quais cidades mostrar"><option value="off" selected>Nenhuma</option><option value="main">Principais</option><option value="all">Todas</option></select></label></div>
+   <div class="flt-top">
+    <div class="vrow"><div class="seg" id="views" role="group" aria-label="Visões prontas"><button data-v="geral" title="Tudo o que importa ligado">Completo</button><button data-v="geo" title="Fronteiras, comércio e dutos; sem campos nem bacias">Geopolítica</button><button data-v="limpo" title="Só o território e os vizinhos">Limpo</button></div><span class="vcust small" title="Você alterou camadas da visão escolhida. Use ↺ Restaurar para voltar ao padrão.">Personalizada</span></div>
+    <button type="button" id="lyReset" title="Voltar à visão padrão">↺ Restaurar</button>
+    <button type="button" class="pmin" data-close-map aria-label="Fechar" hidden>–</button>
    </div>
-   <details id="aparDet" class="advdet"><summary>Aparência <span class="small mut">· fronteiras, fundo e relevo</span></summary>
-    <label class="opt sel"><span>Fronteiras</span><select id="bd" aria-label="Fronteiras">
-    <option value="auto" selected>Atual (EUA + Shale)</option><option value="hist">Histórica, pelo ano (base mundial)</option></select></label>
-    <div id="mlBase" hidden>
-    <label class="opt sel"><span>Fundo</span><select id="mlBaseSel" aria-label="Fundo do mapa"><option value="flat" selected>Plano</option><option value="relief">Relevo</option><option value="night">Noturno</option></select></label>
-    <div class="opt aprow" id="mlRelRow"><label title="Intensidade do sombreado do relevo"><span>Relevo</span><input type="range" id="mlRelAmt" aria-label="Intensidade do relevo" min="0" max="100" value="40"><span class="small mut" id="mlRelV">40%</span></label></div>
-    <span class="small lnote mut" id="mlBaseNote"></span></div>
-   </details>
+
+   <div class="lyl" id="lyList">
+    <div class="flt-sec">
+     <div class="flt-sh">Energia</div>
+     <div class="flt-item">
+      <label class="lyh"><input type="checkbox" id="lBas" checked><span class="lyk"><span class="bask"></span></span><span class="lyn">Bacias sedimentares <span class="small mut">· EIA / BOEM / DGGS</span></span></label>
+      <div class="flt-sub col">
+       <label class="flt-slider" title="Opacidade do preenchimento das bacias"><span>Opacidade</span><input type="range" id="bOp" aria-label="Opacidade das bacias" min="10" max="70" step="5" value="20"><span id="bOpV" class="small mut" style="width:2.6em;text-align:right">20%</span></label>
+       <span class="small lnote" id="basLeg"></span>
+      </div>
+     </div>
+     <div class="flt-item">
+      <label class="lyh" title="Principais formações de folhelho (desde 2003), diferenciadas entre Tight Oil (ciano) e Shale Gas (âmbar)"><input type="checkbox" id="lPresal"><span class="lyk"><span class="sw" style="color:var(--presal);border-top-style:dashed;border-top-width:3px"></span></span><span class="lyn">Formações de Shale <span class="small mut">· desde 2003</span></span></label>
+      <div class="flt-sub">
+       <span class="sh-key"><span><i style="background:var(--presal)"></i>Tight Oil</span><span><i style="background:#d97706"></i>Shale Gas</span></span>
+      </div>
+     </div>
+     <div class="flt-item">
+      <label class="lyh"><input type="checkbox" id="lFld" checked><span class="lyk"><span class="dot" style="background:var(--oil)"></span><span class="dot" style="background:var(--gas);margin-left:-4px"></span></span><span class="lyn">Campos de petróleo e gás <span class="small mut">· anel ciano: shale</span></span></label>
+      <div class="flt-sub col">
+       <div class="flt-pills">
+        <label class="flt-pill" title="Mostrar campos convencionais"><input type="checkbox" id="lConv" checked> Convencional</label>
+        <label class="flt-pill" title="Mostrar campos não convencionais (tight oil e shale gas)"><input type="checkbox" id="lShale" checked> Shale</label>
+        <label class="flt-pill" title="Esconde campos secundários do mapa; produção segue somada nos gráficos"><input type="checkbox" id="lFimp" checked> Só principais</label>
+        <label class="flt-pill" title="Área do marcador proporcional à produção do ano"><input type="checkbox" id="lFsz" checked> Por produção</label>
+        <label class="flt-pill" title="Colorir campos pelo regime regulatório"><input type="checkbox" id="lReg"> Por regime</label>
+       </div>
+       <div id="regLeg" class="small" hidden></div>
+      </div>
+     </div>
+     <div class="flt-item">
+      <label class="lyh"><input type="checkbox" id="lPip" checked><span class="lyk"><span class="sw" style="color:var(--oil);border-top-style:solid;border-top-width:3px"></span><span class="sw" style="color:var(--gas);border-top-style:solid;border-top-width:3px"></span></span><span class="lyn">Dutos</span></label>
+      <div class="flt-sub">
+       <div class="flt-pills">
+        <label class="flt-pill" title="24 corredores históricos e estruturais principais"><input type="checkbox" id="lPipMain" checked> Principais</label>
+        <label class="flt-pill" title="Rede interestadual completa da EIA (camada de fundo)"><input type="checkbox" id="lPipSec"> Malha EIA</label>
+        <label class="flt-pill" title="Dutos planejados, parados ou desativados"><input type="checkbox" id="lPlan"> Planejados</label>
+        <label class="flt-pill" title="Espessura proporcional ao fluxo do ano"><input type="checkbox" id="lFlow" checked> Por fluxo</label>
+        <label class="flt-pill" title="Animação de barris, chamas e navios nas rotas"><input type="checkbox" id="lMove" checked> Animação</label>
+       </div>
+      </div>
+     </div>
+     <div class="flt-item">
+      <label class="lyh"><input type="checkbox" id="lHub" checked><span class="lyk"><svg class="refk" viewBox="0 0 30 30" width="15" height="15" aria-hidden="true" style="vertical-align:middle"><rect x="1" y="1" width="28" height="28" rx="7" fill="#8a2d12" stroke="#fff" stroke-width="2"/><path d="M5 24V15l5 3v-3l5 3V8h3v16zM20 24V5h3v19z" fill="#fff"/></svg><span class="hubk"></span></span><span class="lyn" title="O tamanho do ícone de cada refinaria acompanha a capacidade atual de refino">Refinarias, nós e terminais</span></label>
+     </div>
+     <div class="flt-item">
+      <label class="lyh" title="Terminais de GNL, rotas marítimas e portos de destino"><input type="checkbox" id="lSea" checked><span class="lyk"><span class="lngk"></span><span class="sw" style="color:var(--gas);border-top-style:dashed;border-top-width:2px"></span></span><span class="lyn">GNL e rotas marítimas</span></label>
+     </div>
+     <input type="checkbox" id="lPlat" hidden>
+    </div>
+
+    <div class="flt-sec">
+     <div class="flt-sh">Geopolítica</div>
+     <div class="flt-item">
+      <label class="lyh"><input type="checkbox" id="lCtry" checked><span class="lyk"><span class="ctyk"></span></span><span class="lyn">Países vizinhos e parceiros</span></label>
+     </div>
+     <div class="flt-item">
+      <label class="lyh" title="Destaca parceiros comerciais de petróleo e gás dos EUA no ano"><input type="checkbox" id="lTrade" checked><span class="lyk">⇄</span><span class="lyn">Comércio exterior</span></label>
+      <div class="flt-sub">
+       <div class="flt-pills">
+        <label class="flt-pill" title="Volume de petróleo e gás sob o nome dos 5 maiores parceiros do ano"><input type="checkbox" id="lTv"> Volumes no mapa</label>
+       </div>
+      </div>
+     </div>
+     <div class="flt-item">
+      <label class="lyh" title="Acordos, parcerias (🤝) e tensões/sanções (⚔️) no ano"><input type="checkbox" id="lRel"><span class="lyk">🤝</span><span class="lyn">Alianças e tensões</span></label>
+     </div>
+    </div>
+
+    <div class="flt-sec">
+     <div class="flt-sh">Layout</div>
+     <div class="flt-ctrl">
+      <div class="flt-ctrl-row">
+       <span class="flt-ctrl-lbl">Rótulos</span>
+       <div class="flt-seg" id="lblModeSeg" role="group" aria-label="Densidade de rótulos no mapa">
+        <button type="button" data-lm="auto" class="on" title="Revela detalhes conforme o zoom">Auto</button>
+        <button type="button" data-lm="min" title="Apenas grandes polos e hubs estratégicos">Mínimo</button>
+        <button type="button" data-lm="all" title="Todos os rótulos em qualquer zoom">Todos</button>
+        <button type="button" data-lm="off" title="Oculta rótulos de campos, dutos e instalações">Off</button>
+       </div>
+      </div>
+      <details class="flt-fine">
+       <summary>Ajuste fino de rótulos</summary>
+       <div class="flt-fine-grid">
+        <label class="opt"><input type="checkbox" id="lNames" checked> Campos</label>
+        <label class="opt"><input type="checkbox" id="lOps" checked> Operadoras</label>
+        <label class="opt"><input type="checkbox" id="lPname" checked> Dutos</label>
+        <label class="opt"><input type="checkbox" id="lHubN" checked> Instalações</label>
+        <label class="opt" style="grid-column:1/-1"><input type="checkbox" id="lCtryHov"> Países só ao passar o mouse</label>
+       </div>
+      </details>
+     </div>
+     <div class="flt-ctrl">
+      <div class="flt-ctrl-row">
+       <span class="flt-ctrl-lbl">Cidades</span>
+       <div class="flt-seg" id="citySeg" role="group" aria-label="Cidades no mapa">
+        <button type="button" data-ct="off" class="on">Off</button>
+        <button type="button" data-ct="main">Principais</button>
+        <button type="button" data-ct="all">Todas</button>
+       </div>
+       <select id="lCity" aria-label="Quais cidades mostrar" hidden><option value="off" selected>Nenhuma</option><option value="main">Principais</option><option value="all">Todas</option></select>
+      </div>
+     </div>
+     <div class="flt-ctrl">
+      <div class="flt-ctrl-row" id="mlBase" hidden>
+       <span class="flt-ctrl-lbl">Base do mapa</span>
+       <div class="flt-seg" id="baseSeg" role="group" aria-label="Base do mapa">
+        <button type="button" data-bs="flat" class="on">Plano</button>
+        <button type="button" data-bs="relief">Relevo</button>
+       </div>
+       <select id="mlBaseSel" aria-label="Fundo do mapa" hidden><option value="flat" selected>Plano</option><option value="relief">Relevo</option><option value="night">Noturno</option></select>
+      </div>
+      <div class="opt aprow" id="mlRelRow" hidden><label class="flt-slider" title="Intensidade do sombreado do relevo"><span>Relevo</span><input type="range" id="mlRelAmt" aria-label="Intensidade do relevo" min="0" max="100" value="40"><span class="small mut" id="mlRelV">40%</span></label></div>
+      <span class="small lnote mut" id="mlBaseNote"></span>
+      <div class="flt-pills" style="margin-top:2px">
+       <label class="flt-pill" title="Alternar entre fronteiras atuais (com estados) e fronteiras históricas por ano"><input type="checkbox" id="bdHistChk"> Fronteiras históricas</label>
+       <label class="flt-pill" title="Linhas de latitude e longitude a cada 10°"><input type="checkbox" id="lGrat"> Grade lat/lon</label>
+      </div>
+      <select id="bd" aria-label="Fronteiras" hidden><option value="auto" selected>Atual (EUA + Shale)</option><option value="hist">Histórica, pelo ano (base mundial)</option></select>
+     </div>
+    </div>
+   </div>
   </div>
   </div>
   <div class="panel" id="info" hidden></div>
@@ -759,8 +834,9 @@ body.no-fx #cFx,body.no-fx label.opt:has(#cFx),.ly:has(#lPlat){display:none!impo
 <script src="../atlas-shared/vendor/d3.min.js"></script>
 <script src="../atlas-shared/vendor/topojson-client.min.js"></script>
 <script src="../atlas-shared/flags.js?v=sh2"></script>
-<script src="data.js?v=us2"></script>
-<script src="portraits.js?v=us1"></script>
+<script src="data.js?v=us3"></script>
+<script src="subbacias.js?v=us1"></script>
+<script src="portraits.js?v=us2"></script>
 <script>window.ATLAS_I2_CFG={prefix:"atlasEua"};</script>
 <script src="../atlas-shared/chart_style.js?v=sh2"></script>
 <script>
@@ -1023,8 +1099,9 @@ function mapKeyUpdate(){
  const el=$("#mapKey");if(!el)return;
  const m=borderMode(),Y=Math.min(YEAR,2026),items=[];
  items.push(`<span class="mk-i"><i class="mk-sq" style="background:var(--br);border-color:var(--brEdge)"></i>Estados Unidos${m==="hist"&&Y<1992?" (mundo "+Y+")":""}</span>`);
- if(Y>=2003&&$("#lPresal")&&$("#lPresal").checked)items.push(`<span class="mk-i"><i class="mk-sq" style="background:var(--presalFill);border-color:var(--presal);border-width:1.5px;border-style:dashed"></i>Formações de Shale</span>`);
+ if(Y>=2003&&$("#lPresal")&&$("#lPresal").checked)items.push(`<span class="mk-i"><i class="mk-sq" style="background:var(--presalFill);border-color:var(--presal);border-width:1.5px;border-style:dashed"></i>Tight Oil</span><span class="mk-i"><i class="mk-sq" style="background:rgba(217,119,6,.18);border-color:#d97706;border-width:1.5px;border-style:dashed"></i>Shale Gas</span>`);
  const fOn=$("#lFld").checked,pOn=$("#lPip").checked,plOn=$("#lPlan").checked,sOn=$("#lSea").checked,{o,g,r}=prodState();
+ if(fOn&&(!$("#lShale")||$("#lShale").checked)&&Y>=1981)items.push(`<span class="mk-i" title="Campos não convencionais (tight oil e shale gas)"><i class="mk-shale"></i>Shale</span>`);
  if((fOn||pOn||plOn||sOn)&&o)items.push(`<span class="mk-i"><i class="mk-ln" style="border-color:var(--oil)"></i>Petróleo</span>`);
  if((pOn||plOn||sOn)&&r)items.push(`<span class="mk-i"><i class="mk-ln" style="border-color:var(--ref)"></i>Derivados</span>`);
  if((fOn||pOn||plOn||sOn)&&g)items.push(`<span class="mk-i"><i class="mk-ln" style="border-color:var(--gas)"></i>Gás</span>`);
@@ -1756,10 +1833,10 @@ window.__atlasSetProd=setProdMode;
 function syncProd(){const f=$("#lFld").checked,p=$("#lPip").checked||$("#lPlan").checked,{o,g,r}=prodState();
  $("#lOil").checked=f&&o;$("#lGas").checked=f&&g;$("#lPo").checked=p&&o;$("#lPr").checked=p&&r;$("#lPg").checked=p&&g;}
 
-const UIK=["pOil","pGas","pRef","lFld","lReg","lPip","lPipMain","lPipSec","lPlan","lHub","lHubN","lSea","lBas","lPresal","lCtry","lTrade","lTv","lRel","lNames","lGrat","lOps","lFsz","lFlow","lPname","lCtryHov","lMove"],UIS=["bd","lCity","bOp"];
-const VIEWS={geral:{p:"a",on:["lNames","lOps","lHubN","lFld","lPip","lPipMain","lHub","lSea","lBas","lCtry","lTrade","lFsz","lFlow","lPname","lMove"],bd:"auto",lCity:"off",bOp:"20"},
- oil:{p:"o",on:["lNames","lOps","lHubN","lFld","lPip","lPipMain","lHub","lSea","lBas","lCtry","lFsz","lFlow","lPname","lMove"],bd:"auto",lCity:"off",bOp:"20"},
- gas:{p:"g",on:["lNames","lOps","lHubN","lFld","lPip","lPipMain","lHub","lSea","lBas","lCtry","lFsz","lFlow","lPname","lMove"],bd:"auto",lCity:"off",bOp:"20"},
+const UIK=["pOil","pGas","pRef","lFld","lConv","lShale","lReg","lPip","lPipMain","lPipSec","lPlan","lHub","lHubN","lSea","lBas","lPresal","lCtry","lTrade","lTv","lRel","lNames","lGrat","lOps","lFsz","lFlow","lPname","lCtryHov","lMove"],UIS=["bd","lCity","bOp"];
+const VIEWS={geral:{p:"a",on:["lNames","lOps","lHubN","lFld","lConv","lShale","lPip","lPipMain","lHub","lSea","lBas","lCtry","lTrade","lFsz","lFlow","lPname","lMove"],bd:"auto",lCity:"off",bOp:"20"},
+ oil:{p:"o",on:["lNames","lOps","lHubN","lFld","lConv","lShale","lPip","lPipMain","lHub","lSea","lBas","lCtry","lFsz","lFlow","lPname","lMove"],bd:"auto",lCity:"off",bOp:"20"},
+ gas:{p:"g",on:["lNames","lOps","lHubN","lFld","lConv","lShale","lPip","lPipMain","lHub","lSea","lBas","lCtry","lFsz","lFlow","lPname","lMove"],bd:"auto",lCity:"off",bOp:"20"},
  geo:{p:"a",on:["lHubN","lPip","lPipMain","lHub","lSea","lCtry","lTrade","lRel","lFlow"],bd:"auto",lCity:"main"},
  limpo:{p:"a",on:["lCtry"],bd:"auto",lCity:"off"}};
 let VIEW=PERSIST_UI?(store.get("atlasEuaView")||"geral"):"geral";
@@ -1888,7 +1965,7 @@ window.__mlCtx={get PLATS(){return typeof PLATS!=="undefined"?PLATS:[]},get ESC(
  get EXP(){return typeof EXP!=="undefined"?EXP:[]},get REL(){return typeof REL!=="undefined"?REL:[]},tradeAt,tNorm,BCMD,expVisible,bprod,fmtN,trNm,
  get relMap(){return RELNOW},get BASEK(){return BASEK||""},get TRL(){return TRL},relUpdate,
  get FXRM(){return FXRM.matches},infoOpen:()=>!$("#info").hidden,borderMode,histKey,baseKey,get LR(){return LR},get LBLY(){return LBLY},get WT(){return GEOW},get HIST(){return HIST}};
-function loadML(){if(window.mlEngine&&mlEngine.start)return mlEngine.start();const sc=document.createElement("script");sc.src="ml.js?v=us3";sc.onload=()=>mlEngine.start();document.head.appendChild(sc);}
+function loadML(){if(window.mlEngine&&mlEngine.start)return mlEngine.start();const sc=document.createElement("script");sc.src="ml.js?v=us4";sc.onload=()=>mlEngine.start();document.head.appendChild(sc);}
 $("#bd").addEventListener("change",update);
 document.querySelectorAll("[data-pop]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();const el=$("#"+b.dataset.pop);const open=el.hidden;
  document.querySelectorAll(".pop").forEach(x=>x.hidden=true);document.querySelectorAll("[data-pop]").forEach(x=>x.setAttribute("aria-expanded","false"));
@@ -2453,9 +2530,84 @@ readout(null);eraPanel();
 </script>
 <script src="capitulos.js?v=us1"></script>
 <script src="quadros.js?v=us1"></script>
-<script src="fotos.js?v=us1"></script>
+<script src="fotos.js?v=us2"></script>
 <script src="modo_simples.js?v=us1"></script>
 <script src="../atlas-shared/interface2.js?v=sh2"></script>
+<script>
+(()=>{
+ const $=(s)=>document.querySelector(s);
+ const rp=$("#rpFilters"),mp=$("#mapPanel"),fa=rp&&rp.querySelector(".ws-fsec");
+ if(rp&&mp&&fa){
+  const tabs=document.createElement("div");
+  tabs.className="flt-tabs";tabs.setAttribute("role","tablist");
+  tabs.innerHTML='<button type="button" role="tab" data-ftab="map" aria-selected="true" class="on">Mapa</button><button type="button" role="tab" data-ftab="ana" aria-selected="false">Linha do tempo</button>';
+  rp.insertBefore(tabs,rp.firstChild);
+  const setTab=(k)=>{
+   tabs.querySelectorAll("button").forEach(b=>{const on=b.dataset.ftab===k;b.classList.toggle("on",on);b.setAttribute("aria-selected",String(on));});
+   mp.style.display=k==="map"?"":"none";
+   fa.style.display=k==="ana"?"":"none";
+  };
+  tabs.addEventListener("click",e=>{const b=e.target.closest("button[data-ftab]");if(b)setTab(b.dataset.ftab);});
+  setTab("map");
+ }
+ const sb=$('#views button[data-v="simples"]');
+ if(sb){sb.textContent="Essencial";sb.title="Visão limpa: bacias, dutos principais, rotas marítimas e fronteiras";}
+
+ window.__euaLabelMode=window.__euaLabelMode||"auto";
+ const lblSeg=$("#lblModeSeg"),citySeg=$("#citySeg"),baseSeg=$("#baseSeg"),bdChk=$("#bdHistChk");
+ const lCity=$("#lCity"),mlBaseSel=$("#mlBaseSel"),bd=$("#bd");
+
+ function syncLayoutUI(){
+  const lm=window.__euaLabelMode||"auto";
+  if(lblSeg)lblSeg.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.lm===lm));
+  if(citySeg&&lCity)citySeg.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.ct===lCity.value));
+  if(baseSeg&&mlBaseSel){
+   const bv=mlBaseSel.value==="relief"?"relief":"flat";
+   baseSeg.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.bs===bv));
+  }
+  if(bdChk&&bd)bdChk.checked=bd.value==="hist";
+ }
+
+ if(lblSeg){
+  lblSeg.addEventListener("click",e=>{
+   const b=e.target.closest("button[data-lm]");if(!b)return;
+   const m=b.dataset.lm;window.__euaLabelMode=m;
+   const setChk=(id,v)=>{const el=$(id);if(el)el.checked=v;};
+   if(m==="auto"){setChk("#lNames",true);setChk("#lOps",true);setChk("#lPname",true);setChk("#lHubN",true);setChk("#lCtryHov",false);}
+   else if(m==="min"){setChk("#lNames",true);setChk("#lOps",false);setChk("#lPname",false);setChk("#lHubN",true);setChk("#lCtryHov",true);}
+   else if(m==="all"){setChk("#lNames",true);setChk("#lOps",true);setChk("#lPname",true);setChk("#lHubN",true);setChk("#lCtryHov",false);}
+   else if(m==="off"){setChk("#lNames",false);setChk("#lOps",false);setChk("#lPname",false);setChk("#lHubN",false);setChk("#lCtryHov",true);}
+   syncLayoutUI();
+   if($("#lNames"))$("#lNames").dispatchEvent(new Event("change",{bubbles:true}));
+   if(window.mlEngine&&mlEngine.sync)mlEngine.sync();
+  });
+ }
+ if(citySeg&&lCity){
+  citySeg.addEventListener("click",e=>{
+   const b=e.target.closest("button[data-ct]");if(!b)return;
+   lCity.value=b.dataset.ct;syncLayoutUI();
+   lCity.dispatchEvent(new Event("change",{bubbles:true}));
+  });
+ }
+ if(baseSeg&&mlBaseSel){
+  baseSeg.addEventListener("click",e=>{
+   const b=e.target.closest("button[data-bs]");if(!b)return;
+   mlBaseSel.value=b.dataset.bs;syncLayoutUI();
+   mlBaseSel.dispatchEvent(new Event("change",{bubbles:true}));
+  });
+  mlBaseSel.addEventListener("change",syncLayoutUI);
+ }
+ if(bdChk&&bd){
+  bdChk.addEventListener("change",()=>{
+   bd.value=bdChk.checked?"hist":"auto";
+   bd.dispatchEvent(new Event("change",{bubbles:true}));
+  });
+  bd.addEventListener("change",syncLayoutUI);
+ }
+ document.querySelectorAll("#views button, #lyReset").forEach(b=>b.addEventListener("click",()=>setTimeout(syncLayoutUI,0)));
+ syncLayoutUI();
+})();
+</script>
 <script src="fluxos.js?v=us1"></script>
 <script src="boas_vindas.js?v=us1"></script>
 </body>

@@ -99,8 +99,11 @@ Os atlas **não** usam o código da timeline. São páginas estáticas em `publi
 | Rússia | `public/atlas-russia/` (+ `-mobile`) | `data.js` editado à mão, sem script de build | próprio, divergiu muito (~1.300 linhas de diferença do Brasil no `index.html`) |
 | Brasil | `public/atlas-brasil/` (+ `-mobile`) | `scripts/brasil-build/` (editorial, geo, estatísticas) | próprio; é a **referência** do Oriente Médio |
 | Oriente Médio | `public/atlas-oriente-medio/` | `scripts/oriente-medio-build/src.mjs` | **derivado do Brasil** por `engine.cjs` |
+| EUA | `public/atlas-eua/` (+ `-mobile`) | `scripts/eua-build/` | **derivado do Brasil** por `engine.cjs` |
+| Mundo (Integrado) | `public/atlas-mundo/` (só Explorar) | **gerado** de `atlas-brasil/eua/oriente-medio/russia` por `scripts/mundo-build/build.mjs` | próprio e enxuto (`ml.js` + `index.html`) |
 
-- Cores: Rússia vermelho, Brasil amarelo, Oriente Médio verde (`engine.cjs`, função `VERDE`, converte as cores herdadas do Brasil).
+- Cores: Rússia vermelho, Brasil amarelo, Oriente Médio verde (`engine.cjs`, função `VERDE`, converte as cores herdadas do Brasil), EUA azul (`engine.cjs`, `AZUL`). No integrado (`/mundo`), ativos mantêm cor por produto e países exibem as cores dos respectivos atlas locais.
+- **Regra do Atlas Integrado (`/mundo`)**: **nunca editar `public/atlas-mundo/data.js` ou `subbacias.js` manualmente.** Toda edição de conteúdo vai nos atlas originais (`public/atlas-brasil/`, `atlas-eua/`, `atlas-oriente-medio/`, `atlas-russia/`). O `npm run build` roda `prebuild` (`npm run build:mundo`) automaticamente e o `npm test` falha (`test:mundo`) se `atlas-mundo` estiver desatualizado ou editado à mão. Regras de composição/fusão ficam em `scripts/mundo-build/manifest.mjs`.
 - Ativos compartilhados pesados (`vendor/` d3 e maplibre, `world_hi.json`, `world_prod.json`, `sea_mask.json`, `ml_fonts.js`, `base_AAAA.json`): historicamente em `public/atlas-russia/` e reutilizados pelo Brasil; o trabalho do Oriente Médio move os 17 mapas-base para `public/atlas-shared/`. Confira onde estão antes de referenciar.
 - `public/atlas-russia/chart_style.js` (bloco `CFG`) define a aparência do gráfico e é compartilhado entre atlas.
 - Pontos de contato com a timeline: `app/russia/`, `app/brasil/` (incl. `mobile/`), `app/oriente-medio/`, links em `app/page.tsx`. `BrasilFrame`/`RussiaFrame` fazem roteamento para tela ≤ 700 px e sincronizam o link por capítulo (`#c1-2`); `OrienteMedioFrame` ainda não.

@@ -682,52 +682,125 @@ body.chart-fs #chartSec .fig{flex:1 1 auto!important;min-height:180px!important;
    <div id="hint3d" class="small" hidden style="position:absolute;left:12px;bottom:12px;background:var(--card);border:1px solid var(--line);padding:3px 8px;z-index:3">Arraste para girar · roda do mouse para zoom</div>
    <div id="rcol"><div id="ruler" aria-live="polite"></div><div id="cpanel"></div><button type="button" id="cshow" hidden title="Mostrar empresas">+ Empresas</button></div>
   <div class="panel" id="mapPanel" hidden>
-   <h3 aria-level="2"><span>Camadas do mapa</span><span class="lyhd"><button type="button" id="lyReset" title="Voltar à visão padrão">↺ Restaurar</button><button type="button" class="pmin" data-close-map aria-label="Fechar">–</button></span></h3>
-   <div class="vrow"><div class="seg" id="views" role="group" aria-label="Visões prontas"><button data-v="geral" title="Tudo o que importa ligado">Geral</button><button data-v="oil" title="Só petróleo: campos, oleodutos e bacias">Petróleo</button><button data-v="gas" title="Só gás: campos, gasodutos e bacias">Gás</button><button data-v="geo" title="Fronteiras, expansão, comércio e dutos; sem campos nem bacias">Geopolítica</button><button data-v="limpo" title="Só o território e os vizinhos">Limpo</button></div><span class="vcust small" title="Você alterou camadas da visão escolhida. Use ↺ Restaurar para voltar ao padrão.">Personalizada</span></div>
-   <div class="lyl" id="lyList">
-    <div class="ly"><label class="lyh"><input type="checkbox" id="lFld" checked><span class="lyk"><span class="dot" style="background:var(--oil)"></span><span class="dot" style="background:var(--gas);margin-left:-4px"></span></span><span class="lyn">Campos de petróleo e gás <span class="small mut">· vazado: não desenvolvido</span></span></label><button type="button" class="lyx" aria-expanded="false" title="Detalhes dos campos">▸</button>
-     <div class="lysub">
-      <label class="opt" title="Esconde do mapa os campos de importância média e baixa. A produção deles continua nos gráficos e totais."><input type="checkbox" id="lFimp" checked> <span>Só campos principais <span class="small mut">· os demais seguem somados na produção</span></span></label>
-      <label class="opt" title="Dono do recurso, risco e renda do Estado em cada regime"><input type="checkbox" id="lReg"> <span>Cor pelo <b>regime</b> <span class="small mut">· dono, risco e renda</span></span></label><div id="regLeg" class="small" hidden></div>
-      <label class="opt"><input type="checkbox" id="lNames"> Nomes dos campos</label>
-      <label class="opt"><input type="checkbox" id="lOps"> Operadora no ano</label>
-      <label class="opt" title="Área do marcador proporcional à produção média aproximada do campo no ano (gás convertido em barris de óleo equivalente)"><input type="checkbox" id="lFsz" checked> Tamanho pela produção do ano</label>
-     </div></div>
-    <div class="ly"><label class="lyh"><input type="checkbox" id="lPip" checked><span class="lyk"><span class="sw" style="color:var(--oil);border-top-style:solid;border-top-width:3px"></span><span class="sw" style="color:var(--gas);border-top-style:solid;border-top-width:3px"></span></span><span class="lyn">Dutos em operação</span></label><button type="button" class="lyx" aria-expanded="false" title="Detalhes dos dutos">▸</button>
-     <div class="lysub">
-      <label class="opt"><input type="checkbox" id="lPname" checked> Nomes dos dutos</label>
-      <label class="opt"><input type="checkbox" id="lFlow" checked> Espessura pelo fluxo do ano</label>
-      <label class="opt" title="Barris, chamas e navios percorrendo dutos e rotas em operação, da origem ao destino"><input type="checkbox" id="lMove" checked> Movimento nos dutos e rotas</label>
-     </div></div>
-    <div class="ly"><label class="lyh" title="Planejado: tracejado. Parado ou destruído: pontilhado. Sempre na cor do produto."><input type="checkbox" id="lPlan"><span class="lyk"><span class="sw" style="color:var(--oil);border-top-style:dashed;border-top-width:3px"></span><span class="sw" style="color:var(--gas);border-top-style:dotted;border-top-width:4px"></span></span><span class="lyn">Projetos planejados e parados</span></label></div>
-    <div class="ly"><label class="lyh" title="Linhas de latitude e longitude a cada 10°, no Mercator e no globo"><input type="checkbox" id="lGrat"><span class="lyk">#</span><span class="lyn">Linhas de latitude e longitude</span></label></div>
-    <div class="ly"><label class="lyh"><input type="checkbox" id="lHub" checked><span class="lyk"><span class="hubk"></span></span><span class="lyn">Nós e terminais</span></label></div>
-    <div class="ly"><label class="lyh" title="Terminais de GNL (triângulo) e principais rotas de navios-tanque (traço-ponto), na cor do produto"><input type="checkbox" id="lSea" checked><span class="lyk"><span class="lngk"></span><span class="sw" style="color:var(--gas);border-top-style:dashed;border-top-width:2px"></span></span><span class="lyn">GNL e rotas marítimas</span></label></div>
-    <div class="ly"><label class="lyh"><input type="checkbox" id="lBas" checked><span class="lyk"><span class="bask"></span></span><span class="lyn">Bacias sedimentares <span class="small mut">· províncias do USGS</span></span></label><button type="button" class="lyx" aria-expanded="false" title="Detalhes das bacias">▸</button>
-     <div class="lysub">
-      <span class="small lnote" id="basLeg"></span>
-      <div class="opt" style="display:flex;align-items:center;gap:6px;min-height:25px"><label title="Opacidade do preenchimento das bacias" style="display:flex;align-items:center;gap:6px;flex:1">Cor <input type="range" id="bOp" aria-label="Opacidade das bacias" min="10" max="70" step="5" value="20" style="flex:1;height:18px;accent-color:var(--verde)"><span id="bOpV" class="small mut" style="width:2.6em">20%</span></label></div>
-     </div></div>
-    <div class="ly"><label class="lyh lysel" title="Marcos da expansão territorial do Império Russo"><span class="lyk"><span class="dia"></span></span><span class="lyn">Expansão do Império</span><select id="lExp" aria-label="Quando mostrar os marcos da expansão do Império"><option value="imp" selected>Só até 1917</option><option value="all">Sempre</option><option value="off">Desligada</option></select></label></div>
-    <div class="ly"><label class="lyh"><input type="checkbox" id="lCtry" checked><span class="lyk"><span class="ctyk"></span></span><span class="lyn">Países e povos vizinhos</span></label><button type="button" class="lyx" aria-expanded="false" title="Detalhes dos países">▸</button>
-     <div class="lysub">
-      <label class="opt" title="Os nomes dos outros países ficam ocultos e aparecem ao passar o mouse perto de cada um (Rússia e URSS ficam sempre)"><input type="checkbox" id="lCtryHov"> Nomes só ao passar o mouse</label>
-     </div></div>
-    <div class="ly"><label class="lyh" title="Quadro com os países que compravam e vendiam petróleo e gás da Rússia/URSS no ano; os nomes desses países ficam destacados no mapa"><input type="checkbox" id="lTrade" checked><span class="lyk">⇄</span><span class="lyn">Comércio exterior</span></label><button type="button" class="lyx" aria-expanded="false" title="Detalhes do comércio">▸</button>
-     <div class="lysub">
-      <label class="opt" title="Volume de petróleo e gás sob o nome dos 5 maiores parceiros do ano"><input type="checkbox" id="lTv"> Volume sob o nome dos parceiros</label>
-     </div></div>
-    <div class="ly"><label class="lyh" title="Aliados (🤝, azul claro) e inimigos em guerra, conflito ou Guerra Fria (⚔️, hachurado vermelho) da Rússia/URSS no ano; clique no nome para ler"><input type="checkbox" id="lRel"><span class="lyk">🤝</span><span class="lyn">Alianças e guerras</span></label></div>
-    <div class="ly"><label class="lyh lysel" title="Principais: a capital de cada época e as cidades russas com mais de 1 milhão de habitantes. Todas: também polos de petróleo e gás, portos e capitais vizinhas. Nomes mudam com a época."><span class="lyk"><span class="cityk"></span></span><span class="lyn">Cidades</span><select id="lCity" aria-label="Quais cidades mostrar"><option value="off" selected>Nenhuma</option><option value="main">Principais</option><option value="all">Todas</option></select></label></div>
+   <div class="flt-top">
+    <div class="vrow"><div class="seg" id="views" role="group" aria-label="Visões prontas"><button data-v="geral" title="Tudo o que importa ligado">Completo</button><button data-v="geo" title="Fronteiras, expansão, comércio e dutos; sem campos nem bacias">Geopolítica</button><button data-v="limpo" title="Só o território e os vizinhos">Limpo</button></div><span class="vcust small" title="Você alterou camadas da visão escolhida. Use ↺ Restaurar para voltar ao padrão.">Personalizada</span></div>
+    <button type="button" id="lyReset" title="Voltar à visão padrão">↺ Restaurar</button>
+    <button type="button" class="pmin" data-close-map aria-label="Fechar">–</button>
    </div>
-   <details id="aparDet" class="advdet"><summary>Aparência <span class="small mut">· fronteiras, fundo e relevo</span></summary>
-    <label class="opt sel"><span>Fronteiras</span><select id="bd" aria-label="Fronteiras">
-    <option value="auto" selected>Histórica, pelo ano</option><option value="emp">Império (1914)</option><option value="ussr">URSS</option><option value="ru">Rússia atual</option></select></label>
-    <div id="mlBase" hidden>
-    <label class="opt sel"><span>Fundo</span><select id="mlBaseSel" aria-label="Fundo do mapa"><option value="flat" selected>Plano</option><option value="relief">Relevo</option><option value="night">Noturno</option></select></label>
-    <div class="opt aprow" id="mlRelRow"><label title="Intensidade do sombreado do relevo"><span>Relevo</span><input type="range" id="mlRelAmt" aria-label="Intensidade do relevo" min="0" max="100" value="40"><span class="small mut" id="mlRelV">40%</span></label></div>
-    <span class="small lnote mut" id="mlBaseNote"></span></div>
-   </details>
+
+   <div class="lyl" id="lyList">
+    <div class="flt-sec">
+     <div class="flt-sh">Energia</div>
+     <div class="flt-item">
+      <label class="lyh"><input type="checkbox" id="lBas" checked><span class="lyk"><span class="bask"></span></span><span class="lyn">Bacias sedimentares <span class="small mut">· províncias do USGS</span></span></label>
+      <div class="flt-sub col">
+       <label class="flt-slider" title="Opacidade do preenchimento das bacias"><span>Opacidade</span><input type="range" id="bOp" aria-label="Opacidade das bacias" min="10" max="70" step="5" value="20"><span id="bOpV" class="small mut" style="width:2.6em;text-align:right">20%</span></label>
+       <span class="small lnote" id="basLeg"></span>
+      </div>
+     </div>
+     <div class="flt-item">
+      <label class="lyh"><input type="checkbox" id="lFld" checked><span class="lyk"><span class="dot" style="background:var(--oil)"></span><span class="dot" style="background:var(--gas);margin-left:-4px"></span></span><span class="lyn">Campos de petróleo e gás <span class="small mut">· vazado: não desenvolvido</span></span></label>
+      <div class="flt-sub col">
+       <div class="flt-pills">
+        <label class="flt-pill" title="Esconde campos secundários do mapa; produção segue somada nos gráficos"><input type="checkbox" id="lFimp" checked> Só principais</label>
+        <label class="flt-pill" title="Área do marcador proporcional à produção média aproximada do campo no ano (gás convertido em barris de óleo equivalente)"><input type="checkbox" id="lFsz" checked> Por produção</label>
+        <label class="flt-pill" title="Colorir campos pelo regime regulatório (dono do recurso, risco e renda do Estado)"><input type="checkbox" id="lReg"> Por regime</label>
+       </div>
+       <div id="regLeg" class="small" hidden></div>
+      </div>
+     </div>
+     <div class="flt-item">
+      <label class="lyh"><input type="checkbox" id="lPip" checked><span class="lyk"><span class="sw" style="color:var(--oil);border-top-style:solid;border-top-width:3px"></span><span class="sw" style="color:var(--gas);border-top-style:solid;border-top-width:3px"></span></span><span class="lyn">Dutos</span></label>
+      <div class="flt-sub">
+       <div class="flt-pills">
+        <label class="flt-pill" title="Dutos planejados, parados ou destruídos"><input type="checkbox" id="lPlan"> Planejados</label>
+        <label class="flt-pill" title="Espessura proporcional ao fluxo do ano"><input type="checkbox" id="lFlow" checked> Por fluxo</label>
+        <label class="flt-pill" title="Barris, chamas e navios percorrendo dutos e rotas em operação"><input type="checkbox" id="lMove" checked> Animação</label>
+       </div>
+      </div>
+     </div>
+     <div class="flt-item">
+      <label class="lyh"><input type="checkbox" id="lHub" checked><span class="lyk"><span class="hubk"></span></span><span class="lyn">Refinarias, nós e terminais</span></label>
+     </div>
+     <div class="flt-item">
+      <label class="lyh" title="Terminais de GNL, rotas marítimas e portos de destino"><input type="checkbox" id="lSea" checked><span class="lyk"><span class="lngk"></span><span class="sw" style="color:var(--gas);border-top-style:dashed;border-top-width:2px"></span></span><span class="lyn">GNL e rotas marítimas</span></label>
+     </div>
+    </div>
+
+    <div class="flt-sec">
+     <div class="flt-sh">Geopolítica</div>
+     <div class="flt-item">
+      <label class="lyh"><input type="checkbox" id="lCtry" checked><span class="lyk"><span class="ctyk"></span></span><span class="lyn">Países e povos vizinhos</span></label>
+     </div>
+     <div class="flt-item">
+      <label class="lyh" title="Quadro com os países que compravam e vendiam petróleo e gás da Rússia/URSS no ano"><input type="checkbox" id="lTrade" checked><span class="lyk">⇄</span><span class="lyn">Comércio exterior</span></label>
+      <div class="flt-sub">
+       <div class="flt-pills">
+        <label class="flt-pill" title="Volume de petróleo e gás sob o nome dos 5 maiores parceiros do ano"><input type="checkbox" id="lTv"> Volumes no mapa</label>
+       </div>
+      </div>
+     </div>
+     <div class="flt-item">
+      <label class="lyh" title="Aliados (🤝, azul claro) e inimigos em guerra, conflito ou Guerra Fria (⚔️, hachurado vermelho) da Rússia/URSS no ano"><input type="checkbox" id="lRel"><span class="lyk">🤝</span><span class="lyn">Alianças e guerras</span></label>
+     </div>
+     <div class="flt-item">
+      <label class="lyh lysel" title="Marcos da expansão territorial do Império Russo"><span class="lyk"><span class="dia"></span></span><span class="lyn">Expansão do Império</span><select id="lExp" aria-label="Quando mostrar os marcos da expansão do Império"><option value="imp" selected>Só até 1917</option><option value="all">Sempre</option><option value="off">Desligada</option></select></label>
+     </div>
+    </div>
+
+    <div class="flt-sec">
+     <div class="flt-sh">Layout</div>
+     <div class="flt-ctrl">
+      <div class="flt-ctrl-row">
+       <span class="flt-ctrl-lbl">Rótulos</span>
+       <div class="flt-seg" id="lblModeSeg" role="group" aria-label="Densidade de rótulos no mapa">
+        <button type="button" data-lm="auto" class="on" title="Revela detalhes conforme o zoom">Auto</button>
+        <button type="button" data-lm="min" title="Apenas grandes polos e hubs estratégicos">Mínimo</button>
+        <button type="button" data-lm="all" title="Todos os rótulos em qualquer zoom">Todos</button>
+        <button type="button" data-lm="off" title="Oculta rótulos de campos, dutos e instalações">Off</button>
+       </div>
+      </div>
+      <details class="flt-fine">
+       <summary>Ajuste fino de rótulos</summary>
+       <div class="flt-fine-grid">
+        <label class="opt"><input type="checkbox" id="lNames" checked> Campos</label>
+        <label class="opt"><input type="checkbox" id="lOps" checked> Operadoras</label>
+        <label class="opt"><input type="checkbox" id="lPname" checked> Dutos</label>
+        <label class="opt"><input type="checkbox" id="lHubN" checked> Instalações</label>
+        <label class="opt" style="grid-column:1/-1"><input type="checkbox" id="lCtryHov"> Países só ao passar o mouse</label>
+       </div>
+      </details>
+     </div>
+     <div class="flt-ctrl">
+      <div class="flt-ctrl-row">
+       <span class="flt-ctrl-lbl">Cidades</span>
+       <div class="flt-seg" id="citySeg" role="group" aria-label="Cidades no mapa">
+        <button type="button" data-ct="off" class="on">Off</button>
+        <button type="button" data-ct="main">Principais</button>
+        <button type="button" data-ct="all">Todas</button>
+       </div>
+       <select id="lCity" aria-label="Quais cidades mostrar" hidden><option value="off" selected>Nenhuma</option><option value="main">Principais</option><option value="all">Todas</option></select>
+      </div>
+     </div>
+     <div class="flt-ctrl">
+      <div class="flt-ctrl-row" id="mlBase" hidden>
+       <span class="flt-ctrl-lbl">Base do mapa</span>
+       <div class="flt-seg" id="baseSeg" role="group" aria-label="Base do mapa">
+        <button type="button" data-bs="flat" class="on">Plano</button>
+        <button type="button" data-bs="relief">Relevo</button>
+       </div>
+       <select id="mlBaseSel" aria-label="Fundo do mapa" hidden><option value="flat" selected>Plano</option><option value="relief">Relevo</option><option value="night">Noturno</option></select>
+      </div>
+      <div class="opt aprow" id="mlRelRow" hidden><label class="flt-slider" title="Intensidade do sombreado do relevo"><span>Relevo</span><input type="range" id="mlRelAmt" aria-label="Intensidade do relevo" min="0" max="100" value="40"><span class="small mut" id="mlRelV">40%</span></label></div>
+      <span class="small lnote mut" id="mlBaseNote"></span>
+      <div class="flt-pills" style="margin-top:2px">
+       <label class="flt-pill" title="Alternar entre fronteiras históricas por ano e Rússia atual"><input type="checkbox" id="bdHistChk" checked> Fronteiras históricas</label>
+       <label class="flt-pill" title="Linhas de latitude e longitude a cada 10°"><input type="checkbox" id="lGrat"> Grade lat/lon</label>
+      </div>
+      <select id="bd" aria-label="Fronteiras" hidden><option value="auto" selected>Histórica, pelo ano</option><option value="emp">Império (1914)</option><option value="ussr">URSS</option><option value="ru">Rússia atual</option></select>
+     </div>
+    </div>
+   </div>
   </div>
   </div>
   <div class="panel" id="info" hidden></div>
@@ -1600,11 +1673,11 @@ window.__atlasSetProd=setProdMode;
 function syncProd(){const f=$("#lFld").checked,p=$("#lPip").checked||$("#lPlan").checked,{o,g,r}=prodState();
  $("#lOil").checked=f&&o;$("#lGas").checked=f&&g;$("#lPo").checked=p&&o;$("#lPg").checked=p&&g;if($("#lPr"))$("#lPr").checked=p&&r;}
 // visões prontas: um clique ajusta todas as camadas
-const UIK=["pOil","pGas","pRef","lFld","lReg","lPip","lPlan","lHub","lSea","lBas","lCtry","lTrade","lTv","lRel","lNames","lGrat","lOps","lFsz","lFlow","lPname","lCtryHov","lMove"],UIS=["bd","lExp","lCity","bOp"];
-const VIEWS={geral:{p:"a",on:["lFld","lPip","lHub","lSea","lBas","lCtry","lTrade","lFsz","lFlow","lPname","lMove"],bd:"auto",lExp:"imp",lCity:"off",bOp:"20"},
- oil:{p:"o",on:["lFld","lPip","lHub","lSea","lBas","lCtry","lFsz","lFlow","lPname","lMove"],bd:"auto",lExp:"off",lCity:"off",bOp:"20"},
- gas:{p:"g",on:["lFld","lPip","lHub","lSea","lBas","lCtry","lFsz","lFlow","lPname","lMove"],bd:"auto",lExp:"off",lCity:"off",bOp:"20"},
- geo:{p:"a",on:["lPip","lHub","lSea","lCtry","lTrade","lRel","lFlow"],bd:"auto",lExp:"all",lCity:"main"},
+const UIK=["pOil","pGas","pRef","lFld","lReg","lPip","lPlan","lHub","lHubN","lSea","lBas","lCtry","lTrade","lTv","lRel","lNames","lGrat","lOps","lFsz","lFlow","lPname","lCtryHov","lMove"],UIS=["bd","lExp","lCity","bOp"];
+const VIEWS={geral:{p:"a",on:["lNames","lOps","lHubN","lFld","lPip","lHub","lSea","lBas","lCtry","lTrade","lFsz","lFlow","lPname","lMove"],bd:"auto",lExp:"imp",lCity:"off",bOp:"20"},
+ oil:{p:"o",on:["lNames","lOps","lHubN","lFld","lPip","lHub","lSea","lBas","lCtry","lFsz","lFlow","lPname","lMove"],bd:"auto",lExp:"off",lCity:"off",bOp:"20"},
+ gas:{p:"g",on:["lNames","lOps","lHubN","lFld","lPip","lHub","lSea","lBas","lCtry","lFsz","lFlow","lPname","lMove"],bd:"auto",lExp:"off",lCity:"off",bOp:"20"},
+ geo:{p:"a",on:["lHubN","lPip","lHub","lSea","lCtry","lTrade","lRel","lFlow"],bd:"auto",lExp:"all",lCity:"main"},
  limpo:{p:"a",on:["lCtry"],bd:"auto",lExp:"off",lCity:"off"}};
 let VIEW=PERSIST_UI?(store.get("atlasView")||"geral"):"geral";
 function markView(){document.querySelectorAll("#views button").forEach(b=>b.classList.toggle("on",b.dataset.v===VIEW));}
@@ -2332,6 +2405,81 @@ readout(null);eraPanel();
 <script src="fotos.js?v=ws9"></script>
 <script src="modo_simples.js?v=ws19"></script>
 <script src="../atlas-shared/interface2.js?v=sh2"></script>
+<script>
+(()=>{
+ const $=(s)=>document.querySelector(s);
+ const rp=$("#rpFilters"),mp=$("#mapPanel"),fa=rp&&rp.querySelector(".ws-fsec");
+ if(rp&&mp&&fa){
+  const tabs=document.createElement("div");
+  tabs.className="flt-tabs";tabs.setAttribute("role","tablist");
+  tabs.innerHTML='<button type="button" role="tab" data-ftab="map" aria-selected="true" class="on">Mapa</button><button type="button" role="tab" data-ftab="ana" aria-selected="false">Linha do tempo</button>';
+  rp.insertBefore(tabs,rp.firstChild);
+  const setTab=(k)=>{
+   tabs.querySelectorAll("button").forEach(b=>{const on=b.dataset.ftab===k;b.classList.toggle("on",on);b.setAttribute("aria-selected",String(on));});
+   mp.style.display=k==="map"?"":"none";
+   fa.style.display=k==="ana"?"":"none";
+  };
+  tabs.addEventListener("click",e=>{const b=e.target.closest("button[data-ftab]");if(b)setTab(b.dataset.ftab);});
+  setTab("map");
+ }
+ const sb=$('#views button[data-v="simples"]');
+ if(sb){sb.textContent="Essencial";sb.title="Visão limpa: bacias, dutos principais, rotas marítimas e fronteiras";}
+
+ window.__atlasLabelMode=window.__atlasLabelMode||"auto";
+ const lblSeg=$("#lblModeSeg"),citySeg=$("#citySeg"),baseSeg=$("#baseSeg"),bdChk=$("#bdHistChk");
+ const lCity=$("#lCity"),mlBaseSel=$("#mlBaseSel"),bd=$("#bd");
+
+ function syncLayoutUI(){
+  const lm=window.__atlasLabelMode||"auto";
+  if(lblSeg)lblSeg.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.lm===lm));
+  if(citySeg&&lCity)citySeg.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.ct===lCity.value));
+  if(baseSeg&&mlBaseSel){
+   const bv=mlBaseSel.value==="relief"?"relief":"flat";
+   baseSeg.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.bs===bv));
+  }
+  if(bdChk&&bd)bdChk.checked=bd.value!=="ru";
+ }
+
+ if(lblSeg){
+  lblSeg.addEventListener("click",e=>{
+   const b=e.target.closest("button[data-lm]");if(!b)return;
+   const m=b.dataset.lm;window.__atlasLabelMode=m;
+   const setChk=(id,v)=>{const el=$(id);if(el)el.checked=v;};
+   if(m==="auto"){setChk("#lNames",true);setChk("#lOps",true);setChk("#lPname",true);setChk("#lHubN",true);setChk("#lCtryHov",false);}
+   else if(m==="min"){setChk("#lNames",true);setChk("#lOps",false);setChk("#lPname",false);setChk("#lHubN",true);setChk("#lCtryHov",true);}
+   else if(m==="all"){setChk("#lNames",true);setChk("#lOps",true);setChk("#lPname",true);setChk("#lHubN",true);setChk("#lCtryHov",false);}
+   else if(m==="off"){setChk("#lNames",false);setChk("#lOps",false);setChk("#lPname",false);setChk("#lHubN",false);setChk("#lCtryHov",true);}
+   syncLayoutUI();
+   if($("#lNames"))$("#lNames").dispatchEvent(new Event("change",{bubbles:true}));
+   if(window.mlEngine&&mlEngine.sync)mlEngine.sync();
+  });
+ }
+ if(citySeg&&lCity){
+  citySeg.addEventListener("click",e=>{
+   const b=e.target.closest("button[data-ct]");if(!b)return;
+   lCity.value=b.dataset.ct;syncLayoutUI();
+   lCity.dispatchEvent(new Event("change",{bubbles:true}));
+  });
+ }
+ if(baseSeg&&mlBaseSel){
+  baseSeg.addEventListener("click",e=>{
+   const b=e.target.closest("button[data-bs]");if(!b)return;
+   mlBaseSel.value=b.dataset.bs;syncLayoutUI();
+   mlBaseSel.dispatchEvent(new Event("change",{bubbles:true}));
+  });
+  mlBaseSel.addEventListener("change",syncLayoutUI);
+ }
+ if(bdChk&&bd){
+  bdChk.addEventListener("change",()=>{
+   bd.value=bdChk.checked?"auto":"ru";
+   bd.dispatchEvent(new Event("change",{bubbles:true}));
+  });
+  bd.addEventListener("change",syncLayoutUI);
+ }
+ document.querySelectorAll("#views button, #lyReset").forEach(b=>b.addEventListener("click",()=>setTimeout(syncLayoutUI,0)));
+ syncLayoutUI();
+})();
+</script>
 <script src="fluxos.js?v=ws11"></script>
 <script src="boas_vindas.js?v=ws7"></script>
 </body>

@@ -84,13 +84,13 @@ h=rep(h,'<title>Atlas Geopolítico do Brasil</title>',
 h=rep(h,'IDEA: mapa edge-to-edge centrado no Brasil e Atlântico Sul, linha do tempo sincronizada (1858–hoje)',
   'IDEA: mapa edge-to-edge centrado nos Estados Unidos, linha do tempo sincronizada (1859–hoje)');
 h=rep(h,'--br:#2f6fd642;--brEdge:#1d4ed8;--empInk:#111418;--card:#fffffff2;',
-  '--br:#2f6fd638;--brEdge:#1d4ed8;--presal:#0e7490;--presalFill:#0891b224;--empInk:#111418;--card:#fffffff2;');
+  '--br:#2f6fd61e;--brEdge:#1d4ed8;--presal:#0e7490;--presalFill:#0891b224;--empInk:#111418;--card:#fffffff2;');
 h=rep(h,'--gEu:#c2185b;--gJkm:#1565c0;--plan:#75787b;--hist:#2f6fd6;--histInk:#111418;--border:#1d4ed8}',
   '--gHh:#0284c7;--gEu:#c2185b;--gJkm:#1565c0;--plan:#75787b;--hist:#2f6fd6;--histInk:#111418;--border:#1d4ed8}');
 h=rep(h,'--cbord:#6f7a8f;--br:#2f6fd63d;--brEdge:#60a5fa;\n  --empInk:#ffd700;--card:#141a28f2;--oil:#e2e5ea;--ref:#ff8c42;--gasEdge:#1a1a1a;--gas:#ffd23f;\n  --fx:#be95ff;--chOil:#f1f3f7;--chGas:#ffd23f;--chGasTx:#ffd23f;--chBrent:#6fb1d6;--gEu:#f06292;--gJkm:#64b5f6;--plan:#8d9093;--histInk:#2f6fd6}',
   '--cbord:#6f7a8f;--br:#2f6fd638;--brEdge:#60a5fa;--presal:#38bdf8;--presalFill:#0891b224;--verde:#60a5fa;--border:#3b82f6;\n  --empInk:#ffd700;--card:#141a28f2;--oil:#e2e5ea;--ref:#ff8c42;--gasEdge:#1a1a1a;--gas:#ffd23f;\n  --fx:#be95ff;--chOil:#f1f3f7;--chGas:#ffd23f;--chGasTx:#ffd23f;--chBrent:#6fb1d6;--gHh:#38bdf8;--gEu:#f06292;--gJkm:#64b5f6;--plan:#8d9093;--histInk:#60a5fa}');
 h=rep(h,'--br:#2f6fd642;--brEdge:#1d4ed8;\n --empInk:#111418;--card:#fffffff2;--oil:#232629;--ref:#d95f02;--gasEdge:#6b4c00;--gas:#ffbf00;\n --fx:#8a3ffc;--chOil:#111418;--chGas:#f7b500;--chGasTx:#8a6500;--chBrent:#2a6f97;--gEu:#c2185b;--gJkm:#1565c0;--plan:#75787b;--histInk:#111418}',
-  '--br:#2f6fd638;--brEdge:#1d4ed8;--presal:#0e7490;--presalFill:#0891b224;\n --empInk:#111418;--card:#fffffff2;--oil:#232629;--ref:#d95f02;--gasEdge:#6b4c00;--gas:#ffbf00;\n --fx:#8a3ffc;--chOil:#111418;--chGas:#f7b500;--chGasTx:#8a6500;--chBrent:#2a6f97;--gHh:#0284c7;--gEu:#c2185b;--gJkm:#1565c0;--plan:#75787b;--histInk:#111418}');
+  '--br:#2f6fd61e;--brEdge:#1d4ed8;--presal:#0e7490;--presalFill:#0891b224;\n --empInk:#111418;--card:#fffffff2;--oil:#232629;--ref:#d95f02;--gasEdge:#6b4c00;--gas:#ffbf00;\n --fx:#8a3ffc;--chOil:#111418;--chGas:#f7b500;--chGasTx:#8a6500;--chBrent:#2a6f97;--gHh:#0284c7;--gEu:#c2185b;--gJkm:#1565c0;--plan:#75787b;--histInk:#111418}');
 h=rep(h,'--cbord:#6f7a8f;--br:#2f6fd63d;--brEdge:#60a5fa;\n --empInk:#ffd700;--card:#141a28f2;--oil:#e2e5ea;--ref:#ff8c42;--gasEdge:#1a1a1a;--gas:#ffd23f;\n --fx:#be95ff;--chOil:#f1f3f7;--chGas:#ffd23f;--chGasTx:#ffd23f;--chBrent:#6fb1d6;--gEu:#f06292;--gJkm:#64b5f6;--plan:#8d9093;--histInk:#2f6fd6}',
   '--cbord:#6f7a8f;--br:#2f6fd638;--brEdge:#60a5fa;--presal:#38bdf8;--presalFill:#0891b224;--verde:#60a5fa;--border:#3b82f6;\n --empInk:#ffd700;--card:#141a28f2;--oil:#e2e5ea;--ref:#ff8c42;--gasEdge:#1a1a1a;--gas:#ffd23f;\n --fx:#be95ff;--chOil:#f1f3f7;--chGas:#ffd23f;--chGasTx:#ffd23f;--chBrent:#6fb1d6;--gHh:#38bdf8;--gEu:#f06292;--gJkm:#64b5f6;--plan:#8d9093;--histInk:#60a5fa}');
 h=rep(h,'</style>\n<link rel="stylesheet" href="modo_simples.css',
@@ -174,7 +174,7 @@ h=rep(h,'aria-label="Gráfico de produção de petróleo e gás do Brasil, preç
 
 // scripts locais
 h=rep(h,/<script src="data\.js[\s\S]*?<script src="\.\.\/atlas-shared\/chart_style\.js\?v=sh\d+"><\/script>/,
-  '<script src="data.js?v=us2"></script>\n<script src="portraits.js?v=us1"></script>\n<script>window.ATLAS_I2_CFG={prefix:"atlasEua"};</script>\n<script src="../atlas-shared/chart_style.js?v=sh2"></script>');
+  '<script src="data.js?v=us3"></script>\n<script src="subbacias.js?v=us1"></script>\n<script src="portraits.js?v=us1"></script>\n<script>window.ATLAS_I2_CFG={prefix:"atlasEua"};</script>\n<script src="../atlas-shared/chart_style.js?v=sh2"></script>');
 h=rep(h,/<script src="capitulos\.js[\s\S]*<\/body>/,
   '<script src="capitulos.js?v=us1"></script>\n<script src="quadros.js?v=us1"></script>\n<script src="fotos.js?v=us1"></script>\n<script src="modo_simples.js?v=us1"></script>\n<script src="../atlas-shared/interface2.js?v=sh2"></script>\n<script src="fluxos.js?v=us1"></script>\n<script src="boas_vindas.js?v=us1"></script>\n</body>');
 
@@ -398,7 +398,7 @@ m=rep(m,'const ALW=["Brasil"];','const ALW=["Estados Unidos"];');
 m=rep(m,'geometries:wtopo.objects.countries.geometries.filter(x=>String(x.id)==="076"||Number(x.id)===76)',
   'geometries:wtopo.objects.countries.geometries.filter(x=>String(x.id)==="840"||Number(x.id)===840)');
 m=rep(m,'if(C.BR_STATES)setUf(C.BR_STATES);\n         else fetchJson("br_states.json").then(st=>{if(st&&st.objects&&st.objects.BRUF)setUf(topojson.mesh(st,st.objects.BRUF,(a,b)=>a!==b));}).catch(()=>{});}',
-  'if(C.BR_STATES)setUf(C.BR_STATES);}');
+  'if(C.BR_STATES)setUf(C.BR_STATES);\n         else fetchJson("us_states.json").then(st=>{if(st&&st.objects&&st.objects.states)setUf(topojson.mesh(st,st.objects.states,(a,b)=>a!==b));}).catch(()=>{});}');
 m=rep(m,'map.getSource("presal").setData(feat(C.PRESAL_POLY,{n:"Polígono do Pré-Sal"}));\n          // rótulo no setor sul, abaixo dos campos de Bacalhau e Merluza, para não disputar espaço\n          const c0=[-44.6,-26.3];\n          if(c0&&isFinite(c0[0])&&isFinite(c0[1]))map.getSource("presallab").setData(feat(pt(c0),{n:"Polígono do Pré-Sal"}));',
   'map.getSource("presal").setData(feat(C.PRESAL_POLY,{n:"Formações de Shale"}));\n          const c0=[-99.5,32.5];\n          if(c0&&isFinite(c0[0])&&isFinite(c0[1]))map.getSource("presallab").setData(feat(pt(c0),{n:"Formações de Shale"}));');
 m=rep(m,'.filter(d=>d[0]!=="Brasil")','.filter(d=>d[0]!=="Estados Unidos")');

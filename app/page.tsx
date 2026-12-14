@@ -23,11 +23,67 @@ export default function HomePage() {
               Geopolítica da Energia
             </h1>
             <p className="mt-3 text-sm sm:text-base text-content-secondary leading-relaxed">
-              Escolha um dos estudos interativos abaixo para explorar a cronologia histórica do petróleo ou os atlas cartográficos da Rússia, do Brasil, do Oriente Médio e dos Estados Unidos.
+              Escolha um dos estudos interativos abaixo para explorar a cronologia histórica do petróleo, o mapa mundial integrado ou os atlas cartográficos da Rússia, do Brasil, do Oriente Médio e dos Estados Unidos.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+            {/* Card 0: Mapa Mundial Integrado */}
+            <Link
+              href="/mundo"
+              className="group relative flex flex-col justify-between rounded-2xl border border-line bg-surface p-6 sm:p-8 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-line-strong hover:shadow-panel focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-content-primary"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-4 mb-6">
+                  <span
+                    className="h-1 w-16 rounded-full"
+                    style={{
+                      background:
+                        "linear-gradient(90deg, #d52b1e 0%, #2563eb 33%, #008542 66%, #e0a101 100%)",
+                    }}
+                    aria-hidden="true"
+                  />
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="w-5 h-5 text-content-secondary"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M3 12h18" />
+                    <path d="M12 3a14 14 0 0 0 0 18" />
+                    <path d="M12 3a14 14 0 0 1 0 18" />
+                  </svg>
+                </div>
+
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-content-tertiary">
+                  Visão Global · 1806–Hoje
+                </p>
+                <h2 className="mt-2 text-xl sm:text-2xl font-bold tracking-tight text-content-primary">
+                  Atlas Geopolítico Mundial
+                </h2>
+                <p className="mt-3 text-sm text-content-secondary leading-relaxed">
+                  Mapa Explorar integrado com todos os campos, dutos, bacias, terminais de GNL, empresas globais e séries de produção dos quatro atlas específicos.
+                </p>
+              </div>
+
+              <div className="mt-8 pt-5 border-t border-line-subtle flex items-center justify-between">
+                <span className="text-sm font-semibold text-content-primary inline-flex items-center gap-1.5">
+                  Explorar Mapa Global
+                  <span className="transition-transform group-hover:translate-x-1" aria-hidden="true">
+                    →
+                  </span>
+                </span>
+                <span className="text-xs text-content-tertiary">
+                  4 atlas integrados
+                </span>
+              </div>
+            </Link>
+
             {/* Card 1: Timeline do Petróleo */}
             <Link
               href="/timeline"

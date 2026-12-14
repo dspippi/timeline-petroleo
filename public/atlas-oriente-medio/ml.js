@@ -381,7 +381,7 @@ function addLayers(){
   A({id:"pipe-tgp1",type:"line",source:"pipes",filter:TG_PLAN,layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":"#ffffff","line-width":["+",["get","w"],3.5],"line-opacity":.88,"line-blur":.5}});
   A({id:"sea-l",type:"line",source:"sea",layout:{"line-cap":"round","line-join":"round"},paint:{"line-width":["get","w"],"line-opacity":["get","op"],"line-dasharray":[4.2,3.0],"line-color":["get","c"]}});
   ["sea-tg3","sea-tg1","sea-g3","sea-g2","sea-g1","sea-l"].forEach(id=>map.getLayer(id)&&map.setPaintProperty(id,"line-offset",["get","off"])); // faixas paralelas das rotas (SEA_OFF)
-  const pl=(id,st,dash)=>A({id,type:"line",source:"pipes",filter:["==",["get","s"],st],layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":["get","c"],"line-width":["get","w"],"line-opacity":["get","op"],...(dash?{"line-dasharray":dash}:{})}});
+  const pl=(id,st,dash)=>A({id,type:"line",source:"pipes",filter:["==",["get","s"],st],layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":["get","c"],"line-width":["interpolate",["linear"],["zoom"],2.5,["*",.55,["get","w"]],4.2,["*",.75,["get","w"]],5.8,["get","w"]],"line-opacity":["get","op"],...(dash?{"line-dasharray":dash}:{})}});
   A({id:"pipe-dead-bg",type:"line",source:"pipes",filter:["==",["get","s"],"dead"],layout:{"line-cap":"round","line-join":"round"},paint:{"line-width":["+",["get","w"],1.6],"line-opacity":["*",.32,["get","op"]],"line-dasharray":[0,2.5]}},{"line-color":()=>col("light-dark(#7a1c1c,#ff6b6b)")});
   A({id:"esc-l",type:"line",source:"esc",layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":["get","c"],"line-width":["interpolate",["linear"],["zoom"],4,.9,9,2.2],"line-opacity":.85,"line-dasharray":[3,1.5]}});
   pl("pipe-dead","dead",[0,2.5]);pl("pipe-plan","plan",[2.8,2.1]);pl("pipe-on","on",null);
@@ -434,9 +434,9 @@ function addLayers(){
   A({id:"subbas-t",type:"symbol",source:"subbasl",minzoom:5.2,layout:lay({"text-field":["get","n"],"text-size":11.5,"text-max-width":6,"text-letter-spacing":.02}),paint:{"text-color":["get","col"],"text-halo-width":2,"text-opacity":["interpolate",["linear"],["zoom"],5.2,0,5.8,1]}},{"text-halo-color":()=>col("light-dark(#ffffff,#0f172a)")});
   A({id:"ovl-t",type:"symbol",source:"ovll",layout:{"text-field":["get","n"],"text-font":FBOLD,"text-size":12,"text-max-width":8,"text-optional":true},paint:{}},{"text-color":()=>col("--ink"),"text-halo-color":()=>col("--card"),"text-halo-width":()=>1.6});
   A({id:"presal-t",type:"symbol",source:"presallab",layout:{visibility:"none","text-field":["get","n"],"text-font":FBOLD,"text-size":11.5,"text-letter-spacing":.03,"text-optional":true},paint:{"text-halo-width":2.4}},{"text-color":()=>col("light-dark(#8a6500,#ffffff)"),"text-halo-color":()=>col("light-dark(#ffffff,#0f172a)")});
-  A({id:"fld-t",type:"symbol",source:"fields",layout:{"text-field":["format",["get","n2"],{"text-font":["literal",FBOLD]},["get","ops"],{"text-font":["literal",FONT],"font-scale":.875}],"text-font":FONT,"text-size":12,"text-variable-anchor-offset":["top-left",[.67,-.55],"top-right",[-.67,-.55],"bottom",[0,-.8],"top",[0,.8]],"text-justify":"auto","text-optional":true,"symbol-sort-key":["get","tk"]},paint:{"text-halo-width":1.5,"text-opacity":["coalesce",["get","to"],1]}},{"text-color":()=>col("--ink"),"text-halo-color":()=>col("--sea")});
-  A({id:"lng-t",type:"symbol",source:"lng",layout:lay({"text-field":["get","nm"],"text-font":FBOLD,"text-size":10.5,"text-anchor":"left","text-offset":[1,0]}),paint:{"text-halo-width":1.5,"text-opacity":["coalesce",["get","op"],1]}},{"text-color":()=>col("--ink"),"text-halo-color":()=>col("--sea")});
-  A({id:"hub-t",type:"symbol",source:"hubs",minzoom:2.2,layout:lay({"text-field":["get","nm"],"text-font":FBOLD,"text-size":["case",["==",["get","rf"],1],13,10.5],"text-variable-anchor":["left","right","top","bottom"],"text-radial-offset":["case",["==",["get","rf"],1],1.4,.8],"text-justify":"auto","text-max-width":9,"symbol-sort-key":["-",1,["get","rf"]]}),paint:{"text-halo-width":1.8,"text-opacity":["coalesce",["get","op"],1]}},{"text-color":()=>col("--ink"),"text-halo-color":()=>col("--sea")});
+  A({id:"fld-t",type:"symbol",source:"fields",layout:{"text-field":["step",["zoom"],["format",["get","n2"],{"text-font":["literal",FBOLD]}],4.8,["format",["get","n2"],{"text-font":["literal",FBOLD]},["get","ops"],{"text-font":["literal",FONT],"font-scale":.875}]],"text-font":FONT,"text-size":12,"text-variable-anchor-offset":["top-left",[.67,-.55],"top-right",[-.67,-.55],"bottom",[0,-.8],"top",[0,.8]],"text-justify":"auto","text-optional":true,"symbol-sort-key":["get","tk"]},paint:{"text-halo-width":1.5,"text-opacity":["coalesce",["get","to"],1]}},{"text-color":()=>col("--ink"),"text-halo-color":()=>col("--sea")});
+  A({id:"lng-t",type:"symbol",source:"lng",layout:lay({"text-field":["step",["zoom"],["case",["any",["==",["get","pri"],1],["==",["get","sel"],1],["==",["get","tg"],1],["==",["get","lm"],"all"]],["get","nm"],""],4.5,["case",["==",["get","lm"],"min"],["case",["any",["==",["get","pri"],1],["==",["get","sel"],1],["==",["get","tg"],1]],["get","nm"],""],["get","nm"]]], "text-font":FBOLD,"text-size":10.5,"text-anchor":"left","text-offset":[1,0]}),paint:{"text-halo-width":1.5,"text-opacity":["coalesce",["get","op"],1]}},{"text-color":()=>col("--ink"),"text-halo-color":()=>col("--sea")});
+  A({id:"hub-t",type:"symbol",source:"hubs",minzoom:2.2,layout:lay({"text-field":["step",["zoom"],["case",["any",["==",["get","pri"],1],["==",["get","sel"],1],["==",["get","tg"],1],["==",["get","lm"],"all"]],["get","nm"],""],4.5,["case",["==",["get","lm"],"min"],["case",["any",["==",["get","pri"],1],["==",["get","sel"],1],["==",["get","tg"],1]],["get","nm"],""],["get","nm"]]], "text-font":FBOLD,"text-size":["case",["==",["get","rf"],1],13,10.5],"text-variable-anchor":["left","right","top","bottom"],"text-radial-offset":["case",["==",["get","rf"],1],1.4,.8],"text-justify":"auto","text-max-width":9,"symbol-sort-key":["case",["==",["get","pri"],1],-10,["-",1,["get","rf"]]]}),paint:{"text-halo-width":1.8,"text-opacity":["coalesce",["get","op"],1]}},{"text-color":()=>col("--ink"),"text-halo-color":()=>col("--sea")});
   A({id:"c-tv",type:"symbol",source:"tv",layout:lay({"text-field":["get","txt"],"text-size":10.5,"text-allow-overlap":true,"text-ignore-placement":true,"text-offset":["case",["==",["get","tz"],1.5],["literal",[0,1.7]],["==",["get","tz"],1.25],["literal",[0,1.45]],["literal",[0,1.15]]]}),paint:{"text-halo-width":1.5}},{"text-color":()=>col("--mute"),"text-halo-color":()=>col("--sea")});
   A({id:"pipe-tp",type:"symbol",source:"ptl",layout:{"icon-image":"pill-light","icon-text-fit":"both","icon-text-fit-padding":[2,6,2,6],"icon-allow-overlap":true,"text-field":["get","nm"],"text-font":FBOLD,"text-size":12.5,"text-anchor":["coalesce",["get","anc"],"bottom"],"text-offset":["coalesce",["get","off"],["literal",[0,-.65]]],"text-allow-overlap":true,"text-optional":false}},{"text-color":()=>col("--ink")});
   const K_=["get","k"],PIN_K=["in",K_,["literal",["m","pin"]]];
@@ -463,6 +463,47 @@ function addLayers(){
   pickL=[["exp-i","x"],["fld-c","f"],["lng-i","g"],["hub-i","h"],["pipe-on","p"],["pipe-plan","p"],["pipe-dead","p"],["sea-l","s"],["bas-f","b"]];
 }
 const KIND={x:()=>C.EXP||[],f:()=>C.FIELDS||[],g:()=>C.LNG||[],h:()=>C.HUBS||[],p:()=>C.PIPES||[],s:()=>C.SEA||[],b:()=>C.BASINS||[]};
+const SHORT_MAP={
+  "Complexo de Abqaiq":"Abqaiq",
+  "Terminal de Kharg":"Ilha de Kharg",
+  "Refinaria de Abadan":"Abadan",
+  "Refinaria de Sitra":"Sitra",
+  "Refinaria de Al-Zour":"Al-Zour",
+  "Refinaria de Mina Abdullah":"Mina Abdullah",
+  "Refinaria de Jazan":"Jazan",
+  "Refinaria de Riad":"Riad",
+  "Terminal de Ju'aymah":"Ju'aymah",
+  "Complexo de Shedgum":"Shedgum",
+  "Bandar Abbas e Persian Gulf Star":"Bandar Abbas",
+  "Refinaria de Isfahan":"Isfahan",
+  "Refinaria de Teerã (Rey)":"Teerã (Rey)",
+  "Terminais de Lavan e Sirri":"Lavan / Sirri",
+  "Refinaria de Baiji":"Baiji",
+  "Refinaria de Karbala":"Karbala",
+  "Refinaria de Basra (Shuaiba)":"Basra (Shuaiba)",
+  "Refinaria de Duqm e Ras Markaz":"Duqm / Ras Markaz",
+  "Refinaria de Jebel Ali (Dubai)":"Jebel Ali",
+  "Jebel Dhanna e Ilha de Zirku":"Jebel Dhanna",
+  "Complexo de Habshan":"Habshan",
+  "Houston (Costa do Golfo, EUA)":"Houston",
+  "GNL de Ras Laffan":"Ras Laffan GNL",
+  "GNL de Das Island":"Das Island GNL",
+  "GNL de Qalhat (Sur)":"Qalhat GNL",
+  "GNL de Idku e Damietta":"Idku / Damietta GNL",
+  "GNL de Balhaf":"Balhaf GNL",
+  "GNL de Jebel Ali (Dubai)":"Jebel Ali GNL",
+  "GNL de Aqaba":"Aqaba GNL",
+  "GNL do Bahrein (Hidd)":"Bahrein GNL",
+  "GNL de Al-Zour (Kuwait)":"Al-Zour GNL",
+  "GNL de Ruwais":"Ruwais GNL"
+};
+const shortMapName=n=>glyph(SHORT_MAP[n]||String(n||"").replace(/\s*\([^)]*\)\s*$/,"").trim());
+const PRI_HUBS=new Set([
+  "Ras Tanura","Complexo de Abqaiq","Yanbu","Terminal de Kharg","Ceyhan","Fujairah",
+  "Refinaria de Abadan","Al Faw / Basra","Mina al-Ahmadi","Ras Laffan","Assaluyeh",
+  "Ruwais","Jask","Ain Sokhna","Sidi Kerir (Alexandria)","Bazargan (Irã–Turquia)"
+]);
+const PRI_LNG=new Set(["GNL de Ras Laffan","GNL de Qalhat (Sur)"]);
 
 /* ---------- trilha, comércio, alianças, colunas, animações ---------- */
 const pt=c=>({type:"Point",coordinates:c});
@@ -833,13 +874,20 @@ function refresh(){
   const oil=oilC(),rf=refC(),gas=gasC(),sea=col("--sea"),ge=col("--gasEdge");
   const po=g("lPo",true),pr2=g("lPr",true),pg=g("lPg",true),pl=g("lPlan",true);
   const F=[],Pp=[],PT=[],S=[],L=[],H=[],B=[],BL=[],CT=[],EX=[],V=[],PD=[],TR=trSets();
-  const fsz=g("lFsz",false),showOps=g("lOps",true),lreg=g("lReg",false),names=g("lNames",true);if(map.getLayer("grat"))map.setLayoutProperty("grat","visibility",g("lGrat",false)?"visible":"none");
+  const fsz=g("lFsz",false),showOps=g("lOps",true),lreg=g("lReg",false),names=g("lNames",true),lm=window.__atlasLabelMode||"auto";if(map.getLayer("grat"))map.setLayoutProperty("grat","visibility",g("lGrat",false)?"visible":"none");
+  if(map.getLayer("fld-t")){
+    const tfAll=["format",["get","n2"],{"text-font":["literal",FBOLD]},["get","ops"],{"text-font":["literal",FONT],"font-scale":.875}];
+    const tfAuto=["step",["zoom"],["format",["get","n2"],{"text-font":["literal",FBOLD]}],4.8,tfAll];
+    map.setLayoutProperty("fld-t","text-field",lm==="all"?tfAll:tfAuto);
+  }
   (C.FIELDS||[]).forEach((d,i)=>{if(!d.c)return;const vis0=C.fieldVisible(d,Y),early=!vis0&&!!TR&&TR.F.has(d.n);if(!vis0&&!early)return;
     const ac=C.fieldActive(d),hl=ac&&C.hlOn(),s=sD===d,pr=C.producing(d,Y),b=C.fBoe(d,Yp),o=d.ops&&C.opAt(d.ops,Yp);
     const rg=lreg&&o&&o[3]&&C.REG[o[3]]?col(C.REG[o[3]].c):null,cl=rg||(d.t==="oil"?oil:gas),hollow=!pr;
     const tn=!TR||TR.F.has(d.n)||hl;V.push({d,k:"pt",c:d.c,col:d.t==="oil"?oil:gas,t:d.t});
     const r=(fsz&&pr?((b?2.6+.26*Math.sqrt(b):3)+(s||(TR&&tn)?2:0)):(s||(TR&&tn)?7.5:5))*sq;
-    F.push(feat({type:"Point",coordinates:d.c},{i,n:d.n,n2:names?d.n+(d.st==="und"?" (não desenvolvido)":d.st==="dev"?" (previsto)":""):"",ops:names&&showOps&&o?"\n"+o[2].split(" (")[0]:"",
+    const showName=names&&lm!=="off"||(s||!!(TR&&tn&&TR.F.has(d.n)));
+    const opsTxt=showName&&showOps&&lm!=="min"&&lm!=="off"&&o?"\n"+o[2].split(" (")[0]:"";
+    F.push(feat({type:"Point",coordinates:d.c},{i,n:d.n,n2:showName?shortMapName(d.n)+(d.st==="und"?" (não desenvolvido)":d.st==="dev"?" (previsto)":""):"",ops:opsTxt,
       r,fill:hollow?sea:cl,stk:hollow?cl:(d.t==="gas"?ge:sea),op:(ac?1:.15)*(tn?1:.1),to:tn?1:.1,tg:TR&&tn?1:0,sel:s?1:0,fo:fsz?.82:1,hl:hl?1:0,z:fsz&&pr?-b:0,
       // prioridade do nome quando há sobreposição: maior produção no ano (supergigantes do Golfo sempre à frente)
       tk:/^(Ghawar|Burgan|North Field|South Pars|Safaniya|Rumaila|Ahvaz|Kirkuk|Zakum)( \(|$)/.test(d.n)?-1e7-b:-b,
@@ -852,7 +900,8 @@ function refresh(){
     const ac=C.activeBy(d.ops),hl=ac&&C.hlOn(),fw=C.flowWidth(d,Y),tn=!TR||TR.P.has(d.n)||hl,w0=(s==="dead"?Math.max(fw??0,3.4):(fw??2.2))+(se?2.3:0),w=TR&&tn?Math.max(w0,4.0):w0,t=C.flowText(d,Y),co=C.pL(d).map(unw);
     const nm=g("lPname",false)&&tn?glyph(d.n.replace(/ \(.*\)$/,"")):"";if((nm&&TR)||(!TR&&se))PT.push({co,nm:glyph(d.n.replace(/ \(.*\)$/,""))});
     const pc=d.t==="ref"?rf:d.t==="oil"?oil:gas;
-    const ft=feat({type:"MultiLineString",coordinates:co},{i,n:d.n,nm:TR?"":nm,s,w,c:pc,off:d.off||0,op:(s==="on"?.9:s==="plan"?.85:.7)*(ac?1:.12)*(tn?1:.1),sel:se?1:0,hl:hl?1:0,tg:TR&&tn?1:0,
+    const opBase=(s==="on"?((se||(TR&&tn))?.94:.74):s==="plan"?.85:.7);
+    const ft=feat({type:"MultiLineString",coordinates:co},{i,n:d.n,nm:TR?"":nm,s,w,c:pc,off:d.off||0,op:opBase*(ac?1:.12)*(tn?1:.1),sel:se?1:0,hl:hl?1:0,tg:TR&&tn?1:0,
       tp:d.n+(early?` · ainda não em operação (desde ${d.y||d.yp||"data indefinida"})`:"")+(t?` · ${Math.min(Y,2026)}: ${t}`:"")});
     V.push({d,k:"ln",co,col:pc});
     (drawSet.has(d)?PD:Pp).push(ft);});
@@ -862,8 +911,8 @@ function refresh(){
     const sc=d.t==="ref"?rf:d.t==="oil"?oil:gas;
     const tn=!TR||TR.Sr.has(d.n);if((TR&&tn&&TR.Sr.has(d.n))||(!TR&&se))PT.push({co:[unw(d.L)],nm:glyph(d.n.replace(/ \(.*\)$/,""))});S.push(feat({type:"LineString",coordinates:unw(d.L)},{i,n:d.n,t:d.t||"oil",off:d.off||0,w:se?3.6:(TR&&tn?3.2:1.9),op:(se?.98:(seaSel?.18:(TR&&tn?.92:.72)))*(tn?1:.12),tg:TR&&tn?1:0,c:sc,sel:se?1:0,tp:d.n+" · clique para detalhes"}));});
   (C.LNG||[]).forEach((d,i)=>{if(!d.c||!on||!pg2)return;const lEarly=!(d.st==="plan"?Y>=2026&&g("lPlan",true):Y>=d.y);if(lEarly&&!(TR&&TR.Lg.has(d.n)))return;
-    const tn=!TR||TR.Lg.has(d.n);L.push(feat({type:"Point",coordinates:d.c},{i,n:d.n,pl:d.st==="plan"||lEarly?1:0,nm:g("lHubN",true)?d.n.replace(/ \(.*\)$/,""):"",op:tn?1:.1,tg:TR&&tn?1:0,sel:sD===d?1:0,tp:d.n+" · "+d.k+(lEarly?" · ainda não em operação":"")+(d.y?" · desde "+d.y:" · previsto")}));});
-  if(g("lHub",true))(C.HUBS||[]).forEach((d,i)=>{const inTr=!!(TR&&TR.Hs.has(d.n)),isSel=sD===d;const hEarly=!(d.y<=Y);if(!d.c||(hEarly&&!inTr))return;if(d.yEnd!=null&&Y>d.yEnd&&!inTr&&!isSel)return;if((d.pipes||d.sea)&&!inTr&&!isSel){const okP=d.pipes&&d.pipes.some(n=>visPipes.has(n));const okS=d.sea&&d.sea.some(n=>visSea.has(n));if(!okP&&!okS)return;}const hubOn=d.t==="oil"?po2:d.t==="gas"?pg2:d.t==="ref"?prS:(po2||pg2);if(!hubOn)return;const tn=!TR||TR.Hs.has(d.n);V.push({d,k:"pt",c:d.c,col:d.t==="oil"?oil:d.t==="gas"?gas:col("--verde"),t:d.t});H.push(feat({type:"Point",coordinates:d.c},{i,n:d.n,rf:/^Refin|GTL/i.test(d.k)?1:0,nm:g("lHubN",true)?d.n.replace(/ \(.*\)$/,""):"",op:tn?1:.1,tg:TR&&TR.Hs.has(d.n)?1:0,sel:isSel?1:0,k:d.t==="oil"?"oil":d.t==="gas"?"gas":"ink",tp:d.n+" · "+d.k}));});
+    const tn=!TR||TR.Lg.has(d.n),se=sD===d,showN=(g("lHubN",true)&&lm!=="off")||se||!!(TR&&TR.Lg.has(d.n));L.push(feat({type:"Point",coordinates:d.c},{i,n:d.n,pl:d.st==="plan"||lEarly?1:0,pri:PRI_LNG.has(d.n)?1:0,lm,nm:showN?shortMapName(d.n):"",op:tn?1:.1,tg:TR&&tn?1:0,sel:se?1:0,tp:d.n+" · "+d.k+(lEarly?" · ainda não em operação":"")+(d.y?" · desde "+d.y:" · previsto")}));});
+  if(g("lHub",true))(C.HUBS||[]).forEach((d,i)=>{const inTr=!!(TR&&TR.Hs.has(d.n)),isSel=sD===d;const hEarly=!(d.y<=Y);if(!d.c||(hEarly&&!inTr))return;if(d.yEnd!=null&&Y>d.yEnd&&!inTr&&!isSel)return;if((d.pipes||d.sea)&&!inTr&&!isSel){const okP=d.pipes&&d.pipes.some(n=>visPipes.has(n));const okS=d.sea&&d.sea.some(n=>visSea.has(n));if(!okP&&!okS)return;}const hubOn=d.t==="oil"?po2:d.t==="gas"?pg2:d.t==="ref"?prS:(po2||pg2);if(!hubOn)return;const tn=!TR||TR.Hs.has(d.n),showN=(g("lHubN",true)&&lm!=="off")||isSel||inTr;V.push({d,k:"pt",c:d.c,col:d.t==="oil"?oil:d.t==="gas"?gas:col("--verde"),t:d.t});H.push(feat({type:"Point",coordinates:d.c},{i,n:d.n,rf:/^Refin|GTL/i.test(d.k)?1:0,pri:PRI_HUBS.has(d.n)?1:0,lm,nm:showN?shortMapName(d.n):"",op:tn?1:.1,tg:TR&&TR.Hs.has(d.n)?1:0,sel:isSel?1:0,k:d.t==="oil"?"oil":d.t==="gas"?"gas":"ink",tp:d.n+" · "+d.k}));});
   if(g("lBas",true)){const o=(+($("#bOp")||{}).value||45)*.4/100,bl=false;
     const hasBs=!!(TR&&TR.Bs&&TR.Bs.size>0);
     (C.BASINS||[]).forEach((d,i)=>{if(!d.g||!C.basOn(d,Y))return;const s=sD===d,cl=col(C.basCol(d));
@@ -880,7 +929,7 @@ function refresh(){
   const cm=($("#lCity")||{}).value||"off";
   if(cm!=="off")(C.CITIES||[]).forEach(d=>{if(!(d.f<=Y&&(cm==="all"||d.t===1)))return;let n=d.n;for(const [y,nm] of (d.h||[]))if(y<=Y)n=nm;else break;if(d.h&&d.h.length&&Y<d.h[0][0])n=d.h[0][0]===d.f?d.h[0][1]:n;
     CT.push(feat({type:"Point",coordinates:d.c},{n,t:d.t}));});
-  (C.EXP||[]).forEach((d,i)=>{if(!d.c||!C.expVisible||!C.expVisible(d))return;V.push({d,k:"pt",c:d.c,col:col("--verde")});EX.push(feat({type:"Point",coordinates:d.c},{i,n:d.n,t:names?d.n+" · "+d.y:"",op:TR?.1:1,sel:sD===d?1:0,tp:d.n+" · "+d.y}));});
+  (C.EXP||[]).forEach((d,i)=>{if(!d.c||!C.expVisible||!C.expVisible(d))return;V.push({d,k:"pt",c:d.c,col:col("--verde")});EX.push(feat({type:"Point",coordinates:d.c},{i,n:d.n,t:(names&&lm!=="off")?glyph(d.n+" · "+d.y):"",op:TR?.1:1,sel:sD===d?1:0,tp:d.n+" · "+d.y}));});
   const LC=labCtx(Yp,TR);
   if(mode==="h"){const dh=curP&&HD[curP.key];if(dh){LABS=mkLabs(curP,dh,Yp);const dec=decor(fc(LABS),LC);setSrcFC("h-lab",dec,labSig(dec,curP.key));}}
   else{LABS=CL.features;const dec=decor(CL,LC);setSrcFC("clab",dec,labSig(dec,"now"));}
@@ -908,8 +957,8 @@ function refresh(){
    const EF=!on||TR?[]:(C.ESC||[]).filter(e=>(e.t==="oil"?o2:g2)&&Y>=(e.y??2025)).map(e=>feat({type:"LineString",coordinates:e.L},{c:e.t==="oil"?oil:gas}));
    setSrc("plat",PF,"p"+PF.length+"|"+dim);setSrc("esc",EF,"e"+EF.length+"|"+oil+gas+o2+g2);}
   setSrc("sea",S,S.map(f=>{const p=f.properties;return p.i+","+p.w+","+p.op+","+p.tg+","+p.c+","+p.sel;}).join(";"));
-  setSrc("lng",L,L.map(f=>{const p=f.properties;return p.i+","+p.pl+","+p.op+","+p.tg+","+p.sel+","+p.nm;}).join(";"));
-  setSrc("hubs",H,H.map(f=>{const p=f.properties;return p.i+","+p.rf+","+p.op+","+p.tg+","+p.sel+","+p.k+","+p.nm;}).join(";"));
+  setSrc("lng",L,L.map(f=>{const p=f.properties;return p.i+","+p.pl+","+p.op+","+p.tg+","+p.sel+","+p.pri+","+p.lm+","+p.nm;}).join(";"));
+  setSrc("hubs",H,H.map(f=>{const p=f.properties;return p.i+","+p.rf+","+p.op+","+p.tg+","+p.sel+","+p.k+","+p.pri+","+p.lm+","+p.nm;}).join(";"));
   setSrc("bas",B,B.map(f=>{const p=f.properties;return p.i+","+p.col+","+p.op+","+p.lw+","+p.lo+","+p.tg+","+p.sel;}).join(";"));
   setSrc("basl",BL,BL.map(f=>f.properties.n+","+f.properties.col).join(";"));
   {const SB=typeof SUBBAS!=="undefined"?SUBBAS:{},SL=[],SN=[];

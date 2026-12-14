@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Atlas Geopolítico Mundial — Explorar</title>
+  <link rel="stylesheet" href="tema.css" />
+</head>
+<body>
+  <header id="hdr">
+    <div class="hdr-left">
+      <nav class="hdr-nav" aria-label="Navegação entre estudos">
+        <a class="hdr-home" id="homeLink" href="/" target="_top">← Início</a>
+        <select class="hdr-sw" id="atlasSw" aria-label="Trocar de estudo">
+          <option value="/mundo" selected>Mapa Mundial</option>
+          <option value="/brasil">Brasil</option>
+          <option value="/russia">Rússia</option>
+          <option value="/oriente-medio">Oriente Médio</option>
+          <option value="/eua">Estados Unidos</option>
+          <option value="/timeline">Linha do Tempo</option>
+        </select>
+      </nav>
+      <div class="hdr-title">
+        <h1>Atlas Mundial</h1>
+        <span>Mapa Explorar · 4 atlas integrados</span>
+      </div>
+    </div>
+
+    <div class="hdr-right">
+      <div class="srch">
+        <input id="q" type="search" placeholder="Buscar campo, duto, empresa, bacia…" autocomplete="off" spellcheck="false" aria-label="Buscar no atlas mundial (tecla /)" title="Buscar (tecla /)" />
+        <ul id="qres" role="listbox" hidden></ul>
+      </div>
+
+      <div class="prodbar" role="group" aria-label="Filtrar produtos no mapa">
+        <label class="pb-i" title="Petróleo bruto">
+          <input type="checkbox" id="pOil" checked />
+          <span class="dot oil"></span>Óleo
+        </label>
+        <label class="pb-i" title="Gás natural e GNL">
+          <input type="checkbox" id="pGas" checked />
+          <span class="dot gas"></span>Gás
+        </label>
+        <label class="pb-i" title="Derivados e polidutos">
+          <input type="checkbox" id="pRef" checked />
+          <span class="dot ref"></span>Derivados
+        </label>
+      </div>
+
+      <button type="button" class="tb" id="fzMinus" title="Diminuir texto">A−</button>
+      <button type="button" class="tb" id="fzPlus" title="Aumentar texto">A+</button>
+      <button type="button" class="tb" id="themeBtn" title="Alternar tema claro/escuro">☾</button>
+      <button type="button" class="tb" id="helpBtn" title="Como usar">?</button>
+    </div>
+  </header>
+
+  <nav id="regionBar" aria-label="Regiões e foco">
+    <div class="rb-chips" id="regionChips"></div>
+    <div class="rb-stats" id="rbStats">Carregando mapa…</div>
+  </nav>
+
+  <main id="stage">
+    <section id="mapWrap" aria-label="Mapa mundial integrado">
+      <div id="map"></div>
+
+      <div class="map-ctl">
+        <div class="mc-grp">
+          <button type="button" id="btnZoomIn" title="Aproximar">+</button>
+          <button type="button" id="btnZoomOut" title="Afastar">−</button>
+        </div>
+        <button type="button" class="mc-btn" id="btnWorld" title="Enquadrar o mundo todo">🌍 Mundo</button>
+        <button type="button" class="mc-btn" id="btnProj" title="Alternar entre mapa plano e globo 3D">Globo</button>
+      </div>
+
+      <div class="map-leg" id="mapLeg"></div>
+      <div id="mapTip" hidden></div>
+    </section>
+
+    <button type="button" id="rightTab" aria-expanded="true" title="Recolher ou mostrar painel">›</button>
+    <div id="splitR" role="separator" aria-orientation="vertical" title="Arraste para redimensionar o painel"></div>
+
+    <aside id="rightPanel" aria-label="Painel de informações e gráficos">
+      <div class="r-bar">
+        <h2 id="rTitle">Produção mundial</h2>
+        <button type="button" class="tb" id="rFilterBtn" aria-expanded="false">⚙ Filtros</button>
+      </div>
+
+      <div id="rFilters" hidden>
+        <div class="f-sec">
+          <h3>Camadas do mapa</h3>
+          <div class="f-grid">
+            <label class="f-chk"><input type="checkbox" data-layer="fields" checked /> Campos</label>
+            <label class="f-chk"><input type="checkbox" data-layer="pipes" checked /> Dutos</label>
+            <label class="f-chk"><input type="checkbox" data-layer="basins" checked /> Bacias</label>
+            <label class="f-chk"><input type="checkbox" data-layer="lng" checked /> Terminais GNL</label>
+            <label class="f-chk"><input type="checkbox" data-layer="hubs" checked /> Hubs / Refinarias</label>
+            <label class="f-chk"><input type="checkbox" data-layer="sea" checked /> Rotas marítimas</label>
+            <label class="f-chk"><input type="checkbox" data-layer="cities" checked /> Cidades</label>
+            <label class="f-chk"><input type="checkbox" data-layer="countries" checked /> Cores dos países</label>
+          </div>
+        </div>
+        <div class="f-sec">
+          <h3>Camadas históricas e projetos</h3>
+          <div class="f-grid">
+            <label class="f-chk"><input type="checkbox" data-layer="histBorders" checked /> Fronteiras históricas</label>
+            <label class="f-chk"><input type="checkbox" data-layer="planned" /> Projetos / em desenv.</label>
+          </div>
+        </div>
+        <div class="f-sec">
+          <h3>Atlas integrados (fonte única)</h3>
+          <p style="font-size:11.5px;color:var(--mute);margin:0">
+            Todos os ativos são compostos automaticamente a partir dos atlas originais. Use os botões da barra acima para filtrar regiões ou focar em um atlas específico.
+          </p>
+        </div>
+      </div>
+
+      <div class="r-body" id="rBody">
+        <div id="rTop"></div>
+        <div id="rHsplit" role="separator" aria-orientation="horizontal" title="Arraste para dividir cima e baixo"></div>
+        <div id="rBot">
+          <div class="r-tabs" role="tablist">
+            <button type="button" class="on" data-tab="charts" role="tab" aria-selected="true">Gráficos</button>
+            <button type="button" data-tab="events" role="tab" aria-selected="false">Eventos</button>
+            <button type="button" data-tab="companies" role="tab" aria-selected="false">Empresas</button>
+          </div>
+          <div class="r-tabpane" id="rTabPane"></div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer id="pdock">
+    <div class="dk-top">
+      <div class="dk-yr-grp">
+        <span id="yLab">2025</span>
+        <div class="dk-ctl">
+          <button type="button" class="tb" id="btnPrevY" title="Ano anterior (←)">−1</button>
+          <button type="button" class="tb" id="btnPlay" title="Reproduzir/pausar linha do tempo (Espaço)">▶</button>
+          <button type="button" class="tb" id="btnNextY" title="Próximo ano (→)">+1</button>
+          <button type="button" class="tb" id="btnSpeed" title="Velocidade de reprodução">1x</button>
+        </div>
+      </div>
+      <div class="dk-ev" id="dkEv"></div>
+    </div>
+    <div class="yr-track">
+      <input type="range" id="slider" min="1806" max="2026" step="1" value="2025" aria-label="Ano da linha do tempo" />
+      <div class="wmk-bar" id="wmkBar"></div>
+      <div class="yr-marks">
+        <span>1806</span>
+        <span>1859</span>
+        <span>1914</span>
+        <span>1945</span>
+        <span>1973</span>
+        <span>1991</span>
+        <span>2008</span>
+        <span>2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="pop" id="popHelp" hidden>
+    <button type="button" class="pop-close" id="helpClose">Fechar</button>
+    <h2>Atlas Geopolítico Mundial (Explorar)</h2>
+    <p>Este painel integra automaticamente os dados cartográficos dos quatro atlas específicos do projeto (Brasil, Estados Unidos, Oriente Médio e Rússia) apenas no modo Explorar.</p>
+    <ul>
+      <li><strong>Cores no mapa:</strong> os países aparecem com as cores dos seus atlas locais; os ativos usam as cores por tipo de produto (óleo, gás natural, derivados e GNL).</li>
+      <li><strong>Foco vs. Visão Global:</strong> clique nos chips da barra superior ou em um país colorido no mapa para focar numa região e ver governantes, regimes e séries nacionais.</li>
+      <li><strong>Empresas globais:</strong> na aba <em>Empresas</em> ou nos operadores de uma ficha, clique em uma petroleira para destacar todos os seus ativos nos múltiplos atlas.</li>
+      <li><strong>Atalhos:</strong> <kbd>←</kbd>/<kbd>→</kbd> mudam o ano, <kbd>Espaço</kbd> inicia/pausa, <kbd>/</kbd> abre a busca, <kbd>Esc</kbd> limpa a seleção.</li>
+    </ul>
+  </div>
+
+  <script src="../atlas-shared/vendor/d3.min.js"></script>
+  <script src="../atlas-shared/vendor/topojson-client.min.js"></script>
+  <script src="../atlas-shared/flags.js"></script>
+  <script src="../atlas-shared/chart_style.js"></script>
+  <script src="data.js"></script>
+  <script src="subbacias.js"></script>
+  <script src="ml.js"></script>
+  <script>
+    (() => {
+      "use strict";
+
+      const MIN_YEAR = 1806;
+      const MAX_YEAR = 2026;
+      const LS_PFX = "atlasMundo";
+      const metaById = new Map(ATLAS_META.map((m) => [m.id, m]));
+
+      const params = new URLSearchParams(location.search);
+      const qYear = Number(params.get("ano"));
+      const qFocus = params.get("foco");
+      const qRegs = params.get("regioes");
+
+      const initialActive = new Set(ATLAS_META.map((m) => m.id));
+      if (qRegs) {
+        const list = qRegs.split(",").map((s) => s.trim()).filter((id) => metaById.has(id));
+        if (list.length) {
+          initialActive.clear();
+          list.forEach((id) => initialActive.add(id));
+        }
+      }
+
+      const state = {
+        year: Number.isFinite(qYear) && qYear >= MIN_YEAR && qYear <= MAX_YEAR ? Math.round(qYear) : 2025,
+        activeAtlases: initialActive,
+        focusAtlas: qFocus && metaById.has(qFocus) ? qFocus : null,
+        focusSubCountry: "",
+        products: { oil: true, gas: true, ref: true },
+        layers: {
+          fields: true,
+          pipes: true,
+          basins: true,
+          lng: true,
+          hubs: true,
+          sea: true,
+          cities: true,
+          countries: true,
+          histBorders: true,
+          planned: false,
+        },
+        selectedItem: null,
+        selectedCompany: null,
+        worldFuel: "o",
+        chartFuel: "o",
+        activeTab: "charts",
+        filtersOpen: false,
+        compSearch: "",
+        compMultiOnly: false,
+        proj: "mercator",
+      };
+
+      let worldProd = null;
+      let playTimer = null;
+      let playSpeed = 1;
+      let fz = 1;
+
+      const $ = (s) => document.querySelector(s);
+      const esc = (s) =>
+        String(s ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+
+      function lsGet(k, def) {
+        try {
+          const v = localStorage.getItem(LS_PFX + k);
+          return v === null ? def : JSON.parse(v);
+        } catch {
+          return def;
+        }
+      }
+      function lsSet(k, v) {
+        try {
+          localStorage.setItem(LS_PFX + k, JSON.stringify(v));
+        } catch {}
+      }
+
+      function goTop(href) {
+        const inIframe = window.parent && window.parent !== window;
+        if (inIframe) {
+          try {
+            window.parent.postMessage({ atlas: "nav", href }, location.origin);
+            return;
+          } catch {}
+        }
+        window.top.location.href = href;
+      }
+
+      // Tema e fonte
+      function applyTheme(theme) {
+        if (theme === "dark" || theme === "light") {
+          document.documentElement.setAttribute("data-theme", theme);
+        } else {
+          document.documentElement.removeAttribute("data-theme");
+        }
+        const darkNow =
+          theme === "dark" ||
+          (!theme && matchMedia("(prefers-color-scheme: dark)").matches);
+        $("#themeBtn").textContent = darkNow ? "☀" : "☾";
+      }
+
+      function setFz(next) {
+        fz = Math.max(0.85, Math.min(1.25, Math.round(next * 20) / 20));
+        document.documentElement.style.setProperty("--fz", String(fz));
+        lsSet("Fz", fz);
+      }
+
+      const savedTheme = lsGet("Theme", null);
+      applyTheme(savedTheme);
+      const savedFz = lsGet("Fz", 1);
+      if (typeof savedFz === "number") setFz(savedFz);
+
+      // Navegação superior
+      $("#homeLink").addEventListener("click", (e) => {
+        if (window.parent && window.parent !== window) {
+          e.preventDefault();
+          goTop("/");
+        }
+      });
+      $("#atlasSw").addEventListener("change", (e) => {
+        const v = e.target.value;
+        if (v && v !== "/mundo") goTop(v);
+      });
+
+      $("#fzMinus").addEventListener("click", () => setFz(fz - 0.05));
+      $("#fzPlus").addEventListener("click", () => setFz(fz + 0.05));
+      $("#themeBtn").addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme");
+        const darkNow =
+          cur === "dark" ||
+          (!cur && matchMedia("(prefers-color-scheme: dark)").matches);
+        const next = darkNow ? "light" : "dark";
+        lsSet("Theme", next);
+        applyTheme(next);
+        if (window.mundoMap) window.mundoMap.restyle();
+        renderRightPanel();
+      });
+
+      $("#helpBtn").addEventListener("click", () => {
+        $("#popHelp").hidden = !$("#popHelp").hidden;
+      });
+      $("#helpClose").addEventListener("click", () => {
+        $("#popHelp").hidden = true;
+      });
+
+      // Produtos e camadas
+      $("#pOil").addEventListener("change", (e) => {
+        state.products.oil = e.target.checked;
+        refreshAll();
+      });
+      $("#pGas").addEventListener("change", (e) => {
+        state.products.gas = e.target.checked;
+        refreshAll();
+      });
+      $("#pRef").addEventListener("change", (e) => {
+        state.products.ref = e.target.checked;
+        refreshAll();
+      });
+
+      document.querySelectorAll("[data-layer]").forEach((cb) => {
+        cb.addEventListener("change", () => {
+          state.layers[cb.dataset.layer] = cb.checked;
+          refreshAll();
+        });
+      });
+
+      // Controles do mapa
+      $("#btnZoomIn").addEventListener("click", () => window.mundoMap?.zoomIn());
+      $("#btnZoomOut").addEventListener("click", () => window.mundoMap?.zoomOut());
+      $("#btnWorld").addEventListener("click", () => {
+        state.focusAtlas = null;
+        state.focusSubCountry = "";
+        window.mundoMap?.resetWorld();
+        refreshAll();
+      });
+      $("#btnProj").addEventListener("click", () => {
+        state.proj = state.proj === "mercator" ? "globe" : "mercator";
+        $("#btnProj").textContent = state.proj === "globe" ? "Plano" : "Globo";
+        $("#btnProj").classList.toggle("on", state.proj === "globe");
+        window.mundoMap?.setProjection(state.proj);
+      });
+
+      // Cortina direita
+      $("#rightTab").addEventListener("click", () => {
+        const collapsed = document.body.classList.toggle("r-collapsed");
+        $("#rightTab").textContent = collapsed ? "‹ Painel" : "›";
+        $("#rightTab").setAttribute("aria-expanded", String(!collapsed));
+        requestAnimationFrame(() => window.mundoMap?.resize());
+      });
+
+      $("#rFilterBtn").addEventListener("click", () => {
+        state.filtersOpen = !state.filtersOpen;
+        $("#rFilters").hidden = !state.filtersOpen;
+        $("#rBody").hidden = state.filtersOpen;
+        $("#rFilterBtn").classList.toggle("on", state.filtersOpen);
+        $("#rFilterBtn").textContent = state.filtersOpen ? "← Voltar" : "⚙ Filtros";
+        $("#rFilterBtn").setAttribute("aria-expanded", String(state.filtersOpen));
+        updatePanelTitle();
+      });
+
+      document.querySelectorAll(".r-tabs button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.activeTab = btn.dataset.tab;
+          document.querySelectorAll(".r-tabs button").forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle("on", on);
+            b.setAttribute("aria-selected", String(on));
+          });
+          renderBottomTab();
+        });
+      });
+
+      // Divisores arrastáveis
+      (() => {
+        const splitR = $("#splitR");
+        const panel = $("#rightPanel");
+        let on = false, x0 = 0, w0 = 0;
+        splitR.addEventListener("pointerdown", (e) => {
+          on = true;
+          x0 = e.clientX;
+          w0 = panel.getBoundingClientRect().width;
+          splitR.setPointerCapture(e.pointerId);
+          splitR.classList.add("drag");
+          e.preventDefault();
+        });
+        splitR.addEventListener("pointermove", (e) => {
+          if (!on) return;
+          const nw = Math.max(290, Math.min(640, Math.round(w0 - (e.clientX - x0))));
+          document.documentElement.style.setProperty("--rightW", nw + "px");
+          window.mundoMap?.resize();
+        });
+        const stop = () => {
+          if (!on) return;
+          on = false;
+          splitR.classList.remove("drag");
+          window.mundoMap?.resize();
+          renderBottomTab();
+        };
+        splitR.addEventListener("pointerup", stop);
+        splitR.addEventListener("pointercancel", stop);
+      })();
+
+      (() => {
+        const splitH = $("#rHsplit");
+        const topEl = $("#rTop");
+        const bodyEl = $("#rBody");
+        let on = false, y0 = 0, h0 = 0;
+        splitH.addEventListener("pointerdown", (e) => {
+          on = true;
+          y0 = e.clientY;
+          h0 = topEl.getBoundingClientRect().height;
+          splitH.setPointerCapture(e.pointerId);
+          splitH.classList.add("drag");
+          e.preventDefault();
+        });
+        splitH.addEventListener("pointermove", (e) => {
+          if (!on) return;
+          const tot = bodyEl.getBoundingClientRect().height || 500;
+          const nh = Math.max(130, Math.min(tot - 140, Math.round(h0 + (e.clientY - y0))));
+          topEl.style.flex = `0 0 ${nh}px`;
+        });
+        const stop = () => {
+          if (!on) return;
+          on = false;
+          splitH.classList.remove("drag");
+          renderBottomTab();
+        };
+        splitH.addEventListener("pointerup", stop);
+        splitH.addEventListener("pointercancel", stop);
+      })();
+
+      // Helpers de série e formatação
+      function interpObj(obj, year) {
+        if (!obj) return null;
+        if (obj[String(year)] !== undefined) return Number(obj[String(year)]);
+        const yrs = Object.keys(obj)
+          .map(Number)
+          .filter((n) => Number.isFinite(n))
+          .sort((a, b) => a - b);
+        if (!yrs.length || year < yrs[0]) return null;
+        let prev = yrs[0];
+        for (const y of yrs) {
+          if (y === year) return Number(obj[String(y)]);
+          if (y > year) {
+            const v0 = Number(obj[String(prev)]);
+            const v1 = Number(obj[String(y)]);
+            const t = (year - prev) / (y - prev);
+            return v0 + t * (v1 - v0);
+          }
+          prev = y;
+        }
+        return Number(obj[String(prev)]);
+      }
+
+      function interpPairs(arr, year) {
+        if (!Array.isArray(arr) || !arr.length) return null;
+        if (year < arr[0][0]) return null;
+        let prev = arr[0];
+        for (const pt of arr) {
+          if (pt[0] === year) return pt[1];
+          if (pt[0] > year) {
+            const span = pt[0] - prev[0];
+            if (span <= 0) return pt[1];
+            return prev[1] + ((year - prev[0]) / span) * (pt[1] - prev[1]);
+          }
+          prev = pt;
+        }
+        return prev[1];
+      }
+
+      function wpValue(entry, fuel, year) {
+        const s = entry && entry[fuel];
+        if (!s || !Array.isArray(s) || s.length < 2) return null;
+        const start = s[0];
+        const vals = s[1];
+        const idx = year - start;
+        if (idx < 0 || idx >= vals.length) return null;
+        return vals[idx];
+      }
+
+      function fmtNum(v, dec = 1) {
+        if (v === null || v === undefined || !Number.isFinite(v)) return "—";
+        return v.toLocaleString("pt-BR", {
+          minimumFractionDigits: v < 10 ? dec : 0,
+          maximumFractionDigits: v < 10 ? dec : 1,
+        });
+      }
+
+      function countryBarColor(name) {
+        if (name === "Brasil") return metaById.get("brasil")?.color || "#e0a101";
+        if (name === "Estados Unidos") return metaById.get("eua")?.color || "#2563eb";
+        if (name === "Rússia" || name === "URSS") return metaById.get("russia")?.color || "#d52b1e";
+        if (["Arábia Saudita", "Irã", "Iraque", "Kuwait", "Emirados Árabes", "Catar", "Omã", "Bahrein"].includes(name)) {
+          return metaById.get("oriente-medio")?.color || "#15803d";
+        }
+        return "#64748b";
+      }
+
+      function flagHtml(countryName) {
+        const fm = window.FLAG_MAP || {};
+        const clean = String(countryName).replace(/\s*\(.*\)\s*$/, "").trim();
+        const code = fm[countryName] || fm[clean];
+        if (!code) return "";
+        return `<img alt="" src="../atlas-shared/flags/${esc(code)}.svg">`;
+      }
+
+      function findCompanyForOp(opText, atlasId) {
+        if (!opText) return null;
+        for (const c of COMP) {
+          if (atlasId && c.atlases && !c.atlases.includes(atlasId)) continue;
+          if (c.rx) {
+            try {
+              if (new RegExp(c.rx, "i").test(opText)) return c;
+            } catch {}
+          }
+          if (c.n && opText.toLowerCase().includes(c.n.toLowerCase().split(" (")[0])) return c;
+        }
+        return null;
+      }
+
+      function findAssetsForCompany(comp) {
+        if (!comp) return { field: [], pipe: [], lng: [], hub: [] };
+        let re = null;
+        try {
+          re = new RegExp(comp.rx || comp.n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i");
+        } catch {
+          return { field: [], pipe: [], lng: [], hub: [] };
+        }
+        const match = (item) => {
+          if (comp.atlases && !comp.atlases.includes(item.atlas)) return false;
+          const ops = item.ops || item.op || [];
+          for (const row of ops) {
+            if (Array.isArray(row) && typeof row[2] === "string" && re.test(row[2])) return true;
+          }
+          if (typeof item.d === "string" && re.test(item.d)) return true;
+          if (typeof item.desc === "string" && re.test(item.desc)) return true;
+          if (Array.isArray(item.note) && item.note.some((n) => re.test(String(n)))) return true;
+          return false;
+        };
+        return {
+          field: FIELDS.filter(match),
+          pipe: PIPES.filter(match),
+          lng: LNG.filter(match),
+          hub: HUBS.filter(match),
+        };
+      }
+
+      function renderSparklineSvg(pairs, curYear, unit, color) {
+        if (!Array.isArray(pairs) || pairs.length < 2) return "";
+        const W = 310, H = 68, P = 10;
+        const xs = pairs.map((d) => d[0]);
+        const ys = pairs.map((d) => d[1]);
+        const xMin = xs[0], xMax = xs[xs.length - 1];
+        const yMax = Math.max(...ys, 0.001);
+        const sx = (x) => P + ((x - xMin) / Math.max(1, xMax - xMin)) * (W - P * 2);
+        const sy = (y) => H - 14 - (y / yMax) * (H - 22);
+        const pts = pairs.map((d) => `${sx(d[0]).toFixed(1)},${sy(d[1]).toFixed(1)}`).join(" ");
+        const curV = interpPairs(pairs, curYear);
+        const cx = curYear >= xMin && curYear <= xMax ? sx(curYear) : null;
+        return `
+          <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:68px;display:block;margin:6px 0">
+            <polyline fill="none" stroke="${esc(color)}" stroke-width="2" points="${pts}" />
+            ${cx !== null ? `<line x1="${cx.toFixed(1)}" y1="4" x2="${cx.toFixed(1)}" y2="${H - 14}" stroke="var(--mute)" stroke-dasharray="2 2"/>` : ""}
+            ${cx !== null && curV !== null ? `<circle cx="${cx.toFixed(1)}" cy="${sy(curV).toFixed(1)}" r="3.5" fill="${esc(color)}"/>` : ""}
+            <text x="${P}" y="${H - 2}" font-size="9" fill="var(--mute)">${xMin}</text>
+            <text x="${W - P}" y="${H - 2}" font-size="9" fill="var(--mute)" text-anchor="end">${xMax} · pico ${fmtNum(yMax)} ${esc(unit)}</text>
+          </svg>
+        `;
+      }
+
+      // Barra de regiões & legenda
+      function renderRegionBar() {
+        const wrap = $("#regionChips");
+        const allOn = state.activeAtlases.size === ATLAS_META.length && !state.focusAtlas;
+        let html = `<span class="rb-lbl">Regiões</span>`;
+        html += `<button type="button" class="rchip-all ${allOn ? "on" : ""}" id="btnAllReg">Todos (Visão Global)</button>`;
+
+        for (const m of ATLAS_META) {
+          const isOn = state.activeAtlases.has(m.id);
+          const isFocus = state.focusAtlas === m.id;
+          html += `
+            <div class="rchip ${isOn ? "" : "off"} ${isFocus ? "focused" : ""}" style="--rc:${esc(m.color)}">
+              <button type="button" data-tog-atlas="${esc(m.id)}" style="background:none;border:0;padding:0;display:inline-flex;align-items:center;gap:5px;cursor:pointer" title="Mostrar ou ocultar ${esc(m.label)}">
+                <span class="rc-sw"></span>
+                <span>${esc(m.label)}</span>
+              </button>
+              <button type="button" class="rc-focus" data-focus-atlas="${esc(m.id)}" title="${isFocus ? "Sair do foco" : "Focar e ver dados de " + esc(m.label)}">
+                ${isFocus ? "Em foco ✕" : "Focar"}
+              </button>
+            </div>
+          `;
+        }
+
+        if (state.focusAtlas === "oriente-medio") {
+          const subs = ATLAS_PROFILES["oriente-medio"]?.subCountries?.paises || [];
+          html += `<div class="rb-sub"><span style="font-size:11px;color:var(--mute);font-weight:700">País:</span><select id="selSubCtry"><option value="">Região (8 países)</option>`;
+          for (const p of subs) {
+            html += `<option value="${esc(p.k)}" ${state.focusSubCountry === p.k ? "selected" : ""}>${esc(p.n)}</option>`;
+          }
+          html += `</select></div>`;
+        }
+
+        wrap.innerHTML = html;
+
+        $("#btnAllReg").addEventListener("click", () => {
+          ATLAS_META.forEach((m) => state.activeAtlases.add(m.id));
+          state.focusAtlas = null;
+          state.focusSubCountry = "";
+          window.mundoMap?.resetWorld();
+          refreshAll();
+        });
+
+        wrap.querySelectorAll("[data-tog-atlas]").forEach((b) => {
+          b.addEventListener("click", () => {
+            const id = b.dataset.togAtlas;
+            if (state.activeAtlases.has(id)) {
+              if (state.activeAtlases.size > 1) {
+                state.activeAtlases.delete(id);
+                if (state.focusAtlas === id) {
+                  state.focusAtlas = null;
+                  state.focusSubCountry = "";
+                }
+              }
+            } else {
+              state.activeAtlases.add(id);
+            }
+            refreshAll();
+          });
+        });
+
+        wrap.querySelectorAll("[data-focus-atlas]").forEach((b) => {
+          b.addEventListener("click", () => {
+            const id = b.dataset.focusAtlas;
+            if (state.focusAtlas === id) {
+              state.focusAtlas = null;
+              state.focusSubCountry = "";
+              window.mundoMap?.resetWorld();
+            } else {
+              state.activeAtlases.add(id);
+              state.focusAtlas = id;
+              state.focusSubCountry = "";
+              state.selectedItem = null;
+              state.selectedCompany = null;
+              const m = metaById.get(id);
+              if (m?.bbox) window.mundoMap?.flyToBounds(m.bbox);
+            }
+            refreshAll();
+          });
+        });
+
+        const subSel = $("#selSubCtry");
+        if (subSel) {
+          subSel.addEventListener("change", () => {
+            state.focusSubCountry = subSel.value;
+            const subs = ATLAS_PROFILES["oriente-medio"]?.subCountries?.paises || [];
+            const p = subs.find((x) => x.k === state.focusSubCountry);
+            if (p && Array.isArray(p.v)) {
+              window.mundoMap?.flyToPoint(p.v[0], p.v[1], Math.max(4.5, p.v[2] || 5));
+            } else {
+              window.mundoMap?.flyToBounds(metaById.get("oriente-medio").bbox);
+            }
+            renderRightPanel();
+          });
+        }
+      }
+
+      function renderLegend() {
+        const leg = $("#mapLeg");
+        let html = `
+          <span class="leg-i"><span class="dot oil"></span>Óleo</span>
+          <span class="leg-i"><span class="dot gas"></span>Gás</span>
+          <span class="leg-i"><span class="dot ref"></span>Derivados</span>
+          <span class="leg-i"><span class="leg-tri"></span>GNL</span>
+          <span class="leg-i"><span class="leg-sq" style="background:var(--ink);transform:rotate(45deg)"></span>Hub/Refinaria</span>
+          <span style="color:var(--line)">|</span>
+        `;
+        for (const m of ATLAS_META) {
+          html += `<span class="leg-i"><span class="leg-sq" style="background:${esc(m.color)}"></span>${esc(m.shortLabel)}</span>`;
+        }
+        leg.innerHTML = html;
+      }
+
+      function updatePanelTitle() {
+        if (state.filtersOpen) {
+          $("#rTitle").textContent = "Filtros e camadas";
+        } else if (state.selectedItem) {
+          $("#rTitle").textContent = "Ficha do ativo";
+        } else if (state.selectedCompany) {
+          $("#rTitle").textContent = "Empresa global";
+        } else if (state.focusAtlas) {
+          const m = metaById.get(state.focusAtlas);
+          $("#rTitle").textContent = "Foco · " + (m?.label || state.focusAtlas);
+        } else {
+          $("#rTitle").textContent = "Produção mundial";
+        }
+      }
+
+      // Renderização da área superior da cortina direita
+      function renderTopPanel() {
+        const box = $("#rTop");
+
+        // 1. Ficha do ativo selecionado
+        if (state.selectedItem) {
+          const { kind, item } = state.selectedItem;
+          const m = metaById.get(item.atlas);
+          const kindLabel = {
+            field: "Campo",
+            pipe: "Duto",
+            hub: item.k || "Hub / Refinaria",
+            lng: "Terminal de GNL" + (item.k ? " · " + item.k : ""),
+            sea: "Rota marítima",
+            basin: "Bacia sedimentar",
+          }[kind] || kind;
+
+          let series = null, unit = "";
+          if (kind === "field" && FPROD[item.n]) {
+            series = FPROD[item.n];
+            unit = item.t === "gas" ? "Mm³/d" : "kbpd";
+          } else if (kind === "pipe" && FLOW[item.n]) {
+            series = FLOW[item.n];
+            unit = item.t === "gas" ? "Mm³/d" : "kbpd";
+          } else if (kind === "basin" && BPROD[item.n]) {
+            series = BPROD[item.n];
+            unit = "kbpd";
+          }
+          const curVal = series ? interpPairs(series, state.year) : null;
+          const ops = item.ops || item.op || [];
+          const notes = Array.isArray(item.note) ? item.note : [];
+          const desc = item.d || item.desc || "";
+
+          let opsHtml = "";
+          if (ops.length) {
+            opsHtml = `<div class="ops-list"><div style="font-size:10.5px;font-weight:700;color:var(--mute);text-transform:uppercase">Operadores / histórico</div>`;
+            for (const row of ops) {
+              const comp = findCompanyForOp(row[2], item.atlas);
+              const span = `${row[0] ?? "?"}–${row[1] ?? "hoje"}`;
+              opsHtml += `<div class="op-row"><span class="op-yr">${esc(span)}</span>${
+                comp
+                  ? `<button type="button" class="op-link" data-open-comp="${esc(comp.k)}">${esc(row[2])}</button>`
+                  : `<span>${esc(row[2])}</span>`
+              }</div>`;
+            }
+            opsHtml += `</div>`;
+          }
+
+          box.innerHTML = `
+            <div class="ficha-hdr">
+              <h3>${esc(item.n)}</h3>
+              <button type="button" class="tb" id="btnCloseSel" title="Voltar (Esc)">✕</button>
+            </div>
+            <div class="ficha-badges">
+              <span class="badge"><span class="badge-dot" style="background:${esc(m?.color || "#64748b")}"></span>${esc(m?.label || item.atlas)}</span>
+              <span class="badge">${esc(kindLabel)}</span>
+              ${item.b ? `<span class="badge">${esc(item.b)}</span>` : ""}
+            </div>
+            <div class="ficha-kv">
+              <div class="kv-box"><div class="k">Início / Ano</div><div class="v">${item.y ?? (item.dy ? "Desc. " + item.dy : "Projeto")}</div></div>
+              <div class="kv-box"><div class="k">${series ? "Em " + state.year : "Capacidade / Porte"}</div><div class="v">${
+                curVal !== null ? fmtNum(curVal) + " " + esc(unit) : esc(item.cap || (item.kbd ? item.kbd + " kbpd" : "—"))
+              }</div></div>
+            </div>
+            ${series ? renderSparklineSvg(series, state.year, unit, m?.color || "#334155") : ""}
+            ${desc ? `<p class="ficha-desc">${esc(desc)}</p>` : ""}
+            ${notes.map((n) => `<p class="ficha-desc" style="color:var(--mute)">${esc(n)}</p>`).join("")}
+            ${opsHtml}
+            <div class="ficha-actions">
+              <button type="button" class="btn-sec" id="btnCenterAsset">Centralizar no mapa</button>
+              <button type="button" class="btn-pri" id="btnOpenAtlas">Abrir Atlas de ${esc(m?.label || "")} →</button>
+            </div>
+          `;
+
+          $("#btnCloseSel").addEventListener("click", () => {
+            state.selectedItem = null;
+            refreshAll();
+          });
+          $("#btnCenterAsset").addEventListener("click", () => {
+            if (Array.isArray(item.c)) window.mundoMap?.flyToPoint(item.c[0], item.c[1], 6);
+            else if (Array.isArray(item.l)) window.mundoMap?.flyToPoint(item.l[0], item.l[1], 5);
+            else if (Array.isArray(item.L)) {
+              const flat = Array.isArray(item.L[0]?.[0]) ? item.L[0] : item.L;
+              const mid = flat[Math.floor(flat.length / 2)];
+              if (mid) window.mundoMap?.flyToPoint(mid[0], mid[1], 4.8);
+            }
+          });
+          $("#btnOpenAtlas").addEventListener("click", () => {
+            if (m?.href) goTop(m.href);
+          });
+          box.querySelectorAll("[data-open-comp]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const comp = COMP.find((c) => c.k === btn.dataset.openComp);
+              if (comp) {
+                state.selectedItem = null;
+                state.selectedCompany = comp;
+                refreshAll();
+              }
+            });
+          });
+          return;
+        }
+
+        // 2. Ficha global da empresa
+        if (state.selectedCompany) {
+          const c = state.selectedCompany;
+          const assets = findAssetsForCompany(c);
+          const totalAssets = assets.field.length + assets.pipe.length + assets.lng.length + assets.hub.length;
+          const atlases = c.atlases || [];
+
+          let notesHtml = "";
+          for (const aid of atlases) {
+            const m = metaById.get(aid);
+            const nb = c.notesByAtlas?.[aid];
+            if (!nb) continue;
+            notesHtml += `
+              <div style="margin:8px 0;padding:8px;border-radius:7px;background:var(--surf2);border-left:3px solid ${esc(m?.color || "#64748b")}">
+                <div style="font-size:11px;font-weight:700;margin-bottom:3px">${esc(m?.label || aid)} ${nb.pz ? "· " + esc(nb.pz) : ""}</div>
+                <div style="font-size:11.5px">${esc(nb.sc || "")}</div>
+                ${(nb.t || []).slice(0, 1).map((p) => `<div style="font-size:11px;color:var(--mute);margin-top:3px">${esc(p)}</div>`).join("")}
+              </div>
+            `;
+          }
+
+          const renderAssetGroup = (label, kind, list) => {
+            if (!list.length) return "";
+            return `<div style="margin-top:8px"><div style="font-size:10.5px;font-weight:700;color:var(--mute);text-transform:uppercase;margin-bottom:4px">${label} (${list.length})</div>` +
+              list.slice(0, 16).map((it) => {
+                const m = metaById.get(it.atlas);
+                return `<button type="button" class="asset-chip" data-pick-kind="${kind}" data-pick-name="${esc(it.n)}" data-pick-atlas="${esc(it.atlas)}">
+                  <span>${esc(it.n)}</span>
+                  <span class="badge"><span class="badge-dot" style="background:${esc(m?.color || "#64748b")}"></span>${esc(m?.shortLabel || it.atlas)}</span>
+                </button>`;
+              }).join("") +
+              `</div>`;
+          };
+
+          box.innerHTML = `
+            <div class="ficha-hdr">
+              <h3>${esc(c.n)}</h3>
+              <button type="button" class="tb" id="btnCloseComp" title="Fechar (Esc)">✕</button>
+            </div>
+            <div class="ficha-badges">
+              ${atlases.map((aid) => {
+                const m = metaById.get(aid);
+                return `<span class="badge"><span class="badge-dot" style="background:${esc(m?.color || "#64748b")}"></span>${esc(m?.label || aid)}</span>`;
+              }).join("")}
+              <span class="badge">${totalAssets} ativos vinculados</span>
+            </div>
+            <p class="ficha-desc" style="color:var(--mute)">${esc(c.tp || "")}${c.s ? " · " + esc(c.s) : ""}</p>
+            ${notesHtml}
+            ${renderAssetGroup("Campos", "field", assets.field)}
+            ${renderAssetGroup("Dutos", "pipe", assets.pipe)}
+            ${renderAssetGroup("Terminais GNL", "lng", assets.lng)}
+            ${renderAssetGroup("Hubs e refinarias", "hub", assets.hub)}
+          `;
+
+          $("#btnCloseComp").addEventListener("click", () => {
+            state.selectedCompany = null;
+            refreshAll();
+          });
+          box.querySelectorAll("[data-pick-kind]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const kind = btn.dataset.pickKind;
+              const name = btn.dataset.pickName;
+              const atlas = btn.dataset.pickAtlas;
+              const mapCol = { field: FIELDS, pipe: PIPES, lng: LNG, hub: HUBS };
+              const found = (mapCol[kind] || []).find((x) => x.n === name && x.atlas === atlas);
+              if (found) {
+                state.selectedCompany = null;
+                state.selectedItem = { kind, item: found };
+                if (Array.isArray(found.c)) window.mundoMap?.flyToPoint(found.c[0], found.c[1], 5.5);
+                refreshAll();
+              }
+            });
+          });
+          return;
+        }
+
+        // 3. Modo Foco em 1 atlas
+        if (state.focusAtlas) {
+          const m = metaById.get(state.focusAtlas);
+          const prof = ATLAS_PROFILES[state.focusAtlas];
+          let oilSeries = prof.oil;
+          let gasSeries = prof.gas;
+          let leaders = prof.leaders || [];
+          let regl = prof.regl || [];
+          let regDict = prof.reg || {};
+          let subTitle = m.label;
+
+          if (state.focusAtlas === "oriente-medio" && state.focusSubCountry && prof.subCountries) {
+            const subP = (prof.subCountries.paises || []).find((x) => x.k === state.focusSubCountry);
+            if (subP) subTitle = subP.n;
+            const prodSub = prof.subCountries.prod?.[state.focusSubCountry];
+            if (prodSub) {
+              oilSeries = prodSub.o || oilSeries;
+              gasSeries = prodSub.g || gasSeries;
+            }
+            leaders = prof.subCountries.lideres?.[state.focusSubCountry] || leaders;
+            regl = prof.subCountries.regls?.[state.focusSubCountry] || regl;
+          }
+
+          const oilV = interpObj(oilSeries, state.year);
+          const gasV = interpObj(gasSeries, state.year);
+          const leader = leaders.find((l) => state.year >= l[1] && state.year <= l[2]) || leaders[leaders.length - 1];
+          const regRow = regl.find((r) => state.year >= r[0] && state.year <= r[1]);
+          const regObj = regRow ? regDict[regRow[2]] : null;
+          const portraitPath = leader && prof.portraits?.[leader[0]] ? ".." + prof.portraits[leader[0]] : null;
+
+          box.innerHTML = `
+            <div class="focus-card">
+              <div class="ficha-hdr">
+                <div>
+                  <span class="badge"><span class="badge-dot" style="background:${esc(m.color)}"></span>${esc(m.label)}</span>
+                  <h3 style="margin-top:4px">${esc(subTitle)} · ${state.year}</h3>
+                </div>
+                <button type="button" class="btn-sec" id="btnExitFocus">Visão Global</button>
+              </div>
+              <div class="ficha-kv">
+                <div class="kv-box"><div class="k">Petróleo</div><div class="v">${fmtNum(oilV)} Mt/ano</div></div>
+                <div class="kv-box"><div class="k">Gás natural</div><div class="v">${fmtNum(gasV)} bcm/ano</div></div>
+              </div>
+              ${leader ? `
+                <div class="leader-box">
+                  ${portraitPath ? `<img src="${esc(portraitPath)}" alt="${esc(leader[0])}" onerror="this.style.display='none'" />` : ""}
+                  <div>
+                    <div style="font-size:10px;text-transform:uppercase;color:var(--mute);font-weight:700">${esc(leader[3] || "Governante")}</div>
+                    <div style="font-weight:700;font-size:13px">${esc(leader[0])}</div>
+                    <div style="font-size:11px;color:var(--mute)">${Math.floor(leader[1])}–${Math.floor(leader[2])}</div>
+                  </div>
+                </div>
+              ` : ""}
+              ${regRow ? `
+                <div class="reg-box" style="border-left-color:${esc(regObj?.c || m.color)}">
+                  <div style="font-weight:700;font-size:11px">${esc(regObj?.n || "Regime regulatório")}</div>
+                  <div style="margin-top:2px;color:var(--mute)">${esc(regRow[3] || regObj?.dono || "")}</div>
+                </div>
+              ` : ""}
+              <div class="ficha-actions">
+                <button type="button" class="btn-pri" id="btnFocusOpenAtlas">Abrir Atlas completo de ${esc(m.label)} →</button>
+              </div>
+            </div>
+          `;
+
+          $("#btnExitFocus").addEventListener("click", () => {
+            state.focusAtlas = null;
+            state.focusSubCountry = "";
+            window.mundoMap?.resetWorld();
+            refreshAll();
+          });
+          $("#btnFocusOpenAtlas").addEventListener("click", () => goTop(m.href));
+          return;
+        }
+
+        // 4. Visão Global: Produção Mundial (world_prod.json)
+        if (!worldProd) {
+          box.innerHTML = `<p style="color:var(--mute)">Carregando série mundial…</p>`;
+          return;
+        }
+        const fuel = state.worldFuel;
+        const rows = [];
+        for (const [name, entry] of Object.entries(worldProd.c || {})) {
+          if (name === "Mundo") continue;
+          const v = wpValue(entry, fuel, state.year);
+          if (v !== null && v > 0) rows.push({ name, v });
+        }
+        rows.sort((a, b) => b.v - a.v);
+        const top = rows.slice(0, 10);
+        const maxV = top[0]?.v || 1;
+        const worldTot = wpValue(worldProd.c?.Mundo, fuel, state.year);
+
+        box.innerHTML = `
+          <div class="wp-hdr">
+            <div>
+              <h3>Top 10 · ${state.year}</h3>
+              <div style="font-size:10.5px;color:var(--mute)">Unidade: Mtep${worldTot ? ` · Mundo: ${fmtNum(worldTot, 0)} Mtep` : ""}</div>
+            </div>
+            <div class="seg">
+              <button type="button" class="${fuel === "o" ? "on" : ""}" data-wpfuel="o">Petróleo</button>
+              <button type="button" class="${fuel === "g" ? "on" : ""}" data-wpfuel="g">Gás</button>
+            </div>
+          </div>
+          ${top.length ? top.map((r) => `
+            <div class="wp-row">
+              <div class="wp-name" title="${esc(r.name)}">${flagHtml(r.name)}<span>${esc(r.name)}</span></div>
+              <div class="wp-bar-bg"><div class="wp-bar" style="width:${Math.max(2, (r.v / maxV) * 100).toFixed(1)}%;background:${countryBarColor(r.name)}"></div></div>
+              <div class="wp-val">${fmtNum(r.v, 1)}</div>
+            </div>
+          `).join("") : `<p style="font-size:12px;color:var(--mute)">Sem série mundial consolidada para ${state.year} (${fuel === "o" ? "petróleo" : "gás"}).</p>`}
+        `;
+
+        box.querySelectorAll("[data-wpfuel]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.worldFuel = btn.dataset.wpfuel;
+            renderTopPanel();
+          });
+        });
+      }
+
+      // Renderização das abas inferiores
+      function renderBottomTab() {
+        const pane = $("#rTabPane");
+
+        if (state.activeTab === "events") {
+          const items = [];
+          for (const [yrStr, list] of Object.entries(EVENTS_LIST)) {
+            const yr = Number(yrStr);
+            for (const ev of list) {
+              if (state.activeAtlases.has(ev.atlas)) {
+                items.push({ yr, ...ev });
+              }
+            }
+          }
+          items.sort((a, b) => a.yr - b.yr);
+
+          pane.innerHTML = items.map((ev) => {
+            const m = metaById.get(ev.atlas);
+            const isCur = ev.yr === state.year;
+            return `
+              <div class="ev-item ${isCur ? "cur" : ""}" data-ev-yr="${ev.yr}" data-ev-atlas="${esc(ev.atlas)}">
+                <div class="ev-yr">
+                  <span>${ev.yr}</span>
+                  <span class="badge"><span class="badge-dot" style="background:${esc(m?.color || "#64748b")}"></span>${esc(ev.shortLabel)}</span>
+                </div>
+                <div style="font-size:11.5px">${esc(String(ev.text).replace(/\*\*/g, ""))}</div>
+              </div>
+            `;
+          }).join("");
+
+          pane.querySelectorAll("[data-ev-yr]").forEach((el) => {
+            el.addEventListener("click", () => setYear(Number(el.dataset.evYr)));
+          });
+          const curEl = pane.querySelector(".ev-item.cur");
+          if (curEl) curEl.scrollIntoView({ block: "nearest" });
+          return;
+        }
+
+        if (state.activeTab === "companies") {
+          const q = state.compSearch.trim().toLowerCase();
+          const filtered = COMP.filter((c) => {
+            if (state.compMultiOnly && (c.atlases?.length || 0) < 2) return false;
+            if (!c.atlases?.some((id) => state.activeAtlases.has(id))) return false;
+            if (!q) return true;
+            return (c.n || "").toLowerCase().includes(q) || (c.sc || "").toLowerCase().includes(q);
+          });
+
+          pane.innerHTML = `
+            <div class="comp-filter">
+              <input type="search" id="compQ" placeholder="Filtrar empresas…" value="${esc(state.compSearch)}" />
+              <label style="font-size:11px;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;cursor:pointer">
+                <input type="checkbox" id="compMulti" ${state.compMultiOnly ? "checked" : ""} /> 2+ atlas
+              </label>
+            </div>
+            <div>
+              ${filtered.map((c) => `
+                <div class="comp-row" data-pick-c="${esc(c.k)}">
+                  <div style="min-width:0">
+                    <div style="font-weight:700;font-size:12px">${esc(c.n)}</div>
+                    <div style="font-size:10.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.sc || c.tp || "")}</div>
+                  </div>
+                  <div style="display:flex;gap:3px;flex:none">
+                    ${(c.atlases || []).map((id) => {
+                      const m = metaById.get(id);
+                      return `<span class="badge-dot" title="${esc(m?.label || id)}" style="background:${esc(m?.color || "#64748b")}"></span>`;
+                    }).join("")}
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          `;
+
+          $("#compQ").addEventListener("input", (e) => {
+            state.compSearch = e.target.value;
+            renderBottomTab();
+            const inp = $("#compQ");
+            inp.focus();
+            inp.setSelectionRange(inp.value.length, inp.value.length);
+          });
+          $("#compMulti").addEventListener("change", (e) => {
+            state.compMultiOnly = e.target.checked;
+            renderBottomTab();
+          });
+          pane.querySelectorAll("[data-pick-c]").forEach((el) => {
+            el.addEventListener("click", () => {
+              const comp = COMP.find((c) => c.k === el.dataset.pickC);
+              if (comp) {
+                state.selectedItem = null;
+                state.selectedCompany = comp;
+                refreshAll();
+              }
+            });
+          });
+          return;
+        }
+
+        // Aba Gráficos
+        renderChartTab(pane);
+      }
+
+      function renderChartTab(pane) {
+        const fuel = state.chartFuel;
+        const seriesList = [];
+
+        if (state.focusAtlas) {
+          const m = metaById.get(state.focusAtlas);
+          const prof = ATLAS_PROFILES[state.focusAtlas];
+          let oilS = prof.oil;
+          let gasS = prof.gas;
+          if (state.focusAtlas === "oriente-medio" && state.focusSubCountry && prof.subCountries?.prod?.[state.focusSubCountry]) {
+            oilS = prof.subCountries.prod[state.focusSubCountry].o || oilS;
+            gasS = prof.subCountries.prod[state.focusSubCountry].g || gasS;
+          }
+          seriesList.push({ label: "Petróleo (Mt/ano)", color: "var(--oil)", obj: oilS });
+          seriesList.push({ label: "Gás (bcm/ano)", color: "var(--gas)", obj: gasS });
+        } else {
+          for (const m of ATLAS_META) {
+            if (!state.activeAtlases.has(m.id)) continue;
+            const prof = ATLAS_PROFILES[m.id];
+            seriesList.push({
+              label: m.shortLabel,
+              color: m.color,
+              obj: fuel === "o" ? prof.oil : prof.gas,
+            });
+          }
+        }
+
+        const W = Math.max(260, pane.clientWidth - 24 || 320);
+        const H = 165;
+        const P = { l: 30, r: 12, t: 10, b: 20 };
+        const xMin = 1900, xMax = 2026;
+
+        let maxY = 10;
+        const polylines = seriesList.map((s) => {
+          const pts = [];
+          for (let y = xMin; y <= xMax; y++) {
+            const v = s.obj?.[String(y)];
+            if (typeof v === "number" && Number.isFinite(v)) {
+              if (v > maxY) maxY = v;
+              pts.push([y, v]);
+            }
+          }
+          return { ...s, pts };
+        });
+
+        const sx = (y) => P.l + ((y - xMin) / (xMax - xMin)) * (W - P.l - P.r);
+        const sy = (v) => H - P.b - (v / maxY) * (H - P.t - P.b);
+
+        // Brent sobreposto como referência discreta
+        const pricePts = [];
+        const maxP = Math.max(...Object.values(PRICE).map(Number).filter(Number.isFinite), 1);
+        for (let y = xMin; y <= xMax; y++) {
+          const p = PRICE[String(y)];
+          if (typeof p === "number") pricePts.push([y, p]);
+        }
+        const pricePath = pricePts
+          .map(([y, v], i) => `${i === 0 ? "M" : "L"}${sx(y).toFixed(1)},${(H - P.b - (v / maxP) * (H - P.t - P.b)).toFixed(1)}`)
+          .join(" ");
+
+        const curX = sx(Math.max(xMin, Math.min(xMax, state.year)));
+
+        pane.innerHTML = `
+          <div class="chart-hdr">
+            <div style="font-size:11px;font-weight:700;color:var(--mute)">
+              ${state.focusAtlas ? "Produção (Mt / bcm) & Brent" : `Comparativo (${fuel === "o" ? "Petróleo Mt/ano" : "Gás bcm/ano"}) & Brent`}
+            </div>
+            ${state.focusAtlas ? "" : `
+              <div class="seg">
+                <button type="button" class="${fuel === "o" ? "on" : ""}" data-cf="o">Petróleo</button>
+                <button type="button" class="${fuel === "g" ? "on" : ""}" data-cf="g">Gás</button>
+              </div>
+            `}
+          </div>
+          <svg class="chart-svg" id="mainChartSvg" viewBox="0 0 ${W} ${H}">
+            <line x1="${P.l}" y1="${H - P.b}" x2="${W - P.r}" y2="${H - P.b}" stroke="var(--line)" />
+            <text x="${P.l}" y="${P.t + 6}" font-size="9" fill="var(--mute)">${Math.round(maxY)}</text>
+            <path d="${pricePath}" fill="none" stroke="var(--mute)" stroke-width="1.1" stroke-dasharray="3 2" opacity="0.55" />
+            ${polylines.map((s) => {
+              if (s.pts.length < 2) return "";
+              const d = s.pts.map(([y, v], i) => `${i === 0 ? "M" : "L"}${sx(y).toFixed(1)},${sy(v).toFixed(1)}`).join(" ");
+              return `<path d="${d}" fill="none" stroke="${esc(s.color)}" stroke-width="2.1" stroke-linejoin="round" />`;
+            }).join("")}
+            <line x1="${curX.toFixed(1)}" y1="${P.t}" x2="${curX.toFixed(1)}" y2="${H - P.b}" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="2 2" />
+            <text x="${P.l}" y="${H - 5}" font-size="9" fill="var(--mute)">1900</text>
+            <text x="${W - P.r}" y="${H - 5}" font-size="9" fill="var(--mute)" text-anchor="end">2026</text>
+          </svg>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;font-size:10.5px;color:var(--mute)">
+            ${polylines.map((s) => `<span style="display:inline-flex;align-items:center;gap:4px"><span class="leg-ln" style="background:${esc(s.color)}"></span>${esc(s.label)}</span>`).join("")}
+            <span style="display:inline-flex;align-items:center;gap:4px"><span class="leg-ln" style="border-top:2px dashed var(--mute);height:0"></span>Brent (${fmtNum(PRICE[String(state.year)], 1)} US$/b)</span>
+          </div>
+        `;
+
+        pane.querySelectorAll("[data-cf]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.chartFuel = btn.dataset.cf;
+            renderBottomTab();
+          });
+        });
+
+        const svg = $("#mainChartSvg");
+        if (svg) {
+          const scrub = (clientX) => {
+            const rect = svg.getBoundingClientRect();
+            const rel = (clientX - rect.left) / Math.max(1, rect.width);
+            const px = rel * W;
+            const yr = Math.round(xMin + ((px - P.l) / Math.max(1, W - P.l - P.r)) * (xMax - xMin));
+            setYear(Math.max(xMin, Math.min(xMax, yr)));
+          };
+          let dragging = false;
+          svg.addEventListener("pointerdown", (e) => {
+            dragging = true;
+            svg.setPointerCapture(e.pointerId);
+            scrub(e.clientX);
+          });
+          svg.addEventListener("pointermove", (e) => {
+            if (dragging) scrub(e.clientX);
+          });
+          svg.addEventListener("pointerup", () => (dragging = false));
+          svg.addEventListener("pointercancel", () => (dragging = false));
+        }
+      }
+
+      function renderRightPanel() {
+        updatePanelTitle();
+        if (!state.filtersOpen) {
+          renderTopPanel();
+          renderBottomTab();
+        }
+      }
+
+      // Busca global unificada
+      const searchInp = $("#q");
+      const searchList = $("#qres");
+      function buildSearchHits(q) {
+        const ql = q.trim().toLowerCase();
+        if (!ql) return [];
+        const hits = [];
+        const push = (kind, item, sub) => {
+          if (hits.length >= 24) return;
+          if ((item.n || "").toLowerCase().includes(ql)) {
+            hits.push({ kind, item, sub });
+          }
+        };
+        for (const c of COMP) {
+          if (hits.length >= 24) break;
+          if ((c.n || "").toLowerCase().includes(ql)) {
+            hits.push({ kind: "company", item: c, sub: "Empresa · " + (c.atlases || []).join(", ") });
+          }
+        }
+        FIELDS.forEach((x) => push("field", x, "Campo · " + (x.b || "")));
+        PIPES.forEach((x) => push("pipe", x, "Duto"));
+        LNG.forEach((x) => push("lng", x, "Terminal GNL"));
+        HUBS.forEach((x) => push("hub", x, x.k || "Hub"));
+        BASINS.forEach((x) => push("basin", x, "Bacia"));
+        SEA.forEach((x) => push("sea", x, "Rota marítima"));
+        return hits;
+      }
+
+      searchInp.addEventListener("input", () => {
+        const hits = buildSearchHits(searchInp.value);
+        if (!hits.length) {
+          searchList.hidden = true;
+          searchList.innerHTML = "";
+          return;
+        }
+        searchList.innerHTML = hits
+          .map((h, i) => {
+            const m = h.item.atlas ? metaById.get(h.item.atlas) : null;
+            return `<li data-hit="${i}"><div class="qr-main"><span class="qr-n">${esc(h.item.n)}</span><span class="qr-s">${esc(h.sub)}</span></div>${
+              m ? `<span class="qr-b" style="border-color:${esc(m.color)}">${esc(m.shortLabel)}</span>` : `<span class="qr-b">Global</span>`
+            }</li>`;
+          })
+          .join("");
+        searchList.hidden = false;
+        searchList.querySelectorAll("li").forEach((li) => {
+          li.addEventListener("click", () => {
+            const h = hits[Number(li.dataset.hit)];
+            searchList.hidden = true;
+            searchInp.value = "";
+            if (h.kind === "company") {
+              state.selectedItem = null;
+              state.selectedCompany = h.item;
+              refreshAll();
+              return;
+            }
+            state.activeAtlases.add(h.item.atlas);
+            if (typeof h.item.y === "number" && h.item.y > state.year) {
+              state.year = h.item.y;
+            }
+            state.selectedCompany = null;
+            state.selectedItem = { kind: h.kind, item: h.item };
+            if (Array.isArray(h.item.c)) window.mundoMap?.flyToPoint(h.item.c[0], h.item.c[1], 5.6);
+            else if (Array.isArray(h.item.l)) window.mundoMap?.flyToPoint(h.item.l[0], h.item.l[1], 4.8);
+            refreshAll();
+          });
+        });
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest(".srch")) searchList.hidden = true;
+      });
+
+      // Timeline dock
+      function renderWmkBar() {
+        const bar = $("#wmkBar");
+        bar.innerHTML = WMK_EV.map(([yr, lbl]) => {
+          const pct = ((yr - MIN_YEAR) / (MAX_YEAR - MIN_YEAR)) * 100;
+          if (pct < 2 || pct > 98) return "";
+          return `<button type="button" class="wmk-dot" style="left:${pct.toFixed(2)}%" data-wy="${yr}" title="${yr}: ${esc(lbl)}">${yr}</button>`;
+        }).join("");
+        bar.querySelectorAll("[data-wy]").forEach((b) => {
+          b.addEventListener("click", () => setYear(Number(b.dataset.wy)));
+        });
+      }
+
+      function updateDock() {
+        $("#yLab").textContent = String(state.year);
+        $("#slider").value = String(state.year);
+        const evs = (EVENTS_LIST[String(state.year)] || []).filter((e) => state.activeAtlases.has(e.atlas));
+        if (evs.length) {
+          $("#dkEv").textContent = evs.map((e) => `[${e.shortLabel}] ${String(e.text).replace(/\*\*/g, "")}`).join(" · ");
+        } else {
+          $("#dkEv").textContent = "";
+        }
+      }
+
+      function setYear(yr) {
+        const clamped = Math.max(MIN_YEAR, Math.min(MAX_YEAR, Math.round(yr)));
+        if (clamped === state.year) return;
+        state.year = clamped;
+        refreshAll();
+      }
+
+      $("#slider").addEventListener("input", (e) => setYear(Number(e.target.value)));
+      $("#btnPrevY").addEventListener("click", () => setYear(state.year - 1));
+      $("#btnNextY").addEventListener("click", () => setYear(state.year + 1));
+      $("#btnSpeed").addEventListener("click", () => {
+        playSpeed = playSpeed === 1 ? 2 : 1;
+        $("#btnSpeed").textContent = playSpeed + "x";
+      });
+
+      function stopPlay() {
+        if (playTimer) {
+          clearInterval(playTimer);
+          playTimer = null;
+          $("#btnPlay").textContent = "▶";
+          $("#btnPlay").classList.remove("on");
+        }
+      }
+      $("#btnPlay").addEventListener("click", () => {
+        if (playTimer) {
+          stopPlay();
+          return;
+        }
+        $("#btnPlay").textContent = "⏸";
+        $("#btnPlay").classList.add("on");
+        playTimer = setInterval(() => {
+          if (state.year >= MAX_YEAR) {
+            stopPlay();
+            return;
+          }
+          setYear(Math.min(MAX_YEAR, state.year + playSpeed));
+        }, 420);
+      });
+
+      // Teclado global
+      addEventListener("keydown", (e) => {
+        const inInput = /^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || "");
+        if (e.key === "/" && !inInput) {
+          e.preventDefault();
+          searchInp.focus();
+          return;
+        }
+        if (e.key === "Escape") {
+          searchList.hidden = true;
+          $("#popHelp").hidden = true;
+          if (state.selectedItem || state.selectedCompany) {
+            state.selectedItem = null;
+            state.selectedCompany = null;
+            refreshAll();
+          }
+          return;
+        }
+        if (inInput) return;
+        if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          setYear(state.year - 1);
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          setYear(state.year + 1);
+        } else if (e.key === " ") {
+          e.preventDefault();
+          $("#btnPlay").click();
+        }
+      });
+
+      function refreshAll() {
+        renderRegionBar();
+        updateDock();
+        const counts = window.mundoMap?.update(state);
+        if (counts) {
+          $("#rbStats").textContent = `${counts.fields} campos · ${counts.pipes} dutos · ${counts.hubs} hubs · ${counts.lng} GNL`;
+        }
+        renderRightPanel();
+      }
+
+      // Inicialização
+      renderLegend();
+      renderWmkBar();
+      renderRegionBar();
+      updateDock();
+
+      fetch("../atlas-shared/world_prod.json?v=sh2")
+        .then((r) => r.json())
+        .then((d) => {
+          worldProd = d;
+          renderTopPanel();
+        })
+        .catch(() => {});
+
+      window.mundoMap
+        .init("map", {
+          initialState: state,
+          onSelect: ({ kind, item }) => {
+            state.selectedCompany = null;
+            state.selectedItem = { kind, item };
+            if (state.filtersOpen) $("#rFilterBtn").click();
+            refreshAll();
+          },
+          onCountryClick: ({ atlas }) => {
+            if (!atlas) return;
+            state.focusAtlas = state.focusAtlas === atlas ? null : atlas;
+            state.focusSubCountry = "";
+            state.selectedItem = null;
+            state.selectedCompany = null;
+            const m = metaById.get(atlas);
+            if (state.focusAtlas && m?.bbox) window.mundoMap?.flyToBounds(m.bbox);
+            else window.mundoMap?.resetWorld();
+            refreshAll();
+          },
+          onClearSelect: () => {
+            if (state.selectedItem || state.selectedCompany) {
+              state.selectedItem = null;
+              state.selectedCompany = null;
+              refreshAll();
+            }
+          },
+        })
+        .then((counts) => {
+          if (counts) {
+            $("#rbStats").textContent = `${counts.fields} campos · ${counts.pipes} dutos · ${counts.hubs} hubs · ${counts.lng} GNL`;
+          }
+          if (state.focusAtlas) {
+            const m = metaById.get(state.focusAtlas);
+            if (m?.bbox) window.mundoMap?.flyToBounds(m.bbox);
+          }
+          renderRightPanel();
+        })
+        .catch((err) => {
+          $("#rbStats").textContent = "Erro ao iniciar mapa: " + err.message;
+        });
+    })();
+  </script>
+</body>
+</html>
