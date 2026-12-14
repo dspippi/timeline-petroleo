@@ -170,7 +170,7 @@ h=rep(h,'title="Voltar ao Brasil (tecla B ou R)">Brasil</button>','title="Voltar
 h=rep(h,'some(b=>basOn(b,Y)))items.push','some(b=>b.g&&basOn(b,Y)))items.push');
 // scripts
 h=rep(h,/<script src="data\.js[\s\S]*?<script src="\.\.\/atlas-shared\/chart_style\.js\?v=sh\d+"><\/script>\n/,
-  '<script src="data.js?v=om4"></script>\n<script src="portraits.js?v=om1"></script>\n<script>window.ATLAS_I2_CFG={prefix:"atlasOM"};</script>\n<script src="../atlas-shared/chart_style.js?v=sh2"></script>\n');
+  '<script src="data.js?v=om5"></script>\n<script src="portraits.js?v=om1"></script>\n<script>window.ATLAS_I2_CFG={prefix:"atlasOM"};</script>\n<script src="../atlas-shared/chart_style.js?v=sh2"></script>\n');
 h=rep(h,/<script src="capitulos\.js[\s\S]*<\/body>/,
   '<script src="capitulos.js?v=om2"></script>\n<script src="fotos.js?v=om2"></script>\n<script src="modo_simples.js?v=om1"></script>\n<script src="../atlas-shared/interface2.js?v=sh2"></script>\n<script src="fluxos.js?v=om2"></script>\n<script src="foco.js?v=om1"></script>\n<script src="boas_vindas.js?v=om1"></script>\n</body>');
 // coluna do total do Golfo no gráfico mundial (país em destaque + os outros 7)
@@ -207,7 +207,7 @@ h=rep(h,' D.rows.forEach((r,idx)=>{\n  const isF=r.name===HIL;\n  const x0=',
 // legenda do mapa: país em destaque e demais do Golfo
 h=rep(h,'<i class="mk-sq" style="background:var(--br);border-color:var(--brEdge)"></i>${FOCO_NOME}</span>',
   '<i class="mk-sq" style="background:light-dark(#00854270,#00a85280);border-color:var(--brEdge)"></i>${FOCO?FOCO_NOME:"Arábia Saudita"}</span><span class="mk-i"><i class="mk-sq" style="background:light-dark(#6fd99a40,#34d39924);border-color:var(--brEdge)"></i>Demais do Golfo</span>');
-h=rep(h,/ml\.js\?v=[a-z0-9]+/,'ml.js?v=om17');
+h=rep(h,/ml\.js\?v=[a-z0-9]+/,'ml.js?v=om18');
 // o Brasil passou a amarelo; aqui o território segue verde
 for(const [a,b] of [['--br:#fdc82f42','--br:#00854224'],['--br:#fdc82f3d','--br:#00854238'],['--brEdge:#b88600','--brEdge:#008542'],['--brEdge:#fbbf24','--brEdge:#34d399']])h=rep(h,a,b,true);
 // fronteiras históricas como no atlas da Rússia: protagonistas (Arábia Saudita e Irã) e anos de mudança do mapa na linha do tempo
@@ -331,10 +331,6 @@ m=rep(m,"+(FR?corte(Math.floor(Y)):\"\")","+(FR?corte(Math.floor(Y)):\"\")+(CLIO
 m=rep(m,"  HD_IN[P.key]=(async()=>{\n","  HD_IN[P.key]=(async()=>{\n    if(CLIO())return HD[P.key]=await clioData(P);\n");
 // rotas marítimas em faixas paralelas: aplica o deslocamento (off, em px) definido em SEA_OFF no build.mjs
 m=rep(m,/(  A\(\{id:"sea-l",[^\n]*\n)/,'$1  ["sea-tg3","sea-tg1","sea-g3","sea-g2","sea-g1","sea-l"].forEach(id=>map.getLayer(id)&&map.setPaintProperty(id,"line-offset",["get","off"])); // faixas paralelas das rotas (SEA_OFF)\n');
-// rotas do mesmo produto: o trecho comum é desenhado uma vez só
-m=rep(m,"  (C.SEA||[]).forEach((d,i)=>{",()=>"  const visto=new Set(),trechos=(d,inteira)=>{if(inteira)return [unw(d.L)];const L=unw(d.L),out=[];let cur=null;\n    for(let k=1;k<L.length;k++){const id=(d.t||\"oil\")+\"|\"+L[k-1]+\"|\"+L[k];if(visto.has(id)){cur=null;continue;}visto.add(id);if(!cur)out.push(cur=[L[k-1]]);cur.push(L[k]);}\n    return out;}; // rotas do mesmo produto: o trecho comum é desenhado uma vez só\n  (C.SEA||[]).forEach((d,i)=>{");
-m=rep(m,"{type:\"LineString\",coordinates:unw(d.L)},{i,n:d.n,",()=>"{type:\"MultiLineString\",coordinates:trechos(d,se||!!(TR&&tn))},{i,n:d.n,");
-m=rep(m,"add([f.geometry.coordinates],p.c===rfc?\"ship-ref\"",()=>"add(f.geometry.coordinates,p.c===rfc?\"ship-ref\"");
 fs.writeFileSync(O+'ml.js',keys(m));
 // ---------------- modo estudar ----------------
 
