@@ -688,7 +688,7 @@ html #bv .bv-globe .br{fill:var(--br);stroke:var(--brEdge)}
       <label class="opt" title="Barris, chamas e navios percorrendo dutos e rotas em operação, da origem ao destino"><input type="checkbox" id="lMove" checked> Movimento nos dutos e rotas</label>
      </div></div>
     <div class="ly"><label class="lyh" title="Dutos planejados (tracejado), parados ou desativados (pontilhado) e campos ainda não desenvolvidos. Sempre na cor do produto."><input type="checkbox" id="lPlan"><span class="lyk"><span class="sw" style="color:var(--oil);border-top-style:dashed;border-top-width:3px"></span><span class="sw" style="color:var(--gas);border-top-style:dotted;border-top-width:4px"></span></span><span class="lyn">Projetos planejados e parados</span></label></div>
-    <div class="ly"><label class="lyh"><input type="checkbox" id="lHub" checked><span class="lyk"><svg class="refk" viewBox="0 0 30 30" width="15" height="15" aria-hidden="true" style="vertical-align:middle"><rect x="1" y="1" width="28" height="28" rx="7" fill="#8a2d12" stroke="#fff" stroke-width="2"/><path d="M5 24V15l5 3v-3l5 3V8h3v16zM20 24V5h3v19z" fill="#fff"/></svg><span class="hubk"></span></span><span class="lyn">Refinarias, nós e terminais</span></label><button type="button" class="lyx" aria-expanded="false" title="Detalhes das instalações">▸</button>
+    <div class="ly"><label class="lyh"><input type="checkbox" id="lHub" checked><span class="lyk"><svg class="refk" viewBox="0 0 30 30" width="15" height="15" aria-hidden="true" style="vertical-align:middle"><rect x="1" y="1" width="28" height="28" rx="7" fill="#8a2d12" stroke="#fff" stroke-width="2"/><path d="M5 24V15l5 3v-3l5 3V8h3v16zM20 24V5h3v19z" fill="#fff"/></svg><span class="hubk"></span></span><span class="lyn" title="O tamanho do ícone de cada refinaria acompanha a capacidade atual de refino">Refinarias, nós e terminais</span></label><button type="button" class="lyx" aria-expanded="false" title="Detalhes das instalações">▸</button>
      <div class="lysub">
       <label class="opt" title="Nomes das refinarias, terminais, complexos de gás e terminais de GNL"><input type="checkbox" id="lHubN" checked> Nomes das instalações em terra</label>
      </div></div>
@@ -755,7 +755,7 @@ html #bv .bv-globe .br{fill:var(--br);stroke:var(--brEdge)}
 <script src="../atlas-shared/vendor/d3.min.js"></script>
 <script src="../atlas-shared/vendor/topojson-client.min.js"></script>
 <script src="../atlas-shared/flags.js?v=sh2"></script>
-<script src="data.js?v=br18"></script>
+<script src="data.js?v=br19"></script>
 <script src="subbacias.js?v=br1"></script>
 <script src="plataformas.js?v=br1"></script>
 <script src="portraits.js?v=br1"></script>
@@ -1385,7 +1385,7 @@ function renderInfo(force){const s=state.sel;if(!s)return;const d=s.d;const el=$
  else if(s.k==="p"){const S={parcial:"Operação parcial",parado:"Sem fluxo hoje",destruido:"Desativado",nunca:"Nunca operou",plan:"Planejado"};
   const ft=flowText(d,YEAR),F0=typeof FLOW!=="undefined"&&FLOW[d.n];el.innerHTML=head(d.t==="ref"?"Poliduto · derivados":d.t==="oil"?"Oleoduto":"Gasoduto",col,d.n)+`<p class="meta">${d.y?"Início da operação: "+(d.e?"≈ ":"")+d.y:"Ainda não construído"}${d.d?" ("+esc(d.d)+")":""}<br>${esc(d.st?S[d.st]:"Em operação")}${ft?`<br>Fluxo médio em ${Math.min(YEAR,2026)}: ${ft}${F0&&F0.m==="e"?" (estimativa)":""}`:""}</p>${ft&&F0&&F0.m==="e"?estBox(F0):""}<div class="note">${paras(d.desc)}</div><b style="font-size:13px">Operadoras</b>${opsList(d.ops)}${compChips(d.ops)}`;}
  else if(s.k==="h"){const ps=(d.p||[]).map(n=>PIPES.findIndex(p=>p.n===n)).filter(i=>i>=0);
-  el.innerHTML=head(d.k,d.t==="oil"?"var(--oil)":d.t==="gas"?"var(--gas)":"var(--ink)",d.n)+`<p class="meta">${d.fim?"Em uso de "+d.y+" a "+d.fim:d.ya?"Ano de início não confirmado":"Em uso desde "+d.y}</p><div class="note">${paras(d.d)}</div>${ps.length?`<b style="font-size:13px">Dutos que passam aqui</b><div class="chips">${ps.map(i=>`<button data-p="${i}">${esc(PIPES[i].n)}</button>`).join("")}</div>`:""}`;}
+  el.innerHTML=head(d.k,d.t==="oil"?"var(--oil)":d.t==="gas"?"var(--gas)":"var(--ink)",d.n)+`<p class="meta">${d.fim?"Em uso de "+d.y+" a "+d.fim:d.ya?"Ano de início não confirmado":"Em uso desde "+d.y}${d.kbd?" · capacidade ≈ "+d.kbd+" mil barris/dia":""}</p><div class="note">${paras(d.d)}</div>${ps.length?`<b style="font-size:13px">Dutos que passam aqui</b><div class="chips">${ps.map(i=>`<button data-p="${i}">${esc(PIPES[i].n)}</button>`).join("")}</div>`:""}`;}
  else if(s.k==="b"){const Y=Math.min(YEAR,2026);const fl=d.fl||FIELDS.filter(f=>f.b&&f.b.split(",").map(z=>z.trim()).includes(d.n));const on=fl.filter(f=>f.y!=null&&f.y<=Y&&f.st!=="und"),off=fl.filter(f=>!on.includes(f));
   const cs=[...new Set(on.map(f=>{const o=opAt(f.ops,Y);return o?compOf(o[2]):null}).filter(Boolean))];const sib=BASINS.filter(b=>b.grp===d.grp&&b!==d);
   el.innerHTML=head("Bacia · "+d.grp,"var(--azul)",d.n)+`<p class="meta">${d.y?"Primeira produção no mapa: "+d.y:"Sem produção comercial no mapa"}${d.usgs?" · Bacia ANP/USGS "+esc(d.usgs):""}</p>${basinSpark(d)}<div class="note">${paras([d.d])}</div>
@@ -1883,7 +1883,7 @@ window.__mlCtx={get PLATS(){return typeof PLATS!=="undefined"?PLATS:[]},get ESC(
  get EXP(){return typeof EXP!=="undefined"?EXP:[]},get REL(){return typeof REL!=="undefined"?REL:[]},tradeAt,tNorm,BCMD,expVisible,bprod,fmtN,trNm,
  get relMap(){return RELNOW},get BASEK(){return BASEK||""},get TRL(){return TRL},relUpdate,
  get FXRM(){return FXRM.matches},infoOpen:()=>!$("#info").hidden,borderMode,histKey,baseKey,get LR(){return LR},get LBLY(){return LBLY},get WT(){return GEOW},get HIST(){return HIST}};
-function loadML(){if(window.mlEngine&&mlEngine.start)return mlEngine.start();const sc=document.createElement("script");sc.src="ml.js?v=br21";sc.onload=()=>mlEngine.start();document.head.appendChild(sc);}
+function loadML(){if(window.mlEngine&&mlEngine.start)return mlEngine.start();const sc=document.createElement("script");sc.src="ml.js?v=br22";sc.onload=()=>mlEngine.start();document.head.appendChild(sc);}
 $("#bd").addEventListener("change",update);
 document.querySelectorAll("[data-pop]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();const el=$("#"+b.dataset.pop);const open=el.hidden;
  document.querySelectorAll(".pop").forEach(x=>x.hidden=true);document.querySelectorAll("[data-pop]").forEach(x=>x.setAttribute("aria-expanded","false"));
