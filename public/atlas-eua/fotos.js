@@ -506,5 +506,47 @@ window.FOTOS = {
     "a": "Ein Dahmer",
     "l": "CC BY-SA 4.0",
     "u": "https://commons.wikimedia.org/wiki/File:LNG-Terminal_Wilhelmshaven_2_5160.jpg"
+  },
+  "c2:Teapot Dome: o petróleo vira escândalo em Washington": {
+      "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Albert_B._Fall_c._1923.jpg/960px-Albert_B._Fall_c._1923.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "c": "Albert B. Fall, secretário do Interior de Harding, que arrendou Teapot Dome e Elk Hills sem concorrência",
+      "a": "National Photo Company",
+      "l": "Domínio público",
+      "u": "https://commons.wikimedia.org/wiki/File:Albert_B._Fall_c._1923.jpg"
+  },
+  "c3:Suez: o Texas segura a oferta e nascem as cotas": {
+      "f": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Destruction_in_Port_Said.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "c": "Destruição em Port Said depois da guerra de Suez de 1956",
+      "a": "Autor desconhecido",
+      "l": "Domínio público",
+      "u": "https://commons.wikimedia.org/wiki/File:Destruction_in_Port_Said.jpg"
+  },
+  "c4:Guerra do Golfo e o teste da Reserva Estratégica": {
+      "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/F-14A_VF-114_over_burning_Kuwaiti_oil_wells_1991.JPEG/960px-F-14A_VF-114_over_burning_Kuwaiti_oil_wells_1991.JPEG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "c": "Um F-14A da Marinha dos EUA sobrevoa poços de petróleo do Kuwait ainda em chamas após a Guerra do Golfo, em 1991",
+      "a": "Lt. Steve Gozzo, Marinha dos EUA",
+      "l": "Domínio público",
+      "u": "https://commons.wikimedia.org/wiki/File:F-14A_VF-114_over_burning_Kuwaiti_oil_wells_1991.JPEG"
+  },
+  "c4:Revolução iraniana, filas nos postos e Doutrina Carter": {
+      "f": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Group_of_demonstrators_during_Iranian_Revolution.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "c": "Manifestantes durante a Revolução Iraniana, em 1979",
+      "a": "iichs.ir (fotógrafo desconhecido)",
+      "l": "Domínio público",
+      "u": "https://commons.wikimedia.org/wiki/File:Group_of_demonstrators_during_Iranian_Revolution.jpg"
+  },
+  "c5:Katrina e Rita paralisam o Golfo": {
+      "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Katrina_2005-08-28_1702Z.jpg/960px-Katrina_2005-08-28_1702Z.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "c": "O furacão Katrina sobre o Golfo do México, em 28 de agosto de 2005, em imagem do satélite MODIS da NASA",
+      "a": "Jeff Schmaltz, MODIS Rapid Response Team, NASA/GSFC",
+      "l": "Domínio público",
+      "u": "https://commons.wikimedia.org/wiki/File:Katrina_2005-08-28_1702Z.jpg"
+  },
+  "c6:Deepwater Horizon e o poço Macondo": {
+      "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Deepwater_Horizon_fire_2010-04-21.jpg/960px-Deepwater_Horizon_fire_2010-04-21.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "c": "Barcos de combate a incêndio diante da plataforma Deepwater Horizon em chamas, em 21 de abril de 2010",
+      "a": "Guarda Costeira dos EUA",
+      "l": "Domínio público",
+      "u": "https://commons.wikimedia.org/wiki/File:Deepwater_Horizon_fire_2010-04-21.jpg"
   }
 };
