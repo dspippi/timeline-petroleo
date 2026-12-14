@@ -417,7 +417,7 @@
     "type": "policy",
     "company": null,
     "wikipedia": "https://pt.wikipedia.org/wiki/Conselho_Nacional_do_Petr%C3%B3leo",
-    "description": "Getúlio Vargas estabelece o Conselho Nacional do Petróleo, órgão regulador para centralizar a política energética e nacionalizar as riquezas do subsolo brasileiro."
+    "description": "O governo Vargas cria o Conselho Nacional do Petróleo (CNP) pelo Decreto-Lei nº 395, que declara o abastecimento de petróleo de utilidade pública e nacionaliza o refino: as refinarias seguem privadas, mas só brasileiros natos podem ser sócios e dirigentes."
   },
   {
     "id": "brazil-lobato-discovery-1939",
@@ -429,7 +429,7 @@
     "type": "discovery",
     "company": null,
     "wikipedia": "https://pt.wikipedia.org/wiki/Petr%C3%B3leo_no_Brasil",
-    "description": "O petróleo jorra pela primeira vez em território brasileiro no bairro de Lobato, Salvador (Bahia), validando a tese de que o país possuía hidrocarbonetos exploráveis."
+    "description": "O poço DNPM-163 encontra petróleo no bairro de Lobato, em Salvador. A vazão era pequena e o poço nunca teve viabilidade comercial, mas provou que havia petróleo na Bacia do Recôncavo. O primeiro campo comercial, Candeias, seria descoberto em 1941."
   },
   {
     "id": "petroleo-na-arabia-saudita-1939",
@@ -466,6 +466,18 @@
     "company": null,
     "wikipedia": "https://en.wikipedia.org/wiki/Pearl_Harbor",
     "description": "Marco da entrada dos EUA na 2ª Guerra Mundial"
+  },
+  {
+    "id": "brazil-candeias-discovery-1941",
+    "title": "Candeias: primeiro campo comercial de petróleo do Brasil",
+    "start_date": "1941-12-14",
+    "end_date": null,
+    "country": "Brasil",
+    "region": "América Central e do Sul",
+    "type": "discovery",
+    "company": "CNP",
+    "wikipedia": "https://en.wikipedia.org/wiki/Candeias_Oil_Well_(C-1)",
+    "description": "O CNP descobre o campo de Candeias, no Recôncavo Baiano, o primeiro do país a produzir petróleo em escala comercial. Lobato, em 1939, havia mostrado que existia petróleo na região."
   },
   {
     "id": "inicio-da-doutrina-truman-1947",
@@ -576,16 +588,28 @@
     "description": "Vargas sanciona a Lei nº 2.004, instituindo o monopólio estatal sobre a exploração e refino, sob o lema \"O Petróleo é Nosso\"."
   },
   {
+    "id": "petrobras-operations-start-1954",
+    "title": "Petrobras começa a operar",
+    "start_date": "1954-05-10",
+    "end_date": null,
+    "country": "Brasil",
+    "region": "América Central e do Sul",
+    "type": "company",
+    "company": "Petrobras",
+    "wikipedia": "https://sites.usp.br/portalatinoamericano/espanol-petrobras",
+    "description": "Sete meses depois da Lei nº 2.004, a Petrobras inicia suas atividades e assume os campos, a refinaria de Mataripe e os navios petroleiros que estavam com o CNP."
+  },
+  {
     "id": "walter-link-mission-1955",
     "title": "Missão Walter Link e Formação Técnica da Petrobras",
-    "start_date": "1955-01-01",
+    "start_date": "1954-12-01",
     "end_date": null,
     "country": "Brasil",
     "region": "América Central e do Sul",
     "type": "policy",
     "company": "Petrobras",
     "wikipedia": "https://en.wikipedia.org/wiki/Walter_K._Link",
-    "description": "A Petrobras recruta o geólogo americano Walter Link da Standard Oil of New Jersey para estruturar sua área de Exploração e Produção. Diante da ausência de cursos de geologia no país, a empresa contratou a Universidade Stanford para formar seus primeiros engenheiros e geólogos, estabelecendo um padrão de excelência técnica que se tornaria valor central da companhia."
+    "description": "No fim de 1954, a Petrobras contrata o geólogo americano Walter Link, da Standard Oil of New Jersey, para dirigir sua área de exploração. Como o país quase não formava geólogos de petróleo, a empresa passou a treinar seus próprios profissionais: em 1955 criou o CENAP, com apoio de universidades, entre elas a de Stanford."
   },
   {
     "id": "suez-canal-crisis-1956",
@@ -709,7 +733,7 @@
   },
   {
     "id": "Carmopolis-descoberto",
-    "title": "Descoberto o campo de Carmópolis - o primeiro dos grandes",
+    "title": "Descoberta de Carmópolis (SE), o maior campo terrestre do Brasil",
     "start_date": "1963-11-15",
     "end_date": null,
     "country": "Brasil",
@@ -717,7 +741,7 @@
     "type": "discovery",
     "company": "Petrobras",
     "wikipedia": "https://cinttec.ufs.br/uploads/content_attach/path/5732/petrobras_comemora_50_anos_da_descoberta_do_campo_de_carmopolis_18-08-16.pdf",
-    "description": "Após mudanças na gestão da companhia e uma revisão das constatações do relatório Link, o campo de Carmópolis é descoberto em novembro de 1963, provando a existência de petróleo em Sergipe e dando início à era da exploração offshore no Brasil. Essa descoberta, com volume de óleo in-place estimado de 1,15 bilhão de barris, representou um marco fundamental na exploração de petróleo no Brasil, pois mostrava o potencial petrolífero das bacias marginais brasileiras."
+    "description": "A Petrobras descobre o campo de Carmópolis, em Sergipe, com cerca de 1,15 bilhão de barris de óleo in place. É o maior campo terrestre de petróleo do Brasil. A descoberta tirou da Bahia a condição de única região produtora e reforçou o interesse pelas bacias da costa."
   },
   {
     "id": "oil-surpasses-coal-global-1964",
@@ -781,7 +805,7 @@
   },
   {
     "id": "offshore-guaricema-discovery-1968",
-    "title": "Primeira Descoberta de Petróleo no Mar do Brasil (Guaricema)",
+    "title": "Guaricema: primeira descoberta comercial na plataforma continental",
     "start_date": "1968-06-01",
     "end_date": null,
     "country": "Brasil",
@@ -789,7 +813,7 @@
     "type": "discovery",
     "company": "Petrobras",
     "wikipedia": "https://pt.wikipedia.org/wiki/Campo_de_Guaricema",
-    "description": "Após anos de buscas frustradas em terra, a Petrobras descobre o Campo de Guaricema no litoral de Sergipe. Embora de pequeno porte, a descoberta provou a viabilidade técnica da produção offshore e abriu o caminho para as grandes conquistas da Bacia de Campos."
+    "description": "A plataforma Petrobras I descobre o campo de Guaricema, no litoral de Sergipe, a primeira acumulação comercial de petróleo encontrada no mar brasileiro. O campo era pequeno e de águas rasas, mas deu à Petrobras a primeira experiência de produção offshore."
   },
   {
     "id": "golpe-na-libia-assume-qaddafi-1969",
@@ -877,7 +901,7 @@
   },
   {
     "id": "campos-basin-garoupa-discovery-1974",
-    "title": "Descoberta da Bacia de Campos (Garoupa)",
+    "title": "Descoberta do campo de Garoupa, na Bacia de Campos",
     "start_date": "1974-11-01",
     "end_date": null,
     "country": "Brasil",
@@ -885,7 +909,7 @@
     "type": "discovery",
     "company": "Petrobras",
     "wikipedia": "https://pt.wikipedia.org/wiki/Bacia_de_Campos",
-    "description": "A Petrobras descobre o campo de Garoupa na Bacia de Campos, litoral do Rio de Janeiro, iniciando a trajetória tecnológica de exploração offshore que levaria o Brasil à autossuficiência."
+    "description": "A Petrobras descobre Garoupa, no litoral norte do Rio de Janeiro, a primeira descoberta da Bacia de Campos. A partir dela a empresa abriu sua principal fronteira produtora e passou a desenvolver tecnologia para produzir em águas cada vez mais profundas."
   },
   {
     "id": "proalcool-program-brazil-1975",
@@ -922,6 +946,18 @@
     "company": "PDVSA",
     "wikipedia": "https://pt.wikipedia.org/wiki/Petr%C3%B3leos_de_Venezuela",
     "description": "Em 1º de janeiro de 1976, o presidente Carlos Andrés Pérez oficializou a nacionalização total da indústria petrolífera venezuelana, transformando o setor em um símbolo de soberania nacional. O governo estabeleceu a PDVSA para coordenar as operações, mantendo o pragmatismo ao assinar contratos de serviço com ex-concessionárias para garantir tecnologia e escoamento para mercados globais. Este marco encerrou a era das concessões estrangeiras, consolidando o controle estatal direto e tornando a Venezuela uma potência energética autônoma."
+  },
+  {
+    "id": "enchova-first-production-1977",
+    "title": "Começa a produção na Bacia de Campos (Enchova)",
+    "start_date": "1977-08-13",
+    "end_date": null,
+    "country": "Brasil",
+    "region": "América Central e do Sul",
+    "type": "discovery",
+    "company": "Petrobras",
+    "wikipedia": "https://www.gov.br/anp/pt-br/assuntos/exploracao-e-producao-de-oleo-e-gas/desenvolvimento-e-producao/pd/enchova.pdf",
+    "description": "O campo de Enchova inicia a produção da Bacia de Campos com um sistema antecipado, apoiado numa plataforma flutuante. A solução permitiu produzir anos antes do que seria possível com plataformas fixas. O Brasil já produzia no mar em Sergipe desde o começo dos anos 1970."
   },
   {
     "id": "iranian-revolution-second-shock-1979",
@@ -984,6 +1020,30 @@
     "description": "O petróleo WTI passa a ser negociado em contratos futuros como commodity financeira na NYMEX, retirando o poder absoluto da OPEP na definição de preços e inaugurando a era do petróleo como ativo financeiro."
   },
   {
+    "id": "albacora-discovery-1984",
+    "title": "Descoberta de Albacora leva a exploração às águas profundas",
+    "start_date": "1984-09-01",
+    "end_date": null,
+    "country": "Brasil",
+    "region": "América Central e do Sul",
+    "type": "discovery",
+    "company": "Petrobras",
+    "wikipedia": "https://pt.wikipedia.org/wiki/Bacia_de_Campos",
+    "description": "A Petrobras descobre Albacora, um campo gigante que se estende de 250 m a mais de 1.000 m de profundidade, além do alcance de boa parte da tecnologia da época."
+  },
+  {
+    "id": "marlim-discovery-1985",
+    "title": "Descoberta do campo gigante de Marlim",
+    "start_date": "1985-02-01",
+    "end_date": null,
+    "country": "Brasil",
+    "region": "América Central e do Sul",
+    "type": "discovery",
+    "company": "Petrobras",
+    "wikipedia": "https://pt.wikipedia.org/wiki/Bacia_de_Campos",
+    "description": "Marlim, na Bacia de Campos, está entre 600 m e 1.000 m de profundidade. Para produzir nele, a Petrobras criou em 1986 o programa PROCAP, que desenvolveu equipamentos submarinos e o uso de navios-plataforma (FPSOs)."
+  },
+  {
     "id": "exxon-valdez-spill-1989",
     "title": "Desastre do Exxon Valdez",
     "start_date": "1989-03-24",
@@ -1021,7 +1081,7 @@
   },
   {
     "id": "petrobras-monopoly-end-1995",
-    "title": "Fim do Monopólio da Petrobras",
+    "title": "Emenda Constitucional nº 9 flexibiliza o monopólio do petróleo",
     "start_date": "1995-11-09",
     "end_date": null,
     "country": "Brasil",
@@ -1029,7 +1089,19 @@
     "type": "policy",
     "company": "Petrobras",
     "wikipedia": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc09.htm",
-    "description": "A Emenda Constitucional nº 9 marca o fim do monopólio da Petrobras no Brasil e permite a abertura do setor brasileiro à concorrência com outras empresas nacionais e estrangeiras. Embora não haja monopólio, as bacias sedimentares continuam sob controle da União. Essa foi a base para a Lei do Petróleo de 1997."
+    "description": "A Emenda Constitucional nº 9 permite que a União contrate empresas privadas e estrangeiras para atividades até então exclusivas da Petrobras. O subsolo continua sendo da União. A abertura só passou a funcionar na prática com a Lei do Petróleo, em 1997, e a instalação da ANP, em 1998."
+  },
+  {
+    "id": "roncador-discovery-1996",
+    "title": "Roncador leva a Petrobras às águas ultraprofundas",
+    "start_date": "1996-10-01",
+    "end_date": null,
+    "country": "Brasil",
+    "region": "América Central e do Sul",
+    "type": "discovery",
+    "company": "Petrobras",
+    "wikipedia": "https://en.wikipedia.org/wiki/Roncador_Field",
+    "description": "A Petrobras descobre Roncador, no norte da Bacia de Campos, entre 1.500 m e 1.900 m de profundidade."
   },
   {
     "id": "anp-regulatory-creation-1997",
@@ -1041,7 +1113,7 @@
     "type": "policy",
     "company": null,
     "wikipedia": "https://pt.wikipedia.org/wiki/Ag%C3%AAncia_Nacional_do_Petr%C3%B3leo,_G%C3%A1s_Natural_e_Biocombust%C3%ADveis",
-    "description": "A Lei nº 9.478 institui a agência para regular o mercado aberto e organizar as rodadas de licitação no Brasil."
+    "description": "Dois anos depois da Emenda nº 9, a Lei nº 9.478 estabelece o novo marco do setor, cria o Conselho Nacional de Política Energética (CNPE) e a ANP e define o regime de concessão, com leilões, royalties e participação especial."
   },
   {
     "id": "mitchell-shale-gas-success-1998",
@@ -1054,6 +1126,18 @@
     "company": "Mitchell Energy & Development",
     "wikipedia": "https://en.wikipedia.org/wiki/Mitchell_Energy_%26_Development",
     "description": "O sucesso da técnica de slick water fracturing em shale gas no Texas prepara o terreno para a futura revolução do óleo de xisto."
+  },
+  {
+    "id": "anp-installation-1998",
+    "title": "ANP começa a funcionar",
+    "start_date": "1998-01-14",
+    "end_date": null,
+    "country": "Brasil",
+    "region": "América Central e do Sul",
+    "type": "policy",
+    "company": "",
+    "wikipedia": "https://planalto.gov.br/ccivil_03/decreto/D2455.htm",
+    "description": "O Decreto nº 2.455 instala a Agência Nacional do Petróleo, criada pela Lei do Petróleo para regular e fiscalizar o setor e organizar os leilões de blocos."
   },
   {
     "id": "p36-platform-accident-2001",
@@ -1105,7 +1189,7 @@
   },
   {
     "id": "pre-sal-major-discovery-2007",
-    "title": "Descoberta do Pré-Sal (Tupi/Lula)",
+    "title": "Descoberta de Tupi, marco do Pré-Sal",
     "start_date": "2007-11-08",
     "end_date": null,
     "country": "Brasil",
@@ -1113,7 +1197,7 @@
     "type": "discovery",
     "company": "Petrobras",
     "wikipedia": "https://pt.wikipedia.org/wiki/Camada_pr%C3%A9-sal",
-    "description": "A Petrobras anuncia publicamente em novembro de 2007 a gigantesca descoberta do campo Tupi (atual Lula) na Bacia de Santos, com estimativas de 5 a 8 bilhões de barris, elevando o Brasil ao patamar das maiores reservas do mundo."
+    "description": "Em 2006, o consórcio formado por Petrobras, BG e Galp encontra óleo abaixo da camada de sal na área de Tupi, na Bacia de Santos. Em novembro de 2007, a Petrobras anuncia uma estimativa de 5 a 8 bilhões de barris recuperáveis. O campo se chamou Lula entre 2010 e 2020, quando voltou a se chamar Tupi."
   },
   {
     "id": "historic-oil-price-peak-2008",
@@ -1126,6 +1210,18 @@
     "company": null,
     "wikipedia": "https://en.wikipedia.org/wiki/2000s_energy_crisis",
     "description": "Impulsionado pela demanda chinesa e especulação, o petróleo WTI atinge US$ 147,27 por barril em 11 de julho de 2008, seu ápice histórico nominal, antes do tombo causado pela crise financeira global."
+  },
+  {
+    "id": "jubarte-first-presalt-oil-2008",
+    "title": "Primeiro óleo do Pré-Sal sai de Jubarte",
+    "start_date": "2008-09-02",
+    "end_date": null,
+    "country": "Brasil",
+    "region": "América Central e do Sul",
+    "type": "discovery",
+    "company": "Petrobras",
+    "wikipedia": "https://www.ogj.com/drilling-production/article/17268158/petrobras-begins-jubarte-presalt-oil-production",
+    "description": "A plataforma P-34 produz o primeiro petróleo da camada pré-sal no campo de Jubarte, na parte capixaba da Bacia de Campos."
   },
   {
     "id": "russia-ukraine-gas-crisis-2009",
@@ -1165,7 +1261,7 @@
   },
   {
     "id": "mega-capitalization-2010",
-    "title": "Maior Capitalização da História Mundial",
+    "title": "Capitalização da Petrobras, a maior oferta de ações até então",
     "start_date": "2010-09-01",
     "end_date": null,
     "country": "Brasil",
@@ -1173,7 +1269,19 @@
     "type": "company",
     "company": "Petrobras",
     "wikipedia": "https://www.bbc.com/portuguese/noticias/2010/09/100901_entenda_presal_fp_rc",
-    "description": "A Petrobras realiza oferta pública de ações que arrecada US$ 70 bilhões — a maior da história mundial até então. Cerca de US$ 42,5 bilhões foram transferidos à União em troca do direito de explorar 5 bilhões de barris do pré-sal (Cessão Onerosa), permitindo ao governo ampliar seu controle acionário sobre a empresa."
+    "description": "Para financiar o desenvolvimento do Pré-Sal, a Petrobras faz uma oferta de ações de cerca de US$ 70 bilhões, a maior da história até aquele momento. A União paga sua parte com títulos do Tesouro, que a empresa usa para pagar a Cessão Onerosa (US$ 42,5 bilhões), e a participação do governo na companhia aumenta."
+  },
+  {
+    "id": "cessao-onerosa-contract-2010",
+    "title": "Assinatura do contrato da Cessão Onerosa",
+    "start_date": "2010-09-03",
+    "end_date": null,
+    "country": "Brasil",
+    "region": "América Central e do Sul",
+    "type": "policy",
+    "company": "Petrobras",
+    "wikipedia": "https://portal.tcu.gov.br/data/files/B9/E3/4E/F6/9FA0671053455957F18818A8/Sumario_executivo_cessao_onerosa_solucoes_criadas_outorga_atipica.pdf",
+    "description": "A União cede à Petrobras, sem leilão, o direito de produzir até 5 bilhões de barris em áreas do Pré-Sal, como Búzios, por R$ 74,8 bilhões. As áreas tinham bem mais óleo que isso, e o excedente foi leiloado a partir de 2019."
   },
   {
     "id": "brazil-sharing-law-presal-2010",
@@ -1185,7 +1293,19 @@
     "type": "policy",
     "company": "Petrobras",
     "wikipedia": "https://pt.wikipedia.org/wiki/Camada_pr%C3%A9-sal",
-    "description": "A Lei nº 12.351 institui o regime de partilha para o pré-sal e cria o Fundo Social para educação e saúde."
+    "description": "A Lei nº 12.351 cria o regime de partilha para as áreas do Pré-Sal ainda não licitadas, institui o Fundo Social e torna a Petrobras operadora obrigatória, com pelo menos 30% de cada bloco. O primeiro leilão pelo novo regime, o de Libra, só ocorreu em 2013."
+  },
+  {
+    "id": "libra-first-sharing-auction-2013",
+    "title": "Libra: primeiro leilão do regime de partilha",
+    "start_date": "2013-10-21",
+    "end_date": null,
+    "country": "Brasil",
+    "region": "América Central e do Sul",
+    "type": "policy",
+    "company": "Petrobras; Shell; TotalEnergies; CNOOC; CNPC",
+    "wikipedia": "https://exame.com/economia/noticias/consorcio-ofereceu-minimo-exigido-pelo-edital-de-libra",
+    "description": "Um único consórcio, formado por Petrobras, Shell, TotalEnergies, CNOOC e CNPC, arremata Libra (hoje campo de Mero) oferecendo à União o mínimo exigido, 41,65% do óleo-lucro."
   },
   {
     "id": "lava-jato-corruption-scandal-2014",
@@ -1260,6 +1380,30 @@
     "description": "A primeira carga histórica de GNL exportada pelos Estados Unidos (proveniente do terminal Sabine Pass, na Louisiana) saiu, no navio Asia Vision, no final de fevereiro de 2016 com destino ao Brasil, Rio de Janeiro."
   },
   {
+    "id": "petrobras-ppi-2016",
+    "title": "Petrobras adota a paridade de importação nos preços",
+    "start_date": "2016-10-14",
+    "end_date": null,
+    "country": "Brasil",
+    "region": "América Central e do Sul",
+    "type": "company",
+    "company": "Petrobras",
+    "wikipedia": "https://pt.wikipedia.org/wiki/Petrobras",
+    "description": "A Petrobras passa a fixar os preços nas refinarias pelo custo de importar o combustível, considerando o Brent, o câmbio e o frete. As variações do mercado internacional passaram a chegar mais rápido aos postos, o que esteve no centro da greve dos caminhoneiros de 2018. A regra foi abandonada em 2023."
+  },
+  {
+    "id": "law-13365-presalt-operator-2016",
+    "title": "Petrobras deixa de ser operadora obrigatória no Pré-Sal",
+    "start_date": "2016-11-29",
+    "end_date": null,
+    "country": "Brasil",
+    "region": "América Central e do Sul",
+    "type": "policy",
+    "company": "Petrobras",
+    "wikipedia": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/lei/l13365.htm",
+    "description": "A Lei nº 13.365 acaba com a obrigação de a Petrobras operar todos os blocos de partilha. A empresa passa a ter direito de preferência, escolhendo antes de cada leilão onde quer ser operadora."
+  },
+  {
     "id": "opec-plus-alliance-2016",
     "title": "OPEP+ é formada",
     "start_date": "2016-11-30",
@@ -1282,6 +1426,18 @@
     "company": "Saudi Aramco",
     "wikipedia": "https://en.wikipedia.org/wiki/2019_Abqaiq%E2%80%93Khurais_attack",
     "description": "Ataques aéreos interrompem temporariamente 5% da oferta global em um único dia, o maior choque instantâneo de oferta da história."
+  },
+  {
+    "id": "transfer-rights-surplus-auction-2019",
+    "title": "Leilão dos excedentes da Cessão Onerosa",
+    "start_date": "2019-11-06",
+    "end_date": null,
+    "country": "Brasil",
+    "region": "América Central e do Sul",
+    "type": "policy",
+    "company": "Petrobras; CNOOC; CNPC",
+    "wikipedia": "https://portal.tcu.gov.br/data/files/B9/E3/4E/F6/9FA0671053455957F18818A8/Sumario_executivo_cessao_onerosa_solucoes_criadas_outorga_atipica.pdf",
+    "description": "Búzios é arrematado pela Petrobras com as chinesas CNOOC e CNPC, com bônus de R$ 68,2 bilhões. As grandes petroleiras ocidentais não fazem ofertas, e Sépia e Atapu ficam sem comprador até 2021."
   },
   {
     "id": "pandemia-de-covid-19-2020",
@@ -1497,7 +1653,7 @@
     "type": "discovery",
     "company": "Petrobras",
     "wikipedia": "https://agencia.petrobras.com.br/w/negocio/petrobras-antecipa-in%C3%ADcio-de-produ%C3%A7%C3%A3o-de-b%C3%BAzios-8-p-79-",
-    "description": "A plataforma P-79, integrante do projeto Búzios 8, inicia produção no pré-sal da Bacia de Santos."
+    "description": "A plataforma P-79 inicia a produção no campo de Búzios em 1º de maio de 2026, três meses antes do previsto no Plano de Negócios 2026–2030. É a oitava unidade em operação no campo, com capacidade para 180 mil barris por dia."
   },
   {
     "id": "islamabad-memorandum-ormuz-2026",
@@ -1510,6 +1666,18 @@
     "company": null,
     "wikipedia": "https://www.aljazeera.com/news/2026/6/17/iran-confirms-that-mou-has-been-signed-electronically-by-both-sides",
     "description": "Estados Unidos e Irã assinam um memorando de 14 pontos que estende a trégua por 60 dias, prevê a reabertura do Estreito de Ormuz ao tráfego comercial sem pedágio e o início da suspensão do bloqueio naval americano. O Brent, que teve média de US$ 107 em maio, cai para US$ 85 na média de junho. O alívio dura pouco: em 8 de julho o cessar-fogo se rompe após ataques iranianos a navios comerciais."
+  },
+  {
+    "id": "buzios-record-1-2million-2026",
+    "title": "Búzios passa de 1,2 milhão de barris por dia",
+    "start_date": "2026-06-26",
+    "end_date": null,
+    "country": "Brasil",
+    "region": "América Central e do Sul",
+    "type": "discovery",
+    "company": "Petrobras",
+    "wikipedia": "https://agencia.petrobras.com.br/w/negocio/dia",
+    "description": "Com a entrada das plataformas P-78 e P-79, ainda em fase de aumento de produção, o campo de Búzios supera 1,2 milhão de barris de petróleo por dia."
   },
   {
     "id": "brazil-6-million-boed-2026",
