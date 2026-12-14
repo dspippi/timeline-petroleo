@@ -336,5 +336,334 @@ window.FOTOS = {
   "a": "IAEA Imagebank",
   "l": "CC BY 2.0",
   "u": "https://commons.wikimedia.org/wiki/File:IAEA_at_COP28_(cop28_0710).jpg"
+ },
+ "c5:A guerra de 2026 e Ormuz fechado": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Strait_of_Hormuz_%28MODIS_2020-12-04%29.jpg/960px-Strait_of_Hormuz_%28MODIS_2020-12-04%29.jpg",
+  "c": "O Estreito de Ormuz visto por satélite: o Irã ao norte e a Península Arábica ao sul",
+  "a": "MODIS Land Rapid Response Team, NASA GSFC",
+  "l": "domínio público",
+  "u": "https://commons.wikimedia.org/wiki/File:Strait_of_Hormuz_(MODIS_2020-12-04).jpg"
+ },
+ "t-oleo:Masjed Soleyman – Abadan": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Abadan_the_city_of_Oil.jpg/960px-Abadan_the_city_of_Oil.jpg",
+  "c": "Cartão-postal de Abadan e sua refinaria, ponto de chegada do primeiro oleoduto",
+  "a": "Iranian Department of Publication and Broadcasting Volume I No.6",
+  "l": "domínio público",
+  "u": "https://commons.wikimedia.org/wiki/File:Abadan_the_city_of_Oil.jpg"
+ },
+ "t-oleo:Kirkuk – Haifa": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/I.P.C._%28i.e.%2C_Iraq_Petroleum_Company%29._Dropping_of_pipe_into_trench_%26_curving._Esdraelon_LOC_matpc.16870.jpg/960px-I.P.C._%28i.e.%2C_Iraq_Petroleum_Company%29._Dropping_of_pipe_into_trench_%26_curving._Esdraelon_LOC_matpc.16870.jpg",
+  "c": "Assentamento do oleoduto da IPC no vale de Jezreel, no caminho até Haifa",
+  "a": "Matson Collection",
+  "l": "domínio público",
+  "u": "https://commons.wikimedia.org/wiki/File:I.P.C._(i.e.,_Iraq_Petroleum_Company)._Dropping_of_pipe_into_trench_%26_curving._Esdraelon_LOC_matpc.16870.jpg"
+ },
+ "t-oleo:Kirkuk – Trípoli": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Tripoli._El-Mina%3B_Port_of_Tripoli._LOC_matpc.02122.tif/lossy-page1-960px-Tripoli._El-Mina%3B_Port_of_Tripoli._LOC_matpc.02122.tif.jpg",
+  "c": "O porto de El-Mina, em Trípoli, no Líbano",
+  "a": "Matson Collection",
+  "l": "domínio público",
+  "u": "https://commons.wikimedia.org/wiki/File:Tripoli._El-Mina;_Port_of_Tripoli._LOC_matpc.02122.tif"
+ },
+ "t-oleo:Arábia Saudita – Bahrein": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Oil_Industry_in_Bahrain%2C_1940s.png/960px-Oil_Industry_in_Bahrain%2C_1940s.png",
+  "c": "Trabalho em um duto no Bahrein, na década de 1940",
+  "a": "autor desconhecido",
+  "l": "domínio público",
+  "u": "https://commons.wikimedia.org/wiki/File:Oil_Industry_in_Bahrain,_1940s.png"
+ },
+ "t-oleo:Abqaiq – Ras Tanura": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Ras_Tanura_refinary_01.jpg/960px-Ras_Tanura_refinary_01.jpg",
+  "c": "Parte da refinaria construída pela Aramco em Ras Tanura, no litoral saudita",
+  "a": "Arabian American Oil Co. (Aramco)",
+  "l": "domínio público",
+  "u": "https://commons.wikimedia.org/wiki/File:Ras_Tanura_refinary_01.jpg"
+ },
+ "t-oleo:A rota de Suez": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/StateLibQld_1_148219_Olympic_Torch_%28ship%29.jpg/960px-StateLibQld_1_148219_Olympic_Torch_%28ship%29.jpg",
+  "c": "O petroleiro Olympic Torch nos Lagos Amargos, trecho do Canal de Suez",
+  "a": "State Library of Queensland",
+  "l": "domínio público",
+  "u": "https://commons.wikimedia.org/wiki/File:StateLibQld_1_148219_Olympic_Torch_(ship).jpg"
+ },
+ "t-oleo:Tapline": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Flying_over_the_Trans-Arabian_Pipeline.jpg/960px-Flying_over_the_Trans-Arabian_Pipeline.jpg",
+  "c": "Um avião sobrevoa a Tapline no deserto",
+  "a": "SDASM Archives",
+  "l": "domínio público",
+  "u": "https://commons.wikimedia.org/wiki/File:Flying_over_the_Trans-Arabian_Pipeline.jpg"
+ },
+ "t-oleo:Kirkuk – Baniyas": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Baniyas_sept_2009_3712.jpg/960px-Baniyas_sept_2009_3712.jpg",
+  "c": "A costa de Baniyas, na Síria",
+  "a": "Dosseman",
+  "l": "CC BY-SA 4.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Baniyas_sept_2009_3712.jpg"
+ },
+ "t-oleo:Sistema Kharg": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/ISS005-E-11900_lrg.jpg/960px-ISS005-E-11900_lrg.jpg",
+  "c": "A Ilha de Kharg, principal terminal de exportação do Irã, vista da Estação Espacial",
+  "a": "Johnson Space Center",
+  "l": "domínio público",
+  "u": "https://commons.wikimedia.org/wiki/File:ISS005-E-11900_lrg.jpg"
+ },
+ "t-oleo:Omã: Linha Principal": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Dunst_Oman_scan0321_-_%C3%96lfeld_Marmul.jpg/960px-Dunst_Oman_scan0321_-_%C3%96lfeld_Marmul.jpg",
+  "c": "Dutos e bombeio no campo de Marmul, em Omã (2001)",
+  "a": "Bernhard Dunst",
+  "l": "CC BY-SA 4.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Dunst_Oman_scan0321_-_%C3%96lfeld_Marmul.jpg"
+ },
+ "t-oleo:A volta pelo Cabo": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Port_of_Cape_Town.jpg/960px-Port_of_Cape_Town.jpg",
+  "c": "O porto da Cidade do Cabo, na rota que contorna a África",
+  "a": "SkyPixels",
+  "l": "CC BY-SA 4.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Port_of_Cape_Town.jpg"
+ },
+ "t-oleo:Eilat – Ashkelon": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/PikiWiki_Israel_41738_Oil_terminal_in_Eilat.JPG/960px-PikiWiki_Israel_41738_Oil_terminal_in_Eilat.JPG",
+  "c": "Terminal de petróleo de Eilat, no Mar Vermelho",
+  "a": "Dr. Avishai Teicher",
+  "l": "CC BY 2.5",
+  "u": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_41738_Oil_terminal_in_Eilat.JPG"
+ },
+ "t-oleo:A rota da Ásia": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Strait_of_Malacca_%2836759635615%29.jpg/960px-Strait_of_Malacca_%2836759635615%29.jpg",
+  "c": "Navios ao largo de Cingapura, na passagem do Estreito de Malaca",
+  "a": "dronepicr",
+  "l": "CC BY 2.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Strait_of_Malacca_(36759635615).jpg"
+ },
+ "t-oleo:A rota da Índia": {
+  "f": "https://upload.wikimedia.org/wikipedia/commons/3/32/Jamnagar_Refinery.jpg",
+  "c": "A refinaria de Jamnagar, na Índia, à noite",
+  "a": "Reliance Industries",
+  "l": "CC BY-SA 4.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Jamnagar_Refinery.jpg"
+ },
+ "t-oleo:Oleoduto Estratégico do Iraque": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/The_Al_Fatah_Bridge%2C_Iraq_on_March_28%2C_2006._The_bridge%2C_which_encompassed_an_oil_pipeline_was_destroyed_by_insurgents_and_the_pipeline_was_recently_rerouted_under_the_Tigris_River._-_DPLA_-_1f465308d9a3eb4b2c4b0891926b29f6.jpeg/960px-thumbnail.jpeg",
+  "c": "A ponte de Al Fatah, sobre o rio Tigre, que levava um oleoduto e foi destruída (foto de 2006)",
+  "a": "Department of Defense. American Forces Information Service. Defense Visual Information Cen",
+  "l": "domínio público",
+  "u": "https://commons.wikimedia.org/wiki/File:The_Al_Fatah_Bridge,_Iraq_on_March_28,_2006._The_bridge,_which_encompassed_an_oil_pipeline_was_destroyed_by_insurgents_and_the_pipeline_was_recently_rerouted_under_the_Tigris_River._-_DPLA_-_1f465308d9a3eb4b2c4b0891926b29f6.jpeg"
+ },
+ "t-oleo:Kirkuk – Ceyhan": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Yumurtalik_harbour_and_Ayas_Castle_2455.jpg/960px-Yumurtalik_harbour_and_Ayas_Castle_2455.jpg",
+  "c": "O porto de Yumurtalık, no distrito turco onde chega o oleoduto de Kirkuk",
+  "a": "Dosseman",
+  "l": "CC BY-SA 4.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Yumurtalik_harbour_and_Ayas_Castle_2455.jpg"
+ },
+ "t-oleo:SUMED": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Ain_Sukhna_%2812861936833%29.jpg/960px-Ain_Sukhna_%2812861936833%29.jpg",
+  "c": "O litoral de Ain Sokhna, no Mar Vermelho, onde começa o SUMED",
+  "a": "Ahmed Helal from Ismailia, Egypt",
+  "l": "CC BY 2.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Ain_Sukhna_(12861936833).jpg"
+ },
+ "t-oleo:Petroline": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Fm_nasa_yanbu_saudi_arabia.jpg/960px-Fm_nasa_yanbu_saudi_arabia.jpg",
+  "c": "Yanbu, no Mar Vermelho, fotografada da Estação Espacial",
+  "a": "NASA/ISS",
+  "l": "domínio público",
+  "u": "https://commons.wikimedia.org/wiki/File:Fm_nasa_yanbu_saudi_arabia.jpg"
+ },
+ "t-oleo:IPSA": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Fire_at_rumaila_field.jpg/960px-Fire_at_rumaila_field.jpg",
+  "c": "Bombeiros combatem um incêndio no campo de Rumaila, no sul do Iraque (2003)",
+  "a": "Pfc. Mary Rose Xenikakis, 22nd Mobile Public Affairs Detatchment",
+  "l": "domínio público",
+  "u": "https://commons.wikimedia.org/wiki/File:Fire_at_rumaila_field.jpg"
+ },
+ "t-oleo:Shaybah – Abqaiq": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Sunset_in_Shaybah%2C_Saudi_Arabia_%282IMG_2988_13770863424%29.jpg/960px-Sunset_in_Shaybah%2C_Saudi_Arabia_%282IMG_2988_13770863424%29.jpg",
+  "c": "Pôr do sol em Shaybah, no deserto de Rub’ al-Khali",
+  "a": "w a n t o i i from Cagayan de oro city, philippines",
+  "l": "CC BY 2.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Sunset_in_Shaybah,_Saudi_Arabia_(2IMG_2988_13770863424).jpg"
+ },
+ "t-oleo:Habshan – Fujairah": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Oil_tanks%2C_Fujairah_Port.jpg/960px-Oil_tanks%2C_Fujairah_Port.jpg",
+  "c": "Tanques de petróleo no porto de Fujairah, fora do Estreito de Ormuz",
+  "a": "Jpbowen",
+  "l": "CC BY-SA 4.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Oil_tanks,_Fujairah_Port.jpg"
+ },
+ "t-oleo:Curdistão – Fishkhabur": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Habur_S%C4%B1n%C4%B1r_Kap%C4%B1s%C4%B1_Silopi_T%C3%9CRK%C4%B0YE_-_panoramio.jpg/960px-Habur_S%C4%B1n%C4%B1r_Kap%C4%B1s%C4%B1_Silopi_T%C3%9CRK%C4%B0YE_-_panoramio.jpg",
+  "c": "O posto de fronteira de Habur, entre a Turquia e o Curdistão iraquiano",
+  "a": "Emin Başar ÖZDEMİR",
+  "l": "CC BY 3.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Habur_S%C4%B1n%C4%B1r_Kap%C4%B1s%C4%B1_Silopi_T%C3%9CRK%C4%B0YE_-_panoramio.jpg"
+ },
+ "t-oleo:Goreh – Jask": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Jask_%D9%BE%D8%B1%D9%86%D8%AF%DA%AF%D8%A7%D9%86_%D8%AF%D8%B1%DB%8C%D8%A7%DB%8C%DB%8C-_%D8%A8%D9%86%D8%AF%D8%B1_%D8%AC%D8%A7%D8%B3%DA%A9_-_panoramio.jpg/960px-Jask_%D9%BE%D8%B1%D9%86%D8%AF%DA%AF%D8%A7%D9%86_%D8%AF%D8%B1%DB%8C%D8%A7%DB%8C%DB%8C-_%D8%A8%D9%86%D8%AF%D8%B1_%D8%AC%D8%A7%D8%B3%DA%A9_-_panoramio.jpg",
+  "c": "A praia do porto de Jask, no Golfo de Omã",
+  "a": "Hadi Karimi",
+  "l": "CC BY 3.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Jask_%D9%BE%D8%B1%D9%86%D8%AF%DA%AF%D8%A7%D9%86_%D8%AF%D8%B1%DB%8C%D8%A7%DB%8C%DB%8C-_%D8%A8%D9%86%D8%AF%D8%B1_%D8%AC%D8%A7%D8%B3%DA%A9_-_panoramio.jpg"
+ },
+ "t-oleo:Ras Markaz e Duqm: saída no Mar Arábico": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/%D9%85%D9%8A%D9%86%D8%A7%D8%A1_%D8%A7%D9%84%D8%AF%D9%82%D9%85_%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF.jpg/960px-%D9%85%D9%8A%D9%86%D8%A7%D8%A1_%D8%A7%D9%84%D8%AF%D9%82%D9%85_%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF.jpg",
+  "c": "O porto de Duqm, em Omã, no Mar Arábico",
+  "a": "AbdullahAlMaani",
+  "l": "CC BY-SA 4.0",
+  "u": "https://commons.wikimedia.org/wiki/File:%D9%85%D9%8A%D9%86%D8%A7%D8%A1_%D8%A7%D9%84%D8%AF%D9%82%D9%85_%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF.jpg"
+ },
+ "t-gas:IGAT-1": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Rafabadan.jpg/960px-Rafabadan.jpg",
+  "c": "Gás queimado em tocha na refinaria de Abadan, em 1970, ano do IGAT-1",
+  "a": "autor desconhecido",
+  "l": "domínio público",
+  "u": "https://commons.wikimedia.org/wiki/File:Rafabadan.jpg"
+ },
+ "t-gas:GNL de Das Island": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Das_Island.jpg/960px-Das_Island.jpg",
+  "c": "A Ilha de Das, em Abu Dhabi, vista do alto",
+  "a": "Patrick Cristiano",
+  "l": "CC BY-SA 4.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Das_Island.jpg"
+ },
+ "t-gas:Master Gas System": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Khurais_Oil_Processing_Facility%2C_Saudi_Arabia_by_Planet_Labs.jpg/960px-Khurais_Oil_Processing_Facility%2C_Saudi_Arabia_by_Planet_Labs.jpg",
+  "c": "A unidade de processamento de Khurais, na Arábia Saudita, vista por satélite (2017)",
+  "a": "Planet Labs, Inc.",
+  "l": "CC BY-SA 4.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Khurais_Oil_Processing_Facility,_Saudi_Arabia_by_Planet_Labs.jpg"
+ },
+ "t-gas:Catar → Ásia": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Ras_Laffan_LNG_terminal_in_2012.jpg/960px-Ras_Laffan_LNG_terminal_in_2012.jpg",
+  "c": "O terminal de GNL de Ras Laffan, no Catar (2012)",
+  "a": "Matthew Smith @ Flickr",
+  "l": "CC BY 2.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Ras_Laffan_LNG_terminal_in_2012.jpg"
+ },
+ "t-gas:Omã: gás e GNL de Qalhat": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Qalhat%2C_veduta%2C_03.jpg/960px-Qalhat%2C_veduta%2C_03.jpg",
+  "c": "Qalhat, na costa de Omã, lugar que dá nome à planta de GNL",
+  "a": "Francesco Bini",
+  "l": "CC BY-SA 4.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Qalhat,_veduta,_03.jpg"
+ },
+ "t-gas:Tabriz – Ancara": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/BazarganBorder.JPG/960px-BazarganBorder.JPG",
+  "c": "A fronteira entre Irã e Turquia em Bazargan",
+  "a": "M_karzarj",
+  "l": "CC BY-SA 3.0",
+  "u": "https://commons.wikimedia.org/wiki/File:BazarganBorder.JPG"
+ },
+ "t-gas:A rede IGAT e South Pars": {
+  "f": "https://upload.wikimedia.org/wikipedia/commons/a/a4/South_Pars_Onshore_Facilities_%289%29.jpg",
+  "c": "Instalações em terra do campo de South Pars, perto de Assaluyeh",
+  "a": "Hamed Malekpour",
+  "l": "CC BY 4.0",
+  "u": "https://commons.wikimedia.org/wiki/File:South_Pars_Onshore_Facilities_(9).jpg"
+ },
+ "t-gas:Gasoduto Árabe": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Aqaba_Port_View.JPG/960px-Aqaba_Port_View.JPG",
+  "c": "O porto de Aqaba, na Jordânia, onde o gasoduto vindo do Egito chega a terra",
+  "a": "Totoyba2",
+  "l": "CC BY-SA 3.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Aqaba_Port_View.JPG"
+ },
+ "t-gas:Dolphin": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Jebel_Ali_Free_Zone_01.jpg/960px-Jebel_Ali_Free_Zone_01.jpg",
+  "c": "Usina termelétrica perto de Jebel Ali, em Dubai",
+  "a": "Bjoertvedt",
+  "l": "CC BY-SA 3.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Jebel_Ali_Free_Zone_01.jpg"
+ },
+ "t-gas:Catar → Europa": {
+  "f": "https://upload.wikimedia.org/wikipedia/commons/e/e6/LNG_tanker_TEMBEK_at_South_Hook_terminal_-_geograph.org.uk_-_1219305.jpg",
+  "c": "O metaneiro Tembek no terminal South Hook, no Reino Unido, com a primeira carga de GNL recebida ali",
+  "a": "Shaun Butler",
+  "l": "CC BY-SA 2.0",
+  "u": "https://commons.wikimedia.org/wiki/File:LNG_tanker_TEMBEK_at_South_Hook_terminal_-_geograph.org.uk_-_1219305.jpg"
+ },
+ "t-gas:Irã – Iraque": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Baghdad_South_Power_Station_-_October_2003_-_chimneys.jpg/960px-Baghdad_South_Power_Station_-_October_2003_-_chimneys.jpg",
+  "c": "Chaminés da usina termelétrica Bagdá Sul, no Iraque (2003)",
+  "a": "Thomas Hartwell, USAID",
+  "l": "domínio público",
+  "u": "https://commons.wikimedia.org/wiki/File:Baghdad_South_Power_Station_-_October_2003_-_chimneys.jpg"
+ },
+ "t-gas:Irã – Paquistão": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Fronti%C3%A8re_Iran-Pakistan_entre_Mirjaveh_et_Taftan_en_1969.jpg/960px-Fronti%C3%A8re_Iran-Pakistan_entre_Mirjaveh_et_Taftan_en_1969.jpg",
+  "c": "A pista entre Mirjaveh e Taftan, na fronteira do Irã com o Paquistão (1969)",
+  "a": "Mouliric",
+  "l": "CC BY-SA 3.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Fronti%C3%A8re_Iran-Pakistan_entre_Mirjaveh_et_Taftan_en_1969.jpg"
+ },
+ "t-gas:Turcomenistão – Irã": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Darvaza_gas_crater%2C_J%C3%A4hennem_derwezesi%2C_Door_to_Hell%2C_Gates_of_Hell%2C_Derweze%2C_Turkmenistan.jpg/960px-Darvaza_gas_crater%2C_J%C3%A4hennem_derwezesi%2C_Door_to_Hell%2C_Gates_of_Hell%2C_Derweze%2C_Turkmenistan.jpg",
+  "c": "A cratera de Darvaza, no Turcomenistão, onde o gás queima desde os anos 1970",
+  "a": "Benjamin Goetzinger",
+  "l": "CC BY-SA 4.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Darvaza_gas_crater,_J%C3%A4hennem_derwezesi,_Door_to_Hell,_Gates_of_Hell,_Derweze,_Turkmenistan.jpg"
+ },
+ "t-gas:Kuwait, Dubai e Bahrein importam GNL": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/FSRU-Schiff_%22H%C3%B6egh_Esperanza%22_in_Wilhelmshaven_%282024%29.jpg/960px-FSRU-Schiff_%22H%C3%B6egh_Esperanza%22_in_Wilhelmshaven_%282024%29.jpg",
+  "c": "O navio regaseificador Höegh Esperanza, na Alemanha: o tipo de navio usado para importar GNL",
+  "a": "JoachimKohler-HB",
+  "l": "CC BY-SA 4.0",
+  "u": "https://commons.wikimedia.org/wiki/File:FSRU-Schiff_%22H%C3%B6egh_Esperanza%22_in_Wilhelmshaven_(2024).jpg"
+ },
+ "t-ref:Abadan: refinar na beira do Golfo": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Abadan_Catalitic_facilities.jpg/960px-Abadan_Catalitic_facilities.jpg",
+  "c": "Unidades de craqueamento da refinaria de Abadan",
+  "a": "National Iranian Oil Company (NIOC)",
+  "l": "domínio público",
+  "u": "https://commons.wikimedia.org/wiki/File:Abadan_Catalitic_facilities.jpg"
+ },
+ "t-ref:Sitra e Ras Tanura: o primeiro refino árabe": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/BapcoTanks-SitraBahrain.jpg/960px-BapcoTanks-SitraBahrain.jpg",
+  "c": "Tanques de petróleo em Sitra, no Bahrein",
+  "a": "The original uploader was Shijaz at English Wikipedia .",
+  "l": "domínio público",
+  "u": "https://commons.wikimedia.org/wiki/File:BapcoTanks-SitraBahrain.jpg"
+ },
+ "t-ref:Polidutos para as capitais do interior": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Tehranoilrefinery.jpg/960px-Tehranoilrefinery.jpg",
+  "c": "A refinaria de Teerã, abastecida por duto a partir do sul",
+  "a": "National Iranian Oil Company (NIOC)",
+  "l": "domínio público",
+  "u": "https://commons.wikimedia.org/wiki/File:Tehranoilrefinery.jpg"
+ },
+ "t-ref:Jubail, Yanbu e Ruwais: LGN e petroquímica": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/ISS-31_Al_Jubayl%2C_Saudi_Arabia.jpg/960px-ISS-31_Al_Jubayl%2C_Saudi_Arabia.jpg",
+  "c": "Jubail, na Arábia Saudita, à noite, vista da Estação Espacial",
+  "a": "NASA/Expedition 31 crew member",
+  "l": "domínio público",
+  "u": "https://commons.wikimedia.org/wiki/File:ISS-31_Al_Jubayl,_Saudi_Arabia.jpg"
+ },
+ "t-ref:Nafta e GLP para a indústria asiática": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Gas_Carrier.JPG/960px-Gas_Carrier.JPG",
+  "c": "Um navio transportador de gás liquefeito",
+  "a": "Slecter",
+  "l": "CC BY-SA 3.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Gas_Carrier.JPG"
+ },
+ "t-ref:Ras Laffan e o GTL: combustíveis feitos de gás": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/DAF_CF%2C_Shell_Fuel_bowser%2C_GTL_Fuel%2C_Oliecentrale.JPG/960px-DAF_CF%2C_Shell_Fuel_bowser%2C_GTL_Fuel%2C_Oliecentrale.JPG",
+  "c": "Caminhão-tanque da Shell com combustível GTL, feito a partir de gás natural",
+  "a": "Alf van Beem",
+  "l": "domínio público",
+  "u": "https://commons.wikimedia.org/wiki/File:DAF_CF,_Shell_Fuel_bowser,_GTL_Fuel,_Oliecentrale.JPG"
+ },
+ "t-ref:O paradoxo da gasolina no Irã e no Iraque": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Gas_station_museum_of_tehran.jpg/960px-Gas_station_museum_of_tehran.jpg",
+  "c": "O museu do posto de gasolina, em Teerã",
+  "a": "Moxmarco",
+  "l": "CC BY-SA 4.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Gas_station_museum_of_tehran.jpg"
+ },
+ "t-ref:Megarrefinarias e o diesel para a Europa": {
+  "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Satorp_Jer_Refinery%2C_Jubail_-_panoramio.jpg/960px-Satorp_Jer_Refinery%2C_Jubail_-_panoramio.jpg",
+  "c": "A refinaria SATORP, em Jubail",
+  "a": "Suresh Babunair",
+  "l": "CC BY 3.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Satorp_Jer_Refinery,_Jubail_-_panoramio.jpg"
  }
 };
