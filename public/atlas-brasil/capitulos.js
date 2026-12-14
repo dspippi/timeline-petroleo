@@ -567,15 +567,15 @@ var CAPITULOS = [
       },
       {
         y: 2017,
-        v: [-42.0, -22.5, 4.8],
+        v: [-41.0, -14.5, 3.9],
         t: "Venda dos gasodutos e Rota 2",
         x: [
-          "**2016–2019**: para desalavancar o balanço, a Petrobras vende as transportadoras de gás **NTS** (Sudeste, 2017, à Brookfield/Itaúsa) e **TAG** (Norte-Nordeste e GASENE, 2019, à Engie/CDPQ).",
-          "No mar, entra em operação o gasoduto **Rota 2 (Pré-Sal–Cabiúnas)** (~400 km), conectando os grandes campos de Santos ao polo de Macaé."
+          "Há dois tipos de gasoduto nesta parada. O de **escoamento** (como as **Rotas**) traz o gás bruto das plataformas até a costa, onde ele é tratado. O de **transporte** leva o gás já tratado, por terra, até as distribuidoras e os grandes consumidores.",
+          "**Transporte à venda (2016–2019)**: para reduzir a dívida, a Petrobras vende suas duas transportadoras. A **NTS** (em azul) reúne a rede de Rio, São Paulo e Minas, como o GASCAR, e vai para a Brookfield e a Itaúsa em 2017. A **TAG** (em roxo) reúne a rede de Macaé (RJ) ao Ceará, com o GASENE, além do duto Urucu–Manaus, e vai para a Engie e o fundo CDPQ em 2019.",
+          "**Escoamento em expansão (2016)**: a **Rota 2** (em laranja, ≈ 400 km) começa a levar o gás do Pré-Sal de Santos até Cabiúnas, em Macaé."
         ],
-        o: "a malha terrestre de gasodutos deixa o controle estatal, enquanto a Rota 2 duplica o escoamento submarino do Pré-Sal.",
-        hl: { p: ["Rota 2 (Pré-Sal–Cabiúnas)", "GASENE (Cacimbas–Catu)", "GASCAR (Campinas–Rio)", "GASBEL (Rio–Belo Horizonte)"], h: ["Terminal de Cabiúnas (Macaé, RJ)"] },
-        hc: "tag"
+        o: "o transporte em terra passa a ser privado, com a NTS no Sudeste e a TAG do norte do Rio até o Ceará. A Rota 2, de escoamento, segue com a Petrobras e seus sócios.",
+        hl: { p: ["Rota 2 (Pré-Sal–Cabiúnas)", "GASCAR (Campinas–Rio)", "GASBEL (Rio–Belo Horizonte)", "GASPAL (Volta Redonda–SP)", "GASDUC (Cabiúnas–REDUC)", "GASAN (Cubatão–São Bernardo)", "GASPAJ (Paulínia–Jacutinga)", "GASENE (Cacimbas–Catu)", "GASCAV (Cabiúnas–Vitória)", "Nordestão (Guamaré–Cabo)", "GASFOR (Guamaré–Pecém)", "GASEB / GASALP (Sergipe–PE)"], h: ["Terminal de Cabiúnas (Macaé, RJ)"], pk: { "Rota 2 (Pré-Sal–Cabiúnas)": ["#c2410c", "Rota 2 · escoamento"], "GASCAR (Campinas–Rio)": ["#1463c4", "GASCAR · NTS"], "GASBEL (Rio–Belo Horizonte)": ["#1463c4", ""], "GASPAL (Volta Redonda–SP)": ["#1463c4", ""], "GASDUC (Cabiúnas–REDUC)": ["#1463c4", ""], "GASAN (Cubatão–São Bernardo)": ["#1463c4", ""], "GASPAJ (Paulínia–Jacutinga)": ["#1463c4", ""], "GASENE (Cacimbas–Catu)": ["#7b2d8e", "GASENE · TAG"], "GASCAV (Cabiúnas–Vitória)": ["#7b2d8e", ""], "Nordestão (Guamaré–Cabo)": ["#7b2d8e", "Nordestão · TAG"], "GASFOR (Guamaré–Pecém)": ["#7b2d8e", ""], "GASEB / GASALP (Sergipe–PE)": ["#7b2d8e", ""] } }
       },
       {
         y: 2019,
@@ -595,10 +595,12 @@ var CAPITULOS = [
         v: [-41.0, -18.0, 3.8],
         t: "Nova Lei do Gás e venda de refinarias",
         x: [
-          "**Abril de 2021**: a **Nova Lei do Gás (Lei nº 14.134)** adota o regime de autorização para novos gasodutos, veda integração entre transporte e comercialização e estimula terminais privados de GNL (**Sergipe** 2020 e **Porto do Açu** 2021).",
-          "**2021–2022**: a Petrobras conclui a venda das refinarias **RLAM / Mataripe** (BA, para a Acelen/Mubadala) e **REMAN** (AM, para o Grupo Atem)."
+          "**O problema**: a Petrobras produzia, importava, transportava e vendia quase todo o gás do país. Sem acesso aos dutos e às unidades de tratamento, um concorrente mal conseguia chegar ao cliente. A lei de 2009 não mudou esse quadro, e o gás seguia caro para a indústria.",
+          "**O momento**: o Pré-Sal aumentava a oferta, e em 2019 a Petrobras se comprometeu com o **Cade**, o órgão de defesa da concorrência, a abrir o mercado e sair do transporte.",
+          "**A Nova Lei do Gás (Lei nº 14.134, abril de 2021)** buscava concorrência, investimento privado e preços menores. Para isso, um novo gasoduto passa a exigir só **autorização** da ANP, sem leilão de concessão. Quem transporta não pode produzir nem vender gás. E terceiros ganham direito de usar gasodutos de escoamento, unidades de tratamento e terminais de **GNL**, mediante pagamento ao dono.",
+          "Em paralelo, em **2021–2022**, a Petrobras vende as refinarias **RLAM / Mataripe** (BA, para a Acelen/Mubadala) e **REMAN** (AM, para o Grupo Atem)."
         ],
-        o: "pela primeira vez desde 1953, refinarias de grande porte e terminais regaseificadores operam sob controle privado.",
+        o: "a lei abre a porta, mas a concorrência chega aos poucos. No mapa, os terminais privados de GNL de Sergipe e do Açu já dão ao país outras fontes de gás, fora da Petrobras.",
         hl: { h: ["RLAM / Mataripe (BA)", "REMAN (Manaus, AM)"], l: ["GNL Porto de Sergipe (SE)", "GNL Porto do Açu (RJ)"] },
         ch: { m: "", f: "g", r: [2016, 2024], a: [[2021, "Nova Lei do Gás"]] }
       },
@@ -680,7 +682,7 @@ var CAPITULOS = [
         t: "Novos projetos de gás e conexão argentina",
         x: [
           "**2025–2026**: avançam os dois maiores projetos domésticos de gás não associado em águas ultraprofundas: **Raia (BM-C-33)** em Campos (Equinor/Repsol/Petrobras, até 16 Mm³/d) e **Sergipe Águas Profundas (SEAP)** no Nordeste.",
-          "Com a queda contínua das reservas da **Bolívia**, Brasil e **Argentina** articulam o uso da malha boliviana e do **GASBOL** para trazer gás de xisto de **Vaca Muerta** à indústria brasileira."
+          "Enquanto a produção da **Bolívia** encolhe, o gás de xisto de **Vaca Muerta**, na **Argentina**, começou em **2025** a chegar ao Brasil em pequenos volumes, pela rede boliviana e pelo **GASBOL**. Os dois países estudam como ampliar essa rota."
         ],
         o: "Raia, SEAP e o gás argentino desenham a substituição gradual do suprimento boliviano no Cone Sul.",
         hl: { f: ["Raia (BM-C-33)", "Sergipe Águas Profundas (SEAP)"], p: ["Raia (BM-C-33–Cabiúnas)", "GASBOL (Bolívia–Brasil)"], c: ["Argentina", "Bolívia"] },

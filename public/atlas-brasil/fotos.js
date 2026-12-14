@@ -302,11 +302,14 @@ window.FOTOS = {
     "u": "https://commons.wikimedia.org/wiki/File:Transpetro_-_Ilha_D%27%C3%81gua_by_Diego_Baravelli.jpg"
   },
   "c7:Megaleilão de Búzios e avanço estrangeiro": {
-    "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Sede_da_Petrobras_em_Vit%C3%B3ria_ES.JPG/960px-Sede_da_Petrobras_em_Vit%C3%B3ria_ES.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "c": "Base operacional em Vitória (ES), centro de apoio às operações offshore do Sudeste",
-    "a": "HVL",
-    "l": "CC BY 4.0",
-    "u": "https://commons.wikimedia.org/wiki/File:Sede_da_Petrobras_em_Vit%C3%B3ria_ES.JPG"
+    "f": "/atlas-brasil/fotos/p74-buzios.jpg",
+    "c": "Plataforma P-74 operando no campo de Búzios, no Pré-Sal da Bacia de Santos",
+    "a": "André Ribeiro / Agência Petrobras",
+    "l": "via eixos",
+    "src": "",
+    "u": "https://eixos.com.br/petroleo-e-gas/petrobras-buzios-atinge-marca-de-1-bilhao-de-barris-produzidos-em-5-anos-de-operacao/",
+    "fit": "cover",
+    "pos": "50% 45%"
   },
   "c7:Nova Lei do Gás e venda de refinarias": {
     "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/10.02.2021-_Ato_contra_privatiza%C3%A7%C3%A3o_da_RLAM.jpg/960px-10.02.2021-_Ato_contra_privatiza%C3%A7%C3%A3o_da_RLAM.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -330,25 +333,23 @@ window.FOTOS = {
     "u": "https://commons.wikimedia.org/wiki/File:13.09.2024_-_Cerim%C3%B4nia_de_inaugura%C3%A7%C3%A3o_do_Complexo_de_Energias_Boaventura_(53992647280).jpg"
   },
   "c8:Búzios lidera produção acima de 1 milhão bpd": {
-    "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/FPSO_at_sunset_%287226939100%29.jpg/960px-FPSO_at_sunset_%287226939100%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "c": "Navio-plataforma FPSO operando na costa brasileira, modelo das unidades de alta capacidade instaladas em Búzios",
-    "a": "Ptérodactyl Ivo",
-    "l": "CC BY 2.0",
-    "u": "https://commons.wikimedia.org/wiki/File:FPSO_at_sunset_(7226939100).jpg"
-  },
-  "c6:Leilão de Mero e gás no Maranhão": {
-    "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Refinaria_Abreu_e_Lima_%28RNEST%29_foto01.jpg/960px-Refinaria_Abreu_e_Lima_%28RNEST%29_foto01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "c": "Expansão da infraestrutura industrial petrolífera no Nordeste nos anos 2010 (RNEST, em Suape/PE)",
-    "a": "Lula Oficial",
-    "l": "CC BY-SA 4.0",
-    "u": "https://commons.wikimedia.org/wiki/File:Refinaria_Abreu_e_Lima_(RNEST)_foto01.jpg"
+    "f": "/atlas-brasil/fotos/p78-buzios.jpg",
+    "c": "Plataforma P-78 no campo de Búzios, que produziu o primeiro óleo em 31 de dezembro de 2025",
+    "a": "Divulgação / Petrobras",
+    "l": "Agência Petrobras",
+    "src": "",
+    "u": "https://agencia.petrobras.com.br/en/w/petrobras-inicia-produ%C3%A7%C3%A3o-de-b%C3%BAzios-6",
+    "fit": "cover",
+    "pos": "50% 55%"
   },
   "c8:Poço Morpho abre a Foz do Amazonas": {
     "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/17.08.2026_-_Visita_ao_navio-sonda_da_Petrobras.jpg/960px-17.08.2026_-_Visita_ao_navio-sonda_da_Petrobras.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "c": "Navio-sonda em campanha exploratória na Foz do Amazonas (agosto de 2026)",
+    "c": "O presidente Lula mostra o óleo nas mãos em visita ao navio-sonda da Petrobras na Foz do Amazonas (agosto de 2026)",
     "a": "Ricardo Stuckert",
     "l": "CC BY-SA 4.0",
-    "u": "https://commons.wikimedia.org/wiki/File:17.08.2026_-_Visita_ao_navio-sonda_da_Petrobras.jpg"
+    "u": "https://commons.wikimedia.org/wiki/File:17.08.2026_-_Visita_ao_navio-sonda_da_Petrobras.jpg",
+    "fit": "cover",
+    "pos": "50% 45%"
   },
   "c4:Albacora abre as águas profundas": {
     "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Floating_production%2C_storage_and_offloading_%28FPSO%29_unit_near_the_Bridge%2C_Singapore%2C_April_16_2014._%2814048316718%29.jpg/960px-Floating_production%2C_storage_and_offloading_%28FPSO%29_unit_near_the_Bridge%2C_Singapore%2C_April_16_2014._%2814048316718%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -367,11 +368,12 @@ window.FOTOS = {
     "pos": "50% 60%"
   },
   "c7:Venda dos gasodutos e Rota 2": {
-    "f": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Map_Gas_Brazil-Bolivia.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "c": "Malha brasileira de gasodutos de transporte no Centro-Sul e Sudeste (NTS, TAG e TBG)",
-    "a": "LeonardoG",
-    "l": "CC BY-SA 3.0",
-    "u": "https://commons.wikimedia.org/wiki/File:Map_Gas_Brazil-Bolivia.png",
+    "f": "/atlas-brasil/fotos/gasodutos-nts-tag.svg",
+    "c": "Quem ficou com o quê: redes de transporte da NTS e da TAG, e a Rota 2, gasoduto de escoamento",
+    "a": "Atlas Geopolítico da Energia",
+    "l": "mapa próprio",
+    "src": "",
+    "u": "/atlas-brasil/fotos/gasodutos-nts-tag.svg",
     "fit": "contain",
     "pos": "50% 50%"
   },
@@ -390,11 +392,14 @@ window.FOTOS = {
     "u": "https://commons.wikimedia.org/wiki/File:Porto_de_Rio_Grande_(8423604097).jpg"
   },
   "c8:Novos projetos de gás e conexão argentina": {
-    "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Remediaci%C3%B3n_de_gasoduto_de_30%22.JPG/960px-Remediaci%C3%B3n_de_gasoduto_de_30%22.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "c": "Gasoduto argentino de grande diâmetro ligado ao escoamento de gás de Vaca Muerta para o Cone Sul",
-    "a": "Gelpgim22 (Sergio Moises Panei Pitrau)",
-    "l": "CC BY-SA 4.0",
-    "u": "https://commons.wikimedia.org/wiki/File:Remediaci%C3%B3n_de_gasoduto_de_30%22.JPG"
+    "f": "/atlas-brasil/fotos/vaca-muerta.jpg",
+    "c": "Instalações de gás de Fortín de Piedra, em Vaca Muerta (Argentina), operadas pela Tecpetrol",
+    "a": "Reprodução",
+    "l": "El Cronista",
+    "src": "",
+    "u": "https://www.cronista.com/negocios/tecpetrol-la-energetica-de-techint-empezo-a-exportar-gas-de-vaca-muerta-a-brasil",
+    "fit": "cover",
+    "pos": "50% 50%"
   }
 };
 
