@@ -19,10 +19,10 @@ const ERAS = [
     [
       "o.OP.B|1859: **Poço Drake inaugura o petróleo moderno em Titusville**. Em 27 de agosto, Edwin Drake perfura 21 metros no noroeste da Pensilvânia e inicia a extração comercial para querosene de iluminação.|@1859;f:Titusville (Poço Drake)",
       "p.PO.B|1870–1882: **Rockefeller funda a Standard Oil e o primeiro truste**. Controlando ferrovias e oleodutos na Pensilvânia e em Ohio, John D. Rockefeller concentra quase 90% do refino americano.|@1870;-81.69,41.50,5.5",
-      "o.O.B|1901: **Jorro de Spindletop desloca o petróleo para o Texas**. Em 10 de janeiro, o poço Lucas em Beaumont lança até 100 mil barris por dia, dando origem à Texaco e à Gulf Oil.|@1901;f:Spindletop",
+      "o.O.B|1901: **Jorro de Spindletop desloca o petróleo para o Texas**. Em 10 de janeiro, o poço Lucas em Beaumont lança até 75 mil barris por dia, dando origem à Texaco e à Gulf Oil.|@1901;f:Spindletop",
       "o.O.B|1905–1907: **Glenn Pool transforma Oklahoma no maior produtor**. A descoberta ao sul de Tulsa leva à construção de dutos para a Costa do Golfo e estrutura o eixo de Cushing.|@1905;f:Glenn Pool / Cushing",
       "o.OM.B|1899–1910: **Califórnia lidera o óleo combustível no Pacífico**. Kern River (1899) e Midway-Sunset (1909–1910) abastecem ferrovias, navios e indústrias da Costa Oeste.|@1909;f:Midway-Sunset",
-      "p.PM.B|1911: **Suprema Corte dissolve o monopólio da Standard Oil**. Aplicando a Lei Sherman Antitruste, a decisão divide o grupo em 34 companhias, dentre elas as futuras Exxon, Mobil e Chevron.|@1911;-77.04,38.90,5.5"
+      "p.PM.B|1911: **Suprema Corte dissolve o monopólio da Standard Oil**. Aplicando a Lei Sherman Antitruste, a decisão divide o grupo em dezenas de companhias, dentre elas as futuras Exxon, Mobil e Chevron.|@1911;-77.04,38.90,5.5"
     ]
   ],
   [
@@ -31,7 +31,7 @@ const ERAS = [
     "Motor, East Texas e guerras mundiais",
     [
       "o.OM.BW|1913–1928: **Ford T, Sete Irmãs e o Permian nascente**. A produção em massa de automóveis multiplica a demanda por gasolina enquanto Yates (1926) e Hendrick revelam o oeste do Texas.|@1926;f:Yates",
-      "o.OM.B|1930: **East Texas (Black Giant) provoca colapso de preços**. O maior campo convencional dos Lower 48 desencadeia corrida predatória sob a Regra da Captura e derruba o barril a 10 centavos.|@1930;f:East Texas (Black Giant)",
+      "o.OM.B|1930: **East Texas (Black Giant) inunda o mercado**. O maior campo convencional dos Lower 48 desencadeia corrida predatória sob a Regra da Captura e, em 1931, derruba o barril para perto de 15 centavos (alguns lotes a 2).|@1930;f:East Texas (Black Giant)",
       "p.PO.B|1931–1935: **Texas Railroad Commission impõe prorationing**. Após intervenção da Guarda Nacional e a Lei Connally (1935), as cotas texanas estabilizam a oferta americana por quatro décadas.|@1932;-97.74,30.27,5.5",
       "f.PG.B|1927–1938: **Hugoton–Panhandle e Natural Gas Act estruturam o gás**. Primeiros gasodutos interestaduais de aço soldado levam gás ao Meio-Oeste sob regulação federal da FPC.|@1938;f:Hugoton–Panhandle",
       "f.PO.BW|1942–1944: **Dutos Big Inch vencem os submarinos alemães**. Construídos em tempo recorde pelo governo federal, levam óleo e derivados do Texas à Costa Leste para sustentar o esforço aliado.|@1943;p:Big Inch (Texas–NY/PA)",
@@ -47,7 +47,7 @@ const ERAS = [
       "f.G.B|1949–1956: **Transco e Tennessee Gas ligam o Golfo ao Nordeste**. A conversão dos dutos Big Inch (TETCO) e novos troncos de alta pressão substituem o gás manufaturado de carvão nas metrópoles atlânticas.|@1951;p:Transco (Golfo–Nova York)",
       "o.O.B|1968: **Descoberta de Prudhoe Bay no Ártico do Alasca**. ARCO e Humble (Exxon) revelam o maior campo convencional da história americana (≈ 13 bilhões de barris recuperáveis).|@1968;f:Prudhoe Bay",
       "o.OM.B|1970: **Pico histórico da produção convencional dos EUA**. A extração doméstica atinge ≈ 9,6 Mbpd (11,3 Mbpd com LGNs), confirmando a curva de declínio prevista pelo geólogo M. King Hubbert em 1956.|@1970;-98.0,38.0,3.2",
-      "m.PO.BW|1972: **Texas RRC zera a capacidade ociosa**. Pela primeira vez em décadas, as cotas texanas chegam a 100% sem conter a queda dos campos maduros; o poder de preço migra para a OPEP.|@1972;-97.74,30.27,5.2",
+      "m.PO.BW|1971: **Texas RRC zera a capacidade ociosa**. Em março de 1971 a comissão libera 100% da capacidade texana, e a produção americana, que atingiu o pico em 1970, já não tem folga para segurar preços; o poder de preço migra para a OPEP.|@1971;-97.74,30.27,5.2",
       "g.PM.BW|1973: **Embargo árabe da OPEP provoca o primeiro choque**. A suspensão dos embarques aos EUA em outubro quadruplica o preço internacional e impõe racionamento e filas nos postos.|@1973;44.5,24.2,2.5"
     ]
   ],
@@ -235,10 +235,10 @@ const EVENTS = {
   "1882": "**1882**: Criação do Standard Oil Trust concentra cerca de 90% da capacidade de refino americana",
   "1901": "**1901**: Spindletop jorra no Texas (até 100 kbpd) e desloca o eixo petrolífero para o Golfo",
   "1905": "**1905**: Descoberta de Glenn Pool projeta Oklahoma como grande polo produtor do Meio-Continente",
-  "1911": "**1911**: Suprema Corte dissolve o monopólio da Standard Oil em 34 companhias pela Lei Sherman",
+  "1911": "**1911**: Suprema Corte dissolve o monopólio da Standard Oil em dezenas de companhias pela Lei Sherman",
   "1920": "**1920**: Massificação do automóvel e descobertas no Permian (Westbrook) abrem a era da gasolina",
   "1926": "**1926**: Descoberta do campo gigante de Yates consolida a Bacia Permian no oeste do Texas",
-  "1930": "**1930**: Campo de East Texas (Black Giant) provoca superoferta e derruba o barril a 10 centavos",
+  "1930": "**1930**: Campo de East Texas (Black Giant) provoca superoferta; em 1931 o barril cai para perto de 15 centavos",
   "1932": "**1932**: Texas Railroad Commission impõe cotas de prorationing para estabilizar preços do óleo",
   "1938": "**1938**: Natural Gas Act institui regulação federal dos gasodutos interestaduais após Hugoton",
   "1943": "**1943**: Oleoduto estratégico Big Inch conclui a ligação Texas–Costa Leste contra submarinos",
@@ -360,7 +360,7 @@ const COMP = [
     s: "Fundada em 1870; dissolvida pela Suprema Corte em 1911",
     t: [
       "Criada em Cleveland (Ohio) em 1870 por John D. Rockefeller, utilizou acordos ferroviários, integração vertical e a rede de oleodutos para dominar o refino americano.",
-      "Em maio de 1911, a Suprema Corte determinou sua cisão em 34 empresas pela Lei Sherman Antitruste, dando origem a Exxon, Mobil, Chevron, Amoco e outras gigantes."
+      "Em maio de 1911, a Suprema Corte determinou sua cisão em dezenas de empresas pela Lei Sherman Antitruste, dando origem a Exxon, Mobil, Chevron, Amoco e outras gigantes."
     ]
   },
   {
@@ -579,12 +579,12 @@ const REG = {
     risco: "Privado, dividido entre sucessoras da Standard Oil e independentes texanas e californianas.",
     renda: "Royalties privados/federais, bônus de arrendamento e incentivos fiscais de exaustão (*depletion allowance*).",
     pro: "Quebrou o monopólio de transporte/refino e multiplicou a produção para a era do automóvel e a 1ª Guerra.",
-    contra: "Booms desordenados em Oklahoma, Califórnia e East Texas geraram desperdício físico extremo e colapso de preços em 1930.",
+    contra: "Booms desordenados em Oklahoma, Califórnia e East Texas geraram desperdício físico extremo e colapso de preços em 1930–31.",
     onde: "Cushing (OK), Permian (Yates), Califórnia e East Texas (Black Giant).",
     ler: "Chernow, Titan; Yergin, cap. 10–13"
   },
   trrc: {
-    n: "Prorationing — Texas Railroad Commission (1932–1972)",
+    n: "Prorationing — Texas Railroad Commission (1932–1971)",
     c: "#f57c00",
     dono: "Subsolo privado em terra e domínio federal/estadual na plataforma marítima (Submerged Lands Act, 1953).",
     risco: "Privado, mas com volumes mensais limitados por cotas estaduais de *prorationing*.",
@@ -632,7 +632,7 @@ const REG = {
 const REGL = [
   [1859, 1910, "capt", "Regra da Captura e direitos privados do subsolo (1859–1911): Titusville, Standard Oil e Spindletop"],
   [1911, 1931, "anti", "Dissolução da Standard Oil (1911) e corrida da produção até East Texas (1930)"],
-  [1932, 1972, "trrc", "Prorationing da Texas Railroad Commission (1932–1972): cotas estaduais estabilizam oferta"],
+  [1932, 1972, "trrc", "Prorationing da Texas Railroad Commission (1932–1971): cotas estaduais estabilizam oferta"],
   [1973, 1980, "ctrl", "Controles de preços pós-embargo, criação da SPR e veto à exportação de óleo bruto (1975)"],
   [1981, 2007, "desr", "Desregulamentação (Reagan), acesso aberto da FERC aos gasodutos, WTI (1983) e Henry Hub (1990)"],
   [2008, 2026, "shale", "Revolução do shale gas e tight oil, fim do veto ao petróleo (2015) e liderança mundial em GNL"]
@@ -645,7 +645,7 @@ const REL = [
     1945,
     1972,
     "Pacto de 1945 e consórcio Aramco no pós-guerra",
-    "**1945–1972**: após o encontro entre Roosevelt e Ibn Saud no *USS Quincy* (1945), as petroleiras americanas (SoCal, Texaco, Exxon, Mobil) operam a Aramco e garantem óleo barato para a expansão ocidental."
+    "**1945–1972**: após o encontro entre Roosevelt e Ibn Saud no *USS Quincy* (1945), as petroleiras americanas (SoCal, Texaco e, logo depois, Jersey e Socony, futuras Exxon e Mobil) operam a Aramco e garantem óleo barato para a expansão ocidental."
   ],
   [
     ["Arábia Saudita"],
@@ -818,7 +818,7 @@ const GLOSS = [
   ["slickwater", "Slickwater", "slickwater", "Fluido de fraturamento composto por mais de 98% de água com pequeno aditivo redutor de atrito e areia, desenvolvido por George Mitchell em 1998 para substituir géis viscosos caros e destravar o Barnett Shale."],
   ["perf_horizontal", "Perfuração horizontal", "perfuração horizontal|poços horizontais", "Técnica de desviar o poço a cerca de 90° dentro da camada de rocha produtora por 1,5 km a 5 km, multiplicando a área de contato com o folhelho."],
   ["propante", "Propante (frac sand)", "propante|frac sand", "Grãos de areia selecionada ou cerâmica bombeados com o fluido de fraturamento para manter as microfraturas abertas após o alívio da pressão."],
-  ["prorationing", "Prorationing", "prorationing", "Sistema regulatório operado pela Texas Railroad Commission entre 1932 e 1972 que fixava cotas mensais máximas de extração por poço para evitar desperdício físico e colapso de preços."],
+  ["prorationing", "Prorationing", "prorationing", "Sistema regulatório operado pela Texas Railroad Commission entre 1932 e 1971 que fixava cotas mensais máximas de extração por poço para evitar desperdício físico e colapso de preços."],
   ["trrc", "Texas Railroad Commission (RRC)", "Texas Railroad Commission|RRC", "Órgão regulador texano criado em 1891 que assumiu o controle da produção petrolífera estadual em 1919–1932 e atuou de fato como regulador mundial de preços antes da OPEP."],
   ["sete_irmas", "Sete Irmãs", "Sete Irmãs", "Grupo das sete grandes petroleiras ocidentais que dominaram a oferta mundial de petróleo até os anos 1970: Exxon (Esso), Mobil, Chevron, Texaco, Gulf, Shell e BP."],
   ["pico_hubbert", "Pico de Hubbert", "pico de Hubbert|Hubbert", "Previsão feita em 1956 pelo geofísico M. King Hubbert de que a produção convencional dos EUA atingiria o máximo por volta de 1970 e depois cairia em curva em sino — confirmada em 1970 antes da virada do tight oil."],
@@ -964,7 +964,7 @@ const TRAILS = [
         t: "Titusville e Spindletop inauguram a escala industrial",
         x: [
           "Durante quase meio século após o **Poço Drake** (1859), na Pensilvânia, o petróleo americano foi refinado sobretudo em querosene de iluminação sob o domínio da **Standard Oil**.",
-          "Em **10 de janeiro de 1901**, o jorro de **Spindletop**, em Beaumont (Texas), liberou até **100 mil barris por dia** — mais do que metade de toda a produção americana somada até então — inaugurando a era do óleo combustível, da **Texaco** e da **Gulf Oil**.",
+          "Em **10 de janeiro de 1901**, o jorro de **Spindletop**, em Beaumont (Texas), liberou até **75 mil barris por dia**, uma vazão que o mundo ainda não tinha visto, inaugurando a era do óleo combustível, da **Texaco** e da **Gulf Oil**.",
           "Seguidos por **Glenn Pool** (1905) em Oklahoma e **Midway-Sunset** (1909) na Califórnia, os EUA consolidaram-se como o maior produtor mundial com larga folga."
         ],
         o: "o eixo produtivo salta dos Apalaches (Titusville) para o Golfo do Texas (Spindletop) e Oklahoma.",
@@ -980,7 +980,7 @@ const TRAILS = [
         t: "East Texas e a regulação da oferta",
         x: [
           "Sob a **Regra da Captura**, cada descoberta gerava uma floresta de torres tentando drenar o reservatório antes do vizinho.",
-          "Em **1930**, a descoberta do campo gigante de **East Texas (Black Giant)** fez a oferta explodir durante a Grande Depressão, derrubando o barril para **US$ 0,10**. Em **1931–1935**, a **Texas Railroad Commission (RRC)** e a Lei Connally impuseram o sistema de cotas (*prorationing*).",
+          "Em **1930**, a descoberta do campo gigante de **East Texas (Black Giant)** fez a oferta explodir durante a Grande Depressão, derrubando o barril para perto de **US$ 0,15** em 1931. Em **1931–1935**, a **Texas Railroad Commission (RRC)** e a Lei Connally impuseram o sistema de cotas (*prorationing*).",
           "Ao calibrar a extração texana para estabilizar preços, a RRC manteve capacidade ociosa estratégica nos EUA por quatro décadas, inclusive abastecendo os Aliados na Segunda Guerra."
         ],
         o: "East Texas (Black Giant) fica a leste de Dallas e próximo aos dutos que ligavam a Costa do Golfo ao Meio-Oeste e ao Atlântico.",
@@ -996,7 +996,7 @@ const TRAILS = [
         t: "Pico de 1970 e dependência crescente de importações",
         x: [
           "Em 1956, o geofísico **M. King Hubbert** havia previsto que a extração de petróleo convencional dos EUA atingiria seu máximo por volta de 1970.",
-          "Em **1970**, a produção americana de óleo bruto alcançou **≈ 9,6 Mbpd** e começou a declinar de forma persistente. Em **1972**, a Texas RRC elevou suas cotas a 100%, encerrando a capacidade ociosa dos EUA.",
+          "Em **1970**, a produção americana de óleo bruto alcançou **≈ 9,6 Mbpd** e começou a declinar de forma persistente. Em **março de 1971**, a Texas RRC liberou 100% da capacidade, encerrando a capacidade ociosa dos EUA.",
           "Com consumo crescente, o país passou a depender cada vez mais de importações da OPEP, sofrendo diretamente os choques de **1973** e **1979**."
         ],
         o: "no gráfico nacional de petróleo, 1970 marca o topo do primeiro grande ciclo histórico antes da queda até 2008.",
@@ -1266,33 +1266,34 @@ const TRAILS = [
 
 const READ = [
   [
-    ["Daniel Yergin, *O Petróleo* (*The Prize*, 1991), cap. 1–7", "de Titusville e Rockefeller à dissolução da Standard Oil e Spindletop"],
+    ["Daniel Yergin, *O Petróleo* (*The Prize*, 1991), cap. 1–5", "de Titusville e Rockefeller à dissolução da Standard Oil e Spindletop"],
     ["Ron Chernow, *Titan: The Life of John D. Rockefeller, Sr.* (1998)", "a construção do truste, o controle de ferrovias e dutos e o processo antitruste de 1911"],
     ["U.S. Energy Information Administration (EIA), séries históricas estaduais", "Pensilvânia, Texas, Oklahoma e Califórnia na virada do século XX"]
   ],
   [
-    ["Daniel Yergin, *O Petróleo* (*The Prize*, 1991), cap. 10–19", "automóveis, East Texas, Texas RRC, Big Inch na Guerra e o pacto de 1945"],
+    ["Daniel Yergin, *O Petróleo* (*The Prize*, 1991), cap. 11, 13, 14, 19 e 20", "a era da gasolina e Teapot Dome, a inundação de East Texas, o acordo de Achnacarry, Big Inch na Guerra e o encontro de Quincy em 1945"],
     ["David F. Prindle, *Petroleum Politics and the Texas Railroad Commission* (1981)", "o funcionamento das cotas de prorationing e a estabilização de preços"],
     ["FERC / Natural Gas Act of 1938, registros históricos", "a regulação federal dos gasodutos após Hugoton–Panhandle"]
   ],
   [
-    ["M. King Hubbert, *Nuclear Energy and the Fossil Fuels* (1956)", "a previsão original do pico petrolífero americano de 1970"],
+    ["Daniel Yergin, *A Busca* (*The Quest*, 2011), cap. 11", "Hubbert e a previsão do pico petrolífero americano de 1970 (original: *Nuclear Energy and the Fossil Fuels*, 1956)"],
     ["Tyler Priest, *The Offshore Imperative* (2007)", "Ship Shoal 32 e a engenharia marítima no Golfo do México"],
-    ["Daniel Yergin, *O Petróleo* (*The Prize*, 1991), cap. 28–30", "Prudhoe Bay, o fim da capacidade ociosa texana em 1972 e o embargo de 1973"]
+    ["Daniel Yergin, *O Petróleo* (*The Prize*, 1991), cap. 26, 28, 29 e 30", "a OPEP e o regime de cotas de importação, o fim da capacidade ociosa texana em 1971, o embargo de 1973 e o Projeto Independência"]
   ],
   [
-    ["Daniel Yergin, *A Busca* (*The Quest*, 2011), cap. 1–3", "choques dos anos 1970, SPR, TAPS e o nascimento do WTI em Cushing"],
+    ["Daniel Yergin, *O Petróleo* (*The Prize*, 1991), cap. 32–37", "o ajuste dos anos 1980, o segundo choque, a queda de preços, o mercado de futuros e a Guerra do Golfo"],
     ["FERC, Ordens nº 436 (1985) e nº 636 (1992)", "acesso aberto aos gasodutos e criação do referencial Henry Hub em 1990"],
     ["U.S. DOE & BOEM, relatórios sobre o Golfo profundo", "Deep Water Royalty Relief Act (1995), Mars e Ursa"]
   ],
   [
-    ["Gregory Zuckerman, *The Frackers* (2013)", "a persistência de George Mitchell no Barnett Shale e o avanço no Marcellus"],
+    ["Daniel Yergin, *A Busca* (*The Quest*, 2011), cap. 15 e 16", "a Revolução do Gás Natural e a persistência de George Mitchell no Barnett Shale"],
+    ["Gregory Zuckerman, *The Frackers* (2013)", "o avanço no Marcellus e nas outras bacias"],
     ["Russell Gold, *The Boom* (2014)", "slickwater, perfuração horizontal, queda do Henry Hub e substituição do carvão"],
     ["EIA, *Natural Gas Annual* e *Drilling Productivity Report*", "escalada de Marcellus, Utica, Haynesville e Fayetteville"]
   ],
   [
     ["Bethany McLean, *Saudi America* (2018)", "o boom do tight oil em Bakken, Eagle Ford e Permian e os ciclos de financiamento"],
-    ["Daniel Yergin, *O Novo Mapa* (*The New Map*, 2020)", "a guerra de preços da OPEP (2014) e a revogação do veto de exportação (2015)"],
+    ["Daniel Yergin, *O Novo Mapa* (*The New Map*, 2020), cap. 1–2 e 7", "George Mitchell, o xisto, a era do shale e o debate sobre o veto à exportação de petróleo (2015)"],
     ["EIA, *Petroleum Supply Annual*", "gargalos de Cushing, reversão do Seaway e salto produtivo do Permian"]
   ],
   [
