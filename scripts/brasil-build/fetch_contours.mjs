@@ -79,6 +79,9 @@ const area = r => r.reduce((s, p, i) => { const q = r[(i + 1) % r.length]; retur
 // d3-geo exige anel externo horário e furos anti-horários
 const wind = (ring, hole) => ((area(ring) > 0) !== hole ? [...ring].reverse() : ring);
 
+// largura média de um anel (2 × área / perímetro): acusa frestas compridas e finas entre feições vizinhas
+const width = r => 2 * Math.abs(area(r)) / r.reduce((s, p, i) => { const q = r[(i + 1) % r.length]; return s + Math.hypot(q[0] - p[0], q[1] - p[1]); }, 0);
+
 // Arredonda a 3 casas e passa pela união, que devolve anéis sem autointerseção (a simplificação
 // e o próprio arredondamento podem criar cruzamentos minúsculos em espigões da costa).
 function clean(multi) {
@@ -89,7 +92,7 @@ function clean(multi) {
     .filter(poly => Math.abs(area(poly[0])) > 0.01) // descarta lascas e ilhotas
     .sort((a, b) => Math.abs(area(b[0])) - Math.abs(area(a[0])))
     .map(poly => poly
-      .filter((r, i) => i === 0 || Math.abs(area(r)) > 0.01)
+      .filter((r, i) => i === 0 || (Math.abs(area(r)) > 0.01 && width(r) > 0.01))
       .map((r, i) => wind(r.map(([x, y]) => [round(x), round(y)]), i > 0)));
 }
 
