@@ -2259,7 +2259,7 @@ function ctip(yv,e){const fig=$("#fig");let t=_ctipEl||document.querySelector("b
    row("transparent","Total mundial",f(w));}}}
  else if(s.BM){const R=BASINS.filter(b=>BPROD[b.n]).map(b=>[b,bprod(b,yv)[s.BM]]).filter(r=>r[1]>0.05).sort((a,b)=>b[1]-a[1]);const tot=d3.sum(R,r=>r[1]),u=s.BM==="o"?" kbpd":" Mm³/d";
   (compact?R.slice(0,4):R).forEach(([b,v])=>row(BCOL[b.n]||"#999",b.n.replace(/ \(.*\)$/,""),"≈ "+fmtN(v)+u));row("transparent","<b>"+(yv>1991?"Soma das bacias":"Total")+"</b>","≈ "+fmtN(tot)+u);
-  if(yv>1991){const viz=d3.sum(R.filter(r=>BVIZ.has(r[0].n)),r=>r[1]),nac=interp(s.BM==="o"?OIL:GAS,yv);if(viz>0)row("transparent","dos quais em bacias de países vizinhos ou divididas com eles","≈ "+fmtN(viz)+u);if(nac)row("transparent","<b>Total da Rússia (EI)</b>",fmtN(nac.v)+u);}pr();}
+  if(yv>1991){const viz=d3.sum(R.filter(r=>BVIZ.has(r[0].n)),r=>r[1]),nac=interp(s.BM==="o"?OIL:GAS,yv);if(viz>0)row("transparent","dos quais em bacias de países vizinhos ou divididas com eles","≈ "+fmtN(viz)+u);if(nac)row("transparent","<b>Total da Rússia ("+(yv>2025?"projeção":"EI")+")</b>",fmtN(nac.v)+u);}pr();}
  else if(s.TM){const r=s.TR.rows.find(z=>z.y===yv),u=s.TM==="o"?" kbpd":" Mm³/d",f=v=>"≈ "+fmtN(v)+u,cz=c=>s.TR.TC.get(c)||"#a3a7ab";
   if(r){const E=[...r.E].sort((a,b)=>b[1]-a[1]),I=[...r.I].sort((a,b)=>b[1]-a[1]),eT=E.slice(0,compact?3:8),iT=I.slice(0,compact?(E.length?2:4):4);
    if(E.length){rows.push(`<div class="cs">▲ Exporta${compact?"":" para"} · ${compact?f(r.eTot):"total "+f(r.eTot)}</div>`);eT.forEach(([c,v])=>row(cz(c),esc(c),f(v)));const ro=r.eTot-d3.sum(eT,d=>d[1]);if(!compact&&ro>0.5)row("#a3a7ab","outros",f(ro));}
@@ -2287,7 +2287,7 @@ function readout(yv){const el=$("#readout");if(yv==null||yv<CH_MIN||yv>2026){el.
  const o=interp(OIL,yv),ot=interp(OILT,yv),gq=interp(GAS,yv),p=PRICE[yv],L=leaderAt(yv),s=ch.node().__s;
  const parts=[],nf=v=>Math.round(v).toLocaleString("pt-BR"),ap=v=>v.i?"≈ ":"",u=CF==="g"?"Mm³/d":"kbpd";
  if(CMODE==="b"){const R=BASINS.filter(b=>BPROD[b.n]).map(b=>[b.n,bprod(b,yv)[CF]]).filter(r=>r[1]>0.2).sort((a,b)=>b[1]-a[1]),tot=d3.sum(R,r=>r[1]);
-  const nac=yv>1991?interp(CF==="g"?GAS:OIL,yv):null,dif=nac?` · Rússia (EI) <b>${nf(nac.v)}</b>`:"";
+  const nac=yv>1991?interp(CF==="g"?GAS:OIL,yv):null,dif=nac?` · Rússia (${yv>2025?"projeção":"EI"}) <b>${nf(nac.v)}</b>`:"";
   parts.push(R.length?`${dif?"Soma das bacias":"Total"} <b>≈ ${nf(tot)} ${u}</b>${dif} · `+R.slice(0,4).map(([n,v])=>`<span style="color:${BCOL[n]||"var(--ink)"}">●</span> ${esc(n.replace(/ \(.*\)$/,""))} ${nf(v)}`).join(" · "):'<span class="small">Sem produção registrada neste ano</span>');}
  else if(CMODE==="e"){const E=eprod(yv,CF),R=[...E.M.entries()].filter(r=>r[1]>0.5).sort((a,b)=>(a[0]==="outras")-(b[0]==="outras")||b[1]-a[1]);
   parts.push(R.length?`Total <b>≈ ${nf(E.tot)} ${u}</b> · `+R.slice(0,4).map(([k,v])=>`<span style="color:${CCOL[k]||"#999"}">●</span> ${esc(k==="outras"?"Outras":(COMP.find(c=>c.k===k)||{n:k}).n.replace(/ \(.*\)$/,"").replace(/ \/ .*/,""))} ${nf(v)}`).join(" · "):'<span class="small">Sem produção registrada neste ano</span>');}

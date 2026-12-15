@@ -461,7 +461,9 @@ function readout(){const y=Math.min(DMAX,YEAR);let h=`<b>${YEAR}</b> · `;const 
   if(!P.length)P.push("sem dado neste ano");}
  el.innerHTML=h+P.join(" · ");
 }
-// fonte e notas
+// avisos de quebra de série (atlas-shared/breaks.js)
+const brkList=()=>window.CHART_BREAKS?CHART_BREAKS.get({oil:1,gas:1,oilT:1,gasT:1}):[];
+const brkHtml=()=>CM==="s"&&brkList().length?"<p><b>Quebras de série</b><br>"+brkList().map(b=>esc(b.t)).join("<br><br>")+"</p>":"";
 const SRC={
  s:`<b>Séries.</b> Produção de petróleo e gás (${esc(FOCO_NOME)}): Energy Institute (Statistical Review); Omã e Bahrein incluem estimativas históricas. Brent: Energy Institute (até 1986) e EIA (preço mensal, desde 1987). Petróleo em kbpd (barris por dia, com condensado e LGN); gás em Mm³/d (1 bcm/ano ≈ 2,74 Mm³/d).`,
  b:`<b>Produção por país.</b> Soma empilhada dos oito países do Golfo Pérsico (Arábia Saudita, Irã, Iraque, Kuwait, Emirados Árabes, Catar, Omã e Bahrein), a partir do Energy Institute; Omã e Bahrein incluem estimativas históricas (≈).`,
@@ -470,7 +472,7 @@ const SRC={
  f:`<b>Fluxos (Sankey em 4 colunas, sem dupla contagem).</b> <b>(1) Origens</b> → <b>(2) Saída do Golfo e dutos</b> (mostra o volume total real que cruza o <b>Estreito de Ormuz</b>, além dos desvios: Petroline/Yanbu, Golfo de Omã/Fujairah, oleodutos ao Mediterrâneo, Goreh–Jask, Qalhat, Dolphin e dutos do Irã, respeitando a capacidade real dos dutos) → <b>(3) Corredor marítimo / acesso</b> (divide o fluxo marítimo entre <b>Bab al-Mandeb · Mar Vermelho · Suez</b>, <b>Oceano Índico / Malaca</b> rumo à Ásia, <b>Cabo da Boa Esperança</b> rumo ao Atlântico e <b>Mediterrâneo / dutos regionais</b>) → <b>(4) Destinos</b>. Assim, um navio do Golfo para a Europa aparece primeiro em Ormuz e depois em Bab al-Mandeb/Suez (e o petróleo da Petroline segue de Yanbu para Suez) sem duplicar o volume total. Fontes: Energy Institute, OPEP, JODI e GIIGNL; divisão estimada por afinidade de destino e balanceamento iterativo (IPF). Bandeiras: flag-icons (MIT).`,
  w:`<b>Produção mundial.</b> Energy Institute, <i>Statistical Review of World Energy</i> (até 2025; antes de 1965, The Shift Data Portal). Petróleo em kbpd (barris por dia, com condensado e LGN); gás em Mm³/d (bcm × 1000/365). Blocos: OPEP com os membros de cada ano; OPEP+ = OPEP mais 10 sócios do acordo de dez/2016.`
 };
-$("#csrc").onclick=()=>openSheet(`<h3>Fonte e notas</h3><p>${SRC[CM]}</p><p><a href="/atlas-oriente-medio/dados.html?from=mobile${typeof FOCO!=="undefined"&&FOCO?"&pais="+FOCO:""}" style="color:var(--verde);font-weight:700">Abrir tabela completa de dados e fontes →</a></p>`);
+$("#csrc").onclick=()=>openSheet(`<h3>Fonte e notas</h3><p>${SRC[CM]}</p>${brkHtml()}<p><a href="/atlas-oriente-medio/dados.html?from=mobile${typeof FOCO!=="undefined"&&FOCO?"&pais="+FOCO:""}" style="color:var(--verde);font-weight:700">Abrir tabela completa de dados e fontes →</a></p>`);
 document.addEventListener("click",e=>{
  if($("#sheet").hidden)return;
  if(e.target.closest("#sheet,#csrc,#cap,#capBtn,.mk,.lmk,.pp,.sr,[data-sk-detail],#lg .sk-chip"))return;
