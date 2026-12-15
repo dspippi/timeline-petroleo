@@ -38,6 +38,8 @@ const wAt = (c, k, y) => { const t = WP.c[c][k]; return t[1][y - t[0]]; };
 for (const [c, k, a, n, ate] of [["Brasil", "o", "brasil", "OIL", 1965], ["Brasil", "g", "brasil", "GAS", 1970], ["URSS", "o", "russia", "OILT", 1965], ["URSS", "g", "russia", "GAST", 1970]])
   for (const [y, v] of Object.entries(obj(rd(`public/atlas-${a}/data.js`), n))) { if (+y >= ate || +y < WP.c[c][k][0]) continue; checks++; if (!near(wAt(c, k, +y), v)) bad(`world_prod ${c} ${k} ${y}: ${wAt(c, k, +y)} != atlas ${v}`); }
 for (const k of ["o", "g"]) { checks++; if (WP.c["Rússia"][k][0] !== 1985) bad(`world_prod Rússia ${k} deveria começar em 1985`); }
+// 3c) as séries de produção da Rússia no data.js são as de scripts/russia-build/series.js
+{ const d = rd("public/atlas-russia/data.js").split(/\r?\n/); for (const l of rd("scripts/russia-build/series.js").split(/\r?\n/)) if (l.startsWith("const ")) { checks++; if (!d.includes(l)) bad(`russia-build: ${l.split("=")[0]} difere do data.js`); } }
 // 4) a conversão de produção não pode voltar: OIL/GAS/COMPPROD/world_prod não são multiplicados por KO/KG/20.08/WKO
 const files = [];
 for (const a of ["brasil", "eua", "russia", "oriente-medio"]) for (const f of [`atlas-${a}/index.html`, `atlas-${a}/dados.html`, `atlas-${a}/fluxos.js`, `atlas-${a}-mobile/m.js`]) files.push("public/" + f);
