@@ -10,8 +10,8 @@ window.CHART_BREAKS=(function(){
    {s:"gas",y:1970,t:"Mudança de fonte em 1970: até 1969, estimativa ANP/Petrobras; desde 1970, "+T_EI_GAS+"."}],
   eua:[
    {s:"oil",y:1920,t:"Mudança de fonte em 1920: até 1919, US Census; desde 1920, EIA."},
-   {s:"oil",y:1965,t:"Mudança de fonte em 1965: até 1964, EIA (só petróleo bruto); desde 1965, "+T_EI_OIL+". Parte do salto é efeito da troca."},
-   {s:"gas",y:1970,t:"Mudança de fonte em 1970: até 1969, EIA (retirada bruta); desde 1970, "+T_EI_GAS+"."}],
+   {s:"oil",y:1965,t:"Mudança de fonte em 1965: até 1964, EIA (só petróleo bruto); desde 1965, "+T_EI_OIL+". Quebra de série: o salto de 7.562 para 9.014 kbpd (+19%) vem sobretudo da entrada dos LGN e não mede alta real da produção."},
+   {s:"gas",y:1970,t:"Mudança de fonte em 1970: até 1969, EIA (retirada bruta, conceito mais amplo); desde 1970, "+T_EI_GAS+". Quebra de série: a queda de 1.740 para 1.566 Mm³/d (−10%) é efeito da troca e não mede queda real da produção."}],
   russia:[
    {s:"oil",y:1985,t:"Mudança de fonte em 1985: até 1984, anuários da RSFSR (só bruto, convertido de toneladas); desde 1985, "+T_EI_OIL+"."},
    {s:"gas",y:1985,t:"Mudança de fonte em 1985: até 1984, anuários da RSFSR; desde 1985, "+T_EI_GAS+"."},

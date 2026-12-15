@@ -406,7 +406,7 @@ window.FOTOS = {
     "fit": "cover",
     "pos": "50% 25%"
   },
-  "c8:EUA atingem recorde absoluto de 13+ Mbpd de óleo": {
+  "c8:EUA atingem recorde de 20 Mbpd de óleo (13 de bruto)": {
     "f": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Oil_andrewsTX.JPG/960px-Oil_andrewsTX.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "c": "Campos no Oeste do Texas impulsionam os Estados Unidos ao recorde histórico acima de 13 milhões de barris por dia de petróleo bruto",
     "a": "Zorin09",
