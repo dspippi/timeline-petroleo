@@ -131,7 +131,7 @@ TABS.push({id:"nac",t:"Séries nacionais",y0:1895,y1:2026,showSup:true,
   dictCol("eo","Exportação de petróleo e derivados","kbpd",TTOT.o,1,"TTOTO",{raw:"kbpd"}),
   dictCol("eg","Exportação de gás (duto + GNL)","Mm³/d",TTOT.g,KG,"TTOTG",{raw:"bcm/ano"}),
   {id:"br",label:"Petróleo, preço (Brent emendado)",unit:"US$/barril",src:y=>srcAt("PRICE",y),get:y=>PRICE[y]!=null?{v:PRICE[y],a:true,raw:PRICE[y]+" US$/bbl"}:null},
-  {id:"eu",label:"Gás Europa (fronteira alemã até 2015; TTF depois)",unit:"US$/MMBtu",src:y=>srcAt("GASEU",y),get:y=>GASP.eu[y]!=null?{v:GASP.eu[y],a:true,raw:GASP.eu[y]+" US$/MMBtu"}:null},
+  {id:"eu",label:"Gás Europa (TTF)",unit:"US$/MMBtu",src:y=>srcAt("GASEU",y),get:y=>GASP.eu[y]!=null?{v:GASP.eu[y],a:true,raw:GASP.eu[y]+" US$/MMBtu"}:null},
   {id:"jkm",label:"JKM, GNL Ásia",unit:"US$/MMBtu",src:y=>srcAt("JKM",y),get:y=>GASP.jkm[y]!=null?{v:GASP.jkm[y],a:true,raw:GASP.jkm[y]+" US$/MMBtu"}:null},
   {id:"fx",label:"Câmbio",unit:"rublos/US$",src:y=>srcAt("FX",y),get:y=>FX[y]!=null?{v:FX[y],a:true,raw:FX[y]+" rublos/US$"}:null}
  ]});

@@ -5,12 +5,11 @@
 var FONTES = {
   EIA: {
     n: "U.S. Energy Information Administration (EIA) — Monthly Energy Review, Petroleum Supply Annual, Natural Gas Annual & Drilling Productivity Report",
-    d: "Séries oficiais de produção americana de petróleo bruto (field production of crude oil, desde 1859/1920), gás natural comercializado (marketed / dry production), biocombustíveis (etanol e biodiesel), preços spot Henry Hub (1997–2025) e WTI Cushing, estoques da SPR e balança de comércio exterior de óleo, derivados e GNL."
+    d: "Séries oficiais de produção americana de petróleo bruto (field production of crude oil, desde 1859/1920), gás natural comercializado (marketed / dry production), biocombustíveis (etanol e biodiesel), preços spot Henry Hub (RNGWHHD, média das médias mensais das cotações diárias, 1997–2025; 2026 parcial, jan–nov, arquivo baixado em 15/12/2026; o arquivo não traz março de 2004) e WTI Cushing, estoques da SPR e balança de comércio exterior de óleo, derivados e GNL."
   },
- FMI:{n:"FMI, série “Natural gas, EU” (via FRED)",d:"Preço de importação na fronteira alemã, indexado ao petróleo, 1992–2015; desde 2016 vale o TTF (Energy Institute)."},
   EI: {
     n: "Energy Institute, Statistical Review of World Energy 2026",
-    d: "Planilha oficial. Produção de petróleo dos EUA em barris/dia (aba Oil Production - barrels: bruto, condensado e LGN; 1965–2025), gás natural (Bcm × 1000/365 = Mm³/d, 1970–2025), biocombustíveis (kboed, 1990–2025), comércio de gás por duto e GNL (2000–2025) e preços internacionais de petróleo (Brent/WTI emendados) e gás (Henry Hub, TTF/UE e JKM)."
+    d: "Planilha oficial. Produção de petróleo dos EUA em barris/dia (aba Oil Production - barrels: bruto, condensado e LGN; 1965–2025), gás natural (Bcm × 1000/365 = Mm³/d, 1970–2025), biocombustíveis (kboed, 1990–2025), comércio de gás por duto e GNL (2000–2025) e preços internacionais de petróleo (Brent/WTI emendados) e gás (TTF, desde 2005, e JKM, desde 2009; o Henry Hub vem da EIA)."
   },
   FERC: {
     n: "Federal Energy Regulatory Commission (FERC) — Natural Gas Pipelines & LNG Terminals",
@@ -57,8 +56,8 @@ var SERIES_SRC = {
   GAS: [[1900, 1969, "EIA", "of"], [1970, 2025, "EI", "of"], [2026, 2026, "EIA", "est"]],
   BIOFUELS: [[1990, 2025, "EI", "of"], [2026, 2026, "EIA", "est"]],
   PRICE: [[1859, 1899, "USCENSUS", "est"], [1900, 1986, "EI", "of"], [1987, 2025, "EIA", "of"], [2026, 2026, "EIA", "est"]],
-  GASHH: [[1990, 1996, "EI", "conf"], [1997, 2024, "EIA", "of"], [2025, 2025, "EIA", "est"]],
-  GASEU: [[1992, 2015, "FMI", "of"], [2016, 2025, "EI", "of"]],
+  GASHH: [[1997, 2025, "EIA", "of"], [2026, 2026, "EIA", "est"]],
+  GASEU:[[2005,2025,"EI","of"]],
   JKM: [[2009, 2025, "EI", "of"]],
   TTOTO: [[1949, 2024, "EIA", "of"], [2025, 2025, "EIA", "est"]],
   TTOTG: [[1973, 1999, "EIA", "of"], [2000, 2025, "EI", "of"], [2026, 2026, "EIA", "est"]],

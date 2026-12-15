@@ -45,19 +45,11 @@ vm.runInNewContext(
   brasilCode + "\n;globalThis.__EXPORT = { PRICE, PR, GASP, COUNTRIES };",
   vmCtx
 );
-const { PRICE, PR, GASP: BR_GASP, COUNTRIES } = vmCtx.__EXPORT;
+const { PRICE, PR, COUNTRIES } = vmCtx.__EXPORT;
 
-const GASP = {
-  eu: BR_GASP.eu,
-  jkm: BR_GASP.jkm,
-  hh: {
-    1997: 2.48, 1998: 2.09, 1999: 2.27, 2000: 4.31, 2001: 3.96, 2002: 3.38,
-    2003: 5.47, 2004: 5.89, 2005: 8.69, 2006: 6.73, 2007: 6.97, 2008: 8.86,
-    2009: 3.94, 2010: 4.37, 2011: 4.00, 2012: 2.75, 2013: 3.73, 2014: 4.37,
-    2015: 2.62, 2016: 2.52, 2017: 2.99, 2018: 3.15, 2019: 2.56, 2020: 2.03,
-    2021: 3.89, 2022: 6.45, 2023: 2.54, 2024: 2.21, 2025: 3.45, 2026: 3.85
-  }
-};
+// Preço do gás: série única em data/gas-prices.json (scripts/gas-preco-build/).
+const GAS_PX = JSON.parse(fs.readFileSync(path.join(ROOT, "data/gas-prices.json"), "utf8"));
+const GASP = { eu: GAS_PX.eu, jkm: GAS_PX.jkm, hh: GAS_PX.hh };
 
 // ---------------------------------------------------------------------------
 // 2. National OIL (kbpd, 1859–2026) and GAS (Mm³/d, 1882–2026)

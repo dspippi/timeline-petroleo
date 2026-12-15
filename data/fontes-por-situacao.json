@@ -48,7 +48,7 @@
       "situacao": "Preço do gás natural",
       "fonte": "Energy Institute (TTF, JKM) e EIA (Henry Hub)",
       "validacao": "—",
-      "estado": "Em uso parcial; FMI/FRED 1992–2015 a substituir",
+      "estado": "Em uso: TTF 2005–2025, JKM 2009–2025, Henry Hub 1997–2025 (2026 parcial)",
       "nivel": "Oficial"
     },
     {

@@ -11,7 +11,7 @@ Bases congeladas: Energy Institute Statistical Review 2026; CEPII BACI 202601; J
 | Produção de 2026 | Projeção rotulada (EIA STEO, ANP, OPEP); sem cópia do ano anterior | — | Em uso | Estimativa |
 | Preço do petróleo, média anual | Energy Institute até 1986; EIA Brent spot desde maio de 1987 | — | Em uso | Oficial |
 | Preço do petróleo, mensal e diário (Brent, WTI) | EIA | Energy Institute (anual) | Em uso (mensal); diário adotado, migração pendente | Oficial |
-| Preço do gás natural | Energy Institute (TTF, JKM) e EIA (Henry Hub) | — | Em uso parcial; FMI/FRED 1992–2015 a substituir | Oficial |
+| Preço do gás natural | Energy Institute (TTF, JKM) e EIA (Henry Hub) | — | Em uso: TTF 2005–2025, JKM 2009–2025, Henry Hub 1997–2025 (2026 parcial). Gerado por `scripts/gas-preco-build/` | Oficial |
 | Comércio entre países, 1995–2024 | CEPII BACI, versão 202601 (HS 2709 bruto, 2710 derivados, 2711 gás) | Energy Institute (por região) e JODI; alerta acima de 15% de divergência | Adotada; migração pendente (hoje estimativas do atlas e UN Comtrade no Oriente Médio) | Oficial, espelho |
 | Comércio em 2025 | Energy Institute, por região de destino | — | Adotada; migração pendente | Oficial |
 | Brasil: produção e comércio detalhados | ANP, dados abertos | Energy Institute | Em uso parcial | Oficial |

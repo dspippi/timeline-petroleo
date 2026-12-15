@@ -3,9 +3,8 @@
    tipo: "of" = dado oficial publicado; "est" = estimativa (≈); "conf" = valor oficial, mas a fonte exata ainda não foi registrada.
    Ao mudar um número em data.js, atualize aqui o intervalo e a fonte. */
 var FONTES={
- FMI:{n:"FMI, série “Natural gas, EU” (via FRED)",d:"Preço de importação na fronteira alemã, indexado ao petróleo, 1992–2015; desde 2016 vale o TTF (Energy Institute)."},
  EIA:{n:"U.S. Energy Information Administration (EIA) — Spot Prices, Brent (RBRTE)",d:"Preço spot do Brent, série mensal; vale desde maio de 1987. Antes disso, a série emendada do Energy Institute (até 1986). A média de 1987 usa só maio a dezembro."},
- EI:{n:"Energy Institute, Statistical Review of World Energy 2026",d:"Planilha oficial. Brasil: Produção em barris/dia (aba Oil Production - barrels: petróleo bruto, condensado e LGN) e gás natural comercializado em bcm (Gas Production - Bcm), convertido em Mm³/d (× 1000/365); biocombustíveis em kboed; preços internacionais (Brent emendado) e gás (TTF/UE e JKM). O EI cobre 1965–2025 (2025 já publicado; as estimativas anteriores da ANP foram substituídas)."},
+ EI:{n:"Energy Institute, Statistical Review of World Energy 2026",d:"Planilha oficial. Brasil: Produção em barris/dia (aba Oil Production - barrels: petróleo bruto, condensado e LGN) e gás natural comercializado em bcm (Gas Production - Bcm), convertido em Mm³/d (× 1000/365); biocombustíveis em kboed; preços internacionais (Brent emendado) e gás (TTF, desde 2005, e JKM, desde 2009). O EI cobre 1965–2025 (2025 já publicado; as estimativas anteriores da ANP foram substituídas)."},
  ANP:{n:"Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP) — Painel Dinâmico e Anuário Estatístico",d:"Produção histórica de petróleo (1939–1964) e gás natural (1955–1969), séries por bacia, campo e concessionário e fechamentos de 2025 (liderança de Búzios acima de 1.000 kbpd, entrada de Bacalhau e rampa da Rota 3)."},
  EPE:{n:"Empresa de Pesquisa Energética (EPE) — Balanço Energético Nacional (BEN) e Plano Decenal de Expansão de Energia (PDE)",d:"Consolidação energética nacional, malha de gasodutos e oleodutos de transporte, balanço de gás natural disponível e biocombustíveis (etanol e biodiesel)."},
  MDIC:{n:"MDIC — Comex Stat (Estatísticas de Comércio Exterior do Brasil)",d:"Exportações totais de petróleo bruto e derivados e importações por país de origem (óleo leve e óleo diesel, incluindo o salto das compras da Rússia em 2023–2025)."},
@@ -25,7 +24,7 @@ var SERIES_SRC={
  PRICE:[[1900,1986,"EI","of"],[1987,2025,"EIA","of"],[2026,2026,"EIA","est"]],
  FX:[[1994,2025,"BCB","of"]],
  FX94:[[1994,1994,"BCB","est"]],
- GASEU: [[1992, 2015, "FMI", "of"],[2016,2025,"EI","of"]],
+ GASEU:[[2005,2025,"EI","of"]],
  JKM:[[2009,2025,"EI","of"]],
  TTOTO:[[1960,1996,"PETRO","est"],[1997,2024,"MDIC","of"],[2025,2025,"MDIC","est"]],
  TTOTG:[[2000,2024,"EI","of"],[2025,2025,"EPE","est"]],
