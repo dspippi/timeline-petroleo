@@ -40,6 +40,10 @@ for (const [c, k, a, n, ate] of [["Brasil", "o", "brasil", "OIL", 1965], ["Brasi
 for (const k of ["o", "g"]) { checks++; if (WP.c["Rússia"][k][0] !== 1985) bad(`world_prod Rússia ${k} deveria começar em 1985`); }
 // 3c) as séries de produção da Rússia no data.js são as de scripts/russia-build/series.js
 { const d = rd("public/atlas-russia/data.js").split(/\r?\n/); for (const l of rd("scripts/russia-build/series.js").split(/\r?\n/)) if (l.startsWith("const ")) { checks++; if (!d.includes(l)) bad(`russia-build: ${l.split("=")[0]} difere do data.js`); } }
+// 3d) Golfo 2026: o total da região é a soma dos oito países e o Mundo repete o atlas
+{ const P = new Function("return " + rd("public/atlas-oriente-medio/data.js").match(/^const PROD=(\{.*?\});/m)[1])();
+  checks++; const t = ["sa", "ir", "iq", "kw", "ae", "qa", "om", "bh"].reduce((a, k) => a + P[k].o[2026], 0); if (t !== P[""].o[2026]) bad(`Golfo 2026: total ${P[""].o[2026]} != soma ${t}`);
+  for (const [pt, k] of [["Arábia Saudita", "sa"], ["Irã", "ir"], ["Iraque", "iq"], ["Kuwait", "kw"], ["Emirados Árabes", "ae"], ["Catar", "qa"]]) { const s = WP.c[pt].o, v = s[1][2026 - s[0]]; checks++; if (v !== P[k].o[2026]) bad(`world_prod ${pt} 2026: ${v} != atlas ${P[k].o[2026]}`); } }
 // 4) a conversão de produção não pode voltar: OIL/GAS/COMPPROD/world_prod não são multiplicados por KO/KG/20.08/WKO
 const files = [];
 for (const a of ["brasil", "eua", "russia", "oriente-medio"]) for (const f of [`atlas-${a}/index.html`, `atlas-${a}/dados.html`, `atlas-${a}/fluxos.js`, `atlas-${a}-mobile/m.js`]) files.push("public/" + f);

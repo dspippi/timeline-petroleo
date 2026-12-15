@@ -74,6 +74,10 @@ for (const [k, n, ano] of [["o", "OILT", Y_O], ["g", "GAST", Y_G]]) historica("U
   for (const [y, v] of Object.entries(atlasObj("russia", n))) if (+y < ano && +y >= Math.min(...m.keys())) m.set(+y, hr(v));
   for (let y = 1985; y <= 1991; y++) { const e = get(k === "o" ? "oil" : "gas", "Total CIS", y); if (e) m.set(y, r(k === "o" ? e : e * BCMD, k)); }
 });
+// 2026 do petróleo dos países do Golfo: a mesma projeção (EIA STEO) do atlas do Oriente Médio
+const omProd = new Function("return " + fs.readFileSync(path.join(ROOT, "public/atlas-oriente-medio/data.js"), "utf8").match(/^const PROD=(\{.*?\});/m)[1])();
+for (const [pt, id] of [["Arábia Saudita", "sa"], ["Irã", "ir"], ["Iraque", "iq"], ["Kuwait", "kw"], ["Emirados Árabes", "ae"], ["Catar", "qa"], ["Omã", "om"], ["Bahrein", "bh"]])
+  if (out.c[pt]?.o) historica(pt, "o", 2026, m => m.set(2026, omProd[id].o[2026]));
 // ——— blocos ———
 const names = { Iran: "Iran", Iraq: "Iraq", Kuwait: "Kuwait", "Saudi Arabia": "Saudi Arabia", Venezuela: "Venezuela", Qatar: "Qatar", Indonesia: "Indonesia", Libya: "Libya",
   "United Arab Emirates": "United Arab Emirates", Algeria: "Algeria", Nigeria: "Nigeria", Ecuador: "Ecuador", Gabon: "Gabon", Angola: "Angola", "Equatorial Guinea": "Equatorial Guinea", Congo: "Republic of Congo" };
