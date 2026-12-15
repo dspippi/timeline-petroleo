@@ -397,7 +397,7 @@ const FIELDS = [
     dy: 1901,
     d: "jorro de Lucas em Beaumont (1901) · inaugurou a era do petróleo barato no Texas e deu origem à Gulf e Texaco",
     note: [
-      "Em 10 de janeiro de 1901, o poço Lucas Gusher jorrou a cerca de 100 mil barris/dia em um domo salino perto de Beaumont (TX), multiplicando instantaneamente a produção americana e quebrando o monopólio geográfico da Pensilvânia.",
+      "Em 10 de janeiro de 1901, o poço Lucas Gusher jorrou a até 75 mil barris/dia (Yergin; outras fontes citam 100 mil) em um domo salino perto de Beaumont (TX), multiplicando instantaneamente a produção americana e quebrando o monopólio geográfico da Pensilvânia.",
       "Da corrida de Spindletop nasceram a Gulf Oil e a Texas Company (Texaco), além da primeira base petroquímica e portuária da Costa do Golfo.",
     ],
     ops: [
@@ -767,7 +767,7 @@ const FIELDS = [
     c: [-119.55, 35.15],
     y: 1894,
     dy: 1894,
-    d: "maior campo da Califórnia em produção acumulada (> 3 bilhões de barris) · palco do histórico Lakeview Gusher (1910)",
+    d: "maior campo da Califórnia em produção acumulada (mais de 3 bilhões de barris) · palco do histórico Lakeview Gusher (1910)",
     note: [
       "Localizado no sudoeste do Vale de San Joaquin (condado de Kern), Midway-Sunset iniciou produção em 1894 e entrou para a história em março de 1910 com o Lakeview Gusher, o maior blowout acidental dos EUA (9 milhões de barris jorrados em 18 meses).",
       "Rico em óleo pesado, foi revitalizado nos anos 1960–1990 por injeção contínua de vapor e segue operado por Chevron e California Resources Corp.",
@@ -788,7 +788,7 @@ const FIELDS = [
     d: "gigante de óleo pesado raso em Bakersfield (CA) · laboratório mundial da recuperação térmica a vapor",
     note: [
       "Descoberto em 1899 às portas de Bakersfield em arenitos rasos e permeáveis, Kern River contém óleo muito viscoso (≈ 13° API) que rendia baixíssima recuperação primária no início do século XX.",
-      "A partir dos anos 1960, Getty Oil e Chevron transformaram o campo na maior operação de injeção de vapor e cogeração elétrica do setor, ultrapassando 2 bilhões de barris produzidos.",
+      "A partir dos anos 1960, Getty Oil e Chevron transformaram o campo na maior operação de injeção de vapor e cogeração elétrica do setor, superando 3 bilhões de barris produzidos.",
     ],
     ops: [
       [1899, 1960, "Associated Oil, Tidewater, Getty", "capt"],
@@ -951,7 +951,7 @@ const PIPES = [
     t: "oil",
     y: 2017,
     ops: [[2017, null, "Energy Transfer / Phillips 66 / Enbridge"]],
-    desc: "Oleoduto de 1.886 km ligando o play Bakken (Dakota do Norte) ao terminal de Patoka (Illinois), aliviando a dependência de ferrovias. Atravessou intensos protestos indígenas em Standing Rock antes de entrar em operação em junho de 2017 (≈ 750 kbpd).",
+    desc: "Oleoduto de 1.886 km ligando o play Bakken (Dakota do Norte) ao terminal de Patoka (Illinois), aliviando a dependência de ferrovias. Atravessou intensos protestos indígenas em Standing Rock antes de entrar em operação em junho de 2017 (≈ 520–570 mil b/d em 2017; ≈ 750 mil após a expansão de 2021).",
     L: [
       cleanLine([
         [-102.39, 48.30],

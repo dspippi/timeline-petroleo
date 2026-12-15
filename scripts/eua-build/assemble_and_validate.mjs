@@ -249,8 +249,9 @@ for (const f of ctx.FIELDS || []) {
 }
 
 // Numeric reconciliation check
-const KO = 20.08;
-const KG = 1000 / 365;
+// D1: OIL/GAS/COMPPROD já em kbpd e Mm³/d; KO/KG = 1 mantêm a conciliação com BPROD (kbpd, Mm³/d).
+const KO = 1;
+const KG = 1;
 const ip = (T, y) => {
   if (!T) return null;
   if (T[y] != null) return T[y];

@@ -62,7 +62,7 @@ export default function Image() {
               color: "#cbd5e1",
             }}
           >
-            Visualização interativa de crises, choques, embargos e marcos geopolíticos correlacionados aos preços históricos do Brent.
+            Visualização interativa de crises, choques, embargos e marcos geopolíticos correlacionados aos preços históricos do petróleo (Brent desde 1984).
           </div>
         </div>
 
@@ -74,7 +74,7 @@ export default function Image() {
             <div style={{ width: "42px", height: "4px", borderRadius: "2px", background: "#475569" }} />
             <div style={{ width: "16px", height: "16px", borderRadius: "4px", background: "#22c55e" }} />
             <span style={{ fontSize: "20px", color: "#94a3b8", marginLeft: "10px" }}>
-              Eventos & Série Histórica do Brent
+              Eventos & Série Histórica do Petróleo (Brent desde 1984)
             </span>
           </div>
           <div style={{ fontSize: "20px", color: "#e5a93c", fontWeight: 500 }}>

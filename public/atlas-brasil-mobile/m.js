@@ -222,14 +222,14 @@ $("#cap").onclick=()=>{const e=eraOf(YEAR),it=eraItems();openSheet(`<h3>${esc(e[
 
 // ---------- gráfico ----------
 const cs=$("#chart");
-const DMIN=1939,DMAX=2026,GKM=3.1863;// 1 Mtep/ano ≈ 11,63 TWh ÷ 36 TWh/bcm × 1000/365 ≈ 3,186 Mm³/d (fator do Energy Institute)
+const DMIN=1939,DMAX=2026;// world_prod.json já guarda kbpd (barris/dia) e Mm³/d (bcm × 1000/365)
 let FROM=1939,TO=2026;
 const TG={o:true,g:true,p:false,fx:false,eu:true,jkm:false,net:false};
 let WV="p";
 const BCMD=1000/365;
 // produção mundial por país (Energy Institute via Our World in Data): baixa só ao abrir o modo Mundo
-let WPD=null,WPL=null;const wpLoad=()=>WPL||(WPL=fetch(DS+"world_prod.json?v=sh2").then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(d=>{WPD=d;if(VIEW==="chart"&&CM==="w")chart();}).catch(()=>{WPL=null;}));
-const wget=(root,c,k,y)=>{const d=WPD&&WPD[root]&&WPD[root][c]&&WPD[root][c][k];if(!d)return null;const i=y-d[0];const v=i>=0&&i<d[1].length?d[1][i]:null;return v==null?null:(k==="o"?v*KO:v*GKM);};
+let WPD=null,WPL=null;const wpLoad=()=>WPL||(WPL=fetch(DS+"world_prod.json?v=sh3").then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(d=>{WPD=d;if(VIEW==="chart"&&CM==="w")chart();}).catch(()=>{WPL=null;}));
+const wget=(root,c,k,y)=>{const d=WPD&&WPD[root]&&WPD[root][c]&&WPD[root][c][k];if(!d)return null;const i=y-d[0];const v=i>=0&&i<d[1].length?d[1][i]:null;return v==null?null:v;};
 const wv=(c,k,y)=>wget("c",c,k,y),bv=(n,k,y)=>wget("b",n,k,y);
 const bsh=(n,k,y)=>{const v=bv(n,k,y),w=wv("Mundo",k,y);return v!=null&&w?v/w*100:null;};
 const wBr=(k,y)=>{const b=wv("Brasil",k,y),w=wv("Mundo",k,y);return{b:b!=null&&w?b/w*100:null,w};};
@@ -265,8 +265,8 @@ const EPC=new Map();
 function eprod(y,f){
  const key=y+f;if(EPC.has(key))return EPC.get(key);
  if(f==="o"&&typeof COMPPROD!=="undefined"&&Object.keys(COMPPROD).length){
-  const tv=interp(OIL,y),tot=tv?tv*KO:0,M=new Map();
-  for(const k in COMPPROD){const v=cpAt(COMPPROD[k],y)*KO;if(v>0.05)M.set(k,v);}
+  const tv=interp(OIL,y),tot=tv?tv:0,M=new Map();
+  for(const k in COMPPROD){const v=cpAt(COMPPROD[k],y);if(v>0.05)M.set(k,v);}
   if(M.size>0){
    const sum=d3.sum([...M.values()]);if(tot>sum)M.set("outras",tot-sum);
    const r={M,tot:Math.max(tot,sum)};EPC.set(key,r);return r;
@@ -279,7 +279,7 @@ function eprod0(y,f){
  const M=new Map();
  FIELDS.forEach(d=>{if(d.t!==(f==="o"?"oil":"gas"))return;const v=fprodAt(d,y);if(!v)return;
   const o=opAt(d.ops,y),c=o?compOf(o[2]):null,k=c?c.k:"outras";M.set(k,(M.get(k)||0)+v);});
- const tv=f==="o"?interp(OIL,y):interp(GAS,y),tot=tv?tv*(f==="o"?KO:KG):0,sum=d3.sum([...M.values()]);
+ const tv=f==="o"?interp(OIL,y):interp(GAS,y),tot=tv?tv:0,sum=d3.sum([...M.values()]);
  if(tot>sum)M.set("outras",(M.get("outras")||0)+tot-sum);
  const r={M,tot:Math.max(tot,sum)};EPC.set(key,r);return r;}
 const BCOLS=["#008542","#d9a21a","#006298","#7570b3","#c96a1a","#76cdb2","#e7298a","#66a61e","#a6761d","#4fa8e8","#8d6e63"];
@@ -308,11 +308,11 @@ function chart(){if(VIEW!=="chart")return;
  const axisR=(sc,col,lab,off,fmt)=>{const a=g.append("g").attr("transform",`translate(${W-m.r+off},0)`).call(d3.axisRight(sc).ticks(4).tickFormat(fmt||(d=>nf(d))));a.selectAll("text").attr("fill",col);g.append("text").attr("x",off?W-2:W-m.r).attr("y",m.t-8).attr("text-anchor","end").attr("font-size",11).attr("font-weight",700).attr("fill",col).text(lab);return a;};
  let yL=null,legend=[],extra={};
  if(CM==="s"){
-  const oM=d3.max(vis,y=>(interp(OIL,y)||0)*KO)||1,gM=d3.max(vis,y=>(interp(GAS,y)||0)*KG)||1;
+  const oM=d3.max(vis,y=>(interp(OIL,y)||0))||1,gM=d3.max(vis,y=>(interp(GAS,y)||0))||1;
   const yO=d3.scaleLinear(nice(0,oM*1.06),[yb,m.t]),yG=d3.scaleLinear(nice(0,gM*1.06),[yb,m.t]);yL=yO;
   axisL(yO,"var(--chOil)","kbpd");axisR(yG,"var(--gasTx)","Mm³/d",0);
-  if(TG.o)g.append("path").attr("d",line(y=>{const v=interp(OIL,y);return v!=null?v*KO:null},yO)).attr("fill","none").attr("stroke","var(--chOil)").attr("stroke-width",2.6);
-  if(TG.g)g.append("path").attr("d",line(y=>{const v=interp(GAS,y);return v!=null?v*KG:null},yG)).attr("fill","none").attr("stroke","var(--chGas)").attr("stroke-width",2.6);
+  if(TG.o)g.append("path").attr("d",line(y=>{const v=interp(OIL,y);return v!=null?v:null},yO)).attr("fill","none").attr("stroke","var(--chOil)").attr("stroke-width",2.6);
+  if(TG.g)g.append("path").attr("d",line(y=>{const v=interp(GAS,y);return v!=null?v:null},yG)).attr("fill","none").attr("stroke","var(--chGas)").attr("stroke-width",2.6);
  }else if(CM==="b"){
   const k=CFUEL,BS=BASINS.filter(b=>BPROD[b.n]&&BPROD[b.n][k].length),ord=[...BS].sort((a,b)=>(BPROD[a.n][k][0]||[9999])[0]-(BPROD[b.n][k][0]||[9999])[0]);
   const st=d3.stack().keys(ord.map(b=>b.n)).value((y,n)=>bAt(BPROD[n][k],y))(vis);const mx=d3.max(st[st.length-1],d=>d[1])||1;
@@ -391,8 +391,8 @@ function readout(){const y=Math.min(DMAX,YEAR);let h=`<b>${YEAR}</b> · `;const 
  if(YEAR<DMIN){el.innerHTML=`<b>${YEAR}</b>: o gráfico começa em ${DMIN} (Lobato). Use o mapa para os anos anteriores.`;return;}
  const P=[];
  if(CM==="s"){const o=interp(OIL,y),gg=interp(GAS,y);
-  if(TG.o&&o!=null)P.push(`<span class="o">petróleo <b>${nf(o*KO)}</b> kbpd</span>`);
-  if(TG.g&&gg!=null)P.push(`<span class="g">gás <b>${nf(gg*KG)}</b> Mm³/d</span>`);
+  if(TG.o&&o!=null)P.push(`<span class="o">petróleo <b>${nf(o)}</b> kbpd</span>`);
+  if(TG.g&&gg!=null)P.push(`<span class="g">gás <b>${nf(gg)}</b> Mm³/d</span>`);
   if(TG.p&&interp(PRICE,y)!=null)P.push(`<span class="p">Brent <b>US$ ${fmtN(interp(PRICE,y))}</b></span>`);
   if(TG.fx&&interp(FX,y)!=null)P.push(`<span class="x">câmbio <b>R$ ${fmtN(interp(FX,y))}</b>/US$</span>`);}
  else{const k=CFUEL,u=k==="o"?"kbpd":"Mm³/d";
@@ -407,12 +407,12 @@ function readout(){const y=Math.min(DMAX,YEAR);let h=`<b>${YEAR}</b> · `;const 
   if(!P.length)P.push("sem dado neste ano");}
  el.innerHTML=h+P.join(" · ");}
 // fonte e notas
-const SRC={s:"<b>Séries.</b> Produção nacional: ANP (Anuário Estatístico e Boletim Mensal), Petrobras (relatórios históricos) e Energy Institute (Statistical Review 2026). Brent: Energy Institute. Câmbio (R$/US$ desde 1994): Banco Central do Brasil / FRED. Petróleo em kbpd (1 Mt/ano ≈ 20,08 kbpd); gás em Mm³/d (1 bcm/ano ≈ 2,74 Mm³/d).",
+const SRC={s:"<b>Séries.</b> Produção nacional: ANP (Anuário Estatístico e Boletim Mensal), Petrobras (relatórios históricos) e Energy Institute (Statistical Review 2026). Brent: Energy Institute. Câmbio (R$/US$ desde 1994): Banco Central do Brasil / FRED. Petróleo em kbpd (barris por dia, com condensado e LGN); gás em Mm³/d (1 bcm/ano ≈ 2,74 Mm³/d).",
  b:"<b>Produção por bacia.</b> Estimativas (≈) interpoladas entre anos de referência a partir da ANP, relatórios da Petrobras e EPE (Santos, Campos, Espírito Santo, Recôncavo, Sergipe-Alagoas, Potiguar, Solimões, Parnaíba e fronteiras).",
  e:"<b>Produção por empresa.</b> No petróleo, produção operada/participação de referência no Brasil (ANP/Petrobras); no gás, soma dos campos do atlas pela operadora do ano. “Outras” completa o total nacional.",
  t:"<b>Comércio por país.</b> Exportações (acima do zero) e importações (abaixo), séries anuais interpoladas entre anos de referência (Comex Stat / MDIC, ANP e Petrobras); “Outros” = total da fonte oficial menos os países listados. Gás em Mm³/d.",
  f:"<b>Fluxos (Sankey).</b> Produção e exportação total: ANP, Energy Institute e Comex Stat; destino por país: dados do atlas; vazão por corredor: ANP/operadoras quando publicada, senão estimativa proporcional do atlas (≈). Bandeiras: flag-icons (MIT).",
- w:"<b>Produção mundial.</b> Energy Institute, <i>Statistical Review of World Energy</i>, via Our World in Data (até 2024; antes de 1965, The Shift Data Portal). Petróleo em kbpd (1 Mtep/ano ≈ 20,08 kbpd); gás convertido de Mtep para Mm³/d (1 Mtep/ano ≈ 3,19 Mm³/d). Blocos: OPEP com os membros de cada ano; OPEP+ = OPEP mais 10 sócios do acordo de dez/2016."};
+ w:"<b>Produção mundial.</b> Energy Institute, <i>Statistical Review of World Energy</i>, via Our World in Data (até 2024; antes de 1965, The Shift Data Portal). Petróleo em kbpd (barris por dia, com condensado e LGN); gás em Mm³/d (bcm × 1000/365). Blocos: OPEP com os membros de cada ano; OPEP+ = OPEP mais 10 sócios do acordo de dez/2016."};
 $("#csrc").onclick=()=>openSheet(`<h3>Fonte e notas</h3><p>${SRC[CM]}</p><p><a href="/atlas-brasil/dados.html?from=mobile" style="color:var(--verde);font-weight:700">Abrir tabela completa de dados e fontes →</a></p>`);
 
 // ---------- fluxos (Sankey: bacias → rotas → destinos do Brasil) ----------
@@ -443,7 +443,7 @@ function skIp(T,y){if(!T)return null;const ks=Object.keys(T).map(Number).sort((a
  for(let i=1;i<ks.length;i++)if(y<=ks[i]){const a=ks[i-1],b=ks[i];return T[a]+(T[b]-T[a])*(y-a)/(b-a);}return null;}
 const skFlowOf=(name,y)=>{const f=FLOW[name];if(!f)return null;const v=skIp(f.p,y);return v==null?null:v*(f.u==="Mt"?KO:KG);};
 const skSumFlow=(names,y)=>{let s=null;names.forEach(n=>{const v=skFlowOf(n,y);if(v!=null)s=(s||0)+v;});return s;};
-function skProd(f,y){if(f==="o"){const v=skIp(OIL,y);return v==null?null:v*KO;}const v=skIp(GAS,y);return v==null?null:v*KG;}
+function skProd(f,y){if(f==="o"){return skIp(OIL,y);}return skIp(GAS,y);}
 const SK_B={sa:"Santos",ca:"Campos",es:"Espírito Santo",re:"Recôncavo",se:"Sergipe-Alagoas",po:"Potiguar",cm:"Camamu-Almada",so:"Solimões",pa:"Parnaíba",me:"Margem Equatorial",pe:"Pelotas"};
 const SK_BORD=[SK_B.sa,SK_B.ca,SK_B.es,SK_B.re,SK_B.se,SK_B.po,SK_B.cm,SK_B.so,SK_B.pa,SK_B.me,SK_B.pe,"Outras bacias"];
 const SK_ROUTES={

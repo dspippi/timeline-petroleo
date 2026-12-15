@@ -142,7 +142,7 @@ var CAPITULOS = [
         t: "Carmópolis: maior campo terrestre",
         x: [
           "Depois do Relatório Link, a exploração se concentrou nas bacias da costa do Nordeste.",
-          "Em **outubro de 1963**, a Petrobras descobriu **Carmópolis** (SE), com ≈ 1,15 bilhão de barris de óleo pesado no reservatório. Até hoje é o maior campo já encontrado em terra no Brasil.",
+          "Em **outubro de 1963**, a Petrobras descobriu **Carmópolis** (SE), com ≈ 1,76 bilhão de barris de óleo equivalente *in place* (ANP). Até hoje é o maior campo já encontrado em terra no Brasil.",
           "Com Carmópolis, a Bahia deixou de ser a única região produtora. A descoberta também indicou que as rochas com petróleo de Sergipe se estendiam para baixo do mar, e foi na costa sergipana que a Petrobras fez sua primeira descoberta marítima, em 1968."
         ],
         o: "a produção chega à Bacia de Sergipe-Alagoas, que continua no mar, além da linha da costa.",
@@ -742,7 +742,7 @@ var CAPITULOS = [
         x: [
           "Na Guiana, as descobertas feitas a partir de 2015 transformaram o país em grande exportador de petróleo em menos de dez anos, e o Suriname também encontrou petróleo. As mesmas formações geológicas seguem em direção à costa do Amapá, na **Margem Equatorial** brasileira.",
           "A perfuração na região gerou muita controvérsia por causa dos manguezais, dos recifes e das correntes fortes, que dificultariam conter um vazamento. O Ibama negou a licença em maio de 2023 e só a concedeu em **20 de outubro de 2025**, com 28 condições, depois que a Petrobras montou uma base de atendimento à fauna em Oiapoque e refez a simulação de emergência.",
-          "Entre **agosto e outubro de 2026**, a Petrobras encontrou três intervalos com petróleo de boa qualidade no poço pioneiro **Morpho** (bloco FZA-M-59), a 2.886 m de lâmina d'água e ≈ 175 km da costa do Amapá. Agora começa a avaliação, que vai dizer se há petróleo em quantidade comercial. Em Santos, com a entrada da **P-79**, Búzios passou de 1,1 milhão de barris por dia."
+          "Entre **agosto e outubro de 2026**, a Petrobras encontrou três intervalos com petróleo de boa qualidade no poço pioneiro **Morpho** (bloco FZA-M-59), a 2.886 m de lâmina d'água e ≈ 175 km da costa do Amapá. Agora começa a avaliação, que vai dizer se há petróleo em quantidade comercial. Em Santos, com a entrada da **P-79**, Búzios chegou a ≈ 1,19 milhão de barris por dia em setembro de 2026 (ANP)."
         ],
         o: "Morpho fica na mesma faixa de margem continental que os campos da Guiana e do Suriname. Compare a distância da costa e a profundidade da água com as de Garoupa (1974) e Tupi (2007).",
         hl: { b: ["Margem Equatorial", "Santos"], f: ["Poço Morpho (Foz do Amazonas)", "Búzios"], c: ["Guiana", "Suriname"] },

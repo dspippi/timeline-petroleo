@@ -57,8 +57,8 @@ const sumFlow=(names,y)=>{let s=null;names.forEach(n=>{const v=flowOf(n,y);if(v!
 const bAt=(A,y)=>{if(!A||!A.length||y<A[0][0])return 0;for(let i=1;i<A.length;i++)if(y<=A[i][0]){const[a,va]=A[i-1],[b,vb]=A[i];return va+(vb-va)*(y-a)/(b-a);}return A[A.length-1][1];};
 
 function production(f,y){ // kbpd ou Mm³/d; URSS até 1991, Rússia depois
- if(f==="o"){const T=y<=1991?OILT:OIL;const v=ip(T,y);return v==null?null:v*KO;}
- const T=y<=1991?GAST:GAS;const v=ip(T,y);return v==null?null:v*KG;}
+ if(f==="o"){const T=y<=1991?OILT:OIL;const v=ip(T,y);return v==null?null:v;}
+ const T=y<=1991?GAST:GAS;const v=ip(T,y);return v==null?null:v;}
 
 /* comércio por país, no mesmo critério do painel "Comércio exterior" (interpola entre anos de referência) */
 function tradeAt(y){

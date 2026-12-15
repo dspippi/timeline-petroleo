@@ -26,7 +26,7 @@
         "o.PO.B|1960: **Relatório Link aponta limites em terra**. Após sondagens na Amazônia e no Paraná, Link avalia baixo potencial no interior e recomenda focar na plataforma marítima, sob forte crítica nacionalista.|@1960;b:Recôncavo",
         "g.PM.W|1960: **Fundação da OPEP em Bagdá**. Arábia Saudita, Irã, Iraque, Kuwait e Venezuela organizam os países exportadores para defender preços e participação estatal.|@1960;44.4,33.3,4",
         "o.O.B|1961–1968: **Expansão do refino no Sudeste e Sul**. Entram em operação REDUC (RJ, 1961), REGAP (MG, 1968) e REFAP (RS, 1968), acompanhando a industrialização rodoviária.|@1961;-43.27,-22.71,5.5",
-        "o.O.B|1963: **Carmópolis (SE), maior campo terrestre**. Com ≈ 1,15 bilhão de barris de óleo *in place*, comprova o potencial das bacias costeiras além da Bahia.|@1963;f:Carmópolis",
+        "o.O.B|1963: **Carmópolis (SE), maior campo terrestre**. Com ≈ 1,76 bilhão de barris de óleo equivalente *in place* (ANP), comprova o potencial das bacias costeiras além da Bahia.|@1963;f:Carmópolis",
         "o.O.B|1968: **Guaricema inaugura o petróleo no mar**. Perfurado em águas rasas de Sergipe (≈ 30 m) pela plataforma *Petrobras I*, abre a era offshore brasileira.|@1968;f:Guaricema"
       ]
     ],
@@ -106,12 +106,12 @@
       2027,
       "Exportação recorde, Búzios e novas fronteiras",
       [
-        "m.PM.BW|2023–2024: **Óleo para a China e diesel da Rússia**. Com sanções ocidentais, o diesel russo supre ≈ 60%–65% das compras externas do combustível, enquanto a China absorve metade do óleo exportado; fim do PPI estrito e convite à OPEP+.|@2023;116.4,39.9,2",
+        "m.PM.BW|2023–2024: **Óleo para a China e diesel da Rússia**. Com sanções ocidentais, o diesel russo supre ≈ 50% das compras externas em 2023 e ≈ 65% em 2024 do combustível, enquanto a China absorve metade do óleo exportado; fim do PPI estrito e convite à OPEP+.|@2023;116.4,39.9,2",
         "o.P.B|2023–2024: **Leilão de Pelotas e fusão da Brava Energia**. A semelhança geológica com a Namíbia atrai Petrobras, Shell, Chevron e CNOOC a 44 blocos no Sul; 3R e Enauta formam a Brava Energia.|@2023;b:Pelotas",
         "f.G.B|2024: **Rota 3, Boaventura e novos terminais de GNL**. A UPGN de Itaboraí (RJ) adiciona até ≈ 21 Mm³/d de processamento ao Pré-Sal; estreiam os terminais TRSP (Santos) e Barcarena (PA).|@2024;p:Rota 3 (Pré-Sal–Itaboraí)",
         "o.OM.B|2025: **Búzios lidera acima de 1 milhão bpd**. Búzios supera Tupi em agosto na liderança nacional e rompe 1.000 kbpd em outubro; no mesmo mês a Equinor inicia Bacalhau e o país bate recorde de exportação.|@2025;f:Búzios",
         "f.G.BW|2025–2026: **Gás de Raia, SEAP e integração com Vaca Muerta**. Avançam os projetos de gás não associado em Campos e Sergipe e os acordos para importar gás argentino via Bolívia/GASBOL.|@2025;f:Raia (BM-C-33)",
-        "o.OP.BW|2026: **Poço Morpho confirma petróleo na Foz do Amazonas**. Enquanto a P-79 e a P-78 elevam Búzios acima de 1,1 Mbpd, a Petrobras identifica petróleo de boa qualidade em três intervalos no bloco FZA-M-59, na costa do Amapá.|@2026;f:Poço Morpho (Foz do Amazonas)"
+        "o.OP.BW|2026: **Poço Morpho confirma petróleo na Foz do Amazonas**. Enquanto a P-79 e a P-78 elevam Búzios a ≈ 1,19 Mbpd (setembro de 2026, ANP), a Petrobras identifica petróleo de boa qualidade em três intervalos no bloco FZA-M-59, na costa do Amapá.|@2026;f:Poço Morpho (Foz do Amazonas)"
       ]
     ]
   ],
@@ -168,7 +168,7 @@
         -36.96,
         -10.65
       ],
-      "t": "Maior campo terrestre brasileiro em volume original de óleo (≈ 1,15 bilhão de barris), abrindo a província costeira de Sergipe-Alagoas."
+      "t": "Maior campo terrestre brasileiro em volume original de óleo (≈ 1,76 bilhão de barris de óleo equivalente, ANP), abrindo a província costeira de Sergipe-Alagoas."
     },
     {
       "n": "Guaricema (mar, SE)",
@@ -1007,7 +1007,7 @@
       2023,
       2026,
       "Principal fornecedora externa de óleo diesel",
-      "**2023–2026**: redirecionado após o embargo da União Europeia, o óleo diesel russo com desconto passou a responder por cerca de 60% das importações brasileiras do derivado, abastecendo o agronegócio e o transporte rodoviário."
+      "**2023–2026**: redirecionado após o embargo da União Europeia, o óleo diesel russo com desconto passou a responder por metade das importações brasileiras do derivado em 2023 e cerca de dois terços em 2024, abastecendo o agronegócio e o transporte rodoviário."
     ],
     [
       [

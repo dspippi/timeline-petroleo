@@ -40,6 +40,16 @@ window.ChartStyle=(function(){
   production:function(g,d,kind,C){if(!d)return;var w=CFG.prod[kind],color=C(kind==="gas"?"--chGas":"--chOil");
    if(kind==="oilTotal"){path(g,d,color,w).attr("stroke-dasharray","5 3");return;}
    path(g,d,C("--bg"),w+CFG.prod.halo);path(g,d,color,w);},
+  // C2: aviso de mudança de fonte da série (traço tracejado fino + ⚠ com o texto no tooltip). list vem de breaks.js; rng = anos do gráfico
+  breaks:function(g,list,x,yTop,yBot,C,rng){if(!list||!list.length||!rng.length)return;var a=rng[0],b=rng[rng.length-1];
+   list.forEach(function(k){if(k.y<a||k.y>b)return;var gx=g.append("g").attr("class","brk");
+    gx.append("line").attr("x1",x(k.y)).attr("x2",x(k.y)).attr("y1",yTop).attr("y2",yBot).attr("stroke",C("--mute")).attr("stroke-width",1).attr("stroke-dasharray","3 3").attr("stroke-opacity",.75).attr("pointer-events","none");
+    gx.append("text").attr("x",x(k.y)).attr("y",yBot-3).attr("text-anchor","middle").attr("font-size",10).attr("fill",C("--mute")).style("cursor","help").text("⚠").append("title").text(k.t);});},
+  // I1: o último ponto (2026) é projeção: segmento tracejado e ponto vazado
+  proj:function(g,p0,p1,color,w,C,txt){if(!p0||!p1||isNaN(p0[1])||isNaN(p1[1]))return;var d="M"+p0[0]+","+p0[1]+"L"+p1[0]+","+p1[1],gx=g.append("g").attr("class","proj");
+   path(gx,d,C("--bg"),w+CFG.prod.halo);path(gx,d,color,w).attr("stroke-dasharray","4 3");
+   gx.append("circle").attr("cx",p1[0]).attr("cy",p1[1]).attr("r",CFG.prod.dot-1).attr("fill",C("--bg")).attr("stroke",color).attr("stroke-width",2);
+   gx.append("title").text(txt);},
   mutedText:function(sel,C){return sel.attr("fill",C(CFG.axis.color)).attr("fill-opacity",CFG.axis.opacity);},
   endLabel:function(sel,name){var ctx=name==="Brent"||name==="Câmbio";return sel.attr("font-weight",ctx?400:700).attr("fill-opacity",ctx?CFG.ctx.labelOpacity:1);},
   // marcadores do ano: cls = classe do círculo (cP e cF são contexto)

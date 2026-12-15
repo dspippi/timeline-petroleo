@@ -94,7 +94,7 @@ sup.est{color:var(--est)}sup.conf{color:var(--conf)}
 <script src="fontes.js"></script>
 <script>
 "use strict";
-const KO=20.08,KG=1000/365,WKO=20.08,WKG=3.1863;
+const KO=20.08,KG=1000/365;
 const interp=(T,y)=>{if(!T||T[y]!=null)return T&&T[y]!=null?{v:T[y],i:false}:null;const ks=Object.keys(T).map(Number);const lo=ks.filter(k=>k<y),hi=ks.filter(k=>k>y);if(!lo.length||!hi.length)return null;const a=Math.max(...lo),b=Math.min(...hi);return{v:T[a]+(T[b]-T[a])*(y-a)/(b-a),i:true}};
 const arrAt=(A,y)=>{if(!A||!A.length||y<A[0][0])return 0;y=Math.min(y,2026);for(let i=1;i<A.length;i++)if(y<=A[i][0]){const [a,va]=A[i-1],[b,vb]=A[i];return va+(vb-va)*(y-a)/(b-a);}return A[A.length-1][1];};
 const cpAt=(A,y)=>{if(!A||!A.length||y<A[0][0])return 0;for(let i=1;i<A.length;i++)if(y<=A[i][0]){const[a,va]=A[i-1],[b,vb]=A[i];return va+(vb-va)*(y-a)/(b-a);}return A[A.length-1][1];};
@@ -119,18 +119,18 @@ const supOf=s=>s?`<sup class="${s.t==="est"?"est":s.t==="conf"?"conf":""}" title
 const anchors=A=>new Set((A||[]).map(r=>r[0]));
 const dictCol=(id,label,unit,T,k,src,opt={})=>({id,label,unit,src:y=>sAt(src,y),get:y=>{const r=interp(T,y);return r?{v:r.v*k,a:!r.i,raw:`${fmt(r.v)} ${opt.raw||""}`}:null;},cls:opt.cls});
 let WPD=null;
-fetch("../atlas-shared/world_prod.json?v=sh2").then(r=>r.json()).then(d=>{WPD=d;if(CUR&&CUR.id==="wld")render();}).catch(()=>{});
-const wv=(c,k,y)=>{const d=WPD&&WPD.c&&WPD.c[c]&&WPD.c[c][k];if(!d)return null;const i=y-d[0];const v=i>=0&&i<d[1].length?d[1][i]:null;return v==null?null:v*(k==="o"?WKO:WKG);};
+fetch("../atlas-shared/world_prod.json?v=sh3").then(r=>r.json()).then(d=>{WPD=d;if(CUR&&CUR.id==="wld")render();}).catch(()=>{});
+const wv=(c,k,y)=>{const d=WPD&&WPD.c&&WPD.c[c]&&WPD.c[c][k];if(!d)return null;const i=y-d[0];const v=i>=0&&i<d[1].length?d[1][i]:null;return v==null?null:v;};
 
 const TABS=[];
 TABS.push({id:"nac",t:"Séries nacionais",y0:1858,y1:2026,showSup:true,
- d:"Totais nacionais do Brasil usados nos gráficos de linha e no comércio exterior. Petróleo guardado em Mt/ano e mostrado em kbpd (× 20,08); gás natural guardado em bcm/ano e mostrado em Mm³/d (× 1000/365). Preços internacionais (Brent, gás Europa/TTF, JKM) em dólares; taxa de câmbio em R$/US$ (Banco Central do Brasil; períodos anteriores a 1994 convertidos/indicados conforme fontes.js).",
+ d:"Totais nacionais do Brasil usados nos gráficos de linha e no comércio exterior. Petróleo em kbpd e gás natural em Mm³/d (as séries de produção já são guardadas nessas unidades; exportações e fluxos de gás vêm em bcm/ano e são convertidos × 1000/365). Preços internacionais (Brent, gás Europa/TTF, JKM) em dólares; taxa de câmbio em R$/US$ (Banco Central do Brasil; períodos anteriores a 1994 convertidos/indicados conforme fontes.js).",
  cols:()=>{
   const oilD=typeof OIL!=="undefined"?OIL:{},gasD=typeof GAS!=="undefined"?GAS:{},toD=typeof TTOT!=="undefined"&&TTOT.o?TTOT.o:{},tgD=typeof TTOT!=="undefined"&&TTOT.g?TTOT.g:{};
   const prD=typeof PRICE!=="undefined"?PRICE:{},gpD=typeof GASP!=="undefined"?GASP:{eu:{},jkm:{}},fxD=typeof FX!=="undefined"?FX:{};
   return [
-   dictCol("oil","Petróleo, Brasil","kbpd",oilD,KO,"OIL",{raw:"Mt/ano"}),
-   dictCol("gas","Gás, Brasil","Mm³/d",gasD,KG,"GAS",{raw:"bcm/ano"}),
+   dictCol("oil",$1,oilD,1,"OIL",{raw:"kbpd"}),
+   dictCol("gas",$1,gasD,1,"GAS",{raw:"Mm³/d"}),
    dictCol("eo","Exportação de petróleo e derivados","kbpd",toD,1,"TTOTO",{raw:"kbpd"}),
    dictCol("eg","Exportação de gás","Mm³/d",tgD,KG,"TTOTG",{raw:"bcm/ano"}),
    {id:"br",label:"Petróleo, preço (Brent emendado)",unit:"US$/barril",src:y=>sAt("PRICE",y),get:y=>prD[y]!=null?{v:prD[y],a:true,raw:prD[y]+" US$/bbl"}:null},
@@ -144,7 +144,7 @@ function fieldTab(id,t,kind,unit,y0){TABS.push({id,t,y0,y1:2026,
  cols:()=>{const FL=typeof FIELDS!=="undefined"?FIELDS:[],FP=typeof FPROD!=="undefined"?FPROD:{};
   const F=FL.filter(f=>f.t===kind&&FP[f.n]).sort((a,b)=>(FP[a.n][0]?FP[a.n][0][0]:9999)-(FP[b.n][0]?FP[b.n][0][0]:9999));
   const cs=F.map(f=>{const A=anchors(FP[f.n]);return {id:f.n,label:f.n,unit:(f.e?"≈ ":"")+unit,head:f.b,get:y=>{const v=arrAt(FP[f.n],y);return v>0?{v,a:A.has(y),raw:fmt(v)+" "+unit}:null;},src:y=>sAt("FLD",y)||{k:"ANP",t:"est"}};});
-  const k=kind==="oil"?KO:KG,N=kind==="oil"?(typeof OIL!=="undefined"?OIL:{}):(typeof GAS!=="undefined"?GAS:{});
+  const k=1,N=kind==="oil"?(typeof OIL!=="undefined"?OIL:{}):(typeof GAS!=="undefined"?GAS:{});
   const sumR=y=>cs.reduce((s,c)=>s+((c.get(y)||{}).v||0),0);
   const nat=y=>{const r=interp(N,y);return r?r.v*k:null;};
   return [{id:"sr",label:"Soma dos campos do atlas",unit,sum:1,get:y=>({v:sumR(y),a:false,over:nat(y)!=null&&sumR(y)>nat(y)*1.02})},
@@ -154,7 +154,7 @@ fieldTab("fo","Campos de petróleo","oil","kbpd",1939);
 fieldTab("fg","Campos de gás","gas","Mm³/d",1941);
 function basTab(id,t,f,unit,y0){TABS.push({id,t,y0,y1:2026,
  d:`Produção por bacia sedimentar brasileira (${unit}), baseada em boletins da ANP e relatórios operacionais.`,
- cols:()=>{const BP=typeof BPROD!=="undefined"?BPROD:{};const B=Object.keys(BP);const k=f==="o"?KO:KG,N=f==="o"?(typeof OIL!=="undefined"?OIL:{}):(typeof GAS!=="undefined"?GAS:{});
+ cols:()=>{const BP=typeof BPROD!=="undefined"?BPROD:{};const B=Object.keys(BP);const k=1,N=f==="o"?(typeof OIL!=="undefined"?OIL:{}):(typeof GAS!=="undefined"?GAS:{});
   const cs=B.map(b=>{const A=anchors(BP[b][f]);return {id:b,label:b,unit,src:y=>sAt("BAS",y)||{k:"ANP",t:"est"},get:y=>{const v=arrAt(BP[b][f],y);return v>0?{v,a:A.has(y),raw:fmt(v)+" "+unit}:null;}};});
   const sR=y=>cs.reduce((s,c)=>s+((c.get(y)||{}).v||0),0);
   const nat=y=>{const r=interp(N,y);return r?r.v*k:null;};
@@ -163,12 +163,12 @@ function basTab(id,t,f,unit,y0){TABS.push({id,t,y0,y1:2026,
 basTab("bo","Bacias, petróleo","o","kbpd",1939);
 basTab("bg","Bacias, gás","g","Mm³/d",1941);
 TABS.push({id:"emp",t:"Empresas",y0:1939,y1:2026,
- d:"Petróleo e condensado por empresa operadora no Brasil: guardado em Mt/ano e mostrado em kbpd (× 20,08). “Outras” é a diferença entre o total nacional e a soma das empresas listadas.",
+ d:"Petróleo e condensado por empresa operadora no Brasil: guardado e mostrado em kbpd. “Outras” é a diferença entre o total nacional e a soma das empresas listadas.",
  cols:()=>{const CP=typeof COMPPROD!=="undefined"?COMPPROD:{},CM=typeof COMP!=="undefined"?COMP:[];
   const K=Object.keys(CP),nm=k=>{const c=CM.find(c=>c.k===k);return c?c.n:k;};
-  const cs=K.map(k=>{const A=anchors(CP[k]);return {id:k,label:nm(k),unit:"kbpd",src:y=>sAt("COMP",y)||{k:"ANP",t:"est"},get:y=>{const v=cpAt(CP[k],y)*KO;return v>0.1?{v,a:A.has(y),raw:fmt(v/KO)+" Mt/ano"}:null;}};});
+  const cs=K.map(k=>{const A=anchors(CP[k]);return {id:k,label:nm(k),unit:"kbpd",src:y=>sAt("COMP",y)||{k:"ANP",t:"est"},get:y=>{const v=cpAt(CP[k],y);return v>0.1?{v,a:A.has(y),raw:fmt(v)+" kbpd"}:null;}};});
   const oilD=typeof OIL!=="undefined"?OIL:{};
-  const s=y=>cs.reduce((t,c)=>t+((c.get(y)||{}).v||0),0),nat=y=>{const r=interp(oilD,y);return r?r.v*KO:null;};
+  const s=y=>cs.reduce((t,c)=>t+((c.get(y)||{}).v||0),0),nat=y=>{const r=interp(oilD,y);return r?r.v:null;};
   return [{id:"s",label:"Soma das empresas",unit:"kbpd",sum:1,get:y=>({v:s(y),a:false})},
    {id:"n",label:"Total do Brasil",unit:"kbpd",sum:1,get:y=>{const v=nat(y);return v==null?null:{v,a:false};}},
    {id:"o",label:"Outras (total − soma)",unit:"kbpd",sum:1,get:y=>{const v=nat(y);if(v==null)return null;const d=v-s(y);return {v:d,a:false,neg:d<-0.5};}},...cs];}});
@@ -196,7 +196,7 @@ TABS.push({id:"dut",t:"Dutos",y0:1960,y1:2026,
  d:"Fluxo médio anual de cada duto, como a espessura no mapa e a ficha do duto: gás em Mm³/d, petróleo em kbpd. “dado” = série publicada; “≈” = estimativa.",
  cols:()=>{const FL=typeof FLOW!=="undefined"?FLOW:{};return Object.keys(FL).map(n=>{const F=FL[n];return {id:n,label:n,unit:(F.u==="bcm"?"Mm³/d":"kbpd")+(F.m==="d"?" · dado":" · ≈"),src:()=>F.m==="d"?{k:"OPD",t:"of"}:{k:"CAP",t:"est"},get:y=>{const v=flowAt(n,y);return v!=null&&v>0?{v,a:F.p[y]!=null,raw:fmt(F.p[y]!=null?F.p[y]:null)+(F.u==="bcm"?" bcm/ano":" Mt/ano")}:null;}};});}});
 TABS.push({id:"wld",t:"Mundo (EI)",y0:1900,y1:2024,
- d:"Comparação do Brasil com os maiores produtores mundiais e o total do planeta (Energy Institute via Our World in Data, convertido de Mtep: 1 Mtep ≈ 20,08 kbpd petróleo; ≈ 3,19 Mm³/d gás).",
+ d:"Comparação do Brasil com os maiores produtores mundiais e o total do planeta (Energy Institute, Statistical Review 2026: petróleo em barris por dia, com condensado e LGN; gás em bcm convertidos para Mm³/d).",
  cols:()=>{if(!WPD)return [];
   const mk=(id,label,c,k,unit)=>({id,label,unit,src:y=>sAt("WORLD",y)||{k:"OWID",t:"of"},get:y=>{const v=wv(c,k,y);return v!=null?{v,a:true}:null;}});
   return [

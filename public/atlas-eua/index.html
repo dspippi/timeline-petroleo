@@ -814,7 +814,7 @@ body.no-fx #cFx,body.no-fx label.opt:has(#cFx),.ly:has(#lPlat){display:none!impo
    <div class="chartbar">
     <label class="opt ser" title="Produção de petróleo dos EUA (kbpd)"><input type="checkbox" id="cOil" checked><span class="sw" style="color:var(--chOil)"></span> <span class="lt">Petróleo — EUA (kbpd)</span><span class="ls">Petróleo</span></label>
     <label class="opt ser" title="Produção de gás natural dos EUA (Mm³/d)"><input type="checkbox" id="cGas" checked><span class="sw" style="color:var(--chGas)"></span> <span class="lt">Gás — EUA (Mm³/d)</span><span class="ls">Gás</span></label>
-    <label class="opt op" title="Preço do petróleo Brent (US$/barril)"><input type="checkbox" id="cPrice" checked><span class="sw" style="color:var(--chBrent)"></span> <span class="lt"><span class="gl" data-g="brent">Brent</span></span><span class="ls">Brent</span></label>
+    <label class="opt op" title="Preço do petróleo Brent (US$/barril). Antes de 1984, série emendada do Energy Institute (média dos EUA até 1944, Arabian Light de 1945 a 1983)."><input type="checkbox" id="cPrice" checked><span class="sw" style="color:var(--chBrent)"></span> <span class="lt"><span class="gl" data-g="brent">Brent</span></span><span class="ls">Brent</span></label>
     <label class="opt op" title="Taxa de câmbio (R$ por dólar)"><input type="checkbox" id="cFx"><span class="sw" style="color:var(--fx);border-top-style:dotted"></span> <span class="lt">Câmbio</span><span class="ls">Câmbio</span></label>
     <label class="opt gp" hidden title="Henry Hub (Erath, Louisiana): preço de referência do gás natural nos EUA, desde 1990. Fonte: EIA"><input type="checkbox" id="cHh" checked><span class="sw" style="color:var(--gHh)"></span> <span class="lt">Preço gás EUA (<span class="gl" data-g="henry-hub">Henry Hub</span>, US$/MMBtu)</span><span class="ls">Henry Hub (EUA)</span></label>
     <label class="opt gp" hidden title="Preço de importação na fronteira alemã até 2015; TTF (Países Baixos) desde 2016. Fonte: FMI"><input type="checkbox" id="cEu" checked><span class="sw" style="color:var(--gEu)"></span> <span class="lt">Preço gás Europa (<span class="gl" data-g="ttf">TTF</span>, US$/MMBtu)</span><span class="ls">Preço gás Europa (TTF)</span></label>
@@ -841,7 +841,8 @@ body.no-fx #cFx,body.no-fx label.opt:has(#cFx),.ly:has(#lPlat){display:none!impo
 <script src="subbacias.js?v=us1"></script>
 <script src="portraits.js?v=us2"></script>
 <script>window.ATLAS_I2_CFG={prefix:"atlasEua"};</script>
-<script src="../atlas-shared/chart_style.js?v=sh2"></script>
+<script src="../atlas-shared/breaks.js?v=1"></script>
+<script src="../atlas-shared/chart_style.js?v=sh3"></script>
 <script src="../atlas-shared/brent.js?v=b1"></script>
 <script>
 {
@@ -1134,8 +1135,8 @@ function kpiUpdate(){
  if(Y<1859){el.hidden=false;el.innerHTML=`<span class="kp-mut"><b>${YEAR}</b> · Antes do Poço Drake (1859, Titusville, Pensilvânia)</span>`;schedulePlaceBars();return;}
  const o=typeof OIL!=="undefined"?interp(OIL,Y):null,g=typeof GAS!=="undefined"?interp(GAS,Y):null,p=typeof PRICE!=="undefined"?PRICE[Y]:null;
  const nf=v=>Math.round(v).toLocaleString("pt-BR"),ps=[];
- if(o)ps.push(`<button type="button" class="kp-b" data-km="" title="Abrir séries históricas de produção">🛢️ <b>≈ ${nf(o.v*KO)}</b> kbpd</button>`);
- if(g&&g.v>0)ps.push(`<button type="button" class="kp-b" data-km="" title="Abrir séries históricas de gás">🔥 <b>≈ ${nf(g.v*KG)}</b> Mm³/d</button>`);
+ if(o)ps.push(`<button type="button" class="kp-b" data-km="" title="Abrir séries históricas de produção">🛢️ <b>≈ ${nf(o.v)}</b> kbpd</button>`);
+ if(g&&g.v>0)ps.push(`<button type="button" class="kp-b" data-km="" title="Abrir séries históricas de gás">🔥 <b>≈ ${nf(g.v)}</b> Mm³/d</button>`);
  const t=tradeAt(Y);
  if(t){
   const W=new Map();
@@ -1292,8 +1293,8 @@ function eprod(y,f){
  const key=y+f;if(EPC.has(key))return EPC.get(key);
  const _cp=f==="o"?(typeof COMPPROD!=="undefined"?COMPPROD:null):(typeof COMPPRODG!=="undefined"?COMPPRODG:null);
  if(_cp&&Object.keys(_cp).length){
-  const _fac=f==="o"?20.08:1000/365,tv=f==="o"?(typeof OIL!=="undefined"?interp(OIL,y):null):(typeof GAS!=="undefined"?interp(GAS,y):null),tot=tv?tv.v*_fac:0,M=new Map();
-  for(const k in _cp){const v=cpAt(_cp[k],y)*_fac;if(v>0.05)M.set(k,v);}
+  const tv=f==="o"?(typeof OIL!=="undefined"?interp(OIL,y):null):(typeof GAS!=="undefined"?interp(GAS,y):null),tot=tv?tv.v:0,M=new Map();
+  for(const k in _cp){const v=cpAt(_cp[k],y);if(v>0.05)M.set(k,v);}
   if(M.size>0){
    const sum=d3.sum([...M.values()]);if(tot>sum)M.set("outras",tot-sum);
    const r={M,tot:Math.max(tot,sum)};if(GEOK)EPC.set(key,r);return r;
@@ -1311,7 +1312,7 @@ function eprod0(y,f){
   M.set(k,(M.get(k)||0)+v);
  });
  const tv=f==="o"?(typeof OIL!=="undefined"?interp(OIL,y):null):(typeof GAS!=="undefined"?interp(GAS,y):null);
- const tot=tv?tv.v*(f==="o"?20.08:1000/365):0,sum=d3.sum([...M.values()]);
+ const tot=tv?tv.v:0,sum=d3.sum([...M.values()]);
  if(tot>sum)M.set("outras",(M.get("outras")||0)+tot-sum);
  const r={M,tot:Math.max(tot,sum)};if(GEOK)EPC.set(key,r);return r;
 }
@@ -2065,23 +2066,22 @@ const KO=20.08,KG=1000/365;
 const CH_MIN=1859,CH_SPAN=2026-CH_MIN;
 const ch=d3.select("#chart");let lockYear=null,FROM=1900,TO=2026,HOVER=false,DRAG=null,lastHoverY=null,hovChartRaf=0,hovChartEv=null,_ctipEl=null,_ctipKey=null,_ctipGeom=null;let CMODE="",CF="o";window.ATLAS_CH={fromTo:()=>[FROM,TO],setRange:(a,b)=>setRange(a,b),modo:()=>CMODE,interp:interp,KO:KO,KG:KG};
 function syncBar(){const FU=CMODE?CF:"";document.querySelectorAll("#chartSec .chartbar label.op,#chartSec .chartbar label.gp").forEach(l=>l.style.display=CMODE==="w"?"none":"");document.querySelectorAll("#chartSec .chartbar label.ser").forEach(l=>l.hidden=!!FU);document.querySelectorAll("#chartSec .chartbar label.op").forEach(l=>l.hidden=FU==="g");document.querySelectorAll("#chartSec .chartbar label.gp").forEach(l=>l.hidden=FU!=="g");document.querySelectorAll("#chartSec .chartbar label.tp").forEach(l=>l.hidden=CMODE!=="t");$("#cfuel").hidden=!CMODE;$("#cwv").hidden=CMODE!=="w";$("#chartSec").classList.toggle("bmode",!!CMODE);}
-let WPD=null,WPL=null;const wpLoad=()=>WPL||(WPL=fetch("../atlas-shared/world_prod.json?v=sh2").then(r=>r.json()).then(d=>{WPD=d;chartDraw();if(window.__atlasWorldColDraw)window.__atlasWorldColDraw();}).catch(()=>{WPL=null;}));
+let WPD=null,WPL=null;const wpLoad=()=>WPL||(WPL=fetch("../atlas-shared/world_prod.json?v=sh3").then(r=>r.json()).then(d=>{WPD=d;chartDraw();if(window.__atlasWorldColDraw)window.__atlasWorldColDraw();}).catch(()=>{WPL=null;}));
 wpLoad();
-const WKO=20.08,WKG=3.1863;
-const wv=(c,k,y)=>{const d=WPD&&WPD.c[c]&&WPD.c[c][k];if(!d)return null;const i=y-d[0];const v=i>=0&&i<d[1].length?d[1][i]:null;return v==null?null:v*(k==="o"?WKO:WKG);};
+const wv=(c,k,y)=>{const d=WPD&&WPD.c[c]&&WPD.c[c][k];if(!d)return null;const i=y-d[0];const v=i>=0&&i<d[1].length?d[1][i]:null;return v==null?null:v;};
 const WHL=["Estados Unidos","Arábia Saudita","Rússia","China"].map(c=>[c,CountryColors.get(c)]);
 let WCOL_F="o";
 window.__atlasWorldColFuel=f=>{if(f==="o"||f==="g"){WCOL_F=f;drawWorldCols();}};
 function drawWorldCols(){
  const box=document.getElementById("worldColBox");
  if(!box||box.hidden||!document.body.classList.contains("ws3")||!window.__atlasRenderWorldTop10)return;
- const Y=Math.round(YEAR),o=Y<1900&&typeof OIL!=="undefined"&&OIL[Y]!=null?OIL[Y]*KO:null;
+ const Y=Math.round(YEAR),o=Y<1900&&typeof OIL!=="undefined"&&OIL[Y]!=null?OIL[Y]:null;
  const emptyMsg=Y<1900?("Dados mundiais por país estão disponíveis a partir de 1900. "+(o==null?"":o>=1?"Nos EUA, em "+Y+", a produção de petróleo era de ≈ "+fmtN(o)+" kbpd.":"Nos EUA, em "+Y+", a produção de petróleo era de poucas dezenas de barris por dia.")):undefined;
  window.__atlasRenderWorldTop10({box,wpd:WPD,year:YEAR,fuel:WCOL_F,emptyMsg,onFuelChange:f=>{WCOL_F=f;drawWorldCols();}});
 }
 window.__atlasWorldColDraw=drawWorldCols;
 let WV="p";const WBL=[["OPEP","#7b3fa0"],["OPEP+","#a0522d"],["Oriente Médio","#795548"]];
-const bv=(n,k,y)=>{const d=WPD&&WPD.b&&WPD.b[n]&&WPD.b[n][k];if(!d)return null;const i=y-d[0];const v=i>=0&&i<d[1].length?d[1][i]:null;return v==null?null:v*(k==="o"?WKO:WKG);};
+const bv=(n,k,y)=>{const d=WPD&&WPD.b&&WPD.b[n]&&WPD.b[n][k];if(!d)return null;const i=y-d[0];const v=i>=0&&i<d[1].length?d[1][i]:null;return v==null?null:v;};
 const bsh=(n,k,y)=>{const v=bv(n,k,y),w=wv("Mundo",k,y);return v!=null&&w?v/w*100:null;};
 const WMK=typeof WMK_EV!=="undefined"?WMK_EV:[[1960,"OPEP fundada"],[1973,"1º choque do petróleo"],[1979,"2º choque"],[1986,"contrachoque"],[2016,"OPEP+"],[2020,"pandemia"]];
 $("#cwv").addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(!b)return;WV=b.dataset.v;document.querySelectorAll("#cwv button").forEach(x=>x.classList.toggle("on",x===b));chartDraw();});
@@ -2095,7 +2095,7 @@ function chartSrcText(){const y=Math.min(COMMIT??YEAR,2026),F=CF==="g"?"gás":"p
  if(CMODE==="s"&&window.fluxosFonte)return window.fluxosFonte();
  if(CMODE==="t"){const sr=tsrc(y);return `<b>Comércio de ${F} em ${y}.</b> Fonte: ${esc(CF==="g"?sr[2]:sr[1])}.`;}
  if(CMODE==="b")return "<b>Produção por bacia.</b> As 12 bacias e regiões produtoras dos Estados Unidos (Apalaches, Haynesville, Permian, Eagle Ford, Barnett, East Texas, Anadarko, Williston, DJ/Niobrara, Golfo do México, Alasca e Califórnia), com dados EIA e estimativas históricas (≈).";
- if(CMODE==="w")return "<b>Produção mundial por país.</b> Energy Institute, <i>Statistical Review of World Energy</i>, via Our World in Data (dados até 2025; estimativas 2026 via EIA STEO/OPEP; antes de 1965, The Shift Data Portal). Petróleo em kbpd (1 Mtep/ano ≈ 20,08 kbpd); gás em Mm³/d (1 Mtep/ano ≈ 3,19 Mm³/d). Destaque para os <b>Estados Unidos</b> ao lado de Arábia Saudita, Rússia (URSS tracejada até 1991) e China.";
+ if(CMODE==="w")return "<b>Produção mundial por país.</b> Energy Institute, <i>Statistical Review of World Energy</i>, via Our World in Data (dados até 2025; estimativas 2026 via EIA STEO/OPEP; antes de 1965, The Shift Data Portal). Petróleo em kbpd (barris por dia, com condensado e LGN); gás em Mm³/d (bcm × 1000/365). Destaque para os <b>Estados Unidos</b> ao lado de Arábia Saudita, Rússia (URSS tracejada até 1991) e China.";
  if(CMODE==="e")return "<b>Produção por empresa nos EUA.</b> Participação estimada por operadora histórica e companhias atuais (Standard Oil, ExxonMobil, Chevron, ConocoPhillips, Occidental, EOG, EQT, Expand, Cheniere, Devon, Diamondback, Shell, BP, Texaco, Venture Global); “Outras” completa o total nacional.";
  return "<b>Geral.</b> Produção de petróleo e gás dos Estados Unidos: EIA e Energy Institute (Statistical Review 2026). Brent: Our World in Data/EIA (até 1986) e EIA (preço mensal, desde 1987). Gás natural: Henry Hub (EIA, desde 1990), Europa (fronteira alemã/TTF) e JKM (Ásia).";}
 {const pop=document.createElement("div");pop.id="srcpop";pop.hidden=true;pop.setAttribute("role","dialog");document.body.appendChild(pop);
@@ -2156,8 +2156,8 @@ function chartDraw(){lastHoverY=null;if(hovChartRaf){cancelAnimationFrame(hovCha
  const showBrent=!WM&&!PG&&$("#cPrice").checked,showFx=!WM&&!PG&&$("#cFx").checked&&!trNoFx(),showGasPx=!WM&&PG&&!trNoPx()&&($("#cHh").checked||$("#cEu").checked||$("#cJkm").checked),dualR=showBrent&&showFx;
  const TR=TM?tradeSeries(TM,vis):null,tsp=TR?TR.eMax+TR.iMax:0;
  const etot=y=>eprod(y,EM).tot;
- const oMax=EM==="o"?d3.max(vis,etot):BM==="o"?d3.max(vis,btot):TM==="o"?tsp:PG?0:mx(oilD,KO,$("#cOil").checked);
- const gMax=EM==="g"?d3.max(vis,etot):BM==="g"?d3.max(vis,btot):TM==="g"?tsp:FU==="o"?0:mx(gasD,KG,$("#cGas").checked);
+ const oMax=EM==="o"?d3.max(vis,etot):BM==="o"?d3.max(vis,btot):TM==="o"?tsp:PG?0:mx(oilD,1,$("#cOil").checked);
+ const gMax=EM==="g"?d3.max(vis,etot):BM==="g"?d3.max(vis,btot):TM==="g"?tsp:FU==="o"?0:mx(gasD,1,$("#cGas").checked);
  const WB=WM&&WV==="b";const wMax=WB?Math.min(100,d3.max(vis,y=>Math.max(...WBL.map(h=>bsh(h[0],WM,y)||0),wBr(WM,y).b||0))||50):WM?d3.max(vis,y=>d3.max(["URSS",...WHL.map(h=>h[0])],c=>wv(c,WM,y)||0))||1:0;
  const hasOilSeries=FU?false:$("#cOil").checked,hasGasSeries=FU?false:$("#cGas").checked;
  const hasVis=T=>T&&vis.some(y=>interp(T,y)!=null);
@@ -2264,13 +2264,16 @@ function chartDraw(){lastHoverY=null;if(hovChartRaf){cancelAnimationFrame(hovCha
  // hierarquia visual em chart_style.js: contexto embaixo, produção por cima
  if(!FU&&showBrent)ChartStyle.context(gD,brentD(y$),"cPrice",C);
  if(!FU&&showFx)ChartStyle.context(gD,line(fxD,yFx),"cFx",C);
- if(!FU&&$("#cOil").checked)ChartStyle.area(gD,rng,y=>interp(oilD,y)!=null,x,yO(0),y=>yO(interp(oilD,y).v*KO),C("--chOil"));
- if(!FU&&$("#cGas").checked)ChartStyle.production(gD,line(gasD,yG,KG),"gas",C);
- if(!FU&&$("#cOil").checked)ChartStyle.production(gD,line(oilD,yO,KO),"oil",C);
+ if(!FU&&$("#cOil").checked)ChartStyle.area(gD,rng,y=>interp(oilD,y)!=null,x,yO(0),y=>yO(interp(oilD,y).v),C("--chOil"));
+ if(!FU&&$("#cGas").checked)ChartStyle.production(gD,line(gasD,yG),"gas",C);
+ if(!FU&&$("#cOil").checked)ChartStyle.production(gD,line(oilD,yO),"oil",C);
+ if(!FU){const ON={oil:$("#cOil").checked,gas:$("#cGas").checked};ChartStyle.breaks(gD,window.CHART_BREAKS?CHART_BREAKS.get(ON):[],x,m.t,H-m.b,C,rng);
+  if(rng[rng.length-1]>=2026){const pj=(T,sc,c,w)=>{const a=interp(T,2025),b=interp(T,2026);if(a&&b)ChartStyle.proj(gD,[x(2025),sc(a.v)],[x(2026),sc(b.v)],C(c),w,C,"Projeção: média dos meses disponíveis de 2026");};
+   if(ON.oil)pj(oilD,yO,"--chOil",3.8);if(ON.gas)pj(gasD,yG,"--chGas",3.2);}}
  if(canLab&&!FU){
   const elab=[],lastY=(T)=>T&&([...rng].reverse().find(y=>interp(T,y)!=null));
-  if($("#cGas").checked){const ly=lastY(gasD);if(ly!=null)elab.push(["Gás",C("--chGasTx"),yG(interp(gasD,ly).v*KG)-5,x(ly)-4]);}
-  if($("#cOil").checked){const ly=lastY(oilD);if(ly!=null)elab.push(["Petróleo",C("--chOil"),yO(interp(oilD,ly).v*KO)+lfs,x(ly)-4]);}
+  if($("#cGas").checked){const ly=lastY(gasD);if(ly!=null)elab.push(["Gás",C("--chGasTx"),yG(interp(gasD,ly).v)-5,x(ly)-4]);}
+  if($("#cOil").checked){const ly=lastY(oilD);if(ly!=null)elab.push(["Petróleo",C("--chOil"),yO(interp(oilD,ly).v)+lfs,x(ly)-4]);}
   if(showBrent){const ly=lastY(prD);if(ly!=null)elab.push(["Brent",C("--chBrent"),y$(brentEnd(ly))-5,x(ly)-4]);}
   if(showFx){const ly=lastY(fxD);if(ly!=null)elab.push(["Câmbio",C("--fx"),yFx(interp(fxD,ly).v)+lfs,x(ly)-4]);}
   elab.sort((a,b)=>a[2]-b[2]);
@@ -2343,7 +2346,7 @@ function markChart(yv){const s=ch.node().__s;if(!s)return;if(yv!=null&&yv>2026)y
  if(s.FU){ch.selectAll(".cO,.cG,.cP,.cF").style("display","none");readout(yv);return;}
  const o=typeof OIL!=="undefined"?interp(OIL,yv):null,gq=typeof GAS!=="undefined"?interp(GAS,yv):null,p=typeof PRICE!=="undefined"?PRICE[yv]:null;
  const put=(c,v,sc,on,k)=>ch.select(c).attr("cx",s.x(yv)).attr("cy",v?sc(v.v*k):0).style("display",v&&on?null:"none");
- put(".cO",o,s.yO,$("#cOil").checked,KO);put(".cG",gq,s.yG,$("#cGas").checked,KG);
+ put(".cO",o,s.yO,$("#cOil").checked,1);put(".cG",gq,s.yG,$("#cGas").checked,1);
  ch.select(".cP").attr("cx",s.x(yv)).attr("cy",p!=null?s.y$(p):0).style("display",p!=null&&$("#cPrice").checked?null:"none");
  const fxv=typeof FX!=="undefined"?FX[yv]:null,scFx=s.yFx||s.y$;ch.select(".cF").attr("cx",s.x(yv)).attr("cy",fxv?scFx(fxv):0).style("display",fxv&&$("#cFx").checked&&!trNoFx()?null:"none");
  readout(yv);}
@@ -2395,8 +2398,8 @@ function ctip(yv,e){const fig=$("#fig");let t=_ctipEl||document.querySelector("b
    if(!E.length&&!I.length)rows.push('<div class="cs">Sem comércio registrado</div>');}
   pr();}
  else{
- if(o&&cOil)row("var(--chOil)","Petróleo",ap(o)+nf(o.v*KO)+" kbpd");
- if(gq&&cGas)row("var(--chGas)","Gás",ap(gq)+nf(gq.v*KG)+" Mm³/d");
+ if(o&&cOil)row("var(--chOil)","Petróleo",ap(o)+nf(o.v)+" kbpd");
+ if(gq&&cGas)row("var(--chGas)","Gás",ap(gq)+nf(gq.v)+" Mm³/d");
  if(p!=null&&cPrice)row("var(--chBrent)","Brent","US$ "+df(p));
  if(fx&&cFx)row("var(--fx)","Câmbio",df(fx)+" R$/US$","dotted");}
  const L=leaderAt(yv);t.innerHTML=`<div class="ch">${yv}${L?" · "+esc(L[0]):""}</div>`+rows.join("");t.hidden=false;
@@ -2424,8 +2427,8 @@ function readout(yv){const el=$("#readout");if(yv==null||yv<CH_MIN||yv>2026){el.
   else{const uv=yv<=1991?wv("URSS",k,yv):null;if(uv!=null)parts.push(`<span style="color:${CountryColors.get("Rússia","#d32f2f")}">URSS: ${pc(uv/z.w*100)}</span>`);
    WHL.forEach(([c,col])=>{if(c==="Estados Unidos")return;const v=wv(c,k,yv);if(v!=null)parts.push(`<span style="color:${col}">${c}: ${pc(v/z.w*100)}</span>`);});}}else parts.push('<span class="small">produção mundial: dados até 2024</span>');}
  else{
-  if(o&&$("#cOil").checked)parts.push(`<span style="color:var(--chOil);font-weight:700">Petróleo, EUA ${ap(o)}<b>${nf(o.v*KO)}</b> kbpd</span>`);
-  if(gq&&$("#cGas").checked)parts.push(`<span style="color:var(--chGasTx);font-weight:700">Gás ${ap(gq)}<b>${nf(gq.v*KG)}</b> Mm³/d</span>`);
+  if(o&&$("#cOil").checked)parts.push(`<span style="color:var(--chOil);font-weight:700">Petróleo, EUA ${ap(o)}<b>${nf(o.v)}</b> kbpd</span>`);
+  if(gq&&$("#cGas").checked)parts.push(`<span style="color:var(--chGasTx);font-weight:700">Gás ${ap(gq)}<b>${nf(gq.v)}</b> Mm³/d</span>`);
   if(p!=null&&$("#cPrice").checked)parts.push(ChartStyle.readContext(`Brent US$ ${p.toFixed(2).replace(".",",")}`));
   if(typeof FX!=="undefined"&&FX[yv]&&$("#cFx").checked&&!trNoFx())parts.push(ChartStyle.readContext(`Câmbio ${FX[yv].toFixed(2).replace(".",",")} R$/US$`));}
  el.innerHTML=`<div class="rl"><b>${yv}</b>${L?" · "+esc(L[0]):""}${parts.length?" · "+parts.join(" · "):""}</div>`;el.title=el.textContent;}
@@ -2452,7 +2455,7 @@ readout(null);eraPanel();
 <script src="quadros.js?v=us1"></script>
 <script src="fotos.js?v=us2"></script>
 <script src="modo_simples.js?v=us1"></script>
-<script src="../atlas-shared/interface2.js?v=sh2"></script>
+<script src="../atlas-shared/interface2.js?v=sh3"></script>
 <script>
 (()=>{
  const $=(s)=>document.querySelector(s);

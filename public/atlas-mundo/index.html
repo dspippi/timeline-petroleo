@@ -933,8 +933,8 @@
                 <button type="button" class="btn-sec" id="btnExitFocus">Visão Global</button>
               </div>
               <div class="ficha-kv">
-                <div class="kv-box"><div class="k">Petróleo${pre && oilV !== null ? " · " + esc(pre.label) : ""}</div><div class="v">${oilV === null ? "—" : fmtNum(oilV) + " Mt/ano"}</div></div>
-                <div class="kv-box"><div class="k">Gás natural</div><div class="v">${gasV === null ? "—" : fmtNum(gasV) + " bcm/ano"}</div></div>
+                <div class="kv-box"><div class="k">Petróleo${pre && oilV !== null ? " · " + esc(pre.label) : ""}</div><div class="v">${oilV === null ? "—" : fmtNum(oilV) + " kbpd"}</div></div>
+                <div class="kv-box"><div class="k">Gás natural</div><div class="v">${gasV === null ? "—" : fmtNum(gasV) + " Mm³/d"}</div></div>
               </div>
               ${leader ? `
                 <div class="leader-box">
@@ -1136,10 +1136,10 @@
             oilS = prof.subCountries.prod[state.focusSubCountry].o || oilS;
             gasS = prof.subCountries.prod[state.focusSubCountry].g || gasS;
           }
-          seriesList.push({ label: "Petróleo (Mt/ano)", color: "var(--oil)", obj: oilS });
+          seriesList.push({ label: "Petróleo (kbpd)", color: "var(--oil)", obj: oilS });
           const pre = preSeriesFor(prof);
-          if (pre) seriesList.push({ label: pre.label + " (Mt/ano)", color: "var(--oil)", obj: pre.data, dash: true });
-          seriesList.push({ label: "Gás (bcm/ano)", color: "var(--gas)", obj: gasS });
+          if (pre) seriesList.push({ label: pre.label + " (kbpd)", color: "var(--oil)", obj: pre.data, dash: true });
+          seriesList.push({ label: "Gás (Mm³/d)", color: "var(--gas)", obj: gasS });
         } else {
           for (const m of ATLAS_META) {
             if (!state.activeAtlases.has(m.id)) continue;
@@ -1192,7 +1192,7 @@
         pane.innerHTML = `
           <div class="chart-hdr">
             <div style="font-size:11px;font-weight:700;color:var(--mute)">
-              ${state.focusAtlas ? "Produção (Mt / bcm) & Brent" : `Comparativo (${fuel === "o" ? "Petróleo Mt/ano" : "Gás bcm/ano"}) & Brent`}
+              ${state.focusAtlas ? "Produção (kbpd / Mm³/d) & Brent" : `Comparativo (${fuel === "o" ? "Petróleo kbpd" : "Gás Mm³/d"}) & Brent`}
             </div>
             ${state.focusAtlas ? "" : `
               <div class="seg">
@@ -1512,7 +1512,7 @@
       renderRegionBar();
       updateDock();
 
-      fetch("../atlas-shared/world_prod.json?v=sh2")
+      fetch("../atlas-shared/world_prod.json?v=sh3")
         .then((r) => r.json())
         .then((d) => {
           worldProd = d;

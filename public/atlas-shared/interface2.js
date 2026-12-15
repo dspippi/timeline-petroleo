@@ -493,12 +493,12 @@
   };
 
   if(yRef<1900){
-   box.innerHTML=headerHtml("Unidade: Mtep")+'<p class="wp-empty">'+(opts&&opts.emptyMsg?escHtml(opts.emptyMsg):"Dados mundiais por país disponíveis a partir de 1900.")+'</p>';
+   box.innerHTML=headerHtml("Unidade: "+(fuel==="g"?"Mm³/d":"kbpd"))+'<p class="wp-empty">'+(opts&&opts.emptyMsg?escHtml(opts.emptyMsg):"Dados mundiais por país disponíveis a partir de 1900.")+'</p>';
    bindFuel();
    return;
   }
   if(!opts||!opts.wpd){
-   box.innerHTML=headerHtml("Unidade: Mtep")+'<p class="wp-empty">Carregando série mundial…</p>';
+   box.innerHTML=headerHtml("Unidade: "+(fuel==="g"?"Mm³/d":"kbpd"))+'<p class="wp-empty">Carregando série mundial…</p>';
    bindFuel();
    return;
   }
@@ -516,14 +516,14 @@
   var top=rows.slice(0,10);
   var maxV=(top[0]&&top[0].v)||1;
   var worldTot=wpVal(countries.Mundo,fuel,yRef);
-  var sub="Unidade: Mtep"+(worldTot?" · Mundo: "+fmtNum(worldTot,0)+" Mtep":"");
+  var UN=fuel==="g"?"Mm³/d":"kbpd",sub="Unidade: "+UN+(worldTot?" · Mundo: "+fmtNum(worldTot,0)+" "+UN:"");
 
   box.innerHTML=headerHtml(sub)+'<div class="wp-list">'+(top.length?top.map(function(r){
    var pct=Math.max(2,(r.v/maxV)*100).toFixed(1);
-   return '<div class="wp-row" data-country="'+escHtml(r.name)+'" title="'+escHtml(r.name)+': '+fmtNum(r.v,1)+' Mtep — clique para focar no mapa">'+
+   return '<div class="wp-row" data-country="'+escHtml(r.name)+'" title="'+escHtml(r.name)+': '+fmtNum(r.v,0)+' '+UN+' — clique para focar no mapa">'+
     '<div class="wp-name" title="'+escHtml(r.name)+'">'+flagHtml(r.name)+'<span>'+escHtml(r.name)+'</span></div>'+
     '<div class="wp-bar-bg"><div class="wp-bar" style="width:'+pct+'%;background:'+barCol(r.name)+'"></div></div>'+
-    '<div class="wp-val">'+fmtNum(r.v,1)+'</div>'+
+    '<div class="wp-val">'+fmtNum(r.v,0)+'</div>'+
     '</div>';
   }).join(""):'<p class="wp-empty">Sem série mundial consolidada para '+yRef+' ('+(fuel==="o"?"petróleo":"gás")+').</p>')+'</div>';
 

@@ -110,7 +110,7 @@ h=rep(h,'data-sc value="B"> Brasil</label>','data-sc value="B"> Golfo</label>');
 // Omã, Bahrein e o conjunto do Golfo não constam do world_prod.json: séries sintéticas a partir do BPROD (fora do ranking, que lê só WPD.c)
 h=rep(h,'const wv=(c,k,y)=>{const d=WPD&&WPD.c[c]&&WPD.c[c][k];',
  'const colOf0=c=>CountryColors.has(c)?CountryColors.get(c):((PAISES.find(p=>p.n===c)||{}).cor||(c==="Golfo Pérsico"?"#0d9488":CountryColors.OTHER));\n'+
- 'const SYN=(()=>{const o={};const mk=(nm,ns)=>{const r={};for(const k of ["o","g"]){const m={};for(const n of ns)for(const [y,v] of ((BPROD[n]||{})[k]||[]))m[y]=(m[y]||0)+v;const ys=Object.keys(m).map(Number).sort((a,b)=>a-b);if(!ys.length)continue;const y0=ys[0];r[k]=[y0,Array.from({length:ys[ys.length-1]-y0+1},(_,i)=>m[y0+i]==null?null:m[y0+i]/(k==="o"?20.08:3.1863))];}o[nm]=r;};PAISES.forEach(p=>mk(p.n,[p.n]));mk("Golfo Pérsico",PAISES.map(p=>p.n));return o;})();\n'+
+ 'const SYN=(()=>{const o={};const mk=(nm,ns)=>{const r={};for(const k of ["o","g"]){const m={};for(const n of ns)for(const [y,v] of ((BPROD[n]||{})[k]||[]))m[y]=(m[y]||0)+v;const ys=Object.keys(m).map(Number).sort((a,b)=>a-b);if(!ys.length)continue;const y0=ys[0];r[k]=[y0,Array.from({length:ys[ys.length-1]-y0+1},(_,i)=>m[y0+i]==null?null:m[y0+i])];}o[nm]=r;};PAISES.forEach(p=>mk(p.n,[p.n]));mk("Golfo Pérsico",PAISES.map(p=>p.n));return o;})();\n'+
  'const wv=(c,k,y)=>{const d=(WPD&&WPD.c[c]&&WPD.c[c][k])||(SYN[c]&&SYN[c][k]);');
 let L=h.split('\n');const i0=L.findIndex(l=>l.startsWith('const WHL=')),i1=L.findIndex(l=>l.startsWith('const cro=new ResizeObserver'));
 let mid=L.slice(i0,i1).join('\n');
@@ -138,8 +138,8 @@ h=rep(h,/const CCOL=\{[\s\S]*?\n\};/,
   ' adnoc:"#7c3aed",qe:"#8e2442",pdo:"#117a65",aoc:"#e11d48",iop:"#ea580c",dubaip:"#0d9488",\n'+
   ' shell:"#f59e0b",bapco:"#475569",chevron:"#0097a7",north:"#65a30d",cnpc:"#dc2626",eni:"#eab308",oxy:"#0891b2",krg:"#9333ea",outras:"#c9cdd1"\n'+
   '};');
-h=rep(h,'if(f==="o"&&typeof COMPPROD!=="undefined"&&Object.keys(COMPPROD).length){\n  const tv=typeof OIL!=="undefined"?interp(OIL,y):null,tot=tv?tv.v*20.08:0,M=new Map();\n  for(const k in COMPPROD){const v=cpAt(COMPPROD[k],y)*20.08;if(v>0.05)M.set(k,v);}',
-  'const _cp=f==="o"?(typeof COMPPROD!=="undefined"?COMPPROD:null):(typeof COMPPRODG!=="undefined"?COMPPRODG:null);\n if(_cp&&Object.keys(_cp).length){\n  const _fac=f==="o"?20.08:1000/365,tv=f==="o"?(typeof OIL!=="undefined"?interp(OIL,y):null):(typeof GAS!=="undefined"?interp(GAS,y):null),tot=tv?tv.v*_fac:0,M=new Map();\n  for(const k in _cp){const v=cpAt(_cp[k],y)*_fac;if(v>0.05)M.set(k,v);}');
+h=rep(h,'if(f==="o"&&typeof COMPPROD!=="undefined"&&Object.keys(COMPPROD).length){\n  const tv=typeof OIL!=="undefined"?interp(OIL,y):null,tot=tv?tv.v:0,M=new Map();\n  for(const k in COMPPROD){const v=cpAt(COMPPROD[k],y);if(v>0.05)M.set(k,v);}',
+  'const _cp=f==="o"?(typeof COMPPROD!=="undefined"?COMPPROD:null):(typeof COMPPRODG!=="undefined"?COMPPRODG:null);\n if(_cp&&Object.keys(_cp).length){\n  const tv=f==="o"?(typeof OIL!=="undefined"?interp(OIL,y):null):(typeof GAS!=="undefined"?interp(GAS,y):null),tot=tv?tv.v:0,M=new Map();\n  for(const k in _cp){const v=cpAt(_cp[k],y);if(v>0.05)M.set(k,v);}');
 h=rep(h,'let V=d3.range(1939,2026).map','let V=d3.range(1912,2026).map');
 h=rep(h,'const y0=Math.max(1939,','const y0=Math.max(1912,');
 h=rep(h,'no Brasil: ${vo?','em ${FOCO_NOME}: ${vo?');

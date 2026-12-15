@@ -8,7 +8,7 @@ import { serializeLocalDate } from "@/lib/date";
 
 const titulo = "Timeline do Petróleo";
 const descricao =
-  "Visualização interativa da geopolítica do petróleo e correlação com preços históricos do Brent.";
+  "Visualização interativa da geopolítica do petróleo e correlação com preços históricos do petróleo (Brent desde 1984).";
 
 export const metadata: Metadata = {
   title: titulo,
