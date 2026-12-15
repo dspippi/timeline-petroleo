@@ -138,7 +138,7 @@ function MobilePriceChart({ prices }: { prices: OilPrice[] }) {
       <div className="rounded-2xl border border-line bg-surface p-3 shadow-panel">
         <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
           <p className="text-xs font-semibold text-content-secondary">
-            Brent / histórico (USD/barril)
+            Petróleo (Brent desde 1984), US$/barril
           </p>
           <div className="flex items-center gap-1">
             {PRICE_RANGES.map((r) => (

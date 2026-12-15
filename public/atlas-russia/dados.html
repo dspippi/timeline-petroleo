@@ -122,7 +122,7 @@ const dictCol=(id,label,unit,T,k,src,opt={})=>({id,label,unit,src:y=>srcAt(src,y
 /* ---------- abas ---------- */
 const TABS=[];
 TABS.push({id:"nac",t:"Séries nacionais",y0:1895,y1:2026,showSup:true,
- d:"Totais usados nos gráficos de linha (modo Rússia) e no comércio. Petróleo guardado em Mt/ano e mostrado em kbpd (× 20,08); gás guardado em bcm/ano e mostrado em Mm³/d (× 1000/365). Petróleo e gás nacionais na base do Energy Institute desde 1985 (Rússia) e 1965–1970 (URSS), por decisão de 30/11/2026. O gás fica cerca de 8% abaixo do Rosstat; o petróleo, cerca de 3% acima, porque o Energy Institute inclui o LGN. Na URSS de 1985 a 1991 soma-se a Ucrânia, que o Energy Institute não separa no petróleo.",
+ d:"Totais usados nos gráficos de linha (modo Rússia) e no comércio. Petróleo guardado e mostrado em kbpd; gás guardado em bcm/ano e mostrado em Mm³/d (× 1000/365). Petróleo e gás nacionais na base do Energy Institute desde 1985 (Rússia) e 1965–1970 (URSS), por decisão de 30/11/2026. O gás fica cerca de 8% abaixo do Rosstat; o petróleo, cerca de 3% acima, porque o Energy Institute inclui o LGN. Na URSS de 1985 a 1991 soma-se a Ucrânia, que o Energy Institute não separa no petróleo.",
  cols:()=>[
   dictCol("oil",$1,OIL,1,"OIL",{raw:"kbpd"}),
   dictCol("oilt",$1,OILT,1,"OILT",{raw:"kbpd"}),
@@ -160,7 +160,7 @@ function basTab(id,t,f,unit){TABS.push({id,t,y0:1871,y1:2026,
    {id:"tot",label:"Total do Império/URSS",unit,sum:1,get:y=>{const v=tot(y);return v==null?null:{v,a:false};}},...cs];}});}
 basTab("bo","Bacias, petróleo","o","kbpd");basTab("bg","Bacias, gás","g","Mm³/d");
 TABS.push({id:"emp",t:"Empresas",y0:1879,y1:2026,
- d:"Petróleo e condensado por empresa na Rússia, como no gráfico de empresas: guardado em Mt/ano e mostrado em kbpd (× 20,08). De 1920 a 1992 todo o petróleo é do Estado soviético. “Outras” é a diferença entre o total nacional e a soma das empresas; o gráfico não deixa esse valor ficar negativo.",
+ d:"Petróleo e condensado por empresa na Rússia, como no gráfico de empresas: guardado e mostrado em kbpd. De 1920 a 1992 todo o petróleo é do Estado soviético. “Outras” é a diferença entre o total nacional e a soma das empresas; o gráfico não deixa esse valor ficar negativo.",
  cols:()=>{const CS={2016:"CDU",2021:"CDU",1997:"GS",1999:"GS",2000:"GS",2002:"GS",2003:"GS"};
   const K=Object.keys(COMPPROD);const nm=k=>{const c=(typeof COMP!=="undefined"?COMP:[]).find(c=>c.k===k);return c?c.n:k;};
   const cs=K.map(k=>{const A=anchors(COMPPROD[k]);return {id:k,label:nm(k),unit:"kbpd",src:y=>k==="branobel"?{k:"LIT",t:"est"}:A.has(y)&&CS[y]?{k:CS[y],t:"of"}:{k:"REL",t:"est"},get:y=>{const v=cpAt(COMPPROD[k],y);return v>0.5?{v,a:A.has(y),raw:fmt(v)+" kbpd"}:null;}};});

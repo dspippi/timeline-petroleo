@@ -8,7 +8,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..")
 const EI = JSON.parse(fs.readFileSync(path.join(ROOT, "scripts/world-build/ei_prod.json"), "utf8"));
 const atlas = process.argv[2]; const KO = 20.08, BC = 1000 / 365;
 const ei = (k, n, y) => { const v = EI[k][n]?.[String(y)]; return typeof v === "number" && v !== 0 ? v : null; };
-const r1 = v => v == null ? null : +v.toFixed(1), r2 = v => v == null ? null : +v.toFixed(2);
+const r1 = v => v == null ? null : Math.abs(v) < 100 ? +v.toFixed(3) : +v.toFixed(1), r2 = v => v == null ? null : +v.toFixed(2);
 const P = { oil: { brasil: "Brazil", eua: "US", russia: "Russian Federation" }, bio: { brasil: "Brazil", eua: "US" } };
 function series(old, kind, nm, opts = {}) { // old: {ano: valor}; kind oil|gas
   const f = kind === "oil" ? KO : BC, ek = kind === "oil" ? "oil" : "gas", y1 = kind === "oil" ? 1965 : 1970, rd = kind === "oil" ? r1 : r2;

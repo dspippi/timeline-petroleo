@@ -163,7 +163,7 @@ function basTab(id,t,f,unit,y0){TABS.push({id,t,y0,y1:2026,
 basTab("bo","Bacias, petróleo","o","kbpd",1859);
 basTab("bg","Bacias, gás","g","Mm³/d",1900);
 TABS.push({id:"emp",t:"Empresas",y0:1859,y1:2026,
- d:"Petróleo e condensado por empresa operadora nos EUA: guardado em Mt/ano e mostrado em kbpd (× 20,08). “Outras” é a diferença entre o total nacional e a soma das empresas listadas.",
+ d:"Petróleo e condensado por empresa operadora nos EUA: guardado e mostrado em kbpd. “Outras” é a diferença entre o total nacional e a soma das empresas listadas.",
  cols:()=>{const CP=typeof COMPPROD!=="undefined"?COMPPROD:{},CM=typeof COMP!=="undefined"?COMP:[];
   const K=Object.keys(CP),nm=k=>{const c=CM.find(c=>c.k===k);return c?c.n:k;};
   const cs=K.map(k=>{const A=anchors(CP[k]);return {id:k,label:nm(k),unit:"kbpd",src:y=>sAt("COMP",y)||{k:"EIA",t:"est"},get:y=>{const v=cpAt(CP[k],y);return v>0.1?{v,a:A.has(y),raw:fmt(v)+" kbpd"}:null;}};});
@@ -197,7 +197,7 @@ TABS.push({id:"dut",t:"Dutos",y0:1942,y1:2026,
  d:"Fluxo médio anual de cada duto, como a espessura no mapa e a ficha do duto: gás em Mm³/d, petróleo em kbpd. “dado” = série publicada; “≈” = estimativa.",
  cols:()=>{const FL=typeof FLOW!=="undefined"?FLOW:{};return Object.keys(FL).map(n=>{const F=FL[n];return {id:n,label:n,unit:(F.u==="bcm"?"Mm³/d":"kbpd")+(F.m==="d"?" · dado":" · ≈"),src:()=>F.m==="d"?{k:"OPD",t:"of"}:{k:"CAP",t:"est"},get:y=>{const v=flowAt(n,y);return v!=null&&v>0?{v,a:F.p[y]!=null,raw:fmt(F.p[y]!=null?F.p[y]:null)+(F.u==="bcm"?" bcm/ano":" Mt/ano")}:null;}};});}});
 TABS.push({id:"wld",t:"Mundo (EI)",y0:1900,y1:2024,
- d:"Comparação dos Estados Unidos com os maiores produtores mundiais e o total do planeta (Energy Institute via Our World in Data, convertido de Mtep: 1 Mtep ≈ 20,08 kbpd petróleo; ≈ 3,19 Mm³/d gás).",
+ d:"Comparação dos Estados Unidos com os maiores produtores mundiais e o total do planeta (Energy Institute, Statistical Review 2026: petróleo em barris por dia, com condensado e LGN; gás em bcm convertidos para Mm³/d).",
  cols:()=>{if(!WPD)return [];
   const mk=(id,label,c,k,unit)=>({id,label,unit,src:y=>sAt("WORLD",y)||{k:"OWID",t:"of"},get:y=>{const v=wv(c,k,y);return v!=null?{v,a:true}:null;}});
   return [

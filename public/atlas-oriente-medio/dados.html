@@ -136,7 +136,7 @@ const wv=(c,k,y)=>{const d=(WPD&&WPD.c&&WPD.c[c]&&WPD.c[c][k])||(SYN[c]&&SYN[c][
 
 const TABS=[];
 TABS.push({id:"nac",t:`Séries (${FOCO_NOME})`,y0:1912,y1:2026,showSup:true,
- d:`Totais de ${FOCO_NOME} usados nos gráficos e no comércio exterior. Petróleo guardado em Mt/ano e mostrado em kbpd (× 20,08); gás natural em bcm/ano mostrado em Mm³/d (× 1000/365). Preços internacionais (Brent, TTF, JKM) em dólares; câmbio em moeda local por US$ quando um país está selecionado.`,
+ d:`Totais de ${FOCO_NOME} usados nos gráficos e no comércio exterior. Petróleo guardado e mostrado em kbpd; gás natural em bcm/ano mostrado em Mm³/d (× 1000/365). Preços internacionais (Brent, TTF, JKM) em dólares; câmbio em moeda local por US$ quando um país está selecionado.`,
  cols:()=>{
   const oilD=typeof OIL!=="undefined"?OIL:{},gasD=typeof GAS!=="undefined"?GAS:{},toD=typeof TTOT!=="undefined"&&TTOT.o?TTOT.o:{},tgD=typeof TTOT!=="undefined"&&TTOT.g?TTOT.g:{};
   const prD=typeof PRICE!=="undefined"?PRICE:{},gpD=typeof GASP!=="undefined"?GASP:{eu:{},jkm:{}},fxD=typeof FX!=="undefined"?FX:{};

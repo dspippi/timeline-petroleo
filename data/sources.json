@@ -31,12 +31,12 @@
   },
   {
     "id": "oil-prices-owid",
-    "title": "Oil Price — Our World in Data / EIA (Historical)",
+    "title": "Preço do petróleo bruto 1861–1986 (EI via Our World in Data)",
     "author": "Our World in Data & U.S. Energy Information Administration (EIA)",
     "year": 2024,
     "type": "dataset",
     "url": "https://ourworldindata.org/grapher/crude-oil-prices",
-    "description": "Série histórica do preço do petróleo bruto (Brent) de 1861 a 1986, compilada pelo Our World in Data com base nos dados originais da EIA. Utilizada no gráfico de preços da Timeline como base de dados de longo prazo."
+    "description": "Série emendada do Energy Institute: média dos EUA 1861–1944, Arabian Light 1945–1983 e Brent desde 1984. Valores anuais; na timeline, cada mês repete a média do ano."
   },
   {
     "id": "oil-prices-eia-brent",
@@ -45,7 +45,7 @@
     "year": 2026,
     "type": "dataset",
     "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=RBRTE&f=M",
-    "description": "Dados mensais do preço spot do petróleo Brent (série RBRTE) fornecidos pela API aberta da EIA. Utilizados no gráfico de preços da Timeline para cobrir o período de 1987 até o presente, com atualização automática via API."
+    "description": "Dados mensais do preço spot do petróleo Brent (série RBRTE) fornecidos pela API aberta da EIA. Utilizados no gráfico de preços da Timeline para cobrir o período de maio de 1987 até o presente, com atualização automática via API."
   },
   {
     "id": "energy-institute-srwe-2026",

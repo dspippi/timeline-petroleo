@@ -41,6 +41,11 @@ interface ChartPoint {
 const CHART_HEIGHT = 99;
 const CHART_MARGIN = { top: 8, right: 0, bottom: 4, left: LABEL_WIDTH };
 
+// Antes de maio de 1987 a série é anual (EI: média dos EUA, Arabian Light e Brent emendados); cada mês repete a média do ano.
+function isAnnualOnly(d: Date): boolean {
+  return d.getFullYear() < 1987 || (d.getFullYear() === 1987 && d.getMonth() < 4);
+}
+
 function priceToY(price: number, domain: [number, number]): number {
   const plotH = CHART_HEIGHT - CHART_MARGIN.top - CHART_MARGIN.bottom;
   const [lo, hi] = domain;
@@ -109,7 +114,9 @@ const ChartHoverOverlay = memo(function ChartHoverOverlay({ prices, yDomain, sca
               ${hoveredPrice.toFixed(2)}/bbl
             </div>
             <div style={{ fontSize: 10, color: darkMode ? "#8896a8" : "#9ca3af" }}>
-              {format(hoveredDate, "MMM yyyy", { locale: ptBR })}
+              {isAnnualOnly(hoveredDate)
+                ? `${format(hoveredDate, "yyyy")} · média anual (não há dado mensal)`
+                : format(hoveredDate, "MMM yyyy", { locale: ptBR })}
             </div>
           </div>
         </div>
@@ -368,6 +375,7 @@ export const OilPriceChart = memo(function OilPriceChart({
           </span>
           <div style={{ color: darkMode ? "#b7ff00" : "#d97706", fontSize: 10, marginTop: 2, fontWeight: 600 }}>
             ${activeShockData.price.toFixed(2)}/bbl
+            {isAnnualOnly(activeShockData.date) ? " · média anual" : ""}
           </div>
         </div>
       )}

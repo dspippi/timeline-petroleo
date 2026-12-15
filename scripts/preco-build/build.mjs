@@ -11,7 +11,6 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const CHECK = process.argv.includes("--check");
 const A0 = 1900; // primeiro ano das séries anuais dos atlas
-const M0 = 1987; // a partir daqui a timeline tem preço mensal de verdade
 
 const rd = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 const rows = [...JSON.parse(rd("data/oil-prices-owid-historical.json")), ...JSON.parse(rd("data/oil-prices-fallback.json"))];
@@ -28,6 +27,8 @@ const annual = years.map((y) => {
   const v = byYear.get(y).filter((n) => typeof n === "number");
   return r2(v.reduce((s, n) => s + n, 0) / v.length);
 });
+// primeiro ano com série mensal completa desde janeiro (a EIA só publica RBRTE a partir de maio/1987: 1987 fica só com a média anual)
+const M0 = Math.min(...years.filter((y) => y >= 1987 && typeof byYear.get(y)[0] === "number"));
 const monthly = [];
 for (let y = M0; y <= years[years.length - 1]; y++) {
   for (let m = 0; m < 12; m++) {
@@ -40,7 +41,7 @@ const last = monthly.length;
 
 const brentJs = `/* Preço do Brent (US$/barril) dos atlas. GERADO por scripts/preco-build/build.mjs a partir de
    data/oil-prices-*.json (a mesma série da timeline). Não edite à mão: rode \`npm run build:preco\`.
-   a  = média anual desde ${A0}; m = preço mensal desde jan/${M0} (antes disso só há valor anual). */
+   a  = média anual desde ${A0}; m = preço mensal desde jan/${M0} (antes disso só há valor anual; a EIA começa a série em mai/1987). */
 window.Brent=(function(){
  "use strict";
  var A0=${A0},A=${JSON.stringify(annual)},M0=${M0},M=${JSON.stringify(monthly)},P=null;
