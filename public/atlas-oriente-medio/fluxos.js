@@ -458,7 +458,7 @@ const ROUTE_FOCUS={
  ir_pipe:{kind:"p",name:"Tabriz – Ancara (Irã–Turquia)",fuel:"g"}
 };
 function focusNode(n){
- if(!n||!window.__atlasFocus)return;
+ if(!n||n.id==="r:total"||!window.__atlasFocus)return;
  if(n.id==="b:Outros"||n.id==="b:Outros campos"||n.id==="r:out"||n.id==="c:med_term"||n.id==="d:out"||n.id==="d:oth"||n.id.startsWith("d:g"))return;
  if(n.col===0){
   if(FOCO)window.__atlasFocus({kind:"f",name:n.lab,fuel:FUEL});
@@ -552,7 +552,7 @@ function tipNode(n,v){const u=MODEL?MODEL.unit:"";let t=n.lab+": ≈ "+fmt(v)+" 
  return t;
 }
 function tipLink(g){const u=MODEL?MODEL.unit:"";const a=cur.nodes[g.s],b=cur.nodes[g.t];const an=a?a.node.lab:"",bn=b?b.node.lab:"";
- return an+" → "+bn+": ≈ "+fmt(g.v)+" "+u+"\nDivisão estimada a partir das séries EI/OPEP/GIIGNL e capacidade dos corredores";
+ return an+" → "+bn+": ≈ "+fmt(g.v)+" "+u+"\n"+SankeyModo.note("Divisão estimada a partir das séries EI/OPEP/GIIGNL e capacidade dos corredores");
 }
 function hover(id,lk){
  if(!id&&!lk){linkEls.forEach(e=>e.classList.remove("hi","lo"));nodeEls.forEach(e=>e.rect.classList.remove("lo"));return;}
@@ -592,7 +592,7 @@ function tweenTo(tgt,instant){
 function titleOf(){const F=FUEL==="g"?"Gás natural":"Petróleo";return F+" ("+FOCO_NOME+"): origens, rotas e destinos";}
 function render(instant){
  if(!ON||!svg)return;
- let M=build(FUEL,YR,DOM,SEA);if(RESUMIDO&&!M.empty)M=summarizeModel(M);MODEL=M;
+ let M=window.SankeyModo?SankeyModo.model(build,FUEL,YR,DOM,SEA):build(FUEL,YR,DOM,SEA);if(RESUMIDO&&!M.empty)M=summarizeModel(M);MODEL=M;
  const yShow=Math.min(YR,2026),fLab=(FUEL==="g"?"Fluxos de gás (Mm³/d)":"Fluxos de petróleo (kbpd)");
  $("#skTitle").textContent=fLab+" · "+yShow;
  const it=$("#skInfoTitle");if(it)it.textContent=titleOf()+" · "+yShow;
@@ -611,7 +611,8 @@ function render(instant){
  tweenTo(geo,instant||!cur);
 }
 window.fluxosRender=render;
-function foot(){
+function foot(){const h=foot0();return window.SankeyModo?SankeyModo.foot(h):h;}
+function foot0(){
  const g=FUEL==="g";
  const regra=g
   ?"<b>Regra das 4 colunas (sem dupla contagem).</b> <b>(1) Origens</b> → <b>(2) Saída do Golfo e gasodutos</b> (volume total real de GNL que cruza o <b>Estreito de Ormuz</b>, além de Qalhat/Omã, Dolphin e dutos do Irã) → <b>(3) Corredor marítimo / acesso</b> (divide o transporte marítimo entre <b>Bab al-Mandeb · Mar Vermelho · Suez</b> rumo à Europa/Mediterrâneo, <b>Oceano Índico / Malaca</b> rumo à Ásia, <b>Cabo da Boa Esperança</b> e entregas regionais) → <b>(4) Destinos</b>. Um metaneiro do Catar para a Europa aparece em Ormuz e em seguida em Bab al-Mandeb/Suez sem duplicar o volume total."
@@ -646,6 +647,7 @@ function sync(){
 }
 function init(){
  attach();if(!svg)return;
+ window.SankeyModo&&SankeyModo.button(box.querySelector(".sk-btns"),()=>render(true),["skSea","skDom"]);
  const mo=new MutationObserver(()=>{if(pend)return;pend=requestAnimationFrame(()=>{pend=0;sync();});});
  const yr=$("#year");if(yr)mo.observe(yr,{attributes:true,attributeFilter:["aria-valuetext","aria-valuenow","value"]});
  const cm=$("#cmode"),cf=$("#cfuel");
