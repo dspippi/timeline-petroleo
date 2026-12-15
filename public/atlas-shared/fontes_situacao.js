@@ -102,5 +102,68 @@ window.FONTES_SITUACAO={
    "nivel": "Referência"
   }
  ],
- "lacunas": "Não há fonte pública na base para: fluxo médio anual de dutos (o GEM dá capacidade), produção por campo e empresa fora do Brasil e dos EUA, e comércio por país antes de 1995 (estimativa rotulada). Reservas: decisão adiada."
+ "lacunas": "Não há fonte pública na base para: fluxo médio anual de dutos (o GEM dá capacidade), produção por campo e empresa fora do Brasil e dos EUA, e comércio por país antes de 1995 (estimativa rotulada). Reservas: decisão adiada.",
+ "series": {
+  "brasil": {
+   "OIL": "Produção de petróleo (kbpd)",
+   "GAS": "Produção de gás (Mm³/d)",
+   "BIOFUELS": "Biocombustíveis (kboed)",
+   "PRICE": "Preço do petróleo (US$/barril)",
+   "FX": "Câmbio (R$/US$)",
+   "FX94": "Câmbio de 1994 (jul–dez) (R$/US$)",
+   "GASEU": "Gás Europa (US$/MMBtu)",
+   "JKM": "GNL Ásia (JKM) (US$/MMBtu)",
+   "TTOTO": "Exportação total de petróleo (kbpd)",
+   "TTOTG": "Exportação total de gás (bcm/ano)",
+   "COMP": "Produção por empresa (kbpd)",
+   "BAS": "Produção por bacia (kbpd e Mm³/d)",
+   "FLD": "Produção por campo (kbpd e Mm³/d)",
+   "WORLD": "Produção mundial e por país (kbpd e Mm³/d)"
+  },
+  "eua": {
+   "OIL": "Produção de petróleo (kbpd)",
+   "GAS": "Produção de gás (Mm³/d)",
+   "BIOFUELS": "Biocombustíveis (kboed)",
+   "PRICE": "Preço do petróleo (US$/barril)",
+   "GASHH": "Gás Henry Hub (US$/MMBtu)",
+   "GASEU": "Gás Europa (US$/MMBtu)",
+   "JKM": "GNL Ásia (JKM) (US$/MMBtu)",
+   "TTOTO": "Exportação total de petróleo (kbpd)",
+   "TTOTG": "Exportação total de gás (bcm/ano)",
+   "COMP": "Produção por empresa (kbpd)",
+   "BAS": "Produção por bacia (kbpd e Mm³/d)",
+   "FLD": "Produção por campo (kbpd e Mm³/d)",
+   "WORLD": "Produção mundial e por país (kbpd e Mm³/d)"
+  },
+  "oriente-medio": {
+   "OIL": "Produção de petróleo (kbpd)",
+   "GAS": "Produção de gás (Mm³/d)",
+   "PRICE": "Preço do petróleo (US$/barril)",
+   "FX": "Câmbio (moeda local por US$)",
+   "GASEU": "Gás Europa (US$/MMBtu)",
+   "JKM": "GNL Ásia (JKM) (US$/MMBtu)",
+   "TTOTO": "Exportação total de petróleo (kbpd)",
+   "TTOTG": "Exportação total de gás (bcm/ano)",
+   "COMP": "Produção por empresa (kbpd)",
+   "BAS": "Produção por bacia (kbpd e Mm³/d)",
+   "FLD": "Produção por campo (kbpd e Mm³/d)",
+   "WORLD": "Produção mundial e por país (kbpd e Mm³/d)"
+  },
+  "russia": {
+   "OIL": "Produção de petróleo (kbpd)",
+   "OILT": "Produção de petróleo, Império/URSS (kbpd)",
+   "GAS": "Produção de gás (Mm³/d)",
+   "GAST": "Produção de gás, URSS (Mm³/d)",
+   "PRICE": "Preço do petróleo (US$/barril)",
+   "FX": "Câmbio (rublos por US$)",
+   "GASEU": "Gás Europa (US$/MMBtu)",
+   "JKM": "GNL Ásia (JKM) (US$/MMBtu)",
+   "TTOTO": "Exportação total de petróleo (kbpd)",
+   "TTOTG": "Exportação total de gás (bcm/ano)",
+   "COMP": "Produção por empresa (kbpd)",
+   "BAS": "Produção por bacia (kbpd e Mm³/d)",
+   "FLD": "Produção por campo (kbpd e Mm³/d)",
+   "WORLD": "Produção mundial e por país (kbpd e Mm³/d)"
+  }
+ }
 };

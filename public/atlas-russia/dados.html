@@ -91,7 +91,10 @@ sup.est{color:var(--est)}sup.conf{color:var(--conf)}
  <div id="out"></div>
 </main>
 <script src="data.js"></script>
-<script src="fontes.js"></script>
+<script src="fontes.js?v=reg1"></script>
+<script src="../atlas-shared/breaks.js?v=reg1"></script>
+<script src="../atlas-shared/fontes_situacao.js?v=reg1"></script>
+<script src="../atlas-shared/fontes_ui.js?v=reg1"></script>
 <script>
 "use strict";
 /* ---------- mesmas funções do index.html ---------- */
@@ -124,10 +127,10 @@ const TABS=[];
 TABS.push({id:"nac",t:"Séries nacionais",y0:1895,y1:2026,showSup:true,
  d:"Totais usados nos gráficos de linha (modo Rússia) e no comércio. Petróleo guardado e mostrado em kbpd; gás guardado em bcm/ano e mostrado em Mm³/d (× 1000/365). Petróleo e gás nacionais na base do Energy Institute desde 1985 (Rússia) e 1965–1970 (URSS), por decisão de 30/11/2026. O gás fica cerca de 8% abaixo do Rosstat; o petróleo, cerca de 3% acima, porque o Energy Institute inclui o LGN. Na URSS de 1985 a 1991 soma-se a Ucrânia, que o Energy Institute não separa no petróleo.",
  cols:()=>[
-  dictCol("oil",$1,OIL,1,"OIL",{raw:"kbpd"}),
-  dictCol("oilt",$1,OILT,1,"OILT",{raw:"kbpd"}),
-  dictCol("gas",$1,GAS,1,"GAS",{raw:"Mm³/d"}),
-  dictCol("gast",$1,GAST,1,"GAST",{raw:"Mm³/d"}),
+  dictCol("oil","Petróleo, Rússia","kbpd",OIL,1,"OIL",{raw:"kbpd"}),
+  dictCol("oilt","Petróleo, Império/URSS","kbpd",OILT,1,"OILT",{raw:"kbpd"}),
+  dictCol("gas","Gás, Rússia","Mm³/d",GAS,1,"GAS",{raw:"Mm³/d"}),
+  dictCol("gast","Gás, URSS","Mm³/d",GAST,1,"GAST",{raw:"Mm³/d"}),
   dictCol("eo","Exportação de petróleo e derivados","kbpd",TTOT.o,1,"TTOTO",{raw:"kbpd"}),
   dictCol("eg","Exportação de gás (duto + GNL)","Mm³/d",TTOT.g,KG,"TTOTG",{raw:"bcm/ano"}),
   {id:"br",label:"Petróleo, preço (Brent emendado)",unit:"US$/barril",src:y=>srcAt("PRICE",y),get:y=>PRICE[y]!=null?{v:PRICE[y],a:true,raw:PRICE[y]+" US$/bbl"}:null},
@@ -193,7 +196,7 @@ function srcPage(){const used=Object.entries(SERIES_SRC).map(([s,a])=>a.map(r=>`
  $("#desc").innerHTML="Cada código aparece nas tabelas ao lado do número ou no cabeçalho. “?” marca valores oficiais cuja edição ou página ainda não foi anotada; “≈” marca estimativas.";
  $("#out").innerHTML=`<div class="srcwrap"><div class="note"><ul class="srcl">${Object.entries(FONTES).map(([k,f])=>`<li><span class="k">${k}</span> ${esc(f.n)}<br><span style="color:var(--mute)">${esc(f.d)}</span></li>`).join("")}</ul></div>
  <div class="note"><b>Comércio por país, fonte de cada período</b><ul class="srcl">${TSRC.map((r,i)=>`<li>${i?TSRC[i-1][0]+1:"…"}–${r[0]}: <b>petróleo</b> ${esc(r[1])}; <b>gás</b> ${esc(r[2])}</li>`).join("")}</ul></div></div>`;}
-function render(){tabs();store.set("atlasDadosTab",CUR.id);if(CUR.src){srcPage();return;}
+function render(){tabs();store.set("atlasDadosTab",CUR.id);if(CUR.src){srcPage();FontesUI.dados();return;}
  $("#desc").textContent=CUR.d;COLS=CUR.cols();const y0=+$("#y0").value||CUR.y0,y1=+$("#y1").value||CUR.y1,only=$("#onlyA").checked;
  ROWS=[];for(let y=y0;y<=y1;y++){const cells=COLS.map(c=>c.get(y));if(cells.every((c,i)=>!c||COLS[i].sum||COLS[i].text||c.v===0))continue;if(only&&!cells.some((c,i)=>c&&c.a&&!COLS[i].sum))continue;ROWS.push([y,cells]);}
  const head=`<tr><th>Ano</th>${COLS.map(c=>{const s=c.src&&c.src(y1);const fixed=c.src&&!CUR.showSup&&!c.perCell?supOf(c.src(y1)):"";return `<th title="${esc(c.head||"")}">${esc(c.label)}${fixed}<small>${esc(c.unit)}</small></th>`;}).join("")}</tr>`;

@@ -104,6 +104,24 @@ export default function SourcesPage() {
                 </tbody>
               </table>
             </div>
+            <p className="text-sm text-content-tertiary">
+              A fonte de cada série, ano a ano, e as quebras de série estão na página de dados de cada atlas:{" "}
+              {[
+                ["brasil", "Brasil"],
+                ["eua", "Estados Unidos"],
+                ["oriente-medio", "Oriente Médio"],
+                ["russia", "Rússia"],
+                ["mundo", "Mundial"],
+              ].map(([id, nome], i) => (
+                <span key={id}>
+                  {i > 0 && " · "}
+                  <a className="underline" href={`/atlas-${id}/dados.html${id === "mundo" ? "#fontes" : ""}`}>
+                    {nome}
+                  </a>
+                </span>
+              ))}
+              .
+            </p>
           </section>
 
           <div className="grid gap-4 md:grid-cols-2">

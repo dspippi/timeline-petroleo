@@ -91,7 +91,10 @@ sup.est{color:var(--est)}sup.conf{color:var(--conf)}
  <div id="out"></div>
 </main>
 <script src="data.js"></script>
-<script src="fontes.js"></script>
+<script src="fontes.js?v=reg1"></script>
+<script src="../atlas-shared/breaks.js?v=reg1"></script>
+<script src="../atlas-shared/fontes_situacao.js?v=reg1"></script>
+<script src="../atlas-shared/fontes_ui.js?v=reg1"></script>
 <script>
 "use strict";
 const KO=20.08,KG=1000/365;
@@ -129,8 +132,8 @@ TABS.push({id:"nac",t:"Séries nacionais",y0:1859,y1:2026,showSup:true,
   const oilD=typeof OIL!=="undefined"?OIL:{},gasD=typeof GAS!=="undefined"?GAS:{},toD=typeof TTOT!=="undefined"&&TTOT.o?TTOT.o:{},tgD=typeof TTOT!=="undefined"&&TTOT.g?TTOT.g:{};
   const prD=typeof PRICE!=="undefined"?PRICE:{},gpD=typeof GASP!=="undefined"?GASP:{hh:{},eu:{},jkm:{}};
   return [
-   dictCol("oil",$1,oilD,1,"OIL",{raw:"kbpd"}),
-   dictCol("gas",$1,gasD,1,"GAS",{raw:"Mm³/d"}),
+   dictCol("oil","Petróleo, EUA","kbpd",oilD,1,"OIL",{raw:"kbpd"}),
+   dictCol("gas","Gás, EUA","Mm³/d",gasD,1,"GAS",{raw:"Mm³/d"}),
    dictCol("eo","Exportação de petróleo e derivados","kbpd",toD,1,"TTOTO",{raw:"kbpd"}),
    dictCol("eg","Exportação de gás","Mm³/d",tgD,KG,"TTOTG",{raw:"bcm/ano"}),
    {id:"br",label:"Petróleo, preço (Brent emendado)",unit:"US$/barril",src:y=>sAt("PRICE",y),get:y=>prD[y]!=null?{v:prD[y],a:true,raw:prD[y]+" US$/bbl"}:null},
@@ -221,7 +224,7 @@ function srcPage(){
  $("#desc").innerHTML="Cada código aparece nas tabelas ao lado do número ou no cabeçalho. “?” marca valores oficiais cuja edição ou página ainda não foi anotada; “≈” marca estimativas.";
  $("#out").innerHTML=`<div class="srcwrap"><div class="note"><ul class="srcl">${Object.entries(FTS).map(([k,f])=>`<li><span class="k">${esc(k)}</span> ${esc(f.n)}<br><span style="color:var(--mute)">${esc(f.d)}</span></li>`).join("")}</ul></div>
  ${ts.length?`<div class="note"><b>Comércio por país, fonte de cada período</b><ul class="srcl">${ts.map((r,i)=>`<li>${i?ts[i-1][0]+1:"…"}–${r[0]}: <b>petróleo</b> ${esc(r[1])}; <b>gás</b> ${esc(r[2])}</li>`).join("")}</ul></div>`:""}</div>`;}
-function render(){tabs();store.set("atlasEuaDadosTab",CUR.id);if(CUR.src){srcPage();return;}
+function render(){tabs();store.set("atlasEuaDadosTab",CUR.id);if(CUR.src){srcPage();FontesUI.dados();return;}
  $("#desc").textContent=CUR.d;COLS=CUR.cols();
  if(CUR.id==="wld"&&!WPD){$("#out").innerHTML='<p class="note">Carregando dados mundiais…</p>';return;}
  const y0=+$("#y0").value||CUR.y0,y1=+$("#y1").value||CUR.y1,only=$("#onlyA").checked;

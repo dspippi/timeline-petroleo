@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Dados e fontes — Atlas Geopolítico Mundial</title>
+<script>try{var _t=localStorage.getItem("atlasTheme")||localStorage.getItem("mTheme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
+<style>
+:root{color-scheme:light dark;--bg:#f6f7f9;--card:#ffffff;--ink:#14181f;--mute:#5a6270;--line:#e2e6ed;--head:#eef1f5;--acc:#334155;--accInk:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1320;--card:#141a28;--ink:#f1f3f7;--mute:#9fa7b4;--line:#2a3346;--head:#1c2436;--acc:#94a3b8;--accInk:#0e1320}}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1320;--card:#141a28;--ink:#f1f3f7;--mute:#9fa7b4;--line:#2a3346;--head:#1c2436;--acc:#94a3b8;--accInk:#0e1320}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 "Trebuchet MS",sans-serif;display:flex;flex-direction:column;overflow:hidden}
+header{flex:none;padding:10px 16px 8px;background:var(--card);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+header h1{font-size:18px;margin:0;padding-left:10px;border-left:3px solid var(--acc)}
+.back{margin-left:auto;font-weight:700;text-decoration:none;padding:4px 10px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:var(--bg)}
+nav{display:flex;flex-wrap:wrap;gap:5px}
+nav button,.bar button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:4px 11px;font:inherit;font-size:13px;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--acc);border-color:var(--acc);color:var(--accInk);font-weight:700}
+.bar{display:flex;gap:8px;align-items:center;color:var(--mute);font-size:12.5px}
+main{flex:1;min-height:0;display:flex;flex-direction:column;padding:10px 16px}
+.desc{font-size:12.5px;color:var(--mute);margin:0 0 8px}
+#out{flex:1;min-height:0;display:flex;flex-direction:column}
+.wrap{flex:1;min-height:0;overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.srcwrap{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px}
+.note p{margin:6px 0}
+.grade{border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums;font-size:12.5px;width:max-content;min-width:100%}
+.grade th,.grade td{padding:4px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.grade thead th{position:sticky;top:0;background:var(--head);z-index:2}
+.grade tbody th,.grade thead th:first-child{position:sticky;left:0;background:var(--head);text-align:left}
+.grade thead th:first-child{z-index:3}
+.grade tr.est td{font-style:italic;color:var(--mute)}
+th{background:var(--head)}
+a{color:var(--acc)}
+.atl{display:flex;flex-wrap:wrap;gap:6px 14px}
+@media (max-width:760px){html,body{height:auto;overflow:auto}body{display:block}.wrap{max-height:76dvh}}
+</style>
+</head>
+<body>
+<header>
+ <h1>Dados e fontes · Atlas Mundial</h1>
+ <nav id="tabs" role="tablist"></nav>
+ <div class="bar" id="bar"><label><input type="checkbox" id="ofic"> Só dados oficiais</label><button type="button" id="csv">Baixar CSV</button></div>
+ <a class="back" href="index.html">← Voltar ao atlas</a>
+</header>
+<main>
+ <p class="desc" id="desc"></p>
+ <div id="out"></div>
+</main>
+<script src="../atlas-brasil/fontes.js?v=reg1"></script>
+<script src="../atlas-shared/fontes_situacao.js?v=reg1"></script>
+<script src="../atlas-shared/fontes_ui.js?v=reg1"></script>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=v=>v==null||!isFinite(v)?"":(Math.abs(v)>=100?Math.round(v):Math.round(v*10)/10).toLocaleString("pt-BR");
+const TABS=[{id:"o",t:"Petróleo por país",u:"kbpd"},{id:"g",t:"Gás por país",u:"Mm³/d"},{id:"src",t:"Fontes"}];
+let CUR=TABS[0],WP=null,ERRO=false,ROWS=[],COLS=[];
+function render(){
+ $("#tabs").innerHTML=TABS.map(t=>`<button role="tab" data-t="${t.id}" aria-selected="${t===CUR}">${esc(t.t)}</button>`).join("");
+ $("#bar").hidden=CUR.id==="src";
+ if(CUR.id==="src"){
+  $("#desc").textContent="Os números do Atlas Mundial vêm dos quatro atlas de país (gerados a partir deles) e, na comparação entre países, do Energy Institute.";
+  $("#out").innerHTML=`<div class="srcwrap">${FontesUI.situacao()}<div class="note"><b>Fontes e dados de cada atlas</b><p class="atl">`+
+   [["brasil","Brasil"],["eua","Estados Unidos"],["oriente-medio","Oriente Médio"],["russia","Rússia"]].map(([id,n])=>`<a href="../atlas-${id}/dados.html">${n}</a>`).join("")+`</p></div></div>`;
+  return;}
+ $("#desc").textContent=(CUR.id==="o"?"Produção de petróleo (bruto, condensado e LGN), em kbpd. ":"Produção de gás natural comercializado, em Mm³/d. ")+(SERIES_SRC.WORLD||[]).map(r=>`${r[0]}–${r[1]}: ${(FONTES[r[2]]||{n:r[2]}).n}${r[3]==="est"?" (≈)":""}`).join(" · ");
+ if(ERRO){$("#out").innerHTML='<p class="note">Não foi possível carregar os dados mundiais. Recarregue a página.</p>';return;}
+ if(!WP){$("#out").innerHTML='<p class="note">Carregando dados mundiais…</p>';return;}
+ COLS=Object.keys(WP.c).filter(c=>WP.c[c][CUR.id]);
+ COLS.sort((a,b)=>(b==="Mundo")-(a==="Mundo"));
+ let y0=9999,y1=0;COLS.forEach(c=>{const s=WP.c[c][CUR.id];y0=Math.min(y0,s[0]);y1=Math.max(y1,s[0]+s[1].length-1);});
+ ROWS=[];
+ for(let y=y0;y<=y1;y++){
+  const q=srcAt("WORLD",y),est=q&&q.t==="est";
+  if(est&&$("#ofic").checked)continue;
+  const v=COLS.map(c=>{const s=WP.c[c][CUR.id],x=s[1][y-s[0]];return x==null?null:x;});
+  if(v.every(x=>x==null))continue;
+  ROWS.push([y,v,q]);}
+ $("#out").innerHTML=`<div class="wrap"><table class="grade"><thead><tr><th>Ano</th>${COLS.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${ROWS.map(([y,v,q])=>`<tr${q&&q.t==="est"?' class="est"':""}><th title="${esc(q?(FONTES[q.k]||{n:q.k}).n:"")}">${y}${q&&q.t==="est"?" ≈":""}</th>${v.map(x=>`<td>${fmt(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(b){CUR=TABS.find(t=>t.id===b.dataset.t);render();}});
+$("#ofic").addEventListener("change",render);
+$("#csv").addEventListener("click",()=>{if(CUR.id==="src"||!WP)return;const q=v=>`"${String(v).replace(/"/g,'""')}"`;
+ const L=[["Ano",...COLS.map(c=>`${c} (${CUR.u})`)].map(q).join(";"),...ROWS.map(([y,v])=>[y,...v.map(x=>x==null?"":String(Math.round(x*100)/100).replace(".",","))].map(q).join(";"))];
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+L.join("\n")],{type:"text/csv"}));a.download=`atlas_mundo_${CUR.id==="o"?"petroleo":"gas"}.csv`;a.click();});
+if(location.hash==="#fontes")CUR=TABS[2];
+render();
+fetch("../atlas-shared/world_prod.json?v=sh3").then(r=>r.json()).then(d=>{WP=d;render();}).catch(()=>{ERRO=true;render();});
+</script>
+</body>
+</html>

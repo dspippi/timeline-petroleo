@@ -436,7 +436,7 @@ const SRC={
  t:"<b>Comércio por país.</b> Exportações (acima do zero) e importações (abaixo), séries anuais interpoladas entre anos de referência; “Outros” = total da fonte oficial menos os países listados. Gás em Mm³/d.",
  f:"<b>Fluxos (Sankey).</b> Produção e exportação total: Energy Institute (Statistical Review 2026) e anuários soviéticos; destino por país: dados do atlas; vazão por duto: operadoras quando publicada, senão estimativa do atlas. A divisão entre bacias, rotas e países é estimativa proporcional do atlas (≈). Bandeiras: flag-icons (MIT).",
  w:"<b>Produção mundial.</b> Energy Institute, <i>Statistical Review of World Energy</i> (até 2025; antes de 1965, The Shift Data Portal). Petróleo em kbpd (barris por dia, com condensado e LGN); gás em Mm³/d (bcm × 1000/365). A Rússia aparece desde 1985; até 1991 a linha tracejada é a URSS. Blocos: OPEP com os membros de cada ano; OPEP+ = OPEP mais 10 sócios do acordo de dez/2016."};
-$("#csrc").onclick=()=>openSheet(`<h3>Fonte e notas</h3><p>${SRC[CM]}</p><p><a href="/atlas-russia/dados.html?from=mobile" style="color:var(--verde);font-weight:700">Abrir tabela completa de dados e fontes →</a></p>`);
+$("#csrc").onclick=()=>openSheet(`<h3>Fonte e notas</h3><p>${SRC[CM]}</p>${window.FontesUI?FontesUI.celular(CM):""}<p><a href="/atlas-russia/dados.html?from=mobile" style="color:var(--verde);font-weight:700">Abrir tabela completa de dados e fontes →</a></p>`);
 // ---------- fluxos (Sankey: bacias → rotas → destinos) ----------
 const SK_CL={ru:"#8a8880",ally:"#7b6fe0",partner:"#2e9e5b",west:"#3b82e0",asia:"#d97706",oth:"#9aa0a6"};
 const SK_CORDER=["ru","ally","partner","west","asia","oth"];

@@ -414,7 +414,7 @@ const SRC={
  t:"<b>Comércio por país.</b> Exportações (acima do zero) e importações (abaixo), séries anuais interpoladas entre anos de referência (Comex Stat / MDIC, ANP e Petrobras); “Outros” = total da fonte oficial menos os países listados. Gás em Mm³/d.",
  f:"<b>Fluxos (Sankey).</b> Produção e exportação total: ANP, Energy Institute e Comex Stat; destino por país: dados do atlas; vazão por corredor: ANP/operadoras quando publicada, senão estimativa proporcional do atlas (≈). Bandeiras: flag-icons (MIT).",
  w:"<b>Produção mundial.</b> Energy Institute, <i>Statistical Review of World Energy</i> (até 2025; antes de 1965, The Shift Data Portal). Petróleo em kbpd (barris por dia, com condensado e LGN); gás em Mm³/d (bcm × 1000/365). Blocos: OPEP com os membros de cada ano; OPEP+ = OPEP mais 10 sócios do acordo de dez/2016."};
-$("#csrc").onclick=()=>openSheet(`<h3>Fonte e notas</h3><p>${SRC[CM]}</p><p><a href="/atlas-brasil/dados.html?from=mobile" style="color:var(--verde);font-weight:700">Abrir tabela completa de dados e fontes →</a></p>`);
+$("#csrc").onclick=()=>openSheet(`<h3>Fonte e notas</h3><p>${SRC[CM]}</p>${window.FontesUI?FontesUI.celular(CM):""}<p><a href="/atlas-brasil/dados.html?from=mobile" style="color:var(--verde);font-weight:700">Abrir tabela completa de dados e fontes →</a></p>`);
 
 // ---------- fluxos (Sankey: bacias → rotas → destinos do Brasil) ----------
 const SK_CL={br:"#e0a100",asia:"#d97706",us:"#3b82e0",eu:"#7b6fe0",latam:"#2e9e5b",oth:"#9aa0a6"};

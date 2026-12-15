@@ -107,7 +107,8 @@ function situacaoJson(R) {
 
 function situacaoJs(R) {
   return `/* GERADO por scripts/build-fontes.mjs a partir de ${REG_PATH}. Não edite. Tabela "fonte usada em cada situação" das páginas dados.html. */
-window.FONTES_SITUACAO=${JSON.stringify({ atualizado: R.atualizado, bases: R.situacoes.bases, linhas: R.situacoes.linhas, lacunas: R.situacoes.lacunas }, null, 1)};
+window.FONTES_SITUACAO=${JSON.stringify({ atualizado: R.atualizado, bases: R.situacoes.bases, linhas: R.situacoes.linhas, lacunas: R.situacoes.lacunas,
+  series: Object.fromEntries(Object.entries(R.atlas).map(([id, A]) => [id, Object.fromEntries(Object.entries(A.series).map(([k, s]) => [k, `${s.nome} (${s.unidade})`]))])) }, null, 1)};
 `;
 }
 

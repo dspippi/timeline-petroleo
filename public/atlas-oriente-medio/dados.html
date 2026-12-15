@@ -92,7 +92,10 @@ sup.est{color:var(--est)}sup.conf{color:var(--conf)}
  <div id="out"></div>
 </main>
 <script src="data.js?v=om6"></script>
-<script src="fontes.js?v=om1"></script>
+<script src="fontes.js?v=reg1"></script>
+<script src="../atlas-shared/breaks.js?v=reg1"></script>
+<script src="../atlas-shared/fontes_situacao.js?v=reg1"></script>
+<script src="../atlas-shared/fontes_ui.js?v=reg1"></script>
 <script>
 "use strict";
 const KO=20.08,KG=1000/365;
@@ -141,8 +144,8 @@ TABS.push({id:"nac",t:`Séries (${FOCO_NOME})`,y0:1912,y1:2026,showSup:true,
   const oilD=typeof OIL!=="undefined"?OIL:{},gasD=typeof GAS!=="undefined"?GAS:{},toD=typeof TTOT!=="undefined"&&TTOT.o?TTOT.o:{},tgD=typeof TTOT!=="undefined"&&TTOT.g?TTOT.g:{};
   const prD=typeof PRICE!=="undefined"?PRICE:{},gpD=typeof GASP!=="undefined"?GASP:{eu:{},jkm:{}},fxD=typeof FX!=="undefined"?FX:{};
   const cols=[
-   dictCol("oil",$1,oilD,1,"OIL",{raw:"kbpd"}),
-   dictCol("gas",$1,gasD,1,"GAS",{raw:"Mm³/d"}),
+   dictCol("oil",`Petróleo, ${FOCO_NOME}`,"kbpd",oilD,1,"OIL",{raw:"kbpd"}),
+   dictCol("gas",`Gás, ${FOCO_NOME}`,"Mm³/d",gasD,1,"GAS",{raw:"Mm³/d"}),
    dictCol("eo","Exportação de petróleo bruto","kbpd",toD,1,"TTOTO",{raw:"kbpd"}),
    dictCol("eg","Exportação de gás","Mm³/d",tgD,KG,"TTOTG",{raw:"bcm/ano"}),
    {id:"br",label:"Petróleo, preço (Brent)",unit:"US$/barril",src:y=>sAt("PRICE",y),get:y=>prD[y]!=null?{v:prD[y],a:true,raw:prD[y]+" US$/bbl"}:null},
@@ -253,7 +256,7 @@ function srcPage(){
   <p style="color:var(--mute)">Anos intermediários entre dois anos com dado são interpolados e marcados como tal. Os totais exportados (“Total exportado”) vêm de TTOT, derivado destas mesmas séries.</p>
   ${(()=>{const by={};ts.forEach(r=>{const o=/UN Comtrade/.test(r[1]+r[2])?"comtrade":/^Energy Institute/.test(r[1]+" "+r[2])?"ei":"est";(by[o]??=[]).push(r[0]);});const lab={comtrade:"Com dado do UN Comtrade",ei:"Com dado do Energy Institute",est:"Só estimativa"};return Object.keys(by).length?`<p>`+Object.entries(by).map(([k,a])=>`<b>${lab[k]}:</b> ${a.join(", ")}`).join("<br>")+`</p>`:"";})()}
  </div>`:""}</div>`;}
-function render(){tabs();store.set("atlasOMDadosTab",CUR.id);if(CUR.src){srcPage();return;}
+function render(){tabs();store.set("atlasOMDadosTab",CUR.id);if(CUR.src){srcPage();FontesUI.dados();return;}
  $("#desc").textContent=CUR.d;COLS=CUR.cols();
  if(CUR.id==="wld"&&!WPD){$("#out").innerHTML='<p class="note">Carregando dados mundiais…</p>';return;}
  const y0=+$("#y0").value||CUR.y0,y1=+$("#y1").value||CUR.y1,only=$("#onlyA").checked;
