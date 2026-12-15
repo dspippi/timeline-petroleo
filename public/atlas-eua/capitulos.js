@@ -301,14 +301,14 @@ var CAPITULOS = [
         t: "O pico histórico de 1970 e a aposta de Hubbert",
         x: [
           "Em 1956, numa reunião em San Antonio, King Hubbert, geólogo da Shell, declarou que a produção de petróleo dos EUA chegaria ao pico entre 1965 e 1970 e depois cairia. Ele mesmo contou, anos mais tarde, que não tinha certeza de que não iam pendurá-lo no primeiro poste. A dúvida lhe viera ao ouvir um colega dizer que ainda havia 500 anos de petróleo no subsolo, o que lhe parecia impossível.",
-          "Em **1970** o pico chegou: a produção americana de petróleo bruto atingiu cerca de 9,6 milhões de barris por dia (11,3 milhões contando os líquidos de gás natural) e, a partir dali, só caiu.",
+          "Em **1970** o pico chegou: a produção americana de óleo (bruto, condensado e líquidos de gás natural) atingiu 11,3 milhões de barris por dia. Só de petróleo bruto, na conta da EIA, eram 9,6 milhões.",
           "Três anos depois o embargo mostrou que ele tinha razão, e Hubbert virou profeta. A ideia do pico americano marcou a política e a economia por quase quatro décadas, até o xisto desmontá-la."
         ],
         ref: [{"b":"The Quest","c":"11","n":"Is the World Running Out of Oil?","v":1},{"b":"The Prize","c":"28","n":"The Hinge Years: Countries Versus Companies","v":1}],
-        fn: "Produção de petróleo bruto (9,6 Mbpd): EIA; 11,3 Mbpd com LGN: Yergin.",
+        fn: "Óleo com LGN (11,3 Mbpd): Energy Institute, Statistical Review 2026; só petróleo bruto (9,6 Mbpd): EIA.",
         o: "no gráfico de produção nacional de petróleo, observe a inflexão nítida exatamente em 1970.",
         hl: { b: ["East Texas / Gulf Coast", "Permian (Midland / Delaware)", "Califórnia (San Joaquin / LA)"] },
-        ch: { m: "", f: "o", r: [1955, 1985], a: [[1970, "Pico Hubbert (9,6 Mbpd)"]], big: 1 }
+        ch: { m: "", f: "o", r: [1955, 1985], a: [[1970, "Pico: 11,3 Mbpd (bruto: 9,6)"]], big: 1 }
       },
       {
         y: 1971,
@@ -372,7 +372,7 @@ var CAPITULOS = [
         x: [
           "Depois de Prudhoe Bay, o óleo ficou preso no Ártico por cinco anos. Em 1970 uma liminar federal, obtida por ambientalistas animados pelo vazamento de Santa Bárbara (1969), paralisou o projeto do oleoduto, e havia ainda a negociação das terras dos povos nativos do Alasca.",
           "O embargo de 1973 desbloqueou a obra: o Congresso autorizou o **Trans-Alaska Pipeline System (TAPS)**, um duto de **1.288 km** que cruza três cadeias de montanhas, sustentado sobre apoios que não deixam o calor do óleo derreter o permafrost, até **Valdez**, no Pacífico. O custo foi de cerca de US$ 8 bilhões, quase nove vezes a estimativa inicial (Alyeska Pipeline Service Co.). O óleo começou a correr em **junho de 1977**, e o TAPS chegaria a mais de 2 milhões de barris por dia em 1988.",
-          "Yergin o chama de a mais importante contribuição nova para o suprimento de energia americano desde o East Texas de Dad Joiner. O fluxo ártico segurou a queda: a produção nacional subiu para cerca de 9 milhões de barris por dia em 1985, mas o declínio natural de Prudhoe Bay a derrubou de novo nos anos 1990."
+          "Yergin o chama de a mais importante contribuição nova para o suprimento de energia americano desde o East Texas de Dad Joiner. O fluxo ártico segurou a queda: a produção nacional ficou em cerca de 10,6 milhões de barris por dia de óleo em 1985 (9 milhões só de bruto, na conta da EIA), mas o declínio natural de Prudhoe Bay a derrubou de novo nos anos 1990."
         ],
         ref: [{"b":"The Prize","c":"28","n":"The Hinge Years: Countries Versus Companies","v":1},{"b":"The Prize","c":"32","n":"The Adjustment","v":0}],
         fn: "Extensão, vazão máxima e produção nacional de 1985: Alyeska e EIA.",
@@ -875,14 +875,14 @@ var CAPITULOS = [
       {
         y: 2024,
         v: [-96.5, 31.0, 3.8],
-        t: "EUA atingem recorde absoluto de 13+ Mbpd de óleo",
+        t: "EUA atingem recorde de 20 Mbpd de óleo (13 de bruto)",
         x: [
-          "Em 2018 os EUA já tinham ultrapassado a Arábia Saudita e a Rússia como maior produtor de petróleo do mundo. O que mudou depois foi a margem. Segundo a EIA, a produção de petróleo bruto chegou a 12,9 milhões de barris por dia em 2023 e a **13,2 milhões em 2024**, um recorde para qualquer país, e passa de 20 milhões se contarmos líquidos de gás natural e biocombustíveis.",
+          "Em 2018 os EUA já tinham ultrapassado a Arábia Saudita e a Rússia como maior produtor de petróleo do mundo. O que mudou depois foi a margem. Pelo Energy Institute, a produção de óleo (bruto, condensado e líquidos de gás natural, a mesma conta do gráfico) chegou a 19,4 milhões de barris por dia em 2023 e a **20,3 milhões em 2024**, um recorde para qualquer país. Só de petróleo bruto e condensado de campo, a EIA conta 12,9 milhões em 2023 e 13,2 milhões em 2024.",
           "O mais curioso é que isso veio com menos sondas do que em 2014 ou 2018. Poços laterais de três a cinco quilômetros, fraturas em várias etapas e anos de aprendizado fizeram cada sonda render muito mais. O **Permian** responde por quase metade do óleo americano, e o Golfo do México ganhou fôlego com projetos como **Mad Dog 2 (Argos)**, **Whale** e **Anchor**, este último em águas profundas.",
           "Os EUA produzem hoje bem mais petróleo bruto do que a Arábia Saudita ou a Rússia, e a diferença é de vários milhões de barris por dia. Quem leu Yergin lembra o ponto de partida: em 2007 a produção do Permian estava em 850 mil barris por dia, a menor em décadas, e tudo parecia em declínio. Em *The New Map*, Yergin conta essa virada, do declínio ao novo recorde, no capítulo sobre a era do xisto."
         ],
         ref: [{"b":"The New Map","c":"7","n":"The Shale Era","v":0},{"b":"The New Map","c":"2","n":"The \"Discovery\" of Shale Oil","v":1}],
-        fn: "EIA (Monthly Energy Review / Petroleum Supply Monthly) para produção de 2023 e 2024; BOEM para os projetos do Golfo. Ano de primeira produção de Anchor a conferir.",
+        fn: "Energy Institute, Statistical Review 2026, para a produção de óleo; EIA (Monthly Energy Review / Petroleum Supply Monthly) para o petróleo bruto de 2023 e 2024; BOEM para os projetos do Golfo. Ano de primeira produção de Anchor a conferir.",
         o: "no gráfico Mundo e no gráfico de bacias, os EUA lideram isoladamente com a Bacia Permian muito à frente de qualquer outra província.",
         hl: { b: ["Permian (Midland / Delaware)", "Golfo do México (Offshore)"], f: ["Permian — Bacia Midland", "Permian — Bacia Delaware", "Mad Dog / Argos", "Whale / Anchor"] },
         hc: "chevron",
@@ -918,7 +918,7 @@ var CAPITULOS = [
         o: "observe os dois extremos geográficos dos debates recentes de infraestrutura: o gasoduto Mountain Valley nos Apalaches e o projeto Willow no Ártico do Alasca.",
         hl: { p: ["Mountain Valley Pipeline (MVP)"], f: ["Alpine / Willow (NPR-A)", "Marcellus (Pensilvânia / WV)"], b: ["Apalaches (Marcellus / Utica)", "North Slope (Alasca)"] },
         hc: "conocophillips",
-        ch: { m: "", f: "o", r: [2015, 2025], a: [[2024, "Recorde 13,2+ Mbpd"]] }
+        ch: { m: "", f: "o", r: [2015, 2025], a: [[2024, "20,3 Mbpd (bruto: 13,2)"]] }
       }
     ]
   }

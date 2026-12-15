@@ -34,7 +34,7 @@
         "o.O.B|1947: **Ship Shoal 32 inaugura a produção offshore fora da vista da costa**. O poço Kermac 16 da Kerr-McGee na Louisiana abre a fronteira marítima do Golfo do México.|@1947;f:Ship Shoal 32 (Kermac 16)",
         "f.G.B|1949–1956: **Transco e Tennessee Gas ligam o Golfo ao Nordeste**. A conversão dos dutos Big Inch (TETCO) e novos troncos de alta pressão substituem o gás manufaturado de carvão nas metrópoles atlânticas.|@1951;p:Transco (Golfo–Nova York)",
         "o.O.B|1968: **Descoberta de Prudhoe Bay no Ártico do Alasca**. ARCO e Humble (Exxon) revelam o maior campo convencional da história americana (≈ 13 bilhões de barris recuperáveis).|@1968;f:Prudhoe Bay",
-        "o.OM.B|1970: **Pico histórico da produção convencional dos EUA**. A extração doméstica atinge ≈ 9,6 Mbpd (11,3 Mbpd com LGNs), confirmando a curva de declínio prevista pelo geólogo M. King Hubbert em 1956.|@1970;-98.0,38.0,3.2",
+        "o.OM.B|1970: **Pico histórico da produção convencional dos EUA**. A produção de óleo (bruto, condensado e LGN) atinge ≈ 11,3 Mbpd (9,6 Mbpd só de bruto, EIA), confirmando a curva de declínio prevista pelo geólogo M. King Hubbert em 1956.|@1970;-98.0,38.0,3.2",
         "m.PO.BW|1971: **Texas RRC zera a capacidade ociosa**. Em março de 1971 a comissão libera 100% da capacidade texana, e a produção americana, que atingiu o pico em 1970, já não tem folga para segurar preços; o poder de preço migra para a OPEP.|@1971;-97.74,30.27,5.2",
         "g.PM.BW|1973: **Embargo árabe da OPEP provoca o primeiro choque**. A suspensão dos embarques aos EUA em outubro quadruplica o preço internacional e impõe racionamento e filas nos postos.|@1973;44.5,24.2,2.5"
       ]
@@ -99,7 +99,7 @@
         "g.PM.BW|2022: **Guerra na Ucrânia faz do GNL americano âncora da Europa**. Com o corte do gás russo por duto, as cargas dos EUA dobram para o continente e os EUA se consolidam entre os maiores exportadores mundiais.|@2022;-10.0,45.0,2.2",
         "p.PM.BW|2022: **Liberação histórica da SPR contém a disparada**. O governo Biden libera 180 milhões de barris das cavernas da Costa do Golfo ao longo de 2022, levando a reserva ao menor nível desde 1983.|@2022;-93.45,29.88,5.2",
         "o.GM.B|2023–2024: **Megafusões consolidam o Permian e Haynesville**. ExxonMobil compra a Pioneer (US$ 60 bi), Chevron adquire a Hess, Diamondback absorve a Endeavor e a fusão Chesapeake–Southwestern cria a Expand Energy.|@2023;b:Permian (Midland / Delaware)",
-        "o.OM.BW|2023–2025: **EUA superam 13 Mbpd de petróleo bruto e lideram o mundo**. Puxada pelo Permian (quase metade da produção nacional) e novos projetos no Golfo do México, a oferta ultrapassa Arábia Saudita e Rússia.|@2024;f:Permian — Bacia Midland",
+        "o.OM.BW|2023–2025: **EUA superam 20 Mbpd de óleo (13 Mbpd de bruto) e lideram o mundo**. Puxada pelo Permian (quase metade da produção nacional) e novos projetos no Golfo do México, a oferta ultrapassa Arábia Saudita e Rússia.|@2024;f:Permian — Bacia Midland",
         "f.GM.BW|2023–2025: **Liderança mundial em GNL e novos trens no Golfo**. Os EUA assumem o 1º lugar global em exportações de GNL com Sabine Pass, Freeport, Cameron, Calcasieu Pass e a entrada de Plaquemines.|@2024;-89.86,29.60,5.5",
         "p.PG.B|2024–2026: **Mountain Valley, projeto Willow e os limites da transição**. O gasoduto MVP destrava o gás dos Apalaches em 2024, o projeto Willow avança no Ártico e o setor equilibra recordes de produção com metas climáticas.|@2025;p:Mountain Valley Pipeline (MVP)"
       ]
@@ -286,7 +286,7 @@
     "1947": "**1947**: Poço Ship Shoal 32 (Kermac 16) inaugura a produção offshore fora da vista da costa",
     "1951": "**1951**: Gasoduto Transco conecta a Costa do Golfo a Nova York e amplia o uso urbano de gás",
     "1968": "**1968**: Descoberta do supergigante de Prudhoe Bay no Ártico do Alasca (≈ 13 bilhões de barris)",
-    "1970": "**1970**: Produção convencional dos EUA atinge o pico histórico de ≈ 9,6 Mbpd previstos por Hubbert",
+    "1970": "**1970**: Produção dos EUA atinge o pico previsto por Hubbert: ≈ 11,3 Mbpd de óleo com LGN (9,6 Mbpd de bruto, EIA)",
     "1973": "**1973**: Embargo árabe da OPEP quadruplica o barril e expõe a vulnerabilidade importadora",
     "1975": "**1975**: Lei EPCA cria a Reserva Estratégica (SPR) e proíbe exportações de petróleo bruto dos EUA",
     "1977": "**1977**: Oleoduto Trans-Alaska (TAPS) inicia embarques de Prudhoe Bay até o porto de Valdez",
@@ -1681,7 +1681,7 @@
           "t": "Pico de 1970 e dependência crescente de importações",
           "x": [
             "Em 1956, o geofísico **M. King Hubbert** havia previsto que a extração de petróleo convencional dos EUA atingiria seu máximo por volta de 1970.",
-            "Em **1970**, a produção americana de óleo bruto alcançou **≈ 9,6 Mbpd** e começou a declinar de forma persistente. Em **março de 1971**, a Texas RRC liberou 100% da capacidade, encerrando a capacidade ociosa dos EUA.",
+            "Em **1970**, a produção americana de óleo alcançou **≈ 11,3 Mbpd** com LGN (**≈ 9,6 Mbpd** só de bruto, EIA) e começou a declinar de forma persistente. Em **março de 1971**, a Texas RRC liberou 100% da capacidade, encerrando a capacidade ociosa dos EUA.",
             "Com consumo crescente, o país passou a depender cada vez mais de importações da OPEP, sofrendo diretamente os choques de **1973** e **1979**."
           ],
           "o": "no gráfico nacional de petróleo, 1970 marca o topo do primeiro grande ciclo histórico antes da queda até 2008.",
@@ -1702,7 +1702,7 @@
             "a": [
               [
                 1970,
-                "Pico de Hubbert (9,6 Mbpd)"
+                "Pico: 11,3 Mbpd (bruto: 9,6)"
               ]
             ],
             "big": 1
@@ -2321,7 +2321,7 @@
           "t": "GNL americano substitui o gás russo na Europa",
           "x": [
             "Quando a Rússia invadiu a Ucrânia e cortou as entregas de gás por duto em **2022**, a União Europeia enfrentou risco agudo de apagão industrial e de aquecimento no inverno.",
-            "Os Estados Unidos reagiram dobrando os embarques de GNL pelo Atlântico e liberando **180 milhões de barris** da **SPR**, enquanto a produção nacional batia **13+ Mbpd** de óleo e consolidava os EUA como **1º exportador mundial de GNL** em 2023–2024.",
+            "Os Estados Unidos reagiram dobrando os embarques de GNL pelo Atlântico e liberando **180 milhões de barris** da **SPR**, enquanto a produção nacional de óleo passava de **19 Mbpd** (≈ 13 Mbpd de bruto) e consolidava os EUA como **1º exportador mundial de GNL** em 2023–2024.",
             "Países Baixos, Reino Unido, Alemanha, França e Espanha passaram a ancorar sua segurança energética no gás liquefeito e no WTI vindos da Costa do Golfo."
           ],
           "o": "as rotas atlânticas de GNL e WTI ligam diretamente o Golfo dos EUA aos portos da Europa Ocidental.",
@@ -2467,7 +2467,7 @@
     [
       [
         "EIA, *Monthly Energy Review* e *Short-Term Energy Outlook* (2022–2026)",
-        "recordes acima de 13 Mbpd de óleo, liberação da SPR e liderança mundial em GNL"
+        "recordes acima de 13 Mbpd de petróleo bruto, liberação da SPR e liderança mundial em GNL"
       ],
       [
         "IEA, *Gas Market Report* e *Oil Market Report* (2022–2025)",

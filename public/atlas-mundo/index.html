@@ -52,7 +52,7 @@
       <button type="button" class="tb" id="fzMinus" title="Diminuir texto">A−</button>
       <button type="button" class="tb" id="fzPlus" title="Aumentar texto">A+</button>
       <button type="button" class="tb" id="themeBtn" title="Alternar tema claro/escuro">☾</button>
-      <a class="tb" id="srcBtn" href="dados.html#fontes" title="Fontes e dados do atlas" aria-label="Fontes e dados do atlas" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center">ⓘ</a>
+      <a class="tb" id="srcBtn" href="dados.html#fontes" title="Fontes e dados do atlas" aria-label="Fontes por situação e dados do atlas" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center;width:auto;padding:0 8px;gap:4px;white-space:nowrap">ⓘ Fontes</a>
       <button type="button" class="tb" id="helpBtn" title="Como usar">?</button>
     </div>
   </header>
@@ -174,6 +174,7 @@
   <script src="../atlas-shared/flags.js"></script>
   <script src="../atlas-shared/chart_style.js"></script>
   <script src="../atlas-shared/brent.js?v=b1"></script>
+  <script src="../atlas-shared/gem-ui.js?v=1"></script>
   <script src="data.js"></script>
   <script src="subbacias.js"></script>
   <script src="ml.js?v=mx4"></script>
@@ -735,7 +736,7 @@
           if (kind === "field" && FPROD[item.n]) {
             series = FPROD[item.n];
             unit = item.t === "gas" ? "Mm³/d" : "kbpd";
-          } else if (kind === "pipe" && FLOW[item.n]) {
+          } else if (kind === "pipe" && FLOW[item.n] && (window.GemUI?.on !== false || FLOW[item.n].nv !== "C")) {
             series = FLOW[item.n];
             unit = item.t === "gas" ? "Mm³/d" : "kbpd";
           } else if (kind === "basin" && BPROD[item.n]) {
@@ -779,6 +780,8 @@
               }</div></div>
             </div>
             ${series ? renderSparklineSvg(series, state.year, unit, m?.color || "#334155") : ""}
+            ${kind === "pipe" && FLOW[item.n]?.nv === "C" ? `<label class="ficha-desc" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="fluxoEst" ${window.GemUI?.on !== false ? "checked" : ""}> Mostrar o fluxo médio anual, que é estimativa do atlas (nível C)</label>` : ""}
+            ${(kind === "pipe" || kind === "lng") && window.GemUI ? GemUI.block(item) : ""}
             ${desc ? `<p class="ficha-desc">${esc(desc)}</p>` : ""}
             ${notes.map((n) => `<p class="ficha-desc" style="color:var(--mute)">${esc(n)}</p>`).join("")}
             ${opsHtml}
@@ -788,6 +791,10 @@
             </div>
           `;
 
+          $("#fluxoEst")?.addEventListener("change", (e) => {
+            window.GemUI?.set(e.target.checked);
+            refreshAll();
+          });
           $("#btnCloseSel").addEventListener("click", () => {
             state.selectedItem = null;
             refreshAll();
@@ -978,6 +985,8 @@
         const rows = [];
         for (const [name, entry] of Object.entries(worldProd.c || {})) {
           if (name === "Mundo") continue;
+          // 1985–1991: a URSS inclui a Rússia; no ranking fica a Rússia
+          if (name === "URSS" && wpValue(worldProd.c["Rússia"], fuel, state.year) != null) continue;
           const v = wpValue(entry, fuel, state.year);
           if (v !== null && v > 0) rows.push({ name, v });
         }

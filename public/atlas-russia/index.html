@@ -841,12 +841,12 @@ body.chart-fs #chartSec .fig{flex:1 1 auto!important;min-height:180px!important;
 <script src="../atlas-shared/vendor/d3.min.js"></script>
 <script src="../atlas-shared/vendor/topojson-client.min.js"></script>
 <script src="../atlas-shared/flags.js?v=sh2"></script>
-<script src="data.js?v=ws6b"></script>
+<script src="data.js?v=ws6bg"></script>
 <script src="portraits.js?v=ws4"></script>
-<script src="../atlas-shared/breaks.js?v=reg1"></script>
-<script src="fontes.js?v=reg1"></script>
+<script src="../atlas-shared/breaks.js?v=reg2"></script>
+<script src="fontes.js?v=reg2"></script>
 <script src="../atlas-shared/chart_style.js?v=sh3"></script>
-<script src="../atlas-shared/fontes_ui.js?v=reg1"></script>
+<script src="../atlas-shared/fontes_ui.js?v=reg2"></script>
 <script src="../atlas-shared/brent.js?v=b1"></script>
 <script>
 {
@@ -910,7 +910,7 @@ const producing=(d,Y)=>d.st!=="und"&&d.st!=="dev"&&d.y!=null&&d.y<=Y;
 // fluxo médio anual do duto (Mm³/d para gás, kbpd para petróleo), interpolado entre os anos com dado
 function flowAt(d,Y){const F=FLOW[d.n];if(!F)return null;const ks=Object.keys(F.p).map(Number).sort((a,b)=>a-b);if(Y<ks[0])return null;
  let v;if(Y>=ks[ks.length-1])v=F.p[ks[ks.length-1]];else{const a=ks.filter(k=>k<=Y).pop(),b=ks.find(k=>k>Y);v=F.p[a]+(F.p[b]-F.p[a])*(Y-a)/(b-a);}
- const exact=F.p[Y]!=null&&F.m==="d";return{v:F.u==="bcm"?v*1000/365:v*KO,u:F.u==="bcm"?"Mm³/d":"kbpd",est:!exact};}
+ const exact=F.p[Y]!=null&&F.m==="d";const _f={v:F.u==="bcm"?v*1000/365:v*KO,u:F.u==="bcm"?"Mm³/d":"kbpd",est:!exact};return window.GemUI?GemUI.flow(_f,Y):_f;}
 // espessura proporcional ao fluxo: até ~10 px para 300 Mm³/d (gás) ou 2.000 kbpd (petróleo)
 function flowWidth(d,Y){if(!$("#lFlow").checked)return null;const f=flowAt(d,Math.min(Y,2026));if(!f)return null;const max=d.t==="oil"?2000:300;return 1.2+9*Math.min(1,f.v/max);}
 // caixa recolhível que explica por que um fluxo é estimado
@@ -931,6 +931,8 @@ function fprodAt(d,y){const A=typeof FPROD!=="undefined"&&FPROD[d.n];if(!A||y<A[
 // produção da bacia no ano: o = petróleo (mil b/d), g = gás (Mm³/d)
 const bAt=(A,y)=>{if(!A||!A.length||y<A[0][0])return 0;y=Math.min(y,2026);for(let i=1;i<A.length;i++)if(y<=A[i][0]){const [a,va]=A[i-1],[b,vb]=A[i];return va+(vb-va)*(y-a)/(b-a);}return A[A.length-1][1];};
 const bprod=(b,y)=>{const P=typeof BPROD!=="undefined"&&BPROD[b.n];return P?{o:bAt(P.o,y),g:bAt(P.g,y)}:{o:0,g:0};};
+// bacias que, depois de 1991, ficam no todo (Amu Darya, Dnieper-Donets, Cárpatos) ou em boa parte (Cáspio e Cáucaso) fora da Rússia
+const BVIZ=new Set(["Cáspio e Cáucaso","Amu Darya","Dnieper-Donets","Cárpatos"]);
 const BCOL={"Sibéria Ocidental":"#1b9e77","Lena-Tunguska (Sibéria Oriental)":"#7a7f00","Yenisei-Khatanga":"#76cdb2","Volga-Urais":"#7570b3","Timan-Pechora":"#a9a5e3","Cáspio e Cáucaso":"#8c510a","Amu Darya":"#e7298a","Dnieper-Donets":"#d95f02","Cárpatos":"#fdae6b","Sacalina Norte":"#1f78b4"};
 const fmtN=v=>(v>=100?Math.round(v/10)*10:v>=10?Math.round(v):Math.round(v*10)/10).toLocaleString("pt-BR");
 // minigráfico da produção da bacia (petróleo e gás, cada um na sua escala) com o ano atual marcado
@@ -1313,7 +1315,7 @@ function renderInfo(force){const s=state.sel;if(!s)return;const d=s.d;const el=$
  if(s.k==="f"){const disc=d.nd?"Ano de descoberta não confirmado":"Descoberto em "+(DISC_EST.has(d.n)?"≈ ":"")+d.dy;const start=disc+" · "+(d.st==="und"?"não desenvolvido":(d.st==="dev"?"início previsto ≈ "+d.y:"produção desde "+(d.e?"≈ ":"")+d.y));
   el.innerHTML=head(d.t==="oil"?"Campo de petróleo":"Campo de gás",col,d.n)+`<p class="meta">${esc(d.b)}<br>${esc(start)}${d.d?" ("+esc(d.d)+")":""}${producing(d,YEAR)&&fprodTxt(d,YEAR)?`<br>Produção média em ${Math.min(YEAR,2026)}: <b>${fprodTxt(d,YEAR)}</b> (estimativa)`:""}</p><div class="note">${paras(d.note)}</div><b style="font-size:13px">Operadoras</b>${opsList(d.ops)}${compChips(d.ops)}`;}
  else if(s.k==="p"){const S={parcial:"Operação parcial",parado:"Sem fluxo de exportação hoje",destruido:"Destruído em 2022",nunca:"Nunca operou",plan:"Planejado"};
-  const ft=flowText(d,YEAR);el.innerHTML=head(d.t==="oil"?"Oleoduto":"Gasoduto",col,d.n)+`<p class="meta">${d.y?"Início da operação: "+(d.e?"≈ ":"")+d.y:"Ainda não construído"}${d.d?" ("+esc(d.d)+")":""}<br>${esc(d.st?S[d.st]:"Em operação")}${ft?`<br>Fluxo médio em ${Math.min(YEAR,2026)}: ${ft}${FLOW[d.n].m==="e"?" (estimativa)":""}`:""}</p>${ft&&FLOW[d.n].m==="e"?estBox(FLOW[d.n]):""}<div class="note">${paras(d.desc)}</div><b style="font-size:13px">Operadoras</b>${opsList(d.ops)}${compChips(d.ops)}`;}
+  const ft=flowText(d,YEAR);el.innerHTML=head(d.t==="oil"?"Oleoduto":"Gasoduto",col,d.n)+`<p class="meta">${d.y?"Início da operação: "+(d.e?"≈ ":"")+d.y:"Ainda não construído"}${d.d?" ("+esc(d.d)+")":""}<br>${esc(d.st?S[d.st]:"Em operação")}${ft?`<br>Fluxo médio em ${Math.min(YEAR,2026)}: ${ft}${FLOW[d.n].m==="e"?" (estimativa, nível C)":""}`:""}</p>${ft&&FLOW[d.n].m==="e"?estBox(FLOW[d.n]):""}${window.GemUI?GemUI.block(d):""}<div class="note">${paras(d.desc)}</div><b style="font-size:13px">Operadoras</b>${opsList(d.ops)}${compChips(d.ops)}`;}
  else if(s.k==="h"){const ps=d.p.map(n=>PIPES.findIndex(p=>p.n===n)).filter(i=>i>=0);
   el.innerHTML=head(d.k,d.t==="oil"?"var(--oil)":d.t==="gas"?"var(--gas)":"var(--ink)",d.n)+`<p class="meta">Em uso desde ${d.y}</p><div class="note">${paras(d.d)}</div>${ps.length?`<b style="font-size:13px">Dutos que passam aqui</b><div class="chips">${ps.map(i=>`<button data-p="${i}">${esc(PIPES[i].n)}</button>`).join("")}</div>`:""}`;}
  else if(s.k==="b"){const Y=Math.min(YEAR,2026);const fl=d.fl||FIELDS.filter(f=>f.b&&f.b.split(",").map(z=>z.trim()).includes(d.n));const on=fl.filter(f=>f.y!=null&&f.y<=Y&&f.st!=="und"),off=fl.filter(f=>!on.includes(f));
@@ -1324,7 +1326,7 @@ function renderInfo(force){const s=state.sel;if(!s)return;const d=s.d;const el=$
   ${off.length?`<b style="font-size:13px">Campos que produzem depois de ${Y} ou não desenvolvidos</b><div class="chips">${off.map(f=>`<button data-f="${FIELDS.indexOf(f)}">${esc(f.n)}</button>`).join("")}</div>`:""}
   ${cs.length?`<b style="font-size:13px">Operadoras em ${Y}</b><div class="chips">${cs.map(c=>`<button data-c="${c.k}">${esc(c.n)}</button>`).join("")}</div>`:""}
   ${sib.length?`<b style="font-size:13px">Outras bacias do grupo</b><div class="chips">${sib.map(b=>`<button data-b="${BASINS.indexOf(b)}">${esc(b.n)}</button>`).join("")}</div>`:""}`;}
- else if(s.k==="g"){const o=opAt(d.op,Math.min(YEAR,2026));el.innerHTML=head("Terminal de GNL · "+d.k,"var(--gas)",d.n)+`<p class="meta">${d.y?"Desde "+d.y:"Previsto"} · capacidade ${esc(d.cap)}${o?"<br>"+esc(o[2]):""}</p><div class="note"><p>${esc(d.d).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")}</p></div>`;}
+ else if(s.k==="g"){const o=opAt(d.op,Math.min(YEAR,2026));el.innerHTML=head("Terminal de GNL · "+d.k,"var(--gas)",d.n)+`<p class="meta">${d.y?"Desde "+d.y:"Previsto"} · capacidade ${esc(d.cap)}${o?"<br>"+esc(o[2]):""}</p>${window.GemUI?GemUI.block(d):""}<div class="note"><p>${esc(d.d).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")}</p></div>`;}
  else if(s.k==="rg"){const R0=REG[d];if(!R0)return;const Y=Math.min(YEAR,2026),law=(REGL.find(l=>l[2]===d&&l[0]<=Y&&Y<=l[1])||REGL.find(l=>l[2]===d)||[])[3];
   const fs=FIELDS.filter(f=>{const o=f.ops&&opAt(f.ops,Y);return o&&o[3]===d;});
   const row=(t,v)=>v&&v!=="—"?`<tr><th>${t}</th><td>${glossify(esc(v))}</td></tr>`:"";
@@ -1952,8 +1954,8 @@ function srcBtn(html){return `<button type="button" class="srcb" data-src="${esc
 function chartSrcText(){const y=Math.min(COMMIT??YEAR,2026),F=CF==="g"?"gás":"petróleo";
  if(CMODE==="s"&&window.fluxosFonte)return window.fluxosFonte();
  if(CMODE==="t"){const sr=tsrc(y);return `<b>Comércio de ${F} em ${y}.</b> Fonte: ${esc(CF==="g"?sr[2]:sr[1])}.`;}
- if(CMODE==="b")return "<b>Produção por bacia.</b> Toda a bacia, inclusive fora da Rússia depois de 1991. Estimativas (≈) interpoladas entre anos de referência, a partir de Energy Institute, Rosstat e da literatura (Gustafson, Yergin); Império 1895–1913: <i>Народное хозяйство в 1913 году</i>.";
- if(CMODE==="w")return "<b>Produção mundial por país.</b> Energy Institute, <i>Statistical Review of World Energy</i> (dados até 2025; estimativas 2026 via EIA STEO/ANP/OPEP; antes de 1965, The Shift Data Portal). Petróleo em kbpd (barris por dia, com condensado e LGN); gás em Mm³/d (bcm × 1000/365). As duas séries batem com a da Rússia nos outros modos. A Rússia aparece desde 1985; até 1991 a linha tracejada é a URSS inteira. Países: só EUA, Rússia (URSS até 1991), Arábia Saudita e Brasil no gráfico; a dica do ano traz o ranking. Blocos: OPEP somada com os membros de cada ano (entradas e saídas, desde 1960); OPEP+ = OPEP do ano mais os 10 sócios do acordo de dezembro de 2016 (Rússia, Cazaquistão, México, Omã, Azerbaijão, Malásia, Bahrein, Brunei, Sudão e Sudão do Sul), com o trecho anterior a 2017 só como referência e a URSS no lugar de Rússia, Cazaquistão e Azerbaijão antes de 1985; Oriente Médio conforme o Energy Institute.";
+ if(CMODE==="b")return "<b>Produção por bacia.</b> Toda a bacia, inclusive fora da Rússia depois de 1991: por isso a soma das bacias passa do total da Rússia (Cáspio e Cáucaso, Amu Darya, Dnieper-Donets e Cárpatos estão no todo ou em boa parte em países vizinhos). Estimativas (≈) interpoladas entre anos de referência, a partir de Energy Institute, Rosstat e da literatura (Gustafson, Yergin); Império 1895–1913: <i>Народное хозяйство в 1913 году</i>.";
+ if(CMODE==="w")return "<b>Produção mundial por país.</b> Energy Institute, <i>Statistical Review of World Energy</i> (dados até 2025; estimativas 2026 via EIA STEO/ANP/OPEP; antes de 1965, The Shift Data Portal). Petróleo em kbpd (barris por dia, com condensado e LGN); gás em Mm³/d (bcm × 1000/365). As duas séries batem com a da Rússia nos outros modos. A Rússia aparece desde 1985; até 1984 o produtor é a URSS (a série da RSFSR fica no modo Geral) e até 1991 a linha tracejada é a URSS inteira, que inclui a Rússia. Países: só EUA, Rússia (URSS até 1991), Arábia Saudita e Brasil no gráfico; a dica do ano traz o ranking. Blocos: OPEP somada com os membros de cada ano (entradas e saídas, desde 1960); OPEP+ = OPEP do ano mais os 10 sócios do acordo de dezembro de 2016 (Rússia, Cazaquistão, México, Omã, Azerbaijão, Malásia, Bahrein, Brunei, Sudão e Sudão do Sul), com o trecho anterior a 2017 só como referência e a URSS no lugar de Rússia, Cazaquistão e Azerbaijão antes de 1985; Oriente Médio conforme o Energy Institute.";
  if(CMODE==="e")return "<b>Produção por empresa.</b> Soma dos campos do atlas pela operadora do ano no gás; no petróleo, produção total de cada empresa na Rússia desde 1993 (≈), todo o total para o Estado de 1920 a 1992 e a Branobel estimada antes de 1918. “Outras” completa o total nacional.";
  return "<b>Geral.</b> Produção: Energy Institute (Statistical Review 2026), anuários soviéticos e EIA; petróleo e gás da Rússia desde 1985 e da URSS desde 1965 (petróleo) e 1970 (gás) no Energy Institute; Império 1895–1913: <i>Народное хозяйство в 1913 году</i>. Brent: Energy Institute (até 1986) e EIA (preço mensal, desde 1987). Câmbio: OECD via FRED. Gás na Europa: FMI via FRED (fronteira alemã, 1992–2015) e TTF (desde 2016); JKM: Energy Institute.";}
 {const pop=document.createElement("div");pop.id="srcpop";pop.hidden=true;pop.setAttribute("role","dialog");document.body.appendChild(pop);
@@ -2129,7 +2131,7 @@ function chartDraw(){lastHoverY=null;if(hovChartRaf){cancelAnimationFrame(hovCha
  if(!FU&&$("#cOilT").checked)ChartStyle.production(gD,line(OILT,yO),"oilTotal",C);
  if(!FU&&$("#cOil").checked)ChartStyle.production(gD,line(OIL,yO),"oil",C);
  if(!FU){const ON={oil:$("#cOil").checked,gas:$("#cGas").checked,oilT:$("#cOilT")&&$("#cOilT").checked};ChartStyle.breaks(gD,window.CHART_BREAKS?CHART_BREAKS.get(ON):[],x,m.t,H-m.b,C,rng);
-  if(rng[rng.length-1]>=2026){const pj=(T,sc,c,w)=>{const a=interp(T,2025),b=interp(T,2026);if(a&&b)ChartStyle.proj(gD,[x(2025),sc(a.v)],[x(2026),sc(b.v)],C(c),w,C,"Projeção: média dos meses disponíveis de 2026");};
+  if(rng[rng.length-1]>=2026){const pj=(T,sc,c,w)=>{const a=interp(T,2025),b=interp(T,2026);if(a&&b)ChartStyle.proj(gD,[x(2025),sc(a.v)],[x(2026),sc(b.v)],C(c),w,C,"Projeção para 2026 (fonte no quadro de dados e fontes)");};
    if(ON.oil)pj(OIL,yO,"--chOil",3.8);if(ON.gas)pj(GAS,yG,"--chGas",3.2);}}
  if(canLab&&!FU){
   const elab=[],lastY=(T)=>([...rng].reverse().find(y=>interp(T,y)!=null));
@@ -2258,7 +2260,8 @@ function ctip(yv,e){const fig=$("#fig");let t=_ctipEl||document.querySelector("b
    top.forEach(([c,v])=>row(CountryColors.get(c,"#a3a7ab"),`<span style="${HC.has(c)||c==="URSS"?"font-weight:700;color:"+CountryColors.get(c):""}">${L.findIndex(r=>r[0]===c)+1}º ${esc(c)}</span>`,compact?f(v):f(v)+" · "+pc(v),c==="URSS"?"dashed":""));
    row("transparent","Total mundial",f(w));}}}
  else if(s.BM){const R=BASINS.filter(b=>BPROD[b.n]).map(b=>[b,bprod(b,yv)[s.BM]]).filter(r=>r[1]>0.05).sort((a,b)=>b[1]-a[1]);const tot=d3.sum(R,r=>r[1]),u=s.BM==="o"?" kbpd":" Mm³/d";
-  (compact?R.slice(0,4):R).forEach(([b,v])=>row(BCOL[b.n]||"#999",b.n.replace(/ \(.*\)$/,""),"≈ "+fmtN(v)+u));row("transparent","<b>Total</b>","≈ "+fmtN(tot)+u);pr();}
+  (compact?R.slice(0,4):R).forEach(([b,v])=>row(BCOL[b.n]||"#999",b.n.replace(/ \(.*\)$/,""),"≈ "+fmtN(v)+u));row("transparent","<b>"+(yv>1991?"Soma das bacias":"Total")+"</b>","≈ "+fmtN(tot)+u);
+  if(yv>1991){const viz=d3.sum(R.filter(r=>BVIZ.has(r[0].n)),r=>r[1]),nac=interp(s.BM==="o"?OIL:GAS,yv);if(viz>0)row("transparent","dos quais em bacias de países vizinhos ou divididas com eles","≈ "+fmtN(viz)+u);if(nac)row("transparent","<b>Total da Rússia ("+(yv>2025?"projeção":"EI")+")</b>",fmtN(nac.v)+u);}pr();}
  else if(s.TM){const r=s.TR.rows.find(z=>z.y===yv),u=s.TM==="o"?" kbpd":" Mm³/d",f=v=>"≈ "+fmtN(v)+u,cz=c=>s.TR.TC.get(c)||"#a3a7ab";
   if(r){const E=[...r.E].sort((a,b)=>b[1]-a[1]),I=[...r.I].sort((a,b)=>b[1]-a[1]),eT=E.slice(0,compact?3:8),iT=I.slice(0,compact?(E.length?2:4):4);
    if(E.length){rows.push(`<div class="cs">▲ Exporta${compact?"":" para"} · ${compact?f(r.eTot):"total "+f(r.eTot)}</div>`);eT.forEach(([c,v])=>row(cz(c),esc(c),f(v)));const ro=r.eTot-d3.sum(eT,d=>d[1]);if(!compact&&ro>0.5)row("#a3a7ab","outros",f(ro));}
@@ -2286,7 +2289,8 @@ function readout(yv){const el=$("#readout");if(yv==null||yv<CH_MIN||yv>2026){el.
  const o=interp(OIL,yv),ot=interp(OILT,yv),gq=interp(GAS,yv),p=PRICE[yv],L=leaderAt(yv),s=ch.node().__s;
  const parts=[],nf=v=>Math.round(v).toLocaleString("pt-BR"),ap=v=>v.i?"≈ ":"",u=CF==="g"?"Mm³/d":"kbpd";
  if(CMODE==="b"){const R=BASINS.filter(b=>BPROD[b.n]).map(b=>[b.n,bprod(b,yv)[CF]]).filter(r=>r[1]>0.2).sort((a,b)=>b[1]-a[1]),tot=d3.sum(R,r=>r[1]);
-  parts.push(R.length?`Total <b>≈ ${nf(tot)} ${u}</b> · `+R.slice(0,4).map(([n,v])=>`<span style="color:${BCOL[n]||"var(--ink)"}">●</span> ${esc(n.replace(/ \(.*\)$/,""))} ${nf(v)}`).join(" · "):'<span class="small">Sem produção registrada neste ano</span>');}
+  const nac=yv>1991?interp(CF==="g"?GAS:OIL,yv):null,dif=nac?` · Rússia (${yv>2025?"projeção":"EI"}) <b>${nf(nac.v)}</b>`:"";
+  parts.push(R.length?`${dif?"Soma das bacias":"Total"} <b>≈ ${nf(tot)} ${u}</b>${dif} · `+R.slice(0,4).map(([n,v])=>`<span style="color:${BCOL[n]||"var(--ink)"}">●</span> ${esc(n.replace(/ \(.*\)$/,""))} ${nf(v)}`).join(" · "):'<span class="small">Sem produção registrada neste ano</span>');}
  else if(CMODE==="e"){const E=eprod(yv,CF),R=[...E.M.entries()].filter(r=>r[1]>0.5).sort((a,b)=>(a[0]==="outras")-(b[0]==="outras")||b[1]-a[1]);
   parts.push(R.length?`Total <b>≈ ${nf(E.tot)} ${u}</b> · `+R.slice(0,4).map(([k,v])=>`<span style="color:${CCOL[k]||"#999"}">●</span> ${esc(k==="outras"?"Outras":(COMP.find(c=>c.k===k)||{n:k}).n.replace(/ \(.*\)$/,"").replace(/ \/ .*/,""))} ${nf(v)}`).join(" · "):'<span class="small">Sem produção registrada neste ano</span>');}
  else if(CMODE==="t"){const t=yv>=1900?tradeAt(yv):null,cv=CF==="g"?BCMD:1;
@@ -2402,7 +2406,9 @@ readout(null);eraPanel();
  syncLayoutUI();
 })();
 </script>
-<script src="fluxos.js?v=ws11"></script>
+<script src="../atlas-shared/sankey-modo.js?v=1"></script>
+<script src="../atlas-shared/gem-ui.js?v=1"></script>
+<script src="fluxos.js?v=ws11g"></script>
 <script src="boas_vindas.js?v=ws7"></script>
 </body>
 </html>

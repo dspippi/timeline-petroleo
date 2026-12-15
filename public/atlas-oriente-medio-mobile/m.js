@@ -173,12 +173,14 @@ function showField(d){
  ${fp>=0.5?`<div class="big ${d.t==="oil"?"o":"g"}">≈ ${fmtN(fp)} ${u} <small style="font-size:12px;color:var(--mute);font-weight:400">(${Math.min(YEAR,YMAX)})</small></div>`:""}
  ${notes.length?notes.map(p=>`<p>${md(p)}</p>`).join(""):(d.d?`<p>${esc(d.d)}</p>`:"")}${d.ops&&d.ops.length?`<b style="font-size:13px">Operadores</b>${opList(d.ops,YEAR)}`:""}`);
 }
+flowAt=(f=>(d,Y)=>GemUI.flow(f(d,Y),Y))(flowAt);
 function showPipe(d){
  const s=pipeStatus(d,Math.min(YEAR,YMAX)),fl=flowAt(d,Math.min(YEAR,2026));
  const st={on:"em operação",dead:"parado ou desativado",plan:"planejado"}[s]||"";
  const ds=(Array.isArray(d.desc)?d.desc:[d.desc]).filter(Boolean);
  openSheet(`<h3>${esc(d.n)}</h3><div class="sub">${d.t==="ref"?"Poliduto · derivados":d.t==="oil"?"Oleoduto":"Gasoduto"} · desde ${d.y} · ${st}</div>
- ${fl&&fl.v>=0.2?`<div class="big ${d.t==="gas"?"g":"o"}">${fl.est?"≈ ":""}${fmtN(fl.v)} ${fl.u} <small style="font-size:12px;color:var(--mute);font-weight:400">(${Math.min(YEAR,2026)})</small></div>`:""}
+ ${fl&&fl.v>=0.2?`<div class="big ${d.t==="gas"?"g":"o"}">${fl.est?"≈ ":""}${fmtN(fl.v)} ${fl.u} <small style="font-size:12px;color:var(--mute);font-weight:400">(${Math.min(YEAR,2026)}${fl.est?", estimativa, nível C":""})</small></div>`:""}
+ ${GemUI.block(d)}
  ${ds.slice(0,2).map(p=>`<p>${md(p)}</p>`).join("")}${d.ops&&d.ops.length?`<b style="font-size:13px">Operadores</b>${opList(d.ops,YEAR)}`:""}`);
 }
 function showSea(d){
@@ -186,7 +188,7 @@ function showSea(d){
 }
 function showLng(d){
  const o=d.op&&opAt(d.op,Math.min(YEAR,YMAX));
- openSheet(`<h3>${esc(d.n)}</h3><div class="sub">Terminal de GNL · ${esc(d.k||"")} · desde ${d.y}${d.cap?" · "+esc(d.cap):""}</div>${o?`<div class="sub">${esc(o[2])}</div>`:""}<p>${md(d.d||"")}</p>`);
+ openSheet(`<h3>${esc(d.n)}</h3><div class="sub">Terminal de GNL · ${esc(d.k||"")} · desde ${d.y}${d.cap?" · "+esc(d.cap):""}</div>${o?`<div class="sub">${esc(o[2])}</div>`:""}${GemUI.block(d)}<p>${md(d.d||"")}</p>`);
 }
 
 // ---------- capítulos e sincronização de hash ----------
@@ -461,7 +463,9 @@ function readout(){const y=Math.min(DMAX,YEAR);let h=`<b>${YEAR}</b> · `;const 
   if(!P.length)P.push("sem dado neste ano");}
  el.innerHTML=h+P.join(" · ");
 }
-// fonte e notas
+// avisos de quebra de série (atlas-shared/breaks.js)
+const brkList=()=>window.CHART_BREAKS?CHART_BREAKS.get({oil:1,gas:1,oilT:1,gasT:1}):[];
+const brkHtml=()=>CM==="s"&&brkList().length?"<p><b>Quebras de série</b><br>"+brkList().map(b=>esc(b.t)).join("<br><br>")+"</p>":"";
 const SRC={
  s:`<b>Séries.</b> Produção de petróleo e gás (${esc(FOCO_NOME)}): Energy Institute (Statistical Review); Omã e Bahrein incluem estimativas históricas. Brent: Energy Institute (até 1986) e EIA (preço mensal, desde 1987). Petróleo em kbpd (barris por dia, com condensado e LGN); gás em Mm³/d (1 bcm/ano ≈ 2,74 Mm³/d).`,
  b:"<b>Produção por país.</b> Soma empilhada dos oito países do Golfo Pérsico (Arábia Saudita, Irã, Iraque, Kuwait, Emirados Árabes, Catar, Omã e Bahrein), a partir do Energy Institute; Omã e Bahrein incluem estimativas históricas (≈).",
@@ -469,7 +473,7 @@ const SRC={
  t:"<b>Comércio por país.</b> Exportações (acima do zero) e importações (abaixo), séries anuais interpoladas entre anos de referência (EI, OPEP, JODI e GIIGNL); “Outros” = total menos os países listados. Gás em Mm³/d.",
  f:"<b>Fluxos (Sankey em 4 colunas, sem dupla contagem).</b> <b>(1) Origens</b> → <b>(2) Saída do Golfo e dutos</b> (mostra o volume total real que cruza o <b>Estreito de Ormuz</b>, além dos desvios: Petroline/Yanbu, Golfo de Omã/Fujairah, oleodutos ao Mediterrâneo, Goreh–Jask, Qalhat, Dolphin e dutos do Irã, respeitando a capacidade real dos dutos) → <b>(3) Corredor marítimo / acesso</b> (divide o fluxo marítimo entre <b>Bab al-Mandeb · Mar Vermelho · Suez</b>, <b>Oceano Índico / Malaca</b> rumo à Ásia, <b>Cabo da Boa Esperança</b> rumo ao Atlântico e <b>Mediterrâneo / dutos regionais</b>) → <b>(4) Destinos</b>. Assim, um navio do Golfo para a Europa aparece primeiro em Ormuz e depois em Bab al-Mandeb/Suez (e o petróleo da Petroline segue de Yanbu para Suez) sem duplicar o volume total. Fontes: Energy Institute, OPEP, JODI e GIIGNL; divisão estimada por afinidade de destino e balanceamento iterativo (IPF). Bandeiras: flag-icons (MIT).",
  w:"<b>Produção mundial.</b> Energy Institute, <i>Statistical Review of World Energy</i> (até 2025; antes de 1965, The Shift Data Portal). Petróleo em kbpd (barris por dia, com condensado e LGN); gás em Mm³/d (bcm × 1000/365). Blocos: OPEP com os membros de cada ano; OPEP+ = OPEP mais 10 sócios do acordo de dez/2016."};
-$("#csrc").onclick=()=>openSheet(`<h3>Fonte e notas</h3><p>${SRC[CM]}</p>${window.FontesUI?FontesUI.celular(CM):""}<p><a href="/atlas-oriente-medio/dados.html?from=mobile${typeof FOCO!=="undefined"&&FOCO?"&pais="+FOCO:""}" style="color:var(--verde);font-weight:700">Abrir tabela completa de dados e fontes →</a></p>`);
+$("#csrc").onclick=()=>openSheet(`<h3>Fonte e notas</h3><p>${SRC[CM]}</p>${window.FontesUI?FontesUI.celular(CM):""}${brkHtml()}<p><a href="/atlas-oriente-medio/dados.html?from=mobile${typeof FOCO!=="undefined"&&FOCO?"&pais="+FOCO:""}" style="color:var(--verde);font-weight:700">Abrir tabela completa de dados e fontes →</a></p>`);
 document.addEventListener("click",e=>{
  if($("#sheet").hidden)return;
  if(e.target.closest("#sheet,#csrc,#cap,#capBtn,.mk,.lmk,.pp,.sr,[data-sk-detail],#lg .sk-chip"))return;
@@ -988,7 +992,7 @@ function skTweenTo(tgt,instant){
 }
 function skRender(instant){
  if(VIEW!=="chart"||CM!=="f"||!skSvgEl)return;
- let M=skBuild(CFUEL,Math.min(YEAR,2026),SK_DOM,SK_SEA);
+ let M=SankeyModo.model(skBuild,CFUEL,Math.min(YEAR,2026),SK_DOM,SK_SEA);
  if(SK_RESUMIDO&&!M.empty)M=skSummarize(M);
  SK_MODEL=M;
  if(M.empty){
@@ -1050,8 +1054,9 @@ function buildChips(){const el=$("#chips2");let h="";
  if(CM==="s")h+=tg("o","Prod. petróleo","oil")+tg("g","Prod. gás","gas")+tg("p","Brent")+(HAS_FX?tg("fx","Câmbio"):"");
  else if(CM==="f"){
   h+=`<button data-sk="mode" class="${SK_RESUMIDO?"on":""}">${SK_RESUMIDO?"Resumido":"Detalhado"}</button>`;
-  h+=`<button data-sk="sea" class="${SK_SEA?"on":""}">Mar ${SK_SEA?"✓":"✕"}</button>`;
-  h+=`<button data-sk="dom" class="${SK_DOM?"on":""}">Interno ${SK_DOM?"✓":"✕"}</button>`;
+  h+=`<button data-sk="of" class="on">${SankeyModo.oficial()?"Oficial":"Esquemático"}</button>`;
+  if(!SankeyModo.oficial())h+=`<button data-sk="sea" class="${SK_SEA?"on":""}">Mar ${SK_SEA?"✓":"✕"}</button>`;
+  if(!SankeyModo.oficial())h+=`<button data-sk="dom" class="${SK_DOM?"on":""}">Interno ${SK_DOM?"✓":"✕"}</button>`;
   h+=`<button data-sk="scale" class="${SK_FIXED?"on":""}">Escala: ${SK_FIXED?"fixa":"ano"}</button>`;
  }
  else if(CM==="w")h+=`<button data-w="p" class="${WV==="p"?"on":""}">Países</button><button data-w="b" class="${WV==="b"?"on":""}">Blocos</button>`;
@@ -1065,6 +1070,7 @@ $("#chips2").onclick=e=>{const b=e.target.closest("button");if(!b)return;
  if(b.dataset.sk){
   const k=b.dataset.sk;
   if(k==="mode")SK_RESUMIDO=!SK_RESUMIDO;
+  else if(k==="of")SankeyModo.toggle();
   else if(k==="sea")SK_SEA=!SK_SEA;
   else if(k==="dom")SK_DOM=!SK_DOM;
   else if(k==="scale")SK_FIXED=!SK_FIXED;

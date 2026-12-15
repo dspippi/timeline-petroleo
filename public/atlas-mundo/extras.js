@@ -403,7 +403,9 @@
       const r = { y };
       let sum = 0;
       for (const k of keys) {
-        const v = seriesAt(wp.c[k][fuel], y) || 0;
+        // 1985–1991: a URSS inclui a Rússia; conta só a Rússia
+        const dup = k === "URSS" && seriesAt(wp.c["Rússia"] && wp.c["Rússia"][fuel], y) != null;
+        const v = dup ? 0 : seriesAt(wp.c[k][fuel], y) || 0;
         r[k] = v / w;
         sum += v;
       }

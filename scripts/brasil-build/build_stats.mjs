@@ -83,8 +83,8 @@ for (let y = 1965; y <= 2024; y++) {
 }
 // 2025: EI 2026 (3.881 kbpd, bruto + condensado + LGN); o ANP (só bruto) dava 3.775 kbpd.
 OIL[2025] = 3881;
-// 2026: projeção = média jan–jul/2026 da ANP (4.268 kbpd); atualizar com o último boletim publicado.
-OIL[2026] = 4268;
+// 2026: projeção EIA STEO dez/2026 (Table 3b, Brasil: 5,43 / 4,65 Mb/d de líquidos totais) sobre o EI 2025 (3.881 kbpd, com LGN) = 4.532 kbpd.
+OIL[2026] = 4532;
 
 // Historical pre-1970 marketed associated gas (Recôncavo local industrial use) + EI 1970-2024 + 2025 est.
 const HIST_GAS_BCM = {

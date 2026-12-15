@@ -35,6 +35,17 @@ const brW = WP.c["Brasil"].o; S(brW[1][2025 - brW[0]], 3881, "Brasil 2025 no Mun
 const brF = obj(rd("public/atlas-brasil/data.js"), "FPROD"); S(brF["Búzios"].find(p => p[0] === 2025)[1], 750, "Búzios 2025"); if (brF["Mero (Libra)"].find(p => p[0] === 2026)[1] <= 700) bad("Mero 2026 deveria passar de 700");
 const om = new Function("window", rd("public/atlas-oriente-medio/data.js").match(/^const PROD=(\{.*?\});/m)[0].replace(/^const /, "return ").replace(/;$/, ""))({});
 S(om.om.o[2025], 1002, "Omã petróleo 2025"); S(om.om.g[2025], 125, "Omã gás 2025"); S(om.bh.g[2025], 44, "Bahrein gás 2025");
+// 3b) série histórica única: antes do EI, o Mundo repete o atlas (Brasil; URSS nos anos com ponto) e a Rússia só começa em 1985
+const wAt = (c, k, y) => { const t = WP.c[c][k]; return t[1][y - t[0]]; };
+for (const [c, k, a, n, ate] of [["Brasil", "o", "brasil", "OIL", 1965], ["Brasil", "g", "brasil", "GAS", 1970], ["URSS", "o", "russia", "OILT", 1965], ["URSS", "g", "russia", "GAST", 1970]])
+  for (const [y, v] of Object.entries(obj(rd(`public/atlas-${a}/data.js`), n))) { if (+y >= ate || +y < WP.c[c][k][0]) continue; checks++; if (!near(wAt(c, k, +y), v)) bad(`world_prod ${c} ${k} ${y}: ${wAt(c, k, +y)} != atlas ${v}`); }
+for (const k of ["o", "g"]) { checks++; if (WP.c["Rússia"][k][0] !== 1985) bad(`world_prod Rússia ${k} deveria começar em 1985`); }
+// 3c) as séries de produção da Rússia no data.js são as de scripts/russia-build/series.js
+{ const d = rd("public/atlas-russia/data.js").split(/\r?\n/); for (const l of rd("scripts/russia-build/series.js").split(/\r?\n/)) if (l.startsWith("const ")) { checks++; if (!d.includes(l)) bad(`russia-build: ${l.split("=")[0]} difere do data.js`); } }
+// 3d) Golfo 2026: o total da região é a soma dos oito países e o Mundo repete o atlas
+{ const P = new Function("return " + rd("public/atlas-oriente-medio/data.js").match(/^const PROD=(\{.*?\});/m)[1])();
+  checks++; const t = ["sa", "ir", "iq", "kw", "ae", "qa", "om", "bh"].reduce((a, k) => a + P[k].o[2026], 0); if (t !== P[""].o[2026]) bad(`Golfo 2026: total ${P[""].o[2026]} != soma ${t}`);
+  for (const [pt, k] of [["Arábia Saudita", "sa"], ["Irã", "ir"], ["Iraque", "iq"], ["Kuwait", "kw"], ["Emirados Árabes", "ae"], ["Catar", "qa"]]) { const s = WP.c[pt].o, v = s[1][2026 - s[0]]; checks++; if (v !== P[k].o[2026]) bad(`world_prod ${pt} 2026: ${v} != atlas ${P[k].o[2026]}`); } }
 // 4) a conversão de produção não pode voltar: OIL/GAS/COMPPROD/world_prod não são multiplicados por KO/KG/20.08/WKO
 const files = [];
 for (const a of ["brasil", "eua", "russia", "oriente-medio"]) for (const f of [`atlas-${a}/index.html`, `atlas-${a}/dados.html`, `atlas-${a}/fluxos.js`, `atlas-${a}-mobile/m.js`]) files.push("public/" + f);

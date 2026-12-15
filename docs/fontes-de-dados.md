@@ -40,7 +40,7 @@ Não há fonte pública na base para: fluxo médio anual de dutos (o GEM dá cap
 | Produção de petróleo | kbpd | 1939–1952 | IBGE — Estatísticas do Século XX / Anuários Estatísticos do Brasil | A |
 | Produção de petróleo | kbpd | 1953–1964 | Petrobras — Relatórios Anuais, Form 20-F e Acervo Histórico | A |
 | Produção de petróleo | kbpd | 1965–2025 | Energy Institute, Statistical Review of World Energy 2026 | A |
-| Produção de petróleo | kbpd | 2026 | Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP) — Painel Dinâmico e Anuário Estatístico | C |
+| Produção de petróleo | kbpd | 2026 | EIA, Short-Term Energy Outlook, dezembro de 2026 (projeção) | C |
 | Produção de gás | Mm³/d | 1955–1969 | Petrobras — Relatórios Anuais, Form 20-F e Acervo Histórico | C |
 | Produção de gás | Mm³/d | 1970–2025 | Energy Institute, Statistical Review of World Energy 2026 | A |
 | Produção de gás | Mm³/d | 2026 | Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP) — Painel Dinâmico e Anuário Estatístico | C |
@@ -61,7 +61,8 @@ Não há fonte pública na base para: fluxo médio anual de dutos (o GEM dá cap
 | Exportação total de gás | bcm/ano | 2025 | Empresa de Pesquisa Energética (EPE) — Balanço Energético Nacional (BEN) e Plano Decenal de Expansão de Energia (PDE) | C |
 | Produção por empresa | kbpd | 1953–2002 | Petrobras — Relatórios Anuais, Form 20-F e Acervo Histórico | A |
 | Produção por empresa | kbpd | 2003–2025 | Relatórios anuais das operadoras (Petrobras, Shell, Equinor, TotalEnergies, PRIO, Brava, Eneva, Galp, Repsol, CNOOC, CNPC) e boletins da ANP | C |
-| Produção por bacia | kbpd e Mm³/d | 1939–2025 | Relatórios anuais das operadoras (Petrobras, Shell, Equinor, TotalEnergies, PRIO, Brava, Eneva, Galp, Repsol, CNOOC, CNPC) e boletins da ANP | C |
+| Produção por bacia | kbpd e Mm³/d | 1939–1996 | Relatórios anuais das operadoras (Petrobras, Shell, Equinor, TotalEnergies, PRIO, Brava, Eneva, Galp, Repsol, CNOOC, CNPC) e boletins da ANP | C |
+| Produção por bacia | kbpd e Mm³/d | 1997–2026 | ANP, dados abertos — produção de petróleo e LGN por estado e localização (baixado em 15/12/2026) | C |
 | Produção por campo | kbpd e Mm³/d | 1939–2026 | Relatórios anuais das operadoras (Petrobras, Shell, Equinor, TotalEnergies, PRIO, Brava, Eneva, Galp, Repsol, CNOOC, CNPC) e boletins da ANP | C |
 | Produção mundial e por país | kbpd e Mm³/d | 1900–1964 | The Shift Data Portal (antes de 1965 para petróleo e de 1970 para gás); Energy Institute depois | B |
 | Produção mundial e por país | kbpd e Mm³/d | 1965–2025 | Energy Institute, Statistical Review of World Energy 2026 | A |
@@ -109,10 +110,10 @@ Não há fonte pública na base para: fluxo médio anual de dutos (o GEM dá cap
 | --- | --- | --- | --- | --- |
 | Produção de petróleo | kbpd | 1912–1964 | The Shift Data Portal (antes de 1965 para petróleo e de 1970 para gás); Energy Institute depois | B |
 | Produção de petróleo | kbpd | 1965–2025 | Energy Institute, Statistical Review of World Energy 2026 | A |
-| Produção de petróleo | kbpd | 2026 | Energy Institute, Statistical Review of World Energy 2026 | C |
+| Produção de petróleo | kbpd | 2026 | EIA, Short-Term Energy Outlook, dezembro de 2026 (projeção) | C |
 | Produção de gás | Mm³/d | 1955–1969 | OPEP — Annual Statistical Bulletin | C |
 | Produção de gás | Mm³/d | 1970–2025 | Energy Institute, Statistical Review of World Energy 2026 | A |
-| Produção de gás | Mm³/d | 2026 | Energy Institute, Statistical Review of World Energy 2026 | C |
+| Produção de gás | Mm³/d | 2026 | Gás em 2026: sem projeção do EIA | C |
 | Preço do petróleo | US$/barril | 1900–1986 | Energy Institute, Statistical Review of World Energy 2026 | A |
 | Preço do petróleo | US$/barril | 1987–2025 | U.S. Energy Information Administration (EIA) — Spot Prices, Brent (RBRTE) | A |
 | Preço do petróleo | US$/barril | 2026 | U.S. Energy Information Administration (EIA) — Spot Prices, Brent (RBRTE) | C |
@@ -134,13 +135,13 @@ Não há fonte pública na base para: fluxo médio anual de dutos (o GEM dá cap
 
 | Série | Unidade | Anos | Fonte | Nível |
 | --- | --- | --- | --- | --- |
-| Produção de petróleo | kbpd | 1960–1984 | Anuários estatísticos soviéticos (fonte exata não registrada) | D |
+| Produção de petróleo | kbpd | 1960–1984 | Народное хозяйство РСФСР за 70 лет: статистический ежегодник (Москва: Финансы и статистика, 1987) | D |
 | Produção de petróleo | kbpd | 1985–2025 | Energy Institute, Statistical Review of World Energy 2026 | A |
 | Produção de petróleo | kbpd | 2026 | Energy Institute, Statistical Review of World Energy 2026 | C |
 | Produção de petróleo, Império/URSS | kbpd | 1895–1913 | Народное хозяйство в 1913 году (Petrogrado, 1914), p. 337–338 | A |
-| Produção de petróleo, Império/URSS | kbpd | 1914–1964 | Anuários estatísticos soviéticos (fonte exata não registrada) | D |
+| Produção de petróleo, Império/URSS | kbpd | 1914–1964 | Narodnoe khozyaistvo SSSR (anuários estatísticos da URSS) | D |
 | Produção de petróleo, Império/URSS | kbpd | 1965–1991 | Energy Institute, Statistical Review of World Energy 2026 | A |
-| Produção de gás | Mm³/d | 1960–1984 | Anuários estatísticos soviéticos (fonte exata não registrada) | D |
+| Produção de gás | Mm³/d | 1960–1984 | Народное хозяйство РСФСР за 70 лет: статистический ежегодник (Москва: Финансы и статистика, 1987) | D |
 | Produção de gás | Mm³/d | 1985–2025 | Energy Institute, Statistical Review of World Energy 2026 | A |
 | Produção de gás | Mm³/d | 2026 | Energy Institute, Statistical Review of World Energy 2026 | C |
 | Produção de gás, URSS | Mm³/d | 1960–1969 | Narodnoe khozyaistvo SSSR (anuários estatísticos da URSS) | A |

@@ -52,6 +52,10 @@ for (const p of S.PAISES) {
   } else prod[p.k] = { o: serie(p.n, "o"), g: serie(p.n, "g"), est: false };
   if (!prod[p.k].o || !prod[p.k].g) throw new Error("sem série de produção: " + p.n);
 }
+// Petróleo de 2026: projeção do EIA STEO por país (ver src.mjs); o total da região é a soma
+for (const [k, v] of Object.entries(S.PROJ_STEO_2026)) prod[k].o[2026] = v;
+// Gás do Catar em 2026: sem valor (a estimativa era anterior à guerra e o EIA STEO não traz gás por país); sem ele não há total do Golfo
+delete prod.qa.g[2026];
 const soma = (k) => {
   const o = {};
   const n = {};
@@ -417,4 +421,4 @@ fs.mkdirSync(OUT, { recursive: true });
 fs.writeFileSync(path.join(OUT, "data.js"), js);
 fs.writeFileSync(path.join(OUT, "rel.json"), JSON.stringify({ "": rel }));
 console.log(`data.js ${(js.length / 1024).toFixed(0)} KB · ${FIELDS.length} campos · ${PIPES.length} dutos`);
-console.log("Região, 2026 (est.):", prod[""].o[2026] == null ? "sem total de óleo (falta país)" : Math.round(prod[""].o[2026]) + " kbpd de óleo;", Math.round(prod[""].g[2026]), "Mm³/d de gás");
+console.log("Região, 2026 (est.):", prod[""].o[2026] == null ? "sem total de óleo (falta país)" : Math.round(prod[""].o[2026]) + " kbpd de óleo;", prod[""].g[2026] == null ? "sem total de gás (Catar sem valor)" : Math.round(prod[""].g[2026]) + " Mm³/d de gás");

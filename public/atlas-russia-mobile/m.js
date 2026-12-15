@@ -197,16 +197,18 @@ function showField(d){const Y=Math.min(YEAR,YMAX),v=fprodAt(d,Y),u=d.t==="oil"?"
  openSheet(`<h3>${esc(d.n)}</h3><div class="sub">${d.t==="oil"?"Petróleo":"Gás"} · ${esc(d.b||"")}${d.dy?` · descoberto em ${d.dy}`:""}${d.y?` · produz desde ${d.y}`:""}</div>
  <div class="big ${d.t==="oil"?"o":"g"}">${v>0?"≈ "+fmtN(v)+" "+u:"sem dado de produção"}</div><div class="sub">em ${YEAR}${cur?" · "+esc(cur[2]):""}</div>
  ${d.d?`<p>${esc(d.d)}</p>`:""}${notes.map(p=>`<p>${md(p)}</p>`).join("")}<b style="font-size:13px">Operadores</b>${opList(d.ops,YEAR)}`);}
+flowAt=(f=>(d,Y)=>GemUI.flow(f(d,Y),Y))(flowAt);
 function showPipe(d){const Y=Math.min(YEAR,YMAX),f=flowAt(d,Math.min(Y,2026)),s=pipeStatus(d,Y);
  const st={on:"em operação",dead:"parado ou destruído",plan:"planejado"}[s]||"";
  const ds=(Array.isArray(d.desc)?d.desc:[d.desc]).filter(Boolean);
  openSheet(`<h3>${esc(d.n)}</h3><div class="sub">${d.t==="oil"?"Oleoduto":"Gasoduto"} · desde ${d.y} · ${st}</div>
- ${f?`<div class="big ${d.t==="oil"?"o":"g"}">${f.v<0.5?"sem fluxo":(f.est?"≈ ":"")+nf(f.v)+" "+f.u}</div><div class="sub">fluxo médio em ${Math.min(YEAR,2026)}${f.est?" (estimado)":""}</div>`:""}
+ ${f?`<div class="big ${d.t==="oil"?"o":"g"}">${f.v<0.5?"sem fluxo":(f.est?"≈ ":"")+nf(f.v)+" "+f.u}</div><div class="sub">fluxo médio em ${Math.min(YEAR,2026)}${GemUI.label(f)}</div>`:""}
+ ${GemUI.block(d)}
  ${ds.slice(0,2).map(p=>`<p>${md(p)}</p>`).join("")}${d.ops?`<b style="font-size:13px">Operadores</b>${opList(d.ops,YEAR)}`:""}`);}
 function showSea(d){
  openSheet(`<h3>${esc(d.n)}</h3><div class="sub">${d.t==="oil"?"Rota marítima · petróleo":"Rota marítima · GNL"} · ${d.y}${d.y1?"–"+d.y1:"–hoje"}</div><p>${md(d.d||"")}</p>`);}
 function showLng(d){const o=d.op&&opAt(d.op,Math.min(YEAR,YMAX));
- openSheet(`<h3>${esc(d.n)}</h3><div class="sub">Terminal de GNL · ${esc(d.k||"")} · desde ${d.y}${d.cap?" · "+esc(d.cap):""}</div>${o?`<div class="sub">${esc(o[2])}</div>`:""}<p>${md(d.d||"")}</p>`);}
+ openSheet(`<h3>${esc(d.n)}</h3><div class="sub">Terminal de GNL · ${esc(d.k||"")} · desde ${d.y}${d.cap?" · "+esc(d.cap):""}</div>${o?`<div class="sub">${esc(o[2])}</div>`:""}${GemUI.block(d)}<p>${md(d.d||"")}</p>`);}
 function showChapters(){
  if(typeof TRAILS==="undefined"){openSheet("<h3>Capítulos</h3><p>Lista de capítulos indisponível.</p>");return;}
  const caps=TRAILS.filter(t=>t.cap),thems=TRAILS.filter(t=>!t.cap);
@@ -419,7 +421,8 @@ function readout(){const y=Math.min(DMAX,YEAR);let h=`<b>${YEAR}</b> · `;const 
   if(TG.fx&&interp(FX,y)!=null)P.push(`<span class="x">câmbio <b>₽ ${fmtN(interp(FX,y))}</b>/US$</span>`);}
  else{const k=CFUEL,u=k==="o"?"kbpd":"Mm³/d";
   if(CM==="b"){const rows=BASINS.filter(b=>BPROD[b.n]&&BPROD[b.n][k].length).map(b=>[b.n,bAt(BPROD[b.n][k],y)]).filter(r=>r[1]>0.5).sort((a,b)=>b[1]-a[1]);
-   P.push(rows.length?`total <b>${nf(d3.sum(rows,r=>r[1]))}</b> ${u} · ${rows.slice(0,2).map(r=>esc(r[0].replace(/ \(.*\)$/,""))+" "+nf(r[1])).join(", ")}`:"sem dado neste ano");}
+   const nac=y>1991?(k==="o"?OIL:GAS)[y]:null,av=nac!=null?` (com bacias de países vizinhos) · Rússia (${y>2025?"projeção":"EI"}) <b>${nf(nac)}</b>`:"";
+   P.push(rows.length?`${av?"bacias":"total"} <b>${nf(d3.sum(rows,r=>r[1]))}</b>${av} ${u} · ${rows.slice(0,2).map(r=>esc(r[0].replace(/ \(.*\)$/,""))+" "+nf(r[1])).join(", ")}`:"sem dado neste ano");}
   else if(CM==="e"){const e=eprod(y,k),rows=[...e.M].filter(r=>r[1]>0.5).sort((a,b)=>b[1]-a[1]);
    P.push(rows.length?`total <b>${nf(e.tot)}</b> ${u} · ${rows.slice(0,3).map(r=>cname(r[0])+" "+nf(r[1])).join(", ")}`:"sem dado neste ano");}
   else if(CM==="t"){const t=y>=1900?tradeAt(y):null;if(t){const E=t[k+"e"],I=t[k+"i"],cv=k==="g"?BCMD:1;const se0=d3.sum(E,r=>r[1]),tt=se0>0?interp(TTOT[k],y):null,se=tt!=null?Math.max(se0*cv,tt*cv):se0*cv,si=d3.sum(I,r=>r[1])*cv,net=se-si;
@@ -428,15 +431,17 @@ function readout(){const y=Math.min(DMAX,YEAR);let h=`<b>${YEAR}</b> · `;const 
    else{const parts=WHL.map(([c])=>[c==="Rússia"&&y<=1991?"URSS":c,wv(c==="Rússia"&&y<=1991?"URSS":c,k,y)]).filter(r=>r[1]!=null);P.push(parts.length?parts.map(r=>`${r[0]} <b>${nf(r[1])}</b>`).join(" · ")+" "+u:"sem dado neste ano");}}
   if(!P.length)P.push("sem dado neste ano");}
  el.innerHTML=h+P.join(" · ");}
-// fonte e notas
+// avisos de quebra de série (atlas-shared/breaks.js)
+const brkList=()=>window.CHART_BREAKS?CHART_BREAKS.get({oil:1,gas:1,oilT:1,gasT:1}):[];
+const brkHtml=()=>CM==="s"&&brkList().length?"<p><b>Quebras de série</b><br>"+brkList().map(b=>esc(b.t)).join("<br><br>")+"</p>":"";
 const SRC={
  s:"<b>Séries.</b> Produção: Energy Institute (Statistical Review 2026), Rosstat e EIA; Império 1895–1913: <i>Народное хозяйство в 1913 году</i> (linha tracejada: Império/URSS). Brent: Energy Institute (até 1986) e EIA (preço mensal, desde 1987). Câmbio: OECD via FRED. Petróleo em kbpd (barris por dia, com condensado e LGN); gás em Mm³/d (1 bcm/ano ≈ 2,74 Mm³/d).",
- b:"<b>Produção por bacia.</b> Toda a bacia, inclusive fora da Rússia depois de 1991. Estimativas (≈) interpoladas entre anos de referência, a partir de Energy Institute, Rosstat e da literatura (Gustafson, Yergin).",
+ b:"<b>Produção por bacia.</b> Toda a bacia, inclusive fora da Rússia depois de 1991: por isso a soma das bacias passa do total da Rússia (Cáspio e Cáucaso, Amu Darya, Dnieper-Donets e Cárpatos estão no todo ou em boa parte em países vizinhos). Estimativas (≈) interpoladas entre anos de referência, a partir de Energy Institute, Rosstat e da literatura (Gustafson, Yergin).",
  e:"<b>Produção por empresa.</b> Soma dos campos do atlas pela operadora do ano no gás; no petróleo, produção total de cada empresa na Rússia desde 1993 (≈), todo o total para o Estado de 1920 a 1992 e a Branobel estimada antes de 1918. “Outras” completa o total nacional.",
  t:"<b>Comércio por país.</b> Exportações (acima do zero) e importações (abaixo), séries anuais interpoladas entre anos de referência; “Outros” = total da fonte oficial menos os países listados. Gás em Mm³/d.",
  f:"<b>Fluxos (Sankey).</b> Produção e exportação total: Energy Institute (Statistical Review 2026) e anuários soviéticos; destino por país: dados do atlas; vazão por duto: operadoras quando publicada, senão estimativa do atlas. A divisão entre bacias, rotas e países é estimativa proporcional do atlas (≈). Bandeiras: flag-icons (MIT).",
  w:"<b>Produção mundial.</b> Energy Institute, <i>Statistical Review of World Energy</i> (até 2025; antes de 1965, The Shift Data Portal). Petróleo em kbpd (barris por dia, com condensado e LGN); gás em Mm³/d (bcm × 1000/365). A Rússia aparece desde 1985; até 1991 a linha tracejada é a URSS. Blocos: OPEP com os membros de cada ano; OPEP+ = OPEP mais 10 sócios do acordo de dez/2016."};
-$("#csrc").onclick=()=>openSheet(`<h3>Fonte e notas</h3><p>${SRC[CM]}</p>${window.FontesUI?FontesUI.celular(CM):""}<p><a href="/atlas-russia/dados.html?from=mobile" style="color:var(--verde);font-weight:700">Abrir tabela completa de dados e fontes →</a></p>`);
+$("#csrc").onclick=()=>openSheet(`<h3>Fonte e notas</h3><p>${SRC[CM]}</p>${window.FontesUI?FontesUI.celular(CM):""}${brkHtml()}<p><a href="/atlas-russia/dados.html?from=mobile" style="color:var(--verde);font-weight:700">Abrir tabela completa de dados e fontes →</a></p>`);
 // ---------- fluxos (Sankey: bacias → rotas → destinos) ----------
 const SK_CL={ru:"#8a8880",ally:"#7b6fe0",partner:"#2e9e5b",west:"#3b82e0",asia:"#d97706",oth:"#9aa0a6"};
 const SK_CORDER=["ru","ally","partner","west","asia","oth"];
@@ -800,7 +805,7 @@ function skTweenTo(tgt,instant){
  step(performance.now());}
 function skRender(instant){
  if(VIEW!=="chart"||CM!=="f"||!skSvgEl)return;
- let M=skBuild(CFUEL,Math.min(YEAR,2026),SK_DOM,SK_SEA);
+ let M=SankeyModo.model(skBuild,CFUEL,Math.min(YEAR,2026),SK_DOM,SK_SEA);
  if(SK_RESUMIDO&&!M.empty)M=skSummarize(M);
  SK_MODEL=M;
  if(M.empty){
@@ -861,8 +866,9 @@ function buildChips(){const el=$("#chips2");let h="";
  if(CM==="s")h+=tg("o","Prod. petróleo","oil")+tg("g","Prod. gás","gas")+tg("p","Brent")+tg("fx","Câmbio");
  else if(CM==="f"){
   h+=`<button data-sk="mode" class="${SK_RESUMIDO?"on":""}">${SK_RESUMIDO?"Resumido":"Detalhado"}</button>`;
-  h+=`<button data-sk="sea" class="${SK_SEA?"on":""}">Mar ${SK_SEA?"✓":"✕"}</button>`;
-  h+=`<button data-sk="dom" class="${SK_DOM?"on":""}">Interno ${SK_DOM?"✓":"✕"}</button>`;
+  h+=`<button data-sk="of" class="on">${SankeyModo.oficial()?"Oficial":"Esquemático"}</button>`;
+  if(!SankeyModo.oficial())h+=`<button data-sk="sea" class="${SK_SEA?"on":""}">Mar ${SK_SEA?"✓":"✕"}</button>`;
+  if(!SankeyModo.oficial())h+=`<button data-sk="dom" class="${SK_DOM?"on":""}">Interno ${SK_DOM?"✓":"✕"}</button>`;
   h+=`<button data-sk="scale" class="${SK_FIXED?"on":""}">Escala: ${SK_FIXED?"fixa":"ano"}</button>`;
  }
  else if(CM==="w")h+=`<button data-w="p" class="${WV==="p"?"on":""}">Países</button><button data-w="b" class="${WV==="b"?"on":""}">Blocos</button>`;
@@ -876,6 +882,7 @@ $("#chips2").onclick=e=>{const b=e.target.closest("button");if(!b)return;
  if(b.dataset.sk){
   const k=b.dataset.sk;
   if(k==="mode")SK_RESUMIDO=!SK_RESUMIDO;
+  else if(k==="of")SankeyModo.toggle();
   else if(k==="sea")SK_SEA=!SK_SEA;
   else if(k==="dom")SK_DOM=!SK_DOM;
   else if(k==="scale")SK_FIXED=!SK_FIXED;

@@ -110,12 +110,13 @@ window.FontesUI=(function(){
  /* ---------- celular: complemento do ⓘ ---------- */
  function celular(modo){
   var S=srcs(),h="",id=(location.pathname.match(/atlas-(brasil|eua|russia|oriente-medio)/)||[])[1];
+  var link='<p><a href="/atlas-'+id+'/dados.html?from=mobile#fontes" style="color:var(--verde);font-weight:700">Fontes por situação →</a></p>';
   if(modo==="t"||modo==="f"){
    var ts=typeof TSRC!=="undefined"?TSRC:[],om=id==="oriente-medio";
    if(ts.length)h+="<h3>Fonte do comércio, por período</h3>"+ts.map(function(r,i){
     var p=om?(r[0]+(ts[i+1]?(ts[i+1][0]-1>r[0]?"–"+(ts[i+1][0]-1):""):" em diante")):((i?ts[i-1][0]+1:"…")+"–"+r[0]);
     return '<p style="font-size:13px"><b>'+p+"</b> · petróleo: "+esc(r[1])+". Gás: "+esc(r[2])+".</p>";}).join("");
-   return h;
+   return link+h;
   }
   var ks=modo==="e"?["COMP"]:modo==="b"?["BAS"]:modo==="w"?["WORLD"]:["OIL","OILT","GAS","GAST","PRICE","FX"];
   var rot={OIL:"Petróleo",OILT:"Petróleo, Império/URSS",GAS:"Gás",GAST:"Gás, URSS",PRICE:"Brent",FX:"Câmbio",COMP:"Empresas",BAS:"Bacias",WORLD:"Mundo"};
@@ -124,9 +125,11 @@ window.FontesUI=(function(){
     return '<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:'+t.c+'"></span> '+anos(r)+": "+esc(nomeFonte(r[2]))+" ("+t.n+")";}).join("<br>")+"</p>";
   });
   if(h)h="<h3>Fonte por ano</h3>"+h;
-  if(modo==="s"){var q=(window.CHART_BREAKS&&CHART_BREAKS.all[id])||[];
-   if(q.length)h+="<h3>Quebras de série</h3>"+q.map(function(b){return '<p style="font-size:13px">⚠ '+esc(b.t)+"</p>";}).join("");}
-  return h;
+  return link+h;
  }
+ // acesso direto à tabela: link no botão Fontes do atlas; dados.html#fontes abre na aba Fontes
+ var pop=document.querySelector("#popSrc h3");
+ if(pop&&!document.getElementById("fontesSit"))pop.insertAdjacentHTML("afterend",'<p><a id="fontesSit" href="dados.html#fontes" style="display:inline-block;font-weight:700;padding:5px 10px;border:1px solid currentColor;border-radius:8px;text-decoration:none;color:var(--verde)">Fontes por situação →</a></p>');
+ if(location.hash==="#fontes"&&/dados\.html$/.test(location.pathname))addEventListener("load",function(){if(typeof setTab==="function")setTab("src");});
  return {cobertura:cobertura,dados:dados,situacao:situacao,celular:celular,tabela:tabela,linhasSerie:linhasSerie};
 })();

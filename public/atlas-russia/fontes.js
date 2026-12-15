@@ -3,9 +3,11 @@
    SERIES_SRC: série → [[desde, até, código da fonte, tipo, nível], ...]
    tipo: "of" oficial · "esp" oficial por espelho · "est" estimativa (≈) · "conf" fonte exata a registrar. Nível: A–D. */
 var FONTES={
+ "GEM":{"n":"Global Energy Monitor — Global Oil Infrastructure Tracker e Global Gas Infrastructure Tracker","d":"Capacidade nominal, extensão, países, proprietários e operador de dutos e terminais de GNL (campo gem de PIPES e LNG; nível A). GOIT, oleodutos de petróleo e LGN, edição de jun/2026; GGIT, gasodutos e terminais de GNL, edição de out/2026. Licença CC BY 4.0. O GEM não publica vazão: o fluxo médio anual (FLOW) segue sendo estimativa do atlas (nível C), salvo as séries marcadas m:d. Correspondência entre nomes: scripts/gem-build/mapa.mjs."},
  "NK13":{"n":"Народное хозяйство в 1913 году (Petrogrado, 1914), p. 337–338","d":"Produção anual do Império em milhões de puds, convertida em toneladas."},
  "NKS":{"n":"Narodnoe khozyaistvo SSSR (anuários estatísticos da URSS)","d":"Produção de petróleo e gás da URSS e da RSFSR."},
- "SOV":{"n":"Anuários estatísticos soviéticos (fonte exata não registrada)","d":"Valores compatíveis com os anuários; falta registrar edição e página."},
+ "SOV":{"n":"Narodnoe khozyaistvo SSSR (anuários estatísticos da URSS)","d":"Petróleo da URSS de 1914 a 1964. Pontos compatíveis com a série dos anuários; edição e página de cada ponto ainda não conferidas."},
+ "NKR70":{"n":"Народное хозяйство РСФСР за 70 лет: статистический ежегодник (Москва: Финансы и статистика, 1987)","d":"Produção da RSFSR (a república russa dentro da URSS, não a URSS inteira) em 1960, 1965, 1970, 1975 e 1980: petróleo com condensado em toneladas (convertido a 7,33 barris/t) e gás natural em bcm. É o anuário retrospectivo da RSFSR que cobre esses anos; página e valores ainda não conferidos no exemplar. No gráfico Mundo, antes de 1985 aparece só a URSS."},
  "RS":{"n":"Rosstat / Ministério da Energia da Rússia (fonte exata não registrada)","d":"Valores no padrão russo (gás medido a 20 °C). Desde 30/11/2026 petróleo e gás usam o Energy Institute; Rosstat não é mais usado nas séries nacionais."},
  "EIA":{"n":"U.S. Energy Information Administration (EIA) — Spot Prices, Brent (RBRTE)","d":"Preço spot do Brent, série mensal; vale desde maio de 1987. Antes disso, a série emendada do Energy Institute (até 1986). A média de 1987 usa só maio a dezembro."},
  "EI":{"n":"Energy Institute, Statistical Review of World Energy 2026","d":"Planilha oficial. Produção em barris/dia (aba Oil Production - barrels: bruto, condensado e LGN) e gás em bcm × 1000/365 (Mm³/d), comércio (abas Oil trade movements e Gas - Trade movements) e preços (Brent emendado: EUA até 1944, Arabian Light 1945–1983, Brent desde 1984)."},
@@ -26,9 +28,9 @@ var FONTES={
  "TRD":{"n":"Comércio por país: fonte do ano no quadro TSRC de data.js","d":"Veja a coluna “Fonte do ano”."}
 };
 var SERIES_SRC={
- "OIL":[[1960,1984,"SOV","conf","D"],[1985,2025,"EI","of","A"],[2026,2026,"EI","est","C"]],
+ "OIL":[[1960,1984,"NKR70","conf","D"],[1985,2025,"EI","of","A"],[2026,2026,"EI","est","C"]],
  "OILT":[[1895,1913,"NK13","of","A"],[1914,1964,"SOV","conf","D"],[1965,1991,"EI","of","A"]],
- "GAS":[[1960,1984,"SOV","conf","D"],[1985,2025,"EI","of","A"],[2026,2026,"EI","est","C"]],
+ "GAS":[[1960,1984,"NKR70","conf","D"],[1985,2025,"EI","of","A"],[2026,2026,"EI","est","C"]],
  "GAST":[[1960,1969,"NKS","of","A"],[1970,1991,"EI","of","A"]],
  "PRICE":[[1900,1986,"EI","of","A"],[1987,2025,"EIA","of","A"],[2026,2026,"EIA","est","C"]],
  "FX":[[1993,2025,"OECD","of","A"]],

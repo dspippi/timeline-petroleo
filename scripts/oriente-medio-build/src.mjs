@@ -29,6 +29,14 @@ export const PROD_EXTRA = {
         g: [[2026, 49]] },
 };
 
+// Projeção de petróleo de 2026 pelo EIA STEO de dezembro de 2026 (modelagem de 03/12/2026), líquidos totais:
+// valor de 2025 do atlas (EI; Bahrein: estimativa) × (STEO 2026 / STEO 2025) de cada país. O total do Golfo é a soma dos oito.
+// https://www.eia.gov/outlooks/steo/pdf/steo_full.pdf · sha256 c7ae559c6b1793a3e39ed30a0ffae867df4e5b56a705239eb51d8c2d7adfe2d5
+// Emirados, Catar e Omã: média anual da Table 3b. Bahrein: média anual da Table 3c.
+// Arábia Saudita, Irã, Iraque e Kuwait: Table 3c publica só o 1º–3º tri de 2026 por país; o 4º tri é o 3º tri × 1.1488,
+// fator que leva a soma dos quatro ao 4º tri do total da OPEP (26,60) com os demais membros no nível do 3º tri (6.37).
+export const PROJ_STEO_2026 = {sa: 9548, ir: 4091, iq: 3160, kw: 1893, ae: 4052, qa: 811, om: 1091, bh: 23};
+
 // Governantes: [nome, início, fim, título]. Anos fracionários = meados do ano.
 export const LIDERES = {
   "": [ // visão Região: a potência/ordem dominante
