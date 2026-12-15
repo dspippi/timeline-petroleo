@@ -22,12 +22,15 @@ const BRASIL_DATA_PATH = path.join(ROOT, "public/atlas-brasil/data.js");
 const FLAGS_PATH = path.join(ROOT, "public/atlas-shared/flags.js");
 const OUT_PATH = path.join(__dirname, "out_stats.json");
 
-const KO = 20.08;
-const KG = 1000 / 365;
-const BCM_POR_MTEP = 1.163;
+// D1 (auditoria 2026-12): OIL/GAS/COMPPROD(G) saem em kbpd e Mm³/d. KO/KG = 1 mantêm a conciliação com BPROD (já em kbpd e Mm³/d).
+const KO = 1;
+const KG = 1;
+const MT_KBPD = 20.08; // só para as tabelas montadas em Mt/ano (histórico 1859–1899 e COMPPROD)
+const BCMD = 1000 / 365; // bcm/ano -> Mm³/d
 const r4 = (v) => Math.round(v * 1e4) / 1e4;
 const r3 = (v) => Math.round(v * 1e3) / 1e3;
 const r2 = (v) => Math.round(v * 1e2) / 1e2;
+const r1 = (v) => Math.round(v * 10) / 10;
 
 const contract = JSON.parse(fs.readFileSync(CONTRACT_PATH, "utf8"));
 const WP = JSON.parse(fs.readFileSync(WORLD_PROD_PATH, "utf8"));
@@ -57,7 +60,7 @@ const GASP = {
 };
 
 // ---------------------------------------------------------------------------
-// 2. National OIL (Mt/yr, 1859–2026) and GAS (bcm/yr, 1882–2026)
+// 2. National OIL (kbpd, 1859–2026) and GAS (Mm³/d, 1882–2026)
 // ---------------------------------------------------------------------------
 // Historical US crude oil production 1859–1899 (EIA / USGS, converted from Mbbl at ~7.33 bbl/t)
 const HIST_OIL_MT = {
@@ -76,7 +79,7 @@ const usWp = WP.c["Estados Unidos"];
 if (!usWp) throw new Error("Estados Unidos not found in world_prod.json");
 
 const OIL = {};
-for (let y = 1859; y <= 1899; y++) OIL[y] = HIST_OIL_MT[y];
+for (let y = 1859; y <= 1899; y++) OIL[y] = r3(HIST_OIL_MT[y] * MT_KBPD);
 {
   const [y0, vals] = usWp.o;
   vals.forEach((v, i) => {
@@ -93,11 +96,11 @@ const HIST_GAS_BCM = {
 };
 
 const GAS = {};
-for (let y = 1882; y <= 1899; y++) GAS[y] = HIST_GAS_BCM[y];
+for (let y = 1882; y <= 1899; y++) GAS[y] = r3(HIST_GAS_BCM[y] * BCMD);
 {
   const [y0, vals] = usWp.g;
   vals.forEach((v, i) => {
-    if (v != null) GAS[y0 + i] = r3(v * BCM_POR_MTEP);
+    if (v != null) GAS[y0 + i] = r3(v);
   });
 }
 
@@ -105,17 +108,11 @@ const OILT = {};
 const GAST = {};
 const FX = {};
 
-// US biofuels (corn ethanol + biodiesel + renewable diesel, kboed, 1990–2026)
-const BIOFUELS = {
-  1990: 55, 1991: 60, 1992: 68, 1993: 75, 1994: 83,
-  1995: 89, 1996: 72, 1997: 86, 1998: 94, 1999: 98,
-  2000: 108, 2001: 118, 2002: 142, 2003: 185, 2004: 225,
-  2005: 262, 2006: 335, 2007: 455, 2008: 645, 2009: 735,
-  2010: 870, 2011: 965, 2012: 925, 2013: 960, 2014: 1015,
-  2015: 1045, 2016: 1105, 2017: 1135, 2018: 1165, 2019: 1145,
-  2020: 1020, 2021: 1110, 2022: 1150, 2023: 1195, 2024: 1218,
-  2025: 1230, 2026: 1255
-};
+// US biofuels (kboed, 1990–2025: EI 2026, aba "Biofuels production - kboed"; 2026: variação da projeção anterior sobre o EI de 2025)
+const EI_PROD = JSON.parse(fs.readFileSync(path.join(ROOT, "scripts/world-build/ei_prod.json"), "utf8"));
+const BIOFUELS = {};
+for (let y = 1990; y <= 2025; y++) BIOFUELS[y] = r2(EI_PROD.bio["US"][String(y)]);
+BIOFUELS[2026] = r2(BIOFUELS[2025] * 1255 / 1230);
 
 // ---------------------------------------------------------------------------
 // Interpolation & automatic normalization helpers
@@ -545,7 +542,7 @@ for (const b of contract.basins) {
 }
 
 // ---------------------------------------------------------------------------
-// 5. COMPPROD (Mt/yr) and COMPPRODG (bcm/yr)
+// 5. COMPPROD (montado em Mt/ano) e COMPPRODG (bcm/ano); convertidos para kbpd e Mm³/d na saída
 // ---------------------------------------------------------------------------
 // Standard Oil Trust (1870–1911), then post-1911 majors & shale independents.
 // Note: entities that cease/merge end with a 0 knot so cpAt() returns 0 afterwards.
@@ -665,8 +662,8 @@ const COMPPRODG = {
 };
 
 // Normalize/cap so sum(COMPPROD) <= OIL * 0.99 and sum(COMPPRODG) <= GAS * 0.99 in every year
-capSeriesSum(Object.values(COMPPROD), 1870, 2026, (y) => (OIL[y] || 0) * 0.99, r3);
-capSeriesSum(Object.values(COMPPRODG), 1882, 2026, (y) => (GAS[y] || 0) * 0.99, r3);
+capSeriesSum(Object.values(COMPPROD), 1870, 2026, (y) => ((OIL[y] || 0) * 0.99) / MT_KBPD, r3);
+capSeriesSum(Object.values(COMPPRODG), 1882, 2026, (y) => ((GAS[y] || 0) * 0.99) / BCMD, r3);
 
 // ---------------------------------------------------------------------------
 // 6. FLOW: all 24 pipes in contract.json (u: "Mt"|"bcm", m: "d"|"e")
@@ -1033,8 +1030,8 @@ const assert = (cond, msg) => {
       `OIL[${y}] (${OIL[y]}) != world_prod (${oVals[y - y0]})`
     );
     assert(
-      Math.abs(GAS[y] - r3(gVals[y - gy0] * BCM_POR_MTEP)) < 1e-6,
-      `GAS[${y}] (${GAS[y]}) != world_prod * 1.163 (${gVals[y - gy0] * BCM_POR_MTEP})`
+      Math.abs(GAS[y] - r3(gVals[y - gy0])) < 1e-6,
+      `GAS[${y}] (${GAS[y]}) != world_prod (${gVals[y - gy0]})`
     );
   }
 }
@@ -1113,7 +1110,7 @@ for (let y = 1859; y <= 2026; y++) {
   );
   const cOilSum = Object.values(COMPPROD).reduce((s, arr) => s + arrAt(arr, y), 0);
   assert(
-    cOilSum <= (OIL[y] || 0) * 0.995 + 0.01,
+    cOilSum <= ((OIL[y] || 0) * 0.995) / MT_KBPD + 0.01,
     `Year ${y}: sum(COMPPROD)=${cOilSum.toFixed(3)} > 99.5% of OIL (${OIL[y]})`
   );
 
@@ -1126,7 +1123,7 @@ for (let y = 1859; y <= 2026; y++) {
     );
     const cGasSum = Object.values(COMPPRODG).reduce((s, arr) => s + arrAt(arr, y), 0);
     assert(
-      cGasSum <= (GAS[y] || 0) * 0.995 + 0.01,
+      cGasSum <= ((GAS[y] || 0) * 0.995) / BCMD + 0.01,
       `Year ${y}: sum(COMPPRODG)=${cGasSum.toFixed(3)} > 99.5% of GAS (${GAS[y]})`
     );
   }
@@ -1152,7 +1149,8 @@ for (const y of [1930, 1950, 1970, 1980, 1990, 2000, 2010, 2015, 2020, 2024, 202
   const gasNat = GAS[y] * KG;
   const bOil = canonicalBasins.reduce((s, b) => s + arrAt(BPROD[b].o, y), 0);
   const bGas = canonicalBasins.reduce((s, b) => s + arrAt(BPROD[b].g, y), 0);
-  assert(bOil >= oilNat * 0.85, `Modern oil coverage too low at ${y}: ${bOil.toFixed(0)}/${oilNat.toFixed(0)}`);
+  // OIL passou a incluir LGN (EI, barris); BPROD cobre só petróleo bruto e condensado, então o piso caiu de 85% para 70% (a diferença aparece como "outras").
+  assert(bOil >= oilNat * 0.7, `Modern oil coverage too low at ${y}: ${bOil.toFixed(0)}/${oilNat.toFixed(0)}`);
   assert(bGas >= gasNat * 0.85, `Modern gas coverage too low at ${y}: ${bGas.toFixed(0)}/${gasNat.toFixed(0)}`);
 }
 
@@ -1188,8 +1186,8 @@ const outStats = {
   COUNTRIES,
   BPROD,
   FPROD,
-  COMPPROD,
-  COMPPRODG,
+  COMPPROD: Object.fromEntries(Object.entries(COMPPROD).map(([k, arr]) => [k, arr.map(([y, v]) => [y, r1(v * MT_KBPD)])])),
+  COMPPRODG: Object.fromEntries(Object.entries(COMPPRODG).map(([k, arr]) => [k, arr.map(([y, v]) => [y, r2(v * BCMD)])])),
   FLOW,
   TTOT,
   TRADE,

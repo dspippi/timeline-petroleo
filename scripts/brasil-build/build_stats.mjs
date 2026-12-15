@@ -15,8 +15,10 @@ const OUT_PATH = path.join(__dirname, "out_stats.json");
 const RUSSIA_DATA_PATH = path.join(ROOT, "public/atlas-russia/data.js");
 const EI_XLSX_PATH = "b:/Obsidian Sync PKA - Calegari/1 Projects/Atlas Geopolítico da Energia — Professor IA/Arquivos de Apoio/EI-Stats-Review-ALL-data.xlsx";
 
-const KO = 20.08;
-const KG = 1000 / 365;
+// D1 (auditoria 2026-12): OIL/GAS/COMPPROD já são guardados em kbpd e Mm³/d; KO/KG ficam em 1 só para o código legado de conciliação.
+const KO = 1;
+const KG = 1;
+const BCMD = 1000 / 365; // bcm/ano -> Mm³/d
 
 const contract = JSON.parse(fs.readFileSync(CONTRACT_PATH, "utf8"));
 
@@ -62,7 +64,7 @@ const eiGasBcm = extractYearRow("Gas Production - Bcm", "Brazil", 1970, 2024);
 const eiBioKboed = extractYearRow("Biofuels production - kboed", "Brazil", 1990, 2024);
 
 // Historical pre-1965 Brazilian crude oil production (ANP / IBGE / Petrobras)
-// Stored in Atlas-normalized Mt/yr (kbpd / KO) so OIL[y] * 20.08 matches kbpd.
+// Guardado em kbpd (D1).
 const HIST_OIL_KBPD = {
   1939: 0.01, 1940: 0.01, 1941: 0.02, 1942: 0.09, 1943: 0.13, 1944: 0.16,
   1945: 0.22, 1946: 0.18, 1947: 0.27, 1948: 0.39, 1949: 0.30, 1950: 0.93,
@@ -76,13 +78,13 @@ for (let y = 1939; y <= 1964; y++) {
   OIL[y] = Number((HIST_OIL_KBPD[y] / KO).toFixed(4));
 }
 for (let y = 1965; y <= 2024; y++) {
-  // Store kbpd / KO so OIL[y] * 20.08 reproduces EI "Oil Production - barrels" exactly
+  // kbpd exatos da aba "Oil Production - barrels" do EI
   OIL[y] = Number((eiOilKbpd[y] / KO).toFixed(3));
 }
-// 2025 estimate: ANP record ~3,775 kbpd (~188.0 Mt at KO=20.08) as Búzios reaches 1 Mbpd
-OIL[2025] = 188.0;
-// 2026 estimate: ANP Jan-Oct 2026 ~4,350 kbpd (~216.6 Mt) driven by Búzios/Mero FPSOs
-OIL[2026] = 216.6;
+// 2025: EI 2026 (3.881 kbpd, bruto + condensado + LGN); o ANP (só bruto) dava 3.775 kbpd.
+OIL[2025] = 3881;
+// 2026: projeção = média jan–jul/2026 da ANP (4.268 kbpd); atualizar com o último boletim publicado.
+OIL[2026] = 4268;
 
 // Historical pre-1970 marketed associated gas (Recôncavo local industrial use) + EI 1970-2024 + 2025 est.
 const HIST_GAS_BCM = {
@@ -92,21 +94,20 @@ const HIST_GAS_BCM = {
 };
 const GAS = {};
 for (let y = 1955; y <= 1969; y++) {
-  GAS[y] = HIST_GAS_BCM[y];
+  GAS[y] = Number((HIST_GAS_BCM[y] * BCMD).toFixed(3)); // bcm -> Mm³/d
 }
 for (let y = 1970; y <= 2024; y++) {
-  GAS[y] = Number(eiGasBcm[y].toFixed(3));
+  GAS[y] = Number((eiGasBcm[y] * BCMD).toFixed(2));
 }
-// 2025 estimate: Rota 3 / Itaboraí UPGN ramp-up lifts marketed gas to ~24.5 bcm (~67.1 Mm3/d)
-GAS[2025] = 24.5;
-// 2026 estimate: ~28.5 bcm (~78 Mm3/d) with Rota 3 full ramp-up
-GAS[2026] = 28.5;
+// 2025: EI 2026 (26,57 bcm = 73 Mm³/d). 2026: projeção de ≈ 28,5 bcm (≈ 78 Mm³/d) com a Rota 3 em plena carga.
+GAS[2025] = Number((26.57 * BCMD).toFixed(2));
+GAS[2026] = Number((28.5 * BCMD).toFixed(2));
 
 const BIOFUELS = {};
 for (let y = 1990; y <= 2024; y++) {
   BIOFUELS[y] = Number(eiBioKboed[y].toFixed(2));
 }
-BIOFUELS[2025] = 528.0; // EPE/ANP 2025 ethanol + biodiesel growth
+BIOFUELS[2025] = 506.5; // EI 2026 (Biofuels production - kboed)
 BIOFUELS[2026] = 550.0; // 2026 est.
 
 const OILT = {};
@@ -547,7 +548,7 @@ function reconcileFieldsToBasins() {
 reconcileFieldsToBasins();
 
 // ---------------------------------------------------------------------------
-// 6. COMPPROD (Mt/year) — reconciled so sum <= OIL[y]
+// 6. COMPPROD — montado em Mt/ano (fontes das empresas) e convertido para kbpd (x 20,08) na saída; soma <= OIL[y]
 // ---------------------------------------------------------------------------
 const COMPPROD = {
   petrobras: [
@@ -591,8 +592,9 @@ const COMPPROD = {
 };
 
 // Enforce sum(COMPPROD) <= OIL[y] strictly for every year 1953-2025
+const MT_KBPD = 20.08; // só para COMPPROD, que as fontes trazem em Mt/ano
 for (let y = 1953; y <= 2025; y++) {
-  const nat = OIL[y];
+  const nat = OIL[y] / MT_KBPD;
   let sum = 0;
   for (const k of Object.keys(COMPPROD)) sum += arrAt(COMPPROD[k], y);
   if (sum > nat) {
@@ -932,7 +934,7 @@ for (let y = 1939; y <= 2025; y++) {
   }
   if (y >= 1953) {
     const cSum = Object.values(COMPPROD).reduce((s, arr) => s + arrAt(arr, y), 0);
-    assert(cSum <= OIL[y] + 0.01, `COMPPROD sum (${cSum.toFixed(2)}) > OIL[${y}] (${OIL[y]})`);
+    assert(cSum <= OIL[y] / MT_KBPD + 0.01, `COMPPROD sum (${cSum.toFixed(2)} Mt) > OIL[${y}] (${OIL[y]} kbpd)`);
   }
 }
 
@@ -968,7 +970,7 @@ const outStats = {
   COUNTRIES,
   BPROD,
   FPROD,
-  COMPPROD,
+  COMPPROD: Object.fromEntries(Object.entries(COMPPROD).map(([k, arr]) => [k, arr.map(([y, v]) => [y, Number((v * MT_KBPD).toFixed(1))])])),
   FLOW,
   TTOT,
   TRADE,
