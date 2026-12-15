@@ -29,6 +29,14 @@ export const PROD_EXTRA = {
         g: [[2026, 49]] },
 };
 
+// Projeção 2026 pelo EIA STEO de dezembro de 2026 (modelagem de 03/12/2026), líquidos totais, aplicada como variação sobre o valor do EI de 2025.
+// https://www.eia.gov/outlooks/steo/pdf/steo_full.pdf · sha256 c7ae559c6b1793a3e39ed30a0ffae867df4e5b56a705239eb51d8c2d7adfe2d5
+// Catar: Table 3b, 0,83 (2026) / 1,88 (2025) × 1.838 kbpd (EI 2025).
+// Golfo: 24,38 / 30,515 (= 0,799) × 30.895 kbpd (soma 2025 do atlas). 24,38 = Arábia Saudita, Irã, Iraque e Kuwait 18,27
+// (Table 3c, 1º–3º tri; 4º tri = total OPEP menos os demais membros no nível do 3º tri) + Emirados 4,18 + Catar 0,83 + Omã 1,10 (Table 3b);
+// o Bahrein fica fora da razão. O total NÃO é a soma dos países: o 2026 dos outros países ainda é estimativa anterior à guerra.
+export const PROJ_STEO_2026 = { paises: { qa: 811 }, regiao: 24680 };
+
 // Governantes: [nome, início, fim, título]. Anos fracionários = meados do ano.
 export const LIDERES = {
   "": [ // visão Região: a potência/ordem dominante

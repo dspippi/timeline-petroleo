@@ -61,6 +61,9 @@ const soma = (k) => {
 };
 // Sem preenchimento: ano sem valor do país fica sem valor (não repete o ano anterior). A soma da região só existe nos anos em que os oito países têm valor.
 prod[""] = { o: soma("o"), g: soma("g") };
+// Projeções de 2026 pelo EIA STEO (ver src.mjs); o total da região vem do STEO, não da soma
+for (const [k, v] of Object.entries(S.PROJ_STEO_2026.paises)) prod[k].o[2026] = v;
+prod[""].o[2026] = S.PROJ_STEO_2026.regiao;
 
 // ---------- entidades no formato do motor ----------
 const nomePais = {

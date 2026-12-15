@@ -6,6 +6,7 @@ var FONTES={
  EIA:{n:"U.S. Energy Information Administration (EIA) — Spot Prices, Brent (RBRTE)",d:"Preço spot do Brent, série mensal; vale desde maio de 1987. Antes disso, a série emendada do Energy Institute (até 1986). A média de 1987 usa só maio a dezembro."},
  EI:{n:"Energy Institute, Statistical Review of World Energy 2026",d:"Arábia Saudita, Irã, Iraque, Kuwait, Emirados, Catar e Omã (petróleo e gás) e Bahrein (gás): Produção em barris/dia (aba Oil Production - barrels: petróleo bruto, condensado e LGN) e gás natural comercializado em bcm (Gas Production - Bcm), convertido em Mm³/d (× 1000/365); biocombustíveis em kboed; preços internacionais (Brent emendado) e gás (TTF/UE e JKM). O petróleo do Bahrein não consta do EI: estimativa por pontos (EIA International Energy Statistics e relatórios da Bapco)."},
  OWID:{n:"The Shift Data Portal (antes de 1965 para petróleo e de 1970 para gás); Energy Institute depois",d:"Usado no gráfico Mundo: antes do início da série do Energy Institute, vem em Mtep (TWh) e foi convertido uma vez para kbpd (× 20,08) e Mm³/d (× 3,1863). Na troca de fonte (1965 e 1970) há um aviso no gráfico."},
+ STEO:{n:"EIA, Short-Term Energy Outlook, dezembro de 2026 (projeção)",d:"Petróleo em 2026. Catar (811 kbpd): variação 2025→2026 dos líquidos totais na Table 3b (1,88 → 0,83 Mb/d) sobre o valor do Energy Institute de 2025. Total do Golfo (24.680 kbpd): variação dos líquidos totais dos produtores do Golfo nas Tables 3b e 3c (≈ −20%; o 4º trimestre dos membros da OPEP é derivado do total da OPEP) sobre a soma de 2025; não é a soma dos países, porque o 2026 dos demais ainda é estimativa anterior à guerra. Versão com modelagem de 03/12/2026, https://www.eia.gov/outlooks/steo/pdf/steo_full.pdf, sha256 c7ae559c6b1793a3."},
  OPEC:{n:"OPEP — Annual Statistical Bulletin",d:"Histórico de produção, exportações e capacidade dos países membros do Golfo Pérsico. Exportações de petróleo bruto 1980–2025: Annual Statistical Bulletin 2026, Table 5.2 (kbpd; pode incluir condensado de campo e volumes em trânsito); Omã, que não é membro, consta da mesma tabela. Os parceiros do UN Comtrade dividem esse total; a diferença é \"outros/não informado\"."},
  JODI:{n:"Joint Organisations Data Initiative (JODI Oil & Gas)",d:"Exportações, importações e refino mensais/anuais reportados pelos países do Golfo."},
  GIIGNL:{n:"GIIGNL — The LNG Industry (relatórios anuais)",d:"Fluxos anuais de GNL por país exportador (Catar, Omã, Emirados) e importador (Kuwait, Ásia, Europa)."},
@@ -16,7 +17,7 @@ var FONTES={
  COMTRADE:{n:"UN Comtrade (Divisão de Estatística da ONU), comtradeplus.un.org",d:"Petróleo bruto (HS 2709) e gás natural e GNL (HS 271111, 271121), em toneladas, 1988–2024. Exportação declarada pelo país ou, no espelho, importação declarada pelos parceiros. Conversão a 7,33 barris por t e ≈1,36 bcm por Mt de GNL. Não inclui triangulação nem contrabando."}
 };
 var SERIES_SRC={
- OIL:[[1912,1964,"OWID","of"],[1965,2025,"EI","of"],[2026,2026,"EI","est"]],
+ OIL:[[1912,1964,"OWID","of"],[1965,2025,"EI","of"],[2026,2026,"STEO","est"]],
  GAS:[[1955,1969,"OPEC","est"],[1970,2025,"EI","of"],[2026,2026,"EI","est"]],
  PRICE:[[1900,1986,"EI","of"],[1987,2025,"EIA","of"],[2026,2026,"EIA","est"]],
  FX:[[1970,2025,"IMF","est"]],
