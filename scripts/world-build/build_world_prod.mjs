@@ -36,7 +36,7 @@ function serie(oldArr, eiName, k) {
   while (vals.length && vals[vals.length - 1] == null) vals.pop();
   return [start, vals];
 }
-const out = { u: "kbpd / Mm³/d", src: "Energy Institute, Statistical Review of World Energy 2026 (petróleo: barris/dia, bruto + condensado + LGN; gás: bcm convertidos em Mm³/d). Antes de 1965 (petróleo) e 1970 (gás): The Shift Data Portal. 2026: estimativa (variação das projeções EIA STEO/ANP/OPEP sobre o valor do EI de 2025).",
+const out = { u: "kbpd / Mm³/d", src: "Energy Institute, Statistical Review of World Energy 2026 (petróleo: barris/dia, bruto + condensado + LGN; gás: bcm convertidos em Mm³/d). Antes de 1965 (petróleo) e 1970 (gás): The Shift Data Portal, exceto Brasil (série do atlas do Brasil: IBGE e Petrobras no petróleo; estimativa de gás comercializado) e URSS nos anos com ponto no atlas da Rússia. Rússia desde 1985; até 1984 o produtor é a URSS (a RSFSR está só no atlas da Rússia); URSS de 1985 a 1991: \"Total CIS\" do Energy Institute, que se sobrepõe à Rússia e não deve ser somada a ela. 2026: estimativa (variação das projeções EIA STEO/ANP/OPEP sobre o valor do EI de 2025).",
   c: {}, b: {}, opec: OLD.opec,
   brk: { o: [Y_O, "até 1964, The Shift Data Portal (convertido de Mtep, só petróleo bruto); desde 1965, Energy Institute (bruto, condensado e LGN). Parte do salto é efeito da troca."],
          g: [Y_G, "até 1969, The Shift Data Portal (convertido de Mtep); desde 1970, Energy Institute (produção em bcm)."] } };
@@ -54,6 +54,26 @@ for (const [pt, ser] of Object.entries(OLD.c)) {
 }
 // Brasil 2026: a mesma projeção do atlas do Brasil (ANP, média jan–jul/2026: 4.268 kbpd; gás ≈ 28,5 bcm = 78,1 Mm³/d)
 for (const [k, v] of [["o", 4268], ["g", 78.1]]) { const s = out.c["Brasil"][k]; while (s[1].length < 2026 - s[0]) s[1].push(null); s[1][2026 - s[0]] = v; }
+// ——— série histórica única (auditoria de fontes, fase E) ———
+// Antes do EI, o ponto de cada país vem do data.js do atlas dele: o gráfico Mundo mostra o mesmo número que o atlas.
+const atlasObj = (a, n) => new Function("return " + fs.readFileSync(path.join(ROOT, `public/atlas-${a}/data.js`), "utf8").match(new RegExp("^const " + n + "=(\\{.*?\\});", "m"))[1])();
+const hr = v => v < 10 ? Math.round(v * 100) / 100 : Math.round(v * 10) / 10;
+function historica(pais, k, ano, fn) { // fn(y, valorAtual) -> valor do ano
+  const s = out.c[pais][k], m = new Map(); s[1].forEach((v, i) => { if (v != null) m.set(s[0] + i, v); });
+  fn(m, ano); const ys = [...m.keys()].sort((a, b) => a - b), y0 = ys[0], yN = ys[ys.length - 1];
+  out.c[pais][k] = [y0, Array.from({ length: yN - y0 + 1 }, (_, i) => m.has(y0 + i) ? m.get(y0 + i) : null)];
+}
+const soAtlas = serie => (m, ano) => { for (const y of [...m.keys()]) if (y < ano) m.delete(y); for (const [y, v] of Object.entries(serie)) if (+y < ano) m.set(+y, hr(v)); };
+historica("Brasil", "o", Y_O, soAtlas(atlasObj("brasil", "OIL")));
+historica("Brasil", "g", Y_G, soAtlas(atlasObj("brasil", "GAS")));
+// Rússia: só existe como série própria desde 1985 (o EI traz zero antes). A RSFSR de 1960–1980 fica no atlas da Rússia, rotulada.
+for (const k of ["o", "g"]) historica("Rússia", k, 1985, m => { for (const y of [...m.keys()]) if (y < 1985) m.delete(y); });
+// URSS: nos anos em que o atlas da Rússia tem ponto (OILT/GAST), vale o atlas; demais anos antes do EI, The Shift; 1985–1991, "Total CIS" do EI.
+for (const [k, n, ano] of [["o", "OILT", Y_O], ["g", "GAST", Y_G]]) historica("URSS", k, ano, m => {
+  for (const y of [...m.keys()]) if (y >= 1985) m.delete(y);
+  for (const [y, v] of Object.entries(atlasObj("russia", n))) if (+y < ano && +y >= Math.min(...m.keys())) m.set(+y, hr(v));
+  for (let y = 1985; y <= 1991; y++) { const e = get(k === "o" ? "oil" : "gas", "Total CIS", y); if (e) m.set(y, r(k === "o" ? e : e * BCMD, k)); }
+});
 // ——— blocos ———
 const names = { Iran: "Iran", Iraq: "Iraq", Kuwait: "Kuwait", "Saudi Arabia": "Saudi Arabia", Venezuela: "Venezuela", Qatar: "Qatar", Indonesia: "Indonesia", Libya: "Libya",
   "United Arab Emirates": "United Arab Emirates", Algeria: "Algeria", Nigeria: "Nigeria", Ecuador: "Ecuador", Gabon: "Gabon", Angola: "Angola", "Equatorial Guinea": "Equatorial Guinea", Congo: "Republic of Congo" };

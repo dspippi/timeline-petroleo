@@ -977,6 +977,8 @@
         const rows = [];
         for (const [name, entry] of Object.entries(worldProd.c || {})) {
           if (name === "Mundo") continue;
+          // 1985–1991: a URSS inclui a Rússia; no ranking fica a Rússia
+          if (name === "URSS" && wpValue(worldProd.c["Rússia"], fuel, state.year) != null) continue;
           const v = wpValue(entry, fuel, state.year);
           if (v !== null && v > 0) rows.push({ name, v });
         }
