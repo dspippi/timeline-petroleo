@@ -1,0 +1,18 @@
+[
+ {"par":"Arábia Saudita → Brasil","ano":2005,"noExportador":71,"noImportador":60,"diferenca":15},
+ {"par":"Arábia Saudita → Brasil","ano":2015,"noExportador":94,"noImportador":74,"diferenca":21},
+ {"par":"Arábia Saudita → Brasil","ano":2023,"noExportador":0,"noImportador":63,"diferenca":100},
+ {"par":"Irã → Brasil","ano":1995,"noExportador":53,"noImportador":40,"diferenca":25},
+ {"par":"Irã → Brasil","ano":1996,"noExportador":77,"noImportador":62,"diferenca":19},
+ {"par":"Irã → Brasil","ano":1997,"noExportador":64,"noImportador":49,"diferenca":23},
+ {"par":"Iraque → Brasil","ano":2002,"noExportador":54,"noImportador":41,"diferenca":24},
+ {"par":"Arábia Saudita → Estados Unidos","ano":2015,"noExportador":1385,"noImportador":1082,"diferenca":22},
+ {"par":"Iraque → Estados Unidos","ano":1997,"noExportador":75,"noImportador":47,"diferenca":37},
+ {"par":"Iraque → Estados Unidos","ano":1999,"noExportador":882,"noImportador":723,"diferenca":18},
+ {"par":"Iraque → Estados Unidos","ano":2000,"noExportador":775,"noImportador":632,"diferenca":18},
+ {"par":"Iraque → Estados Unidos","ano":2001,"noExportador":971,"noImportador":787,"diferenca":19},
+ {"par":"Iraque → Estados Unidos","ano":2002,"noExportador":654,"noImportador":471,"diferenca":28},
+ {"par":"Iraque → Estados Unidos","ano":2004,"noExportador":803,"noImportador":678,"diferenca":16},
+ {"par":"Iraque → Estados Unidos","ano":2005,"noExportador":739,"noImportador":517,"diferenca":30},
+ {"par":"Kuwait → Estados Unidos","ano":2004,"noExportador":306,"noImportador":238,"diferenca":22}
+]

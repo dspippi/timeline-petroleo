@@ -13,6 +13,9 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { TRADES_EST, TSRC as TSRC_EST } from "./series.mjs";
 
+// APOSENTADO (Fase 3, dez/2026): o comércio por país dos atlas vem do BACI (scripts/ingest/baci, docs/comercio-baci.md).
+// O Comtrade fica só como segunda opinião; o resultado não vai mais para data.js.
+if (!process.argv.includes("--segunda-opiniao")) { console.error("Aposentado: use scripts/ingest/baci/aplica.mjs. Para comparar com o Comtrade, rode com --segunda-opiniao."); process.exit(1); }
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const CT = JSON.parse(fs.readFileSync(path.join(HERE, "out_comtrade.json"), "utf8"));
 const EI = JSON.parse(fs.readFileSync(path.join(HERE, "ei_comercio.json"), "utf8"));
