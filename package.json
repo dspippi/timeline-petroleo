@@ -7,6 +7,7 @@
     "admin": "start http://localhost:3000/admin && next dev",
     "build": "next build",
     "prebuild": "npm run build:mundo",
+    "build:world": "node scripts/world-build/build_world_prod.mjs",
     "build:preco": "node scripts/preco-build/build.mjs",
     "test:preco": "node scripts/preco-build/build.mjs --check",
     "build:mundo": "node scripts/mundo-build/build.mjs",
