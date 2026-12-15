@@ -152,10 +152,11 @@
     const yrs = Object.keys(PRICE).map(Number).filter((n) => Number.isFinite(n) && typeof PRICE[String(n)] === "number").sort((a, b) => a - b);
     if (yrs.length < 2) return;
     const y0 = yrs[0], y1 = yrs[yrs.length - 1];
-    const vmax = Math.max(...yrs.map((y) => PRICE[String(y)]), 1);
+    const BP = window.Brent ? Brent.points(y0, y1) : yrs.map((y) => [y, PRICE[String(y)]]);
+    const vmax = Math.max(...BP.map((p) => p[1]), 1);
     const sx = (y) => ((y - y0) / (y1 - y0)) * 270;
     const sy = (v) => 42 - (v / vmax) * 38;
-    const d = yrs.map((y, i) => `${i ? "L" : "M"}${sx(y).toFixed(1)},${sy(PRICE[String(y)]).toFixed(1)}`).join("");
+    const d = BP.map(([y, v], i) => `${i ? "L" : "M"}${sx(y).toFixed(1)},${sy(v).toFixed(1)}`).join("");
     svg.innerHTML = `<path d="${d}L270,44L0,44Z" fill="var(--accent)" opacity=".12"/><path d="${d}" fill="none" stroke="var(--accent)" stroke-width="1.4" vector-effect="non-scaling-stroke"/>
       <line id="spCur" x1="0" x2="0" y1="0" y2="46" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="2 2" vector-effect="non-scaling-stroke" class="an-cur"/>
       <circle id="spDot" r="3" cx="0" cy="0" fill="var(--ink)"/>`;
@@ -461,7 +462,8 @@
     if (yrs.length < 2) return;
     const W = 320, H = 130, P = { l: 28, r: 8, t: 8, b: 18 };
     const y0 = yrs[0], y1 = yrs[yrs.length - 1];
-    const vmax = Math.ceil(Math.max(...yrs.map((y) => PRICE[String(y)])) / 20) * 20;
+    const BP = window.Brent ? Brent.points(y0, y1) : yrs.map((y) => [y, PRICE[String(y)]]);
+    const vmax = Math.ceil(Math.max(...BP.map((p) => p[1])) / 20) * 20;
     const sx = (y) => P.l + ((y - y0) / (y1 - y0)) * (W - P.l - P.r);
     const sy = (v) => H - P.b - (v / vmax) * (H - P.t - P.b);
     let h = "";
@@ -475,7 +477,7 @@
       h += `<rect class="an-band" x="${xa}" y="${P.t}" width="${Math.max(3, xb - xa)}" height="${H - P.t - P.b}" fill="#dc2626"/>`;
       h += `<text class="an-band-lab" x="${(xa + xb) / 2}" y="${P.t + 8 + (i % 4) * 9}" text-anchor="middle">${A.esc(lab)}</text>`;
     });
-    const d = yrs.map((y, i) => `${i ? "L" : "M"}${sx(y).toFixed(1)},${sy(PRICE[String(y)]).toFixed(1)}`).join("");
+    const d = BP.map(([y, v], i) => `${i ? "L" : "M"}${sx(y).toFixed(1)},${sy(v).toFixed(1)}`).join("");
     h += `<path d="${d}L${sx(y1)},${H - P.b}L${sx(y0)},${H - P.b}Z" fill="var(--accent)" opacity=".1"/><path d="${d}" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-linejoin="round"/>`;
     [y0, 1950, 2000, y1].forEach((yr) => {
       h += `<text x="${sx(yr)}" y="${H - 5}" font-size="8.5" fill="var(--mute)" text-anchor="${yr === y0 ? "start" : yr === y1 ? "end" : "middle"}">${yr}</text>`;

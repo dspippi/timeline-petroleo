@@ -620,7 +620,7 @@ body.chart-fs #chartSec .fig{flex:1 1 auto!important;min-height:180px!important;
    <ul>
     <li><b>Produção:</b> <i>Statistical Review of World Energy</i> 2026 (Energy Institute, EI), de 1985 em diante; anuários soviéticos antes. <b>Império e URSS</b> somam todo o país da época (1895–1913: <i>Narodnoye khozyaystvo v 1913 godu</i>). <b>Rússia</b> (1960+) usa o território atual. Mundo: EI via Our World in Data.</li>
     <li><b>Empresas, bacias e campos:</b> CDU TEK (via TASS e Interfax), relatórios anuais, GlobalSecurity, Oil &amp; Gas Journal, Vahtra (2004) e história regional de Tiumen. Campos da Gazprom em 2022–2025 ajustados à produção do grupo.</li>
-    <li><b>Preços e câmbio:</b> Brent e TTF: EI. Gás na Europa em 1992–2015: FMI via FRED. Rublo por dólar: OECD via FRED.</li>
+    <li><b>Preços e câmbio:</b> Brent: Our World in Data/EIA (até 1986) e EIA (preço mensal, desde 1987); TTF: EI. Gás na Europa em 1992–2015: FMI via FRED. Rublo por dólar: OECD via FRED.</li>
     <li><b>Comércio:</b> <i>Vneshnyaya torgovlya SSSR</i> (1955–1991) e EI. Por país, após 1991: ONU Comtrade, Eurostat, alfândegas (China, Índia, Turquia), Kpler, CREA e GIIGNL.</li>
     <li><b>Dutos e fluxos:</b> Gazprom, ENTSOG, Nord Stream AG, GTSOU, Transneft e CPC; sem série publicada, estimativa pela capacidade.</li>
    </ul>
@@ -733,6 +733,9 @@ body.chart-fs #chartSec .fig{flex:1 1 auto!important;min-height:180px!important;
       <label class="lyh"><input type="checkbox" id="lCtry" checked><span class="lyk"><span class="ctyk"></span></span><span class="lyn">Países e povos vizinhos</span></label>
      </div>
      <div class="flt-item">
+      <label class="lyh" title="No mapa atual, esconde os países sem relação com o país de estudo: só ficam os vizinhos, os que compram ou vendem petróleo e gás no ano e os aliados ou rivais"><input type="checkbox" id="lRelOnly"><span class="lyk">🔗</span><span class="lyn">Só países relacionados</span></label>
+     </div>
+     <div class="flt-item">
       <label class="lyh" title="Quadro com os países que compravam e vendiam petróleo e gás da Rússia/URSS no ano"><input type="checkbox" id="lTrade" checked><span class="lyk">⇄</span><span class="lyn">Comércio exterior</span></label>
       <div class="flt-sub">
        <div class="flt-pills">
@@ -838,9 +841,10 @@ body.chart-fs #chartSec .fig{flex:1 1 auto!important;min-height:180px!important;
 <script src="../atlas-shared/vendor/d3.min.js"></script>
 <script src="../atlas-shared/vendor/topojson-client.min.js"></script>
 <script src="../atlas-shared/flags.js?v=sh2"></script>
-<script src="data.js?v=ws6"></script>
+<script src="data.js?v=ws6b"></script>
 <script src="portraits.js?v=ws4"></script>
 <script src="../atlas-shared/chart_style.js?v=sh2"></script>
+<script src="../atlas-shared/brent.js?v=b1"></script>
 <script>
 {
 const USSR_IDS=new Set(["643","804","112","498","440","428","233","268","051","031","398","860","795","417","762"]);
@@ -1673,7 +1677,7 @@ window.__atlasSetProd=setProdMode;
 function syncProd(){const f=$("#lFld").checked,p=$("#lPip").checked||$("#lPlan").checked,{o,g,r}=prodState();
  $("#lOil").checked=f&&o;$("#lGas").checked=f&&g;$("#lPo").checked=p&&o;$("#lPg").checked=p&&g;if($("#lPr"))$("#lPr").checked=p&&r;}
 // visões prontas: um clique ajusta todas as camadas
-const UIK=["pOil","pGas","pRef","lFld","lReg","lPip","lPlan","lHub","lHubN","lSea","lBas","lCtry","lTrade","lTv","lRel","lNames","lGrat","lOps","lFsz","lFlow","lPname","lCtryHov","lMove"],UIS=["bd","lExp","lCity","bOp"];
+const UIK=["pOil","pGas","pRef","lFld","lReg","lPip","lPlan","lHub","lHubN","lSea","lBas","lCtry","lTrade","lTv","lRel","lNames","lGrat","lRelOnly","lOps","lFsz","lFlow","lPname","lCtryHov","lMove"],UIS=["bd","lExp","lCity","bOp"];
 const VIEWS={geral:{p:"a",on:["lNames","lOps","lHubN","lFld","lPip","lHub","lSea","lBas","lCtry","lTrade","lFsz","lFlow","lPname","lMove"],bd:"auto",lExp:"imp",lCity:"off",bOp:"20"},
  oil:{p:"o",on:["lNames","lOps","lHubN","lFld","lPip","lHub","lSea","lBas","lCtry","lFsz","lFlow","lPname","lMove"],bd:"auto",lExp:"off",lCity:"off",bOp:"20"},
  gas:{p:"g",on:["lNames","lOps","lHubN","lFld","lPip","lHub","lSea","lBas","lCtry","lFsz","lFlow","lPname","lMove"],bd:"auto",lExp:"off",lCity:"off",bOp:"20"},
@@ -1813,7 +1817,7 @@ window.__mlCtx={get FIELDS(){return FIELDS},get PIPES(){return PIPES},get LNG(){
  get EXP(){return EXP},get REL(){return REL},tradeAt,tNorm,BCMD,expVisible,bprod,fmtN,trNm,
  get relMap(){return RELNOW},get BASEK(){return BASEK||""},get TRL(){return TRL},relUpdate,
  get FXRM(){return FXRM.matches},infoOpen:()=>!$("#info").hidden,borderMode,histKey,baseKey,HNAME,get LR(){return LR},get LBLY(){return LBLY},USSR_IDS,get WT(){return GEOW},get HIST(){return HIST}};
-function loadML(){if(window.mlEngine&&mlEngine.start)return mlEngine.start();const sc=document.createElement("script");sc.src="ml.js?v=ws28";sc.onload=()=>mlEngine.start();document.head.appendChild(sc);}
+function loadML(){if(window.mlEngine&&mlEngine.start)return mlEngine.start();const sc=document.createElement("script");sc.src="ml.js?v=ws29";sc.onload=()=>mlEngine.start();document.head.appendChild(sc);}
 $("#bd").addEventListener("change",update);
 // menus suspensos (Camadas, Como usar, Fontes)
 document.querySelectorAll("[data-pop]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();const el=$("#"+b.dataset.pop);const open=el.hidden;
@@ -1949,7 +1953,7 @@ function chartSrcText(){const y=Math.min(COMMIT??YEAR,2026),F=CF==="g"?"gás":"p
  if(CMODE==="b")return "<b>Produção por bacia.</b> Toda a bacia, inclusive fora da Rússia depois de 1991. Estimativas (≈) interpoladas entre anos de referência, a partir de Energy Institute, Rosstat e da literatura (Gustafson, Yergin); Império 1895–1913: <i>Народное хозяйство в 1913 году</i>.";
  if(CMODE==="w")return "<b>Produção mundial por país.</b> Energy Institute, <i>Statistical Review of World Energy</i>, via Our World in Data (dados até 2025; estimativas 2026 via EIA STEO/ANP/OPEP; antes de 1965, The Shift Data Portal). Petróleo em kbpd, convertido de milhões de toneladas equivalentes de petróleo (1 Mtep por ano ≈ 20,08 kbpd); gás em Mm³/d, com o fator do próprio Energy Institute (1 Mtep por ano ≈ 3,19 Mm³/d). O gás bate com a série da Rússia nos outros modos; o petróleo pode diferir um pouco, porque vem de energia (TWh; 1 Mtep = 11,63 TWh). A Rússia aparece desde 1985; até 1991 a linha tracejada é a URSS inteira. Países: só EUA, Rússia (URSS até 1991), Arábia Saudita e Brasil no gráfico; a dica do ano traz o ranking. Blocos: OPEP somada com os membros de cada ano (entradas e saídas, desde 1960); OPEP+ = OPEP do ano mais os 10 sócios do acordo de dezembro de 2016 (Rússia, Cazaquistão, México, Omã, Azerbaijão, Malásia, Bahrein, Brunei, Sudão e Sudão do Sul), com o trecho anterior a 2017 só como referência e a URSS no lugar de Rússia, Cazaquistão e Azerbaijão antes de 1985; Oriente Médio conforme o Energy Institute.";
  if(CMODE==="e")return "<b>Produção por empresa.</b> Soma dos campos do atlas pela operadora do ano no gás; no petróleo, produção total de cada empresa na Rússia desde 1993 (≈), todo o total para o Estado de 1920 a 1992 e a Branobel estimada antes de 1918. “Outras” completa o total nacional.";
- return "<b>Geral.</b> Produção: Energy Institute (Statistical Review 2026), anuários soviéticos e EIA; petróleo e gás da Rússia desde 1985 e da URSS desde 1965 (petróleo) e 1970 (gás) no Energy Institute; Império 1895–1913: <i>Народное хозяйство в 1913 году</i>. Brent: Energy Institute. Câmbio: OECD via FRED. Gás na Europa: FMI via FRED (fronteira alemã, 1992–2015) e TTF (desde 2016); JKM: Energy Institute.";}
+ return "<b>Geral.</b> Produção: Energy Institute (Statistical Review 2026), anuários soviéticos e EIA; petróleo e gás da Rússia desde 1985 e da URSS desde 1965 (petróleo) e 1970 (gás) no Energy Institute; Império 1895–1913: <i>Народное хозяйство в 1913 году</i>. Brent: Our World in Data/EIA (até 1986) e EIA (preço mensal, desde 1987). Câmbio: OECD via FRED. Gás na Europa: FMI via FRED (fronteira alemã, 1992–2015) e TTF (desde 2016); JKM: Energy Institute.";}
 {const pop=document.createElement("div");pop.id="srcpop";pop.hidden=true;pop.setAttribute("role","dialog");document.body.appendChild(pop);
  document.addEventListener("click",e=>{const b=e.target.closest(".srcb");if(!b){if(!e.target.closest("#srcpop"))pop.hidden=true;return;}
   e.stopPropagation();const html=b.id==="chartSrc"?chartSrcText():b.dataset.src;if(!pop.hidden&&pop.__b===b){pop.hidden=true;return;}
@@ -2034,7 +2038,7 @@ function chartDraw(){lastHoverY=null;if(hovChartRaf){cancelAnimationFrame(hovCha
  const nstep=v=>{if(!(v>0))return 1;const p=10**Math.floor(Math.log10(v)),r=v/p;return p*(r<=1?1:r<=2?2:r<=2.5?2.5:r<=3?3:r<=5?5:10);};
  const sO=nstep(((WM==="o"?wMax:oMax)||15000)*1.06/5),sG=nstep(((WM==="g"?wMax:gMax)||2500)*1.06/5);
  let nE=5,nI=0;if(TR){const st=TM==="o"?sO:sG;nI=TR.iMax>0?Math.max(1,Math.ceil(TR.iMax/st-0.02)):0;nE=Math.max(1,Math.ceil(TR.eMax*1.02/st));}
- const brentMax=mx(PRICE,1,showBrent)||120,fxMax=mx(FX,1,showFx)||100;
+ const brentMax=(showBrent&&window.Brent?Brent.max(FROM,TO):mx(PRICE,1,showBrent))||120,fxMax=mx(FX,1,showFx)||100;
  const pMax=WM?(d3.max(vis,y=>{const z=wRu(WM,y);return Math.max(z.r||0,z.u||0);})||20):PG?Math.max(mx(GASP.eu,1,$("#cEu").checked),mx(GASP.jkm,1,$("#cJkm").checked))||40:(showBrent?brentMax:showFx?fxMax:120);
  const yO=d3.scaleLinear([-nI*sO,nE*sO],[m.t+ph,m.t]),yG=d3.scaleLinear([-nI*sG,nE*sG],[m.t+ph,m.t]);
  const rBot=TR&&nI>0?yO(0):m.t+ph;
@@ -2075,6 +2079,8 @@ function chartDraw(){lastHoverY=null;if(hovChartRaf){cancelAnimationFrame(hovCha
  Object.keys(EVENTS).map(Number).filter(v=>v>=FROM&&v<=TO).forEach(yv=>g.append("line").attr("x1",x(yv)).attr("x2",x(yv)).attr("y1",H-m.b).attr("y2",H-m.b-8).attr("stroke",C("--cinza")).attr("stroke-width",2));
  const rng=vis;const inD=y=>y>=FROM&&y<=TO;
  const gD=g.append("g").attr("clip-path","url(#chPlotClip)");
+ const brentD=sc=>(window.Brent&&Brent.path(x,sc,FROM,TO))||line(PRICE,sc);
+ const brentEnd=ly=>{const p=window.Brent&&Brent.points(FROM,TO);return p&&p.length?p[p.length-1][1]:interp(PRICE,ly).v;};
  const line=(T,sc,k=1)=>d3.line().defined(y=>interp(T,y)!=null).x(y=>x(y)).y(y=>sc(interp(T,y).v*k))(rng);
  if(BM){const sc=BM==="o"?yO:yG,ord=[...BS].sort((a,b)=>(BPROD[a.n][BM][0]||[9999])[0]-(BPROD[b.n][BM][0]||[9999])[0]);
   const st=d3.stack().keys(ord.map(b=>b.n)).value((y,k)=>bprod(ord.find(b=>b.n===k),y)[BM])(rng);
@@ -2112,9 +2118,9 @@ function chartDraw(){lastHoverY=null;if(hovChartRaf){cancelAnimationFrame(hovCha
   if(canLab){const minH=small?lfs+4:fs+2,lab=(S,neg)=>{const used=[];S.map(s1=>{const v=s1[s1.length-1],a=sc(neg?-v[0]:v[0]),b=sc(neg?-v[1]:v[1]),h=Math.abs(a-b),ym=(a+b)/2;return{nm:s1.key.trim().replace(/ \(.*\)$/,""),h,ym};}).filter(d=>d.h>minH).sort((a,b)=>b.h-a.h).slice(0,small?3:10).forEach(d=>{if(used.some(u=>Math.abs(u-d.ym)<lfs+2))return;used.push(d.ym);g.append("text").attr("x",x(TO)-4).attr("y",d.ym+lfs*0.35).attr("text-anchor","end").attr("font-size",lfs).attr("font-weight",700).attr("fill","#fff").attr("paint-order","stroke").attr("stroke","#0007").attr("stroke-width",2).attr("pointer-events","none").text(d.nm);});};lab(sE,false);lab(sI,true);}}
  if(FU){const cas=(d,col,w,da)=>{if(!d)return;gD.append("path").attr("d",d).attr("fill","none").attr("stroke",C("--bg")).attr("stroke-width",w+3.5).attr("stroke-opacity",.85).attr("stroke-linejoin","round").attr("pointer-events","none");gD.append("path").attr("d",d).attr("fill","none").attr("stroke",col).attr("stroke-width",w).attr("stroke-dasharray",da||null).attr("stroke-linecap","round").attr("pointer-events","none");};
   if(WM||(PG&&trNoPx())){}else if(PG){if($("#cEu").checked)cas(line(GASP.eu,y$),C("--gEu"),2.4);if($("#cJkm").checked)cas(line(GASP.jkm,y$),C("--gJkm"),2.2,"6 3");}
-  else{if(showBrent)cas(line(PRICE,y$),C("--chBrent"),ChartStyle.overWidth(2.4));if(showFx)cas(line(FX,yFx),C("--fx"),ChartStyle.overWidth(2.2),"2 3");}}
+  else{if(showBrent)cas(brentD(y$),C("--chBrent"),ChartStyle.overWidth(2.4));if(showFx)cas(line(FX,yFx),C("--fx"),ChartStyle.overWidth(2.2),"2 3");}}
  // hierarquia visual em chart_style.js: contexto embaixo, produção por cima
- if(!FU&&showBrent)ChartStyle.context(gD,line(PRICE,y$),"cPrice",C);
+ if(!FU&&showBrent)ChartStyle.context(gD,brentD(y$),"cPrice",C);
  if(!FU&&showFx)ChartStyle.context(gD,line(FX,yFx),"cFx",C);
  if(!FU&&$("#cOil").checked)ChartStyle.area(gD,rng,y=>interp(OIL,y)!=null,x,yO(0),y=>yO(interp(OIL,y).v*KO),C("--chOil"));
  if(!FU&&$("#cGas").checked)ChartStyle.production(gD,line(GAS,yG,KG),"gas",C);
@@ -2124,7 +2130,7 @@ function chartDraw(){lastHoverY=null;if(hovChartRaf){cancelAnimationFrame(hovCha
   const elab=[],lastY=(T)=>([...rng].reverse().find(y=>interp(T,y)!=null));
   if($("#cGas").checked){const ly=lastY(GAS);if(ly!=null)elab.push(["Gás",C("--chGasTx"),yG(interp(GAS,ly).v*KG)-5,x(ly)-4]);}
   if($("#cOil").checked){const ly=lastY(OIL);if(ly!=null)elab.push(["Petróleo",C("--chOil"),yO(interp(OIL,ly).v*KO)+fs,x(ly)-4]);}
-  if(showBrent){const ly=lastY(PRICE);if(ly!=null)elab.push(["Brent",C("--chBrent"),y$(interp(PRICE,ly).v)-5,x(ly)-4]);}
+  if(showBrent){const ly=lastY(PRICE);if(ly!=null)elab.push(["Brent",C("--chBrent"),y$(brentEnd(ly))-5,x(ly)-4]);}
   if(showFx){const ly=lastY(FX);if(ly!=null)elab.push(["Câmbio",C("--fx"),yFx(interp(FX,ly).v)+fs,x(ly)-4]);}
   elab.sort((a,b)=>a[2]-b[2]);
   for(let i=1;i<elab.length;i++)if(elab[i][2]-elab[i-1][2]<fs+2)elab[i][2]=elab[i-1][2]+fs+2;

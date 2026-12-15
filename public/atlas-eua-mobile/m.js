@@ -358,10 +358,10 @@ function chart(){if(VIEW!=="chart")return;
    g.append("text").attr("x",x(y)+(x(y)>W-m.r-30?-2:2)).attr("text-anchor",x(y)>W-m.r-30?"end":"start").attr("y",m.t+10+(i%3)*11).attr("font-size",9.5).attr("fill","#7b3fa0").attr("paint-order","stroke").attr("stroke","var(--bg)").attr("stroke-width",3).text(y);});
  }
  // preço / câmbio / gás (eixo da direita)
- if(hasPx){const dual=!PG&&px.length===2,s0=px[0],mx0=d3.max(vis,y=>s0[1](y)||0)||1,y$=d3.scaleLinear(nice(0,mx0*1.06),[yb,m.t]);const off=CM==="s"?38:0;
+ if(hasPx){const dual=!PG&&px.length===2,s0=px[0],mx0=d3.max(vis,y=>s0[1](y)||0)||1,y$=d3.scaleLinear(nice(0,Math.max(mx0,(dual?[s0]:px).some(s=>s[0]==="p")&&window.Brent?Brent.max(FROM,TO):0)*1.06),[yb,m.t]);const off=CM==="s"?38:0;
   const col0=PG?"var(--gHh)":`var(${s0[2]})`,lab0=PG?"US$/MMBtu":"US$/bbl";
   axisR(y$,col0,dual?"US$ · R$":lab0,off,d=>nf(d));
-  const drawPx=(s,sc)=>{const d=line(s[1],sc);if(!d)return;g.append("path").attr("d",d).attr("fill","none").attr("stroke","var(--bg)").attr("stroke-width",5).attr("stroke-opacity",.8).attr("pointer-events","none");g.append("path").attr("d",d).attr("fill","none").attr("stroke",`var(${s[2]})`).attr("stroke-width",2.2).attr("stroke-dasharray",s[3]).attr("stroke-linecap","round");};
+  const drawPx=(s,sc)=>{const d=(s[0]==="p"&&window.Brent&&Brent.path(x,sc,FROM,TO))||line(s[1],sc);if(!d)return;g.append("path").attr("d",d).attr("fill","none").attr("stroke","var(--bg)").attr("stroke-width",5).attr("stroke-opacity",.8).attr("pointer-events","none");g.append("path").attr("d",d).attr("fill","none").attr("stroke",`var(${s[2]})`).attr("stroke-width",2.2).attr("stroke-dasharray",s[3]).attr("stroke-linecap","round");};
   if(dual){const mx1=d3.max(vis,y=>px[1][1](y)||0)||1,yFx=d3.scaleLinear(nice(0,mx1*1.06),[yb,m.t]);drawPx(px[0],y$);drawPx(px[1],yFx);}
   else px.forEach(s=>drawPx(s,y$));}
  // eixo x e marcos

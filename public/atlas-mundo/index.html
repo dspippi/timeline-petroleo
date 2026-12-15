@@ -172,10 +172,11 @@
   <script src="../atlas-shared/vendor/topojson-client.min.js"></script>
   <script src="../atlas-shared/flags.js"></script>
   <script src="../atlas-shared/chart_style.js"></script>
+  <script src="../atlas-shared/brent.js?v=b1"></script>
   <script src="data.js"></script>
   <script src="subbacias.js"></script>
   <script src="ml.js?v=mx4"></script>
-  <script src="extras.js?v=mx2"></script>
+  <script src="extras.js?v=mx3"></script>
   <script>
     (() => {
       "use strict";
@@ -1176,8 +1177,9 @@
 
         // Brent sobreposto como referência discreta
         const pricePts = [];
-        const maxP = Math.max(...Object.values(PRICE).map(Number).filter(Number.isFinite), 1);
-        for (let y = xMin; y <= xMax; y++) {
+        const maxP = Math.max(...Object.values(PRICE).map(Number).filter(Number.isFinite), window.Brent ? Brent.max(Brent.A0, 9999) : 0, 1);
+        if (window.Brent) pricePts.push(...Brent.points(xMin, xMax));
+        else for (let y = xMin; y <= xMax; y++) {
           const p = PRICE[String(y)];
           if (typeof p === "number") pricePts.push([y, p]);
         }
