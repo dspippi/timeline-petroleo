@@ -45,6 +45,7 @@ var FONTES = {
     n: "Estimativa do atlas pela capacidade nominal do duto, balanço regional (EIA/FERC) e relatórios das transportadoras",
     d: "Fluxo médio anual estimado para oleodutos e gasodutos sem série pública contínua completa."
   },
+  BACI:{n:"CEPII — BACI, versão 202601 (HS92)",d:"Comércio bilateral 1995–2024, conciliado pelo CEPII a partir das declarações de exportadores e importadores ao UN Comtrade. Petróleo bruto HS 2709 (7,33 barris/t), derivados HS 2710 (7,63 barris/t) e GNL HS 271111. O atlas usa o BACI para dividir por país; onde há total oficial, o total é o oficial. Método: docs/comercio-baci.md."},
   TRD: {
     n: "Comércio por país: fonte do ano no quadro TSRC de data.js",
     d: "Veja a coluna “Fonte do ano”."
@@ -60,8 +61,8 @@ var SERIES_SRC = {
   GASHH: [[1990, 1996, "EI", "conf"], [1997, 2024, "EIA", "of"], [2025, 2025, "EIA", "est"]],
   GASEU: [[1992, 2015, "FMI", "of"], [2016, 2025, "EI", "of"]],
   JKM: [[2009, 2025, "EI", "of"]],
-  TTOTO: [[1949, 2024, "EIA", "of"], [2025, 2025, "EIA", "est"]],
-  TTOTG: [[1973, 1999, "EIA", "of"], [2000, 2025, "EI", "of"], [2026, 2026, "EIA", "est"]],
+  TTOTO: [[1949, 1994, "EIA", "of"], [1995, 2014, "BACI", "of"], [2015, 2023, "EIA", "of"], [2024, 2025, "EI", "of"]],
+  TTOTG: [[1973, 1999, "EIA", "of"], [2000, 2025, "EI", "of"]],
   COMP: [[1870, 1911, "REL", "est"], [1912, 2025, "REL", "est"]],
   BAS: [[1859, 2025, "REL", "est"]],
   FLD: [[1859, 2026, "REL", "est"]],

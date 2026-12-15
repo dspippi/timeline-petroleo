@@ -1,6 +1,6 @@
 // Confere os atlas contra o Energy Institute 2026 (scripts/world-build/ei_prod.json) e impede que a conversão de produção volte (auditoria 2026-12).
 // Uso: npm run test:dados. Tolerância 0,5%; anos 2026 (projeção) e séries antes do início do EI ficam de fora.
-import fs from "fs"; import path from "path"; import { fileURLToPath } from "url";
+import fs from "fs"; import path from "path"; import { fileURLToPath } from "url"; import { execFileSync } from "child_process"; import { espelho } from "./ingest/baci/espelho.mjs";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const rd = f => fs.readFileSync(path.join(ROOT, f), "utf8");
 const EI = JSON.parse(rd("scripts/world-build/ei_prod.json")), WP = JSON.parse(rd("public/atlas-shared/world_prod.json"));
@@ -49,4 +49,21 @@ const files = [];
 for (const a of ["brasil", "eua", "russia", "oriente-medio"]) for (const f of [`atlas-${a}/index.html`, `atlas-${a}/dados.html`, `atlas-${a}/fluxos.js`, `atlas-${a}-mobile/m.js`]) files.push("public/" + f);
 const PROIBIDO = [/\b(OIL|GAS|OILT|GAST|oilD|gasD)\b[^;\n]{0,40}\*\s*(KO|KG|WKO|WKG|20\.08)\b/, /\.v\*(KO|KG)\b/, /COMPPROD[^;\n]{0,40}\*\s*(KO|20\.08)/, /\b(WKO|WKG)\b/];
 for (const f of files) { const s = rd(f); PROIBIDO.forEach(re => { checks++; if (re.test(s)) bad(`${f}: conversão de produção voltou (${re})`); }); }
+// 5) comércio por país (Fase 3): data.js em dia com scripts/ingest/baci, 2026 sem cópia, espelho entre atlas
+{
+  checks++;
+  try { execFileSync(process.execPath, [path.join(ROOT, "scripts/ingest/baci/aplica.mjs"), "--check"], { stdio: "pipe" }); }
+  catch (e) { bad("TRADE/TTOT/TSRC fora de sincronia com scripts/ingest/baci (rode aplica.mjs): " + String(e.stdout || e.message).trim()); }
+  const lin = (a, n) => JSON.parse(rd(`public/atlas-${a}/data.js`).match(new RegExp(`^const ${n}=(.*);\\r?$`, "m"))[1]);
+  const series = [...["brasil", "eua", "russia"].map(a => [a, lin(a, "TRADE"), lin(a, "TTOT")]), ...Object.entries(lin("oriente-medio", "TRADES")).map(([k, T]) => [`oriente-medio[${k}]`, T, lin("oriente-medio", "TTOTS")[k]])];
+  for (const [nome, T, TT] of series) {
+    checks++;
+    const e = T.find(t => t.y === 2026);
+    if (!e || ["oe", "oi", "de", "di", "ge", "gi"].some(k => !e[k] || Object.keys(e[k]).length) || Object.values(TT).some(o => o["2026"] != null)) bad(`${nome}: 2026 deveria estar sem comércio por país`);
+    for (let y = 1995; y <= 2025; y++) { checks++; if (!T.some(t => t.y === y)) bad(`${nome}: falta o ano ${y} no comércio`); }
+  }
+  const r = espelho(); checks += r.pares;
+  for (const x of r.novas) bad(`espelho ${x.par} ${x.ano}: ${x.noExportador} kbpd no exportador × ${x.noImportador} no importador (${x.diferenca}%)`);
+  console.log(`espelho: ${r.pares} pares-ano, ${r.fora.length} divergências conhecidas ou novas acima de 15%, ${r.novas.length} novas`);
+}
 console.log(`${fails ? "FALHOU" : "PASS"}: ${checks} conferências com o EI 2026, ${fails} falha(s)`); process.exit(fails ? 1 : 0);

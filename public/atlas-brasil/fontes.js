@@ -15,6 +15,7 @@ var FONTES={
  OWID:{n:"The Shift Data Portal (antes de 1965 para petróleo e de 1970 para gás); Energy Institute depois",d:"Usado no gráfico Mundo (menos para o Brasil, que antes do Energy Institute usa as mesmas séries deste atlas): antes do início da série do Energy Institute, vem em Mtep (TWh) e foi convertido uma vez para kbpd (× 20,08) e Mm³/d (× 3,1863). Na troca de fonte (1965 e 1970) há um aviso no gráfico."},
  REL:{n:"Relatórios anuais das operadoras (Petrobras, Shell, Equinor, TotalEnergies, PRIO, Brava, Eneva, Galp, Repsol, CNOOC, CNPC) e boletins da ANP",d:"Âncoras de produção por bacia, campo e empresa; anos intermediários interpolados e reconciliados ao total nacional."},
  CAP:{n:"Estimativa do atlas pela capacidade nominal do duto, balanço regional e publicações das transportadoras (TBG, TAG, NTS, Transpetro)",d:"Fluxo médio anual estimado para dutos sem série pública completa (GASBOL usa dado publicado/EI)."},
+ BACI:{n:"CEPII — BACI, versão 202601 (HS92)",d:"Comércio bilateral 1995–2024, conciliado pelo CEPII a partir das declarações de exportadores e importadores ao UN Comtrade. Petróleo bruto HS 2709 (7,33 barris/t), derivados HS 2710 (7,63 barris/t) e GNL HS 271111. O atlas usa o BACI para dividir por país; onde há total oficial, o total é o oficial. Método: docs/comercio-baci.md."},
  TRD:{n:"Comércio por país: fonte do ano no quadro TSRC de data.js",d:"Veja a coluna “Fonte do ano”."}
 };
 /* série → [[desde, até, código da fonte, tipo], ...] */
@@ -27,7 +28,7 @@ var SERIES_SRC={
  FX94:[[1994,1994,"BCB","est"]],
  GASEU: [[1992, 2015, "FMI", "of"],[2016,2025,"EI","of"]],
  JKM:[[2009,2025,"EI","of"]],
- TTOTO:[[1960,1996,"PETRO","est"],[1997,2024,"MDIC","of"],[2025,2025,"MDIC","est"]],
+ TTOTO:[[1960,1994,"PETRO","est"],[1995,1999,"BACI","of"],[2000,2025,"ANP","of"]],
  TTOTG:[[2000,2024,"EI","of"],[2025,2025,"EPE","est"]],
  COMP:[[1953,2002,"PETRO","of"],[2003,2025,"REL","est"]],
  BAS:[[1939,2025,"REL","est"]],

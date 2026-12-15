@@ -242,7 +242,7 @@ function tradeAt(y){const T=TRADE;y=Math.min(y,2026);let i=-1;T.forEach((b,j)=>{
  let s0=0;for(let j=i;j>=0;j--)if(T[j].brk){s0=j;break;}
  const out={};
  ["oe","ge","oi","gi"].forEach(k=>{let p=-1;for(let j=i;j>=s0;j--)if(T[j][k]){p=j;break;}if(p<0){out[k]=[];return;}
-  let q=-1;for(let j=i+1;j<T.length;j++){if(T[j].brk)break;if(T[j][k]){q=j;break;}}
+  let q=-1;for(let j=i+1;j<T.length;j++){if(T[j].brk)break;if(T[j][k]){if(T[j].y-T[p].y<=2)q=j;break;}}
   const A=T[p][k],B=q>=0?T[q][k]:null,t=B?(y-T[p].y)/(T[q].y-T[p].y):0;
   const names=new Set([...Object.keys(A),...Object.keys(B||{})]);
   out[k]=[...names].map(n=>{const v0=A[n]||0,v1=B?(B[n]||0):v0;return [n,v0+(v1-v0)*t];}).filter(r=>r[1]>0.05).sort((a,b)=>b[1]-a[1]);});
@@ -410,7 +410,7 @@ function readout(){const y=Math.min(DMAX,YEAR);let h=`<b>${YEAR}</b> · `;const 
 const SRC={s:"<b>Séries.</b> Produção nacional: ANP (Anuário Estatístico e Boletim Mensal), Petrobras (relatórios históricos) e Energy Institute (Statistical Review 2026). Brent: Energy Institute (até 1986) e EIA (preço mensal, desde 1987). Câmbio (R$/US$ desde 1994): Banco Central do Brasil / FRED. Petróleo em kbpd (barris por dia, com condensado e LGN); gás em Mm³/d (1 bcm/ano ≈ 2,74 Mm³/d).",
  b:"<b>Produção por bacia.</b> Estimativas (≈) interpoladas entre anos de referência a partir da ANP, relatórios da Petrobras e EPE (Santos, Campos, Espírito Santo, Recôncavo, Sergipe-Alagoas, Potiguar, Solimões, Parnaíba e fronteiras).",
  e:"<b>Produção por empresa.</b> No petróleo, produção operada/participação de referência no Brasil (ANP/Petrobras); no gás, soma dos campos do atlas pela operadora do ano. “Outras” completa o total nacional.",
- t:"<b>Comércio por país.</b> Exportações (acima do zero) e importações (abaixo), séries anuais interpoladas entre anos de referência (Comex Stat / MDIC, ANP e Petrobras); “Outros” = total da fonte oficial menos os países listados. Gás em Mm³/d.",
+ t:"<b>Comércio por país.</b> Exportações (acima do zero) e importações (abaixo). Petróleo bruto de 1995 a 2024: divisão por país do BACI 202601 (CEPII) sobre o total oficial; 2025 sem detalhe por país; antes de 1995, estimativas do atlas; “Outros” = total da fonte oficial menos os países listados. Gás em Mm³/d.",
  f:"<b>Fluxos (Sankey).</b> Produção e exportação total: ANP, Energy Institute e Comex Stat; destino por país: dados do atlas; vazão por corredor: ANP/operadoras quando publicada, senão estimativa proporcional do atlas (≈). Bandeiras: flag-icons (MIT).",
  w:"<b>Produção mundial.</b> Energy Institute, <i>Statistical Review of World Energy</i> (até 2025; antes de 1965, The Shift Data Portal). Petróleo em kbpd (barris por dia, com condensado e LGN); gás em Mm³/d (bcm × 1000/365). Blocos: OPEP com os membros de cada ano; OPEP+ = OPEP mais 10 sócios do acordo de dez/2016."};
 $("#csrc").onclick=()=>openSheet(`<h3>Fonte e notas</h3><p>${SRC[CM]}</p><p><a href="/atlas-brasil/dados.html?from=mobile" style="color:var(--verde);font-weight:700">Abrir tabela completa de dados e fontes →</a></p>`);
@@ -500,7 +500,7 @@ function skTradeAt(y){
  let s0=0;for(let j=i;j>=0;j--)if(T[j].brk){s0=j;break;}
  const out={};
  ["oe","ge"].forEach(k=>{let p=-1;for(let j=i;j>=s0;j--)if(T[j][k]){p=j;break;}if(p<0){out[k]=[];return;}
-  let q=-1;for(let j=i+1;j<T.length;j++){if(T[j].brk)break;if(T[j][k]){q=j;break;}}
+  let q=-1;for(let j=i+1;j<T.length;j++){if(T[j].brk)break;if(T[j][k]){if(T[j].y-T[p].y<=2)q=j;break;}}
   const A=T[p][k],B=q>=0?T[q][k]:null,t=B?(y-T[p].y)/(T[q].y-T[p].y):0;
   const names=new Set([...Object.keys(A),...Object.keys(B||{})]);
   out[k]=[...names].map(n=>{const v0=A[n]||0,v1=B?(B[n]||0):v0;return [n,v0+(v1-v0)*t];}).filter(r=>r[1]>0.05);});
