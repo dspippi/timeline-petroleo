@@ -339,7 +339,7 @@ const ROUTE_FOCUS={
  ex_pipe:{kind:"p",name:"NET Mexico / Valley Crossing",fuel:"g"}
 };
 function focusNode(n){
- if(!n||!window.__atlasFocus)return;
+ if(!n||n.id==="r:total"||!window.__atlasFocus)return;
  if(n.id==="b:Outras"||n.id==="b:Outras bacias"||n.id==="r:out"||n.id==="d:out"||n.id==="d:oth"||n.id.startsWith("d:g"))return;
  if(n.col===0)window.__atlasFocus({kind:"b",basin:n.lab});
  else if(n.col===1){
@@ -419,7 +419,7 @@ function tipNode(n,v){const u=MODEL?MODEL.unit:"";let t=n.lab+": ≈ "+fmt(v)+" 
  return t;}
 function tipLink(g){const u=MODEL?MODEL.unit:"";const a=cur.nodes[g.s],b=cur.nodes[g.t];const an=a?a.node.lab:"",bn=b?b.node.lab:"";
  const note=MODEL&&MODEL.f==="o"?"Divisão estimada a partir dos totais EIA/EI e perfis por bacia (Permian/Eagle Ford com maior parcela exportada via Costa do Golfo)":"Divisão estimada a partir dos dados EIA/FERC (rede Henry Hub, gasodutos ao México/Canadá e terminais de GNL)";
- return an+" → "+bn+": ≈ "+fmt(g.v)+" "+u+"\n"+note;}
+ return an+" → "+bn+": ≈ "+fmt(g.v)+" "+u+"\n"+(window.SankeyModo?SankeyModo.note(note):note);}
 function hover(id,lk){
  if(!id&&!lk){linkEls.forEach(e=>e.classList.remove("hi","lo"));nodeEls.forEach(e=>e.rect.classList.remove("lo"));return;}
  const on=new Set();let nodes=new Set();
@@ -454,7 +454,7 @@ function tweenTo(tgt,instant){
 function titleOf(){const F=FUEL==="g"?"Gás natural":"Petróleo";return F+" dos Estados Unidos: bacias, rotas e destinos";}
 function render(instant){
  if(!ON||!svg)return;
- let M=build(FUEL,YR,DOM,SEA);if(RESUMIDO&&!M.empty)M=summarizeModel(M);MODEL=M;
+ let M=window.SankeyModo?SankeyModo.model(build,FUEL,YR,DOM,SEA):build(FUEL,YR,DOM,SEA);if(RESUMIDO&&!M.empty)M=summarizeModel(M);MODEL=M;
  const yShow=Math.min(YR,2026),fLab=(FUEL==="g"?"Fluxos de gás (Mm³/d)":"Fluxos de petróleo (kbpd)");
  $("#skTitle").textContent=fLab+" · "+yShow;
  const it=$("#skInfoTitle");if(it)it.textContent=titleOf()+" · "+yShow;
@@ -472,7 +472,8 @@ function render(instant){
  const geo=layout(M,W,H,fixedMax());
  tweenTo(geo,instant||!cur);}
 window.fluxosRender=render;
-function foot(){
+function foot(){const h=foot0();return window.SankeyModo?SankeyModo.foot(h):h;}
+function foot0(){
  const g=FUEL==="g";
  const base=g?"Produção comercializada e exportações (GNL e gasodutos): EIA, Energy Institute (Statistical Review 2026) e FERC; divisão por bacia calibrada com Apalaches (Marcellus/Utica), Haynesville, Permian e Eagle Ford."
   :"Produção por bacia e exportações totais de petróleo bruto: EIA, Energy Institute (Statistical Review 2026) e Texas RRC; divisão interno × exportação calibrada por bacia (maior peso exportador no Permian e Eagle Ford via Costa do Golfo).";
@@ -501,6 +502,7 @@ function sync(){
  if(y!==YR){YR=y;render(false);}}
 function init(){
  attach();if(!svg)return;
+ window.SankeyModo&&SankeyModo.button(box.querySelector(".sk-btns"),()=>render(true),["skSea","skDom"]);
  const mo=new MutationObserver(()=>{if(pend)return;pend=requestAnimationFrame(()=>{pend=0;sync();});});
  const yr=$("#year");if(yr)mo.observe(yr,{attributes:true,attributeFilter:["aria-valuetext","aria-valuenow","value"]});
  const cm=$("#cmode"),cf=$("#cfuel");

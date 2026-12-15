@@ -318,7 +318,7 @@ const ROUTE_FOCUS={
  ly:{kind:"g",name:"Yamal LNG (Sabetta)",fuel:"g"}
 };
 function focusNode(n){
- if(!n||!window.__atlasFocus)return;
+ if(!n||n.id==="r:total"||!window.__atlasFocus)return;
  if(n.id==="b:Outras"||n.id==="b:Outras bacias"||n.id==="r:out"||n.id==="d:out"||n.id==="d:oth"||n.id.startsWith("d:g"))return;
  if(n.col===0)window.__atlasFocus({kind:"b",basin:n.lab});
  else if(n.col===1){
@@ -383,7 +383,7 @@ function tipNode(n,v){const u=MODEL?MODEL.unit:"";let t=n.lab+": ≈ "+fmt(v)+" 
  if(n.items&&n.items.length>1)t+="\n"+n.items.slice().sort((a,b)=>b[1]-a[1]).map(r=>"· "+r[0]+": "+fmt(r[1])).join("\n");
  return t;}
 function tipLink(g){const u=MODEL?MODEL.unit:"";const a=cur.nodes[g.s],b=cur.nodes[g.t];const an=a?a.node.lab:"",bn=b?b.node.lab:"";
- return an+" → "+bn+": ≈ "+fmt(g.v)+" "+u+(g.kind==="md"?"\nDivisão entre rota e país: estimativa do atlas":"\nDivisão entre bacia e rota: estimativa do atlas");}
+ return an+" → "+bn+": ≈ "+fmt(g.v)+" "+u+"\n"+SankeyModo.note(g.kind==="md"?"Divisão entre rota e país: estimativa do atlas":"Divisão entre bacia e rota: estimativa do atlas");}
 function hover(id,lk){
  if(!id&&!lk){linkEls.forEach(e=>e.classList.remove("hi","lo"));nodeEls.forEach(e=>e.rect.classList.remove("lo"));return;}
  const on=new Set();let nodes=new Set();
@@ -422,7 +422,7 @@ function tweenTo(tgt,instant){
 function titleOf(M){const F=FUEL==="g"?"Gás":"Petróleo";return F+" da "+(M.y<=1991?"URSS":"Rússia")+": bacias, rotas e destinos";}
 function render(instant){
  if(!ON||!svg)return;
- let M=build(FUEL,YR,DOM,SEA);if(RESUMIDO&&!M.empty)M=summarizeModel(M);MODEL=M;
+ let M=window.SankeyModo?SankeyModo.model(build,FUEL,YR,DOM,SEA):build(FUEL,YR,DOM,SEA);if(RESUMIDO&&!M.empty)M=summarizeModel(M);MODEL=M;
  const yShow=Math.min(YR,2026),fLab=(FUEL==="g"?"Fluxos de gás (Mm³/d)":"Fluxos de petróleo (kbpd)");
  $("#skTitle").textContent=fLab+" · "+yShow;
  const it=$("#skInfoTitle");if(it)it.textContent=titleOf(M)+" · "+yShow;
@@ -440,7 +440,8 @@ function render(instant){
  const geo=layout(M,W,H-0,fixedMax());
  tweenTo(geo,instant||!cur);}
 window.fluxosRender=render;
-function foot(M){
+function foot(M){const h=foot0(M);return window.SankeyModo?SankeyModo.foot(h):h;}
+function foot0(M){
  const g=FUEL==="g";
  const base=g?"Produção e exportação total: Energy Institute (Statistical Review 2026) e anuários soviéticos; país de destino: dados do atlas (relatórios da Gazprom, alfândegas dos importadores, Energy Institute); vazão por duto: operadoras (Nord Stream AG, Gazprom, GTSOU, ENTSOG) quando publicada, senão estimativa do atlas pela capacidade."
   :"Produção e exportação total: Energy Institute (Statistical Review 2026) e anuários soviéticos; país de destino: dados do atlas (estatística aduaneira, alfândegas dos importadores, Energy Institute); vazão por duto: Transneft e CPC quando publicada, senão estimativa do atlas.";
@@ -469,6 +470,7 @@ function sync(){
  if(y!==YR){YR=y;render(false);}}
 function init(){
  attach();if(!svg)return;
+ window.SankeyModo&&SankeyModo.button(box.querySelector(".sk-btns"),()=>render(true),["skSea","skDom"]);
  const mo=new MutationObserver(()=>{if(pend)return;pend=requestAnimationFrame(()=>{pend=0;sync();});});
  const yr=$("#year");if(yr)mo.observe(yr,{attributes:true,attributeFilter:["aria-valuetext","aria-valuenow","value"]});
  const cm=$("#cmode"),cf=$("#cfuel");
