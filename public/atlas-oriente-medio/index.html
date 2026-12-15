@@ -2071,129 +2071,14 @@ const HCOL=colOf0(HIL);
 const WHL=[...new Set(["Estados Unidos","Arábia Saudita","Rússia",HIL])].map(c=>[c,colOf0(c)]);
 let WCOL_F="o";
 window.__atlasWorldColFuel=f=>{if(f==="o"||f==="g"){WCOL_F=f;drawWorldCols();}};
-function worldColData(y,fuel){
- const Y=Math.round(y);
- if(Y<1900)return{empty:true,msg:"Dados mundiais por país disponíveis a partir de 1900."};
- if(!WPD)return{loading:true,msg:"Carregando dados mundiais…"};
- const yRef=Math.min(Y,2026),total=wv("Mundo",fuel,yRef)||0;
- const colOf=colOf0;
- const list=Object.keys(WPD.c).filter(c=>c!=="Mundo"&&!(c==="Rússia"&&yRef<=1991)&&!(c==="URSS"&&yRef>=1992)).map(c=>{
-  const v=wv(c,fuel,yRef);return v!=null&&v>0?{name:c,label:(c==="URSS"&&yRef<=1917?"Imp. Russo":c),val:v,col:colOf(c)}:null;
- }).filter(Boolean).sort((a,b)=>b.val-a.val);
- list.forEach((r,i)=>{r.rank=i+1;r.pct=total>0?(r.val/total*100):0;});
- const rows=list.slice(0,4);
- const main=FOCO?FOCO_NOME:"Arábia Saudita";
- if(!rows.some(r=>r.name==="Arábia Saudita")){const sa=list.find(r=>r.name==="Arábia Saudita");if(sa)rows.push(sa);}
- let focoZero=false;
- if(FOCO&&!rows.some(r=>r.name===HIL)){
-  const br=list.find(r=>r.name===HIL);
-  const vH=wv(HIL,fuel,yRef)||0;
-  if(br||vH>0)rows.push(br||{name:HIL,label:HIL,val:vH,pct:total>0?vH/total*100:0,rank:null,col:HCOL});
-  else focoZero=true;
- }
- const gv=n=>{const p=((BPROD[n]||{})[fuel]||[]).find(a=>a[0]===yRef);return p?p[1]:0;};
- const gulf=PAISES.reduce((t,p)=>t+gv(p.n),0);
- rows.unshift({name:"__golfo",label:"O. Médio",val:gulf,pct:total>0?gulf/total*100:0,rank:null,col:colOf(main),seg:{n:main,v:gv(main)}});
- return{yRef,est:yRef>=2026,fuel,unit:fuel==="g"?"Mm³/d":"kbpd",total,rows,focoZero};
-}
 function drawWorldCols(){
  const box=document.getElementById("worldColBox");
  if(!box||!document.body.classList.contains("ws3"))return;
  const hasInfo=$("#info")&&!$("#info").hidden;
  if(Math.round(YEAR)<1900){box.hidden=true;return;}
  if(!hasInfo)box.hidden=false;
- if(box.hidden)return;
- if(!box.__init){
-  box.__init=true;
-  box.innerHTML='<div class="wc-head"><div class="wc-tit"><b id="wcTitle">Produção mundial</b><span id="wcSub"></span></div><div class="seg wc-fuel" role="group" aria-label="Combustível"><button type="button" data-wf="o">Petróleo</button><button type="button" data-wf="g">Gás</button></div></div><div class="wc-body"><svg id="wcSvg" role="img" aria-label="Maiores produtores mundiais e destaque"></svg><div id="wcMsg" class="wc-msg" hidden></div></div>';
-  box.querySelector(".wc-fuel").addEventListener("click",e=>{const b=e.target.closest("button[data-wf]");if(b){WCOL_F=b.dataset.wf;drawWorldCols();}});
- }
- box.querySelectorAll(".wc-fuel button").forEach(b=>b.classList.toggle("on",b.dataset.wf===WCOL_F));
- const D=worldColData(YEAR,WCOL_F),tit=box.querySelector("#wcTitle"),sub=box.querySelector("#wcSub"),msg=box.querySelector("#wcMsg"),svgEl=box.querySelector("#wcSvg");
- const s=d3.select(svgEl);s.selectAll("*").remove();
- if(D.loading||D.empty||!D.rows||!D.rows.length){
-  tit.textContent="Produção mundial";
-  sub.textContent="";
-  msg.hidden=false;msg.textContent=D.msg||"Sem produção registrada neste ano.";
-  return;
- }
- msg.hidden=true;
- tit.textContent="Produção mundial · "+D.yRef+(D.est?" (est.)":"");
- sub.innerHTML="Mundo: <b>≈ "+Math.round(D.total).toLocaleString("pt-BR")+" "+esc(D.unit)+"</b>"+(D.focoZero?" · "+esc(HIL)+": sem produção neste ano":" · total do Golfo e maiores produtores");
- const W=svgEl.clientWidth,H=svgEl.clientHeight;
- if(W<80||H<60)return;
- s.attr("viewBox","0 0 "+W+" "+H);
- const F=FZ,Ef=Math.min(F,Math.max(0.78,W/360));
- const fsVal=Math.max(11.5,Math.min(14.5,13.2*Ef)),fsPct=Math.max(10,Math.min(12.5,11.0*Ef));
- const fsName=Math.max(10,Math.min(12.5,11.2*Ef)),fsRank=Math.max(9,Math.min(10.5,9.6*Ef));
- const m={t:Math.round(fsVal+fsPct+16),r:10,b:Math.round(fsName+fsRank+18),l:10};
- const pw=Math.max(20,W-m.l-m.r),ph=Math.max(20,H-m.t-m.b),yBase=m.t+ph;
- const maxV=Math.max(1,d3.max(D.rows,r=>r.val)||1);
- const x=d3.scaleBand().domain(D.rows.map(r=>r.name)).range([m.l,W-m.r]).paddingInner(0.28).paddingOuter(0.14);
- const y=d3.scaleLinear([0,maxV*1.06],[yBase,m.t]);
- const slotW=pw/Math.max(1,D.rows.length),bw=x.bandwidth();
- const shortN=n=>slotW<82?({"Estados Unidos":"EUA","Arábia Saudita":"Arábia S.","Imp. Russo":"Império","Reino Unido":"R. Unido"}[n]||n):n;
- const fmtVal=v=>{if(v<=0)return"0";if(slotW<88&&v>=1000)return (v/1000).toFixed(1).replace(".",",")+"k";return Math.round(v).toLocaleString("pt-BR");};
- const fmtPct=p=>p<=0?"0%":(p<0.1?"<0,1%":p.toFixed(1).replace(".",",")+"%");
- const defs=s.append("defs");
- D.rows.forEach((r,idx)=>{
-  const isF=r.name===HIL;
-  const gr=defs.append("linearGradient").attr("id","wcg-"+idx).attr("x1","0").attr("y1","0").attr("x2","0").attr("y2","1");
-  gr.append("stop").attr("offset","0%").attr("stop-color",r.col).attr("stop-opacity",isF?1:0.95);
-  gr.append("stop").attr("offset","100%").attr("stop-color",r.col).attr("stop-opacity",isF?0.82:0.72);
- });
- const gridG=s.append("g").attr("aria-hidden","true");
- y.ticks(3).filter(t=>t>0).forEach(t=>{
-  gridG.append("line").attr("x1",m.l).attr("x2",W-m.r).attr("y1",y(t)).attr("y2",y(t))
-   .attr("stroke",C("--line")).attr("stroke-opacity",0.65).attr("stroke-dasharray","2,3");
- });
- gridG.append("line").attr("x1",m.l).attr("x2",W-m.r).attr("y1",yBase).attr("y2",yBase)
-  .attr("stroke",C("--line")).attr("stroke-width",1.2);
- const g=s.append("g");
- const colSeg=r=>{
-  const x0=x(r.name),cx=x0+bw/2,top=y(r.val),mid=y(r.seg.v),gap=r.seg.v>0&&r.val>r.seg.v?2:0;
-  const bar=g.append("g").attr("class","wc-bar");
-  bar.append("title").text(`8 países do Golfo: ≈ ${Math.round(r.val).toLocaleString("pt-BR")} ${D.unit} (${fmtPct(r.pct)} do mundo), dos quais ${r.seg.n}: ≈ ${Math.round(r.seg.v).toLocaleString("pt-BR")}`);
-  const hRest=Math.max(0,mid-top-gap),hMain=Math.max(0,yBase-mid);
-  bar.append("rect").attr("x",x0).attr("y",top).attr("width",bw).attr("height",hRest).attr("fill","#a7dbba");
-  bar.append("rect").attr("x",x0).attr("y",mid).attr("width",bw).attr("height",hMain).attr("fill",r.col);
-  const inside=(words,y0,h,fill)=>{if(h<words.length*fsRank+6)return;words.forEach((w,i)=>bar.append("text").attr("x",cx).attr("y",y0+h/2+(i-(words.length-1)/2)*(fsRank+1)+fsRank*.35).attr("text-anchor","middle").attr("font-size",fsRank).attr("font-weight",700).attr("fill",fill).text(w));};
-  inside(r.seg.n.split(" "),mid,hMain,"#fff");
-  inside(["outros","7"],top,hRest,"#14432a");
-  const yPct=Math.max(fsVal+fsPct+4,top-5);
-  bar.append("text").attr("x",cx).attr("y",yPct-fsPct-2).attr("text-anchor","middle").attr("font-size",fsVal).attr("font-weight",800).attr("fill",r.val>0?C("--ink"):C("--mute")).text(r.val>0?fmtVal(r.val):"sem prod.");
-  bar.append("text").attr("x",cx).attr("y",yPct).attr("text-anchor","middle").attr("font-size",fsPct).attr("font-weight",600).attr("fill",C("--mute")).text(r.val>0?fmtPct(r.pct):"—");
-  bar.append("text").attr("x",cx).attr("y",yBase+fsName+4).attr("text-anchor","middle").attr("font-size",fsName).attr("font-weight",800).attr("fill",C("--ink")).text(r.label);
-  bar.append("text").attr("x",cx).attr("y",yBase+fsName+fsRank+10).attr("text-anchor","middle").attr("font-size",fsRank).attr("font-weight",600).attr("fill",C("--mute")).text("8 países");
-  const sx=x0+bw+(x.step()-bw)/2;
-  g.append("line").attr("x1",sx).attr("x2",sx).attr("y1",m.t-fsVal).attr("y2",yBase+fsName+fsRank+10).attr("stroke",C("--line")).attr("stroke-width",1.5);
- };
- D.rows.forEach((r,idx)=>{
-  if(r.seg){colSeg(r);return;}
-  const isF=r.name===HIL;
-  const x0=x(r.name),cx=x0+bw/2,y0=y(r.val),bh=Math.max(r.val>0?3:0,yBase-y0);
-  const bar=g.append("g").attr("class","wc-bar").style("cursor","pointer");
-  bar.on("click",()=>{if(window.__atlasFocus)window.__atlasFocus({kind:"c",country:r.name==="Imp. Russo"?"Rússia":r.name});});
-  bar.append("title").text(`${r.rank?r.rank+"º ":""}${r.label}: ≈ ${Math.round(r.val).toLocaleString("pt-BR")} ${D.unit} (${fmtPct(r.pct)} do mundo) — clique para focar no mapa`);
-  if(bh>0){
-   const rad=bh<3?0:Math.min(6,bw/4,bh);
-   const d=rad>0
-    ?`M${x0},${yBase} L${x0},${y0+rad} Q${x0},${y0} ${x0+rad},${y0} L${x0+bw-rad},${y0} Q${x0+bw},${y0} ${x0+bw},${y0+rad} L${x0+bw},${yBase} Z`
-    :`M${x0},${yBase} L${x0},${y0} L${x0+bw},${y0} L${x0+bw},${yBase} Z`;
-   bar.append("path").attr("d",d).attr("fill",`url(#wcg-${idx})`);
-  }
-  const yPct=Math.max(fsVal+fsPct+4,y0-5),yVal=yPct-fsPct-2;
-  bar.append("text").attr("x",cx).attr("y",yVal).attr("text-anchor","middle").attr("font-size",fsVal).attr("font-weight",800).attr("fill",isF?r.col:C("--ink")).text(fmtVal(r.val));
-  bar.append("text").attr("x",cx).attr("y",yPct).attr("text-anchor","middle").attr("font-size",fsPct).attr("font-weight",600).attr("fill",C("--mute")).text(fmtPct(r.pct));
-  const yName=yBase+fsName+4;
-  bar.append("text").attr("x",cx).attr("y",yName).attr("text-anchor","middle").attr("font-size",fsName).attr("font-weight",isF?700:600).attr("fill",isF?r.col:C("--ink")).text(shortN(r.label));
-  if(r.rank){
-   const rk=r.rank+"º",pwRank=Math.max(24,fsRank*(rk.length*0.62+1.2)),phRank=Math.round(fsRank+4),yPill=yName+5;
-   bar.append("rect").attr("x",cx-pwRank/2).attr("y",yPill).attr("width",pwRank).attr("height",phRank).attr("rx",7)
-    .attr("fill",isF?r.col:C("--surf2")).attr("fill-opacity",isF?0.14:1);
-   bar.append("text").attr("x",cx).attr("y",yPill+phRank/2+fsRank*0.34).attr("text-anchor","middle").attr("font-size",fsRank).attr("font-weight",700).attr("fill",isF?r.col:C("--mute")).text(rk);
-  }
- });
+ if(box.hidden||!window.__atlasRenderWorldTop10)return;
+ window.__atlasRenderWorldTop10({box,wpd:WPD,year:YEAR,fuel:WCOL_F,onFuelChange:f=>{WCOL_F=f;drawWorldCols();}});
 }
 window.__atlasWorldColDraw=drawWorldCols;
 let WV="p";const WBL=[["OPEP","#7b3fa0"],["OPEP+","#a0522d"],["Oriente Médio","#795548"]];

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Atlas Geopolítico Mundial — Explorar</title>
   <link rel="stylesheet" href="tema.css" />
+  <link rel="stylesheet" href="extras.css?v=mx1" />
 </head>
 <body>
   <header id="hdr">
@@ -12,6 +13,7 @@
       <nav class="hdr-nav" aria-label="Navegação entre estudos">
         <a class="hdr-home" id="homeLink" href="/" target="_top">← Início</a>
         <select class="hdr-sw" id="atlasSw" aria-label="Trocar de estudo">
+          <option value="/geografico">Atlas Geográfico</option>
           <option value="/mundo" selected>Mapa Mundial</option>
           <option value="/brasil">Brasil</option>
           <option value="/russia">Rússia</option>
@@ -70,11 +72,15 @@
         </div>
         <button type="button" class="mc-btn" id="btnWorld" title="Enquadrar o mundo todo">🌍 Mundo</button>
         <button type="button" class="mc-btn" id="btnProj" title="Alternar entre mapa plano e globo 3D">Globo</button>
+        <button type="button" class="mc-btn on" id="btnFlow" title="Animar fluxos nos dutos e rotas, e pulsar campos recém-descobertos" aria-pressed="true">≋ Fluxos</button>
       </div>
 
       <div class="map-leg" id="mapLeg"></div>
       <div id="mapTip" hidden></div>
     </section>
+
+    <aside id="leftPanel" aria-label="Narrativa e contexto do ano"></aside>
+    <button type="button" id="leftTab" aria-expanded="true" title="Recolher ou mostrar narrativa">‹</button>
 
     <button type="button" id="rightTab" aria-expanded="true" title="Recolher ou mostrar painel">›</button>
     <div id="splitR" role="separator" aria-orientation="vertical" title="Arraste para redimensionar o painel"></div>
@@ -120,6 +126,7 @@
         <div id="rBot">
           <div class="r-tabs" role="tablist">
             <button type="button" class="on" data-tab="charts" role="tab" aria-selected="true">Gráficos</button>
+            <button type="button" data-tab="analysis" role="tab" aria-selected="false">Análise</button>
             <button type="button" data-tab="events" role="tab" aria-selected="false">Eventos</button>
             <button type="button" data-tab="companies" role="tab" aria-selected="false">Empresas</button>
           </div>
@@ -177,6 +184,7 @@
   <script src="data.js"></script>
   <script src="subbacias.js"></script>
   <script src="ml.js"></script>
+  <script src="extras.js?v=mx1"></script>
   <script>
     (() => {
       "use strict";
@@ -366,6 +374,7 @@
         const collapsed = document.body.classList.toggle("r-collapsed");
         $("#rightTab").textContent = collapsed ? "‹ Painel" : "›";
         $("#rightTab").setAttribute("aria-expanded", String(!collapsed));
+        window.mundoExtras?.syncPadding();
         requestAnimationFrame(() => window.mundoMap?.resize());
       });
 
@@ -408,6 +417,7 @@
           if (!on) return;
           const nw = Math.max(290, Math.min(640, Math.round(w0 - (e.clientX - x0))));
           document.documentElement.style.setProperty("--rightW", nw + "px");
+          window.mundoExtras?.syncPadding();
           window.mundoMap?.resize();
         });
         const stop = () => {
@@ -1112,6 +1122,10 @@
         }
 
         // Aba Gráficos
+        if (state.activeTab === "analysis" && window.mundoExtras) {
+          window.mundoExtras.renderAnalysis(pane);
+          return;
+        }
         renderChartTab(pane);
       }
 
@@ -1415,11 +1429,20 @@
         renderRegionBar();
         updateDock();
         const counts = window.mundoMap?.update(state);
+        window.mundoExtras?.onRefresh(counts);
         if (counts) {
           $("#rbStats").textContent = `${counts.fields} campos · ${counts.pipes} dutos · ${counts.hubs} hubs · ${counts.lng} GNL`;
         }
         renderRightPanel();
       }
+
+      // API para extras.js (cortina esquerda, análises e fluxos animados)
+      window.__mundo = {
+        state, metaById, refreshAll, setYear, interpObj, interpPairs, wpValue, fmtNum, esc, flagHtml, countryBarColor,
+        getWorldProd: () => worldProd,
+        minYear: MIN_YEAR, maxYear: MAX_YEAR,
+      };
+      window.mundoExtras?.init(window.__mundo);
 
       // Inicialização
       renderLegend();
@@ -1432,6 +1455,8 @@
         .then((d) => {
           worldProd = d;
           renderTopPanel();
+          if (state.activeTab === "analysis") renderBottomTab();
+          window.mundoExtras?.onRefresh();
         })
         .catch(() => {});
 
@@ -1464,6 +1489,7 @@
           },
         })
         .then((counts) => {
+          window.mundoExtras?.onRefresh(counts);
           if (counts) {
             $("#rbStats").textContent = `${counts.fields} campos · ${counts.pipes} dutos · ${counts.hubs} hubs · ${counts.lng} GNL`;
           }

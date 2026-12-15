@@ -6,9 +6,10 @@ import { useRouter } from "next/navigation";
 
 const VALID_HASH = /^(?:#[\w-]+-\d+)?$/;
 
-const ALLOWED_NAV = new Set(["/", "/mundo", "/brasil", "/russia", "/oriente-medio", "/eua", "/timeline"]);
+const ALLOWED_NAV = new Set(["/", "/geografico", "/mundo", "/brasil", "/russia", "/oriente-medio", "/eua", "/timeline"]);
 
 const SWITCHER_ROUTES = [
+  { href: "/geografico", label: "Atlas Geográfico" },
   { href: "/mundo", label: "Mapa Mundial" },
   { href: "/brasil", label: "Brasil" },
   { href: "/russia", label: "Rússia" },
@@ -18,7 +19,7 @@ const SWITCHER_ROUTES = [
 ] as const;
 
 export interface AtlasFrameProps {
-  slug: "mundo" | "brasil" | "russia" | "oriente-medio" | "eua";
+  slug: "geografico" | "mundo" | "brasil" | "russia" | "oriente-medio" | "eua";
   title: string;
   desktopBase: string;
   mobileBase?: string;

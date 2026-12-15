@@ -28,6 +28,60 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+            {/* Card Geo: Atlas Geográfico Mundial */}
+            <Link
+              href="/geografico"
+              className="group relative flex flex-col justify-between rounded-2xl border border-line bg-surface p-6 sm:p-8 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-line-strong hover:shadow-panel focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-content-primary"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-4 mb-6">
+                  <span
+                    className="h-1 w-16 rounded-full"
+                    style={{
+                      background:
+                        "linear-gradient(90deg, #0f766e 0%, #9bc28c 45%, #d8b475 75%, #b45309 100%)",
+                    }}
+                    aria-hidden="true"
+                  />
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="w-5 h-5 text-content-secondary"
+                    aria-hidden="true"
+                  >
+                    <path d="M3 18l5-10 4 6 3-4 6 8H3z" />
+                    <path d="M3 21h18" />
+                  </svg>
+                </div>
+
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-content-tertiary">
+                  Geografia Física &amp; História · 1299–Hoje
+                </p>
+                <h2 className="mt-2 text-xl sm:text-2xl font-bold tracking-tight text-content-primary">
+                  Atlas Geográfico Mundial
+                </h2>
+                <p className="mt-3 text-sm text-content-secondary leading-relaxed">
+                  Mapa-múndi focado em relevo hipsométrico, terreno 3D, topologia física (cordilheiras, picos, rios, estreitos) e 208 mapas de fronteiras históricas.
+                </p>
+              </div>
+
+              <div className="mt-8 pt-5 border-t border-line-subtle flex items-center justify-between">
+                <span className="text-sm font-semibold text-content-primary inline-flex items-center gap-1.5">
+                  Explorar Relevo &amp; Fronteiras
+                  <span className="transition-transform group-hover:translate-x-1" aria-hidden="true">
+                    →
+                  </span>
+                </span>
+                <span className="text-xs text-content-tertiary">
+                  Relevo 3D · 1299–Hoje
+                </span>
+              </div>
+            </Link>
+
             {/* Card 0: Mapa Mundial Integrado */}
             <Link
               href="/mundo"

@@ -35,6 +35,41 @@
   let atlasByHistKey = new Map();
   let atlasByHistName = new Map();
 
+  // ---- Animações (fluxos nos dutos/rotas e pulso em campos recém-descobertos) ----
+  const reduceMotion = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let flowOn = !reduceMotion;
+  let flowSpeed = 1;
+  let animRaf = 0;
+  let lastDashStep = -1;
+  const DASH_SEQ = [
+    [0, 4, 3], [0.5, 4, 2.5], [1, 4, 2], [1.5, 4, 1.5], [2, 4, 1], [2.5, 4, 0.5], [3, 4, 0],
+    [0, 0.5, 3, 3.5], [0, 1, 3, 3], [0, 1.5, 3, 2.5], [0, 2, 3, 2], [0, 2.5, 3, 1.5], [0, 3, 3, 1], [0, 3.5, 3, 0.5],
+  ];
+
+  function applyFlowVisibility() {
+    for (const id of ["pipes-flow", "sea-flow", "fields-pulse"]) setLayerVis(id, flowOn);
+  }
+
+  function animateFrame(ts) {
+    animRaf = requestAnimationFrame(animateFrame);
+    if (!map || !styleReady || !flowOn) return;
+    const step = Math.floor((ts * flowSpeed) / 75) % DASH_SEQ.length;
+    if (step !== lastDashStep) {
+      lastDashStep = step;
+      if (map.getLayer("pipes-flow")) map.setPaintProperty("pipes-flow", "line-dasharray", DASH_SEQ[step]);
+      if (map.getLayer("sea-flow")) map.setPaintProperty("sea-flow", "line-dasharray", DASH_SEQ[(DASH_SEQ.length - step) % DASH_SEQ.length]);
+    }
+    if (map.getLayer("fields-pulse")) {
+      const ph = ((ts / 1400) % 1);
+      map.setPaintProperty("fields-pulse", "circle-radius", ["+", ["get", "r"], 2 + ph * 12]);
+      map.setPaintProperty("fields-pulse", "circle-stroke-opacity", 0.9 * (1 - ph));
+    }
+  }
+
+  function startAnimLoop() {
+    if (!animRaf) animRaf = requestAnimationFrame(animateFrame);
+  }
+
   function buildMetaLookups() {
     atlasByIso = new Map();
     atlasById = new Map();
@@ -648,6 +683,7 @@
       }
     }
     map.getSource("pipes")?.setData(fc(pipeActive));
+    applyFlowVisibility();
     map.getSource("pipes-plan")?.setData(fc(pipePlan));
 
     // 7. Hubs e refinarias
@@ -726,6 +762,7 @@
               c: fill,
               sc: stroke,
               op: isPlan ? 0.55 : 0.92,
+              fresh: !isPlan && typeof f.y === "number" && Y - f.y >= 0 && Y - f.y <= 2 ? 1 : 0,
               prod: fv,
             }
           )
@@ -876,6 +913,13 @@
           paint: { "line-color": ["get", "c"], "line-width": 1.7, "line-dasharray": [4, 3], "line-opacity": 0.72 },
         },
         {
+          id: "sea-flow",
+          type: "line",
+          source: "sea",
+          layout: { "line-cap": "butt", "line-join": "round" },
+          paint: { "line-color": "rgba(255,255,255,0.8)", "line-width": 1.1, "line-dasharray": DASH_SEQ[0] },
+        },
+        {
           id: "pipes-case",
           type: "line",
           source: "pipes",
@@ -888,6 +932,17 @@
           source: "pipes",
           layout: { "line-cap": "round", "line-join": "round" },
           paint: { "line-color": ["get", "c"], "line-width": ["get", "w"], "line-opacity": 0.92 },
+        },
+        {
+          id: "pipes-flow",
+          type: "line",
+          source: "pipes",
+          layout: { "line-cap": "butt", "line-join": "round" },
+          paint: {
+            "line-color": "rgba(255,255,255,0.92)",
+            "line-width": ["max", 1, ["*", ["get", "w"], 0.42]],
+            "line-dasharray": DASH_SEQ[0],
+          },
         },
         {
           id: "pipes-plan",
@@ -945,6 +1000,19 @@
             "icon-image": ["get", "icon"],
             "icon-size": 0.72,
             "icon-allow-overlap": true,
+          },
+        },
+        {
+          id: "fields-pulse",
+          type: "circle",
+          source: "fields",
+          filter: ["==", ["get", "fresh"], 1],
+          paint: {
+            "circle-radius": ["+", ["get", "r"], 6],
+            "circle-color": "rgba(0,0,0,0)",
+            "circle-stroke-color": ["get", "c"],
+            "circle-stroke-width": 2,
+            "circle-stroke-opacity": 0.6,
           },
         },
         {
@@ -1157,6 +1225,8 @@
             map.setProjection({ type: "globe" });
           }
           wireInteractions();
+          applyFlowVisibility();
+          startAnimLoop();
           resolve();
         });
       });
@@ -1176,7 +1246,7 @@
       const center = map.getCenter();
       const zoom = map.getZoom();
       styleReady = false;
-      map.setStyle(createStyle());
+      map.setStyle(createStyle(), { diff: false });
       map.once("style.load", () => {
         styleReady = true;
         baseWorldSet = false;
@@ -1187,6 +1257,8 @@
           map.setProjection({ type: "globe" });
         }
         map.jumpTo({ center, zoom });
+        lastDashStep = -1;
+        applyFlowVisibility();
         if (lastState) updateMapData(lastState);
       });
     },
@@ -1229,6 +1301,27 @@
 
     resize() {
       if (map) map.resize();
+    },
+
+    setFlowAnim(on) {
+      flowOn = Boolean(on);
+      applyFlowVisibility();
+      return flowOn;
+    },
+
+    isFlowAnim() {
+      return flowOn;
+    },
+
+    setFlowSpeed(v) {
+      flowSpeed = Math.max(0.25, Math.min(4, Number(v) || 1));
+    },
+
+    // Compensa as cortinas laterais sobrepostas ao mapa (centro visual do mapa livre)
+    setPadding(p) {
+      if (!map) return;
+      const pad = { top: p.top || 0, bottom: p.bottom || 0, left: p.left || 0, right: p.right || 0 };
+      map.easeTo({ padding: pad, duration: 350 });
     },
   };
 })();

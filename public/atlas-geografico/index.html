@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Atlas Geográfico Mundial — Relevo, Topologia e Fronteiras Históricas</title>
+  <link rel="stylesheet" href="tema.css" />
+</head>
+<body>
+  <header id="hdr">
+    <div class="hdr-left">
+      <nav class="hdr-nav" aria-label="Navegação entre estudos">
+        <a class="hdr-home" id="homeLink" href="/" target="_top">← Início</a>
+        <select class="hdr-sw" id="atlasSw" aria-label="Trocar de estudo">
+          <option value="/geografico" selected>Atlas Geográfico</option>
+          <option value="/mundo">Mapa Mundial</option>
+          <option value="/brasil">Brasil</option>
+          <option value="/russia">Rússia</option>
+          <option value="/oriente-medio">Oriente Médio</option>
+          <option value="/eua">Estados Unidos</option>
+          <option value="/timeline">Linha do Tempo</option>
+        </select>
+      </nav>
+      <div class="hdr-title">
+        <h1>Atlas Geográfico Mundial</h1>
+        <span>Relevo · Topologia · Fronteiras Históricas (1299–Hoje)</span>
+      </div>
+    </div>
+
+    <div class="hdr-right">
+      <div class="srch">
+        <input id="q" type="search" placeholder="Buscar país, império, pico, rio, estreito…" autocomplete="off" spellcheck="false" aria-label="Buscar no atlas geográfico (tecla /)" title="Buscar (tecla /)" />
+        <ul id="qres" role="listbox" hidden></ul>
+      </div>
+      <button type="button" class="tb" id="fzMinus" title="Diminuir texto">A−</button>
+      <button type="button" class="tb" id="fzPlus" title="Aumentar texto">A+</button>
+      <button type="button" class="tb" id="themeBtn" title="Alternar tema claro/escuro">☾</button>
+      <button type="button" class="tb" id="helpBtn" title="Como usar e fontes">?</button>
+    </div>
+  </header>
+
+  <nav id="topBar" aria-label="Regiões e modo de relevo">
+    <div class="bar-grp" id="regionChips"></div>
+    <div class="bar-grp">
+      <div class="mode-seg" id="baseModeSeg" role="group" aria-label="Estilo de relevo e mapa-base">
+        <button type="button" class="on" data-base="hypsometric" title="Cores de altitude (batimetria + hipsometria) com sombreamento">Hipsométrico</button>
+        <button type="button" data-base="hillshade" title="Relevo sombreado neutro (SRTM / Terrarium)">Sombreado</button>
+        <button type="button" data-base="topo-relief" title="Relevo topográfico Copernicus 30 m (Top-O-Map, sem rótulos)">Topo Relevo</button>
+        <button type="button" data-base="topo" title="Mapa topográfico completo com curvas de nível (OpenTopoMap)">Topo Completo</button>
+        <button type="button" data-base="political" title="Mapa político limpo com fronteiras">Político</button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="stage">
+    <section id="mapWrap" aria-label="Mapa geográfico interativo">
+      <div id="map"></div>
+
+      <div class="map-ctl">
+        <div class="mc-grp">
+          <button type="button" id="btnZoomIn" title="Aproximar">+</button>
+          <button type="button" id="btnZoomOut" title="Afastar">−</button>
+        </div>
+        <button type="button" class="mc-btn" id="btnWorld" title="Enquadrar o mundo todo">🌐 Mundo</button>
+        <button type="button" class="mc-btn" id="btnProj" title="Alternar entre mapa plano e globo 3D">Globo</button>
+        <button type="button" class="mc-btn" id="btn3D" title="Ativar ou desativar relevo 3D inclinado (Terreno DEM)">Terreno 3D</button>
+        <button type="button" class="mc-btn" id="btnMeasure" title="Medir distância geodésica clicando em pontos no mapa">📏 Medir</button>
+      </div>
+
+      <div id="hypsoLeg" aria-label="Legenda de altitude hipsométrica">
+        <div class="hl-title">
+          <span>Hipsometria &amp; Batimetria</span>
+          <span>metros</span>
+        </div>
+        <div class="hl-bar"></div>
+        <div class="hl-ticks">
+          <span>−6000</span>
+          <span>0</span>
+          <span>500</span>
+          <span>1600</span>
+          <span>3600</span>
+          <span>6000+</span>
+        </div>
+      </div>
+
+      <div class="map-hud">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <div class="hud-pill" id="coordHud">Lat 18.00° · Lon 12.00°</div>
+          <div class="hud-pill" id="measureHud" hidden>
+            <span id="measureTxt">Clique no mapa para medir</span>
+            <button type="button" id="btnMeasureClear">Limpar</button>
+          </div>
+        </div>
+        <div class="hud-pill" id="attrHud">
+          <span>Relevo: NASA SRTM / Mapzen · Fronteiras: Cliopatria (CC BY 4.0)</span>
+        </div>
+      </div>
+
+      <div id="mapTip" hidden></div>
+    </section>
+
+    <button type="button" id="rightTab" aria-expanded="true" title="Recolher ou mostrar painel">›</button>
+    <div id="splitR" role="separator" aria-orientation="vertical" title="Arraste para redimensionar o painel"></div>
+
+    <aside id="rightPanel" aria-label="Painel de informações, camadas e catálogo geográfico">
+      <div id="rTop"></div>
+      <div class="r-tabs" role="tablist">
+        <button type="button" class="on" data-tab="layers" role="tab" aria-selected="true">Camadas</button>
+        <button type="button" data-tab="geo" role="tab" aria-selected="false">Geografia</button>
+        <button type="button" data-tab="polities" role="tab" aria-selected="false">Territórios</button>
+      </div>
+      <div class="r-tabpane" id="rTabPane"></div>
+    </aside>
+  </main>
+
+  <footer id="timeBar" aria-label="Linha do tempo de fronteiras históricas">
+    <div class="tb-top">
+      <button type="button" class="tb" id="btnPlay" title="Animar evolução histórica (Espaço)">▶</button>
+      <button type="button" class="tb" id="btnPrevSnap" title="Snapshot histórico anterior">‹</button>
+      <button type="button" class="tb" id="btnNextSnap" title="Próximo snapshot histórico">›</button>
+      <div class="year-box">
+        <span id="yearVal">2026</span>
+        <span id="yearSnap">Fronteiras atuais</span>
+      </div>
+      <input type="range" id="yearSlider" class="tb-slider" min="1299" max="2026" step="1" value="2026" aria-label="Ano das fronteiras históricas" />
+    </div>
+    <div class="era-chips" id="eraChips"></div>
+  </footer>
+
+  <div id="popHelp" hidden role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="help-card">
+      <h2 id="helpTitle">Atlas Geográfico Mundial</h2>
+      <p style="margin:0 0 8px;color:var(--mute);font-size:12.5px">
+        Exploração cartográfica global combinando relevo físico, topologia e evolução das fronteiras históricas de 1299 até hoje.
+      </p>
+      <ul>
+        <li><b>Relevo &amp; Topologia:</b> alterne entre <i>Hipsométrico</i> (altitude em cores + sombreamento), <i>Sombreado</i>, <i>Topo Relevo</i> (Copernicus 30 m), <i>Topo Completo</i> (OpenTopoMap) e <i>Político</i>.</li>
+        <li><b>Terreno 3D e Globo:</b> clique em <b>Terreno 3D</b> para extrudar montanhas em relevo real (arraste com o botão direito para girar/inclinar) ou em <b>Globo</b> para projeção esférica.</li>
+        <li><b>Fronteiras Históricas (1299–1991):</b> deslize a linha do tempo inferior ou clique nas épocas marcantes. Usa 208 snapshots do projeto <b>Cliopatria</b> e fronteiras atuais a partir de 1992.</li>
+        <li><b>Medir distâncias:</b> ative <b>Medir</b> e clique em pontos no mapa para traçar arcos geodésicos (grande círculo) com distância em quilômetros.</li>
+        <li><b>Atalhos:</b> <code>/</code> abre a busca · <code>Espaço</code> inicia/pausa a animação histórica · <code>Esc</code> limpa seleção/medição.</li>
+      </ul>
+      <p style="font-size:11.5px;color:var(--mute);margin:0 0 12px">
+        <b>Fontes:</b> Elevação Terrarium DEM (Mapzen / AWS / NASA SRTM); Top-O-Map (OpenStreetMap, Copernicus/Sonny, OpenTopoMap CC-BY-SA); Fronteiras históricas Cliopatria (Seshat, CC BY 4.0); Fronteiras atuais Natural Earth / World Atlas.
+      </p>
+      <button type="button" class="tb on" id="helpClose">Fechar</button>
+    </div>
+  </div>
+
+  <script src="geo_data.js"></script>
+  <script src="ml.js"></script>
+  <script>
+    (() => {
+      "use strict";
+      const $ = (s, root = document) => root.querySelector(s);
+      const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+      const LS_PFX = "atlasGeo_";
+
+      function lsGet(k, def) {
+        try {
+          const v = localStorage.getItem(LS_PFX + k);
+          return v === null ? def : JSON.parse(v);
+        } catch {
+          return def;
+        }
+      }
+      function lsSet(k, v) {
+        try { localStorage.setItem(LS_PFX + k, JSON.stringify(v)); } catch {}
+      }
+
+      const state = {
+        year: 2026,
+        baseMode: lsGet("baseMode", "hypsometric"),
+        reliefExag: lsGet("reliefExag", 0.6),
+        reliefOpacity: lsGet("reliefOpacity", 0.92),
+        tintOpacity: lsGet("tintOpacity", 0.24),
+        proj: "mercator",
+        terrain3D: false,
+        measure: false,
+        tab: "layers",
+        geoCat: "all",
+        polFilter: "",
+        selected: null,
+        layers: {
+          borders: true,
+          histBorders: true,
+          tint: true,
+          labels: true,
+          graticule: true,
+          ranges: true,
+          peaks: true,
+          rivers: true,
+          physReg: true,
+          straits: true,
+          seas: true,
+        },
+      };
+
+      let mapInfo = { useHist: false, snapYear: 2026, polities: [], totalSnapshots: 0 };
+      let clioYears = [];
+      let playTimer = null;
+      let fz = lsGet("fz", 1);
+
+      function goTop(href) {
+        const inIframe = window.parent && window.parent !== window;
+        if (inIframe) {
+          try {
+            window.parent.postMessage({ atlas: "nav", href }, location.origin);
+            return;
+          } catch {}
+        }
+        window.top.location.href = href;
+      }
+
+      function applyTheme(theme) {
+        if (theme === "dark" || theme === "light") {
+          document.documentElement.setAttribute("data-theme", theme);
+        } else {
+          document.documentElement.removeAttribute("data-theme");
+        }
+        const darkNow =
+          theme === "dark" ||
+          (!theme && matchMedia("(prefers-color-scheme: dark)").matches);
+        $("#themeBtn").textContent = darkNow ? "☀" : "☾";
+      }
+
+      function setFz(v) {
+        fz = Math.max(0.85, Math.min(1.25, Math.round(v * 20) / 20));
+        document.documentElement.style.setProperty("--fz", String(fz));
+        lsSet("fz", fz);
+      }
+
+      function escapeHtml(s) {
+        return String(s ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function formatCoord(lat, lon) {
+        const ns = lat >= 0 ? "N" : "S";
+        const ew = lon >= 0 ? "L" : "O";
+        return `${Math.abs(lat).toFixed(2)}°${ns} · ${Math.abs(lon).toFixed(2)}°${ew}`;
+      }
+
+      function nearestEra(y) {
+        const eras = window.GEO_DATA.eras;
+        let best = eras[0];
+        for (const e of eras) {
+          if (e.y <= y) best = e;
+          else break;
+        }
+        return best;
+      }
+
+      function syncAttribution() {
+        const isTopo = state.baseMode === "topo" || state.baseMode === "topo-relief";
+        $("#hypsoLeg").hidden = state.baseMode !== "hypsometric";
+        $("#attrHud").innerHTML = isTopo
+          ? '<span>Top-O-Map · © <a href="https://openstreetmap.org/copyright" target="_blank" rel="noopener">OSM</a> · Copernicus/Sonny · <a href="https://opentopomap.org" target="_blank" rel="noopener">OpenTopoMap</a> (CC-BY-SA) · Cliopatria</span>'
+          : '<span>Relevo: NASA SRTM / Mapzen · Fronteiras: Cliopatria (CC BY 4.0) &amp; Natural Earth</span>';
+      }
+
+      function updateTimeUI() {
+        $("#yearVal").textContent = state.year >= 2026 ? "Hoje" : String(state.year);
+        $("#yearSlider").value = String(state.year);
+        if (state.year <= 1991 && state.layers.histBorders) {
+          $("#yearSnap").textContent = mapInfo.useHist
+            ? `Mapa ${mapInfo.snapYear} · ${mapInfo.polities.length} entidades`
+            : "Carregando Cliopatria…";
+        } else {
+          $("#yearSnap").textContent = `Fronteiras atuais · ${mapInfo.polities.length || 242} territórios`;
+        }
+        $$("#eraChips .chip").forEach((b) => {
+          const ey = Number(b.dataset.year);
+          b.classList.toggle("on", ey === state.year || (ey === 2026 && state.year >= 1992));
+        });
+      }
+
+      function renderTopCard() {
+        const box = $("#rTop");
+        const sel = state.selected;
+        if (!sel) {
+          const era = nearestEra(state.year);
+          const count = mapInfo.polities.length;
+          box.innerHTML = `
+            <div class="card-kicker">${state.year <= 1991 ? `Panorama Histórico · ${state.year}` : "Mapa Geográfico Contemporâneo"}</div>
+            <h2 class="card-title">${escapeHtml(era.title)}</h2>
+            <div class="card-meta">${count ? `${count} entidades políticas mapeadas` : "Carregando fronteiras…"} · Clique em qualquer território, pico, rio ou cordilheira</div>
+            <p class="card-desc">${escapeHtml(era.desc)}</p>
+          `;
+          return;
+        }
+
+        const kindLabels = {
+          country: "País / Território Atual",
+          polity: `Entidade Histórica (${sel.year})`,
+          peak: "Pico Culminante",
+          dep: "Depressão Continental",
+          trench: "Fossa Oceânica",
+          range: "Cordilheira / Relevo",
+          river: "Grande Rio",
+          phys: "Região Física",
+          strait: "Estreito / Canal Estratégico",
+        };
+        const metaParts = [];
+        if (typeof sel.alt === "number") metaParts.push(`Altitude: ${sel.alt.toLocaleString("pt-BR")} m`);
+        if (sel.len) metaParts.push(`Extensão: ${sel.len}`);
+        if (sel.maxAlt) metaParts.push(`Ponto máx.: ${sel.maxAlt}`);
+        if (sel.reg) metaParts.push(sel.reg);
+        if (sel.lngLat) metaParts.push(formatCoord(sel.lngLat[1], sel.lngLat[0]));
+
+        const can3D = sel.type === "peak" || sel.type === "range" || sel.type === "phys";
+        box.innerHTML = `
+          <div class="card-kicker">${escapeHtml(kindLabels[sel.type] || "Elemento Geográfico")}</div>
+          <h2 class="card-title">${escapeHtml(sel.name)}</h2>
+          <div class="card-meta">${escapeHtml(metaParts.join(" · "))}</div>
+          <p class="card-desc">${escapeHtml(sel.desc || (sel.type === "polity"
+            ? `Fronteiras registradas no snapshot de ${sel.year} (Cliopatria). Use a linha do tempo abaixo para acompanhar sua expansão ou transformação.`
+            : "Território com fronteiras contemporâneas. Deslize a linha do tempo para explorar a história territorial desta região desde 1299."))}</p>
+          <div class="card-actions">
+            ${sel.lngLat ? '<button type="button" class="tb" id="btnFocusSel">Centralizar</button>' : ""}
+            ${can3D && sel.lngLat ? '<button type="button" class="tb" id="btnFocusSel3D">Ver relevo 3D</button>' : ""}
+            <button type="button" class="tb" id="btnClearSel">Limpar</button>
+          </div>
+        `;
+
+        $("#btnFocusSel")?.addEventListener("click", () => {
+          window.geoMap.flyTo(sel.lngLat, sel.type === "country" || sel.type === "polity" ? 4.2 : 6.0);
+        });
+        $("#btnFocusSel3D")?.addEventListener("click", () => {
+          state.terrain3D = true;
+          $("#btn3D").classList.add("on");
+          window.geoMap.setTerrain3D(true);
+          window.geoMap.flyTo(sel.lngLat, 6.8, 60);
+        });
+        $("#btnClearSel")?.addEventListener("click", () => {
+          state.selected = null;
+          window.geoMap.selectEntityByName(null);
+          renderTopCard();
+        });
+      }
+
+      function renderTabPane() {
+        const pane = $("#rTabPane");
+        if (state.tab === "layers") {
+          pane.innerHTML = `
+            <div class="sec-h">Ajuste do Relevo &amp; Fronteiras</div>
+            <div class="sl-row">
+              <label><span>Intensidade do sombreamento</span><strong id="vExag">${Math.round(state.reliefExag * 100)}%</strong></label>
+              <input type="range" id="slExag" min="10" max="100" value="${Math.round(state.reliefExag * 100)}" />
+            </div>
+            <div class="sl-row">
+              <label><span>Opacidade do relevo / mapa-base</span><strong id="vRelOp">${Math.round(state.reliefOpacity * 100)}%</strong></label>
+              <input type="range" id="slRelOp" min="20" max="100" value="${Math.round(state.reliefOpacity * 100)}" />
+            </div>
+            <div class="sl-row">
+              <label><span>Cor dos territórios sobre o relevo</span><strong id="vTintOp">${Math.round(state.tintOpacity * 100)}%</strong></label>
+              <input type="range" id="slTintOp" min="0" max="80" value="${Math.round(state.tintOpacity * 100)}" />
+            </div>
+
+            <div class="sec-h">Fronteiras &amp; Referência</div>
+            <div class="f-grid">
+              <label class="f-chk"><input type="checkbox" data-layer="borders" ${state.layers.borders ? "checked" : ""}/> Fronteiras</label>
+              <label class="f-chk"><input type="checkbox" data-layer="histBorders" ${state.layers.histBorders ? "checked" : ""}/> Históricas (≤1991)</label>
+              <label class="f-chk"><input type="checkbox" data-layer="tint" ${state.layers.tint ? "checked" : ""}/> Cores políticas</label>
+              <label class="f-chk"><input type="checkbox" data-layer="labels" ${state.layers.labels ? "checked" : ""}/> Nomes de Estados</label>
+              <label class="f-chk"><input type="checkbox" data-layer="graticule" ${state.layers.graticule ? "checked" : ""}/> Lat / Lon &amp; Trópicos</label>
+              <label class="f-chk"><input type="checkbox" data-layer="seas" ${state.layers.seas ? "checked" : ""}/> Oceanos e mares</label>
+            </div>
+
+            <div class="sec-h">Geografia Física &amp; Topologia</div>
+            <div class="f-grid">
+              <label class="f-chk"><input type="checkbox" data-layer="ranges" ${state.layers.ranges ? "checked" : ""}/> Cordilheiras</label>
+              <label class="f-chk"><input type="checkbox" data-layer="peaks" ${state.layers.peaks ? "checked" : ""}/> Picos e fossas</label>
+              <label class="f-chk"><input type="checkbox" data-layer="rivers" ${state.layers.rivers ? "checked" : ""}/> Grandes rios</label>
+              <label class="f-chk"><input type="checkbox" data-layer="physReg" ${state.layers.physReg ? "checked" : ""}/> Planaltos e desertos</label>
+              <label class="f-chk"><input type="checkbox" data-layer="straits" ${state.layers.straits ? "checked" : ""}/> Estreitos e canais</label>
+            </div>
+          `;
+
+          $("#slExag").addEventListener("input", (e) => {
+            state.reliefExag = Number(e.target.value) / 100;
+            $("#vExag").textContent = `${e.target.value}%`;
+            lsSet("reliefExag", state.reliefExag);
+            refreshMap();
+          });
+          $("#slRelOp").addEventListener("input", (e) => {
+            state.reliefOpacity = Number(e.target.value) / 100;
+            $("#vRelOp").textContent = `${e.target.value}%`;
+            lsSet("reliefOpacity", state.reliefOpacity);
+            refreshMap();
+          });
+          $("#slTintOp").addEventListener("input", (e) => {
+            state.tintOpacity = Number(e.target.value) / 100;
+            $("#vTintOp").textContent = `${e.target.value}%`;
+            lsSet("tintOpacity", state.tintOpacity);
+            refreshMap();
+          });
+          $$("input[data-layer]", pane).forEach((chk) => {
+            chk.addEventListener("change", (e) => {
+              state.layers[e.target.dataset.layer] = e.target.checked;
+              refreshMap();
+            });
+          });
+          return;
+        }
+
+        if (state.tab === "geo") {
+          const G = window.GEO_DATA;
+          const cats = [
+            ["all", "Todos"],
+            ["peaks", "Picos & Fossas"],
+            ["ranges", "Cordilheiras"],
+            ["rivers", "Rios"],
+            ["phys", "Desertos & Planaltos"],
+            ["straits", "Estreitos"],
+          ];
+          const items = [];
+          if (state.geoCat === "all" || state.geoCat === "peaks") {
+            G.peaks.forEach((p) => items.push({
+              type: p.kind, name: p.n, sub: p.reg, badge: `${p.alt.toLocaleString("pt-BR")} m`,
+              lngLat: p.c, zoom: 6.2, desc: p.desc, alt: p.alt, reg: p.reg,
+            }));
+          }
+          if (state.geoCat === "all" || state.geoCat === "ranges") {
+            G.ranges.forEach((r) => items.push({
+              type: "range", name: r.n, sub: r.reg, badge: r.len,
+              lngLat: r.l, zoom: 4.5, desc: r.desc, len: r.len, maxAlt: r.maxAlt, reg: r.reg,
+            }));
+          }
+          if (state.geoCat === "all" || state.geoCat === "rivers") {
+            G.rivers.forEach((r) => items.push({
+              type: "river", name: r.n, sub: r.reg, badge: r.len,
+              lngLat: r.coords[Math.floor(r.coords.length / 2)], zoom: 4.4, desc: r.desc, len: r.len, reg: r.reg,
+            }));
+          }
+          if (state.geoCat === "all" || state.geoCat === "phys") {
+            G.regionsPhys.forEach((p) => items.push({
+              type: "phys", name: p.n, sub: p.reg, badge: p.kind === "desert" ? "Deserto" : p.kind === "plateau" ? "Planalto" : "Bacia",
+              lngLat: p.c, zoom: 4.3, desc: p.desc, reg: p.reg,
+            }));
+          }
+          if (state.geoCat === "all" || state.geoCat === "straits") {
+            G.straits.forEach((s) => items.push({
+              type: "strait", name: s.n, sub: s.reg, badge: "Passagem",
+              lngLat: s.c, zoom: 6.2, desc: s.desc, reg: s.reg,
+            }));
+          }
+
+          pane.innerHTML = `
+            <div class="cat-pills">
+              ${cats.map(([id, lbl]) => `<button type="button" class="chip ${state.geoCat === id ? "on" : ""}" data-cat="${id}">${lbl}</button>`).join("")}
+            </div>
+            <div id="geoList">
+              ${items.map((it, idx) => `
+                <button type="button" class="list-item" data-idx="${idx}">
+                  <span class="li-main"><strong>${escapeHtml(it.name)}</strong><span>${escapeHtml(it.sub)}</span></span>
+                  <span class="li-badge">${escapeHtml(it.badge)}</span>
+                </button>
+              `).join("")}
+            </div>
+          `;
+          $$(".cat-pills .chip", pane).forEach((b) => {
+            b.addEventListener("click", () => {
+              state.geoCat = b.dataset.cat;
+              renderTabPane();
+            });
+          });
+          $$("#geoList .list-item", pane).forEach((b) => {
+            b.addEventListener("click", () => {
+              const it = items[Number(b.dataset.idx)];
+              state.selected = it;
+              window.geoMap.selectEntityByName(null);
+              window.geoMap.flyTo(it.lngLat, it.zoom);
+              renderTopCard();
+            });
+          });
+          return;
+        }
+
+        if (state.tab === "polities") {
+          const q = state.polFilter.trim().toLowerCase();
+          const list = mapInfo.polities.filter((p) => !q || p.name.toLowerCase().includes(q));
+          pane.innerHTML = `
+            <input type="search" id="polSearch" class="filter-in" placeholder="Filtrar ${mapInfo.polities.length} territórios em ${state.year >= 2026 ? "Hoje" : state.year}…" value="${escapeHtml(state.polFilter)}" />
+            <div id="polList">
+              ${list.slice(0, 120).map((p, idx) => `
+                <button type="button" class="list-item" data-idx="${idx}">
+                  <span class="li-main"><strong>${escapeHtml(p.name)}</strong><span>${p.isHist ? `Cliopatria · ${p.year}` : "Fronteiras atuais"}</span></span>
+                  <span class="li-badge">Ir →</span>
+                </button>
+              `).join("") || '<p style="color:var(--mute);font-size:12px">Nenhum território encontrado.</p>'}
+            </div>
+          `;
+          const inp = $("#polSearch", pane);
+          inp.addEventListener("input", (e) => {
+            state.polFilter = e.target.value;
+            renderTabPane();
+            const again = $("#polSearch", pane);
+            if (again) {
+              again.focus();
+              again.setSelectionRange(again.value.length, again.value.length);
+            }
+          });
+          $$("#polList .list-item", pane).forEach((b) => {
+            b.addEventListener("click", () => {
+              const p = list[Number(b.dataset.idx)];
+              state.selected = {
+                type: p.isHist ? "polity" : "country",
+                name: p.name,
+                year: p.isHist ? p.year : state.year,
+                lngLat: p.center,
+              };
+              window.geoMap.selectEntityByName(p.name);
+              if (p.center) window.geoMap.flyTo(p.center, 4.1);
+              renderTopCard();
+            });
+          });
+        }
+      }
+
+      function refreshMap() {
+        const res = window.geoMap.update(state);
+        if (res) mapInfo = res;
+        syncAttribution();
+        updateTimeUI();
+        renderTopCard();
+        if (state.tab === "polities") renderTabPane();
+      }
+
+      function setYear(y) {
+        state.year = Math.max(1299, Math.min(2026, Math.round(y)));
+        refreshMap();
+      }
+
+      function stopPlay() {
+        if (playTimer) {
+          clearInterval(playTimer);
+          playTimer = null;
+        }
+        $("#btnPlay").textContent = "▶";
+        $("#btnPlay").classList.remove("on");
+      }
+
+      function togglePlay() {
+        if (playTimer) {
+          stopPlay();
+          return;
+        }
+        const years = clioYears.length ? [...clioYears, 2026] : window.GEO_DATA.eras.map((e) => e.y);
+        let idx = years.findIndex((y) => y > state.year);
+        if (idx < 0) idx = 0;
+        $("#btnPlay").textContent = "⏸";
+        $("#btnPlay").classList.add("on");
+        playTimer = setInterval(() => {
+          setYear(years[idx]);
+          idx++;
+          if (idx >= years.length) stopPlay();
+        }, 750);
+      }
+
+      function stepSnap(dir) {
+        stopPlay();
+        const years = clioYears.length ? [...clioYears, 2026] : window.GEO_DATA.eras.map((e) => e.y);
+        if (dir < 0) {
+          const prev = [...years].reverse().find((y) => y < state.year);
+          if (prev !== undefined) setYear(prev);
+        } else {
+          const next = years.find((y) => y > state.year);
+          if (next !== undefined) setYear(next);
+        }
+      }
+
+      function wireSearch() {
+        const inp = $("#q");
+        const ul = $("#qres");
+        let curResults = [];
+
+        function search(term) {
+          const t = term.trim().toLowerCase();
+          if (!t) {
+            ul.hidden = true;
+            curResults = [];
+            return;
+          }
+          const G = window.GEO_DATA;
+          const out = [];
+          for (const p of mapInfo.polities) {
+            if (p.name.toLowerCase().includes(t)) {
+              out.push({
+                label: p.name,
+                tag: p.isHist ? `Estado (${p.year})` : "País",
+                onPick: () => {
+                  state.selected = { type: p.isHist ? "polity" : "country", name: p.name, year: p.isHist ? p.year : state.year, lngLat: p.center };
+                  window.geoMap.selectEntityByName(p.name);
+                  if (p.center) window.geoMap.flyTo(p.center, 4.3);
+                  renderTopCard();
+                },
+              });
+            }
+            if (out.length >= 10) break;
+          }
+          for (const p of G.peaks) {
+            if (p.n.toLowerCase().includes(t)) {
+              out.push({
+                label: p.n,
+                tag: `${p.alt.toLocaleString("pt-BR")} m`,
+                onPick: () => {
+                  state.selected = { type: p.kind, name: p.n, reg: p.reg, alt: p.alt, desc: p.desc, lngLat: p.c };
+                  window.geoMap.selectEntityByName(null);
+                  window.geoMap.flyTo(p.c, 6.4);
+                  renderTopCard();
+                },
+              });
+            }
+          }
+          for (const r of G.ranges) {
+            if (r.n.toLowerCase().includes(t)) {
+              out.push({
+                label: r.n,
+                tag: "Cordilheira",
+                onPick: () => {
+                  state.selected = { type: "range", name: r.n, reg: r.reg, len: r.len, maxAlt: r.maxAlt, desc: r.desc, lngLat: r.l };
+                  window.geoMap.selectEntityByName(null);
+                  window.geoMap.flyTo(r.l, 4.5);
+                  renderTopCard();
+                },
+              });
+            }
+          }
+          for (const r of G.rivers) {
+            if (r.n.toLowerCase().includes(t)) {
+              const mid = r.coords[Math.floor(r.coords.length / 2)];
+              out.push({
+                label: r.n,
+                tag: "Rio",
+                onPick: () => {
+                  state.selected = { type: "river", name: r.n, reg: r.reg, len: r.len, desc: r.desc, lngLat: mid };
+                  window.geoMap.selectEntityByName(null);
+                  window.geoMap.flyTo(mid, 4.4);
+                  renderTopCard();
+                },
+              });
+            }
+          }
+          for (const s of G.straits) {
+            if (s.n.toLowerCase().includes(t)) {
+              out.push({
+                label: s.n,
+                tag: "Estreito",
+                onPick: () => {
+                  state.selected = { type: "strait", name: s.n, reg: s.reg, desc: s.desc, lngLat: s.c };
+                  window.geoMap.selectEntityByName(null);
+                  window.geoMap.flyTo(s.c, 6.4);
+                  renderTopCard();
+                },
+              });
+            }
+          }
+          curResults = out.slice(0, 14);
+          if (!curResults.length) {
+            ul.innerHTML = '<li style="color:var(--mute);cursor:default">Nenhum resultado encontrado</li>';
+            ul.hidden = false;
+            return;
+          }
+          ul.innerHTML = curResults
+            .map((r, i) => `<li data-i="${i}"><span>${escapeHtml(r.label)}</span><span class="qr-tag">${escapeHtml(r.tag)}</span></li>`)
+            .join("");
+          ul.hidden = false;
+          $$("li[data-i]", ul).forEach((li) => {
+            li.addEventListener("mousedown", (e) => {
+              e.preventDefault();
+              curResults[Number(li.dataset.i)].onPick();
+              inp.value = "";
+              ul.hidden = true;
+            });
+          });
+        }
+
+        inp.addEventListener("input", () => search(inp.value));
+        inp.addEventListener("blur", () => setTimeout(() => { ul.hidden = true; }, 160));
+        inp.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" && curResults.length) {
+            e.preventDefault();
+            curResults[0].onPick();
+            inp.value = "";
+            ul.hidden = true;
+          } else if (e.key === "Escape") {
+            ul.hidden = true;
+            inp.blur();
+          }
+        });
+      }
+
+      function wireSplitter() {
+        const split = $("#splitR");
+        let dragging = false;
+        split.addEventListener("mousedown", (e) => {
+          dragging = true;
+          e.preventDefault();
+        });
+        window.addEventListener("mousemove", (e) => {
+          if (!dragging) return;
+          const w = Math.max(260, Math.min(540, window.innerWidth - e.clientX));
+          document.documentElement.style.setProperty("--rightW", `${w}px`);
+          if (window.__geoMap) window.__geoMap.resize();
+        });
+        window.addEventListener("mouseup", () => { dragging = false; });
+      }
+
+      async function boot() {
+        applyTheme(lsGet("Theme", null));
+        setFz(fz);
+
+        // Chips de regiões
+        const regBox = $("#regionChips");
+        regBox.innerHTML = window.GEO_DATA.regions
+          .map((r, i) => `<button type="button" class="chip ${i === 0 ? "on" : ""}" data-reg="${r.id}">${escapeHtml(r.label)}</button>`)
+          .join("");
+        $$(".chip", regBox).forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const r = window.GEO_DATA.regions.find((x) => x.id === btn.dataset.reg);
+            if (!r) return;
+            $$(".chip", regBox).forEach((c) => c.classList.toggle("on", c === btn));
+            if (r.pitch > 0 && !state.terrain3D) {
+              state.terrain3D = true;
+              $("#btn3D").classList.add("on");
+              window.geoMap.setTerrain3D(true);
+            }
+            window.geoMap.flyTo(r.center, r.zoom, r.pitch);
+          });
+        });
+
+        // Chips de épocas históricas
+        const eraBox = $("#eraChips");
+        eraBox.innerHTML = window.GEO_DATA.eras
+          .map((e) => `<button type="button" class="chip" data-year="${e.y}" title="${escapeHtml(e.title)}">${escapeHtml(e.label)}</button>`)
+          .join("");
+        $$(".chip", eraBox).forEach((btn) => {
+          btn.addEventListener("click", () => {
+            stopPlay();
+            setYear(Number(btn.dataset.year));
+          });
+        });
+
+        // Modo de relevo
+        $$("#baseModeSeg button").forEach((btn) => {
+          btn.classList.toggle("on", btn.dataset.base === state.baseMode);
+          btn.addEventListener("click", () => {
+            state.baseMode = btn.dataset.base;
+            lsSet("baseMode", state.baseMode);
+            $$("#baseModeSeg button").forEach((b) => b.classList.toggle("on", b === btn));
+            refreshMap();
+          });
+        });
+
+        // Navegação
+        $("#homeLink").addEventListener("click", (e) => {
+          if (window.parent && window.parent !== window) {
+            e.preventDefault();
+            goTop("/");
+          }
+        });
+        $("#atlasSw").addEventListener("change", (e) => {
+          const v = e.target.value;
+          if (v && v !== "/geografico") goTop(v);
+        });
+
+        // Tema, fonte, ajuda
+        $("#fzMinus").addEventListener("click", () => setFz(fz - 0.05));
+        $("#fzPlus").addEventListener("click", () => setFz(fz + 0.05));
+        $("#themeBtn").addEventListener("click", () => {
+          const cur = document.documentElement.getAttribute("data-theme");
+          const darkNow = cur === "dark" || (!cur && matchMedia("(prefers-color-scheme: dark)").matches);
+          const next = darkNow ? "light" : "dark";
+          lsSet("Theme", next);
+          applyTheme(next);
+          window.geoMap.restyle();
+        });
+        $("#helpBtn").addEventListener("click", () => { $("#popHelp").hidden = false; });
+        $("#helpClose").addEventListener("click", () => { $("#popHelp").hidden = true; });
+        $("#popHelp").addEventListener("click", (e) => { if (e.target === $("#popHelp")) $("#popHelp").hidden = true; });
+
+        // Controles do mapa
+        $("#btnZoomIn").addEventListener("click", () => window.geoMap.zoomBy(1));
+        $("#btnZoomOut").addEventListener("click", () => window.geoMap.zoomBy(-1));
+        $("#btnWorld").addEventListener("click", () => window.geoMap.fitWorld());
+        $("#btnProj").addEventListener("click", () => {
+          state.proj = state.proj === "mercator" ? "globe" : "mercator";
+          window.geoMap.setProjection(state.proj);
+          $("#btnProj").classList.toggle("on", state.proj === "globe");
+          $("#btnProj").textContent = state.proj === "globe" ? "Plano" : "Globo";
+        });
+        $("#btn3D").addEventListener("click", () => {
+          state.terrain3D = !state.terrain3D;
+          window.geoMap.setTerrain3D(state.terrain3D);
+          $("#btn3D").classList.toggle("on", state.terrain3D);
+        });
+        $("#btnMeasure").addEventListener("click", () => {
+          state.measure = !state.measure;
+          window.geoMap.setMeasureMode(state.measure);
+          $("#btnMeasure").classList.toggle("on", state.measure);
+          $("#measureHud").hidden = !state.measure;
+          if (!state.measure) window.geoMap.clearMeasure();
+        });
+        $("#btnMeasureClear").addEventListener("click", () => window.geoMap.clearMeasure());
+
+        // Painel lateral
+        $("#rightTab").addEventListener("click", () => {
+          const closed = document.body.classList.toggle("panel-closed");
+          $("#rightTab").textContent = closed ? "‹" : "›";
+          $("#rightTab").setAttribute("aria-expanded", String(!closed));
+          setTimeout(() => { if (window.__geoMap) window.__geoMap.resize(); }, 80);
+        });
+        $$(".r-tabs button").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.tab = btn.dataset.tab;
+            $$(".r-tabs button").forEach((b) => {
+              const on = b === btn;
+              b.classList.toggle("on", on);
+              b.setAttribute("aria-selected", String(on));
+            });
+            renderTabPane();
+          });
+        });
+
+        // Linha do tempo
+        $("#yearSlider").addEventListener("input", (e) => {
+          stopPlay();
+          setYear(Number(e.target.value));
+        });
+        $("#btnPlay").addEventListener("click", togglePlay);
+        $("#btnPrevSnap").addEventListener("click", () => stepSnap(-1));
+        $("#btnNextSnap").addEventListener("click", () => stepSnap(1));
+
+        // Atalhos de teclado
+        window.addEventListener("keydown", (e) => {
+          const tag = document.activeElement?.tagName;
+          if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+          if (e.key === "/") {
+            e.preventDefault();
+            $("#q").focus();
+          } else if (e.key === " ") {
+            e.preventDefault();
+            togglePlay();
+          } else if (e.key === "Escape") {
+            $("#popHelp").hidden = true;
+            if (state.measure) {
+              state.measure = false;
+              $("#btnMeasure").classList.remove("on");
+              $("#measureHud").hidden = true;
+              window.geoMap.setMeasureMode(false);
+              window.geoMap.clearMeasure();
+            } else {
+              state.selected = null;
+              window.geoMap.selectEntityByName(null);
+              renderTopCard();
+            }
+          }
+        });
+
+        wireSearch();
+        wireSplitter();
+        renderTabPane();
+        renderTopCard();
+        syncAttribution();
+
+        // Inicializa MapLibre
+        const initInfo = await window.geoMap.init("map", {
+          initialState: state,
+          onClioReady(years) {
+            clioYears = years;
+          },
+          onDataUpdated(info) {
+            if (info) {
+              mapInfo = info;
+              updateTimeUI();
+              renderTopCard();
+              if (state.tab === "polities") renderTabPane();
+            }
+          },
+          onCoords(lat, lon) {
+            $("#coordHud").textContent = formatCoord(lat, lon);
+          },
+          onHover(info) {
+            const tip = $("#mapTip");
+            if (!info) {
+              tip.hidden = true;
+              return;
+            }
+            tip.innerHTML = `<strong>${escapeHtml(info.title)}</strong>${info.sub ? `<span>${escapeHtml(info.sub)}</span>` : ""}`;
+            tip.hidden = false;
+            tip.style.left = `${Math.min(info.x + 14, $("#mapWrap").clientWidth - 250)}px`;
+            tip.style.top = `${Math.max(10, info.y - 38)}px`;
+          },
+          onSelect(sel) {
+            state.selected = sel;
+            renderTopCard();
+          },
+          onMeasureChange({ points, totalKm }) {
+            $("#measureHud").hidden = !state.measure && !points.length;
+            $("#measureTxt").textContent = points.length < 2
+              ? `Pontos: ${points.length} (clique para traçar distância)`
+              : `Distância geodésica: ${Math.round(totalKm).toLocaleString("pt-BR")} km (${points.length} pts)`;
+          },
+        });
+
+        if (initInfo) {
+          mapInfo = initInfo;
+          updateTimeUI();
+          renderTopCard();
+        }
+      }
+
+      boot();
+    })();
+  </script>
+</body>
+</html>

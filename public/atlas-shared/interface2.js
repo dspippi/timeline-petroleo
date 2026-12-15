@@ -446,6 +446,96 @@
   lbl.hidden=!hasRef;if(!hasRef)cb.checked=false;
  })();
 
+ window.__atlasRenderWorldTop10=function(opts){
+  var box=(opts&&opts.box)||document.getElementById("worldColBox");
+  if(!box||box.hidden||!document.body.classList.contains("ws3"))return;
+  var escHtml=function(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");};
+  var wpVal=function(entry,fuel,yr){
+   var s=entry&&entry[fuel];
+   if(!s||!Array.isArray(s)||s.length<2)return null;
+   var idx=yr-s[0];
+   return idx>=0&&idx<s[1].length?s[1][idx]:null;
+  };
+  var fmtNum=function(v,dec){
+   if(v===null||v===undefined||!Number.isFinite(v))return "—";
+   var d=dec==null?1:dec;
+   return v.toLocaleString("pt-BR",{minimumFractionDigits:v<10?d:0,maximumFractionDigits:v<10?d:1});
+  };
+  var barCol=function(name){
+   if(name==="Brasil")return "#e0a101";
+   if(name==="Estados Unidos")return "#2563eb";
+   if(name==="Rússia"||name==="URSS"||name==="Imp. Russo")return "#d52b1e";
+   if(["Arábia Saudita","Irã","Iraque","Kuwait","Emirados Árabes","Catar","Omã","Bahrein"].indexOf(name)>=0)return "#15803d";
+   return "#64748b";
+  };
+  var flagHtml=function(countryName){
+   var fm=window.FLAG_MAP||{};
+   var clean=String(countryName).replace(/\s*\(.*\)\s*$/,"").trim();
+   var code=fm[countryName]||fm[clean];
+   if(!code)return "";
+   return '<img alt="" src="../atlas-shared/flags/'+escHtml(code)+'.svg">';
+  };
+
+  var fuel=opts&&opts.fuel==="g"?"g":"o";
+  var yRaw=Math.round(opts&&opts.year!=null?opts.year:2025);
+  var yRef=Math.min(yRaw,2026);
+  var headerHtml=function(subHtml){
+   return '<div class="wp-hdr"><div><h3>Top 10 · '+yRef+'</h3><div class="wp-sub">'+subHtml+'</div></div>'+
+    '<div class="seg wc-fuel" role="group" aria-label="Combustível">'+
+    '<button type="button" class="'+(fuel==="o"?"on":"")+'" data-wf="o">Petróleo</button>'+
+    '<button type="button" class="'+(fuel==="g"?"on":"")+'" data-wf="g">Gás</button>'+
+    '</div></div>';
+  };
+  var bindFuel=function(){
+   box.querySelectorAll(".wc-fuel button[data-wf]").forEach(function(b){
+    b.addEventListener("click",function(){if(opts&&typeof opts.onFuelChange==="function")opts.onFuelChange(b.dataset.wf);});
+   });
+  };
+
+  if(yRef<1900){
+   box.innerHTML=headerHtml("Unidade: Mtep")+'<p class="wp-empty">'+(opts&&opts.emptyMsg?escHtml(opts.emptyMsg):"Dados mundiais por país disponíveis a partir de 1900.")+'</p>';
+   bindFuel();
+   return;
+  }
+  if(!opts||!opts.wpd){
+   box.innerHTML=headerHtml("Unidade: Mtep")+'<p class="wp-empty">Carregando série mundial…</p>';
+   bindFuel();
+   return;
+  }
+
+  var rows=[];
+  var countries=opts.wpd.c||{};
+  Object.keys(countries).forEach(function(name){
+   if(name==="Mundo")return;
+   if(name==="Rússia"&&yRef<=1991)return;
+   if(name==="URSS"&&yRef>=1992)return;
+   var v=wpVal(countries[name],fuel,yRef);
+   if(v!==null&&v>0)rows.push({name:name,v:v});
+  });
+  rows.sort(function(a,b){return b.v-a.v;});
+  var top=rows.slice(0,10);
+  var maxV=(top[0]&&top[0].v)||1;
+  var worldTot=wpVal(countries.Mundo,fuel,yRef);
+  var sub="Unidade: Mtep"+(worldTot?" · Mundo: "+fmtNum(worldTot,0)+" Mtep":"");
+
+  box.innerHTML=headerHtml(sub)+'<div class="wp-list">'+(top.length?top.map(function(r){
+   var pct=Math.max(2,(r.v/maxV)*100).toFixed(1);
+   return '<div class="wp-row" data-country="'+escHtml(r.name)+'" title="'+escHtml(r.name)+': '+fmtNum(r.v,1)+' Mtep — clique para focar no mapa">'+
+    '<div class="wp-name" title="'+escHtml(r.name)+'">'+flagHtml(r.name)+'<span>'+escHtml(r.name)+'</span></div>'+
+    '<div class="wp-bar-bg"><div class="wp-bar" style="width:'+pct+'%;background:'+barCol(r.name)+'"></div></div>'+
+    '<div class="wp-val">'+fmtNum(r.v,1)+'</div>'+
+    '</div>';
+  }).join(""):'<p class="wp-empty">Sem série mundial consolidada para '+yRef+' ('+(fuel==="o"?"petróleo":"gás")+').</p>')+'</div>';
+
+  bindFuel();
+  box.querySelectorAll(".wp-row[data-country]").forEach(function(row){
+   row.addEventListener("click",function(){
+    var c=row.dataset.country;
+    if(window.__atlasFocus)window.__atlasFocus({kind:"c",country:c==="Imp. Russo"?"Rússia":c});
+   });
+  });
+ };
+
  updTopView();
  requestAnimationFrame(function(){updOcc();syncCharts();});
 })();

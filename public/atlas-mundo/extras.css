@@ -1,0 +1,111 @@
+/* Atlas Mundial — layout "interface2" (mapa em tela cheia + cortinas laterais translúcidas),
+   cortina de narrativa (esquerda), aba Análise e animações. Carregado depois de tema.css. */
+:root{--leftW:304px;--ease:cubic-bezier(.22,.8,.26,1)}
+
+/* ---------- mapa fixo ao fundo; cortinas flutuam por cima ---------- */
+#stage{position:relative;display:block;overflow:hidden}
+#mapWrap{position:absolute;inset:0;flex:none}
+
+#rightPanel,#leftPanel{
+  position:absolute;top:0;bottom:0;display:flex;flex-direction:column;overflow:hidden;
+  background:color-mix(in srgb,var(--surf) 84%,transparent);
+  -webkit-backdrop-filter:blur(12px) saturate(1.25);backdrop-filter:blur(12px) saturate(1.25);
+  transition:transform .38s var(--ease),opacity .25s;will-change:transform;
+}
+#rightPanel{right:0;width:var(--rightW);border-left:1px solid var(--line);box-shadow:-10px 0 28px rgba(15,23,42,.14)}
+#leftPanel{left:0;width:var(--leftW);border-right:1px solid var(--line);box-shadow:10px 0 28px rgba(15,23,42,.14);z-index:20}
+body.r-collapsed #rightPanel{display:flex!important;transform:translateX(calc(100% + 24px));opacity:0;pointer-events:none}
+body.l-collapsed #leftPanel{transform:translateX(calc(-100% - 24px));opacity:0;pointer-events:none}
+#splitR{position:absolute;top:0;bottom:0;right:var(--rightW);width:6px;margin-right:-3px;border:0;transition:opacity .2s}
+body.r-collapsed #splitR{display:block!important;opacity:0;pointer-events:none}
+#rightTab{transition:right .38s var(--ease)}
+body:not(.r-collapsed) #rightTab{right:calc(var(--rightW) + 14px)}
+.r-bar,.r-tabs{background:color-mix(in srgb,var(--surf2) 70%,transparent)}
+.r-tabpane{background:transparent}
+#rHsplit{background:color-mix(in srgb,var(--surf2) 70%,transparent)}
+
+/* alça da cortina esquerda */
+#leftTab{position:absolute;top:50%;left:var(--leftW);z-index:24;width:18px;height:58px;margin-top:-29px;padding:0;
+  border:1px solid var(--line);border-left:0;border-radius:0 10px 10px 0;background:var(--surf);cursor:pointer;
+  font-size:14px;font-weight:700;box-shadow:var(--shadow);transition:left .38s var(--ease)}
+#leftTab:hover{background:var(--surf2)}
+body.l-collapsed #leftTab{left:0}
+
+/* controles e legenda acompanham a cortina esquerda */
+.map-ctl,.map-leg{transition:left .38s var(--ease)}
+body:not(.l-collapsed) .map-ctl,body:not(.l-collapsed) .map-leg{left:calc(var(--leftW) + 12px)}
+.map-leg{max-width:calc(100% - var(--leftW) - var(--rightW) - 48px)}
+body.l-collapsed .map-leg{max-width:calc(100% - var(--rightW) - 36px)}
+body.r-collapsed .map-leg{max-width:calc(100% - var(--leftW) - 36px)}
+
+/* ---------- cortina esquerda: narrativa do ano ---------- */
+#leftPanel{overflow-y:auto;overflow-x:hidden;scrollbar-width:thin}
+.lp-head{padding:14px 16px 10px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.lp-head::after{content:"";position:absolute;inset:auto -40px -50px auto;width:160px;height:160px;border-radius:50%;
+  background:radial-gradient(circle,var(--lp-c,var(--accent)) 0%,transparent 70%);opacity:.16;transition:background .6s}
+.lp-kicker{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.lp-year{font-size:calc(46px*var(--fz));line-height:1;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin:2px 0 6px}
+.lp-era{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:700;
+  background:var(--surf2);border:1px solid var(--line);animation:lpIn .45s var(--ease)}
+.lp-era i{width:8px;height:8px;border-radius:50%;background:var(--lp-c,var(--accent));flex:none}
+.lp-era span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lp-next{margin-top:6px;font-size:11px;color:var(--mute);cursor:pointer;background:none;border:0;padding:0;text-align:left}
+.lp-next:hover{color:var(--ink);text-decoration:underline}
+.lp-kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 16px 4px}
+.lp-kpi{padding:8px 10px;border-radius:9px;background:var(--surf2);border:1px solid var(--line);min-width:0}
+.lp-kpi .k{font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.lp-kpi .v{font-size:calc(19px*var(--fz));font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap}
+.lp-kpi .u{font-size:10px;font-weight:600;color:var(--mute);margin-left:3px}
+.lp-kpi .d{font-size:10.5px;font-weight:700;margin-top:1px}
+.lp-kpi .d.up{color:#16a34a}.lp-kpi .d.dn{color:#dc2626}.lp-kpi .d.eq{color:var(--mute)}
+.lp-spark{grid-column:1/-1;padding:6px 8px 2px}
+.lp-spark svg{width:100%;height:46px;display:block}
+.lp-sec{padding:10px 16px 4px;font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+.lp-evs{padding:0 12px 16px;display:flex;flex-direction:column;gap:7px}
+.lp-ev{padding:8px 10px;border-radius:9px;border:1px solid var(--line);border-left:4px solid var(--ec,var(--accent));
+  background:var(--surf);font-size:12px;line-height:1.38;animation:lpIn .45s var(--ease) both;animation-delay:calc(var(--i,0)*70ms)}
+.lp-ev.near{opacity:.62;cursor:pointer}.lp-ev.near:hover{opacity:1}
+.lp-ev .lp-ey{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:2px;font-size:10.5px;font-weight:700;color:var(--mute)}
+.lp-empty{padding:2px 16px 14px;font-size:11.5px;color:var(--mute)}
+@keyframes lpIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---------- aba Análise ---------- */
+.an-root{display:flex;flex-direction:column;gap:16px}
+.an-sec h4{margin:0 0 2px;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.an-sub{font-size:10.5px;color:var(--mute);margin:0 0 6px}
+.an-svg{width:100%;display:block;cursor:crosshair;overflow:visible}
+.an-race{position:relative}
+.an-rrow{position:absolute;left:0;right:0;height:20px;display:grid;grid-template-columns:112px 1fr 48px;align-items:center;gap:6px;font-size:11.5px;
+  transition:transform .55s var(--ease)}
+.an-rrow .nm{display:flex;align-items:center;gap:5px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.an-rrow .nm img{width:14px;height:10px;object-fit:cover;border-radius:1px;flex:none}
+.an-rrow .bar{height:11px;border-radius:5px;transition:width .55s var(--ease);min-width:2px}
+.an-rrow .vl{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;font-size:11px}
+.an-leg{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:4px;font-size:10.5px;color:var(--mute)}
+.an-leg span{display:inline-flex;align-items:center;gap:4px}
+.an-leg i{width:9px;height:9px;border-radius:2px;display:inline-block}
+.an-cur{transition:transform .35s var(--ease)}
+.an-stat{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.an-stat div{padding:6px 8px;border-radius:8px;background:var(--surf2);border:1px solid var(--line)}
+.an-stat b{display:block;font-size:15px;font-variant-numeric:tabular-nums}
+.an-stat small{font-size:9.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+.an-band{opacity:.14}
+.an-band-lab{font-size:8.5px;fill:var(--mute)}
+.an-donut path{transition:d .5s var(--ease)}
+
+/* ---------- animações ---------- */
+.rchip,.mc-btn,.tb{transition:background .15s,border-color .15s,transform .15s}
+.mc-btn:active,.tb:active{transform:scale(.95)}
+.wp-bar{transition:width .5s var(--ease)}
+#yLab.tick{animation:yTick .35s var(--ease)}
+@keyframes yTick{0%{transform:translateY(-6px);opacity:.3}100%{transform:none;opacity:1}}
+.ficha-hdr,.focus-card,.wp-hdr{animation:lpIn .35s var(--ease)}
+
+@media (max-width:900px){
+  :root{--leftW:260px}
+  #leftPanel{box-shadow:none}
+}
+@media (prefers-reduced-motion:reduce){
+  #rightPanel,#leftPanel,#rightTab,#leftTab,.map-ctl,.map-leg,.an-rrow,.an-rrow .bar,.wp-bar{transition:none!important}
+  .lp-ev,.lp-era,#yLab.tick,.ficha-hdr,.focus-card,.wp-hdr{animation:none!important}
+}
