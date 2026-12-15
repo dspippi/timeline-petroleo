@@ -101,6 +101,15 @@ function blk(name, k) {
   return [y0, vals];
 }
 for (const n of Object.keys(OLD.b)) { out.b[n] = {}; for (const k of ["o", "g"]) if (OLD.b[n][k]) out.b[n][k] = blk(n, k); }
+// Petróleo em 2026 dos blocos e do Mundo: valor de 2025 × variação 2025→2026 no EIA STEO de dez/2026 (líquidos totais, Mb/d).
+// OPEP: Table 3c (11 membros) + Emirados (Table 3b), porque a série do atlas mantém os Emirados. OPEP+: o mesmo + "OPEC+ other participants" (3c).
+// Mundo: "World total" (3c). Oriente Médio: variação da soma dos oito países do Golfo no atlas (o STEO não publica esse total).
+const sum8 = y => Object.values(omProd).length && ["sa", "ir", "iq", "kw", "ae", "qa", "om", "bh"].reduce((a, id) => a + omProd[id].o[y], 0);
+const STEO26 = { "OPEP": (24.53 + 4.18) / (29.33 + 4.34), "OPEP+": (24.53 + 4.18 + 17.00) / (29.33 + 4.34 + 17.40), "Oriente Médio": sum8(2026) / sum8(2025), "Mundo": 101.88 / 106.47 };
+for (const [n, f] of Object.entries(STEO26)) { const s = (out.b[n] || out.c[n]).o, i = 2026 - s[0]; while (s[1].length <= i) s[1].push(null); s[1][i] = Math.round(s[1][2025 - s[0]] * f); }
+// Gás do Catar em 2026: sem valor, como no atlas do Oriente Médio
+if (out.c["Catar"]?.g) historica("Catar", "g", 2026, m => m.delete(2026));
+out.src += " Petróleo em 2026 dos países do Golfo, do Brasil, da OPEP, da OPEP+, do Oriente Médio e do Mundo: projeção pelo EIA STEO de dezembro de 2026.";
 fs.writeFileSync(P, JSON.stringify(out));
 const chk = (n, k, y, alvo) => { const s = (out.c[n] || out.b[n])[k]; const v = s[1][y - s[0]]; console.log(n, k, y, v, alvo ? `(EI ${Math.round(alvo)})` : ""); };
 chk("Estados Unidos", "o", 2025, 21065); chk("Estados Unidos", "o", 1965, 9014); chk("Estados Unidos", "o", 1970, 11297); chk("Mundo", "o", 2025, 100590); chk("Mundo", "g", 2025, 11497);

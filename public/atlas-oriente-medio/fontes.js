@@ -7,6 +7,7 @@ var FONTES={
  EI:{n:"Energy Institute, Statistical Review of World Energy 2026",d:"Arábia Saudita, Irã, Iraque, Kuwait, Emirados, Catar e Omã (petróleo e gás) e Bahrein (gás): Produção em barris/dia (aba Oil Production - barrels: petróleo bruto, condensado e LGN) e gás natural comercializado em bcm (Gas Production - Bcm), convertido em Mm³/d (× 1000/365); biocombustíveis em kboed; preços internacionais (Brent emendado) e gás (TTF/UE e JKM). O petróleo do Bahrein não consta do EI: estimativa por pontos (EIA International Energy Statistics e relatórios da Bapco)."},
  OWID:{n:"The Shift Data Portal (antes de 1965 para petróleo e de 1970 para gás); Energy Institute depois",d:"Usado no gráfico Mundo: antes do início da série do Energy Institute, vem em Mtep (TWh) e foi convertido uma vez para kbpd (× 20,08) e Mm³/d (× 3,1863). Na troca de fonte (1965 e 1970) há um aviso no gráfico."},
  STEO:{n:"EIA, Short-Term Energy Outlook, dezembro de 2026 (projeção)",d:"Petróleo em 2026, os oito países: valor de 2025 do atlas vezes a variação 2025→2026 dos líquidos totais de cada país no STEO (Arábia Saudita 9.548 kbpd, Irã 4.091, Iraque 3.160, Kuwait 1.893, Emirados 4.052, Catar 811, Omã 1.091, Bahrein 23). O total do Golfo (24.669 kbpd) é a soma dos oito. Emirados, Catar e Omã: Table 3b; Bahrein: Table 3c. Arábia Saudita, Irã, Iraque e Kuwait: o STEO publica só os três primeiros trimestres por país; o 4º foi derivado do total da OPEP, repartido pelo peso de cada um no 3º. Modelagem de 03/12/2026, https://www.eia.gov/outlooks/steo/pdf/steo_full.pdf, sha256 c7ae559c6b1793a3."},
+ SEM26:{n:"Gás em 2026: sem projeção do EIA",d:"O Short-Term Energy Outlook não traz produção de gás por país do Golfo. O Catar fica sem valor em 2026 (a estimativa anterior era de antes da guerra) e, por isso, o Golfo fica sem total de gás. Os demais países mantêm a estimativa anterior do atlas, feita antes da guerra."},
  OPEC:{n:"OPEP — Annual Statistical Bulletin",d:"Histórico de produção, exportações e capacidade dos países membros do Golfo Pérsico. Exportações de petróleo bruto 1980–2025: Annual Statistical Bulletin 2026, Table 5.2 (kbpd; pode incluir condensado de campo e volumes em trânsito); Omã, que não é membro, consta da mesma tabela. Os parceiros do UN Comtrade dividem esse total; a diferença é \"outros/não informado\"."},
  JODI:{n:"Joint Organisations Data Initiative (JODI Oil & Gas)",d:"Exportações, importações e refino mensais/anuais reportados pelos países do Golfo."},
  GIIGNL:{n:"GIIGNL — The LNG Industry (relatórios anuais)",d:"Fluxos anuais de GNL por país exportador (Catar, Omã, Emirados) e importador (Kuwait, Ásia, Europa)."},
@@ -18,7 +19,7 @@ var FONTES={
 };
 var SERIES_SRC={
  OIL:[[1912,1964,"OWID","of"],[1965,2025,"EI","of"],[2026,2026,"STEO","est"]],
- GAS:[[1955,1969,"OPEC","est"],[1970,2025,"EI","of"],[2026,2026,"EI","est"]],
+ GAS:[[1955,1969,"OPEC","est"],[1970,2025,"EI","of"],[2026,2026,"SEM26","est"]],
  PRICE:[[1900,1986,"EI","of"],[1987,2025,"EIA","of"],[2026,2026,"EIA","est"]],
  FX:[[1970,2025,"IMF","est"]],
  GASEU: [[1992, 2015, "FMI", "of"],[2016,2025,"EI","of"]],
