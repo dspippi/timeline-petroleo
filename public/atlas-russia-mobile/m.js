@@ -253,14 +253,14 @@ $("#cap").onclick=()=>{const e=eraOf(YEAR),it=eraItems();openSheet(`<h3>${esc(e[
 
 // ---------- gráfico ----------
 const cs=$("#chart");
-const DMIN=1895,DMAX=2026,GKM=3.1863;// 1 Mtep/ano ≈ 11,63 TWh ÷ 36 TWh/bcm × 1000/365 ≈ 3,186 Mm³/d (fator do Energy Institute)
+const DMIN=1895,DMAX=2026;// 1 Mtep/ano ≈ 11,63 TWh ÷ 36 TWh/bcm × 1000/365 ≈ 3,186 Mm³/d (fator do Energy Institute)
 let FROM=1900,TO=2026;
 const TG={o:true,g:true,p:false,fx:false,eu:true,jkm:false,net:false};
 let WV="p";
 const BCMD=1000/365;
 // produção mundial por país (Energy Institute via Our World in Data): baixa só ao abrir o modo Mundo
 let WPD=null,WPL=null;const wpLoad=()=>WPL||(WPL=fetch(DS+"world_prod.json?v=sh2").then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(d=>{WPD=d;if(VIEW==="chart"&&CM==="w")chart();}).catch(()=>{WPL=null;}));
-const wget=(root,c,k,y)=>{const d=WPD&&WPD[root]&&WPD[root][c]&&WPD[root][c][k];if(!d)return null;const i=y-d[0];const v=i>=0&&i<d[1].length?d[1][i]:null;return v==null?null:(k==="o"?v*KO:v*GKM);};
+const wget=(root,c,k,y)=>{const d=WPD&&WPD[root]&&WPD[root][c]&&WPD[root][c][k];if(!d)return null;const i=y-d[0];const v=i>=0&&i<d[1].length?d[1][i]:null;return v==null?null:v;};
 const wv=(c,k,y)=>wget("c",c,k,y),bv=(n,k,y)=>wget("b",n,k,y);
 const bsh=(n,k,y)=>{const v=bv(n,k,y),w=wv("Mundo",k,y);return v!=null&&w?v/w*100:null;};
 const wRu=(k,y)=>{const r=wv("Rússia",k,y),u=wv("URSS",k,y),w=wv("Mundo",k,y);return{r:r!=null&&w?r/w*100:null,u:u!=null&&w?u/w*100:null,w};};
@@ -291,17 +291,17 @@ const cpAt=(A,y)=>{if(!A||y<A[0][0])return 0;for(let i=1;i<A.length;i++)if(y<=A[
 function compOf(str){const sov=COMP[0];if(sov.re.test(str))return sov;let best=null,bi=1e9;for(const c of COMP){if(c===sov)continue;const m=str.match(c.re);if(m&&m.index<bi){bi=m.index;best=c;}}return best;}
 const EPC=new Map();
 function eprod(y,f){const key=y+f+(G?1:0);if(EPC.has(key))return EPC.get(key);
- if(f==="o"&&y>=1920){const tv=interp(y<=1991?OILT:OIL,y),tot=tv?tv*KO:0,M=new Map();
-  if(y<=1992){if(tot)M.set("sov",tot);}else{for(const k in COMPPROD){const v=cpAt(COMPPROD[k],y)*KO;if(v>0.5)M.set(k,v);}const sum=d3.sum([...M.values()]);if(tot>sum)M.set("outras",tot-sum);}
+ if(f==="o"&&y>=1920){const tv=interp(y<=1991?OILT:OIL,y),tot=tv?tv:0,M=new Map();
+  if(y<=1992){if(tot)M.set("sov",tot);}else{for(const k in COMPPROD){const v=cpAt(COMPPROD[k],y);if(v>0.5)M.set(k,v);}const sum=d3.sum([...M.values()]);if(tot>sum)M.set("outras",tot-sum);}
   const r={M,tot:Math.max(tot,d3.sum([...M.values()]))};EPC.set(key,r);return r;}
  const r0=eprod0(y,f);const tq=f==="o"&&y<1920?interp(OILT,y):null;
- if(f==="o"&&y<1920&&(r0.tot>0||tq)){const T0=tq?tq*KO:r0.tot,b=Math.min(T0,cpAt(COMPPROD.branobel,y)*KO),M=new Map();if(b>0.05)M.set("branobel",b);if(T0-b>0.05)M.set("outras",T0-b);const r={M,tot:T0};EPC.set(key,r);return r;}
+ if(f==="o"&&y<1920&&(r0.tot>0||tq)){const T0=tq?tq:r0.tot,b=Math.min(T0,cpAt(COMPPROD.branobel,y)),M=new Map();if(b>0.05)M.set("branobel",b);if(T0-b>0.05)M.set("outras",T0-b);const r={M,tot:T0};EPC.set(key,r);return r;}
  return r0;}
 function eprod0(y,f){const M=new Map();const geo=G?(y>1991?G.ru:y>=1922?G.ussr:null):null;
  FIELDS.forEach(d=>{if(d.t!==(f==="o"?"oil":"gas"))return;const v=fprodAt(d,y);if(!v)return;
   if(geo){const k2=y>1991?"r":"u";d.__in=d.__in||{};if(d.__in[k2]===undefined)d.__in[k2]=d3.geoContains(geo,d.c);if(!d.__in[k2])return;}
   const o=opAt(d.ops,y);let c=o?compOf(o[2]):null;if(c&&c.k==="sov"&&y>1991){c=null;for(const z of COMP)if(z.k!=="sov"&&z.re.test(o[2])){c=z;break;}}const k=c?c.k:"outras";M.set(k,(M.get(k)||0)+v);});
- const tv=f==="o"?interp(y<=1991?OILT:OIL,y):interp(y<=1991?GAST:GAS,y),tot=tv?tv*(f==="o"?KO:KG):0,sum=d3.sum([...M.values()]);
+ const tv=f==="o"?interp(y<=1991?OILT:OIL,y):interp(y<=1991?GAST:GAS,y),tot=tv?tv:0,sum=d3.sum([...M.values()]);
  if(tot>sum)M.set("outras",(M.get("outras")||0)+tot-sum);return{M,tot:Math.max(tot,sum)};}
 const BCOLS=["#1b9e77","#d9a21a","#7570b3","#a9a5e3","#c96a1a","#76cdb2","#e7298a","#66a61e","#a6761d","#4fa8e8"];
 const BC=n=>{const i=BASINS.findIndex(b=>b.n===n);return BCOLS[(i<0?0:i)%BCOLS.length];};
@@ -329,12 +329,12 @@ function chart(){if(VIEW!=="chart")return;
  const axisR=(sc,col,lab,off,fmt)=>{const a=g.append("g").attr("transform",`translate(${W-m.r+off},0)`).call(d3.axisRight(sc).ticks(4).tickFormat(fmt||(d=>nf(d))));a.selectAll("text").attr("fill",col);g.append("text").attr("x",off?W-2:W-m.r).attr("y",m.t-8).attr("text-anchor","end").attr("font-size",11).attr("font-weight",700).attr("fill",col).text(lab);return a;};
  let yL=null,legend=[],extra={};
  if(CM==="s"){
-  const oM=d3.max(vis,y=>Math.max((interp(OIL,y)||0),(interp(OILT,y)||0))*KO)||1,gM=d3.max(vis,y=>(interp(GAS,y)||0)*KG)||1;
+  const oM=d3.max(vis,y=>Math.max((interp(OIL,y)||0),(interp(OILT,y)||0)))||1,gM=d3.max(vis,y=>(interp(GAS,y)||0))||1;
   const yO=d3.scaleLinear(nice(0,oM*1.06),[yb,m.t]),yG=d3.scaleLinear(nice(0,gM*1.06),[yb,m.t]);yL=yO;
   axisL(yO,"var(--chOil)","kbpd");axisR(yG,"var(--gasTx)","Mm³/d",0);
-  if(TG.o){g.append("path").attr("d",line(y=>{const v=interp(OILT,y);return v!=null?v*KO:null},yO)).attr("fill","none").attr("stroke","var(--chOil)").attr("stroke-width",1.8).attr("stroke-dasharray","5 3");
-   g.append("path").attr("d",line(y=>{const v=interp(OIL,y);return v!=null?v*KO:null},yO)).attr("fill","none").attr("stroke","var(--chOil)").attr("stroke-width",2.6);}
-  if(TG.g)g.append("path").attr("d",line(y=>{const v=interp(GAS,y);return v!=null?v*KG:null},yG)).attr("fill","none").attr("stroke","var(--chGas)").attr("stroke-width",2.6);
+  if(TG.o){g.append("path").attr("d",line(y=>{const v=interp(OILT,y);return v!=null?v:null},yO)).attr("fill","none").attr("stroke","var(--chOil)").attr("stroke-width",1.8).attr("stroke-dasharray","5 3");
+   g.append("path").attr("d",line(y=>{const v=interp(OIL,y);return v!=null?v:null},yO)).attr("fill","none").attr("stroke","var(--chOil)").attr("stroke-width",2.6);}
+  if(TG.g)g.append("path").attr("d",line(y=>{const v=interp(GAS,y);return v!=null?v:null},yG)).attr("fill","none").attr("stroke","var(--chGas)").attr("stroke-width",2.6);
  }else if(CM==="b"){
   const k=CFUEL,BS=BASINS.filter(b=>BPROD[b.n]&&BPROD[b.n][k].length),ord=[...BS].sort((a,b)=>(BPROD[a.n][k][0]||[9999])[0]-(BPROD[b.n][k][0]||[9999])[0]);
   const st=d3.stack().keys(ord.map(b=>b.n)).value((y,n)=>bAt(BPROD[n][k],y))(vis);const mx=d3.max(st[st.length-1],d=>d[1])||1;
@@ -413,8 +413,8 @@ function readout(){const y=Math.min(DMAX,YEAR);let h=`<b>${YEAR}</b> · `;const 
  if(YEAR<DMIN){el.innerHTML=`<b>${YEAR}</b>: o gráfico começa em ${DMIN}. Use o mapa para os anos anteriores.`;return;}
  const P=[];
  if(CM==="s"){const o=interp(OIL,y)??interp(OILT,y),gg=interp(GAS,y);
-  if(TG.o&&o!=null)P.push(`<span class="o">petróleo <b>${nf(o*KO)}</b> kbpd</span>`);
-  if(TG.g&&gg!=null)P.push(`<span class="g">gás <b>${nf(gg*KG)}</b> Mm³/d</span>`);
+  if(TG.o&&o!=null)P.push(`<span class="o">petróleo <b>${nf(o)}</b> kbpd</span>`);
+  if(TG.g&&gg!=null)P.push(`<span class="g">gás <b>${nf(gg)}</b> Mm³/d</span>`);
   if(TG.p&&interp(PRICE,y)!=null)P.push(`<span class="p">Brent <b>US$ ${fmtN(interp(PRICE,y))}</b></span>`);
   if(TG.fx&&interp(FX,y)!=null)P.push(`<span class="x">câmbio <b>₽ ${fmtN(interp(FX,y))}</b>/US$</span>`);}
  else{const k=CFUEL,u=k==="o"?"kbpd":"Mm³/d";
@@ -472,7 +472,7 @@ function skIp(T,y){if(!T)return null;const ks=Object.keys(T).map(Number).sort((a
  for(let i=1;i<ks.length;i++)if(y<=ks[i]){const a=ks[i-1],b=ks[i];return T[a]+(T[b]-T[a])*(y-a)/(b-a);}return null;}
 const skFlowOf=(name,y)=>{const f=FLOW[name];if(!f)return null;const v=skIp(f.p,y);return v==null?null:v*(f.u==="Mt"?KO:KG);};
 const skSumFlow=(names,y)=>{let s=null;names.forEach(n=>{const v=skFlowOf(n,y);if(v!=null)s=(s||0)+v;});return s;};
-function skProd(f,y){if(f==="o"){const v=skIp(y<=1991?OILT:OIL,y);return v==null?null:v*KO;}const v=skIp(y<=1991?GAST:GAS,y);return v==null?null:v*KG;}
+function skProd(f,y){if(f==="o"){return skIp(y<=1991?OILT:OIL,y);}return skIp(y<=1991?GAST:GAS,y);}
 const SK_B={sw:"Sibéria Ocidental",vu:"Volga-Urais",tp:"Timan-Pechora",lt:"Lena-Tunguska (Sibéria Oriental)",cc:"Cáspio e Cáucaso",sk:"Sacalina Norte",yk:"Yenisei-Khatanga",ad:"Amu Darya",dd:"Dnieper-Donets",ca:"Cárpatos"};
 const SK_RUSSIAN=new Set([SK_B.sw,SK_B.vu,SK_B.tp,SK_B.lt,SK_B.sk,SK_B.yk]);
 const SK_BORD=[SK_B.sw,SK_B.vu,SK_B.tp,SK_B.lt,SK_B.yk,SK_B.sk,SK_B.cc,SK_B.ad,SK_B.dd,SK_B.ca,"Outras bacias"];
