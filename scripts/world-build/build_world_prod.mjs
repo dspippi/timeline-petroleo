@@ -52,8 +52,9 @@ for (const [pt, ser] of Object.entries(OLD.c)) {
     if (ser[k]) out.c[pt][k] = serie(ser[k], pt === "Países Baixos" && k === "o" ? null : en, k);
   }
 }
-// Brasil 2026: a mesma projeção do atlas do Brasil (ANP, média jan–jul/2026: 4.268 kbpd; gás ≈ 28,5 bcm = 78,1 Mm³/d)
-for (const [k, v] of [["o", 4268], ["g", 78.1]]) { const s = out.c["Brasil"][k]; while (s[1].length < 2026 - s[0]) s[1].push(null); s[1][2026 - s[0]] = v; }
+// Brasil 2026: a mesma projeção do atlas do Brasil (petróleo: EIA STEO; gás: ANP)
+const br26 = n => new Function("return " + fs.readFileSync(path.join(ROOT, "public/atlas-brasil/data.js"), "utf8").match(new RegExp("^const " + n + "=(\\{.*?\\});", "m"))[1])()[2026];
+for (const [k, v] of [["o", Math.round(br26("OIL"))], ["g", Math.round(br26("GAS") * 10) / 10]]) { const s = out.c["Brasil"][k]; while (s[1].length < 2026 - s[0]) s[1].push(null); s[1][2026 - s[0]] = v; }
 // ——— série histórica única (auditoria de fontes, fase E) ———
 // Antes do EI, o ponto de cada país vem do data.js do atlas dele: o gráfico Mundo mostra o mesmo número que o atlas.
 const atlasObj = (a, n) => new Function("return " + fs.readFileSync(path.join(ROOT, `public/atlas-${a}/data.js`), "utf8").match(new RegExp("^const " + n + "=(\\{.*?\\});", "m"))[1])();

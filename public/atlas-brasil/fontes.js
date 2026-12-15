@@ -13,13 +13,14 @@ var FONTES={
  PETRO:{n:"Petrobras — Relatórios Anuais, Form 20-F e Acervo Histórico",d:"Produção de petróleo no período do monopólio (1953–1997) e transição (1998–2002), marcos de descoberta e produção dos grandes campos de Campos e Santos e infraestrutura de escoamento."},
  IBGE:{n:"IBGE — Estatísticas do Século XX / Anuários Estatísticos do Brasil",d:"Série histórica de extração de petróleo bruto na Bahia (Lobato, Candeias, Dom João e Água Grande) de 1939 a 1964."},
  OWID:{n:"The Shift Data Portal (antes de 1965 para petróleo e de 1970 para gás); Energy Institute depois",d:"Usado no gráfico Mundo (menos para o Brasil, que antes do Energy Institute usa as mesmas séries deste atlas): antes do início da série do Energy Institute, vem em Mtep (TWh) e foi convertido uma vez para kbpd (× 20,08) e Mm³/d (× 3,1863). Na troca de fonte (1965 e 1970) há um aviso no gráfico."},
+ STEO:{n:"EIA, Short-Term Energy Outlook, dezembro de 2026 (projeção)",d:"Petróleo em 2026 (4.532 kbpd): valor do Energy Institute de 2025 (3.881 kbpd, com condensado e LGN) vezes a variação 2025→2026 dos líquidos totais do Brasil na Table 3b (4,65 → 5,43 Mb/d; a conta do EIA inclui biocombustíveis, aqui ela entra só como variação). Modelagem de 03/12/2026, https://www.eia.gov/outlooks/steo/pdf/steo_full.pdf, sha256 c7ae559c6b1793a3. Substitui a média jan–jul/2026 da ANP, que não incluía LGN."},
  REL:{n:"Relatórios anuais das operadoras (Petrobras, Shell, Equinor, TotalEnergies, PRIO, Brava, Eneva, Galp, Repsol, CNOOC, CNPC) e boletins da ANP",d:"Âncoras de produção por bacia, campo e empresa; anos intermediários interpolados e reconciliados ao total nacional."},
  CAP:{n:"Estimativa do atlas pela capacidade nominal do duto, balanço regional e publicações das transportadoras (TBG, TAG, NTS, Transpetro)",d:"Fluxo médio anual estimado para dutos sem série pública completa (GASBOL usa dado publicado/EI)."},
  TRD:{n:"Comércio por país: fonte do ano no quadro TSRC de data.js",d:"Veja a coluna “Fonte do ano”."}
 };
 /* série → [[desde, até, código da fonte, tipo], ...] */
 var SERIES_SRC={
- OIL:[[1939,1952,"IBGE","of"],[1953,1964,"PETRO","of"],[1965,2025,"EI","of"],[2026,2026,"ANP","est"]],
+ OIL:[[1939,1952,"IBGE","of"],[1953,1964,"PETRO","of"],[1965,2025,"EI","of"],[2026,2026,"STEO","est"]],
  GAS:[[1955,1969,"PETRO","est"],[1970,2025,"EI","of"],[2026,2026,"ANP","est"]],
  BIOFUELS:[[1990,2025,"EI","of"],[2026,2026,"EPE","est"]],
  PRICE:[[1900,1986,"EI","of"],[1987,2025,"EIA","of"],[2026,2026,"EIA","est"]],

@@ -2268,7 +2268,7 @@ function chartDraw(){lastHoverY=null;if(hovChartRaf){cancelAnimationFrame(hovCha
  if(!FU&&$("#cGas").checked)ChartStyle.production(gD,line(gasD,yG),"gas",C);
  if(!FU&&$("#cOil").checked)ChartStyle.production(gD,line(oilD,yO),"oil",C);
  if(!FU){const ON={oil:$("#cOil").checked,gas:$("#cGas").checked};ChartStyle.breaks(gD,window.CHART_BREAKS?CHART_BREAKS.get(ON):[],x,m.t,H-m.b,C,rng);
-  if(rng[rng.length-1]>=2026){const pj=(T,sc,c,w)=>{const a=interp(T,2025),b=interp(T,2026);if(a&&b)ChartStyle.proj(gD,[x(2025),sc(a.v)],[x(2026),sc(b.v)],C(c),w,C,"Projeção: média dos meses disponíveis de 2026");};
+  if(rng[rng.length-1]>=2026){const pj=(T,sc,c,w)=>{const a=interp(T,2025),b=interp(T,2026);if(a&&b)ChartStyle.proj(gD,[x(2025),sc(a.v)],[x(2026),sc(b.v)],C(c),w,C,"Projeção para 2026 (fonte no quadro de dados e fontes)");};
    if(ON.oil)pj(oilD,yO,"--chOil",3.8);if(ON.gas)pj(gasD,yG,"--chGas",3.2);}}
  if(canLab&&!FU){
   const elab=[],lastY=(T)=>T&&([...rng].reverse().find(y=>interp(T,y)!=null));
