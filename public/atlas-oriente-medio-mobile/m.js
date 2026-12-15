@@ -173,12 +173,14 @@ function showField(d){
  ${fp>=0.5?`<div class="big ${d.t==="oil"?"o":"g"}">≈ ${fmtN(fp)} ${u} <small style="font-size:12px;color:var(--mute);font-weight:400">(${Math.min(YEAR,YMAX)})</small></div>`:""}
  ${notes.length?notes.map(p=>`<p>${md(p)}</p>`).join(""):(d.d?`<p>${esc(d.d)}</p>`:"")}${d.ops&&d.ops.length?`<b style="font-size:13px">Operadores</b>${opList(d.ops,YEAR)}`:""}`);
 }
+flowAt=(f=>(d,Y)=>GemUI.flow(f(d,Y),Y))(flowAt);
 function showPipe(d){
  const s=pipeStatus(d,Math.min(YEAR,YMAX)),fl=flowAt(d,Math.min(YEAR,2026));
  const st={on:"em operação",dead:"parado ou desativado",plan:"planejado"}[s]||"";
  const ds=(Array.isArray(d.desc)?d.desc:[d.desc]).filter(Boolean);
  openSheet(`<h3>${esc(d.n)}</h3><div class="sub">${d.t==="ref"?"Poliduto · derivados":d.t==="oil"?"Oleoduto":"Gasoduto"} · desde ${d.y} · ${st}</div>
- ${fl&&fl.v>=0.2?`<div class="big ${d.t==="gas"?"g":"o"}">${fl.est?"≈ ":""}${fmtN(fl.v)} ${fl.u} <small style="font-size:12px;color:var(--mute);font-weight:400">(${Math.min(YEAR,2026)})</small></div>`:""}
+ ${fl&&fl.v>=0.2?`<div class="big ${d.t==="gas"?"g":"o"}">${fl.est?"≈ ":""}${fmtN(fl.v)} ${fl.u} <small style="font-size:12px;color:var(--mute);font-weight:400">(${Math.min(YEAR,2026)}${fl.est?", estimativa, nível C":""})</small></div>`:""}
+ ${GemUI.block(d)}
  ${ds.slice(0,2).map(p=>`<p>${md(p)}</p>`).join("")}${d.ops&&d.ops.length?`<b style="font-size:13px">Operadores</b>${opList(d.ops,YEAR)}`:""}`);
 }
 function showSea(d){
@@ -186,7 +188,7 @@ function showSea(d){
 }
 function showLng(d){
  const o=d.op&&opAt(d.op,Math.min(YEAR,YMAX));
- openSheet(`<h3>${esc(d.n)}</h3><div class="sub">Terminal de GNL · ${esc(d.k||"")} · desde ${d.y}${d.cap?" · "+esc(d.cap):""}</div>${o?`<div class="sub">${esc(o[2])}</div>`:""}<p>${md(d.d||"")}</p>`);
+ openSheet(`<h3>${esc(d.n)}</h3><div class="sub">Terminal de GNL · ${esc(d.k||"")} · desde ${d.y}${d.cap?" · "+esc(d.cap):""}</div>${o?`<div class="sub">${esc(o[2])}</div>`:""}${GemUI.block(d)}<p>${md(d.d||"")}</p>`);
 }
 
 // ---------- capítulos e sincronização de hash ----------
@@ -991,7 +993,7 @@ function skTweenTo(tgt,instant){
 }
 function skRender(instant){
  if(VIEW!=="chart"||CM!=="f"||!skSvgEl)return;
- let M=skBuild(CFUEL,Math.min(YEAR,2026),SK_DOM,SK_SEA);
+ let M=SankeyModo.model(skBuild,CFUEL,Math.min(YEAR,2026),SK_DOM,SK_SEA);
  if(SK_RESUMIDO&&!M.empty)M=skSummarize(M);
  SK_MODEL=M;
  if(M.empty){
@@ -1053,8 +1055,9 @@ function buildChips(){const el=$("#chips2");let h="";
  if(CM==="s")h+=tg("o","Prod. petróleo","oil")+tg("g","Prod. gás","gas")+tg("p","Brent")+(HAS_FX?tg("fx","Câmbio"):"");
  else if(CM==="f"){
   h+=`<button data-sk="mode" class="${SK_RESUMIDO?"on":""}">${SK_RESUMIDO?"Resumido":"Detalhado"}</button>`;
-  h+=`<button data-sk="sea" class="${SK_SEA?"on":""}">Mar ${SK_SEA?"✓":"✕"}</button>`;
-  h+=`<button data-sk="dom" class="${SK_DOM?"on":""}">Interno ${SK_DOM?"✓":"✕"}</button>`;
+  h+=`<button data-sk="of" class="on">${SankeyModo.oficial()?"Oficial":"Esquemático"}</button>`;
+  if(!SankeyModo.oficial())h+=`<button data-sk="sea" class="${SK_SEA?"on":""}">Mar ${SK_SEA?"✓":"✕"}</button>`;
+  if(!SankeyModo.oficial())h+=`<button data-sk="dom" class="${SK_DOM?"on":""}">Interno ${SK_DOM?"✓":"✕"}</button>`;
   h+=`<button data-sk="scale" class="${SK_FIXED?"on":""}">Escala: ${SK_FIXED?"fixa":"ano"}</button>`;
  }
  else if(CM==="w")h+=`<button data-w="p" class="${WV==="p"?"on":""}">Países</button><button data-w="b" class="${WV==="b"?"on":""}">Blocos</button>`;
@@ -1068,6 +1071,7 @@ $("#chips2").onclick=e=>{const b=e.target.closest("button");if(!b)return;
  if(b.dataset.sk){
   const k=b.dataset.sk;
   if(k==="mode")SK_RESUMIDO=!SK_RESUMIDO;
+  else if(k==="of")SankeyModo.toggle();
   else if(k==="sea")SK_SEA=!SK_SEA;
   else if(k==="dom")SK_DOM=!SK_DOM;
   else if(k==="scale")SK_FIXED=!SK_FIXED;

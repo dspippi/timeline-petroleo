@@ -841,7 +841,7 @@ body.chart-fs #chartSec .fig{flex:1 1 auto!important;min-height:180px!important;
 <script src="../atlas-shared/vendor/d3.min.js"></script>
 <script src="../atlas-shared/vendor/topojson-client.min.js"></script>
 <script src="../atlas-shared/flags.js?v=sh2"></script>
-<script src="data.js?v=ws6b"></script>
+<script src="data.js?v=ws6bg"></script>
 <script src="portraits.js?v=ws4"></script>
 <script src="../atlas-shared/breaks.js?v=1"></script>
 <script src="../atlas-shared/chart_style.js?v=sh3"></script>
@@ -908,7 +908,7 @@ const producing=(d,Y)=>d.st!=="und"&&d.st!=="dev"&&d.y!=null&&d.y<=Y;
 // fluxo médio anual do duto (Mm³/d para gás, kbpd para petróleo), interpolado entre os anos com dado
 function flowAt(d,Y){const F=FLOW[d.n];if(!F)return null;const ks=Object.keys(F.p).map(Number).sort((a,b)=>a-b);if(Y<ks[0])return null;
  let v;if(Y>=ks[ks.length-1])v=F.p[ks[ks.length-1]];else{const a=ks.filter(k=>k<=Y).pop(),b=ks.find(k=>k>Y);v=F.p[a]+(F.p[b]-F.p[a])*(Y-a)/(b-a);}
- const exact=F.p[Y]!=null&&F.m==="d";return{v:F.u==="bcm"?v*1000/365:v*KO,u:F.u==="bcm"?"Mm³/d":"kbpd",est:!exact};}
+ const exact=F.p[Y]!=null&&F.m==="d";const _f={v:F.u==="bcm"?v*1000/365:v*KO,u:F.u==="bcm"?"Mm³/d":"kbpd",est:!exact};return window.GemUI?GemUI.flow(_f,Y):_f;}
 // espessura proporcional ao fluxo: até ~10 px para 300 Mm³/d (gás) ou 2.000 kbpd (petróleo)
 function flowWidth(d,Y){if(!$("#lFlow").checked)return null;const f=flowAt(d,Math.min(Y,2026));if(!f)return null;const max=d.t==="oil"?2000:300;return 1.2+9*Math.min(1,f.v/max);}
 // caixa recolhível que explica por que um fluxo é estimado
@@ -1313,7 +1313,7 @@ function renderInfo(force){const s=state.sel;if(!s)return;const d=s.d;const el=$
  if(s.k==="f"){const disc=d.nd?"Ano de descoberta não confirmado":"Descoberto em "+(DISC_EST.has(d.n)?"≈ ":"")+d.dy;const start=disc+" · "+(d.st==="und"?"não desenvolvido":(d.st==="dev"?"início previsto ≈ "+d.y:"produção desde "+(d.e?"≈ ":"")+d.y));
   el.innerHTML=head(d.t==="oil"?"Campo de petróleo":"Campo de gás",col,d.n)+`<p class="meta">${esc(d.b)}<br>${esc(start)}${d.d?" ("+esc(d.d)+")":""}${producing(d,YEAR)&&fprodTxt(d,YEAR)?`<br>Produção média em ${Math.min(YEAR,2026)}: <b>${fprodTxt(d,YEAR)}</b> (estimativa)`:""}</p><div class="note">${paras(d.note)}</div><b style="font-size:13px">Operadoras</b>${opsList(d.ops)}${compChips(d.ops)}`;}
  else if(s.k==="p"){const S={parcial:"Operação parcial",parado:"Sem fluxo de exportação hoje",destruido:"Destruído em 2022",nunca:"Nunca operou",plan:"Planejado"};
-  const ft=flowText(d,YEAR);el.innerHTML=head(d.t==="oil"?"Oleoduto":"Gasoduto",col,d.n)+`<p class="meta">${d.y?"Início da operação: "+(d.e?"≈ ":"")+d.y:"Ainda não construído"}${d.d?" ("+esc(d.d)+")":""}<br>${esc(d.st?S[d.st]:"Em operação")}${ft?`<br>Fluxo médio em ${Math.min(YEAR,2026)}: ${ft}${FLOW[d.n].m==="e"?" (estimativa)":""}`:""}</p>${ft&&FLOW[d.n].m==="e"?estBox(FLOW[d.n]):""}<div class="note">${paras(d.desc)}</div><b style="font-size:13px">Operadoras</b>${opsList(d.ops)}${compChips(d.ops)}`;}
+  const ft=flowText(d,YEAR);el.innerHTML=head(d.t==="oil"?"Oleoduto":"Gasoduto",col,d.n)+`<p class="meta">${d.y?"Início da operação: "+(d.e?"≈ ":"")+d.y:"Ainda não construído"}${d.d?" ("+esc(d.d)+")":""}<br>${esc(d.st?S[d.st]:"Em operação")}${ft?`<br>Fluxo médio em ${Math.min(YEAR,2026)}: ${ft}${FLOW[d.n].m==="e"?" (estimativa, nível C)":""}`:""}</p>${ft&&FLOW[d.n].m==="e"?estBox(FLOW[d.n]):""}${window.GemUI?GemUI.block(d):""}<div class="note">${paras(d.desc)}</div><b style="font-size:13px">Operadoras</b>${opsList(d.ops)}${compChips(d.ops)}`;}
  else if(s.k==="h"){const ps=d.p.map(n=>PIPES.findIndex(p=>p.n===n)).filter(i=>i>=0);
   el.innerHTML=head(d.k,d.t==="oil"?"var(--oil)":d.t==="gas"?"var(--gas)":"var(--ink)",d.n)+`<p class="meta">Em uso desde ${d.y}</p><div class="note">${paras(d.d)}</div>${ps.length?`<b style="font-size:13px">Dutos que passam aqui</b><div class="chips">${ps.map(i=>`<button data-p="${i}">${esc(PIPES[i].n)}</button>`).join("")}</div>`:""}`;}
  else if(s.k==="b"){const Y=Math.min(YEAR,2026);const fl=d.fl||FIELDS.filter(f=>f.b&&f.b.split(",").map(z=>z.trim()).includes(d.n));const on=fl.filter(f=>f.y!=null&&f.y<=Y&&f.st!=="und"),off=fl.filter(f=>!on.includes(f));
@@ -1324,7 +1324,7 @@ function renderInfo(force){const s=state.sel;if(!s)return;const d=s.d;const el=$
   ${off.length?`<b style="font-size:13px">Campos que produzem depois de ${Y} ou não desenvolvidos</b><div class="chips">${off.map(f=>`<button data-f="${FIELDS.indexOf(f)}">${esc(f.n)}</button>`).join("")}</div>`:""}
   ${cs.length?`<b style="font-size:13px">Operadoras em ${Y}</b><div class="chips">${cs.map(c=>`<button data-c="${c.k}">${esc(c.n)}</button>`).join("")}</div>`:""}
   ${sib.length?`<b style="font-size:13px">Outras bacias do grupo</b><div class="chips">${sib.map(b=>`<button data-b="${BASINS.indexOf(b)}">${esc(b.n)}</button>`).join("")}</div>`:""}`;}
- else if(s.k==="g"){const o=opAt(d.op,Math.min(YEAR,2026));el.innerHTML=head("Terminal de GNL · "+d.k,"var(--gas)",d.n)+`<p class="meta">${d.y?"Desde "+d.y:"Previsto"} · capacidade ${esc(d.cap)}${o?"<br>"+esc(o[2]):""}</p><div class="note"><p>${esc(d.d).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")}</p></div>`;}
+ else if(s.k==="g"){const o=opAt(d.op,Math.min(YEAR,2026));el.innerHTML=head("Terminal de GNL · "+d.k,"var(--gas)",d.n)+`<p class="meta">${d.y?"Desde "+d.y:"Previsto"} · capacidade ${esc(d.cap)}${o?"<br>"+esc(o[2]):""}</p>${window.GemUI?GemUI.block(d):""}<div class="note"><p>${esc(d.d).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")}</p></div>`;}
  else if(s.k==="rg"){const R0=REG[d];if(!R0)return;const Y=Math.min(YEAR,2026),law=(REGL.find(l=>l[2]===d&&l[0]<=Y&&Y<=l[1])||REGL.find(l=>l[2]===d)||[])[3];
   const fs=FIELDS.filter(f=>{const o=f.ops&&opAt(f.ops,Y);return o&&o[3]===d;});
   const row=(t,v)=>v&&v!=="—"?`<tr><th>${t}</th><td>${glossify(esc(v))}</td></tr>`:"";
@@ -2404,7 +2404,9 @@ readout(null);eraPanel();
  syncLayoutUI();
 })();
 </script>
-<script src="fluxos.js?v=ws11"></script>
+<script src="../atlas-shared/sankey-modo.js?v=1"></script>
+<script src="../atlas-shared/gem-ui.js?v=1"></script>
+<script src="fluxos.js?v=ws11g"></script>
 <script src="boas_vindas.js?v=ws7"></script>
 </body>
 </html>
