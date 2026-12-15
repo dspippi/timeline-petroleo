@@ -355,6 +355,22 @@ for (const [fk, rows] of Object.entries(SER.TRADES)) {
   }
   TTOTS[fk] = { o: to, g: tg };
 }
+// C5: o total nacional de exportação de petróleo bruto vem do OPEP (ASB 2026, Table 5.2, 1980–2025; asb_extrai.mjs), não da soma dos parceiros.
+// Os parceiros (UN Comtrade) passam a ser a divisão desse total: se somarem mais, são reduzidos na mesma proporção; a diferença é "outros/não informado".
+{
+  const ASB = JSON.parse(rd("scripts/oriente-medio-build/asb_exporta.json")).kbpd;
+  const paises = Object.keys(ASB);
+  for (const k of paises) for (const [y, v] of Object.entries(ASB[k])) TTOTS[k].o[y] = v;
+  for (let y = 1980; y <= 2025; y++) { // visão Região = soma dos países (+ Bahrein, estimativa à parte)
+    TTOTS[""].o[y] = paises.reduce((s, k) => s + (ASB[k][y] || 0), 0) + (TTOTS.bh?.o[y] || 0);
+  }
+  for (const [fk, rows] of Object.entries(SER.TRADES)) for (const r of rows) {
+    const T = TTOTS[fk]?.o[r.y];
+    if (!r.oe || !T || r.y < 1980 || r.y > 2025) continue;
+    const s = Object.values(r.oe).reduce((a, b) => a + b, 0);
+    if (s > T) for (const n of Object.keys(r.oe)) r.oe[n] = Math.floor((r.oe[n] * T) / s);
+  }
+}
 
 // Valida países de TRADES contra public/atlas-shared/flags.js
 const flagsJs = rd("public/atlas-shared/flags.js");
