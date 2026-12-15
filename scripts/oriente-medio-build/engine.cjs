@@ -207,7 +207,7 @@ h=rep(h,' D.rows.forEach((r,idx)=>{\n  const isF=r.name===HIL;\n  const x0=',
 // legenda do mapa: país em destaque e demais do Golfo
 h=rep(h,'<i class="mk-sq" style="background:var(--br);border-color:var(--brEdge)"></i>${FOCO_NOME}</span>',
   '<i class="mk-sq" style="background:light-dark(#00854270,#00a85280);border-color:var(--brEdge)"></i>${FOCO?FOCO_NOME:"Arábia Saudita"}</span><span class="mk-i"><i class="mk-sq" style="background:light-dark(#6fd99a40,#34d39924);border-color:var(--brEdge)"></i>Demais do Golfo</span>');
-h=rep(h,/ml\.js\?v=[a-z0-9]+/,'ml.js?v=om19');
+h=rep(h,/ml\.js\?v=[a-z0-9]+/,'ml.js?v=om22');
 // o Brasil passou a amarelo; aqui o território segue verde
 for(const [a,b] of [['--br:#fdc82f42','--br:#00854224'],['--br:#fdc82f3d','--br:#00854238'],['--brEdge:#b88600','--brEdge:#008542'],['--brEdge:#fbbf24','--brEdge:#34d399']])h=rep(h,a,b,true);
 // fronteiras históricas como no atlas da Rússia: protagonistas (Arábia Saudita e Irã) e anos de mudança do mapa na linha do tempo
@@ -228,6 +228,12 @@ h=rep(h,'title="Derivados (diesel, gasolina e polidutos)"','title="Derivados (di
 h=rep(h,"<option value=\"auto\" selected>Pelo ano (histórica até 1991)</option>","<option value=\"clio\" selected>Pelo ano (histórica até 1991)</option><option value=\"auto\">Pelo ano, versão anterior</option>");
 h=rep(h,"return bd===\"auto\"&&YEAR<1992?\"hist\":\"br\";}","return bd!==\"atual\"&&YEAR<1992?\"hist\":\"br\";}");
 h=rep(h,'$("#bd").value="auto";setProdMode','$("#bd").value="clio";setProdMode');
+// Fonte de cada ano do comércio (UN Comtrade / Energy Institute / estimativa): TSRC agora é por país e por ano
+h=rep(h,"function tsrc(y){const ts=typeof TSRC!==\"undefined\"?TSRC:[];return ts.find(r=>y<=r[0])||ts[ts.length-1]||[2026,\"ANP / MDIC\",\"ANP / MDIC\"];}","function tsrc(y){const ts=typeof TSRC!==\"undefined\"?TSRC:[];let r=null;for(const x of ts){if(x[0]<=y)r=x;else break;}return r||ts[0]||[2026,\"—\",\"—\"];}\nfunction srcTag(t){if(!t)return\"\";const a=tsrc(t.ref),b=t.ref2!=null?tsrc(t.ref2):null,tx=[a[1],a[2],b?b[1]:\"\",b?b[2]:\"\"].join(\" \");\n const L=[];if(/UN Comtrade/.test(tx))L.push(\"UN Comtrade\");if(/(^|· )Energy Institute/.test(tx))L.push(\"Energy Institute\");const est=/ESTIMATIVA/.test(tx);if(est)L.push(\"estimativa\");\n return `<span class=\"stag${est?\" est\":\"\"}\" title=\"Origem dos números deste quadro. Clique no ⓘ para a fonte completa.\">${L.join(\" + \")||\"fonte: ⓘ\"}</span>`;}");
+h=rep(h,"const sr=tsrc(t.y);","const sr=tsrc(t.ref),sr2=t.ref2!=null?tsrc(t.ref2):null;");
+h=rep(h,"<b>Fonte, petróleo:</b> ${esc(sr[1])}.${t.ge.length||t.gi.length?` <b>Gás:</b> ${esc(sr[2])}.`:\"\"}","<b>Fonte, petróleo${sr2?` (${t.ref})`:\"\"}:</b> ${esc(sr[1])}.${sr2?` <b>Petróleo (${t.ref2}):</b> ${esc(sr2[1])}.`:\"\"}${t.ge.length||t.gi.length?` <b>Gás${sr2?` (${t.ref})`:\"\"}:</b> ${esc(sr[2])}.${sr2?` <b>Gás (${t.ref2}):</b> ${esc(sr2[2])}.`:\"\"}`:\"\"}");
+h=rep(h,"<span>Comércio exterior em ${Y>=2026?\"2026 (est.)\":Y}</span>","<span>Comércio exterior em ${Y>=2026?\"2026 (est.)\":Y}${srcTag(t)}</span>");
+h=rep(h,".srcb{all:unset;",".stag{display:inline-block;margin-left:7px;padding:1px 7px;border:1px solid currentColor;border-radius:9px;font-size:11px;font-weight:600;line-height:1.5;color:var(--verde);vertical-align:middle;white-space:nowrap}.stag.est{color:#b26a00}\n.srcb{all:unset;");
 fs.writeFileSync(O+'index.html',keys(h));
 
 // ---------------- ml.js ----------------
@@ -238,6 +244,7 @@ m=rep(m,/const HOME=\[\[-75,-35\][^\n]*/,
   'const BRFIT=(()=>{const s={"":13,sa:12,ir:11,iq:6,kw:1.8,ae:3.6,qa:1.6,om:7.5,bh:.7}[FOCO];const c=FOCO?FCTR:[49.5,27.5];return [[c[0]-s,c[1]-s*.65],[c[0]+s,c[1]+s*.65]];})();\n'+
   'const isFoco=id=>FOCO_ISO.includes(String(id).padStart(3,"0"));');
 m=rep(m,/const RIVERS=\{[\s\S]*?\n\};/,'const RIVERS={\n  Shatt:{n:"Shatt al-Arab",c:[[47.44,31.0],[47.55,30.85],[47.72,30.6],[47.82,30.52],[47.98,30.47],[48.17,30.44],[48.22,30.37],[48.25,30.32],[48.35,30.24],[48.45,30.14],[48.47,30.03],[48.53,29.95],[48.65,29.93]]},\n  Tigre:{n:"Rio Tigre",c:[[39.7,38.4],[41.2,37.8],[42.5,37.1],[43.1,36.3],[43.7,34.6],[44.4,33.3],[46.2,32.5],[47.4,31.0]]},\n  Eufrates:{n:"Rio Eufrates",c:[[38.5,38.7],[38.0,37.0],[39.0,35.9],[41.0,34.5],[43.3,33.4],[44.4,32.5],[46.3,31.0],[47.4,31.0],[48.5,29.9]]},\n};');
+m=rep(m,'const HOME_IDS=["076"];','const HOME_IDS=FOCO_ISO;');
 m=rep(m,'gs.filter(x=>String(x.id)==="076"||Number(x.id)===76)','gs.filter(x=>isFoco(x.id))');
 m=rep(m,'geometries:wtopo.objects.countries.geometries.filter(x=>String(x.id)==="076"||Number(x.id)===76)','geometries:wtopo.objects.countries.geometries.filter(x=>isFoco(x.id))');
 m=rep(m,'.filter(d=>d[0]!=="Brasil").map(','.filter(d=>d[0]!==FOCO_NOME).map(');

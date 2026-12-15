@@ -248,7 +248,7 @@ h=rep(h,'for(let y=1938;y<=2026;y++)','for(let y=1859;y<=2026;y++)');
 h=rep(h,'Antes de 1953 o consumo brasileiro era suprido por importações de derivados (querosene, gasolina, óleo diesel) sem detalhe anual por país nesta série.',
   'Antes de 1913 não há detalhe anual por país nesta série comercial dos Estados Unidos.');
 h=rep(h,'if(nm==="Brasil"||nm==="Mercado interno"){ll=[-52,-14];kz=1.6;}','if(nm==="Estados Unidos"||nm==="EUA"||nm==="Mercado interno"){ll=[-98,39];kz=1.6;}');
-h=rep(h,'ml.js?v=br23','ml.js?v=us3');
+h=rep(h,'ml.js?v=br23','ml.js?v=us6');
 // filtro malha principal / secundária em UIK, VIEWS e fallback SVG
 h=rep(h,'const UIK=["pOil","pGas","pRef","lFld","lReg","lPip","lPlan",',
   'const UIK=["pOil","pGas","pRef","lFld","lReg","lPip","lPipMain","lPipSec","lPlan",');
@@ -395,6 +395,7 @@ m=rep(m,'// Polígono do Pré-Sal (visível a partir de 2006 quando ligado)\n  c
   '// Formações de Shale (visível a partir de 2003 quando ligado)\n  const presalOn=Yp>=2003&&g("lPresal",false)&&!!C.PRESAL_POLY;');
 m=rep(m,'const bn="Brasil";','const bn="Estados Unidos";');
 m=rep(m,'const ALW=["Brasil"];','const ALW=["Estados Unidos"];');
+m=rep(m,'const HOME_IDS=["076"];','const HOME_IDS=["840"];');
 m=rep(m,'geometries:wtopo.objects.countries.geometries.filter(x=>String(x.id)==="076"||Number(x.id)===76)',
   'geometries:wtopo.objects.countries.geometries.filter(x=>String(x.id)==="840"||Number(x.id)===840)');
 m=rep(m,'if(C.BR_STATES)setUf(C.BR_STATES);\n         else fetchJson("br_states.json").then(st=>{if(st&&st.objects&&st.objects.BRUF)setUf(topojson.mesh(st,st.objects.BRUF,(a,b)=>a!==b));}).catch(()=>{});}',

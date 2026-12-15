@@ -404,6 +404,7 @@ body.chart-float .chead{flex-wrap:wrap;row-gap:2px}body.chart-float .chartbar{fl
 #map g.pipe.hlon .pl{filter:drop-shadow(0 0 1.5px #00f0ff) drop-shadow(0 0 4px #00f0ff) drop-shadow(0 0 8px #00f0ffaa)}
 .lngk{display:inline-block;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:11px solid var(--gas);margin:0 2px;filter:drop-shadow(0 0 .6px var(--gasEdge)) drop-shadow(0 0 .6px var(--gasEdge))}
 #map g.pipe.selon .pl,#map g.seag.selon path.sea{filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 4px #2bff88) drop-shadow(0 0 9px #00c853cc)}
+.stag{display:inline-block;margin-left:7px;padding:1px 7px;border:1px solid currentColor;border-radius:9px;font-size:11px;font-weight:600;line-height:1.5;color:var(--verde);vertical-align:middle;white-space:nowrap}.stag.est{color:#b26a00}
 .srcb{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;color:var(--mute);font-size:13px;line-height:1;flex:none}.srcb:hover,.srcb:focus-visible{color:var(--verde);background:light-dark(#00854214,#00854222)}
 #srcpop{position:fixed;z-index:80;max-width:340px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--verde);box-shadow:0 6px 18px #0003;padding:8px 10px;font-size:calc(12.5px*var(--fz));line-height:1.45}#srcpop[hidden]{display:none}
 #map.cthov text.ct:not(.hov){display:none!important}#map.cthov text.ct.hov{display:inline!important}
@@ -1554,7 +1555,7 @@ let TRMIN=PERSIST_UI?store.get("atlasOMTradeMin")==="1":true;
 function tradePanel(){const el=$("#trade");const on=$("#lTrade").checked;const info=!$("#info").hidden&&!document.body.classList.contains("ws3");
  if(!on||info){el.hidden=true;return;}el.hidden=false;el.classList.toggle("min",TRMIN);
  const Y=Math.min(YEAR,2026),t=tradeAt(Y);
- const head=`<h3><span>Comércio exterior em ${Y>=2026?"2026 (est.)":Y}</span><button data-tmin="1" aria-label="${TRMIN?"Mostrar":"Recolher"}" title="${TRMIN?"Mostrar":"Recolher"}">${TRMIN?"+":"–"}</button></h3>`;
+ const head=`<h3><span>Comércio exterior em ${Y>=2026?"2026 (est.)":Y}${srcTag(t)}</span><button data-tmin="1" aria-label="${TRMIN?"Mostrar":"Recolher"}" title="${TRMIN?"Mostrar":"Recolher"}">${TRMIN?"+":"–"}</button></h3>`;
  if(!t){el.innerHTML=head+`<div class="tb2"><p class="tn">Antes de 1950 não há detalhe anual por país nesta série do Golfo Pérsico.</p></div>`;return;}
  const fmt=v=>(v>=100?Math.round(v/10)*10:v>=10?Math.round(v):Math.round(v*10)/10).toLocaleString("pt-BR");
  const flImg=n=>{const cc=FLAG_MAP[tNorm(n)];return cc?`<img class="tc-fl" src="${flagSrc(cc)}" alt="" loading="lazy" onerror="this.style.display='none'">`:"";};
@@ -1562,7 +1563,7 @@ function tradePanel(){const el=$("#trade");const on=$("#lTrade").checked;const i
   return `<h4><span>${title}</span><small title="${res?"Total da fonte oficial; a diferença para os países listados está em outros":"Soma dos países listados"}">≈ ${fmt(tot)} ${unit}</small></h4><ul class="${cls}">${top.map(r=>`<li title="${esc(r[0])}: ≈ ${fmt(r[1])} ${unit} (${Math.round(r[1]/tot*100)}% do total)"><span class="tc-n">${flImg(r[0])}${esc(r[0])}</span><span class="v">${fmt(r[1])}</span><i><b style="width:${Math.max(3,r[1]/mx*100)}%"></b></i></li>`).join("")}${ro>0?`<li class="small" style="color:var(--mute)" title="${rest.length?rest.length+" países menores":""}${rest.length&&res?" e ":""}${res?"diferença entre o total oficial e os países listados":""}"><span>outros${rest.length?" "+rest.length:""}${res?" e não discriminado":""}</span><span class="v">${fmt(ro)}</span></li>`:""}</ul>`;};
  const body=sec("🛢️ Exporta petróleo para",t.oe,"kbpd","o",1,ttot("o",t.y))+sec("🔥 Exporta gás para",t.ge,"Mm³/d","g",BCMD,ttot("g",t.y))+sec("🛢️ Importa petróleo de",t.oi,"kbpd","o")+sec("🔥 Importa gás de",t.gi,"Mm³/d","g",BCMD);
  const ref=t.ref2?`interpolado entre ${t.ref} e ${t.ref2}`:`referência ${t.ref}`;
- requestAnimationFrame(placeTrade);const sr=tsrc(t.y);el.innerHTML=head+`<div class="tb2">${body||`<p class="tn">Sem fluxos comerciais relevantes registrados neste ano.</p>`}</div>`;{const h=el.querySelector("h3 [data-tmin]");if(h)h.insertAdjacentHTML("beforebegin",srcBtn(`Médias anuais aproximadas (${ref}).${t.note?" "+esc(t.note)+".":""}<br><b>Fonte, petróleo:</b> ${esc(sr[1])}.${t.ge.length||t.gi.length?` <b>Gás:</b> ${esc(sr[2])}.`:""}`));}}
+ requestAnimationFrame(placeTrade);const sr=tsrc(t.ref),sr2=t.ref2!=null?tsrc(t.ref2):null;el.innerHTML=head+`<div class="tb2">${body||`<p class="tn">Sem fluxos comerciais relevantes registrados neste ano.</p>`}</div>`;{const h=el.querySelector("h3 [data-tmin]");if(h)h.insertAdjacentHTML("beforebegin",srcBtn(`Médias anuais aproximadas (${ref}).${t.note?" "+esc(t.note)+".":""}<br><b>Fonte, petróleo${sr2?` (${t.ref})`:""}:</b> ${esc(sr[1])}.${sr2?` <b>Petróleo (${t.ref2}):</b> ${esc(sr2[1])}.`:""}${t.ge.length||t.gi.length?` <b>Gás${sr2?` (${t.ref})`:""}:</b> ${esc(sr[2])}.${sr2?` <b>Gás (${t.ref2}):</b> ${esc(sr2[2])}.`:""}`:""}`));}}
 var RELNOW=new Map(),RELG=null,RELLOAD=false;
 function relUpdate(){const Y=Math.min(YEAR,2026),on=$("#lRel").checked;RELNOW=new Map();
  if(on)(typeof REL!=="undefined"?REL:[]).forEach(r=>{if(Y>=r[2]&&Y<=r[3])r[0].forEach(n=>RELNOW.set(tNorm(n),{tp:r[1],n:r[4],t:r[5],a:r[2],b:r[3],names:r[0]}));});}
@@ -2094,7 +2095,10 @@ const wBr=(k,y)=>{const b=wv(HIL,k,y),w=wv("Mundo",k,y);return {b:b!=null&&w?b/w
 $("#cmode").addEventListener("click",e=>{const b=e.target.closest("button[data-m]");if(!b)return;CMODE=b.dataset.m;if(CMODE==="w"&&!WPD)wpLoad();document.querySelectorAll("#cmode button").forEach(x=>x.classList.toggle("on",x===b));syncBar();chartDraw();});
 $("#cfuel").addEventListener("click",e=>{const b=e.target.closest("button[data-f]");if(!b)return;CF=b.dataset.f;document.querySelectorAll("#cfuel button").forEach(x=>x.classList.toggle("on",x===b));syncBar();chartDraw();});
 const TPAL=["#4e79a7","#76b7b2","#ff9da7","#9c755f","#d37295","#a0cbe8","#8cd17d","#b07aa1","#bab0ac","#499894","#d4a6c8","#79706e"];
-function tsrc(y){const ts=typeof TSRC!=="undefined"?TSRC:[];return ts.find(r=>y<=r[0])||ts[ts.length-1]||[2026,"ANP / MDIC","ANP / MDIC"];}
+function tsrc(y){const ts=typeof TSRC!=="undefined"?TSRC:[];let r=null;for(const x of ts){if(x[0]<=y)r=x;else break;}return r||ts[0]||[2026,"—","—"];}
+function srcTag(t){if(!t)return"";const a=tsrc(t.ref),b=t.ref2!=null?tsrc(t.ref2):null,tx=[a[1],a[2],b?b[1]:"",b?b[2]:""].join(" ");
+ const L=[];if(/UN Comtrade/.test(tx))L.push("UN Comtrade");if(/(^|· )Energy Institute/.test(tx))L.push("Energy Institute");const est=/ESTIMATIVA/.test(tx);if(est)L.push("estimativa");
+ return `<span class="stag${est?" est":""}" title="Origem dos números deste quadro. Clique no ⓘ para a fonte completa.">${L.join(" + ")||"fonte: ⓘ"}</span>`;}
 function srcBtn(html){return `<button type="button" class="srcb" data-src="${esc(html)}" aria-label="Fonte e notas" title="Fonte e notas">ⓘ</button>`;}
 function chartSrcText(){const y=Math.min(COMMIT??YEAR,2026),F=CF==="g"?"gás":"petróleo";
  if(CMODE==="s"&&window.fluxosFonte)return window.fluxosFonte();

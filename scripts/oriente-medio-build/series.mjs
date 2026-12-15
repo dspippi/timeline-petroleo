@@ -239,7 +239,7 @@ export function companyShare(countryKey, y, fuel) {
 // Comércio exterior por foco ("" = Região, ou código do país).
 // Petróleo (oe, oi) em kbpd; gás (ge, gi) em bcm/ano.
 // Todos os países usam nomes de public/atlas-shared/flags.js (FLAG_MAP).
-export const TRADES = {
+export const TRADES_EST = {
   "": [
     { y: 1950, oe: { "Reino Unido": 310, "França": 240, "Estados Unidos": 190, "Itália": 160, "Países Baixos": 130, "Alemanha": 95, "Japão": 55, "Índia": 45 }, n: "Europa Ocidental absorve a maior parte do óleo do Golfo via Suez e oleodutos mediterrâneos" },
     { y: 1960, oe: { "Reino Unido": 620, "França": 520, "Itália": 480, "Japão": 450, "Alemanha": 410, "Estados Unidos": 340, "Países Baixos": 310, "Brasil": 95, "Índia": 110 }, n: "Reconstrução europeia e arranque do Japão multiplicam embarques" },
@@ -363,6 +363,13 @@ export const TSRC = [
   [2000, "OPEP Annual Statistical Bulletin / IEA / EI · por país ≈", "GIIGNL / EI (GNL e duto IGAT-1) · por país ≈"],
   [2026, "EI Statistical Review 2026 / OPEP / JODI / Kpler · por país ≈ (2026 est.)", "EI Statistical Review 2026 / GIIGNL (2026 est.) · por país ≈"],
 ];
+
+// Série final de comércio: Comtrade + Energy Institute onde passam na regra de qualidade, estimativa nos demais anos.
+// Gerada por comtrade-aplica.mjs (trades_final.json). Sem esse arquivo, vale só a estimativa à mão (TRADES_EST).
+import { readFileSync as _rf } from "node:fs";
+const _FIN = (() => { try { return JSON.parse(_rf(new URL("./trades_final.json", import.meta.url), "utf8")); } catch { return null; } })();
+export const TRADES = _FIN ? _FIN.trades : TRADES_EST;
+export const TSRCS = _FIN ? _FIN.tsrcs : Object.fromEntries(Object.keys(TRADES_EST).map((k) => [k, TSRC]));
 
 // Taxa de câmbio média anual aproximada (moeda local por US$) para os países em foco.
 // As moedas do CCG (Arábia Saudita, EAU, Catar, Omã, Bahrein, Kuwait) são ancoradas ao dólar há décadas;

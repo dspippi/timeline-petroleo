@@ -19,7 +19,8 @@
     "Tchecoslováquia": "cz", "Romênia": "ro", "Rússia": "ru", "Sérvia": "rs", "Singapura": "sg",
     "Suécia": "se", "Suíça": "ch", "Suriname": "sr", "Taiwan": "tw", "Tajiquistão": "tj",
     "Trinidad e Tobago": "tt", "Tunísia": "tn", "Turcomenistão": "tm", "Turquia": "tr",
-    "Ucrânia": "ua", "Uruguai": "uy", "Uzbequistão": "uz", "Venezuela": "ve"
+    "Ucrânia": "ua", "Uruguai": "uy", "Uzbequistão": "uz", "Venezuela": "ve",
+    "Tailândia": "th", "África do Sul": "za", "Filipinas": "ph", "Paquistão": "pk", "Indonésia": "id", "Austrália": "au", "Sri Lanka": "lk", "Nova Zelândia": "nz", "Vietnã": "vn", "Iêmen": "ye", "Coreia do Norte": "kp", "Bangladesh": "bd", "Azerbaijão": "az", "Hong Kong": "hk", "Tanzânia": "tz", "Moçambique": "mz", "Mianmar": "mm", "Brunei": "bn"
   };
   window.FLAG_MAP = MAP;
   window.flagSrc = function (cc) { return cc ? BASE + cc + ".svg" : ""; };

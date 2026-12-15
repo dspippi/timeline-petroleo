@@ -518,6 +518,35 @@ function pins(TR,sel,pin,Y){const o=[];
     else if((sel.k==="h"||sel.k==="g")&&d.c){o.push(feat(pt(d.c),{t:glyph(d.n.replace(/ \(.*\)$/,"")),k:"h",rf:d.k==="Refinaria"?1:0}));}
     else if(sel.k==="x"&&d.c){o.push(feat(pt(d.c),{t:glyph(d.n+" · "+d.y),k:"pin"}));}}
   return o;}
+/* ---------- filtro "só países relacionados" (vizinhos, comércio, aliados e conflitos) ---------- */
+const HOME_IDS=["076"];
+let RO={all:null,geoms:null,idx:null,nb:null,byName:null,sig:""};
+function roInit(){
+  if(RO.geoms||!wtopo)return;
+  const gs=wtopo.objects.countries.geometries;RO.geoms=gs;RO.nb=topojson.neighbors(gs);
+  RO.home=new Set();gs.forEach((x,i)=>{if(HOME_IDS.includes(String(x.id).padStart(3,"0")))RO.home.add(i);});
+  const fs=topojson.feature(wtopo,wtopo.objects.countries).features,bb=fs.map(f=>d3.geoBounds(f));
+  RO.byName=new Map();
+  (C.COUNTRIES||[]).forEach(d=>{const p=d[1];for(let i=0;i<fs.length;i++){const b=bb[i];if(p[1]<b[0][1]||p[1]>b[1][1])continue;if(b[0][0]<=b[1][0]&&(p[0]<b[0][0]||p[0]>b[1][0]))continue;if(d3.geoContains(fs[i],p)){RO.byName.set(C.tNorm(d[0]),i);break;}}});
+}
+// índices (em wtopo) dos países com alguma relação com o país de estudo no ano
+function roSet(Yp){
+  roInit();if(!RO.geoms)return null;
+  const S=new Set(RO.home);RO.home.forEach(h=>(RO.nb[h]||[]).forEach(j=>S.add(j)));
+  const add=n=>{const i=RO.byName.get(C.tNorm(n));if(i!=null)S.add(i);};
+  const t=C.tradeAt(Yp);if(t)["oe","oi","ge","gi"].forEach(k=>(t[k]||[]).forEach(r=>add(r[0])));
+  (C.REL||[]).forEach(r=>{if(Yp>=r[2]&&Yp<=r[3])r[0].forEach(add);});
+  return S;
+}
+function roApply(Yp,S){
+  if(!map||!map.getSource("ctry"))return;
+  const sig=S?[...S].sort((a,b)=>a-b).join(","):"";if(sig===RO.sig)return;RO.sig=sig;
+  if(!RO.all)RO.all=topojson.feature(wtopo,wtopo.objects.countries);
+  const gs=RO.geoms||wtopo.objects.countries.geometries;
+  if(!S){map.getSource("ctry").setData(RO.all);map.getSource("ctryl").setData(lines(topojson.mesh(wtopo,wtopo.objects.countries)));return;}
+  map.getSource("ctry").setData(fc(RO.all.features.filter((f,i)=>S.has(i))));
+  map.getSource("ctryl").setData(lines(topojson.mesh(wtopo,wtopo.objects.countries,(a,b)=>S.has(gs.indexOf(a))||S.has(gs.indexOf(b)))));
+}
 function labCtx(Yp,TR){
   const nn=C.tNorm,t=g("lTrade",true)&&!C.infoOpen()?C.tradeAt(Yp):null,S=k=>new Set((t&&t[k]||[]).map(r=>nn(r[0])));
   const O=S("oe"),G=S("ge"),I=new Set([...S("oi"),...S("gi")]),W=new Map(),add=(k,f)=>(t&&t[k]||[]).forEach(r=>{const n=nn(r[0]),o=W.get(n)||{s:0,o:0,g:0},v=r[1]*f;o.s+=k[0]==="g"?v*5.9:v;o[k[0]]+=v;W.set(n,o);});
@@ -525,11 +554,11 @@ function labCtx(Yp,TR){
   const top=new Set([...W.entries()].sort((a,b)=>b[1].s-a[1].s).slice(0,5).map(e=>e[0]));
   const rel=new Map();if(g("lRel",true))(C.REL||[]).forEach(r=>{if(Yp>=r[2]&&Yp<=r[3])r[0].forEach(n=>rel.set(nn(n),{tp:r[1],n:r[4],t:r[5],a:r[2],b:r[3],names:r[0]}));});
   const fmt=v=>(v>=100?Math.round(v/10)*10:Math.round(v)).toLocaleString("pt-BR");
-  return {t,O,G,I,W,tot,top,rel,fmt,tv:[],seen:new Set(),TR,hv:g("lCtry",true)&&g("lCtryHov",false),showTv:g("lCtry",true)&&g("lTrade",true)&&g("lTv",false)};
+  return {only:null,t,O,G,I,W,tot,top,rel,fmt,tv:[],seen:new Set(),TR,hv:g("lCtry",true)&&g("lCtryHov",false),showTv:g("lCtry",true)&&g("lTrade",true)&&g("lTv",false)};
 }
 function decor(src,LC){
   const TR=LC.TR,nn=C.tNorm;
-  return fc(src.features.map(f=>{const p=f.properties;if(p.emp)return f;const k=nn(p.n),o=LC.W.get(k),sh=o?o.s/LC.tot:0,r=LC.rel.get(k);
+  return fc(src.features.filter(f=>!LC.only||f.properties.emp||LC.only.has(nn(f.properties.n))).map(f=>{const p=f.properties;if(p.emp)return f;const k=nn(p.n),o=LC.W.get(k),sh=o?o.s/LC.tot:0,r=LC.rel.get(k);
     const lbl=p.t||p.n;
     const tc=LC.O.has(k)?1:LC.G.has(k)?2:LC.I.has(k)?3:0,tr=TR&&(TR.Cc.has(lbl)||TR.Cc.has(p.n)||TR.Cc.has(k))?1:0,tz=Math.max(tr?1.45:(TR?(TR.names?1.12:1.05):1),!o?1:sh>=.2?1.5:sh>=.05?1.25:1),td=LC.t&&LC.W.size&&!o;
     let to=td?.8:1;if(r)to=1;if(TR)to=tr?1:(TR.names?1:.88);
@@ -897,6 +926,9 @@ function refresh(){
     CT.push(feat({type:"Point",coordinates:d.c},{n,t:d.t}));});
   (C.EXP||[]).forEach((d,i)=>{if(!d.c||!C.expVisible||!C.expVisible(d))return;V.push({d,k:"pt",c:d.c,col:col("--verde")});EX.push(feat({type:"Point",coordinates:d.c},{i,n:d.n,t:names&&lm!=="off"?d.n+" · "+d.y:"",op:TR?.1:1,sel:sD===d?1:0,tp:d.n+" · "+d.y}));});
   const LC=labCtx(Yp,TR);
+  {const ro=g("lRelOnly",false)&&mode!=="h"?roSet(Yp):null;
+   if(ro){LC.only=new Set();RO.byName.forEach((i,n)=>{if(ro.has(i))LC.only.add(n);});}
+   roApply(Yp,ro);}
   if(mode==="h"){const dh=curP&&HD[curP.key];if(dh){LABS=mkLabs(curP,dh,Yp);const bn="Brasil";const dec=decor(fc(LABS.concat([feat({type:"Point",coordinates:dh.bc},{n:bn,t:bn,s:3000,emp:1})])),LC);setSrcFC("h-lab",dec,labSig(dec,curP.key));}}
   else{LABS=CL.features;const dec=decor(CL,LC);setSrcFC("clab",dec,labSig(dec,"now"));}
   const rivList=((TR&&TR.h&&TR.h.r)||[]).map(k=>RIVERS[k]).filter(Boolean);

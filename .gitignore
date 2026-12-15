@@ -43,3 +43,6 @@ public/atlas-russia/**/*.xlsx
 /next-dev.*.log
 /next-prod*.log
 /tmp-*.png
+
+# cache do UN Comtrade (dados baixados; a chave fica só no ambiente)
+scripts/oriente-medio-build/comtrade-cache/

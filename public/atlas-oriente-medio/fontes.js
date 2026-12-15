@@ -10,7 +10,8 @@ var FONTES={
  IMF:{n:"FMI / bancos centrais locais / taxas de referência",d:"Taxas de câmbio médias anuais aproximadas (moeda local por dólar) para cada país do Golfo."},
  REL:{n:"Relatórios das estatais e operadoras (Saudi Aramco, NIOC, INOC/SOMO, KPC, ADNOC, QatarEnergy, PDO, Bapco)",d:"Âncoras de produção aproximada por campo e participação por empresa, reconciliadas ao total nacional."},
  CAP:{n:"Estimativa do atlas pela capacidade dos dutos e balanço regional",d:"Fluxo médio anual aproximado para oleodutos e gasodutos (Dolphin usa dado publicado/EI)."},
- TRD:{n:"Comércio por país: fonte do ano no quadro TSRC de data.js",d:"Veja a coluna “Fonte do ano”."}
+ TRD:{n:"Comércio por país: UN Comtrade (1988–2024), Energy Institute (gás, 2025) e estimativas",d:"Cada ano é de uma origem: dado do UN Comtrade aprovado pela regra de cobertura (80–130% do total declarado pelo país), matriz de gás do Energy Institute 2025, ou estimativa do atlas (≈). A coluna “Fonte do ano” e o botão ⓘ do quadro de comércio dizem qual, com o texto completo. Detalhes na aba de fontes."},
+ COMTRADE:{n:"UN Comtrade (Divisão de Estatística da ONU), comtradeplus.un.org",d:"Petróleo bruto (HS 2709) e gás natural e GNL (HS 271111, 271121), em toneladas, 1988–2024. Exportação declarada pelo país ou, no espelho, importação declarada pelos parceiros. Conversão a 7,33 barris por t e ≈1,36 bcm por Mt de GNL. Não inclui triangulação nem contrabando."}
 };
 var SERIES_SRC={
  OIL:[[1912,1964,"OWID","of"],[1965,2024,"EI","of"],[2025,2025,"EI","est"]],
