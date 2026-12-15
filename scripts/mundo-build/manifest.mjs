@@ -92,6 +92,8 @@ export const SOURCES = [
     extras: {
       portraits: "portraits.js",
     },
+    // Série longa do próprio atlas (Império Russo / URSS), usada só nos anos anteriores a OIL.
+    preSeries: { oil: "OILT", label: "Império Russo / URSS" },
   },
 ];
 
@@ -111,6 +113,53 @@ export const SHARED_ENTITIES = {
 
 // Overrides opcionais para metadados base de empresas compartilhadas por `k`.
 export const COMP_OVERRIDES = {};
+
+// Como reconhecer cada empresa no texto dos operadores (`ops`/`op`) dos ativos.
+// `rx` substitui o das fontes; `until` limita a vínculos iniciados até aquele ano.
+// Empresas sem regra aqui nem `rx` na fonte usam o nome sem parênteses, como palavra inteira.
+export const COMP_MATCH = {
+  bp: { rx: "(?<!ex-)\\bBP\\b" },
+  texaco: { rx: "(?<!ex-)\\bTexaco\\b" },
+  standard: { rx: "\\bStandard\\b", until: 1911 },
+  tag: { rx: "\\bTAG\\b" },
+  galp: { rx: "\\bGalp\\b|\\bPetrogal\\b" },
+  socar: { rx: "\\bSOCAR\\b|\\bAzneft\\b" },
+  nts: { rx: "\\bNTS\\b" },
+  tbg: { rx: "\\bTBG\\b" },
+  cnp: { rx: "\\bCNP\\b" },
+  equinor: { rx: "\\bEquinor\\b|\\bStatoil\\b" },
+  total: { rx: "\\bTotalEnergies\\b|\\bTotal\\b" },
+  exxon: { rx: "(?<!ex-)\\bExxon(Mobil)?\\b" },
+  chevron: { rx: "(?<!ex-)\\bChevron\\b" },
+  prio: { rx: "\\bPRIO\\b|\\bPetroRio\\b" },
+  brava: { rx: "\\bBrava\\b" },
+  repsol: { rx: "\\bRepsol\\b" },
+  karoon: { rx: "\\bKaroon\\b" },
+  oxy: { rx: "\\bOccidental\\b|\\bOxy\\b" },
+  eog: { rx: "\\bEOG\\b" },
+  eqt: { rx: "\\bEQT\\b" },
+  expand: { rx: "\\bExpand Energy\\b" },
+  cheniere: { rx: "\\bCheniere\\b" },
+  devon: { rx: "(?<!ex-)\\bDevon\\b" },
+  diamondback: { rx: "\\bDiamondback\\b" },
+  venture: { rx: "\\bVenture Global\\b" },
+  sov: { rx: "\\b[Ee]statal soviética\\b|\\b[Mm]inistério soviético\\b|\\b[Tt]ruste (estatal )?soviético\\b" },
+  gazprom: { rx: "\\bGazprom" },
+  rosneft: { rx: "\\bRosneft\\b" },
+  surgut: { rx: "\\bSurgutneftega[sz]\\b" },
+  tnk: { rx: "\\bTNK\\b" },
+  sibneft: { rx: "\\bSibneft\\b|\\bGazprom Neft\\b|\\bGazpromneft" },
+  transneft: { rx: "\\bTransneft\\b" },
+  naftogaz: { rx: "\\bNaftogaz\\b|\\bUkrgazvydobuvannya\\b" },
+  vnk: { rx: "\\bVNK\\b" },
+};
+
+// Um marco por ano na linha do tempo; aqui o rótulo quando os atlas divergem.
+export const WMK_LABELS = {
+  1973: "Embargo árabe (1º choque)",
+  1979: "2º choque (Irã)",
+  2022: "Guerra na Ucrânia",
+};
 
 export const COMP_MERGE_POLICY = {
   // Ordem de prioridade dos metadados base (`n`, `tp`, `sc`, `pz`, `s`, `t`) segue `SOURCES`,

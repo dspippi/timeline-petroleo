@@ -23,7 +23,7 @@
       </nav>
       <div class="hdr-title">
         <h1>Atlas Geográfico Mundial</h1>
-        <span>Relevo · Topologia · Fronteiras Históricas (1299–Hoje)</span>
+        <span>Relevo · Topologia · Fronteiras (1299–Hoje) · Capítulos Tim Marshall</span>
       </div>
     </div>
 
@@ -42,6 +42,7 @@
   <nav id="topBar" aria-label="Regiões e modo de relevo">
     <div class="bar-grp" id="regionChips"></div>
     <div class="bar-grp">
+      <button type="button" class="chip on" id="btnChaptersQuick" title="Explorar os capítulos de Prisioneiros da Geografia e O Poder da Geografia">📖 Capítulos</button>
       <div class="mode-seg" id="baseModeSeg" role="group" aria-label="Estilo de relevo e mapa-base">
         <button type="button" class="on" data-base="hypsometric" title="Cores de altitude (batimetria + hipsometria) com sombreamento">Hipsométrico</button>
         <button type="button" data-base="hillshade" title="Relevo sombreado neutro (SRTM / Terrarium)">Sombreado</button>
@@ -72,16 +73,11 @@
           <span>Hipsometria &amp; Batimetria</span>
           <span>metros</span>
         </div>
-        <div class="hl-bar"></div>
-        <div class="hl-ticks">
-          <span>−6000</span>
-          <span>0</span>
-          <span>500</span>
-          <span>1600</span>
-          <span>3600</span>
-          <span>6000+</span>
-        </div>
+        <div class="hl-bar" id="hlBar"></div>
+        <div class="hl-ticks" id="hlTicks"></div>
       </div>
+
+      <div class="hud-note" id="yearNote" role="status" hidden></div>
 
       <div class="map-hud">
         <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
@@ -105,7 +101,8 @@
     <aside id="rightPanel" aria-label="Painel de informações, camadas e catálogo geográfico">
       <div id="rTop"></div>
       <div class="r-tabs" role="tablist">
-        <button type="button" class="on" data-tab="layers" role="tab" aria-selected="true">Camadas</button>
+        <button type="button" class="on" data-tab="chapters" role="tab" aria-selected="true">Capítulos</button>
+        <button type="button" data-tab="layers" role="tab" aria-selected="false">Camadas</button>
         <button type="button" data-tab="geo" role="tab" aria-selected="false">Geografia</button>
         <button type="button" data-tab="polities" role="tab" aria-selected="false">Territórios</button>
       </div>
@@ -136,18 +133,22 @@
       <ul>
         <li><b>Relevo &amp; Topologia:</b> alterne entre <i>Hipsométrico</i> (altitude em cores + sombreamento), <i>Sombreado</i>, <i>Topo Relevo</i> (Copernicus 30 m), <i>Topo Completo</i> (OpenTopoMap) e <i>Político</i>.</li>
         <li><b>Terreno 3D e Globo:</b> clique em <b>Terreno 3D</b> para extrudar montanhas em relevo real (arraste com o botão direito para girar/inclinar) ou em <b>Globo</b> para projeção esférica.</li>
-        <li><b>Fronteiras Históricas (1299–1991):</b> deslize a linha do tempo inferior ou clique nas épocas marcantes. Usa 208 snapshots do projeto <b>Cliopatria</b> e fronteiras atuais a partir de 1992.</li>
+        <li><b>Fronteiras Históricas (1299–1991):</b> deslize a linha do tempo inferior ou clique nas épocas marcantes. Usa 208 snapshots do projeto <b>Cliopatria</b> e fronteiras atuais a partir de 1992 (Estados criados depois do ano escolhido aparecem reunidos).</li>
         <li><b>Medir distâncias:</b> ative <b>Medir</b> e clique em pontos no mapa para traçar arcos geodésicos (grande círculo) com distância em quilômetros.</li>
-        <li><b>Atalhos:</b> <code>/</code> abre a busca · <code>Espaço</code> inicia/pausa a animação histórica · <code>Esc</code> limpa seleção/medição.</li>
+        <li><b>Capítulos Tim Marshall:</b> na aba <b>Capítulos</b>, navegue pelos 20 capítulos de <i>Prisioneiros da Geografia</i> e <i>O Poder da Geografia</i> com paradas guiadas em 3D, estreitos, barreiras e fronteiras históricas.</li>
+        <li><b>Atalhos:</b> <code>/</code> abre a busca · <code>Espaço</code> inicia/pausa a animação histórica · <code>←</code> <code>→</code> mudam de parada dentro de um capítulo · <code>Esc</code> limpa seleção/medição.</li>
       </ul>
       <p style="font-size:11.5px;color:var(--mute);margin:0 0 12px">
-        <b>Fontes:</b> Elevação Terrarium DEM (Mapzen / AWS / NASA SRTM); Top-O-Map (OpenStreetMap, Copernicus/Sonny, OpenTopoMap CC-BY-SA); Fronteiras históricas Cliopatria (Seshat, CC BY 4.0); Fronteiras atuais Natural Earth / World Atlas.
+        <b>Fontes:</b> Elevação Terrarium DEM (Mapzen / AWS / NASA SRTM); Top-O-Map (OpenStreetMap, Copernicus/Sonny, OpenTopoMap CC-BY-SA); Fronteiras históricas Cliopatria (Seshat, CC BY 4.0); Fronteiras atuais Natural Earth / World Atlas; rios e lagos Natural Earth.
       </p>
       <button type="button" class="tb on" id="helpClose">Fechar</button>
     </div>
   </div>
 
   <script src="geo_data.js"></script>
+  <script src="hidro_data.js"></script>
+  <script src="rotas_data.js"></script>
+  <script src="tim_marshall.js"></script>
   <script src="ml.js"></script>
   <script>
     (() => {
@@ -177,7 +178,12 @@
         proj: "mercator",
         terrain3D: false,
         measure: false,
-        tab: "layers",
+        tab: "chapters",
+        bookFilter: "all",
+        chapFilter: "",
+        activeChapter: null,
+        activeStop: 0,
+        region: "world",
         geoCat: "all",
         polFilter: "",
         selected: null,
@@ -200,6 +206,21 @@
       let clioYears = [];
       let playTimer = null;
       let fz = lsGet("fz", 1);
+      let playBusy = false;
+      let lastHash = "";
+      let hashReady = false;
+      let hashTimer = null;
+      const narrowMq = matchMedia("(max-width: 700px)");
+      // anos com mudança de fronteira depois do fim do acervo histórico
+      const MODERN_YEARS = [1992, 1993, 1999, 2006, 2008, 2011, 2026];
+
+      // busca sem diferenciar acentos nem maiúsculas
+      function fold(s) {
+        return String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+      }
+      function riverMid(r) {
+        return window.GEO_HIDRO?.rivers[r.id]?.m || r.coords[Math.floor(r.coords.length / 2)];
+      }
 
       function goTop(href) {
         const inIframe = window.parent && window.parent !== window;
@@ -257,12 +278,38 @@
       function syncAttribution() {
         const isTopo = state.baseMode === "topo" || state.baseMode === "topo-relief";
         $("#hypsoLeg").hidden = state.baseMode !== "hypsometric";
+        renderLegend();
         $("#attrHud").innerHTML = isTopo
           ? '<span>Top-O-Map · © <a href="https://openstreetmap.org/copyright" target="_blank" rel="noopener">OSM</a> · Copernicus/Sonny · <a href="https://opentopomap.org" target="_blank" rel="noopener">OpenTopoMap</a> (CC-BY-SA) · Cliopatria</span>'
           : '<span>Relevo: NASA SRTM / Mapzen · Fronteiras: Cliopatria (CC BY 4.0) &amp; Natural Earth</span>';
       }
 
+      // Legenda gerada da mesma escala de cores do mapa (paradas igualmente espaçadas)
+      function renderLegend() {
+        const ramp = window.geoMap.hypsoRamp();
+        const last = ramp.length - 1;
+        const pct = (i) => ((i / last) * 100).toFixed(1);
+        $("#hlBar").style.background = `linear-gradient(90deg, ${ramp.map(([, c], i) => `${c} ${pct(i)}%`).join(", ")})`;
+        $("#hlTicks").innerHTML = [0, 3, 5, 7, 9, last]
+          .map((i) => `<span style="left:${pct(i)}%;transform:translateX(-${pct(i)}%)">${String(ramp[i][0]).replace("-", "−")}</span>`)
+          .join("");
+      }
+
+      function updateYearNote() {
+        let msg = "";
+        if (state.year >= 1992 && state.year < 2026) {
+          const m = mapInfo.merged || [];
+          msg = `${state.year}: fronteiras de hoje${m.length ? `, reunindo Estados criados depois (${m.join(", ")})` : ""}. O acervo histórico vai até 1991.`;
+        } else if (state.year <= 1991 && state.layers.borders && !state.layers.histBorders) {
+          msg = `${state.year}: as fronteiras históricas estão desligadas; o mapa mostra as de hoje.`;
+        }
+        const el = $("#yearNote");
+        el.textContent = msg;
+        el.hidden = !msg;
+      }
+
       function updateTimeUI() {
+        updateYearNote();
         $("#yearVal").textContent = state.year >= 2026 ? "Hoje" : String(state.year);
         $("#yearSlider").value = String(state.year);
         if (state.year <= 1991 && state.layers.histBorders) {
@@ -270,24 +317,56 @@
             ? `Mapa ${mapInfo.snapYear} · ${mapInfo.polities.length} entidades`
             : "Carregando Cliopatria…";
         } else {
-          $("#yearSnap").textContent = `Fronteiras atuais · ${mapInfo.polities.length || 242} territórios`;
+          const adj = mapInfo.merged?.length ? " ajustadas" : "";
+          $("#yearSnap").textContent = `Fronteiras atuais${adj} · ${mapInfo.polities.length || 242} territórios`;
         }
         $$("#eraChips .chip").forEach((b) => {
           const ey = Number(b.dataset.year);
-          b.classList.toggle("on", ey === state.year || (ey === 2026 && state.year >= 1992));
+          b.classList.toggle("on", ey === state.year);
         });
       }
 
       function renderTopCard() {
         const box = $("#rTop");
         const sel = state.selected;
+        // no celular, o cartão de panorama/capítulo some e só o do elemento selecionado aparece
+        box.classList.toggle("is-overview", !sel);
+        if (!sel && state.activeChapter) {
+          const TM = window.TIM_MARSHALL_BOOKS;
+          const ch = TM?.chapters.find((c) => c.id === state.activeChapter);
+          if (ch) {
+            const bk = TM.books.find((b) => b.id === ch.bookId);
+            box.innerHTML = `
+              <div class="card-kicker">${escapeHtml(bk?.short || "Tim Marshall")} · Capítulo ${ch.num} · ${escapeHtml(ch.region)}</div>
+              <h2 class="card-title">${escapeHtml(ch.title)}</h2>
+              <div class="card-meta">${escapeHtml(ch.subtitle)}</div>
+              <p class="card-desc">${escapeHtml(ch.thesis)}</p>
+              ${ch.ref ? `<p class="ch-ref">${escapeHtml(ch.ref)}. Resumo próprio inspirado no livro.</p>` : ""}
+              <div class="card-actions">
+                <button type="button" class="tb" id="btnBackChapters">← Capítulos</button>
+                <button type="button" class="tb" id="btnCloseChapter">Limpar foco</button>
+              </div>
+            `;
+            $("#btnBackChapters")?.addEventListener("click", () => {
+              closeChapter();
+              switchTab("chapters");
+              renderTopCard();
+            });
+            $("#btnCloseChapter")?.addEventListener("click", () => {
+              closeChapter();
+              renderTopCard();
+              if (state.tab === "chapters") renderTabPane();
+            });
+            return;
+          }
+        }
         if (!sel) {
           const era = nearestEra(state.year);
           const count = mapInfo.polities.length;
           box.innerHTML = `
-            <div class="card-kicker">${state.year <= 1991 ? `Panorama Histórico · ${state.year}` : "Mapa Geográfico Contemporâneo"}</div>
+            <div class="card-kicker">${state.year <= 1991 ? `Panorama Histórico · ${state.year}` : state.year < 2026 ? `${state.year} · sobre as fronteiras atuais` : "Mapa Geográfico Contemporâneo"}</div>
             <h2 class="card-title">${escapeHtml(era.title)}</h2>
-            <div class="card-meta">${count ? `${count} entidades políticas mapeadas` : "Carregando fronteiras…"} · Clique em qualquer território, pico, rio ou cordilheira</div>
+            <div class="card-meta">${count ? `${count} entidades políticas mapeadas` : "Carregando fronteiras…"} · Clique em um capítulo ou elemento no mapa</div>
             <p class="card-desc">${escapeHtml(era.desc)}</p>
           `;
           return;
@@ -303,6 +382,12 @@
           river: "Grande Rio",
           phys: "Região Física",
           strait: "Estreito / Canal Estratégico",
+          choke: "Gargalo Estratégico (Chokepoint)",
+          barrier: "Barreira Geográfica",
+          capital: "Núcleo Político / Capital",
+          point: "Ponto-Chave do Capítulo",
+          corridor: "Corredor / Eixo Estratégico",
+          route: "Rota / Fluxo Geográfico",
         };
         const metaParts = [];
         if (typeof sel.alt === "number") metaParts.push(`Altitude: ${sel.alt.toLocaleString("pt-BR")} m`);
@@ -311,14 +396,28 @@
         if (sel.reg) metaParts.push(sel.reg);
         if (sel.lngLat) metaParts.push(formatCoord(sel.lngLat[1], sel.lngLat[0]));
 
+        let fallback = "";
+        if (sel.chapter) {
+          const ch = window.TIM_MARSHALL_BOOKS?.chapters.find((c) => c.id === state.activeChapter);
+          const st = ch?.stops?.[state.activeStop];
+          if (st) {
+            const what = ["corridor", "route", "barrier"].includes(sel.type) && !String(sel.reg || "").startsWith("Barreira") ? "Traçado" : "Marcador";
+            fallback = `${what} da parada “${st.title}”, no capítulo “${ch.title}”.${st.observe ? ` Observe no mapa: ${st.observe}` : ""}`;
+          }
+        } else if (sel.type === "polity") {
+          fallback = `Fronteiras registradas no snapshot de ${sel.year} (Cliopatria). Use a linha do tempo abaixo para acompanhar sua expansão ou transformação.`;
+        } else if (sel.type === "country") {
+          fallback = sel.year < 2026 && sel.year >= 1992
+            ? `Fronteiras atuais, ajustadas para os Estados criados depois de ${sel.year}. O acervo histórico vai até 1991.`
+            : "Território com fronteiras contemporâneas. Deslize a linha do tempo para explorar a história territorial desta região desde 1299.";
+        }
+
         const can3D = sel.type === "peak" || sel.type === "range" || sel.type === "phys";
         box.innerHTML = `
           <div class="card-kicker">${escapeHtml(kindLabels[sel.type] || "Elemento Geográfico")}</div>
-          <h2 class="card-title">${escapeHtml(sel.name)}</h2>
+          <h2 class="card-title">${escapeHtml(sel.name || kindLabels[sel.type] || "Elemento do mapa")}</h2>
           <div class="card-meta">${escapeHtml(metaParts.join(" · "))}</div>
-          <p class="card-desc">${escapeHtml(sel.desc || (sel.type === "polity"
-            ? `Fronteiras registradas no snapshot de ${sel.year} (Cliopatria). Use a linha do tempo abaixo para acompanhar sua expansão ou transformação.`
-            : "Território com fronteiras contemporâneas. Deslize a linha do tempo para explorar a história territorial desta região desde 1299."))}</p>
+          ${sel.desc || fallback ? `<p class="card-desc">${escapeHtml(sel.desc || fallback)}</p>` : ""}
           <div class="card-actions">
             ${sel.lngLat ? '<button type="button" class="tb" id="btnFocusSel">Centralizar</button>' : ""}
             ${can3D && sel.lngLat ? '<button type="button" class="tb" id="btnFocusSel3D">Ver relevo 3D</button>' : ""}
@@ -342,8 +441,309 @@
         });
       }
 
+      function switchTab(tabName) {
+        state.tab = tabName;
+        $$(".r-tabs button").forEach((b) => {
+          const on = b.dataset.tab === tabName;
+          b.classList.toggle("on", on);
+          b.setAttribute("aria-selected", String(on));
+        });
+        $("#btnChaptersQuick")?.classList.toggle("on", tabName === "chapters");
+        renderTabPane();
+      }
+
+      function setBaseMode(mode) {
+        state.baseMode = mode;
+        $$("#baseModeSeg button").forEach((b) => b.classList.toggle("on", b.dataset.base === mode));
+      }
+
+      // Sai do capítulo e volta ao modo de relevo que o usuário havia escolhido
+      function closeChapter() {
+        if (!state.activeChapter) return;
+        state.activeChapter = null;
+        state.activeStop = 0;
+        window.geoMap.setChapterOverlay(null);
+        const saved = lsGet("baseMode", "hypsometric");
+        if (state.baseMode !== saved) {
+          setBaseMode(saved);
+          refreshMap();
+        }
+        scheduleHash();
+      }
+
+      // Endereço compartilhável: #<capítulo>-<parada> ou #mapa-<região>-<ano>
+      function currentHash() {
+        if (state.activeChapter) return `#${state.activeChapter}-${state.activeStop + 1}`;
+        if (state.region !== "world" || state.year !== 2026) return `#mapa-${state.region}-${state.year}`;
+        return "";
+      }
+
+      function scheduleHash() {
+        clearTimeout(hashTimer);
+        hashTimer = setTimeout(() => {
+          if (!hashReady || playTimer) return;
+          const h = currentHash();
+          if (h === lastHash) return;
+          lastHash = h;
+          history.replaceState(null, "", location.pathname + location.search + h);
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ atlas: "hash", h }, location.origin);
+          }
+        }, 600);
+      }
+
+      function setRegion(id, fly) {
+        const r = window.GEO_DATA.regions.find((x) => x.id === id);
+        if (!r) return;
+        state.region = id;
+        $$("#regionChips .chip").forEach((c) => c.classList.toggle("on", c.dataset.reg === id));
+        if (!fly) return;
+        if (r.pitch > 0 && !state.terrain3D) {
+          state.terrain3D = true;
+          $("#btn3D").classList.add("on");
+          window.geoMap.setTerrain3D(true);
+        }
+        window.geoMap.flyTo(r.center, r.zoom, r.pitch);
+      }
+
+      // Aplica um endereço (abertura do link, voltar/avançar do navegador)
+      function applyHash(h) {
+        lastHash = h;
+        stopPlay();
+        const map = /^#mapa-([a-z]+)-(\d{4})$/.exec(h);
+        const cap = !map && /^#([\w-]+)-(\d+)$/.exec(h);
+        const ch = cap && window.TIM_MARSHALL_BOOKS?.chapters.find((c) => c.id === cap[1]);
+        if (ch) {
+          switchTab("chapters");
+          applyChapterStop(ch, Number(cap[2]) - 1);
+          return;
+        }
+        closeChapter();
+        setRegion(map ? map[1] : "world", true);
+        setYear(map ? Number(map[2]) : 2026);
+        renderTabPane();
+      }
+
+      function setPanel(open) {
+        document.body.classList.toggle("panel-closed", !open);
+        const tab = $("#rightTab");
+        tab.textContent = narrowMq.matches ? (open ? "▼ Fechar painel" : "▲ Painel") : open ? "›" : "‹";
+        tab.setAttribute("aria-expanded", String(open));
+        setTimeout(() => { if (window.__geoMap) window.__geoMap.resize(); }, 80);
+      }
+
+      // No celular a gaveta cobre o mapa: abre-a antes de enquadrar o alvo
+      function revealPanel() {
+        if (narrowMq.matches && document.body.classList.contains("panel-closed")) setPanel(true);
+      }
+
+      function applyChapterStop(ch, stopIdx) {
+        if (!ch) return;
+        const stops = ch.stops || [];
+        const idx = Math.max(0, Math.min(stops.length - 1, stopIdx || 0));
+        state.activeChapter = ch.id;
+        state.activeStop = idx;
+        state.selected = null;
+        window.geoMap.selectEntityByName(null);
+        revealPanel();
+
+        const st = stops[idx] || {};
+        const targetProj = st.proj || ch.proj || "mercator";
+        if (state.proj !== targetProj) {
+          state.proj = targetProj;
+          window.geoMap.setProjection(state.proj);
+          $("#btnProj").classList.toggle("on", state.proj === "globe");
+          $("#btnProj").textContent = state.proj === "globe" ? "Plano" : "Globo";
+        }
+
+        const want3D = st.terrain3D !== undefined ? Boolean(st.terrain3D) : Boolean(ch.terrain3D);
+        if (state.terrain3D !== want3D) {
+          state.terrain3D = want3D;
+          window.geoMap.setTerrain3D(state.terrain3D);
+          $("#btn3D").classList.toggle("on", state.terrain3D);
+        }
+
+        const wantBase = st.baseMode || ch.baseMode;
+        // modo de relevo pedido pela parada é temporário: não altera a preferência salva
+        if (wantBase && state.baseMode !== wantBase) setBaseMode(wantBase);
+
+        const wantYear = st.year !== undefined ? st.year : ch.year;
+        if (typeof wantYear === "number" && state.year !== wantYear) {
+          stopPlay();
+          state.year = Math.max(1299, Math.min(2026, Math.round(wantYear)));
+        }
+
+        refreshMap();
+
+        const center = st.center || ch.center;
+        const zoom = st.zoom ?? ch.zoom ?? 3.2;
+        const pitch = st.pitch ?? ch.pitch ?? 0;
+        if (center) window.geoMap.flyTo(center, zoom, pitch);
+
+        window.geoMap.setChapterOverlay({
+          markers: st.markers || [],
+          lines: st.lines || [],
+        });
+
+        renderTopCard();
+        renderTabPane();
+        scheduleHash();
+      }
+
       function renderTabPane() {
         const pane = $("#rTabPane");
+        if (state.tab === "chapters") {
+          const TM = window.TIM_MARSHALL_BOOKS;
+          if (!TM) {
+            pane.innerHTML = '<p style="color:var(--mute);font-size:12px">Carregando capítulos…</p>';
+            return;
+          }
+          const activeCh = state.activeChapter ? TM.chapters.find((c) => c.id === state.activeChapter) : null;
+          if (activeCh) {
+            const stops = activeCh.stops || [];
+            const st = stops[state.activeStop] || stops[0];
+            const allChs = TM.chapters;
+            const chPos = allChs.findIndex((c) => c.id === activeCh.id);
+            const prevCh = chPos > 0 ? allChs[chPos - 1] : null;
+            const nextCh = chPos >= 0 && chPos < allChs.length - 1 ? allChs[chPos + 1] : null;
+            const f = activeCh.summary || {};
+            const stYear = st?.year ?? activeCh.year ?? 2026;
+
+            pane.innerHTML = `
+              <div class="ch-nav-row">
+                <button type="button" class="tb" id="chListBtn">← Todos (${allChs.length})</button>
+                <div style="display:flex;gap:5px">
+                  <button type="button" class="tb" id="chPrevBookBtn" ${prevCh ? "" : "disabled"} title="${prevCh ? escapeHtml(prevCh.title) : ""}">‹ Cap.</button>
+                  <button type="button" class="tb" id="chNextBookBtn" ${nextCh ? "" : "disabled"} title="${nextCh ? escapeHtml(nextCh.title) : ""}">Cap. ›</button>
+                </div>
+              </div>
+
+              ${activeCh.ref ? `<p class="ch-ref"><strong>${escapeHtml(activeCh.title)}</strong><br>${escapeHtml(activeCh.ref)}. Resumo próprio inspirado no livro.</p>` : ""}
+
+              <div class="sec-h">Paradas Guiadas no Mapa (${state.activeStop + 1}/${stops.length})</div>
+              <div class="ch-step-pills">
+                ${stops.map((s, i) => `
+                  <button type="button" class="ch-step-pill ${i === state.activeStop ? "on" : ""}" data-stop="${i}" title="${escapeHtml(s.title)}">
+                    ${i + 1}. ${escapeHtml(s.title.length > 26 ? s.title.slice(0, 25) + "…" : s.title)}
+                  </button>
+                `).join("")}
+              </div>
+
+              ${st ? `
+                <div class="ch-stop-box">
+                  <h3 class="ch-stop-title">${state.activeStop + 1}. ${escapeHtml(st.title)}</h3>
+                  ${(st.text || []).map((p) => `<p class="ch-stop-p">${escapeHtml(p)}</p>`).join("")}
+                  ${st.observe ? `<div class="ch-observe"><strong>Observe no mapa:</strong> ${escapeHtml(st.observe)}</div>` : ""}
+                  <div class="ch-stop-actions">
+                    <button type="button" class="tb" id="chPrevStop" ${state.activeStop > 0 ? "" : "disabled"}>‹ Parada</button>
+                    <button type="button" class="tb on" id="chNextStop" ${state.activeStop < stops.length - 1 ? "" : "disabled"}>Próxima parada ›</button>
+                    <button type="button" class="tb" id="chRefocus">Recentrar</button>
+                    ${stYear <= 1991 ? `<button type="button" class="tb" id="chTodayBtn">Ver hoje (2026)</button>` : ""}
+                  </div>
+                </div>
+              ` : ""}
+
+              <div class="ch-legend">
+                <span class="ch-leg-item"><i class="ch-dot" style="background:#b45309"></i>Núcleo</span>
+                <span class="ch-leg-item"><i class="ch-dot" style="background:#0f766e"></i>Gargalo / Rota</span>
+                <span class="ch-leg-item"><i class="ch-dot" style="background:#dc2626"></i>Barreira</span>
+                <span class="ch-leg-item"><i class="ch-dot" style="background:#2563eb"></i>Ponto-chave</span>
+              </div>
+
+              <div class="sec-h">Ficha Geopolítica do Capítulo</div>
+              <div class="ch-ficha">
+                ${f.barriers?.length ? `<div class="ch-ficha-grp"><div class="ch-ficha-lbl">Barreiras Físicas</div><ul class="ch-ficha-ul">${f.barriers.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul></div>` : ""}
+                ${f.lifelines?.length ? `<div class="ch-ficha-grp"><div class="ch-ficha-lbl">Artérias &amp; Corredores</div><ul class="ch-ficha-ul">${f.lifelines.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul></div>` : ""}
+                ${f.chokepoints?.length ? `<div class="ch-ficha-grp"><div class="ch-ficha-lbl">Gargalos Estratégicos (Chokepoints)</div><ul class="ch-ficha-ul">${f.chokepoints.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul></div>` : ""}
+                ${f.imperatives?.length ? `<div class="ch-ficha-grp"><div class="ch-ficha-lbl">Imperativos Geográficos</div><ul class="ch-ficha-ul">${f.imperatives.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul></div>` : ""}
+              </div>
+            `;
+
+            $("#chListBtn", pane)?.addEventListener("click", () => {
+              closeChapter();
+              renderTopCard();
+              renderTabPane();
+            });
+            $("#chPrevBookBtn", pane)?.addEventListener("click", () => { if (prevCh) applyChapterStop(prevCh, 0); });
+            $("#chNextBookBtn", pane)?.addEventListener("click", () => { if (nextCh) applyChapterStop(nextCh, 0); });
+            $$(".ch-step-pill", pane).forEach((b) => {
+              b.addEventListener("click", () => applyChapterStop(activeCh, Number(b.dataset.stop)));
+            });
+            $("#chPrevStop", pane)?.addEventListener("click", () => {
+              if (state.activeStop > 0) applyChapterStop(activeCh, state.activeStop - 1);
+            });
+            $("#chNextStop", pane)?.addEventListener("click", () => {
+              if (state.activeStop < stops.length - 1) applyChapterStop(activeCh, state.activeStop + 1);
+            });
+            $("#chRefocus", pane)?.addEventListener("click", () => {
+              if (st?.center) window.geoMap.flyTo(st.center, st.zoom ?? activeCh.zoom, st.pitch ?? activeCh.pitch ?? 0);
+            });
+            $("#chTodayBtn", pane)?.addEventListener("click", () => setYear(2026));
+            return;
+          }
+
+          const q = fold(state.chapFilter.trim());
+          const list = TM.chapters.filter((c) => {
+            if (state.bookFilter !== "all" && c.bookId !== state.bookFilter) return false;
+            if (!q) return true;
+            return (
+              fold(c.title).includes(q) ||
+              fold(c.subtitle).includes(q) ||
+              fold(c.region).includes(q) ||
+              fold(c.thesis).includes(q)
+            );
+          });
+
+          pane.innerHTML = `
+            <div class="ch-book-pills">
+              <button type="button" class="chip ${state.bookFilter === "all" ? "on" : ""}" data-bk="all">Todos (${TM.chapters.length})</button>
+              ${TM.books.map((b) => `<button type="button" class="chip ${state.bookFilter === b.id ? "on" : ""}" data-bk="${b.id}">${escapeHtml(b.short)}</button>`).join("")}
+            </div>
+            <input type="search" id="chapSearch" class="filter-in" placeholder="Filtrar capítulos, barreiras, estreitos…" value="${escapeHtml(state.chapFilter)}" />
+            <p class="ch-ref">Resumos e roteiros próprios, inspirados nos livros de Tim Marshall; não reproduzem o texto original.</p>
+            <div id="chapList">
+              ${list.map((c) => {
+                const bk = TM.books.find((b) => b.id === c.bookId);
+                const isB2 = c.bookId === "power";
+                return `
+                  <button type="button" class="ch-card" data-chid="${c.id}">
+                    <div class="ch-card-top">
+                      <span class="ch-badge ${isB2 ? "b2" : ""}">${escapeHtml(bk?.short || "")} · Cap. ${c.num}</span>
+                      <span class="ch-reg">${escapeHtml(c.region)} · ${(c.stops || []).length} paradas</span>
+                    </div>
+                    <div class="ch-card-title">${escapeHtml(c.title)}</div>
+                    <div class="ch-card-sub">${escapeHtml(c.subtitle)}</div>
+                  </button>
+                `;
+              }).join("") || '<p style="color:var(--mute);font-size:12px">Nenhum capítulo encontrado.</p>'}
+            </div>
+          `;
+
+          $$(".ch-book-pills .chip", pane).forEach((b) => {
+            b.addEventListener("click", () => {
+              state.bookFilter = b.dataset.bk;
+              renderTabPane();
+            });
+          });
+          const cinp = $("#chapSearch", pane);
+          cinp?.addEventListener("input", (e) => {
+            state.chapFilter = e.target.value;
+            renderTabPane();
+            const again = $("#chapSearch", pane);
+            if (again) {
+              again.focus();
+              again.setSelectionRange(again.value.length, again.value.length);
+            }
+          });
+          $$(".ch-card", pane).forEach((b) => {
+            b.addEventListener("click", () => {
+              const ch = TM.chapters.find((x) => x.id === b.dataset.chid);
+              if (ch) applyChapterStop(ch, 0);
+            });
+          });
+          return;
+        }
+
         if (state.tab === "layers") {
           pane.innerHTML = `
             <div class="sec-h">Ajuste do Relevo &amp; Fronteiras</div>
@@ -433,7 +833,7 @@
           if (state.geoCat === "all" || state.geoCat === "rivers") {
             G.rivers.forEach((r) => items.push({
               type: "river", name: r.n, sub: r.reg, badge: r.len,
-              lngLat: r.coords[Math.floor(r.coords.length / 2)], zoom: 4.4, desc: r.desc, len: r.len, reg: r.reg,
+              lngLat: riverMid(r), zoom: 4.4, desc: r.desc, len: r.len, reg: r.reg,
             }));
           }
           if (state.geoCat === "all" || state.geoCat === "phys") {
@@ -472,6 +872,7 @@
             b.addEventListener("click", () => {
               const it = items[Number(b.dataset.idx)];
               state.selected = it;
+              revealPanel();
               window.geoMap.selectEntityByName(null);
               window.geoMap.flyTo(it.lngLat, it.zoom);
               renderTopCard();
@@ -481,8 +882,8 @@
         }
 
         if (state.tab === "polities") {
-          const q = state.polFilter.trim().toLowerCase();
-          const list = mapInfo.polities.filter((p) => !q || p.name.toLowerCase().includes(q));
+          const q = fold(state.polFilter.trim());
+          const list = mapInfo.polities.filter((p) => !q || fold(p.name).includes(q));
           pane.innerHTML = `
             <input type="search" id="polSearch" class="filter-in" placeholder="Filtrar ${mapInfo.polities.length} territórios em ${state.year >= 2026 ? "Hoje" : state.year}…" value="${escapeHtml(state.polFilter)}" />
             <div id="polList">
@@ -528,6 +929,7 @@
         updateTimeUI();
         renderTopCard();
         if (state.tab === "polities") renderTabPane();
+        scheduleHash();
       }
 
       function setYear(y) {
@@ -544,12 +946,25 @@
         $("#btnPlay").classList.remove("on");
       }
 
-      function togglePlay() {
+      // Anos navegáveis; carrega o acervo histórico só quando for usado
+      async function snapYears() {
+        if (state.layers.histBorders) {
+          await window.geoMap.ensureClio();
+          clioYears = window.geoMap.getClioYears();
+        }
+        return clioYears.length ? [...clioYears, ...MODERN_YEARS] : window.GEO_DATA.eras.map((e) => e.y);
+      }
+
+      async function togglePlay() {
         if (playTimer) {
           stopPlay();
+          scheduleHash();
           return;
         }
-        const years = clioYears.length ? [...clioYears, 2026] : window.GEO_DATA.eras.map((e) => e.y);
+        if (playBusy) return;
+        playBusy = true;
+        const years = await snapYears();
+        playBusy = false;
         let idx = years.findIndex((y) => y > state.year);
         if (idx < 0) idx = 0;
         $("#btnPlay").textContent = "⏸";
@@ -557,20 +972,18 @@
         playTimer = setInterval(() => {
           setYear(years[idx]);
           idx++;
-          if (idx >= years.length) stopPlay();
+          if (idx >= years.length) {
+            stopPlay();
+            scheduleHash();
+          }
         }, 750);
       }
 
-      function stepSnap(dir) {
+      async function stepSnap(dir) {
         stopPlay();
-        const years = clioYears.length ? [...clioYears, 2026] : window.GEO_DATA.eras.map((e) => e.y);
-        if (dir < 0) {
-          const prev = [...years].reverse().find((y) => y < state.year);
-          if (prev !== undefined) setYear(prev);
-        } else {
-          const next = years.find((y) => y > state.year);
-          if (next !== undefined) setYear(next);
-        }
+        const years = await snapYears();
+        const next = dir < 0 ? [...years].reverse().find((y) => y < state.year) : years.find((y) => y > state.year);
+        if (next !== undefined) setYear(next);
       }
 
       function wireSearch() {
@@ -579,16 +992,40 @@
         let curResults = [];
 
         function search(term) {
-          const t = term.trim().toLowerCase();
+          const t = fold(term.trim());
           if (!t) {
             ul.hidden = true;
             curResults = [];
             return;
           }
           const G = window.GEO_DATA;
+          const TM = window.TIM_MARSHALL_BOOKS;
           const out = [];
+          if (TM) {
+            for (const c of TM.chapters) {
+              if (
+                fold(c.title).includes(t) ||
+                fold(c.subtitle).includes(t) ||
+                fold(c.region).includes(t) ||
+                fold(c.thesis).includes(t)
+              ) {
+                const bk = TM.books.find((b) => b.id === c.bookId);
+                out.push({
+                  name: c.title,
+                  label: `${c.title} — ${c.subtitle}`,
+                  tag: `${bk?.short || "Livro"} · Cap. ${c.num}`,
+                  onPick: () => {
+                    switchTab("chapters");
+                    applyChapterStop(c, 0);
+                  },
+                });
+              }
+            }
+          }
+          let nPol = 0;
           for (const p of mapInfo.polities) {
-            if (p.name.toLowerCase().includes(t)) {
+            if (fold(p.name).includes(t)) {
+              nPol++;
               out.push({
                 label: p.name,
                 tag: p.isHist ? `Estado (${p.year})` : "País",
@@ -600,10 +1037,10 @@
                 },
               });
             }
-            if (out.length >= 10) break;
+            if (nPol >= 40) break;
           }
           for (const p of G.peaks) {
-            if (p.n.toLowerCase().includes(t)) {
+            if (fold(p.n).includes(t)) {
               out.push({
                 label: p.n,
                 tag: `${p.alt.toLocaleString("pt-BR")} m`,
@@ -617,7 +1054,7 @@
             }
           }
           for (const r of G.ranges) {
-            if (r.n.toLowerCase().includes(t)) {
+            if (fold(r.n).includes(t)) {
               out.push({
                 label: r.n,
                 tag: "Cordilheira",
@@ -631,8 +1068,8 @@
             }
           }
           for (const r of G.rivers) {
-            if (r.n.toLowerCase().includes(t)) {
-              const mid = r.coords[Math.floor(r.coords.length / 2)];
+            if (fold(r.n).includes(t)) {
+              const mid = riverMid(r);
               out.push({
                 label: r.n,
                 tag: "Rio",
@@ -646,7 +1083,7 @@
             }
           }
           for (const s of G.straits) {
-            if (s.n.toLowerCase().includes(t)) {
+            if (fold(s.n).includes(t)) {
               out.push({
                 label: s.n,
                 tag: "Estreito",
@@ -659,7 +1096,12 @@
               });
             }
           }
-          curResults = out.slice(0, 14);
+          // nome exato ou começando pelo termo vem antes de menções no texto
+          const rank = (r) => {
+            const n = fold(r.name || r.label);
+            return n === t ? 0 : n.startsWith(t) ? 1 : n.includes(t) ? 2 : 3;
+          };
+          curResults = out.sort((a, b) => rank(a) - rank(b)).slice(0, 14);
           if (!curResults.length) {
             ul.innerHTML = '<li style="color:var(--mute);cursor:default">Nenhum resultado encontrado</li>';
             ul.hidden = false;
@@ -672,6 +1114,7 @@
           $$("li[data-i]", ul).forEach((li) => {
             li.addEventListener("mousedown", (e) => {
               e.preventDefault();
+              revealPanel();
               curResults[Number(li.dataset.i)].onPick();
               inp.value = "";
               ul.hidden = true;
@@ -684,8 +1127,10 @@
         inp.addEventListener("keydown", (e) => {
           if (e.key === "Enter" && curResults.length) {
             e.preventDefault();
+            revealPanel();
             curResults[0].onPick();
             inp.value = "";
+            inp.blur();
             ul.hidden = true;
           } else if (e.key === "Escape") {
             ul.hidden = true;
@@ -721,15 +1166,8 @@
           .join("");
         $$(".chip", regBox).forEach((btn) => {
           btn.addEventListener("click", () => {
-            const r = window.GEO_DATA.regions.find((x) => x.id === btn.dataset.reg);
-            if (!r) return;
-            $$(".chip", regBox).forEach((c) => c.classList.toggle("on", c === btn));
-            if (r.pitch > 0 && !state.terrain3D) {
-              state.terrain3D = true;
-              $("#btn3D").classList.add("on");
-              window.geoMap.setTerrain3D(true);
-            }
-            window.geoMap.flyTo(r.center, r.zoom, r.pitch);
+            setRegion(btn.dataset.reg, true);
+            scheduleHash();
           });
         });
 
@@ -778,6 +1216,7 @@
           lsSet("Theme", next);
           applyTheme(next);
           window.geoMap.restyle();
+          syncAttribution();
         });
         $("#helpBtn").addEventListener("click", () => { $("#popHelp").hidden = false; });
         $("#helpClose").addEventListener("click", () => { $("#popHelp").hidden = true; });
@@ -786,7 +1225,11 @@
         // Controles do mapa
         $("#btnZoomIn").addEventListener("click", () => window.geoMap.zoomBy(1));
         $("#btnZoomOut").addEventListener("click", () => window.geoMap.zoomBy(-1));
-        $("#btnWorld").addEventListener("click", () => window.geoMap.fitWorld());
+        $("#btnWorld").addEventListener("click", () => {
+          setRegion("world", false);
+          window.geoMap.fitWorld();
+          scheduleHash();
+        });
         $("#btnProj").addEventListener("click", () => {
           state.proj = state.proj === "mercator" ? "globe" : "mercator";
           window.geoMap.setProjection(state.proj);
@@ -808,22 +1251,15 @@
         $("#btnMeasureClear").addEventListener("click", () => window.geoMap.clearMeasure());
 
         // Painel lateral
+        $("#btnChaptersQuick")?.addEventListener("click", () => {
+          setPanel(true);
+          switchTab("chapters");
+        });
         $("#rightTab").addEventListener("click", () => {
-          const closed = document.body.classList.toggle("panel-closed");
-          $("#rightTab").textContent = closed ? "‹" : "›";
-          $("#rightTab").setAttribute("aria-expanded", String(!closed));
-          setTimeout(() => { if (window.__geoMap) window.__geoMap.resize(); }, 80);
+          setPanel(document.body.classList.contains("panel-closed"));
         });
         $$(".r-tabs button").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            state.tab = btn.dataset.tab;
-            $$(".r-tabs button").forEach((b) => {
-              const on = b === btn;
-              b.classList.toggle("on", on);
-              b.setAttribute("aria-selected", String(on));
-            });
-            renderTabPane();
-          });
+          btn.addEventListener("click", () => switchTab(btn.dataset.tab));
         });
 
         // Linha do tempo
@@ -835,10 +1271,25 @@
         $("#btnPrevSnap").addEventListener("click", () => stepSnap(-1));
         $("#btnNextSnap").addEventListener("click", () => stepSnap(1));
 
+        // Setas mudam de parada no modo capítulo (captura: antes do teclado do MapLibre)
+        window.addEventListener("keydown", (e) => {
+          if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+          if (!state.activeChapter || e.altKey || e.ctrlKey || e.metaKey || !$("#popHelp").hidden) return;
+          const tag = document.activeElement?.tagName;
+          if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+          const ch = window.TIM_MARSHALL_BOOKS?.chapters.find((c) => c.id === state.activeChapter);
+          if (!ch) return;
+          e.preventDefault();
+          e.stopPropagation();
+          const next = state.activeStop + (e.key === "ArrowRight" ? 1 : -1);
+          if (next >= 0 && next < ch.stops.length) applyChapterStop(ch, next);
+        }, true);
+
         // Atalhos de teclado
         window.addEventListener("keydown", (e) => {
           const tag = document.activeElement?.tagName;
           if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+          if (tag === "BUTTON" && e.key === " ") return;
           if (e.key === "/") {
             e.preventDefault();
             $("#q").focus();
@@ -861,6 +1312,15 @@
           }
         });
 
+        setPanel(!narrowMq.matches);
+        narrowMq.addEventListener("change", () => setPanel(!narrowMq.matches));
+        matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+          if (document.documentElement.hasAttribute("data-theme")) return;
+          applyTheme(null);
+          window.geoMap.restyle();
+          syncAttribution();
+        });
+
         wireSearch();
         wireSplitter();
         renderTabPane();
@@ -881,6 +1341,10 @@
               if (state.tab === "polities") renderTabPane();
             }
           },
+          getFlyOffset() {
+            if (!narrowMq.matches || document.body.classList.contains("panel-closed")) return [0, 0];
+            return [0, -Math.round($("#rightPanel").offsetHeight / 2)];
+          },
           onCoords(lat, lon) {
             $("#coordHud").textContent = formatCoord(lat, lon);
           },
@@ -897,7 +1361,9 @@
           },
           onSelect(sel) {
             state.selected = sel;
+            if (sel) revealPanel();
             renderTopCard();
+            if (sel) $("#rightPanel").scrollTop = 0;
           },
           onMeasureChange({ points, totalKm }) {
             $("#measureHud").hidden = !state.measure && !points.length;
@@ -912,6 +1378,22 @@
           updateTimeUI();
           renderTopCard();
         }
+
+        // Deep link: hash (#<capítulo>-<parada> ou #mapa-<região>-<ano>) ou ?cap=<capítulo>
+        const capParam = new URLSearchParams(location.search).get("cap");
+        if (/^#[\w-]+-\d+$/.test(location.hash)) applyHash(location.hash);
+        else if (capParam) {
+          const ch = window.TIM_MARSHALL_BOOKS?.chapters.find((c) => c.id === capParam);
+          if (ch) applyChapterStop(ch, 0);
+        }
+        hashReady = true;
+        scheduleHash();
+
+        window.addEventListener("message", (e) => {
+          if (e.origin !== location.origin || e.source !== window.parent || e.data?.atlas !== "goto") return;
+          if (typeof e.data.h === "string") applyHash(e.data.h);
+        });
+        window.addEventListener("hashchange", () => applyHash(location.hash));
       }
 
       boot();

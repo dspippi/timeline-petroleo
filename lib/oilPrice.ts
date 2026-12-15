@@ -25,7 +25,8 @@ async function loadBase(): Promise<OilPrice[]> {
 }
 
 async function fetchEiaFrom(startYearMonth: string): Promise<OilPrice[]> {
-  const apiKey = process.env.NEXT_PUBLIC_EIA_API_KEY;
+  // Só o servidor usa a chave; o nome antigo (NEXT_PUBLIC_) segue aceito como reserva.
+  const apiKey = process.env.EIA_API_KEY || process.env.NEXT_PUBLIC_EIA_API_KEY;
   if (!apiKey) return [];
   try {
     const url =

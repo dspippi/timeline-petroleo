@@ -269,7 +269,7 @@ const wget=(root,c,k,y)=>{
 const wv=(c,k,y)=>wget("c",c,k,y),bv=(n,k,y)=>wget("b",n,k,y);
 const bsh=(n,k,y)=>{const v=bv(n,k,y),w=wv("Mundo",k,y);return v!=null&&w?v/w*100:null;};
 const HIL=FOCO?FOCO_NOME:"Golfo Pérsico";
-const HCOL=FOCO?(PAISES.find(p=>p.n===FOCO_NOME)||{}).cor||"#b45309":"#b45309";
+const HCOL=FOCO?(PAISES.find(p=>p.n===FOCO_NOME)||{}).cor||"#008542":"#008542";
 const wOm=(k,y)=>{const b=wv(HIL,k,y),w=wv("Mundo",k,y);return{b:b!=null&&w?b/w*100:null,w};};
 const wBr=(k,y)=>{const b=wv("Brasil",k,y),w=wv("Mundo",k,y);return b!=null&&w?b/w*100:null;};
 const WHL=[

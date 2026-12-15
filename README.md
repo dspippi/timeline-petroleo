@@ -4,7 +4,7 @@ Aplicação Next.js para visualizar uma timeline histórica do petróleo, com gr
 
 ## Atlas geopolíticos
 
-Além da timeline, o repositório serve atlas estáticos em `public/atlas-*` (Rússia, Brasil e Oriente Médio), embutidos por iframe nas rotas `/russia`, `/brasil` e `/oriente-medio`. Arquitetura e ordem de build do Oriente Médio estão em [CLAUDE.md](CLAUDE.md).
+Além da timeline (`/timeline`), o repositório serve atlas estáticos em `public/atlas-*`, embutidos por iframe nas rotas `/russia`, `/brasil`, `/oriente-medio`, `/eua`, `/mundo` (integrado) e `/geografico` (geografia física). Arquitetura e ordem de build estão em [CLAUDE.md](CLAUDE.md).
 
 ## Manual principal
 

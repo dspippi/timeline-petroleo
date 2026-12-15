@@ -13,7 +13,9 @@
    ["Explorar","Campos, dutos, terminais, rotas pelos estreitos, povos e partilhas históricas."],
    ["Foco","Veja a região inteira ou um dos 8 países do Golfo, com seus governantes e regimes."],
    ["Linha do tempo","Na base da tela, de 1299 a hoje. Use ← e → para avançar."]];
-  var TXT_M=TXT_D;
+  var TXT_M=[["Linha do tempo","Arraste o ano ou use ‹ e › para pular de marco em marco, de 1299 a hoje."],
+   ["Estudar","Capítulos guiados, a começar por impérios, religiões e povos antes do petróleo. O mapa acompanha a leitura."],
+   ["Explorar","Toque em campos, dutos e terminais para abrir a ficha; arraste e use dois dedos para navegar."]];
   function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
   function draw(host,t){
    if(!window.d3||!window.topojson||!t||host.querySelector(".bv-globe"))return;

@@ -14,12 +14,6 @@ const nextConfig = {
   reactStrictMode: false,
   basePath,
   assetPrefix: basePath,
-  env: {
-    // Only NEXT_PUBLIC_ vars are exposed to the browser bundle.
-    // ADMIN_PASSWORD and ADMIN_SECRET must NOT have the NEXT_PUBLIC_ prefix
-    // — they are only accessible in server-side code (API routes, middleware).
-    NEXT_PUBLIC_EIA_API_KEY: process.env.NEXT_PUBLIC_EIA_API_KEY ?? "",
-  },
   async headers() {
     // Next.js applies matching header rules in order (later rules override earlier ones),
     // so the general /atlas-shared/:path* rule comes before the immutable subpaths.

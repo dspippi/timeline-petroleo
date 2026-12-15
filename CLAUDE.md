@@ -6,35 +6,44 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ```bash
 npm run dev      # Start dev server at localhost:3000
-npm run build    # Production build (Next roda checagem de tipos e lint)
+npm run build    # Production build (roda antes o build:mundo; Next checa tipos e lint)
 npm run lint     # ESLint (next/core-web-vitals, config em .eslintrc.json)
-npm test         # tsc -p tsconfig.test.json + node --test (testes da timeline em tests/)
+npm test         # test:unit + test:atlas + test:mundo
 npm run admin    # Open admin panel at localhost:3000/admin + start dev server
 ```
 
-Os testes (`tests/*.test.ts`) cobrem **apenas a timeline** (`lib/`); não há teste para dados ou motor dos atlas. Valide com `npm test` e `npm run build` antes de dar push. `next build` precisa do binário SWC da plataforma (pode não rodar em ambientes sem acesso ao npm).
+`npm test` reúne três verificações:
+- `test:unit` — `tests/*.test.ts`, apenas sobre `lib/` (timeline e autenticação do admin).
+- `test:atlas` — `scripts/test-atlas.mjs`: sintaxe do JS e dos scripts inline dos atlas, referências a `atlas-shared/`, ausência de imports entre atlas de países, bandeiras, paradas/fotos/destaques e `fronteiras.json`. Não testa o comportamento no navegador.
+- `test:mundo` — falha se `public/atlas-mundo` estiver desatualizado em relação aos atlas de origem.
+
+Valide com `npm test` e `npm run build` antes de dar push. `next build` precisa do binário SWC da plataforma (pode não rodar em ambientes sem acesso ao npm).
 
 ## Architecture
 
-**Next.js 14 App Router** — TypeScript, Tailwind CSS, no database.
+**Next.js 14 App Router** — TypeScript, Tailwind CSS, no database. A home (`app/page.tsx`) é o índice dos estudos; a timeline fica em `/timeline`. URL pública em `lib/siteUrl.ts` (`NEXT_PUBLIC_SITE_URL`), usada pelos metadados, `app/sitemap.ts` e `app/robots.ts` (rota nova entra no sitemap à mão).
 
 ### Data layer
 
-All data lives in two JSON files:
+Timeline data lives in JSON files:
 - `data/events.json` — array of oil events (sorted by `start_date`)
 - `data/categories.json` — array of `{ id, label, color }` category objects
+- `data/sources.json` — fontes da página `/sources`
+- `data/oil-prices-owid-historical.json` e `oil-prices-fallback.json` — preços (até 1986 e de 1987 em diante)
+
+`lib/oilPrice.ts` (só no servidor, via `/api/oil-prices`) complementa os preços pela EIA se houver `EIA_API_KEY` (o nome antigo `NEXT_PUBLIC_EIA_API_KEY` é aceito como reserva). No navegador, `hooks/useOilPrices.ts` usa os JSON e essa rota.
 
 **Server reads/writes** go through:
 - `lib/adminEvents.ts` — CRUD for events (exports `listEvents`, `addEvent`, `updateEvent`, `deleteEvent`)
 - `lib/categories.ts` — `listCategories()` and `saveCategories()`
 
-`lib/parseEvents.ts` is just a re-export of `listEvents` used by the public homepage.
+`lib/parseEvents.ts` is just a re-export of `listEvents` used by the home and timeline pages.
 
 **Important**: Writes to JSON only work locally. On Vercel the filesystem is read-only — the admin panel shows a warning and changes are lost. The workflow is: edit locally → git commit → git push.
 
 ### Server / Client boundary
 
-`app/page.tsx` (server) calls `parseEvents()`, serializes `Date` objects to ISO strings (`SerializedOilEvent`), and passes them to `TimelineClientWrapper` as props. The client re-hydrates them with `parseISO()` from date-fns.
+`app/timeline/page.tsx` (server) calls `parseEvents()`, serializes `Date` objects to ISO strings (`SerializedOilEvent`), and passes them to `TimelineClientWrapper` as props. The client re-hydrates them with `parseISO()` from date-fns.
 
 `app/layout.tsx` (server) calls `listCategories()` and injects the result into `CategoriesProvider` as `initialCategories`.
 
@@ -71,9 +80,9 @@ Env vars (obrigatórias quando o admin é exposto online; **sem valor padrão**)
 - `ADMIN_PASSWORD` — senha de login
 - `ADMIN_SECRET` — segredo HMAC que assina o cookie
 
-Se `ALLOW_ADMIN_ONLINE=1` mas qualquer uma das duas faltar, o middleware responde 503 e o login retorna 500. Autenticação em `lib/adminAuth.ts` (HMAC via Web Crypto, comparação em tempo constante), usada por `middleware.ts` e `app/api/admin/login/route.ts`.
+Se `ALLOW_ADMIN_ONLINE=1` mas qualquer uma das duas faltar, o middleware responde 503 e o login retorna 500. Em desenvolvimento, o login usa `dev-secret` se `ADMIN_SECRET` faltar. Autenticação em `lib/adminAuth.ts` (HMAC via Web Crypto, comparação em tempo constante), usada por `middleware.ts` e `app/api/admin/login/route.ts`.
 
-Admin pages: **Eventos** (`/admin`) · **Novo evento** (`/admin/events/new`) · **Editar** (`/admin/events/[id]`) · **Categorias** (`/admin/categories`) · **Editor de Texto/Raw** (`/admin/raw`)
+Admin pages: **Eventos** (`/admin`) · **Novo evento** (`/admin/events/new`) · **Editar** (`/admin/events/[id]`) · **Categorias** (`/admin/categories`) · **Fontes** (`/admin/sources`) · **Tema** (`/admin/theme`, grava em `app/globals.css`) · **Editor de Texto/Raw** (`/admin/raw`)
 
 ### Date handling
 
@@ -92,21 +101,24 @@ new Date("2023-05-15");
 
 ## Atlas (painéis estáticos)
 
-Os atlas **não** usam o código da timeline. São páginas estáticas em `public/atlas-*`, embutidas por iframe em componentes `components/*Frame.tsx` e rotas `app/<atlas>/page.tsx`. Cada atlas tem `index.html` (~2.400 linhas, motor + interface), `ml.js` (MapLibre + d3), `data.js`, `capitulos.js` (modo Estudar), `modo_simples.*`, `boas_vindas.*` e extras opcionais (`fotos.js`, `fluxos.js`, `quadros.js`, `dados.html`).
+Os atlas **não** usam o código da timeline. São páginas estáticas em `public/atlas-*`, embutidas por iframe em componentes `components/*Frame.tsx` (todos sobre `AtlasFrame.tsx`) e rotas `app/<atlas>/page.tsx`. Cada atlas de país tem `index.html` (~2.400 linhas, motor + interface), `ml.js` (MapLibre + d3), `data.js`, `capitulos.js` (modo Estudar), `modo_simples.*`, `boas_vindas.*` e extras opcionais (`fotos.js`, `fluxos.js`, `quadros.js`, `dados.html`).
 
 | Atlas | Pasta | Dados | Motor |
 |---|---|---|---|
 | Rússia | `public/atlas-russia/` (+ `-mobile`) | `data.js` editado à mão, sem script de build | próprio, divergiu muito (~1.300 linhas de diferença do Brasil no `index.html`) |
 | Brasil | `public/atlas-brasil/` (+ `-mobile`) | `scripts/brasil-build/` (editorial, geo, estatísticas) | próprio; é a **referência** do Oriente Médio |
-| Oriente Médio | `public/atlas-oriente-medio/` | `scripts/oriente-medio-build/src.mjs` | **derivado do Brasil** por `engine.cjs` |
+| Oriente Médio | `public/atlas-oriente-medio/` (+ `-mobile`) | `scripts/oriente-medio-build/src.mjs` | **derivado do Brasil** por `engine.cjs` |
 | EUA | `public/atlas-eua/` (+ `-mobile`) | `scripts/eua-build/` | **derivado do Brasil** por `engine.cjs` |
-| Mundo (Integrado) | `public/atlas-mundo/` (só Explorar) | **gerado** de `atlas-brasil/eua/oriente-medio/russia` por `scripts/mundo-build/build.mjs` | próprio e enxuto (`ml.js` + `index.html`) |
+| Mundo (Integrado) | `public/atlas-mundo/` (Explorar + Análise, sem capítulos) | **gerado** de `atlas-brasil/eua/oriente-medio/russia` por `scripts/mundo-build/build.mjs` | próprio (`ml.js`, `index.html`, `extras.js`) |
+| Geográfico | `public/atlas-geografico/` | `geo_data.js` (eras, relevo, estreitos) e `tim_marshall.js`, editados à mão; `nomes_pt.json` (`names.mjs`) e `hidro_data.js` com rios e lagos e `hidro_detalhe.json` com afluentes (`hidro.mjs`), `rotas_data.js` com o traçado das linhas dos capítulos (`rotas.mjs`; linha nova em `tim_marshall.js` precisa de entrada no `SPEC`, pelo `label`) gerados em `scripts/geografico-build/` | próprio (`index.html`, `ml.js`, `tema.css`) |
+
+O **Atlas Geográfico** (`/geografico`) não trata de petróleo: relevo hipsométrico, terreno 3D, acidentes físicos e fronteiras históricas desde 1299 (`atlas-shared/fronteiras_clio.json`). `tim_marshall.js` (`window.TIM_MARSHALL_BOOKS`) traz 20 capítulos com paradas, baseados em *Prisioneiros da Geografia* e *O Poder da Geografia*; não há afiliação com o autor. Preferências em `atlasGeo_*`. Se `fronteiras_clio.json` for regerado, rode depois `node scripts/geografico-build/patch_clio.mjs` (fecha lacunas) e suba o `?v=` dos `ml.js` que o carregam.
 
 - Cores: Rússia vermelho, Brasil amarelo, Oriente Médio verde (`engine.cjs`, função `VERDE`, converte as cores herdadas do Brasil), EUA azul (`engine.cjs`, `AZUL`). No integrado (`/mundo`), ativos mantêm cor por produto e países exibem as cores dos respectivos atlas locais.
 - **Regra do Atlas Integrado (`/mundo`)**: **nunca editar `public/atlas-mundo/data.js` ou `subbacias.js` manualmente.** Toda edição de conteúdo vai nos atlas originais (`public/atlas-brasil/`, `atlas-eua/`, `atlas-oriente-medio/`, `atlas-russia/`). O `npm run build` roda `prebuild` (`npm run build:mundo`) automaticamente e o `npm test` falha (`test:mundo`) se `atlas-mundo` estiver desatualizado ou editado à mão. Regras de composição/fusão ficam em `scripts/mundo-build/manifest.mjs`.
-- Ativos compartilhados pesados (`vendor/` d3 e maplibre, `world_hi.json`, `world_prod.json`, `sea_mask.json`, `ml_fonts.js`, `base_AAAA.json`): historicamente em `public/atlas-russia/` e reutilizados pelo Brasil; o trabalho do Oriente Médio move os 17 mapas-base para `public/atlas-shared/`. Confira onde estão antes de referenciar.
-- `public/atlas-russia/chart_style.js` (bloco `CFG`) define a aparência do gráfico e é compartilhado entre atlas.
-- Pontos de contato com a timeline: `app/russia/`, `app/brasil/` (incl. `mobile/`), `app/oriente-medio/`, links em `app/page.tsx`. `BrasilFrame`/`RussiaFrame` fazem roteamento para tela ≤ 700 px e sincronizam o link por capítulo (`#c1-2`); `OrienteMedioFrame` ainda não.
+- Ativos compartilhados ficam em `public/atlas-shared/`: `vendor/` (d3, maplibre, topojson), `world_hi.json`, `world_prod.json`, `sea_mask.json`, `ml_fonts.js`, `base_AAAA.json`, `flags/`, `interface2.*`, `mobile-core.js` e outros. `vendor/` e `flags/` têm cache imutável (`next.config.mjs`); o resto é revalidado.
+- `public/atlas-shared/chart_style.js` (bloco `CFG`) define a aparência do gráfico.
+- Pontos de contato com o app Next: `app/{geografico,mundo,russia,brasil,oriente-medio,eua}/` (os quatro de país com `mobile/`), os cards em `app/page.tsx` e o seletor/`ALLOWED_NAV` em `AtlasFrame.tsx`. `AtlasFrame` roteia para a versão celular (≤ 700 px, salvo `?desktop=1`) quando há `mobileBase` e sincroniza o link por capítulo (`#c1-2`).
 - Ao trabalhar só na timeline, não leia nem edite `public/atlas-*`.
 
 ### Oriente Médio: ordem de build (importante)
@@ -123,4 +135,4 @@ Rodar o `engine.cjs` sem refazer `fronteiras.json` deixa `ml.js` esperando o for
 
 - Chaves de armazenamento por atlas (`atlasBr`, `atlasOM`, …) evitam colisão de preferências no mesmo navegador.
 - `COMPPROD`, `TRADE`/`TTOT`/`TSRC`/`FLOW` vazios no Oriente Médio desligam as camadas de produção por empresa, comércio e fluxos.
-- Teste de atlas é manual (Chrome headless/navegador); o Brasil tem `assemble_and_validate.mjs`, o Oriente Médio só validações simples no `build.mjs`.
+- Além do `test:atlas`, o comportamento dos atlas se confere no navegador (Chrome headless); o Brasil tem `assemble_and_validate.mjs`, o Oriente Médio só validações simples no `build.mjs`.

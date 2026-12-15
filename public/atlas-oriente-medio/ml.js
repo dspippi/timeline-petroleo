@@ -144,7 +144,7 @@ const clEstado=y=>{let e=CLP.st[0];for(const s of CLP.st){if(s.y>y)break;e=s;}re
 // o mesmo nome escrito várias vezes lado a lado polui o mapa: num raio de 15° fica só o do maior pedaço
 const semRepetir=L=>{const f=[];return [...L].sort((a,b)=>b[2]-a[2]).filter(([n,[x,y]])=>!f.some(([m,u,v])=>m===n&&Math.hypot((x-u)*Math.cos(y*Math.PI/180),y-v)<15)&&f.push([n,x,y]));};
 async function clioData(P){
-  if(!CLP)CLP=await fetchJson(SHARED+"fronteiras_clio.json?v=sh2");
+  if(!CLP)CLP=await fetchJson(SHARED+"fronteiras_clio.json?v=sh3");
   // cada linha vem uma vez só (TopoJSON); aqui volta a ser um MultiPolygon por Estado e período
   if(CLP.topo){const G=CLP.topo.objects.r.geometries;CLP.geo.forEach((g,i)=>{g.g=topojson.feature(CLP.topo,G[i]).geometry.coordinates;});delete CLP.topo;}
   const gs=clEstado(P.y).i.map(k=>CLP.geo[k]),pr=o=>CLP.prot.includes(CLP.pol[o].k),prot=gs.filter(g=>pr(g.o));
@@ -678,6 +678,8 @@ function fzApply(){
   ["c-lab","c-hov","h-lab","h-hov"].forEach(id=>map.getLayer(id)&&map.setLayoutProperty(id,"text-size",zs(k=>["*",["coalesce",["get","tz"],1],13.2*q*k])));
   ["c-br","h-emp-t"].forEach(id=>map.getLayer(id)&&map.setLayoutProperty(id,"text-size",zs(k=>T[id]*q*k)));
 }
+/* fitBounds soma o padding que já ficou no mapa (flyKz, globo); pede só a diferença */
+function fitPad(p){const c=map.getPadding(),o={};for(const k of ["top","bottom","left","right"])o[k]=Math.max(0,(p[k]||0)-(c[k]||0));return o;}
 function ws3Pad(){
   if(!document.body.classList.contains("ws3"))return{left:0,right:0};
   const cs=getComputedStyle(document.documentElement);
@@ -1120,8 +1122,7 @@ E.start=async function(){
     await loadLib();await loadFonts();await loadTopo();if(window.AtlasTopo)window.AtlasTopo.ensureUI();if(!glyphProto.done){glyphProto();glyphProto.done=1;}
     if(!map){
       if(!wtopo)wtopo=C.WT||await fetchJson(SHARED+"world_hi.json");
-      const wp0=ws3Pad();
-      const m=new maplibregl.Map({container:"mlmap",style:{version:8,glyphs:GLYPHS,sources:{},layers:[{id:"sea",type:"background",paint:{"background-color":col("--sea")}}]},bounds:MERC_DEF,fitBoundsOptions:{padding:{top:8,bottom:8,left:wp0.left+8,right:wp0.right+8}},minZoom:.6,maxZoom:14,attributionControl:false,renderWorldCopies:true});
+      const m=new maplibregl.Map({container:"mlmap",style:{version:8,glyphs:GLYPHS,sources:{},layers:[{id:"sea",type:"background",paint:{"background-color":col("--sea")}}]},bounds:MERC_DEF,fitBoundsOptions:{padding:8},minZoom:.6,maxZoom:14,attributionControl:false,renderWorldCopies:true});
       try{
         m.on("error",e=>{console.warn("[ml]",(e&&e.error&&e.error.message||String(e)).slice(0,220));});
         await new Promise((ok,no)=>{let done=false;const t=setTimeout(()=>{if(!done){done=true;no(new Error("Tempo esgotado ao iniciar o mapa WebGL."));}},12000);
@@ -1177,7 +1178,7 @@ function safePad(p){
   if(top+bottom>maxY&&top+bottom>0){const s=maxY/(top+bottom);top=Math.floor(top*s);bottom=Math.floor(bottom*s);}
   return {top,bottom,left,right};
 }
-E.fly=function(b){if(!map)return;E.free&&E.free();const wp=ws3Pad();map.fitBounds(b,{padding:safePad({top:14,bottom:14,left:wp.left+14,right:wp.right+14}),duration:1200,essential:false});};
+E.fly=function(b){if(!map)return;E.free&&E.free();const wp=ws3Pad();map.fitBounds(b,{padding:fitPad(safePad({top:14,bottom:14,left:wp.left+14,right:wp.right+14})),duration:1200,essential:false});};
 
 /* ---------- controles ---------- */
 const ease=t=>1-Math.pow(1-t,3),STEP=Math.log2(1.6);
@@ -1190,7 +1191,7 @@ function centerBrazil(dur){
     const z=Math.max(1.2,Math.min(2.6,Math.log2(Math.min(w,h)/195)))+(FOCO?Math.log2(13/((BRFIT[1][0]-BRFIT[0][0])/2)):0);
     map.easeTo({center:[FCTR[0],FCTR[1]],zoom:z,pitch:0,bearing:0,padding:pad,duration:dur??750});
   }else{
-    map.fitBounds(BRFIT,{padding:pad,pitch:0,bearing:0,duration:dur??750,essential:false});
+    map.fitBounds(BRFIT,{padding:fitPad(pad),pitch:0,bearing:0,duration:dur??750,essential:false});
   }
 }
 /* Mantém o Brasil enquadrado enquanto o layout se ajusta na abertura; solta na primeira interação ou voo. */

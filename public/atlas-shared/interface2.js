@@ -367,12 +367,12 @@
   a.title="Voltar à página inicial";
   a.textContent="← Início";
   a.addEventListener("click",function(e){if(inIframe){e.preventDefault();goTop("/");}});
-  var cur=/atlas-mundo/.test(location.pathname)?"/mundo":(/atlas-brasil/.test(location.pathname)?"/brasil":(/atlas-russia/.test(location.pathname)?"/russia":(/atlas-oriente-medio/.test(location.pathname)?"/oriente-medio":(/atlas-eua/.test(location.pathname)?"/eua":""))));
+  var cur=/atlas-geografico/.test(location.pathname)?"/geografico":/atlas-mundo/.test(location.pathname)?"/mundo":(/atlas-brasil/.test(location.pathname)?"/brasil":(/atlas-russia/.test(location.pathname)?"/russia":(/atlas-oriente-medio/.test(location.pathname)?"/oriente-medio":(/atlas-eua/.test(location.pathname)?"/eua":""))));
   var sel=document.createElement("select");
   sel.className="mhdr-sw";
   sel.setAttribute("aria-label","Trocar de atlas");
   sel.title="Trocar de estudo";
-  [["/mundo","Mapa Mundial"],["/brasil","Brasil"],["/russia","Rússia"],["/oriente-medio","Oriente Médio"],["/eua","Estados Unidos"],["/timeline","Linha do Tempo"]].forEach(function(it){
+  [["/geografico","Atlas Geográfico"],["/mundo","Mapa Mundial"],["/brasil","Brasil"],["/russia","Rússia"],["/oriente-medio","Oriente Médio"],["/eua","Estados Unidos"],["/timeline","Linha do Tempo"]].forEach(function(it){
    var o=document.createElement("option");o.value=it[0];o.textContent=it[1];
    if(it[0]===cur)o.selected=true;
    sel.appendChild(o);

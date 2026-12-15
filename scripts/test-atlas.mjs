@@ -64,6 +64,8 @@ const jsFiles = [
   "atlas-mundo/subbacias.js",
   "atlas-mundo/ml.js",
   "atlas-geografico/geo_data.js",
+  "atlas-geografico/hidro_data.js",
+  "atlas-geografico/tim_marshall.js",
   "atlas-geografico/ml.js",
   "atlas-brasil-mobile/m.js",
   "atlas-russia-mobile/m.js",

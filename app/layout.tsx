@@ -5,6 +5,7 @@ import { TimelineSyncProvider } from "@/context/TimelineSyncContext";
 import { SettingsProvider } from "@/context/SettingsContext";
 import { CategoriesProvider } from "@/context/CategoriesContext";
 import { listCategories } from "@/lib/categories";
+import { SITE_URL } from "@/lib/siteUrl";
 import { ThemeApplicator } from "@/components/ui/ThemeApplicator";
 
 // Plus Jakarta Sans is the closest Google Font to Aptos (Microsoft's humanist sans-serif)
@@ -16,15 +17,13 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://geopoliticadaenergia.vercel.app"
-  ),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Geopolítica da Energia",
     template: "%s | Geopolítica da Energia",
   },
   description:
-    "Estudos interativos independentes sobre a geopolítica do petróleo, do gás e dos biocombustíveis: Atlas do Brasil, da Rússia, do Oriente Médio e Linha do Tempo do Petróleo.",
+    "Estudos interativos independentes sobre a geopolítica do petróleo, do gás e dos biocombustíveis: atlas do Brasil, da Rússia, do Oriente Médio e dos Estados Unidos, Atlas Mundial integrado, Atlas Geográfico e Linha do Tempo do Petróleo.",
   openGraph: {
     type: "website",
     locale: "pt_BR",

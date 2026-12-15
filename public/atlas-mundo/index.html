@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Atlas Geopolítico Mundial — Explorar</title>
   <link rel="stylesheet" href="tema.css" />
-  <link rel="stylesheet" href="extras.css?v=mx1" />
+  <link rel="stylesheet" href="extras.css?v=mx2" />
 </head>
 <body>
   <header id="hdr">
@@ -150,18 +150,9 @@
       <div class="dk-ev" id="dkEv"></div>
     </div>
     <div class="yr-track">
-      <input type="range" id="slider" min="1806" max="2026" step="1" value="2025" aria-label="Ano da linha do tempo" />
+      <input type="range" id="slider" min="0" max="10000" step="1" value="9959" aria-label="Ano da linha do tempo" />
       <div class="wmk-bar" id="wmkBar"></div>
-      <div class="yr-marks">
-        <span>1806</span>
-        <span>1859</span>
-        <span>1914</span>
-        <span>1945</span>
-        <span>1973</span>
-        <span>1991</span>
-        <span>2008</span>
-        <span>2026</span>
-      </div>
+      <div class="yr-marks" id="yrMarks"></div>
     </div>
   </footer>
 
@@ -183,14 +174,28 @@
   <script src="../atlas-shared/chart_style.js"></script>
   <script src="data.js"></script>
   <script src="subbacias.js"></script>
-  <script src="ml.js"></script>
-  <script src="extras.js?v=mx1"></script>
+  <script src="ml.js?v=mx4"></script>
+  <script src="extras.js?v=mx2"></script>
   <script>
     (() => {
       "use strict";
 
-      const MIN_YEAR = 1806;
+      const MIN_YEAR = 1299;
       const MAX_YEAR = 2026;
+      // Controle deslizante em dois trechos: 1299–1806 comprimido no começo da barra
+      const BREAK_YEAR = 1806;
+      const BREAK_POS = 0.09;
+      const CHART_MIN = 1859;
+      const yearToPos = (y) =>
+        y < BREAK_YEAR
+          ? (BREAK_POS * (y - MIN_YEAR)) / (BREAK_YEAR - MIN_YEAR)
+          : BREAK_POS + ((1 - BREAK_POS) * (y - BREAK_YEAR)) / (MAX_YEAR - BREAK_YEAR);
+      const posToYear = (p) =>
+        Math.round(
+          p < BREAK_POS
+            ? MIN_YEAR + (p / BREAK_POS) * (BREAK_YEAR - MIN_YEAR)
+            : BREAK_YEAR + ((p - BREAK_POS) / (1 - BREAK_POS)) * (MAX_YEAR - BREAK_YEAR)
+        );
       const LS_PFX = "atlasMundo";
       const metaById = new Map(ATLAS_META.map((m) => [m.id, m]));
 
@@ -371,10 +376,8 @@
 
       // Cortina direita
       $("#rightTab").addEventListener("click", () => {
-        const collapsed = document.body.classList.toggle("r-collapsed");
-        $("#rightTab").textContent = collapsed ? "‹ Painel" : "›";
-        $("#rightTab").setAttribute("aria-expanded", String(!collapsed));
-        window.mundoExtras?.syncPadding();
+        document.body.classList.toggle("r-collapsed");
+        window.mundoExtras?.onRightToggle();
         requestAnimationFrame(() => window.mundoMap?.resize());
       });
 
@@ -535,45 +538,28 @@
         return `<img alt="" src="../atlas-shared/flags/${esc(code)}.svg">`;
       }
 
-      function findCompanyForOp(opText, atlasId) {
-        if (!opText) return null;
-        for (const c of COMP) {
-          if (atlasId && c.atlases && !c.atlases.includes(atlasId)) continue;
-          if (c.rx) {
-            try {
-              if (new RegExp(c.rx, "i").test(opText)) return c;
-            } catch {}
-          }
-          if (c.n && opText.toLowerCase().includes(c.n.toLowerCase().split(" (")[0])) return c;
-        }
-        return null;
-      }
-
       function findAssetsForCompany(comp) {
-        if (!comp) return { field: [], pipe: [], lng: [], hub: [] };
-        let re = null;
-        try {
-          re = new RegExp(comp.rx || comp.n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i");
-        } catch {
-          return { field: [], pipe: [], lng: [], hub: [] };
-        }
-        const match = (item) => {
-          if (comp.atlases && !comp.atlases.includes(item.atlas)) return false;
-          const ops = item.ops || item.op || [];
-          for (const row of ops) {
-            if (Array.isArray(row) && typeof row[2] === "string" && re.test(row[2])) return true;
-          }
-          if (typeof item.d === "string" && re.test(item.d)) return true;
-          if (typeof item.desc === "string" && re.test(item.desc)) return true;
-          if (Array.isArray(item.note) && item.note.some((n) => re.test(String(n)))) return true;
-          return false;
-        };
+        const match = (item) => window.mundoMatch.item(item, comp);
         return {
           field: FIELDS.filter(match),
           pipe: PIPES.filter(match),
           lng: LNG.filter(match),
           hub: HUBS.filter(match),
         };
+      }
+
+      // Quem governava no meio do ano; sem correspondência, nada é mostrado
+      function leaderAt(leaders, year) {
+        const t = year + 0.5;
+        return leaders.find((l) => t >= l[1] && t < l[2]) || null;
+      }
+
+      // Série anterior à principal (ex.: Império Russo / URSS antes de 1960)
+      function preSeriesFor(prof, year) {
+        const pre = prof?.oilPre;
+        if (!pre) return null;
+        const first = Math.min(...Object.keys(prof.oil || {}).map(Number));
+        return year === undefined || year < first ? pre : null;
       }
 
       function renderSparklineSvg(pairs, curYear, unit, color) {
@@ -763,7 +749,7 @@
           if (ops.length) {
             opsHtml = `<div class="ops-list"><div style="font-size:10.5px;font-weight:700;color:var(--mute);text-transform:uppercase">Operadores / histórico</div>`;
             for (const row of ops) {
-              const comp = findCompanyForOp(row[2], item.atlas);
+              const comp = window.mundoMatch.op(row[2], item.atlas, row[0]);
               const span = `${row[0] ?? "?"}–${row[1] ?? "hoje"}`;
               opsHtml += `<div class="op-row"><span class="op-yr">${esc(span)}</span>${
                 comp
@@ -928,9 +914,10 @@
             regl = prof.subCountries.regls?.[state.focusSubCountry] || regl;
           }
 
-          const oilV = interpObj(oilSeries, state.year);
+          const pre = preSeriesFor(prof, state.year);
+          const oilV = interpObj(pre ? pre.data : oilSeries, state.year);
           const gasV = interpObj(gasSeries, state.year);
-          const leader = leaders.find((l) => state.year >= l[1] && state.year <= l[2]) || leaders[leaders.length - 1];
+          const leader = leaderAt(leaders, state.year);
           const regRow = regl.find((r) => state.year >= r[0] && state.year <= r[1]);
           const regObj = regRow ? regDict[regRow[2]] : null;
           const portraitPath = leader && prof.portraits?.[leader[0]] ? ".." + prof.portraits[leader[0]] : null;
@@ -945,8 +932,8 @@
                 <button type="button" class="btn-sec" id="btnExitFocus">Visão Global</button>
               </div>
               <div class="ficha-kv">
-                <div class="kv-box"><div class="k">Petróleo</div><div class="v">${fmtNum(oilV)} Mt/ano</div></div>
-                <div class="kv-box"><div class="k">Gás natural</div><div class="v">${fmtNum(gasV)} bcm/ano</div></div>
+                <div class="kv-box"><div class="k">Petróleo${pre && oilV !== null ? " · " + esc(pre.label) : ""}</div><div class="v">${oilV === null ? "—" : fmtNum(oilV) + " Mt/ano"}</div></div>
+                <div class="kv-box"><div class="k">Gás natural</div><div class="v">${gasV === null ? "—" : fmtNum(gasV) + " bcm/ano"}</div></div>
               </div>
               ${leader ? `
                 <div class="leader-box">
@@ -954,7 +941,7 @@
                   <div>
                     <div style="font-size:10px;text-transform:uppercase;color:var(--mute);font-weight:700">${esc(leader[3] || "Governante")}</div>
                     <div style="font-weight:700;font-size:13px">${esc(leader[0])}</div>
-                    <div style="font-size:11px;color:var(--mute)">${Math.floor(leader[1])}–${Math.floor(leader[2])}</div>
+                    <div style="font-size:11px;color:var(--mute)">${leader[2] >= MAX_YEAR + 0.5 && leader[1] < MAX_YEAR ? "desde " + Math.floor(leader[1]) : Math.floor(leader[1]) + "–" + Math.floor(leader[2])}</div>
                   </div>
                 </div>
               ` : ""}
@@ -1058,8 +1045,14 @@
           pane.querySelectorAll("[data-ev-yr]").forEach((el) => {
             el.addEventListener("click", () => setYear(Number(el.dataset.evYr)));
           });
+          // rola só a própria aba (scrollIntoView deslocaria o palco com a cortina fechada)
           const curEl = pane.querySelector(".ev-item.cur");
-          if (curEl) curEl.scrollIntoView({ block: "nearest" });
+          if (curEl) {
+            const c = curEl.getBoundingClientRect();
+            const p = pane.getBoundingClientRect();
+            if (c.top < p.top) pane.scrollTop += c.top - p.top;
+            else if (c.bottom > p.bottom) pane.scrollTop += c.bottom - p.bottom;
+          }
           return;
         }
 
@@ -1143,6 +1136,8 @@
             gasS = prof.subCountries.prod[state.focusSubCountry].g || gasS;
           }
           seriesList.push({ label: "Petróleo (Mt/ano)", color: "var(--oil)", obj: oilS });
+          const pre = preSeriesFor(prof);
+          if (pre) seriesList.push({ label: pre.label + " (Mt/ano)", color: "var(--oil)", obj: pre.data, dash: true });
           seriesList.push({ label: "Gás (bcm/ano)", color: "var(--gas)", obj: gasS });
         } else {
           for (const m of ATLAS_META) {
@@ -1153,13 +1148,15 @@
               color: m.color,
               obj: fuel === "o" ? prof.oil : prof.gas,
             });
+            const pre = fuel === "o" ? preSeriesFor(prof) : null;
+            if (pre) seriesList.push({ label: pre.label, color: m.color, obj: pre.data, dash: true });
           }
         }
 
         const W = Math.max(260, pane.clientWidth - 24 || 320);
         const H = 165;
         const P = { l: 30, r: 12, t: 10, b: 20 };
-        const xMin = 1900, xMax = 2026;
+        const xMin = CHART_MIN, xMax = MAX_YEAR;
 
         let maxY = 10;
         const polylines = seriesList.map((s) => {
@@ -1209,14 +1206,14 @@
             ${polylines.map((s) => {
               if (s.pts.length < 2) return "";
               const d = s.pts.map(([y, v], i) => `${i === 0 ? "M" : "L"}${sx(y).toFixed(1)},${sy(v).toFixed(1)}`).join(" ");
-              return `<path d="${d}" fill="none" stroke="${esc(s.color)}" stroke-width="2.1" stroke-linejoin="round" />`;
+              return `<path d="${d}" fill="none" stroke="${esc(s.color)}" stroke-width="${s.dash ? 1.6 : 2.1}" stroke-linejoin="round" ${s.dash ? 'stroke-dasharray="5 3"' : ""} />`;
             }).join("")}
             <line x1="${curX.toFixed(1)}" y1="${P.t}" x2="${curX.toFixed(1)}" y2="${H - P.b}" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="2 2" />
-            <text x="${P.l}" y="${H - 5}" font-size="9" fill="var(--mute)">1900</text>
-            <text x="${W - P.r}" y="${H - 5}" font-size="9" fill="var(--mute)" text-anchor="end">2026</text>
+            <text x="${P.l}" y="${H - 5}" font-size="9" fill="var(--mute)">${xMin}</text>
+            <text x="${W - P.r}" y="${H - 5}" font-size="9" fill="var(--mute)" text-anchor="end">${xMax}</text>
           </svg>
           <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;font-size:10.5px;color:var(--mute)">
-            ${polylines.map((s) => `<span style="display:inline-flex;align-items:center;gap:4px"><span class="leg-ln" style="background:${esc(s.color)}"></span>${esc(s.label)}</span>`).join("")}
+            ${polylines.map((s) => `<span style="display:inline-flex;align-items:center;gap:4px"><span class="leg-ln" style="${s.dash ? "border-top:2px dashed " + esc(s.color) + ";height:0" : "background:" + esc(s.color)}"></span>${esc(s.label)}</span>`).join("")}
             <span style="display:inline-flex;align-items:center;gap:4px"><span class="leg-ln" style="border-top:2px dashed var(--mute);height:0"></span>Brent (${fmtNum(PRICE[String(state.year)], 1)} US$/b)</span>
           </div>
         `;
@@ -1323,6 +1320,7 @@
             if (Array.isArray(h.item.c)) window.mundoMap?.flyToPoint(h.item.c[0], h.item.c[1], 5.6);
             else if (Array.isArray(h.item.l)) window.mundoMap?.flyToPoint(h.item.l[0], h.item.l[1], 4.8);
             refreshAll();
+            window.mundoExtras?.openRight();
           });
         });
       });
@@ -1332,21 +1330,70 @@
       });
 
       // Timeline dock
+      // Posição na barra compensando o raio do botão deslizante (≈ 8 px)
+      const leftOf = (year) => {
+        const p = yearToPos(year);
+        return `calc(${(p * 100).toFixed(3)}% + ${(8 - p * 16).toFixed(2)}px)`;
+      };
+      const YR_MARKS = [MIN_YEAR, 1500, 1700, BREAK_YEAR, 1859, 1900, 1930, 1945, 1991, MAX_YEAR];
+
       function renderWmkBar() {
+        const early = Object.keys(EVENTS_LIST).map(Number).filter((y) => y < BREAK_YEAR);
+        const items = [
+          ...early.map((y) => [y, String((EVENTS_LIST[y] || [])[0]?.text || "").replace(/\*\*/g, ""), true]),
+          ...WMK_EV,
+        ].sort((a, b) => a[0] - b[0]);
         const bar = $("#wmkBar");
-        bar.innerHTML = WMK_EV.map(([yr, lbl]) => {
-          const pct = ((yr - MIN_YEAR) / (MAX_YEAR - MIN_YEAR)) * 100;
-          if (pct < 2 || pct > 98) return "";
-          return `<button type="button" class="wmk-dot" style="left:${pct.toFixed(2)}%" data-wy="${yr}" title="${yr}: ${esc(lbl)}">${yr}</button>`;
-        }).join("");
+        bar.innerHTML = items
+          .map(([yr, lbl, dot]) =>
+            `<button type="button" class="wmk-dot${dot ? " tick fixed" : ""}" style="left:${leftOf(yr)}" data-wy="${yr}" title="${yr}: ${esc(lbl)}" aria-label="${yr}: ${esc(lbl)}"><span>${yr}</span></button>`
+          )
+          .join("");
         bar.querySelectorAll("[data-wy]").forEach((b) => {
           b.addEventListener("click", () => setYear(Number(b.dataset.wy)));
         });
+        $("#yrMarks").innerHTML = YR_MARKS.map((y) => `<span style="left:${leftOf(y)}">${y}</span>`).join("");
+        layoutMarks();
+        new ResizeObserver(layoutMarks).observe(bar);
+      }
+
+      // Rótulos que colidiriam viram traço (marcos) ou somem (anos de referência)
+      function layoutMarks() {
+        const bar = $("#wmkBar");
+        const W = bar.clientWidth;
+        if (!W) return;
+        const centerX = (y) => yearToPos(y) * (W - 16) + 8;
+        let right = -Infinity;
+        bar.querySelectorAll(".wmk-dot:not(.fixed)").forEach((b) => {
+          b.classList.remove("tick");
+          const half = b.offsetWidth / 2;
+          const x = centerX(Number(b.dataset.wy));
+          if (x - half < right + 2) b.classList.add("tick");
+          else right = x + half;
+        });
+        const spans = [...$("#yrMarks").children];
+        const boxes = spans.map((s, i) => {
+          s.style.visibility = "";
+          const w = s.offsetWidth;
+          const x = Math.max(w / 2, Math.min(W - w / 2, centerX(YR_MARKS[i])));
+          s.style.left = x + "px";
+          return [x - w / 2, x + w / 2];
+        });
+        // extremos e 1806 (início da escala normal) têm prioridade
+        const order = [0, spans.length - 1, YR_MARKS.indexOf(BREAK_YEAR)];
+        spans.forEach((_, i) => !order.includes(i) && order.push(i));
+        const used = [];
+        for (const i of order) {
+          const [a, b] = boxes[i];
+          if (used.some(([c, d]) => a < d + 6 && b > c - 6)) spans[i].style.visibility = "hidden";
+          else used.push(boxes[i]);
+        }
       }
 
       function updateDock() {
         $("#yLab").textContent = String(state.year);
-        $("#slider").value = String(state.year);
+        $("#slider").value = String(Math.round(yearToPos(state.year) * 10000));
+        $("#slider").setAttribute("aria-valuetext", String(state.year));
         const evs = (EVENTS_LIST[String(state.year)] || []).filter((e) => state.activeAtlases.has(e.atlas));
         if (evs.length) {
           $("#dkEv").textContent = evs.map((e) => `[${e.shortLabel}] ${String(e.text).replace(/\*\*/g, "")}`).join(" · ");
@@ -1362,7 +1409,15 @@
         refreshAll();
       }
 
-      $("#slider").addEventListener("input", (e) => setYear(Number(e.target.value)));
+      $("#slider").addEventListener("input", (e) => setYear(posToYear(Number(e.target.value) / 10000)));
+      $("#slider").addEventListener("keydown", (e) => {
+        const step = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageDown: -10, PageUp: 10 }[e.key];
+        if (step) setYear(state.year + step);
+        else if (e.key === "Home") setYear(MIN_YEAR);
+        else if (e.key === "End") setYear(MAX_YEAR);
+        else return;
+        e.preventDefault();
+      });
       $("#btnPrevY").addEventListener("click", () => setYear(state.year - 1));
       $("#btnNextY").addEventListener("click", () => setYear(state.year + 1));
       $("#btnSpeed").addEventListener("click", () => {
@@ -1390,7 +1445,12 @@
             stopPlay();
             return;
           }
-          setYear(Math.min(MAX_YEAR, state.year + playSpeed));
+          // antes de 1806 a reprodução salta de acontecimento em acontecimento
+          const next =
+            state.year < BREAK_YEAR
+              ? Object.keys(EVENTS_LIST).map(Number).find((y) => y > state.year && y < BREAK_YEAR) || BREAK_YEAR
+              : state.year + playSpeed;
+          setYear(Math.min(MAX_YEAR, next));
         }, 420);
       });
 
@@ -1468,6 +1528,7 @@
             state.selectedItem = { kind, item };
             if (state.filtersOpen) $("#rFilterBtn").click();
             refreshAll();
+            window.mundoExtras?.openRight();
           },
           onCountryClick: ({ atlas }) => {
             if (!atlas) return;
@@ -1493,10 +1554,10 @@
           if (counts) {
             $("#rbStats").textContent = `${counts.fields} campos · ${counts.pipes} dutos · ${counts.hubs} hubs · ${counts.lng} GNL`;
           }
-          if (state.focusAtlas) {
-            const m = metaById.get(state.focusAtlas);
-            if (m?.bbox) window.mundoMap?.flyToBounds(m.bbox);
-          }
+          window.mundoExtras?.syncPadding(0);
+          const focus = state.focusAtlas && metaById.get(state.focusAtlas);
+          if (focus?.bbox) window.mundoMap?.flyToBounds(focus.bbox);
+          else window.mundoMap?.resetWorld(0);
           renderRightPanel();
         })
         .catch((err) => {

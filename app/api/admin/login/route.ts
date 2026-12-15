@@ -1,9 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createHash, createHmac, timingSafeEqual } from "crypto";
-
-function sha256(value: string): Buffer {
-  return createHash("sha256").update(value, "utf8").digest();
-}
+import {
+  ADMIN_COOKIE,
+  computeAdminToken,
+  resolveAdminSecret,
+  verifyPassword,
+} from "@/lib/adminAuth";
 
 export async function POST(req: NextRequest) {
   let body: unknown;
@@ -27,20 +28,22 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "ADMIN_PASSWORD não configurado" }, { status: 500 });
   }
 
-  const secret = process.env.ADMIN_SECRET;
-  if (!secret && process.env.NODE_ENV !== "development") {
+  const secret = resolveAdminSecret(
+    process.env.ADMIN_SECRET,
+    process.env.NODE_ENV === "development"
+  );
+  if (!secret) {
     return NextResponse.json({ error: "ADMIN_SECRET não configurado" }, { status: 500 });
   }
 
-  if (!timingSafeEqual(sha256(password), sha256(expected))) {
+  if (!(await verifyPassword(password, expected))) {
     return NextResponse.json({ error: "Senha incorreta" }, { status: 401 });
   }
 
-  const hmacSecret = secret || "dev-secret";
-  const token = createHmac("sha256", hmacSecret).update(password).digest("hex");
+  const token = await computeAdminToken(secret, password);
 
   const res = NextResponse.json({ ok: true });
-  res.cookies.set("admin_token", token, {
+  res.cookies.set(ADMIN_COOKIE, token, {
     httpOnly: true,
     sameSite: "lax",
     path: "/",

@@ -5,7 +5,7 @@ export const alt = "Geopolítica da Energia — Atlas Interativos e Timeline do 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const TAGS = ["Brasil", "Rússia", "Oriente Médio", "Timeline do Petróleo"];
+const TAGS = ["Brasil", "Rússia", "Oriente Médio", "Estados Unidos", "Mundial", "Geográfico", "Timeline"];
 
 export default function Image() {
   return new ImageResponse(
@@ -64,11 +64,11 @@ export default function Image() {
               color: "#cbd5e1",
             }}
           >
-            Estudos interativos independentes sobre petróleo, gás natural e biocombustíveis: Brasil, Rússia, Oriente Médio e Linha do Tempo.
+            Estudos interativos independentes sobre petróleo, gás natural e biocombustíveis: atlas por país, mapa mundial, geografia física e linha do tempo.
           </div>
         </div>
 
-        <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
+        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "14px" }}>
           {TAGS.map((tag) => (
             <div
               key={tag}

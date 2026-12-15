@@ -41,12 +41,12 @@
   let paddingSynced = false;
 
   // ---------- util ----------
-  function animateNumber(el, to, dec, suffix) {
+  function animateNumber(el, to, dec, format) {
     if (!el) return;
     const from = typeof el._v === "number" ? el._v : to;
     el._v = to;
     cancelAnimationFrame(el._raf || 0);
-    const fmt = (v) => A.fmtNum(v, dec) + (suffix || "");
+    const fmt = format || ((v) => A.fmtNum(v, dec));
     if (reduceMotion || from === to || !Number.isFinite(from) || !Number.isFinite(to)) {
       el.textContent = Number.isFinite(to) ? fmt(to) : "—";
       return;
@@ -80,13 +80,43 @@
   }
 
   // ---------- sincronização do mapa com as cortinas ----------
-  function syncPadding() {
+  const mobile = matchMedia("(max-width:700px)");
+  const isOpen = (side) => !document.body.classList.contains(side + "-collapsed");
+
+  function syncPadding(duration) {
     if (!window.mundoMap) return;
     const lp = $("#leftPanel");
     const rp = $("#rightPanel");
-    const left = document.body.classList.contains("l-collapsed") || !lp ? 0 : lp.offsetWidth;
-    const right = document.body.classList.contains("r-collapsed") || !rp ? 0 : rp.offsetWidth;
-    window.mundoMap.setPadding({ left, right });
+    // no celular as cortinas são gavetas inferiores
+    if (mobile.matches) {
+      const open = isOpen("l") ? lp : isOpen("r") ? rp : null;
+      window.mundoMap.setPadding({ bottom: open ? open.offsetHeight : 0 }, duration);
+      return;
+    }
+    window.mundoMap.setPadding({ left: isOpen("l") && lp ? lp.offsetWidth : 0, right: isOpen("r") && rp ? rp.offsetWidth : 0 }, duration);
+  }
+
+  function paintTabs() {
+    const l = isOpen("l");
+    const r = isOpen("r");
+    const lt = $("#leftTab");
+    const rt = $("#rightTab");
+    lt.textContent = mobile.matches ? (l ? "Fechar ✕" : "Narrativa") : l ? "‹" : "›";
+    rt.textContent = mobile.matches ? (r ? "Fechar ✕" : "Painel") : r ? "›" : "‹ Painel";
+    lt.setAttribute("aria-expanded", String(l));
+    rt.setAttribute("aria-expanded", String(r));
+  }
+
+  // Cortinas no carregamento e quando a largura muda de categoria
+  function applyLayout() {
+    const b = document.body.classList;
+    if (mobile.matches) {
+      b.add("l-collapsed", "r-collapsed");
+    } else {
+      b.toggle("l-collapsed", !lsGet("LeftOpen", window.innerWidth >= 1100));
+      b.remove("r-collapsed");
+    }
+    paintTabs();
   }
 
   // ---------- cortina esquerda ----------
@@ -173,7 +203,7 @@
     // ano e marco
     const yearEl = $("#lpYear");
     if (lastYear !== y) {
-      animateNumber(yearEl, y, 0);
+      animateNumber(yearEl, y, 0, (v) => String(Math.round(v)));
       const yl = $("#yLab");
       if (yl && lastYear !== null && !reduceMotion) {
         yl.classList.remove("tick");
@@ -613,26 +643,25 @@
       A = api;
       buildLeft();
 
-      // cortina esquerda: recolher/abrir (padrão: fechada em telas estreitas)
-      const open = lsGet("LeftOpen", window.innerWidth >= 1100);
-      document.body.classList.toggle("l-collapsed", !open);
-      const tab = $("#leftTab");
-      const setTab = () => {
-        const c = document.body.classList.contains("l-collapsed");
-        tab.textContent = c ? "›" : "‹";
-        tab.setAttribute("aria-expanded", String(!c));
-      };
-      setTab();
-      tab.addEventListener("click", () => {
+      // cortinas: padrão fechadas em telas estreitas; no celular, uma gaveta por vez
+      applyLayout();
+      mobile.addEventListener("change", () => {
+        applyLayout();
+        syncPadding();
+        window.mundoMap?.resize();
+      });
+      $("#leftTab").addEventListener("click", () => {
         const c = document.body.classList.toggle("l-collapsed");
-        lsSet("LeftOpen", !c);
-        setTab();
+        if (!mobile.matches) lsSet("LeftOpen", !c);
+        else if (!c) document.body.classList.add("r-collapsed");
+        paintTabs();
         syncPadding();
       });
 
       // fluxos animados
       const bf = $("#btnFlow");
-      const flowPref = lsGet("Flow", !reduceMotion);
+      // com "reduzir movimento" a animação começa desligada, mesmo com preferência salva
+      const flowPref = reduceMotion ? false : lsGet("Flow", true);
       window.mundoMap?.setFlowAnim(flowPref);
       const paintBtn = () => {
         const on = window.mundoMap?.isFlowAnim?.() ?? flowPref;
@@ -646,10 +675,28 @@
         paintBtn();
       });
 
+      matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", (e) => {
+        window.mundoMap?.setFlowAnim(e.matches ? false : lsGet("Flow", true));
+        paintBtn();
+      });
+
       window.addEventListener("resize", () => syncPadding());
     },
 
     syncPadding,
+
+    onRightToggle() {
+      if (mobile.matches && isOpen("r")) document.body.classList.add("l-collapsed");
+      paintTabs();
+      syncPadding();
+    },
+
+    // abre a ficha no celular quando um ativo é escolhido
+    openRight() {
+      if (!mobile.matches || isOpen("r")) return;
+      document.body.classList.remove("r-collapsed");
+      this.onRightToggle();
+    },
 
     onRefresh(counts) {
       if (!A) return;

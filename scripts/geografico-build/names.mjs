@@ -46,26 +46,37 @@ const MANUAL = {
 };
 // nomes que Intl.DisplayNames pt-BR devolve de forma pouco usual
 const FIX_PT = { MM: "Mianmar", CD: "RD Congo", CG: "República do Congo", XK: "Kosovo", TW: "Taiwan", PS: "Palestina",
-  SZ: "Essuatíni", MK: "Macedônia do Norte", CZ: "Tchéquia", CI: "Costa do Marfim", TL: "Timor-Leste", CV: "Cabo Verde" };
+  SZ: "Essuatíni", MK: "Macedônia do Norte", CZ: "Tchéquia", CI: "Costa do Marfim", HK: "Hong Kong", MO: "Macau", TL: "Timor-Leste", CV: "Cabo Verde" };
+
+// Entradas sem id ou com id repetido em world_hi (ex.: 036 = Austrália e dois territórios externos)
+// recebem também uma chave com o nome em inglês de world_hi, que tem prioridade no ml.js.
+const BY_NAME = { "Australia": "Austrália", "Indian Ocean Ter.": "Territórios Australianos do Índico",
+  "Ashmore and Cartier Is.": "Ilhas Ashmore e Cartier", "Somaliland": "Somalilândia", "Kosovo": "Kosovo",
+  "N. Cyprus": "Chipre do Norte", "Siachen Glacier": "Glaciar de Siachen" };
+// nome que fica na chave do id repetido (quem lê apenas por id)
+const PRIMARY = { "036": "Austrália" };
 
 // por id numérico, quando a normalização do nome não casa
 const BY_ID = { "580": "MP", "239": "GS", "796": "TC", "780": "TT", "670": "VC", "659": "KN", "666": "PM", "876": "WF",
   "234": "FO", "180": "CD", "446": "MO", "344": "HK", "334": "HM" };
-const NOME_ID = { "036": "Ilhas Ashmore e Cartier", undefined: "Glaciar Siachen" };
 const out = {};
+const idCount = new Map();
+for (const g of geoms) if (g.id !== undefined) idCount.set(g.id, (idCount.get(g.id) || 0) + 1);
 const miss = [];
 for (const g of geoms) {
   const n = g.properties?.n || "";
   const key = norm(n);
   const idk = String(g.id).padStart(3, "0");
   const code = BY_ID[String(+g.id)] ?? MANUAL[key] ?? byEn.get(key);
-  let nome = NOME_ID[g.id === undefined ? "undefined" : idk] || null;
+  const ambiguous = g.id === undefined || idCount.get(g.id) > 1;
+  let nome = BY_NAME[n] || null;
   if (!nome && code) {
     try { nome = FIX_PT[code] || pt.of(code); } catch {}
     if (nome === code) nome = null;
   }
   if (!nome) { miss.push(`${g.id}:${n}`); nome = n; }
-  out[String(g.id).padStart(3, "0")] = nome;
+  if (ambiguous) out[n] = nome;
+  if (g.id !== undefined) out[idk] = PRIMARY[idk] || nome;
 }
 const dest = path.join(root, "public/atlas-geografico/nomes_pt.json");
 fs.mkdirSync(path.dirname(dest), { recursive: true });

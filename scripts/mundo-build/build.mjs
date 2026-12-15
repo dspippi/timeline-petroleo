@@ -3,11 +3,13 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import {
+  COMP_MATCH,
   COMP_MERGE_POLICY,
   GLOBAL_SERIES_PRIORITY,
   OUTPUT_FILES,
   SHARED_ENTITIES,
   SOURCES,
+  WMK_LABELS,
 } from "./manifest.mjs";
 
 const ROOT = process.cwd();
@@ -426,8 +428,20 @@ function composeWorld(loadedEntries, sourceHash) {
 
   const COMP = [...compByK.values()].map((c) => {
     const out = { ...c };
-    if (out._rxParts.length > 0) {
+    const rule = COMP_MATCH[out.k];
+    if (rule) {
+      out.rx = rule.rx;
+      if (rule.until) out.until = rule.until;
+    } else if (out._rxParts.length > 0) {
       out.rx = out._rxParts.join("|");
+    } else {
+      const base = out.n.replace(/\s*\([^)]*\)/g, "").trim() || out.n;
+      out.rx = "\\b" + base.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b";
+    }
+    try {
+      new RegExp(out.rx, "i");
+    } catch {
+      errors.push(`[empresas] rx inválido em "${out.k}": ${out.rx}`);
     }
     delete out._rxParts;
     return out;
@@ -485,18 +499,16 @@ function composeWorld(loadedEntries, sourceHash) {
     }
   }
 
-  const wmkSeen = new Set();
-  const WMK_EV = [];
+  const wmkByYear = new Map();
   for (const entry of loadedEntries) {
     for (const w of entry.data.WMK_EV || []) {
       if (!Array.isArray(w) || w.length < 2) continue;
-      const key = `${w[0]}|${w[1]}`;
-      if (wmkSeen.has(key)) continue;
-      wmkSeen.add(key);
-      WMK_EV.push(cloneJson(w));
+      if (wmkByYear.has(w[0])) continue;
+      const label = WMK_LABELS[w[0]] || String(w[1]).replace(/^\p{Ll}/u, (c) => c.toUpperCase());
+      wmkByYear.set(w[0], [w[0], label]);
     }
   }
-  WMK_EV.sort((a, b) => a[0] - b[0]);
+  const WMK_EV = [...wmkByYear.values()].sort((a, b) => a[0] - b[0]);
 
   // 7. Séries globais de preço (PRICE, PR, GASP, GASPI)
   const entriesGlobalPri = [...loadedEntries].sort((a, b) => {
@@ -600,6 +612,16 @@ function composeWorld(loadedEntries, sourceHash) {
       eras: cloneJson(data.ERAS || []),
       portraits,
     };
+
+    if (src.preSeries && isPlainObject(data[src.preSeries.oil])) {
+      const first = Math.min(...Object.keys(data.OIL || {}).map(Number));
+      profile.oilPre = {
+        label: src.preSeries.label,
+        data: Object.fromEntries(
+          Object.entries(data[src.preSeries.oil]).filter(([y]) => Number(y) <= first)
+        ),
+      };
+    }
 
     if (src.hasSubCountries) {
       profile.subCountries = {

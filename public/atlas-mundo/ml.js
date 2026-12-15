@@ -39,26 +39,21 @@
   const reduceMotion = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
   let flowOn = !reduceMotion;
   let flowSpeed = 1;
-  let animRaf = 0;
-  let lastDashStep = -1;
-  const DASH_SEQ = [
-    [0, 4, 3], [0.5, 4, 2.5], [1, 4, 2], [1.5, 4, 1.5], [2, 4, 1], [2.5, 4, 0.5], [3, 4, 0],
-    [0, 0.5, 3, 3.5], [0, 1, 3, 3], [0, 1.5, 3, 2.5], [0, 2, 3, 2], [0, 2.5, 3, 1.5], [0, 3, 3, 1], [0, 3.5, 3, 0.5],
-  ];
-
+  let animTimer = 0;
+  const FRAME_MS = 100; // ~10 quadros/s bastam para o pulso
+  let flowPaths = []; // traçados em operação percorridos pelos símbolos
+  let flowRaf = 0;
+  let flowLast = 0;
+  let flowClock = 0; // segundos de animação, já com a velocidade aplicada
+  let namesPt = {};
   function applyFlowVisibility() {
-    for (const id of ["pipes-flow", "sea-flow", "fields-pulse"]) setLayerVis(id, flowOn);
+    for (const id of ["flow-i", "fields-pulse"]) setLayerVis(id, flowOn);
+    syncAnimLoop();
   }
 
-  function animateFrame(ts) {
-    animRaf = requestAnimationFrame(animateFrame);
-    if (!map || !styleReady || !flowOn) return;
-    const step = Math.floor((ts * flowSpeed) / 75) % DASH_SEQ.length;
-    if (step !== lastDashStep) {
-      lastDashStep = step;
-      if (map.getLayer("pipes-flow")) map.setPaintProperty("pipes-flow", "line-dasharray", DASH_SEQ[step]);
-      if (map.getLayer("sea-flow")) map.setPaintProperty("sea-flow", "line-dasharray", DASH_SEQ[(DASH_SEQ.length - step) % DASH_SEQ.length]);
-    }
+  function animateTick() {
+    if (!map || !styleReady) return;
+    const ts = performance.now();
     if (map.getLayer("fields-pulse")) {
       const ph = ((ts / 1400) % 1);
       map.setPaintProperty("fields-pulse", "circle-radius", ["+", ["get", "r"], 2 + ph * 12]);
@@ -66,8 +61,146 @@
     }
   }
 
-  function startAnimLoop() {
-    if (!animRaf) animRaf = requestAnimationFrame(animateFrame);
+  // ---- Barris, chamas e navios (como no Atlas Rússia) ----
+  // kind: "oil" (barril), "ref" (barril de derivados), "gas" (chama), "ship-oil" | "ship-ref" | "ship-gas"
+  function flowKind(t, sea) {
+    const k = t === "gas" ? "gas" : t === "ref" ? "ref" : "oil";
+    return sea ? "ship-" + k : k;
+  }
+
+  function addFlowPath(geom, kind, speed) {
+    for (const co of geom.coordinates) {
+      if (co.length < 2) continue;
+      const cum = [0];
+      let minx = 1e9, maxx = -1e9, miny = 1e9, maxy = -1e9;
+      co.forEach((q, i) => {
+        if (i) cum.push(cum[i - 1] + Math.hypot(q[0] - co[i - 1][0], q[1] - co[i - 1][1]));
+        minx = Math.min(minx, q[0]);
+        maxx = Math.max(maxx, q[0]);
+        miny = Math.min(miny, q[1]);
+        maxy = Math.max(maxy, q[1]);
+      });
+      const tot = cum[cum.length - 1];
+      if (tot > 0) flowPaths.push({ co, cum, tot, kind, speed, bb: [minx, miny, maxx, maxy], ph: Math.abs(co[0][0] * 7.3 + co[0][1] * 3.1) % 1 });
+    }
+  }
+
+  // Duto parado, destruído ou nunca inaugurado não recebe símbolos
+  function pipeFlows(p, year) {
+    if (p.st === "plan" || p.st === "nunca" || p.y === null) return false;
+    if (p.yHide && year >= p.yHide) return false;
+    if (p.st === "destruido" && year >= p.yEnd) return false;
+    if (p.st === "parado" && year >= 2025) return false;
+    if (p.n.startsWith("Yamal") && year >= 2022) return false;
+    return true;
+  }
+
+  // Posição e rumo (graus) a uma distância d do início do traçado
+  function pointAlong(P, d) {
+    const c = P.cum;
+    let lo = 0, hi = c.length - 1;
+    while (hi - lo > 1) {
+      const mid = (lo + hi) >> 1;
+      if (c[mid] <= d) lo = mid;
+      else hi = mid;
+    }
+    const a = P.co[lo], b = P.co[hi], u = (d - c[lo]) / (c[hi] - c[lo] || 1), la = ((a[1] + b[1]) / 2) * (Math.PI / 180);
+    return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, (Math.atan2((b[0] - a[0]) * Math.cos(la), b[1] - a[1]) * 180) / Math.PI];
+  }
+
+  function drawFlow() {
+    const src = map.getSource("flow");
+    if (!src) return;
+    const z = map.getZoom(), dpp = 360 / (512 * Math.pow(2, z));
+    const shipSz = Math.min(0.92, Math.max(0.42, 0.42 + (z - 1.5) * 0.11));
+    const b = map.getBounds(), w = b.getWest(), e = b.getEast(), so = b.getSouth(), no = b.getNorth(), mg = 3;
+    const cull = projMode !== "globe" && e - w < 360;
+    const t = flowClock, out = [];
+    for (const P of flowPaths) {
+      const q = P.bb;
+      let sh = 0;
+      if (cull) {
+        // o mapa se repete: testa a cópia do mundo mais próxima da vista
+        sh = Math.round(((w + e) / 2 - (q[0] + q[2]) / 2) / 360) * 360;
+        if (q[2] + sh < w - mg || q[0] + sh > e + mg || q[3] < so - mg || q[1] > no + mg) continue;
+      }
+      const gap = Math.max(96 * dpp, P.tot / 26), off = (t * P.speed * dpp + P.ph * gap) % gap, fade = 22 * dpp;
+      for (let d = off, i = 0; d < P.tot; d += gap, i++) {
+        const f = pointAlong(P, d), op = Math.min(1, d / fade, (P.tot - d) / fade) * 0.95;
+        if (op <= 0.02) continue;
+        const ship = P.kind.startsWith("ship-");
+        const ic = ship ? `fl-${P.kind}-${f[2] >= 0 ? "r" : "l"}`
+          : P.kind === "oil" ? "fl-barrel"
+          : P.kind === "ref" ? "fl-ref"
+          : "fl-flame-" + (((t * 3 + i) | 0) % 2 ? "a" : "b");
+        out.push({ type: "Feature", geometry: { type: "Point", coordinates: [f[0] + sh, f[1]] }, properties: { ic, op, sz: ship ? shipSz : 1.08 } });
+      }
+    }
+    src.setData(fc(out));
+  }
+
+  function flowFrame(now) {
+    flowRaf = 0;
+    if (!flowOn || document.hidden || !map || !styleReady) return;
+    flowRaf = requestAnimationFrame(flowFrame);
+    if (now - flowLast < 45) return;
+    flowClock += (Math.min(now - flowLast, 100) / 1000) * flowSpeed;
+    flowLast = now;
+    drawFlow();
+  }
+
+  // Só há temporizadores com a animação ligada e a aba visível
+  function syncAnimLoop() {
+    const run = flowOn && !document.hidden && styleReady;
+    if (run && !animTimer) animTimer = setInterval(animateTick, FRAME_MS);
+    else if (!run && animTimer) {
+      clearInterval(animTimer);
+      animTimer = 0;
+    }
+    if (run && !flowRaf) flowRaf = requestAnimationFrame(flowFrame);
+    else if (!run && flowRaf) {
+      cancelAnimationFrame(flowRaf);
+      flowRaf = 0;
+    }
+  }
+  document.addEventListener("visibilitychange", syncAnimLoop);
+
+  // ---- Nomes de países em português ----
+  const NAMES_BY_EN = {
+    Australia: "Austrália",
+    "Indian Ocean Ter.": "Territórios do Oceano Índico",
+    "Ashmore and Cartier Is.": "Ilhas Ashmore e Cartier",
+    Somaliland: "Somalilândia",
+    Kosovo: "Kosovo",
+    "N. Cyprus": "Chipre do Norte",
+    "Siachen Glacier": "Geleira de Siachen",
+  };
+  const countryName = (iso, en) => NAMES_BY_EN[en] || namesPt[iso] || en;
+
+  // Pontos de rótulo onde o centroide cairia mal
+  const LABEL_AT = { "840": [-99, 39.5], "124": [-106, 58], "643": [95, 62], "076": [-53, -10] };
+
+  function countryLabelFeatures() {
+    const out = [];
+    for (const f of worldFeatures) {
+      const g = f.geometry;
+      if (!g) continue;
+      const polys = g.type === "Polygon" ? [g.coordinates] : g.type === "MultiPolygon" ? g.coordinates : [];
+      let best = null;
+      let area = 0;
+      for (const c of polys) {
+        let a = d3.geoArea({ type: "Polygon", coordinates: c });
+        if (a > 2 * Math.PI) a = 4 * Math.PI - a;
+        if (a > area) {
+          area = a;
+          best = c;
+        }
+      }
+      if (!best || area < 0.0002 || f.properties.en === "Antarctica") continue;
+      const at = LABEL_AT[f.properties.iso] || d3.geoCentroid({ type: "Polygon", coordinates: best });
+      out.push(feat({ type: "Point", coordinates: at }, { n: f.properties.name, a: area }));
+    }
+    return fc(out);
   }
 
   function buildMetaLookups() {
@@ -258,6 +391,71 @@
     return ctx.getImageData(0, 0, size, size);
   }
 
+  // Barril, chama e navios que percorrem dutos e rotas: mesmos desenhos do Atlas Rússia
+  function flowCanvas(w, h, fn) {
+    const c = document.createElement("canvas");
+    c.width = w * 2;
+    c.height = h * 2;
+    const x = c.getContext("2d");
+    x.scale(2, 2);
+    fn(x);
+    return x.getImageData(0, 0, w * 2, h * 2);
+  }
+
+  function registerFlowIcons(setImg) {
+    const canvas = flowCanvas;
+    const bg = cssVar("--bg"), o = cssVar("--oil"), rf = cssVar("--ref"), dk = isDark();
+   setImg("fl-barrel",canvas(12,14,x=>{x.fillStyle=bg;x.strokeStyle=o;x.lineWidth=1.3;x.beginPath();x.moveTo(3,1.5);x.lineTo(9,1.5);x.quadraticCurveTo(11,7,9,12.5);x.lineTo(3,12.5);x.quadraticCurveTo(1,7,3,1.5);x.closePath();x.fill();x.stroke();x.beginPath();x.moveTo(2.2,5);x.lineTo(9.8,5);x.moveTo(2.2,9);x.lineTo(9.8,9);x.stroke();}));
+   setImg("fl-ref",canvas(12,14,x=>{x.fillStyle=bg;x.strokeStyle=rf;x.lineWidth=1.4;x.beginPath();x.moveTo(3,1.5);x.lineTo(9,1.5);x.quadraticCurveTo(11,7,9,12.5);x.lineTo(3,12.5);x.quadraticCurveTo(1,7,3,1.5);x.closePath();x.fill();x.stroke();x.beginPath();x.moveTo(2.2,5);x.lineTo(9.8,5);x.moveTo(2.2,9);x.lineTo(9.8,9);x.stroke();}));
+   [["a",0],["b",1]].forEach(([id,f])=>setImg("fl-flame-"+id,canvas(12,15,x=>{x.translate(6,8);const w=f?-.6:.6;x.beginPath();x.moveTo(0,-6.5);x.bezierCurveTo(3.8+w,-2.5,4.6,0.5,3.2,3.4);x.bezierCurveTo(2.4,5.6,-2.4,5.6,-3.2,3.4);x.bezierCurveTo(-4.6,0.5,-2.6-w,-1.5,-1.2,-3.2);x.bezierCurveTo(-.6,-1.5,0,-2.5,0,-6.5);x.closePath();x.fillStyle="#ff7a00";x.fill();x.strokeStyle=bg;x.lineWidth=1.2;x.stroke();x.beginPath();x.moveTo(0,-1.2);x.bezierCurveTo(1.9,1,2.1,2.6,1.2,3.5);x.bezierCurveTo(.4,4.1,-.9,4.1,-1.3,3.4);x.bezierCurveTo(-2,2.2,-1.2,.6,0,-1.2);x.fillStyle="#ffd54a";x.fill();})));
+   const drawShip=(kind,flip,fill,halo)=>canvas(34,18,x=>{
+     if(flip){x.translate(34,0);x.scale(-1,1);}
+     const shape=()=>{
+       x.beginPath();
+       x.moveTo(2.2,10.3);x.lineTo(6.7,10.3);x.lineTo(8.5,12.0);x.lineTo(25.2,12.0);
+       x.lineTo(26.9,10.3);x.lineTo(31.4,10.3);x.lineTo(29.8,15.3);x.lineTo(5.4,15.3);x.closePath();
+       if(kind==="gas"){
+         [10.8,16.0,21.2].forEach(cx=>{
+           x.moveTo(cx-2.1,11.35);x.arc(cx,11.35,2.1,Math.PI,0,false);x.closePath();
+           x.rect(cx-1.1,9.0,2.2,0.55);
+         });
+         x.moveTo(25.3,11.35);x.lineTo(26.1,7.3);x.lineTo(25.2,7.3);x.lineTo(25.2,5.6);
+         x.lineTo(27.3,5.6);x.lineTo(27.3,3.1);x.lineTo(28.0,3.1);x.lineTo(28.0,5.6);
+         x.lineTo(28.5,5.6);x.lineTo(28.5,4.1);x.lineTo(29.1,4.1);x.lineTo(29.1,5.6);
+         x.lineTo(29.6,5.6);x.lineTo(29.6,10.0);x.lineTo(26.6,10.0);x.lineTo(25.7,11.35);x.closePath();
+       }else{
+         x.rect(8.7,11.0,16.3,0.45);
+         x.rect(13.2,8.4,0.85,2.7);
+         x.rect(19.5,8.4,0.85,2.7);
+         x.moveTo(25.3,11.35);x.lineTo(26.1,7.3);x.lineTo(25.2,7.3);x.lineTo(25.2,5.6);
+         x.lineTo(27.2,5.6);x.lineTo(27.2,4.0);x.lineTo(27.8,4.0);x.lineTo(27.8,5.6);
+         x.lineTo(28.3,5.6);x.lineTo(28.3,3.0);x.lineTo(29.0,3.0);x.lineTo(29.0,5.6);
+         x.lineTo(29.6,5.6);x.lineTo(29.6,10.0);x.lineTo(26.6,10.0);x.lineTo(25.7,11.35);x.closePath();
+       }
+     };
+     shape();x.lineJoin="round";x.lineWidth=1.6;x.strokeStyle=halo;x.stroke();
+     shape();x.fillStyle=fill;x.fill();
+     x.save();x.globalCompositeOperation="destination-out";x.fillStyle="#000";
+     if(kind==="gas"){
+       x.beginPath();x.moveTo(25.8,6.2);x.lineTo(28.0,6.2);x.lineTo(28.0,7.2);x.lineTo(26.2,7.2);x.closePath();x.fill();
+       x.fillRect(28.4,6.2,0.75,1.0);
+       x.fillRect(26.7,8.3,0.75,0.65);x.fillRect(27.9,8.3,0.75,0.65);
+     }else{
+       x.beginPath();x.moveTo(25.8,6.2);x.lineTo(28.0,6.2);x.lineTo(28.0,7.2);x.lineTo(26.2,7.2);x.closePath();x.fill();
+       x.fillRect(28.4,6.2,0.75,1.0);
+       x.fillRect(26.3,8.3,0.65,0.65);x.fillRect(27.3,8.3,0.65,0.65);x.fillRect(28.3,8.3,0.65,0.65);
+     }
+     x.restore();
+   });
+   const gasHalo=dk?"#0e1320":"#6b4c00",oilHalo=dk?"rgba(241,243,247,0.85)":"rgba(255,255,255,0.9)",refHalo=dk?"#0e1320":"rgba(255,255,255,0.92)";
+   setImg("fl-ship-oil-l",drawShip("oil",false,"#111418",oilHalo));
+   setImg("fl-ship-oil-r",drawShip("oil",true,"#111418",oilHalo));
+   setImg("fl-ship-ref-l",drawShip("oil",false,rf,refHalo));
+   setImg("fl-ship-ref-r",drawShip("oil",true,rf,refHalo));
+   setImg("fl-ship-gas-l",drawShip("gas",false,"#ffbf00",gasHalo));
+   setImg("fl-ship-gas-r",drawShip("gas",true,"#ffbf00",gasHalo));
+  }
+
   function registerIcons() {
     if (!map) return;
     const bgEdge = isDark() ? "#0f141d" : "#ffffff";
@@ -271,6 +469,7 @@
       if (map.hasImage(id)) map.updateImage(id, img);
       else map.addImage(id, img, { pixelRatio: 2 });
     };
+    registerFlowIcons(setImg);
 
     const drawHub = (fill, stroke) =>
       makeIcon(24, (ctx, s) => {
@@ -335,7 +534,7 @@
     if (CLP && seaMaskFeat) return Promise.resolve(true);
     if (clioLoadPromise) return clioLoadPromise;
     clioLoadPromise = Promise.all([
-      CLP ? Promise.resolve(CLP) : fetchJson(`${SHARED}fronteiras_clio.json?v=sh2`),
+      CLP ? Promise.resolve(CLP) : fetchJson(`${SHARED}fronteiras_clio.json?v=sh3`),
       seaMaskFeat ? Promise.resolve(seaMaskFeat) : fetchJson(`${SHARED}sea_mask.json`),
     ])
       .then(([clioData, seaData]) => {
@@ -430,32 +629,48 @@
     return true;
   }
 
-  function compileCompanyMatcher(comp) {
-    if (!comp) return null;
-    const parts = [];
-    if (comp.rx) parts.push(comp.rx);
-    else if (comp.n) parts.push(comp.n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-    if (!parts.length) return null;
-    try {
-      return new RegExp(parts.join("|"), "i");
-    } catch {
-      return null;
-    }
+  // ---- Vínculo empresa ↔ ativo (única implementação; o painel usa via window.mundoMatch) ----
+  const compRxCache = new Map();
+  function companyRegex(comp) {
+    if (!compRxCache.has(comp.k)) compRxCache.set(comp.k, new RegExp(comp.rx, "i"));
+    return compRxCache.get(comp.k);
   }
 
-  function itemMatchesCompany(kind, item, re, comp) {
-    if (!re) return false;
-    if (comp?.atlases && !comp.atlases.includes(item.atlas)) return false;
-    const ops = item.ops || item.op || [];
-    for (const row of ops) {
-      if (Array.isArray(row) && typeof row[2] === "string" && re.test(row[2])) return true;
+  // Com histórico de operadores, vale só ele; sem histórico (hubs), vale a descrição.
+  function itemMatchesCompany(item, comp) {
+    if (!comp || !comp.rx) return false;
+    if (comp.atlases && !comp.atlases.includes(item.atlas)) return false;
+    const re = companyRegex(comp);
+    const rows = item.ops || item.op;
+    if (Array.isArray(rows) && rows.length) {
+      return rows.some(
+        (r) => Array.isArray(r) && typeof r[2] === "string" && !(comp.until && r[0] > comp.until) && re.test(r[2])
+      );
     }
-    if (typeof item.d === "string" && re.test(item.d)) return true;
-    if (typeof item.desc === "string" && re.test(item.desc)) return true;
-    if (Array.isArray(item.note) && item.note.some((n) => re.test(String(n)))) return true;
-    if (kind === "hub" && typeof item.k === "string" && re.test(item.k)) return true;
-    return false;
+    if (comp.until && !(item.y <= comp.until)) return false;
+    return [item.d, item.desc, ...(Array.isArray(item.note) ? item.note : [])].some(
+      (s) => typeof s === "string" && re.test(s)
+    );
   }
+
+  // Empresa citada primeiro no texto de um operador
+  function companyForOp(text, atlasId, from) {
+    if (!text) return null;
+    let best = null;
+    let at = Infinity;
+    for (const c of COMP) {
+      if (!c.rx || (atlasId && c.atlases && !c.atlases.includes(atlasId))) continue;
+      if (c.until && from > c.until) continue;
+      const m = companyRegex(c).exec(text);
+      if (m && m.index < at) {
+        at = m.index;
+        best = c;
+      }
+    }
+    return best;
+  }
+
+  window.mundoMatch = { item: itemMatchesCompany, op: companyForOp };
 
   function buildModernCountryFeatures(state) {
     const dark = isDark();
@@ -539,13 +754,14 @@
     const prod = state.products;
     const lay = state.layers;
     const showPlanned = Boolean(lay.planned);
-    const compRe = compileCompanyMatcher(state.selectedCompany);
+    const comp = state.selectedCompany;
 
     // 1. Países e Fronteiras Históricas (fronteiras_clio.json <= 1991; world_hi.json >= 1992)
     const wantHist = Boolean(lay.histBorders) && Y <= 1991;
     const modern = buildModernCountryFeatures(state);
     if (!baseWorldSet) {
       map.getSource("ctry-base")?.setData(modern.base);
+      map.getSource("ctry-lab")?.setData(countryLabelFeatures());
       baseWorldSet = true;
     }
 
@@ -579,6 +795,7 @@
     }
 
     setLayerVis("ctry-border", !useHist);
+    setLayerVis("ctry-label", !useHist);
     setLayerVis("hist-border", useHist);
     setLayerVis("hist-label", useHist);
     setLayerVis("seamask", useHist);
@@ -628,13 +845,17 @@
 
     // 5. Rotas marítimas
     const seaFeats = [];
+    flowPaths = [];
     if (lay.sea !== false) {
       for (const s of (typeof SEA !== "undefined" ? SEA : [])) {
         if (!active.has(s.atlas)) continue;
         if (s.y !== null && s.y > Y) continue;
+        if (s.y1 && Y > s.y1) continue; // rota encerrada
         if (!assetVisibleProduct(s.t, prod)) continue;
+        const seaGeom = splitLinesAM(s.L);
+        addFlowPath(seaGeom, flowKind(s.t, true), 26);
         seaFeats.push(
-          feat(splitLinesAM(s.L), {
+          feat(seaGeom, {
             kind: "sea",
             n: s.n,
             t: s.t,
@@ -673,12 +894,13 @@
           w,
           flow: fv,
         };
+        if (pipeFlows(p, Y)) addFlowPath(gm, flowKind(p.t, false), 16);
         if (isPlan) pipePlan.push(feat(gm, props));
         else pipeActive.push(feat(gm, props));
 
         const isSel =
           (state.selectedItem && state.selectedItem.kind === "pipe" && state.selectedItem.item.n === p.n) ||
-          (compRe && itemMatchesCompany("pipe", p, compRe, state.selectedCompany));
+          itemMatchesCompany(p, comp);
         if (isSel) selHaloLines.push(feat(gm, { c: props.c }));
       }
     }
@@ -703,7 +925,7 @@
         );
         const isSel =
           (state.selectedItem && state.selectedItem.kind === "hub" && state.selectedItem.item.n === h.n) ||
-          (compRe && itemMatchesCompany("hub", h, compRe, state.selectedCompany));
+          itemMatchesCompany(h, comp);
         if (isSel) selHaloPts.push(feat({ type: "Point", coordinates: h.c }, { r: 13 }));
       }
     }
@@ -726,7 +948,7 @@
         );
         const isSel =
           (state.selectedItem && state.selectedItem.kind === "lng" && state.selectedItem.item.n === l.n) ||
-          (compRe && itemMatchesCompany("lng", l, compRe, state.selectedCompany));
+          itemMatchesCompany(l, comp);
         if (isSel) selHaloPts.push(feat({ type: "Point", coordinates: l.c }, { r: 14 }));
       }
     }
@@ -769,7 +991,7 @@
         );
         const isSel =
           (state.selectedItem && state.selectedItem.kind === "field" && state.selectedItem.item.n === f.n) ||
-          (compRe && itemMatchesCompany("field", f, compRe, state.selectedCompany));
+          itemMatchesCompany(f, comp);
         if (isSel) selHaloPts.push(feat({ type: "Point", coordinates: f.c }, { r: r + 6 }));
       }
     }
@@ -789,7 +1011,7 @@
     // 11. Seleção (inclui bacias ou rotas selecionadas)
     if (state.selectedItem) {
       const { kind, item } = state.selectedItem;
-      if (kind === "sea" && item.L) selHaloLines.push(feat(splitLinesAM(item.L), { c: prodColor(item.t) }));
+      if (kind === "sea" && item.L && !(item.y1 && state.year > item.y1)) selHaloLines.push(feat(splitLinesAM(item.L), { c: prodColor(item.t) }));
       if (kind === "basin" && item.g) selHaloLines.push(feat(splitLinesAM(item.g.coordinates.flat()), { c: "#f59e0b" }));
     }
     map.getSource("sel-lines")?.setData(fc(selHaloLines));
@@ -832,6 +1054,7 @@
       sources: {
         "ctry-base": { type: "geojson", data: EMPTY },
         "ctry-atlas": { type: "geojson", data: EMPTY },
+        "ctry-lab": { type: "geojson", data: EMPTY },
         "hist-lines": { type: "geojson", data: EMPTY },
         "hist-labels": { type: "geojson", data: EMPTY },
         seamask: { type: "geojson", data: EMPTY },
@@ -842,6 +1065,7 @@
         sea: { type: "geojson", data: EMPTY },
         pipes: { type: "geojson", data: EMPTY },
         "pipes-plan": { type: "geojson", data: EMPTY },
+        flow: { type: "geojson", data: EMPTY },
         hubs: { type: "geojson", data: EMPTY },
         lng: { type: "geojson", data: EMPTY },
         fields: { type: "geojson", data: EMPTY },
@@ -913,13 +1137,6 @@
           paint: { "line-color": ["get", "c"], "line-width": 1.7, "line-dasharray": [4, 3], "line-opacity": 0.72 },
         },
         {
-          id: "sea-flow",
-          type: "line",
-          source: "sea",
-          layout: { "line-cap": "butt", "line-join": "round" },
-          paint: { "line-color": "rgba(255,255,255,0.8)", "line-width": 1.1, "line-dasharray": DASH_SEQ[0] },
-        },
-        {
           id: "pipes-case",
           type: "line",
           source: "pipes",
@@ -934,22 +1151,23 @@
           paint: { "line-color": ["get", "c"], "line-width": ["get", "w"], "line-opacity": 0.92 },
         },
         {
-          id: "pipes-flow",
-          type: "line",
-          source: "pipes",
-          layout: { "line-cap": "butt", "line-join": "round" },
-          paint: {
-            "line-color": "rgba(255,255,255,0.92)",
-            "line-width": ["max", 1, ["*", ["get", "w"], 0.42]],
-            "line-dasharray": DASH_SEQ[0],
-          },
-        },
-        {
           id: "pipes-plan",
           type: "line",
           source: "pipes-plan",
           layout: { "line-cap": "round", "line-join": "round" },
           paint: { "line-color": ["get", "c"], "line-width": 1.8, "line-dasharray": [2.5, 2.5], "line-opacity": 0.68 },
+        },
+        {
+          id: "flow-i",
+          type: "symbol",
+          source: "flow",
+          layout: {
+            "icon-image": ["get", "ic"],
+            "icon-size": ["get", "sz"],
+            "icon-allow-overlap": true,
+            "icon-ignore-placement": true,
+          },
+          paint: { "icon-opacity": ["get", "op"] },
         },
         {
           id: "sel-halo-line",
@@ -1028,10 +1246,25 @@
           },
         },
         {
+          id: "ctry-label",
+          type: "symbol",
+          source: "ctry-lab",
+          // países menores só aparecem com mais zoom
+          filter: ["step", ["zoom"], [">=", ["get", "a"], 0.03], 2.2, [">=", ["get", "a"], 0.008], 3.2, [">=", ["get", "a"], 0.0015], 4.4, true],
+          layout: {
+            "text-field": ["get", "n"],
+            "text-font": FONT,
+            "text-size": ["interpolate", ["linear"], ["zoom"], 1, 10, 5, 13],
+            "symbol-sort-key": ["-", 0, ["get", "a"]],
+            "text-max-width": 8,
+          },
+          paint: { "text-color": mute, "text-halo-color": land, "text-halo-width": 1.2 },
+        },
+        {
           id: "hist-label",
           type: "symbol",
           source: "hist-labels",
-          minzoom: 1.5,
+          minzoom: 0,
           layout: {
             visibility: "none",
             "text-field": ["get", "n"],
@@ -1180,7 +1413,9 @@
     async init(containerId, opts) {
       callbacks = opts || {};
       buildMetaLookups();
+      const names = fetchJson("../atlas-geografico/nomes_pt.json").catch(() => ({}));
       await Promise.all([loadMapLibre(), loadFonts()]);
+      namesPt = await names;
       ensureGlyphProtocol();
 
       if (!wtopo) {
@@ -1193,11 +1428,11 @@
         worldFeatures = fcWorld.features.map((f, idx) => {
           const rawId = geoms[idx]?.id ?? f.id ?? "";
           const iso = String(rawId).padStart(3, "0");
-          const name = geoms[idx]?.properties?.n || f.properties?.n || iso;
+          const en = geoms[idx]?.properties?.n || f.properties?.n || iso;
           return {
             type: "Feature",
             geometry: f.geometry,
-            properties: { iso, name },
+            properties: { iso, en, name: countryName(iso, en) },
           };
         });
       }
@@ -1207,7 +1442,7 @@
         style: createStyle(),
         center: [10, 22],
         zoom: 1.55,
-        minZoom: 1.1,
+        minZoom: 0,
         maxZoom: 11,
         attributionControl: false,
       });
@@ -1226,7 +1461,6 @@
           }
           wireInteractions();
           applyFlowVisibility();
-          startAnimLoop();
           resolve();
         });
       });
@@ -1257,7 +1491,6 @@
           map.setProjection({ type: "globe" });
         }
         map.jumpTo({ center, zoom });
-        lastDashStep = -1;
         applyFlowVisibility();
         if (lastState) updateMapData(lastState);
       });
@@ -1278,9 +1511,11 @@
       if (map) map.zoomOut({ duration: 220 });
     },
 
-    resetWorld() {
+    // Enquadra das Américas ao Extremo Oriente na área livre das cortinas
+    resetWorld(duration = 650) {
       if (!map) return;
-      map.flyTo({ center: [10, 22], zoom: 1.55, duration: 650 });
+      const narrow = map.getContainer().clientWidth < 700;
+      map.fitBounds(narrow ? [[-122, -35], [100, 70]] : [[-132, -38], [152, 72]], { padding: 8, duration });
     },
 
     flyToBounds(bbox) {
@@ -1318,10 +1553,10 @@
     },
 
     // Compensa as cortinas laterais sobrepostas ao mapa (centro visual do mapa livre)
-    setPadding(p) {
+    setPadding(p, duration = 350) {
       if (!map) return;
       const pad = { top: p.top || 0, bottom: p.bottom || 0, left: p.left || 0, right: p.right || 0 };
-      map.easeTo({ padding: pad, duration: 350 });
+      map.easeTo({ padding: pad, duration });
     },
   };
 })();

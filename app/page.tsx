@@ -23,7 +23,7 @@ export default function HomePage() {
               Geopolítica da Energia
             </h1>
             <p className="mt-3 text-sm sm:text-base text-content-secondary leading-relaxed">
-              Escolha um dos estudos interativos abaixo para explorar a cronologia histórica do petróleo, o mapa mundial integrado ou os atlas cartográficos da Rússia, do Brasil, do Oriente Médio e dos Estados Unidos.
+              Escolha um dos estudos interativos abaixo para explorar a cronologia histórica do petróleo, o atlas geográfico, o mapa mundial integrado ou os atlas cartográficos da Rússia, do Brasil, do Oriente Médio e dos Estados Unidos.
             </p>
           </div>
 
@@ -65,19 +65,19 @@ export default function HomePage() {
                   Atlas Geográfico Mundial
                 </h2>
                 <p className="mt-3 text-sm text-content-secondary leading-relaxed">
-                  Mapa-múndi focado em relevo hipsométrico, terreno 3D, topologia física (cordilheiras, picos, rios, estreitos) e 208 mapas de fronteiras históricas.
+                  Mapa-múndi de relevo, terreno 3D, cordilheiras, rios e estreitos, com fronteiras históricas e capítulos inspirados nos livros de geografia política de Tim Marshall.
                 </p>
               </div>
 
               <div className="mt-8 pt-5 border-t border-line-subtle flex items-center justify-between">
                 <span className="text-sm font-semibold text-content-primary inline-flex items-center gap-1.5">
-                  Explorar Relevo &amp; Fronteiras
+                  Acessar Atlas
                   <span className="transition-transform group-hover:translate-x-1" aria-hidden="true">
                     →
                   </span>
                 </span>
                 <span className="text-xs text-content-tertiary">
-                  Relevo 3D · 1299–Hoje
+                  Mapa &amp; Capítulos
                 </span>
               </div>
             </Link>
@@ -292,7 +292,26 @@ export default function HomePage() {
               className="group relative flex flex-col justify-between rounded-2xl border border-line bg-surface p-6 sm:p-8 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-line-strong hover:shadow-panel focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008542]"
             >
               <div>
-                <span className="block h-1 w-12 rounded-full bg-[#008542] mb-6" aria-hidden="true" />
+                <div className="flex items-center justify-between gap-4 mb-6">
+                  <span className="h-1 w-12 rounded-full bg-[#008542]" aria-hidden="true" />
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="w-5 h-5 text-[#008542] dark:text-[#34d399]"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 3c-2.6 3-2.6 15 0 18" />
+                    <path d="M12 3c2.6 3 2.6 15 0 18" />
+                    <path d="M3.5 9.5h17" />
+                    <path d="M3.5 14.5h17" />
+                  </svg>
+                </div>
+
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-content-tertiary">
                   Atlas Cartográfico · 1299–Hoje
                 </p>
@@ -310,7 +329,9 @@ export default function HomePage() {
                     →
                   </span>
                 </span>
-                <span className="text-xs text-content-tertiary">Versão inicial</span>
+                <span className="text-xs text-content-tertiary">
+                  Mapa &amp; Capítulos
+                </span>
               </div>
             </Link>
 

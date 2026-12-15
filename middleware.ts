@@ -1,37 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
+import { ADMIN_COOKIE, computeAdminToken, constantTimeEqual } from "@/lib/adminAuth";
 
 const PUBLIC_ADMIN_PATHS = ["/admin/login", "/api/admin/login"];
 const ALLOW_ADMIN_ONLINE = process.env.ALLOW_ADMIN_ONLINE === "1";
-
-/** Compute HMAC-SHA256 using Web Crypto API (Edge-compatible) */
-async function computeToken(secret: string, password: string): Promise<string> {
-  const enc = new TextEncoder();
-  const key = await crypto.subtle.importKey(
-    "raw",
-    enc.encode(secret),
-    { name: "HMAC", hash: "SHA-256" },
-    false,
-    ["sign"]
-  );
-  const sig = await crypto.subtle.sign("HMAC", key, enc.encode(password));
-  return Array.from(new Uint8Array(sig))
-    .map((b) => b.toString(16).padStart(2, "0"))
-    .join("");
-}
-
-/** Constant-time equality check over UTF-8 bytes (Edge-compatible) */
-function constantTimeEqual(a: string | undefined, b: string): boolean {
-  if (typeof a !== "string") return false;
-  const enc = new TextEncoder();
-  const bufA = enc.encode(a);
-  const bufB = enc.encode(b);
-  const len = Math.max(bufA.length, bufB.length);
-  let diff = bufA.length ^ bufB.length;
-  for (let i = 0; i < len; i++) {
-    diff |= (bufA[i] ?? 0) ^ (bufB[i] ?? 0);
-  }
-  return diff === 0;
-}
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -61,9 +32,9 @@ export async function middleware(request: NextRequest) {
     return new NextResponse("Service Unavailable", { status: 503 });
   }
 
-  const expected = await computeToken(secret, password);
+  const expected = await computeAdminToken(secret, password);
 
-  const token = request.cookies.get("admin_token")?.value;
+  const token = request.cookies.get(ADMIN_COOKIE)?.value;
   if (!constantTimeEqual(token, expected)) {
     if (pathname.startsWith("/api/")) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

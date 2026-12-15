@@ -629,6 +629,8 @@ function fzApply(){
   for(const id in T)if(map.getLayer(id))map.setLayoutProperty(id,"text-size",T[id]*q);
   ["c-lab","c-hov","h-lab","h-hov"].forEach(id=>map.getLayer(id)&&map.setLayoutProperty(id,"text-size",["*",["coalesce",["get","tz"],1],13.2*q]));
 }
+/* fitBounds soma o padding que já ficou no mapa (flyKz, globo); pede só a diferença */
+function fitPad(p){const c=map.getPadding(),o={};for(const k of ["top","bottom","left","right"])o[k]=Math.max(0,(p[k]||0)-(c[k]||0));return o;}
 function ws3Pad(){
   if(!document.body.classList.contains("ws3"))return{left:0,right:0};
   const cs=getComputedStyle(document.documentElement);
@@ -636,13 +638,14 @@ function ws3Pad(){
 }
 E.fz=()=>{fzApply();refresh();};
 E.cam=()=>map?{c:map.getCenter().toArray(),z:map.getZoom(),b:map.getBearing(),p:map.getPitch()}:null;
-E.setCam=c=>map&&c&&map.easeTo({center:c.c,zoom:c.z,bearing:c.b,pitch:c.p,duration:900});
-E.flyKz=function(ll,kz){if(!map)return;const z0=map.cameraForBounds(HOME,{padding:14}).zoom,w=$("#mapbox").clientWidth;
+E.setCam=c=>map&&c&&(E.free&&E.free(),1)&&map.easeTo({center:c.c,zoom:c.z,bearing:c.b,pitch:c.p,duration:900});
+E.flyKz=function(ll,kz){if(!map)return;E.free&&E.free();const z0=map.cameraForBounds(HOME,{padding:14}).zoom,w=$("#mapbox").clientWidth;
   const wp=ws3Pad(),padL=document.body.classList.contains("ws3")?wp.left:Math.round(w*.24),padR=document.body.classList.contains("ws3")?wp.right:0;
   map.easeTo({center:ll,zoom:Math.max(.6,Math.min(14,z0+Math.log2(kz))),padding:{left:padL,right:padR,top:0,bottom:0},duration:750});};
 E.test={fxStart,refresh,get V(){return fxPrev;},get map(){return map;}};
 E.trail=()=>{if(map&&E.on)refresh();};
 E.flyTrail=function(v,h){
+  E.free&&E.free();
   if(!map)return;
   const mob=matchMedia("(max-width:700px)").matches,box=$("#mapbox"),W=box.clientWidth,H=box.clientHeight;
   let padL=0,padR=0;
@@ -1065,8 +1068,7 @@ E.start=async function(){
     await loadLib();await loadFonts();await loadTopo();if(window.AtlasTopo)window.AtlasTopo.ensureUI();if(!glyphProto.done){glyphProto();glyphProto.done=1;}
     if(!map){
       if(!wtopo)wtopo=C.WT||await fetchJson(SHARED+"world_hi.json");
-      const wp0=ws3Pad();
-      const m=new maplibregl.Map({container:"mlmap",style:{version:8,glyphs:GLYPHS,sources:{},layers:[{id:"sea",type:"background",paint:{"background-color":col("--sea")}}]},bounds:MERC_DEF,fitBoundsOptions:{padding:{top:8,bottom:8,left:wp0.left+8,right:wp0.right+8}},minZoom:.6,maxZoom:14,attributionControl:false,renderWorldCopies:true});
+      const m=new maplibregl.Map({container:"mlmap",style:{version:8,glyphs:GLYPHS,sources:{},layers:[{id:"sea",type:"background",paint:{"background-color":col("--sea")}}]},bounds:MERC_DEF,fitBoundsOptions:{padding:8},minZoom:.6,maxZoom:14,attributionControl:false,renderWorldCopies:true});
       try{
         /* créditos completos concentrados em Fontes; barra de atribuição removida do mapa para liberar espaço */
         m.on("error",e=>{console.warn("[ml]",(e&&e.error&&e.error.message||String(e)).slice(0,220));});
@@ -1097,7 +1099,7 @@ E.start=async function(){
         matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(E.on){cc.clear();restyle();refresh();applyBase();}});
       }catch(initErr){try{m.remove();}catch(_){}map=window.__mlMap=null;STY=[];srcSig.clear();throw initErr;}
     }
-    E.on=true;curY=null;reqY=null;curP=null;mode="now";srcSig.clear();ui(true);map.resize();cc.clear();restyle();E.year(C.getYear());applyBase();
+    const first=!E.shown;E.on=true;curY=null;reqY=null;curP=null;mode="now";srcSig.clear();ui(true);map.resize();if(first){E.shown=true;holdRussia();}cc.clear();restyle();E.year(C.getYear());applyBase();
   }catch(err){console.error(err);E.on=false;$("#mlmap")&&($("#mlmap").hidden=true);ui(false);
     const p=document.createElement("div");p.id="mlErr";p.className="panel";p.style.cssText="left:50%;top:50%;transform:translate(-50%,-50%);max-width:420px;z-index:10";
     p.innerHTML='<b>Mapa interativo indisponível</b><p style="margin:6px 0 0">Não foi possível iniciar o MapLibre (este navegador ou ambiente está sem suporte a WebGL).</p>';
@@ -1105,7 +1107,7 @@ E.start=async function(){
   $("#lod").hidden=true;busy=false;
 };
 E.stop=function(){if(!E.on)return;E.on=false;C.untip();ui(false);const m=$("#map");if(m)m.style.visibility="";};
-E.fly=function(b){if(!map)return;const wp=ws3Pad();map.fitBounds(b,{padding:{top:14,bottom:14,left:wp.left+14,right:wp.right+14},duration:1200,essential:false});};
+E.fly=function(b){if(!map)return;E.free&&E.free();const wp=ws3Pad();map.fitBounds(b,{padding:fitPad({top:14,bottom:14,left:wp.left+14,right:wp.right+14}),duration:1200,essential:false});};
 
 /* ---------- controles: mesma resposta do modo Atual (zoom ×1,6 em 220 ms) ---------- */
 const ease=t=>1-Math.pow(1-t,3),STEP=Math.log2(1.6);
@@ -1118,8 +1120,16 @@ function centerRussia(dur){
     const z=Math.max(1.2,Math.min(2.4,Math.log2(Math.min(w,h)/210)));
     map.easeTo({center:[92,62],zoom:z,pitch:0,bearing:0,padding:pad,duration:dur||750});
   }else{
-    map.fitBounds(MERC_DEF,{padding:pad,pitch:0,bearing:0,duration:dur||750,essential:false});
+    map.fitBounds(MERC_DEF,{padding:fitPad(pad),pitch:0,bearing:0,duration:dur||750,essential:false});
   }
+}
+/* Enquadra a Rússia entre as cortinas enquanto o layout se ajusta na abertura; solta na primeira interação ou voo. */
+function holdRussia(){
+  const box=$("#mapbox"),fit=()=>{if(E.globe)centerRussia(1);else{const wp=ws3Pad();map.fitBounds(HOME,{padding:fitPad({top:44,bottom:44,left:wp.left+14,right:wp.right+14}),duration:0});}};
+  const ro=new ResizeObserver(()=>{if(!E.on||!box.clientHeight)return;map.resize();fit();});
+  const free=()=>{ro.disconnect();EVS.forEach(v=>document.removeEventListener(v,user,true));E.free=null;};
+  const EVS=["pointerdown","wheel","keydown"],user=e=>{if(box.contains(e.target)||e.type==="keydown")free();};
+  EVS.forEach(v=>document.addEventListener(v,user,true));E.free=free;ro.observe(box);fit();
 }
 function setProj(v){E.globe=v==="ortho";store.set("atlasProj",v);try{map.setProjection({type:E.globe?"globe":"mercator"});}catch(_){}ui(true);if(map){applyBase();centerRussia(750);map.triggerRepaint();}}
 document.addEventListener("click",e=>{

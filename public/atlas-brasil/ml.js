@@ -633,6 +633,8 @@ function fzApply(){
   ["c-lab","c-hov","h-lab","h-hov"].forEach(id=>map.getLayer(id)&&map.setLayoutProperty(id,"text-size",zs(k=>["*",["coalesce",["get","tz"],1],13.2*q*k])));
   ["c-br","h-emp-t"].forEach(id=>map.getLayer(id)&&map.setLayoutProperty(id,"text-size",zs(k=>T[id]*q*k)));
 }
+/* fitBounds soma o padding que já ficou no mapa (flyKz, globo); pede só a diferença */
+function fitPad(p){const c=map.getPadding(),o={};for(const k of ["top","bottom","left","right"])o[k]=Math.max(0,(p[k]||0)-(c[k]||0));return o;}
 function ws3Pad(){
   if(!document.body.classList.contains("ws3"))return{left:0,right:0};
   const cs=getComputedStyle(document.documentElement);
@@ -1078,8 +1080,7 @@ E.start=async function(){
     await loadLib();await loadFonts();await loadTopo();if(window.AtlasTopo)window.AtlasTopo.ensureUI();if(!glyphProto.done){glyphProto();glyphProto.done=1;}
     if(!map){
       if(!wtopo)wtopo=C.WT||await fetchJson(SHARED+"world_hi.json");
-      const wp0=ws3Pad();
-      const m=new maplibregl.Map({container:"mlmap",style:{version:8,glyphs:GLYPHS,sources:{},layers:[{id:"sea",type:"background",paint:{"background-color":col("--sea")}}]},bounds:MERC_DEF,fitBoundsOptions:{padding:{top:8,bottom:8,left:wp0.left+8,right:wp0.right+8}},minZoom:.6,maxZoom:14,attributionControl:false,renderWorldCopies:true});
+      const m=new maplibregl.Map({container:"mlmap",style:{version:8,glyphs:GLYPHS,sources:{},layers:[{id:"sea",type:"background",paint:{"background-color":col("--sea")}}]},bounds:MERC_DEF,fitBoundsOptions:{padding:8},minZoom:.6,maxZoom:14,attributionControl:false,renderWorldCopies:true});
       try{
         m.on("error",e=>{console.warn("[ml]",(e&&e.error&&e.error.message||String(e)).slice(0,220));});
         await new Promise((ok,no)=>{let done=false;const t=setTimeout(()=>{if(!done){done=true;no(new Error("Tempo esgotado ao iniciar o mapa WebGL."));}},12000);
@@ -1125,7 +1126,7 @@ E.start=async function(){
   $("#lod").hidden=true;busy=false;
 };
 E.stop=function(){if(!E.on)return;E.on=false;C.untip();ui(false);const m=$("#map");if(m)m.style.visibility="";};
-E.fly=function(b){if(!map)return;E.free&&E.free();const wp=ws3Pad();map.fitBounds(b,{padding:{top:14,bottom:14,left:wp.left+14,right:wp.right+14},duration:1200,essential:false});};
+E.fly=function(b){if(!map)return;E.free&&E.free();const wp=ws3Pad();map.fitBounds(b,{padding:fitPad({top:14,bottom:14,left:wp.left+14,right:wp.right+14}),duration:1200,essential:false});};
 
 /* ---------- controles ---------- */
 const ease=t=>1-Math.pow(1-t,3),STEP=Math.log2(1.6);
@@ -1138,7 +1139,7 @@ function centerBrazil(dur){
     const z=Math.max(1.2,Math.min(2.6,Math.log2(Math.min(w,h)/195)));
     map.easeTo({center:[-52,-14],zoom:z,pitch:0,bearing:0,padding:pad,duration:dur??750});
   }else{
-    map.fitBounds(BRFIT,{padding:pad,pitch:0,bearing:0,duration:dur??750,essential:false});
+    map.fitBounds(BRFIT,{padding:fitPad(pad),pitch:0,bearing:0,duration:dur??750,essential:false});
   }
 }
 /* Mantém o Brasil enquadrado enquanto o layout se ajusta na abertura; solta na primeira interação ou voo. */
