@@ -6,7 +6,7 @@ import { withBasePath } from "@/lib/basePath";
 
 const DEFAULT_THEME: ThemeConfig = {
   light: {
-    "bg-app": "#f5f3ee",
+    "bg-app": "#eef2f6",
     "bg-surface": "#ffffff",
     "bg-surface-alt": "#f3f4f6",
     "text-primary": "#111827",
