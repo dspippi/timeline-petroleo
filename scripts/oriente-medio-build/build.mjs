@@ -16,30 +16,40 @@ const topojson = require(path.join(ROOT, "public/atlas-shared/vendor/topojson-cl
 const BR = new Function(rd("public/atlas-brasil/data.js") + ";return {PRICE,PR,GASP,GASPI,COUNTRIES}")();
 const WP = JSON.parse(rd("public/atlas-shared/world_prod.json"));
 
-// ---------- produção: óleo em Mt/ano e gás em bcm/ano (unidades do motor) ----------
-const KO = 20.08, KG = 1000 / 365, BCM_POR_MTEP = 1.163;
+// ---------- produção: óleo em kbpd e gás em Mm³/d (mesmas unidades do world_prod.json e do EI) ----------
+const BCMD = 1000 / 365;
+const EI = JSON.parse(rd("scripts/world-build/ei_prod.json"));
 const r4 = (v) => Math.round(v * 1e4) / 1e4;
-function serie(nome, k, mult) {
+function serie(nome, k) {
   const d = WP.c[nome]?.[k];
   if (!d) return null;
   const o = {};
-  d[1].forEach((v, i) => { if (v != null) o[d[0] + i] = r4(v * mult); });
+  d[1].forEach((v, i) => { if (v != null) o[d[0] + i] = r4(v); });
   return o;
 }
-function denso(pts, div) { // interpola pontos esparsos ano a ano
+function denso(pts) { // interpola pontos esparsos ano a ano
   const o = {};
   for (let i = 1; i < pts.length; i++) {
     const [a, va] = pts[i - 1], [b, vb] = pts[i];
-    for (let y = a; y <= b; y++) o[y] = r4((va + (vb - va) * (y - a) / (b - a)) / div);
+    for (let y = a; y <= b; y++) o[y] = r4(va + (vb - va) * (y - a) / (b - a));
   }
+  return o;
+}
+// Omã e Bahrein: direto do EI 2026 (barris/dia; gás em bcm x 1000/365), mais o 2026 estimado de PROD_EXTRA
+function eiPais(nomeEI, k, extra) {
+  const src = EI[k === "o" ? "oil" : "gas"][nomeEI];
+  if (!src) return null;
+  const o = {};
+  for (const [y, v] of Object.entries(src)) if (v > 0) o[+y] = r4(k === "o" ? v : v * BCMD);
+  for (const [y, v] of extra || []) o[y] = v;
   return o;
 }
 const prod = {};
 for (const p of S.PAISES) {
-  const x = S.PROD_EXTRA[p.k];
-  prod[p.k] = x
-    ? { o: denso(x.o, KO), g: denso(x.g, KG), est: true }
-    : { o: serie(p.n, "o", 1), g: serie(p.n, "g", BCM_POR_MTEP), est: false };
+  const x = S.PROD_EXTRA[p.k], nEI = { om: "Oman", bh: "Bahrain" }[p.k];
+  if (x) {
+    prod[p.k] = { o: eiPais(nEI, "o", x.o) || denso(x.o), g: eiPais(nEI, "g", x.g) || denso(x.g), est: !EI.oil[nEI] };
+  } else prod[p.k] = { o: serie(p.n, "o"), g: serie(p.n, "g"), est: false };
   if (!prod[p.k].o || !prod[p.k].g) throw new Error("sem série de produção: " + p.n);
 }
 const soma = (k) => {
@@ -182,8 +192,8 @@ const CITIES = S.CIDADES.map(([n, lon, lat]) => ({ n, c: [lon, lat], f: 1299, t:
 // "bacias" = países, para o gráfico empilhado (sem geometria: nada é desenhado no mapa)
 const BASINS = S.PAISES.map((p) => ({ n: p.n, y: +Object.keys(prod[p.k].o)[0], grp: "Golfo", l: [p.v[0], p.v[1]], d: "" }));
 const BPROD = Object.fromEntries(S.PAISES.map((p) => [p.n, {
-  o: Object.entries(prod[p.k].o).map(([y, v]) => [+y, r4(v * KO)]),
-  g: Object.entries(prod[p.k].g).map(([y, v]) => [+y, r4(v * KG)]),
+  o: Object.entries(prod[p.k].o).map(([y, v]) => [+y, r4(v)]),
+  g: Object.entries(prod[p.k].g).map(([y, v]) => [+y, r4(v)]),
 }]));
 const DISC = Object.fromEntries(FIELDS.map((f) => [f.n, f.dy]));
 const EVENTS = Object.fromEntries(Object.entries(S.EVENTOS).map(([y, t]) => [y, `**${y}**: ${t}`]));
@@ -257,7 +267,7 @@ for (const f of FIELDS) {
   if (f.st !== "und" && f.st !== "dev" && !FPROD[f.n]) erros.push(`campo sem FPROD: ${f.n}`);
 }
 for (const p of S.PAISES) {
-  for (const [kind, mult] of [["oil", KO], ["gas", KG]]) {
+  for (const [kind, mult] of [["oil", 1], ["gas", 1]]) {
     const fs = FIELDS.filter((f) => f.k === p.k && f.t === kind && FPROD[f.n]);
     if (!fs.length) continue;
     const natMap = prod[p.k][kind === "oil" ? "o" : "g"];
@@ -284,7 +294,7 @@ for (const fn of Object.keys(SER.FLOW)) {
   if (!PIPES.some((p) => p.n === fn)) erros.push(`FLOW sem duto correspondente: ${fn}`);
 }
 
-// Empresas por país (óleo em Mt/ano, gás em bcm/ano) e soma regional
+// Empresas por país (óleo em kbpd, gás em Mm³/d) e soma regional
 const COMPPRODS = { "": {} };
 const COMPPRODS_G = { "": {} };
 const accReg = (dst, k, y, v) => {
@@ -333,13 +343,13 @@ for (const [fk, rows] of Object.entries(SER.TRADES)) {
   for (const r of rows) {
     if (r.oe) {
       const s = Object.values(r.oe).reduce((a, b) => a + b, 0);
-      const nat = (prod[fk]?.o[r.y] || 0) * KO;
+      const nat = prod[fk]?.o[r.y] || 0;
       const mult = fk === "" ? 1.09 : (fk === "bh" ? 1.04 : 1.06);
       to[r.y] = Math.round(fk === "bh" ? s * mult : Math.min(nat || s * mult, s * mult));
     }
     if (r.ge) {
       const s = Object.values(r.ge).reduce((a, b) => a + b, 0);
-      const nat = prod[fk]?.g[r.y] || 0;
+      const nat = (prod[fk]?.g[r.y] || 0) / BCMD; // exportações de gás seguem em bcm/ano
       tg[r.y] = r4(Math.min(nat || s * 1.04, s * 1.04));
     }
   }
@@ -393,4 +403,4 @@ fs.mkdirSync(OUT, { recursive: true });
 fs.writeFileSync(path.join(OUT, "data.js"), js);
 fs.writeFileSync(path.join(OUT, "rel.json"), JSON.stringify({ "": rel }));
 console.log(`data.js ${(js.length / 1024).toFixed(0)} KB · ${FIELDS.length} campos · ${PIPES.length} dutos`);
-console.log("Região, 2026 (est.):", Math.round(prod[""].o[2026] * KO), "kbpd de óleo;", Math.round(prod[""].g[2026] * KG), "Mm³/d de gás");
+console.log("Região, 2026 (est.):", Math.round(prod[""].o[2026]), "kbpd de óleo;", Math.round(prod[""].g[2026]), "Mm³/d de gás");

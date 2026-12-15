@@ -20,12 +20,13 @@ export const PAISES_EXTRA = {
   ye: "Iêmen",
 };
 
-// Omã e Bahrein não constam do Statistical Review usado em world_prod.json: pontos aproximados (óleo em kbpd, gás em Mm³/d).
+// Omã (petróleo e gás) e Bahrein (gás) estão no Statistical Review 2026 do EI e vêm de scripts/world-build/ei_prod.json (ver build.mjs).
+// Aqui ficam só o que o EI não traz: o petróleo do Bahrein (estimativa por pontos, em kbpd; EIA International Energy Statistics e relatórios da Bapco)
+// e o valor de 2026 de Omã e do Bahrein (projeção, kbpd e Mm³/d), já que o EI termina em 2025.
 export const PROD_EXTRA = {
-  om: { o: [[1967, 57], [1970, 332], [1975, 342], [1980, 283], [1985, 502], [1990, 695], [2000, 955], [2007, 715], [2010, 865], [2016, 1006], [2020, 951], [2025, 1000], [2026, 990]],
-        g: [[1980, 2], [1990, 7], [2000, 29], [2010, 80], [2018, 110], [2025, 120], [2026, 124]] },
+  om: { o: [[2026, 990]], g: [[2026, 124]] },
   bh: { o: [[1933, 1], [1938, 23], [1950, 30], [1960, 45], [1970, 77], [1980, 49], [1990, 42], [2000, 38], [2010, 45], [2020, 45], [2025, 40], [2026, 39]],
-        g: [[1950, 1], [1970, 2], [1980, 9], [1990, 16], [2000, 25], [2010, 36], [2020, 45], [2025, 48], [2026, 49]] },
+        g: [[2026, 49]] },
 };
 
 // Governantes: [nome, início, fim, título]. Anos fracionários = meados do ano.
