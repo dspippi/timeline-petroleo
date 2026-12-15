@@ -109,7 +109,7 @@ const ERAS = [
     "Maior produtor e exportador global",
     [
       "g.PM.BW|2022: **Guerra na Ucrânia faz do GNL americano âncora da Europa**. Com o corte do gás russo por duto, as cargas dos EUA dobram para o continente e os EUA se consolidam entre os maiores exportadores mundiais.|@2022;-10.0,45.0,2.2",
-      "p.PM.BW|2022: **Liberação histórica da SPR contém a disparada**. O governo Biden libera 180 milhões de barris das cavernas da Costa do Golfo ao longo de 2022, levando a reserva ao menor nível desde 1984.|@2022;-93.45,29.88,5.2",
+      "p.PM.BW|2022: **Liberação histórica da SPR contém a disparada**. O governo Biden libera 180 milhões de barris das cavernas da Costa do Golfo ao longo de 2022, levando a reserva ao menor nível desde 1983.|@2022;-93.45,29.88,5.2",
       "o.GM.B|2023–2024: **Megafusões consolidam o Permian e Haynesville**. ExxonMobil compra a Pioneer (US$ 60 bi), Chevron adquire a Hess, Diamondback absorve a Endeavor e a fusão Chesapeake–Southwestern cria a Expand Energy.|@2023;b:Permian (Midland / Delaware)",
       "o.OM.BW|2023–2025: **EUA superam 13 Mbpd de petróleo bruto e lideram o mundo**. Puxada pelo Permian (quase metade da produção nacional) e novos projetos no Golfo do México, a oferta ultrapassa Arábia Saudita e Rússia.|@2024;f:Permian — Bacia Midland",
       "f.GM.BW|2023–2025: **Liderança mundial em GNL e novos trens no Golfo**. Os EUA assumem o 1º lugar global em exportações de GNL com Sabine Pass, Freeport, Cameron, Calcasieu Pass e a entrada de Plaquemines.|@2024;-89.86,29.60,5.5",

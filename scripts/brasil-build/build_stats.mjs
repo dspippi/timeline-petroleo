@@ -816,7 +816,7 @@ const TRADE = [
     oi: { "Estados Unidos": 290, "Arábia Saudita": 90, "Argélia": 40, "Índia": 35 },
     oe: { "China": 685, "Estados Unidos": 180, "Países Baixos": 80, "Espanha": 70, "Chile": 60, "Portugal": 50, "Singapura": 55, "Coreia do Sul": 40, "Índia": 35, "Uruguai": 15 },
     gi: { "Estados Unidos": 7.8, "Bolívia": 7.11, "Catar": 1.5, "Trinidad e Tobago": 0.5, "Nigéria": 0.33 },
-    n: "Crise hídrica dispara importações recordes de GNL americano (10,1 bcm)"
+    n: "Crise hídrica leva o Brasil ao recorde de importação de GNL (10,1 bcm)"
   },
   {
     y: 2023,

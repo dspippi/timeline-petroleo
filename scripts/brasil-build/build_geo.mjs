@@ -278,7 +278,7 @@ function buildFields() {
       note: [
         "Descoberto em maio de 2010 pelo poço pioneiro Franco sob ≈ 1.900–2.200 m de lâmina d'água na Bacia de Santos, Búzios reúne espessas colunas carbonáticas do Pré-Sal com poços de altíssima vazão. Foi destinado à Petrobras na Cessão Onerosa (setembro de 2010) e iniciou produção comercial em abril de 2018 (P-74).",
         "Em novembro de 2019, o leilão do volume excedente da Cessão Onerosa de Búzios arrecadou bônus recorde de R$ 68,2 bilhões e formou o consórcio coparticipado entre Petrobras, as estatais chinesas CNOOC e CNPC e a União (via PPSA).",
-        "Com a entrada do FPSO Almirante Tamandaré (225 kbpd nominais) em fevereiro de 2025, Búzios superou Tupi em agosto de 2025 na liderança nacional, ultrapassou 1.000 kbpd em outubro e, reforçado pelas unidades P-78 (dez. 2025) e P-79 (2026), superou 1,1 milhão de barris/dia dentro de um plano de até 12 plataformas."
+        "Com a entrada do FPSO Almirante Tamandaré (225 kbpd nominais) em fevereiro de 2025, Búzios superou Tupi em agosto de 2025 na liderança nacional, ultrapassou 1.000 kbpd em outubro (marco diário; média do mês: 885 kbpd, ANP) e, reforçado pelas unidades P-78 (dez. 2025) e P-79 (2026), chegou a ≈ 1,19 milhão de barris/dia em setembro de 2026 (ANP), dentro de um plano de até 12 plataformas."
       ] },
     { n: "Mero (Libra)", campo: "MERO", aliases: ["MERO"], b: "Santos", t: "oil", dy: 2010, y: 2017,
       ops: [[2013, null, "Petrobras (38,6%), Shell (19,3%), TotalEnergies (19,3%), CNPC (9,65%), CNOOC (9,65%), PPSA", "partilha"]],
@@ -458,7 +458,7 @@ function buildFields() {
       ops: [[1963, 1997, "Petrobras", "mono"], [1997, 2022, "Petrobras", "conc"], [2022, null, "Carmo Energy (Grupo Cobra)", "abert"]],
       meta: "maior campo terrestre do Brasil em volume original de óleo",
       note: [
-        "Descoberto em outubro de 1963 em Sergipe com ≈ 1,15 bilhão de barris de óleo pesado in place, Carmópolis foi o primeiro gigante fora do Recôncavo Baiano, impulsionando métodos térmicos de recuperação (injeção de vapor). Em dezembro de 2022 o polo de onze campos terrestres foi transferido pela Petrobras à Carmo Energy."
+        "Descoberto em outubro de 1963 em Sergipe com ≈ 1,76 bilhão de barris de óleo equivalente *in place* (ANP), Carmópolis foi o primeiro gigante fora do Recôncavo Baiano, impulsionando métodos térmicos de recuperação (injeção de vapor). Em dezembro de 2022 o polo de onze campos terrestres foi transferido pela Petrobras à Carmo Energy."
       ] },
     { n: "Sergipe Águas Profundas (SEAP)", c: [-36.35, -11.35], b: "Sergipe-Alagoas", t: "oil", dy: 2012, y: null, st: "dev", lam: 2600,
       ops: [[2012, null, "Petrobras (SEAP I e II, blocos BM-SEAL-4, 10 e 11)", "conc"]],
