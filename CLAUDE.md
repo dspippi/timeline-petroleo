@@ -23,6 +23,10 @@ Valide com `npm test` e `npm run build` antes de dar push. `next build` precisa 
 
 **Next.js 14 App Router** — TypeScript, Tailwind CSS, no database. A home (`app/page.tsx`) é o índice dos estudos; a timeline fica em `/timeline`. URL pública em `lib/siteUrl.ts` (`NEXT_PUBLIC_SITE_URL`), usada pelos metadados, `app/sitemap.ts` e `app/robots.ts` (rota nova entra no sitemap à mão).
 
+### Fontes dos dados numéricos
+
+A tabela de quais fontes valem em cada situação está em `data/fontes-por-situacao.json` (mostrada em `/sources`) e em `docs/fontes-de-dados.md`. Origem congelada: pasta `Fontes de Dados` (Energy Institute 2026, BACI 202601, JODI, EIA, ANP, Global Energy Monitor); não altere números nos `data.js` sem registrar a fonte em `fontes.js`. Ao mudar uma fonte, atualize o JSON e o `.md`.
+
 ### Data layer
 
 Timeline data lives in JSON files:

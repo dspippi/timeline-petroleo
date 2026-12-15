@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { listSources, Source } from "@/lib/sources";
+import fontes from "@/data/fontes-por-situacao.json";
 
 function SourceIcon({ type }: { type: string }) {
   if (type === "book") {
@@ -71,6 +72,39 @@ export default function SourcesPage() {
               para construir a cronologia e os dados da Timeline do Petróleo. Outras referências estão disponíveis ao acessar cada evento.
             </p>
           </div>
+
+          <section aria-labelledby="fontes-por-situacao" className="space-y-3">
+            <h2 id="fontes-por-situacao" className="text-sm font-bold text-content-primary">
+              Fonte usada em cada situação
+            </h2>
+            <p className="text-sm text-content-tertiary">
+              Poucas fontes, em versão congelada ({fontes.bases.join("; ")}). Atualizado em {fontes.atualizado}.
+            </p>
+            <div className="overflow-x-auto rounded-xl border border-line bg-surface">
+              <table className="w-full text-left text-xs">
+                <thead className="bg-surface-alt text-content-tertiary uppercase tracking-wide">
+                  <tr>
+                    <th className="p-3">Situação</th>
+                    <th className="p-3">Fonte</th>
+                    <th className="p-3">Validação</th>
+                    <th className="p-3">Estado</th>
+                    <th className="p-3">Nível</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {fontes.linhas.map((l) => (
+                    <tr key={l.situacao} className="border-t border-line align-top text-content-secondary">
+                      <td className="p-3 font-medium text-content-primary">{l.situacao}</td>
+                      <td className="p-3">{l.fonte}</td>
+                      <td className="p-3">{l.validacao}</td>
+                      <td className="p-3">{l.estado}</td>
+                      <td className="p-3">{l.nivel}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
 
           <div className="grid gap-4 md:grid-cols-2">
             {sources.map((source) => (

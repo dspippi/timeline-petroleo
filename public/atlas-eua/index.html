@@ -608,7 +608,7 @@ body.no-fx #cFx,body.no-fx label.opt:has(#cFx),.ly:has(#lPlat){display:none!impo
    <ul>
     <li><b>Petróleo e gás:</b> U.S. Energy Information Administration (EIA), <i>Statistical Review of World Energy</i> 2026 (Energy Institute, EI), Texas Railroad Commission (RRC) e registros históricos desde Titusville (1859).</li>
     <li><b>Empresas, bacias e campos:</b> EIA, Texas RRC, BOEM (Golfo do México), Alaska DNR, FERC e relatórios anuais das operadoras; séries intermediárias interpoladas.</li>
-    <li><b>Preços:</b> Brent: Our World in Data/EIA (até 1986) e EIA (preço mensal, desde 1987); WTI: EIA / Energy Institute. Gás natural: <b>Henry Hub</b> (EIA / FRED, desde 1990), TTF / fronteira alemã (Europa) e JKM (GNL Ásia).</li>
+    <li><b>Preços:</b> Brent: Energy Institute (até 1986) e EIA (preço mensal, desde 1987); WTI: EIA / Energy Institute. Gás natural: <b>Henry Hub</b> (EIA / FRED, desde 1990), TTF / fronteira alemã (Europa) e JKM (GNL Ásia).</li>
     <li><b>Comércio e fluxos:</b> EIA (importações e exportações de petróleo bruto, derivados e GNL), FERC (terminais de liquefação) e Departamento de Energia (DOE).</li>
    </ul>
    <h4>Mapas e imagens</h4>
@@ -2095,9 +2095,9 @@ function chartSrcText(){const y=Math.min(COMMIT??YEAR,2026),F=CF==="g"?"gás":"p
  if(CMODE==="s"&&window.fluxosFonte)return window.fluxosFonte();
  if(CMODE==="t"){const sr=tsrc(y);return `<b>Comércio de ${F} em ${y}.</b> Fonte: ${esc(CF==="g"?sr[2]:sr[1])}.`;}
  if(CMODE==="b")return "<b>Produção por bacia.</b> As 12 bacias e regiões produtoras dos Estados Unidos (Apalaches, Haynesville, Permian, Eagle Ford, Barnett, East Texas, Anadarko, Williston, DJ/Niobrara, Golfo do México, Alasca e Califórnia), com dados EIA e estimativas históricas (≈).";
- if(CMODE==="w")return "<b>Produção mundial por país.</b> Energy Institute, <i>Statistical Review of World Energy</i>, via Our World in Data (dados até 2025; estimativas 2026 via EIA STEO/OPEP; antes de 1965, The Shift Data Portal). Petróleo em kbpd (barris por dia, com condensado e LGN); gás em Mm³/d (bcm × 1000/365). Destaque para os <b>Estados Unidos</b> ao lado de Arábia Saudita, Rússia (URSS tracejada até 1991) e China.";
+ if(CMODE==="w")return "<b>Produção mundial por país.</b> Energy Institute, <i>Statistical Review of World Energy</i> (dados até 2025; estimativas 2026 via EIA STEO/OPEP; antes de 1965, The Shift Data Portal). Petróleo em kbpd (barris por dia, com condensado e LGN); gás em Mm³/d (bcm × 1000/365). Destaque para os <b>Estados Unidos</b> ao lado de Arábia Saudita, Rússia (URSS tracejada até 1991) e China.";
  if(CMODE==="e")return "<b>Produção por empresa nos EUA.</b> Participação estimada por operadora histórica e companhias atuais (Standard Oil, ExxonMobil, Chevron, ConocoPhillips, Occidental, EOG, EQT, Expand, Cheniere, Devon, Diamondback, Shell, BP, Texaco, Venture Global); “Outras” completa o total nacional.";
- return "<b>Geral.</b> Produção de petróleo e gás dos Estados Unidos: EIA e Energy Institute (Statistical Review 2026). Brent: Our World in Data/EIA (até 1986) e EIA (preço mensal, desde 1987). Gás natural: Henry Hub (EIA, desde 1990), Europa (fronteira alemã/TTF) e JKM (Ásia).";}
+ return "<b>Geral.</b> Produção de petróleo e gás dos Estados Unidos: EIA e Energy Institute (Statistical Review 2026). Brent: Energy Institute (até 1986) e EIA (preço mensal, desde 1987). Gás natural: Henry Hub (EIA, desde 1990), Europa (fronteira alemã/TTF) e JKM (Ásia).";}
 {const pop=document.createElement("div");pop.id="srcpop";pop.hidden=true;pop.setAttribute("role","dialog");document.body.appendChild(pop);
  document.addEventListener("click",e=>{const b=e.target.closest(".srcb");if(!b){if(!e.target.closest("#srcpop"))pop.hidden=true;return;}
   e.stopPropagation();const html=b.id==="chartSrc"?chartSrcText():b.dataset.src;if(!pop.hidden&&pop.__b===b){pop.hidden=true;return;}

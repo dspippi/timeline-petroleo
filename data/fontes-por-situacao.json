@@ -1,0 +1,104 @@
+{
+  "atualizado": "2026-12-15",
+  "bases": [
+    "Energy Institute Statistical Review 2026",
+    "CEPII BACI 202601",
+    "JODI-Oil Extended Primary (baixado em 15/12/2026)",
+    "EIA (preços diários, baixado em 15/12/2026)",
+    "ANP dados abertos (baixado em 15/12/2026)",
+    "Global Energy Monitor GOIT 2026-06 e GGIT 2026-10"
+  ],
+  "linhas": [
+    {
+      "situacao": "Produção de petróleo e gás por país, 1965 (petróleo) e 1970 (gás) a 2025",
+      "fonte": "Energy Institute, Statistical Review 2026",
+      "validacao": "JODI (mensal, 2002 em diante)",
+      "estado": "Em uso",
+      "nivel": "Oficial"
+    },
+    {
+      "situacao": "Produção antes de 1965 (petróleo) e 1970 (gás)",
+      "fonte": "The Shift Data Portal (convertido de Mtep); EIA e Census nos EUA; IBGE e Petrobras no Brasil",
+      "validacao": "—",
+      "estado": "Em uso, com aviso de quebra de série; Brasil e Rússia antes de 1970 ainda divergem entre atlas e Mundo",
+      "nivel": "Oficial, histórico misto"
+    },
+    {
+      "situacao": "Produção de 2026",
+      "fonte": "Projeção rotulada (EIA STEO, ANP, OPEP); sem cópia do ano anterior",
+      "validacao": "—",
+      "estado": "Em uso",
+      "nivel": "Estimativa"
+    },
+    {
+      "situacao": "Preço do petróleo, média anual",
+      "fonte": "Energy Institute até 1986; EIA Brent spot desde maio de 1987",
+      "validacao": "—",
+      "estado": "Em uso",
+      "nivel": "Oficial"
+    },
+    {
+      "situacao": "Preço do petróleo, mensal e diário (Brent, WTI)",
+      "fonte": "EIA",
+      "validacao": "Energy Institute (anual)",
+      "estado": "Em uso (mensal); diário adotado, migração pendente",
+      "nivel": "Oficial"
+    },
+    {
+      "situacao": "Preço do gás natural",
+      "fonte": "Energy Institute (TTF, JKM) e EIA (Henry Hub)",
+      "validacao": "—",
+      "estado": "Em uso parcial; FMI/FRED 1992–2015 a substituir",
+      "nivel": "Oficial"
+    },
+    {
+      "situacao": "Comércio entre países, 1995–2024",
+      "fonte": "CEPII BACI, versão 202601 (HS 2709 bruto, 2710 derivados, 2711 gás)",
+      "validacao": "Energy Institute (por região) e JODI; alerta acima de 15% de divergência",
+      "estado": "Adotada; migração pendente (hoje estimativas do atlas e UN Comtrade no Oriente Médio)",
+      "nivel": "Oficial, espelho"
+    },
+    {
+      "situacao": "Comércio em 2025",
+      "fonte": "Energy Institute, por região de destino",
+      "validacao": "—",
+      "estado": "Adotada; migração pendente",
+      "nivel": "Oficial"
+    },
+    {
+      "situacao": "Brasil: produção e comércio detalhados",
+      "fonte": "ANP, dados abertos",
+      "validacao": "Energy Institute",
+      "estado": "Em uso parcial",
+      "nivel": "Oficial"
+    },
+    {
+      "situacao": "Dutos e terminais de GNL: capacidade e traçado",
+      "fonte": "Global Energy Monitor (GOIT jun/2026, GGIT out/2026)",
+      "validacao": "—",
+      "estado": "Adotada; fluxos médios anuais continuam estimados",
+      "nivel": "Oficial (capacidade); estimativa (fluxo)"
+    },
+    {
+      "situacao": "Produção por bacia, campo e empresa fora do Brasil e dos EUA",
+      "fonte": "Relatórios anuais das operadoras e das estatais",
+      "validacao": "—",
+      "estado": "Em uso",
+      "nivel": "Estimativa, interpolada entre âncoras"
+    },
+    {
+      "situacao": "Câmbio",
+      "fonte": "Banco Central do Brasil, OECD e FMI; série única a definir",
+      "validacao": "—",
+      "estado": "Pendente",
+      "nivel": "Oficial / estimativa"
+    },
+    {
+      "situacao": "Eventos da timeline",
+      "fonte": "Link da Wikipedia por evento; fonte por evento a registrar",
+      "validacao": "—",
+      "estado": "Pendente",
+      "nivel": "Referência"
+    }
+  ]
+}

@@ -605,9 +605,9 @@ body{}
    <h3>Fontes e notas · Golfo Pérsico (1299–hoje)</h3>
    <h4>Dados</h4>
    <ul>
-    <li><b>Produção:</b> <i>Statistical Review of World Energy</i> 2026 (Energy Institute, EI), 1965–2024. Antes de 1965, EI via Our World in Data e The Shift Data Portal; gás de 1955–1969 estimado a partir da OPEP. Omã e Bahrein incluem estimativas.</li>
+    <li><b>Produção:</b> <i>Statistical Review of World Energy</i> 2026 (Energy Institute, EI), 1965–2025. Antes de 1965, The Shift Data Portal; gás de 1955–1969 estimado a partir da OPEP. Omã e Bahrein incluem estimativas.</li>
     <li><b>Empresas e campos:</b> Saudi Aramco, NIOC, SOMO, KPC, ADNOC, QatarEnergy, PDO e Bapco; valores aproximados.</li>
-    <li><b>Preços e câmbio:</b> Brent: Our World in Data/EIA (até 1986) e EIA (preço mensal, desde 1987); TTF e JKM: EI. Câmbio: FMI e bancos centrais (aproximado).</li>
+    <li><b>Preços e câmbio:</b> Brent: Energy Institute (até 1986) e EIA (preço mensal, desde 1987); TTF e JKM: EI. Câmbio: FMI e bancos centrais (aproximado).</li>
     <li><b>Comércio:</b> OPEP (<i>Annual Statistical Bulletin</i>), IEA, EI, JODI, Kpler e GIIGNL (GNL); por país, sempre aproximado.</li>
     <li><b>Dutos e fluxos:</b> estimativa pela capacidade dos dutos e pelo balanço regional.</li>
    </ul>
@@ -2103,10 +2103,10 @@ function srcBtn(html){return `<button type="button" class="srcb" data-src="${esc
 function chartSrcText(){const y=Math.min(COMMIT??YEAR,2026),F=CF==="g"?"gás":"petróleo";
  if(CMODE==="s"&&window.fluxosFonte)return window.fluxosFonte();
  if(CMODE==="t"){const sr=tsrc(y);return `<b>Comércio de ${F} em ${y}.</b> Fonte: ${esc(CF==="g"?sr[2]:sr[1])}.`;}
- if(CMODE==="b")return "<b>Produção por país.</b> Soma empilhada dos oito países do Golfo Pérsico (Energy Institute via Our World in Data; Omã e Bahrein incluem estimativas históricas).";
- if(CMODE==="w")return "<b>Produção mundial por país.</b> Energy Institute, <i>Statistical Review of World Energy</i>, via Our World in Data (dados até 2025; estimativas 2026 via EIA STEO/ANP/OPEP; antes de 1965, The Shift Data Portal). Petróleo em kbpd (barris por dia, com condensado e LGN); gás em Mm³/d (bcm × 1000/365). Destaque para <b>"+HIL+"</b> ao lado de EUA, Arábia Saudita e Rússia (URSS tracejada até 1991).";
+ if(CMODE==="b")return "<b>Produção por país.</b> Soma empilhada dos oito países do Golfo Pérsico: Arábia Saudita, Irã, Iraque, Kuwait, Emirados, Catar, Omã e Bahrein (Energy Institute; Omã e Bahrein incluem estimativas históricas). Não é o total “Middle East” do Energy Institute (31.116 kbpd em 2025), que inclui também Síria, Iêmen e outros.";
+ if(CMODE==="w")return "<b>Produção mundial por país.</b> Energy Institute, <i>Statistical Review of World Energy</i> (dados até 2025; estimativas 2026 via EIA STEO/ANP/OPEP; antes de 1965, The Shift Data Portal). Petróleo em kbpd (barris por dia, com condensado e LGN); gás em Mm³/d (bcm × 1000/365). Destaque para <b>"+HIL+"</b> ao lado de EUA, Arábia Saudita e Rússia (URSS tracejada até 1991).";
  if(CMODE==="e")return "<b>Produção por empresa.</b> Participação estimada por operadora histórica e estatal nacional (Aramco, NIOC, INOC, KPC, ADNOC, QatarEnergy, PDO, Bapco e antigas concessionárias); “Outras” completa o total.";
- return "<b>Geral.</b> Produção de petróleo e gás: Energy Institute (via Our World in Data); Omã e Bahrein são estimativas. Brent: Our World in Data/EIA (até 1986) e EIA (preço mensal, desde 1987).";}
+ return "<b>Geral.</b> Produção de petróleo e gás dos oito países do Golfo: Energy Institute; Omã e Bahrein são estimativas. Brent: Energy Institute (até 1986) e EIA (preço mensal, desde 1987).";}
 {const pop=document.createElement("div");pop.id="srcpop";pop.hidden=true;pop.setAttribute("role","dialog");document.body.appendChild(pop);
  document.addEventListener("click",e=>{const b=e.target.closest(".srcb");if(!b){if(!e.target.closest("#srcpop"))pop.hidden=true;return;}
   e.stopPropagation();const html=b.id==="chartSrc"?chartSrcText():b.dataset.src;if(!pop.hidden&&pop.__b===b){pop.hidden=true;return;}

@@ -3,6 +3,7 @@
    tipo: "of" = dado oficial publicado; "est" = estimativa (≈); "conf" = valor oficial, fonte exata a registrar. */
 var FONTES={
  FMI:{n:"FMI, série “Natural gas, EU” (via FRED)",d:"Preço de importação na fronteira alemã, indexado ao petróleo, 1992–2015; desde 2016 vale o TTF (Energy Institute)."},
+ EIA:{n:"U.S. Energy Information Administration (EIA) — Spot Prices, Brent (RBRTE)",d:"Preço spot do Brent, série mensal; vale desde maio de 1987. Antes disso, a série emendada do Energy Institute (até 1986). A média de 1987 usa só maio a dezembro."},
  EI:{n:"Energy Institute, Statistical Review of World Energy 2026",d:"Arábia Saudita, Irã, Iraque, Kuwait, Emirados, Catar e Omã (petróleo e gás) e Bahrein (gás): Produção em barris/dia (aba Oil Production - barrels: petróleo bruto, condensado e LGN) e gás natural comercializado em bcm (Gas Production - Bcm), convertido em Mm³/d (× 1000/365); biocombustíveis em kboed; preços internacionais (Brent emendado) e gás (TTF/UE e JKM). O petróleo do Bahrein não consta do EI: estimativa por pontos (EIA International Energy Statistics e relatórios da Bapco)."},
  OWID:{n:"The Shift Data Portal (antes de 1965 para petróleo e de 1970 para gás); Energy Institute depois",d:"Usado no gráfico Mundo: antes do início da série do Energy Institute, vem em Mtep (TWh) e foi convertido uma vez para kbpd (× 20,08) e Mm³/d (× 3,1863). Na troca de fonte (1965 e 1970) há um aviso no gráfico."},
  OPEC:{n:"OPEP — Annual Statistical Bulletin",d:"Histórico de produção, exportações e capacidade dos países membros do Golfo Pérsico. Exportações de petróleo bruto 1980–2025: Annual Statistical Bulletin 2026, Table 5.2 (kbpd; pode incluir condensado de campo e volumes em trânsito); Omã, que não é membro, consta da mesma tabela. Os parceiros do UN Comtrade dividem esse total; a diferença é \"outros/não informado\"."},
@@ -17,7 +18,7 @@ var FONTES={
 var SERIES_SRC={
  OIL:[[1912,1964,"OWID","of"],[1965,2025,"EI","of"],[2026,2026,"EI","est"]],
  GAS:[[1955,1969,"OPEC","est"],[1970,2025,"EI","of"],[2026,2026,"EI","est"]],
- PRICE:[[1900,2024,"EI","of"],[2025,2025,"EI", "of"]],
+ PRICE:[[1900,1986,"EI","of"],[1987,2025,"EIA","of"],[2026,2026,"EIA","est"]],
  FX:[[1970,2025,"IMF","est"]],
  GASEU: [[1992, 2015, "FMI", "of"],[2016,2025,"EI","of"]],
  JKM:[[2009,2025,"EI","of"]],

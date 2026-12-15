@@ -989,7 +989,7 @@
           <div class="wp-hdr">
             <div>
               <h3>Top 10 · ${state.year}</h3>
-              <div style="font-size:10.5px;color:var(--mute)">Unidade: Mtep${worldTot ? ` · Mundo: ${fmtNum(worldTot, 0)} Mtep` : ""}</div>
+              <div style="font-size:10.5px;color:var(--mute)">Unidade: ${fuel === "o" ? "kbpd" : "Mm³/d"}${worldTot ? ` · Mundo: ${fmtNum(worldTot, 0)} ${fuel === "o" ? "kbpd" : "Mm³/d"}` : ""}</div>
             </div>
             <div class="seg">
               <button type="button" class="${fuel === "o" ? "on" : ""}" data-wpfuel="o">Petróleo</button>

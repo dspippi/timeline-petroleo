@@ -54,14 +54,12 @@ for (const p of S.PAISES) {
 }
 const soma = (k) => {
   const o = {};
-  for (const p of S.PAISES) for (const [y, v] of Object.entries(prod[p.k][k])) o[y] = r4((o[y] || 0) + v);
+  const n = {};
+  for (const p of S.PAISES) for (const [y, v] of Object.entries(prod[p.k][k])) { o[y] = r4((o[y] || 0) + v); n[y] = (n[y] || 0) + 1; }
+  for (const y of Object.keys(o)) if (+y >= 2025 && n[y] < S.PAISES.length) delete o[y]; // 2025 em diante só com os oito países
   return o;
 };
-// preenche eventuais lacunas de 2025/2026 com o último valor conhecido (antes de somar a região)
-for (const x of Object.values(prod)) for (const k of ["o", "g"]) {
-  if (x[k][2025] == null) x[k][2025] = x[k][2024];
-  if (x[k][2026] == null) x[k][2026] = x[k][2025];
-}
+// Sem preenchimento: ano sem valor do país fica sem valor (não repete o ano anterior). A soma da região só existe nos anos em que os oito países têm valor.
 prod[""] = { o: soma("o"), g: soma("g") };
 
 // ---------- entidades no formato do motor ----------
@@ -419,4 +417,4 @@ fs.mkdirSync(OUT, { recursive: true });
 fs.writeFileSync(path.join(OUT, "data.js"), js);
 fs.writeFileSync(path.join(OUT, "rel.json"), JSON.stringify({ "": rel }));
 console.log(`data.js ${(js.length / 1024).toFixed(0)} KB · ${FIELDS.length} campos · ${PIPES.length} dutos`);
-console.log("Região, 2026 (est.):", Math.round(prod[""].o[2026]), "kbpd de óleo;", Math.round(prod[""].g[2026]), "Mm³/d de gás");
+console.log("Região, 2026 (est.):", prod[""].o[2026] == null ? "sem total de óleo (falta país)" : Math.round(prod[""].o[2026]) + " kbpd de óleo;", Math.round(prod[""].g[2026]), "Mm³/d de gás");

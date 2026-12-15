@@ -606,7 +606,7 @@ html #bv .bv-globe .br{fill:var(--br);stroke:var(--brEdge)}
     <li><b>Petróleo:</b> IBGE (1939–1952), Petrobras (1953–1964), <i>Statistical Review of World Energy</i> 2026 (Energy Institute, EI), 1965–2024, e ANP (2025, estimativa).</li>
     <li><b>Gás e biocombustíveis:</b> gás: Petrobras (1955–1969, estimativa), EI (1970–2024) e ANP (2025). Biocombustíveis: EI e EPE.</li>
     <li><b>Empresas, bacias e campos:</b> Petrobras, demais operadoras e boletins da ANP; anos intermediários interpolados.</li>
-    <li><b>Preços e câmbio:</b> Brent: Our World in Data/EIA (até 1986) e EIA (preço mensal, desde 1987); gás na Europa e JKM: EI. R$ por dólar: Banco Central (PTAX), desde 1994.</li>
+    <li><b>Preços e câmbio:</b> Brent: Energy Institute (até 1986) e EIA (preço mensal, desde 1987); gás na Europa e JKM: EI. R$ por dólar: Banco Central (PTAX), desde 1994.</li>
     <li><b>Comércio:</b> Petrobras e ANP (até 1996), MDIC/Comex Stat (1997+); gás: EI e EPE.</li>
     <li><b>Dutos e fluxos:</b> ANP, Petrobras, Transpetro, TAG, NTS e TBG; sem série publicada, estimativa pela capacidade.</li>
    </ul>
@@ -2084,9 +2084,9 @@ function chartSrcText(){const y=Math.min(COMMIT??YEAR,2026),F=CF==="g"?"gás":"p
  if(CMODE==="s"&&window.fluxosFonte)return window.fluxosFonte();
  if(CMODE==="t"){const sr=tsrc(y);return `<b>Comércio de ${F} em ${y}.</b> Fonte: ${esc(CF==="g"?sr[2]:sr[1])}.`;}
  if(CMODE==="b")return "<b>Produção por bacia.</b> Bacias sedimentares brasileiras (Santos, Campos, Espírito Santo, Recôncavo, Sergipe-Alagoas, Potiguar, Solimões, Parnaíba e outras), com séries da ANP e estimativas históricas interpoladas (≈).";
- if(CMODE==="w")return "<b>Produção mundial por país.</b> Energy Institute, <i>Statistical Review of World Energy</i>, via Our World in Data (dados até 2025; estimativas 2026 via EIA STEO/ANP/OPEP; antes de 1965, The Shift Data Portal). Petróleo em kbpd (barris por dia, com condensado e LGN); gás em Mm³/d (bcm × 1000/365). Destaque em verde para o <b>Brasil</b> ao lado de EUA, Arábia Saudita e Rússia (URSS tracejada até 1991).";
+ if(CMODE==="w")return "<b>Produção mundial por país.</b> Energy Institute, <i>Statistical Review of World Energy</i> (dados até 2025; estimativas 2026 via EIA STEO/ANP/OPEP; antes de 1965, The Shift Data Portal). Petróleo em kbpd (barris por dia, com condensado e LGN); gás em Mm³/d (bcm × 1000/365). Destaque em verde para o <b>Brasil</b> ao lado de EUA, Arábia Saudita e Rússia (URSS tracejada até 1991).";
  if(CMODE==="e")return "<b>Produção por empresa no Brasil.</b> Série por empresa operadora no petróleo (ANP / relatórios anuais) e agregação por campos no gás; “Outras” completa o total nacional.";
- return "<b>Geral.</b> Produção de petróleo e gás do Brasil: ANP, EPE, CNP (1939–1953) e Energy Institute (Statistical Review 2026). Brent: Our World in Data/EIA (até 1986) e EIA (preço mensal, desde 1987). Câmbio (R$/US$): Banco Central do Brasil. Gás na Europa: FMI via FRED (1992–2015) e TTF (2016+); JKM: Energy Institute.";}
+ return "<b>Geral.</b> Produção de petróleo e gás do Brasil: ANP, EPE, CNP (1939–1953) e Energy Institute (Statistical Review 2026). Brent: Energy Institute (até 1986) e EIA (preço mensal, desde 1987). Câmbio (R$/US$): Banco Central do Brasil. Gás na Europa: FMI via FRED (1992–2015) e TTF (2016+); JKM: Energy Institute.";}
 {const pop=document.createElement("div");pop.id="srcpop";pop.hidden=true;pop.setAttribute("role","dialog");document.body.appendChild(pop);
  document.addEventListener("click",e=>{const b=e.target.closest(".srcb");if(!b){if(!e.target.closest("#srcpop"))pop.hidden=true;return;}
   e.stopPropagation();const html=b.id==="chartSrc"?chartSrcText():b.dataset.src;if(!pop.hidden&&pop.__b===b){pop.hidden=true;return;}

@@ -134,8 +134,8 @@
       </div>
       <div class="lp-kpis">
         <div class="lp-kpi"><div class="k">Brent</div><div><span class="v" id="kpBrent">—</span><span class="u">US$/b</span></div><div class="d eq" id="kpBrentD"></div></div>
-        <div class="lp-kpi"><div class="k">Petróleo mundial</div><div><span class="v" id="kpOil">—</span><span class="u">Mtep</span></div><div class="d eq" id="kpOilD"></div></div>
-        <div class="lp-kpi"><div class="k">Gás mundial</div><div><span class="v" id="kpGas">—</span><span class="u">Mtep</span></div><div class="d eq" id="kpGasD"></div></div>
+        <div class="lp-kpi"><div class="k">Petróleo mundial</div><div><span class="v" id="kpOil">—</span><span class="u">kbpd</span></div><div class="d eq" id="kpOilD"></div></div>
+        <div class="lp-kpi"><div class="k">Gás mundial</div><div><span class="v" id="kpGas">—</span><span class="u">Mm³/d</span></div><div class="d eq" id="kpGasD"></div></div>
         <div class="lp-kpi"><div class="k">Ativos no mapa</div><div><span class="v" id="kpAssets">—</span></div><div class="d eq" id="kpAssetsD"></div></div>
         <div class="lp-spark"><svg viewBox="0 0 270 46" id="lpSpark" preserveAspectRatio="none" aria-hidden="true"></svg></div>
       </div>
@@ -345,7 +345,7 @@
       <section class="an-sec">
         <h4><span>Corrida de produtores</span>
           <span class="seg"><button type="button" data-anf="o" class="on">Petróleo</button><button type="button" data-anf="g">Gás</button></span></h4>
-        <p class="an-sub" id="anRaceSub">Top 8 do ano · Mtep</p>
+        <p class="an-sub" id="anRaceSub">Top 8 do ano · kbpd (petróleo) ou Mm³/d (gás)</p>
         <div class="an-race" id="anRace"></div>
         <div class="an-stat" id="anStat"></div>
       </section>
@@ -550,7 +550,7 @@
     const top = rows.slice(0, 8);
     const max = top[0]?.v || 1;
     box.style.height = Math.max(top.length, 1) * ROW_H + "px";
-    an.root.querySelector("#anRaceSub").textContent = `Top 8 em ${y} · Mtep (${fuel === "o" ? "petróleo" : "gás"})`;
+    an.root.querySelector("#anRaceSub").textContent = `Top 8 em ${y} · ${fuel === "o" ? "kbpd (petróleo)" : "Mm³/d (gás)"}`;
     const keep = new Set(top.map((r) => r.name));
     for (const [name, node] of an.rows) {
       if (!keep.has(name)) {
