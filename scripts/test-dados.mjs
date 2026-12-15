@@ -1,0 +1,41 @@
+// Confere os atlas contra o Energy Institute 2026 (scripts/world-build/ei_prod.json) e impede que a conversão de produção volte (auditoria 2026-12).
+// Uso: npm run test:dados. Tolerância 0,5%; anos 2026 (projeção) e séries antes do início do EI ficam de fora.
+import fs from "fs"; import path from "path"; import { fileURLToPath } from "url";
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+const rd = f => fs.readFileSync(path.join(ROOT, f), "utf8");
+const EI = JSON.parse(rd("scripts/world-build/ei_prod.json")), WP = JSON.parse(rd("public/atlas-shared/world_prod.json"));
+const BC = 1000 / 365; let fails = 0, checks = 0;
+const bad = m => { fails++; if (fails < 40) console.log("FAIL:", m); };
+const near = (a, b) => Math.abs(a - b) <= 0.005 * Math.abs(b) + 0.06;
+const obj = (src, n) => { const m = src.match(new RegExp("^const " + n + "=(\\{.*?\\});", "m")); return m ? new Function("return " + m[1])() : null; };
+const eiv = (k, n, y) => { const v = EI[k][n]?.[String(y)]; return typeof v === "number" && v !== 0 ? v : null; };
+// 1) world_prod.json
+const MAP = { "Estados Unidos": "US", "Brasil": "Brazil", "Rússia": "Russian Federation", "Arábia Saudita": "Saudi Arabia", "Irã": "Iran", "Iraque": "Iraq", "Kuwait": "Kuwait", "Emirados Árabes": "United Arab Emirates", "Catar": "Qatar", "China": "China", "Canadá": "Canada", "Noruega": "Norway", "Venezuela": "Venezuela", "Mundo": "Total World" };
+for (const [pt, en] of Object.entries(MAP)) for (const k of ["o", "g"]) {
+  const s = WP.c[pt]?.[k]; if (!s) continue;
+  for (let y = k === "o" ? 1965 : 1970; y <= 2025; y++) {
+    const e = eiv(k === "o" ? "oil" : "gas", en, y), v = s[1][y - s[0]]; if (e == null || v == null) continue;
+    checks++; if (!near(v, k === "o" ? e : e * BC)) bad(`world_prod ${pt} ${k} ${y}: ${v} != EI ${k === "o" ? e : e * BC}`);
+  }
+}
+// 2) data.js dos atlas de país
+const spec = { brasil: ["Brazil", 1965, 1970], eua: ["US", 1965, 1970], russia: ["Russian Federation", 1985, 1985] };
+for (const [a, [en, yo, yg]] of Object.entries(spec)) {
+  const src = rd(`public/atlas-${a}/data.js`), OIL = obj(src, "OIL"), GAS = obj(src, "GAS");
+  for (let y = yo; y <= 2025; y++) { const e = eiv("oil", en, y); if (e != null && OIL[y] != null) { checks++; if (!near(OIL[y], e)) bad(`${a} OIL ${y}: ${OIL[y]} != EI ${e}`); } }
+  for (let y = yg; y <= 2025; y++) { const e = eiv("gas", en, y); if (e != null && GAS[y] != null) { checks++; if (!near(GAS[y], e * BC)) bad(`${a} GAS ${y}: ${GAS[y]} != EI ${e * BC}`); } }
+}
+// 3) amostras da auditoria
+const S = (v, alvo, nome) => { checks++; if (!near(v, alvo)) bad(`${nome}: ${v} != ${alvo}`); };
+const us = obj(rd("public/atlas-eua/data.js"), "OIL"), ru = obj(rd("public/atlas-russia/data.js"), "OIL"), br = obj(rd("public/atlas-brasil/data.js"), "OIL");
+S(us[2025], 21065, "EUA 2025"); S(us[1965], 9014, "EUA 1965"); S(us[1970], 11297, "EUA 1970"); S(ru[1985], 10863, "Rússia 1985"); S(br[2025], 3881, "Brasil 2025");
+const brW = WP.c["Brasil"].o; S(brW[1][2025 - brW[0]], 3881, "Brasil 2025 no Mundo");
+const brF = obj(rd("public/atlas-brasil/data.js"), "FPROD"); S(brF["Búzios"].find(p => p[0] === 2025)[1], 750, "Búzios 2025"); if (brF["Mero (Libra)"].find(p => p[0] === 2026)[1] <= 700) bad("Mero 2026 deveria passar de 700");
+const om = new Function("window", rd("public/atlas-oriente-medio/data.js").match(/^const PROD=(\{.*?\});/m)[0].replace(/^const /, "return ").replace(/;$/, ""))({});
+S(om.om.o[2025], 1002, "Omã petróleo 2025"); S(om.om.g[2025], 125, "Omã gás 2025"); S(om.bh.g[2025], 44, "Bahrein gás 2025");
+// 4) a conversão de produção não pode voltar: OIL/GAS/COMPPROD/world_prod não são multiplicados por KO/KG/20.08/WKO
+const files = [];
+for (const a of ["brasil", "eua", "russia", "oriente-medio"]) for (const f of [`atlas-${a}/index.html`, `atlas-${a}/dados.html`, `atlas-${a}/fluxos.js`, `atlas-${a}-mobile/m.js`]) files.push("public/" + f);
+const PROIBIDO = [/\b(OIL|GAS|OILT|GAST|oilD|gasD)\b[^;\n]{0,40}\*\s*(KO|KG|WKO|WKG|20\.08)\b/, /\.v\*(KO|KG)\b/, /COMPPROD[^;\n]{0,40}\*\s*(KO|20\.08)/, /\b(WKO|WKG)\b/];
+for (const f of files) { const s = rd(f); PROIBIDO.forEach(re => { checks++; if (re.test(s)) bad(`${f}: conversão de produção voltou (${re})`); }); }
+console.log(`${fails ? "FALHOU" : "PASS"}: ${checks} conferências com o EI 2026, ${fails} falha(s)`); process.exit(fails ? 1 : 0);
