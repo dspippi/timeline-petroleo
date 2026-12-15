@@ -1,0 +1,2699 @@
+{
+ "dutos": {
+  "brasil": {
+   "GASBOL (Bolívia–Brasil)": {
+    "r": [
+     {
+      "id": "P1285",
+      "n": "GASBOL Gas Pipeline",
+      "s": "operating",
+      "cap": 30,
+      "u": "Mm³/d",
+      "km": 3150,
+      "c": "Bolivia, Brazil",
+      "o": "Petróleo Brasileiro SA [51%]; BBPP Holdings Ltda [29%]; Yacimientos Petrolíferos Fiscales Bolivianos Corp [12%]; Corumbá Holding SARL [8%]",
+      "w": "https://www.gem.wiki/GASBOL_Gas_Pipeline"
+     }
+    ]
+   },
+   "Lateral Cuiabá": {
+    "r": [
+     {
+      "id": "P1258",
+      "n": "Cuiabá Pipeline",
+      "s": "operating",
+      "cap": 2.79,
+      "u": "Mm³/d",
+      "km": 645,
+      "c": "Bolivia, Brazil",
+      "o": "Âmbar Energia SA [100%]",
+      "w": "https://www.gem.wiki/Cuiab%C3%A1_Pipeline"
+     }
+    ]
+   },
+   "GASENE (Cacimbas–Catu)": {
+    "r": [
+     {
+      "id": "P7788",
+      "n": "Gasene Gas Pipeline",
+      "t": "Cacimbas-Vitória",
+      "s": "operating",
+      "cap": 20,
+      "u": "Mm³/d",
+      "km": 118,
+      "c": "Brazil",
+      "o": "Caisse de dépôt et placement du Québec [50%]; ENGIE SA [32.50%]; Engie Brasil Energia SA [17.50%]",
+      "w": "https://www.gem.wiki/Gasene_Gas_Pipeline"
+     },
+     {
+      "id": "P7789",
+      "n": "Gasene Gas Pipeline",
+      "t": "GASCAC",
+      "s": "operating",
+      "cap": 20,
+      "u": "Mm³/d",
+      "km": 958,
+      "c": "Brazil",
+      "o": "Caisse de dépôt et placement du Québec [50%]; ENGIE SA [32.50%]; Engie Brasil Energia SA [17.50%]",
+      "w": "https://www.gem.wiki/Gasene_Gas_Pipeline"
+     }
+    ]
+   },
+   "Nordestão (Guamaré–Cabo)": {
+    "r": [
+     {
+      "id": "P3135",
+      "n": "Nordestão Gas Pipeline",
+      "s": "operating",
+      "cap": 2.27,
+      "u": "Mm³/d",
+      "km": 427,
+      "c": "Brazil",
+      "o": "Caisse de dépôt et placement du Québec [50%]; ENGIE SA [32.50%]; Engie Brasil Energia SA [17.50%]",
+      "w": "https://www.gem.wiki/Nordest%C3%A3o_Gas_Pipeline"
+     }
+    ]
+   },
+   "GASFOR (Guamaré–Pecém)": {
+    "r": [
+     {
+      "id": "P3132",
+      "n": "GASFOR Pipeline",
+      "t": "GASFOR I",
+      "s": "operating",
+      "cap": 2.03,
+      "u": "Mm³/d",
+      "km": 383,
+      "c": "Brazil",
+      "o": "Caisse de dépôt et placement du Québec [50%]; ENGIE SA [32.50%]; Engie Brasil Energia SA [17.50%]",
+      "w": "https://www.gem.wiki/GASFOR_Pipeline"
+     },
+     {
+      "id": "P7787",
+      "n": "GASFOR Pipeline",
+      "t": "GASFOR II",
+      "s": "operating",
+      "cap": 6,
+      "u": "Mm³/d",
+      "km": 83,
+      "c": "Brazil",
+      "o": "Caisse de dépôt et placement du Québec [50%]; ENGIE SA [32.50%]; Engie Brasil Energia SA [17.50%]",
+      "w": "https://www.gem.wiki/GASFOR_Pipeline"
+     }
+    ]
+   },
+   "GASEB / GASALP (Sergipe–PE)": {
+    "r": [
+     {
+      "id": "P3136",
+      "n": "GASEB Pipeline",
+      "s": "operating",
+      "cap": 1.4,
+      "u": "Mm³/d",
+      "km": 225,
+      "c": "Brazil",
+      "o": "Caisse de dépôt et placement du Québec [50%]; ENGIE SA [32.50%]; Engie Brasil Energia SA [17.50%]",
+      "w": "https://www.gem.wiki/GASEB_Pipeline"
+     },
+     {
+      "id": "P3133",
+      "n": "GASALP Pipeline",
+      "s": "operating",
+      "cap": 2.49,
+      "u": "Mm³/d",
+      "km": 204,
+      "c": "Brazil",
+      "o": "Caisse de dépôt et placement du Québec [50%]; ENGIE SA [32.50%]; Engie Brasil Energia SA [17.50%]",
+      "w": "https://www.gem.wiki/GASALP_Pipeline"
+     }
+    ],
+    "p": 1
+   },
+   "Urucu–Coari–Manaus": {
+    "r": [
+     {
+      "id": "P1267",
+      "n": "Urucu-Manaus Gas Pipeline",
+      "t": "Main Line",
+      "s": "operating",
+      "cap": 6.71,
+      "u": "Mm³/d",
+      "km": 663,
+      "c": "Brazil",
+      "o": "Caisse de dépôt et placement du Québec [50%]; ENGIE SA [32.50%]; Engie Brasil Energia SA [17.50%]",
+      "w": "https://www.gem.wiki/Urucu-Manaus_Gas_Pipeline"
+     }
+    ]
+   },
+   "GASCAR (Campinas–Rio)": {
+    "r": [
+     {
+      "id": "P3163",
+      "n": "NTS Gas Pipeline Network",
+      "t": "GASCAR Gas Pipeline",
+      "s": "operating",
+      "cap": 19,
+      "u": "Mm³/d",
+      "km": 456,
+      "c": "Brazil",
+      "o": "Fundo de Investimentos em Participações Multiestratégia [91.50%]; Itaúsa SA [8.50%]",
+      "w": "https://www.gem.wiki/NTS_Gas_Pipeline_Network"
+     }
+    ]
+   },
+   "GASBEL (Rio–Belo Horizonte)": {
+    "r": [
+     {
+      "id": "P7733",
+      "n": "NTS Gas Pipeline Network",
+      "t": "GASBEL I Gas Pipeline",
+      "s": "operating",
+      "cap": 3.51,
+      "u": "Mm³/d",
+      "km": 357,
+      "c": "Brazil",
+      "o": "Fundo de Investimentos em Participações Multiestratégia [91.50%]; Itaúsa SA [8.50%]",
+      "w": "https://www.gem.wiki/NTS_Gas_Pipeline_Network"
+     },
+     {
+      "id": "P7734",
+      "n": "NTS Gas Pipeline Network",
+      "t": "GASBEL II Gas Pipeline Rio de Janeiro – Belo Horizonte Gas Pipeline",
+      "s": "operating",
+      "cap": 5.01,
+      "u": "Mm³/d",
+      "km": 271,
+      "c": "Brazil",
+      "o": "Fundo de Investimentos em Participações Multiestratégia [91.50%]; Itaúsa SA [8.50%]",
+      "w": "https://www.gem.wiki/NTS_Gas_Pipeline_Network"
+     }
+    ]
+   },
+   "GASPAL (Volta Redonda–SP)": {
+    "r": [
+     {
+      "id": "P7735",
+      "n": "NTS Gas Pipeline Network",
+      "t": "GASPAL Gas Pipeline",
+      "s": "operating",
+      "cap": 9.51,
+      "u": "Mm³/d",
+      "km": 328,
+      "c": "Brazil",
+      "o": "Fundo de Investimentos em Participações Multiestratégia [91.50%]; Itaúsa SA [8.50%]",
+      "w": "https://www.gem.wiki/NTS_Gas_Pipeline_Network"
+     },
+     {
+      "id": "P7736",
+      "n": "NTS Gas Pipeline Network",
+      "t": "GASPAL II Gas Pipeline",
+      "s": "operating",
+      "cap": 12,
+      "u": "Mm³/d",
+      "km": 55,
+      "c": "Brazil",
+      "o": "Fundo de Investimentos em Participações Multiestratégia [91.50%]; Itaúsa SA [8.50%]",
+      "w": "https://www.gem.wiki/NTS_Gas_Pipeline_Network"
+     }
+    ]
+   },
+   "GASCAV (Cabiúnas–Vitória)": {
+    "r": [
+     {
+      "id": "P1284",
+      "n": "Gasene Gas Pipeline",
+      "t": "GASCAV",
+      "s": "operating",
+      "cap": 20,
+      "u": "Mm³/d",
+      "km": 303,
+      "c": "Brazil",
+      "o": "Caisse de dépôt et placement du Québec [50%]; ENGIE SA [32.50%]; Engie Brasil Energia SA [17.50%]",
+      "w": "https://www.gem.wiki/Gasene_Gas_Pipeline"
+     }
+    ]
+   },
+   "Rota 1 (Pré-Sal–Caraguatatuba)": {
+    "r": [
+     {
+      "id": "P1278",
+      "n": "Route 1 Gas Pipeline",
+      "s": "operating",
+      "cap": 10,
+      "u": "Mm³/d",
+      "km": 359,
+      "c": "Brazil",
+      "o": "Petróleo Brasileiro SA [55%]; Shell PLC [25%]; Galp Energia SGPS SA [10%]",
+      "w": "https://www.gem.wiki/Route_1_Gas_Pipeline"
+     }
+    ]
+   },
+   "Rota 2 (Pré-Sal–Cabiúnas)": {
+    "r": [
+     {
+      "id": "P1275",
+      "n": "Route 2 Gas Pipeline",
+      "s": "operating",
+      "cap": 20,
+      "u": "Mm³/d",
+      "km": 401,
+      "c": "Brazil",
+      "o": "Petróleo Brasileiro SA [55%]; Shell PLC [25%]; Galp Energia SGPS SA [10%]; Repsol SA [10%]",
+      "w": "https://www.gem.wiki/Route_2_Gas_Pipeline"
+     }
+    ]
+   },
+   "Rota 3 (Pré-Sal–Itaboraí)": {
+    "r": [
+     {
+      "id": "P1372",
+      "n": "Route 3 Gas Pipeline",
+      "s": "operating",
+      "cap": 18,
+      "u": "Mm³/d",
+      "km": 355,
+      "c": "Brazil",
+      "o": "Petróleo Brasileiro SA [100%]",
+      "w": "https://www.gem.wiki/Route_3_Gas_Pipeline"
+     }
+    ]
+   },
+   "Raia (BM-C-33–Cabiúnas)": {
+    "r": [
+     {
+      "id": "P3528",
+      "n": "Route 5 Gas Pipeline",
+      "t": "Main Line",
+      "s": "proposed",
+      "cap": 16,
+      "u": "Mm³/d",
+      "km": 200,
+      "c": "Brazil",
+      "o": "Petróleo Brasileiro SA [unknown %]; Equinor ASA [unknown %]; Neo Energy Resources UK Ltd [unknown %]",
+      "w": "https://www.gem.wiki/Route_5_Gas_Pipeline"
+     }
+    ],
+    "p": 1
+   },
+   "OSBRA (Paulínia–Brasília)": {
+    "r": [
+     {
+      "id": "P6431",
+      "n": "OSBRA Pipeline",
+      "s": "operating",
+      "cap": 103,
+      "u": "kbpd",
+      "km": 964,
+      "c": "Brazil",
+      "o": "Petrobras [100%]",
+      "w": "https://www.gem.wiki/OSBRA_Pipeline"
+     }
+    ]
+   },
+   "ORBEL (Rio–Belo Horizonte)": {
+    "r": [
+     {
+      "id": "P3131",
+      "n": "ORBEL 2 Pipeline",
+      "s": "operating",
+      "cap": 157,
+      "u": "kbpd",
+      "km": 358,
+      "c": "Brazil",
+      "o": "Petrobras [100%]",
+      "w": "https://www.gem.wiki/ORBEL_2_Oil_Pipeline"
+     }
+    ],
+    "p": 1
+   },
+   "OSBAT / OSPLAN (São Sebastião–SP)": {
+    "r": [
+     {
+      "id": "P5435",
+      "n": "OSBAT Oil Pipeline",
+      "s": "operating",
+      "cap": 193,
+      "u": "kbpd",
+      "km": 121,
+      "c": "Brazil",
+      "o": "Petrobras [100%]",
+      "w": "https://www.gem.wiki/OSBAT_Oil_Pipeline"
+     }
+    ],
+    "p": 1
+   },
+   "ORBIG (Angra–REDUC)": {
+    "r": [
+     {
+      "id": "P3129",
+      "n": "ORBIG Pipeline",
+      "s": "operating",
+      "cap": 492,
+      "u": "kbpd",
+      "km": 123,
+      "c": "Brazil",
+      "o": "Petrobras [100%]",
+      "w": "https://www.gem.wiki/ORBIG_Pipeline"
+     }
+    ]
+   },
+   "ORSUB (Madre de Deus–BA)": {
+    "r": [
+     {
+      "id": "P7943",
+      "n": "ORSUB LPG Pipeline",
+      "t": "Madre de Deus-Ipiaú",
+      "s": "operating",
+      "km": 223,
+      "c": "Brazil",
+      "o": "Petrobras [100%]"
+     },
+     {
+      "id": "P7944",
+      "n": "ORSUB LPG Pipeline",
+      "t": "Ipiaú-Itabuna",
+      "s": "operating",
+      "km": 93,
+      "c": "Brazil",
+      "o": "Petrobras [100%]"
+     },
+     {
+      "id": "P7945",
+      "n": "ORSUB LPG Pipeline",
+      "t": "Ipiaú-Jequié",
+      "s": "operating",
+      "km": 73,
+      "c": "Brazil",
+      "o": "Petrobras [100%]"
+     }
+    ],
+    "p": 1
+   },
+   "GASDUC (Cabiúnas–REDUC)": {
+    "r": [
+     {
+      "id": "P7737",
+      "n": "NTS Gas Pipeline Network",
+      "t": "GASDUC III Gas Pipeline",
+      "s": "operating",
+      "cap": 40,
+      "u": "Mm³/d",
+      "km": 180,
+      "c": "Brazil",
+      "o": "Fundo de Investimentos em Participações Multiestratégia [91.50%]; Itaúsa SA [8.50%]",
+      "w": "https://www.gem.wiki/NTS_Gas_Pipeline_Network"
+     }
+    ],
+    "p": 1
+   },
+   "GASAN (Cubatão–São Bernardo)": {
+    "r": [
+     {
+      "id": "P7742",
+      "n": "NTS Gas Pipeline Network",
+      "t": "GASAN pipeline",
+      "s": "operating",
+      "cap": 4.19,
+      "u": "Mm³/d",
+      "km": 42,
+      "c": "Brazil",
+      "o": "Fundo de Investimentos em Participações Multiestratégia [91.50%]; Itaúsa SA [8.50%]",
+      "w": "https://www.gem.wiki/NTS_Gas_Pipeline_Network"
+     },
+     {
+      "id": "P7743",
+      "n": "NTS Gas Pipeline Network",
+      "t": "GASAN II Gas Pipeline",
+      "s": "operating",
+      "cap": 12,
+      "u": "Mm³/d",
+      "km": 39,
+      "c": "Brazil",
+      "o": "Fundo de Investimentos em Participações Multiestratégia [91.50%]; Itaúsa SA [8.50%]",
+      "w": "https://www.gem.wiki/NTS_Gas_Pipeline_Network"
+     }
+    ]
+   },
+   "GASPAJ (Paulínia–Jacutinga)": {
+    "r": [
+     {
+      "id": "P7740",
+      "n": "NTS Gas Pipeline Network",
+      "t": "GASPAJ Gas Pipeline",
+      "s": "operating",
+      "cap": 5.01,
+      "u": "Mm³/d",
+      "km": 94,
+      "c": "Brazil",
+      "o": "Fundo de Investimentos em Participações Multiestratégia [91.50%]; Itaúsa SA [8.50%]",
+      "w": "https://www.gem.wiki/NTS_Gas_Pipeline_Network"
+     }
+    ]
+   },
+   "Uruguaiana–Porto Alegre (trechos 1 e 3)": {
+    "r": [
+     {
+      "id": "P3565",
+      "n": "Uruguaiana-Porto Alegre Gas Pipeline",
+      "t": "Phase 1",
+      "s": "operating",
+      "cap": 2.79,
+      "u": "Mm³/d",
+      "km": 25,
+      "c": "Brazil",
+      "o": "Petróleo Brasileiro SA [25%]; Ipiranga Produtos de Petróleo SA [25%]; Repsol Exploração Brasil Ltda [25%]; TotalEnergies Gas & Power Brazil SAS [25%]",
+      "w": "https://www.gem.wiki/Uruguaiana-Porto_Alegre_Gas_Pipeline"
+     },
+     {
+      "id": "P3566",
+      "n": "Uruguaiana-Porto Alegre Gas Pipeline",
+      "t": "Phase 3",
+      "s": "operating",
+      "cap": 1.21,
+      "u": "Mm³/d",
+      "km": 25,
+      "c": "Brazil",
+      "o": "Petróleo Brasileiro SA [25%]; Ipiranga Produtos de Petróleo SA [25%]; Repsol Exploração Brasil Ltda [25%]; TotalEnergies Gas & Power Brazil SAS [25%]",
+      "w": "https://www.gem.wiki/Uruguaiana-Porto_Alegre_Gas_Pipeline"
+     }
+    ]
+   },
+   "OSVAT (Guararema–REVAP)": {
+    "r": [
+     {
+      "id": "P5432",
+      "n": "OSVAT-34 Oil Pipeline",
+      "s": "operating",
+      "cap": 268,
+      "u": "kbpd",
+      "km": 35,
+      "c": "Brazil",
+      "o": "Petrobras [100%]",
+      "w": "https://www.gem.wiki/OSVAT-34_Oil_Pipeline"
+     }
+    ],
+    "p": 1
+   },
+   "OLAPA (Araucária–Paranaguá)": {
+    "r": [
+     {
+      "id": "P6432",
+      "n": "OLAPA Pipeline",
+      "s": "operating",
+      "cap": 67,
+      "u": "kbpd",
+      "km": 98,
+      "c": "Brazil",
+      "w": "https://www.gem.wiki/OLAPA_Pipeline"
+     }
+    ]
+   }
+  },
+  "eua": {
+   "Big Inch (Texas–NY/PA)": {
+    "r": [
+     {
+      "id": "P0043",
+      "n": "Inch Oil Pipelines",
+      "s": "retired",
+      "cap": 350,
+      "u": "kbpd",
+      "km": 2375,
+      "c": "United States",
+      "o": "Texas Eastern Transmission LP [100%]",
+      "w": "https://www.gem.wiki/Inch_Oil_Pipelines"
+     }
+    ],
+    "p": 1
+   },
+   "Trans-Alaska Pipeline (TAPS)": {
+    "r": [
+     {
+      "id": "P0135",
+      "n": "Trans-Alaska Oil Pipeline System",
+      "s": "operating",
+      "cap": 2136,
+      "u": "kbpd",
+      "km": 1288,
+      "c": "United States",
+      "o": "Harvest Alaska LLC [49.11%]; ConocoPhillips Transportation Alaska Inc [29.61%]; ExxonMobil Pipeline Co [21.28%]",
+      "w": "https://www.gem.wiki/Trans-Alaska_Oil_Pipeline_System"
+     }
+    ]
+   },
+   "Keystone (Canadá–Cushing/Golfo)": {
+    "r": [
+     {
+      "id": "P0024",
+      "n": "Keystone Oil Pipeline",
+      "t": "Mainline (Phase 1)",
+      "s": "operating",
+      "cap": 700,
+      "u": "kbpd",
+      "km": 3455,
+      "c": "Canada, United States",
+      "o": "TC Energy [100%]",
+      "w": "https://www.gem.wiki/Keystone_Oil_Pipeline"
+     },
+     {
+      "id": "P5156",
+      "n": "Keystone Oil Pipeline",
+      "t": "Phase 3a",
+      "s": "operating",
+      "km": 780,
+      "c": "United States",
+      "o": "TC Energy [100%]",
+      "w": "https://www.gem.wiki/Keystone_Oil_Pipeline"
+     }
+    ]
+   },
+   "Keystone XL (cancelado)": {
+    "r": [
+     {
+      "id": "P0025",
+      "n": "Keystone XL Oil Pipeline",
+      "s": "cancelled",
+      "cap": 830,
+      "u": "kbpd",
+      "km": 1897,
+      "c": "Canada, United States",
+      "o": "TC Energy [100%]",
+      "w": "https://www.gem.wiki/Keystone_XL_Oil_Pipeline"
+     }
+    ]
+   },
+   "Dakota Access (DAPL — Bakken–IL)": {
+    "r": [
+     {
+      "id": "P0057",
+      "n": "Dakota Access Oil Pipeline (DAPL)",
+      "s": "operating",
+      "cap": 570,
+      "u": "kbpd",
+      "km": 1886,
+      "c": "United States",
+      "o": "Dakota Access [100%]",
+      "w": "https://www.gem.wiki/Dakota_Access_Oil_Pipeline_(DAPL)"
+     }
+    ]
+   },
+   "Capline (Golfo–Midwest)": {
+    "r": [
+     {
+      "id": "P0051",
+      "n": "Capline Oil Pipeline",
+      "s": "operating",
+      "cap": 300,
+      "u": "kbpd",
+      "km": 1017,
+      "c": "United States",
+      "o": "Capline Pipeline Co LLC [100%]",
+      "w": "https://www.gem.wiki/Capline_Oil_Pipeline"
+     }
+    ]
+   },
+   "Seaway (Cushing–Freeport)": {
+    "r": [
+     {
+      "id": "P0126",
+      "n": "Seaway Oil Pipeline System",
+      "t": "Mainline",
+      "s": "operating",
+      "cap": 350,
+      "u": "kbpd",
+      "km": 847,
+      "c": "United States",
+      "o": "Seaway Crude Pipeline Co LLC [100%]",
+      "w": "https://www.gem.wiki/Seaway_Oil_Pipeline_System"
+     },
+     {
+      "id": "P2610",
+      "n": "Seaway Oil Pipeline System",
+      "t": "Seaway Twin",
+      "s": "operating",
+      "cap": 600,
+      "u": "kbpd",
+      "km": 847,
+      "c": "United States",
+      "o": "Seaway Crude Pipeline Co LLC [100%]",
+      "w": "https://www.gem.wiki/Seaway_Oil_Pipeline_System"
+     }
+    ]
+   },
+   "Permian Express / BridgeTex": {
+    "r": [
+     {
+      "id": "P2581",
+      "n": "Permian Express Oil Pipeline",
+      "t": "Phase II",
+      "s": "operating",
+      "cap": 230,
+      "u": "kbpd",
+      "km": 538,
+      "c": "United States",
+      "o": "Permian Express Partners LLC [100%]",
+      "w": "https://www.gem.wiki/Permian_Express_Oil_Pipeline"
+     }
+    ],
+    "p": 1
+   },
+   "EPIC / Gray Oak (Permian–Corpus Christi)": {
+    "r": [
+     {
+      "id": "P0073",
+      "n": "Cactus III Pipeline (EPIC Oil Pipeline)",
+      "s": "operating",
+      "cap": 600,
+      "u": "kbpd",
+      "km": 1175,
+      "c": "United States",
+      "o": "Cactus III Pipeline LLC [100%]",
+      "w": "https://www.gem.wiki/EPIC_Oil_Pipeline"
+     },
+     {
+      "id": "P0077",
+      "n": "Gray Oak Oil Pipeline",
+      "s": "operating",
+      "cap": 900,
+      "u": "kbpd",
+      "km": 1368,
+      "c": "United States",
+      "o": "Gray Oak Pipeline LLC [100%]",
+      "w": "https://www.gem.wiki/Gray_Oak_Oil_Pipeline"
+     }
+    ]
+   },
+   "Enbridge Mainline / Line 3": {
+    "r": [
+     {
+      "id": "P0010",
+      "n": "Enbridge Line 1 Oil Pipeline",
+      "s": "operating",
+      "cap": 237,
+      "u": "kbpd",
+      "km": 1767,
+      "c": "Canada, United States",
+      "o": "Enbridge [100%]",
+      "w": "https://www.gem.wiki/Enbridge_Line_1_Oil_Pipeline"
+     },
+     {
+      "id": "P0011",
+      "n": "Enbridge Line 2 Oil Pipeline",
+      "s": "operating",
+      "cap": 442,
+      "u": "kbpd",
+      "km": 1774,
+      "c": "Canada, United States",
+      "o": "Enbridge [100%]",
+      "w": "https://www.gem.wiki/Enbridge_Line_2_Oil_Pipeline"
+     },
+     {
+      "id": "P0012",
+      "n": "Enbridge Line 3 Oil Pipeline",
+      "s": "retired",
+      "cap": 760,
+      "u": "kbpd",
+      "km": 1765,
+      "c": "Canada, United States",
+      "o": "Enbridge [100%]",
+      "w": "https://www.gem.wiki/Enbridge_Line_3_Oil_Pipeline"
+     },
+     {
+      "id": "P0013",
+      "n": "Enbridge Line 4 Oil Pipeline",
+      "s": "operating",
+      "cap": 796,
+      "u": "kbpd",
+      "km": 1770,
+      "c": "Canada, United States",
+      "o": "Enbridge [100%]",
+      "w": "https://www.gem.wiki/Enbridge_Line_4_Oil_Pipeline"
+     }
+    ],
+    "p": 1
+   },
+   "Tennessee Gas Pipeline": {
+    "r": [
+     {
+      "id": "P0259",
+      "n": "Tennessee Gas Pipeline",
+      "t": "Main Line",
+      "s": "operating",
+      "cap": 28,
+      "u": "Mm³/d",
+      "km": 18926,
+      "c": "United States",
+      "o": "Kinder Morgan Inc [100%]",
+      "w": "https://www.gem.wiki/Tennessee_Gas_Pipeline"
+     }
+    ],
+    "p": 1
+   },
+   "Texas Eastern (TETCO)": {
+    "r": [
+     {
+      "id": "P0262",
+      "n": "Texas Eastern Transmission (TETCO) Gas Pipeline",
+      "t": "Main Line",
+      "s": "operating",
+      "cap": 327,
+      "u": "Mm³/d",
+      "km": 14202,
+      "c": "United States",
+      "o": "Enbridge Inc [100%]",
+      "w": "https://www.gem.wiki/Texas_Eastern_Transmission_(TETCO)_Gas_Pipeline"
+     }
+    ],
+    "p": 1
+   },
+   "Permian Highway Pipeline (PHP)": {
+    "r": [
+     {
+      "id": "P0302",
+      "n": "Permian Highway Pipeline",
+      "t": "Main Line",
+      "s": "operating",
+      "cap": 59,
+      "u": "Mm³/d",
+      "km": 692,
+      "c": "United States",
+      "o": "Permian Highway Pipeline LLC [100%]",
+      "w": "https://www.gem.wiki/Permian_Highway_Pipeline"
+     }
+    ]
+   },
+   "Matterhorn Express (Permian–Golfo)": {
+    "r": [
+     {
+      "id": "P3882",
+      "n": "Matterhorn Express Gas Pipeline",
+      "t": "Main Line",
+      "s": "operating",
+      "cap": 70,
+      "u": "Mm³/d",
+      "km": 933,
+      "c": "United States",
+      "o": "WhiteWater Midstream LLC [unknown %]; EnLink Midstream LLC [unknown %]; WPX Energy Inc [unknown %]; MPLX LP [unknown %]",
+      "w": "https://www.gem.wiki/Matterhorn_Express_Gas_Pipeline"
+     }
+    ]
+   },
+   "Mountain Valley Pipeline (MVP)": {
+    "r": [
+     {
+      "id": "P0220",
+      "n": "Mountain Valley Gas Pipeline (MVP)",
+      "t": "Main Line",
+      "s": "operating",
+      "cap": 56,
+      "u": "Mm³/d",
+      "km": 488,
+      "c": "United States",
+      "o": "Mountain Valley Pipeline LLC [100%]",
+      "w": "https://www.gem.wiki/Mountain_Valley_Gas_Pipeline_(MVP)"
+     }
+    ]
+   },
+   "Rover Pipeline (Marcellus–Midwest)": {
+    "r": [
+     {
+      "id": "P0392",
+      "n": "Rover Pipeline",
+      "t": "Phase 1",
+      "s": "operating",
+      "cap": 48,
+      "u": "Mm³/d",
+      "km": 1144,
+      "c": "United States",
+      "o": "Energy Transfer LP [32.57%]; Ares Management Corp [32.44%]; E Point Zero Holding RSC Ltd [35%]",
+      "w": "https://www.gem.wiki/Rover_Pipeline"
+     }
+    ],
+    "p": 1
+   },
+   "NET Mexico / Valley Crossing": {
+    "r": [
+     {
+      "id": "P0224",
+      "n": "NET Mexico Gas Pipeline",
+      "s": "operating",
+      "cap": 59,
+      "u": "Mm³/d",
+      "km": 200,
+      "c": "United States",
+      "o": "NextEra Energy Inc [90%]; MGI Enterprises US LLC [10%]",
+      "w": "https://www.gem.wiki/NET_Mexico_Gas_Pipeline"
+     },
+     {
+      "id": "P0276",
+      "n": "Valley Crossing Pipeline",
+      "t": "Main Line",
+      "s": "operating",
+      "cap": 73,
+      "u": "Mm³/d",
+      "km": 275,
+      "c": "United States",
+      "o": "Enbridge Inc [100%]",
+      "w": "https://www.gem.wiki/Valley_Crossing_Pipeline"
+     }
+    ]
+   },
+   "Northern Border / Alliance": {
+    "r": [
+     {
+      "id": "P2099",
+      "n": "Northern Border Gas Pipeline",
+      "s": "operating",
+      "cap": 67,
+      "u": "Mm³/d",
+      "km": 2272,
+      "c": "Canada, United States",
+      "o": "TC Energy Corp [50%]; ONEOK Inc [50%]",
+      "w": "https://www.gem.wiki/Northern_Border_Gas_Pipeline"
+     },
+     {
+      "id": "P0151",
+      "n": "Alliance Gas Pipeline",
+      "t": "Main Line",
+      "s": "operating",
+      "cap": 45,
+      "u": "Mm³/d",
+      "km": 3848,
+      "c": "Canada, United States",
+      "o": "Alliance Pipeline LP [50%]; Alliance Pipeline Limited Partnership [50%]",
+      "w": "https://www.gem.wiki/Alliance_Gas_Pipeline"
+     }
+    ]
+   },
+   "El Paso Natural Gas (Permian–CA)": {
+    "r": [
+     {
+      "id": "P0184",
+      "n": "El Paso Gas Pipeline",
+      "s": "operating",
+      "cap": 157,
+      "u": "Mm³/d",
+      "km": 16319,
+      "c": "United States",
+      "o": "Kinder Morgan Inc [100%]",
+      "w": "https://www.gem.wiki/El_Paso_Gas_Pipeline"
+     }
+    ],
+    "p": 1
+   }
+  },
+  "russia": {
+   "Saratov–Moscow": {
+    "r": [
+     {
+      "id": "P2385",
+      "n": "Saratov-Moscow Gas Pipeline",
+      "s": "retired",
+      "km": 843,
+      "c": "Russia",
+      "o": "Gazprom PJSC [100%]",
+      "w": "https://www.gem.wiki/Saratov-Moscow_Gas_Pipeline"
+     }
+    ]
+   },
+   "Dashava–Kyiv–Moscow": {
+    "r": [
+     {
+      "id": "P1465",
+      "n": "Dashava-Kiev-Bryansk-Moscow Gas Pipeline",
+      "s": "operating",
+      "cap": 4.93,
+      "u": "Mm³/d",
+      "km": 1301,
+      "c": "Russia, Ukraine",
+      "o": "Gazprom PJSC [unknown %]; Gas Transmission System Operator of Ukraine LLC [unknown %]",
+      "w": "https://www.gem.wiki/Dashava-Kiev-Bryansk-Moscow_Gas_Pipeline"
+     }
+    ]
+   },
+   "Bukhara–Urals": {
+    "r": [
+     {
+      "id": "P2289",
+      "n": "Bukhara-Ural Gas Pipeline",
+      "t": "I",
+      "s": "operating",
+      "cap": 58,
+      "u": "Mm³/d",
+      "km": 1995,
+      "c": "Uzbekistan, Turkmenistan, Kazakhstan, Russia",
+      "o": "Uztransgaz JSC [unknown %]; National Company QazaqGaz JSC [unknown %]; Gazprom PJSC [unknown %]",
+      "w": "https://www.gem.wiki/Bukhara-Ural_Gas_Pipeline"
+     },
+     {
+      "id": "P5695",
+      "n": "Bukhara-Ural Gas Pipeline",
+      "t": "II",
+      "s": "operating",
+      "cap": 58,
+      "u": "Mm³/d",
+      "km": 2160,
+      "c": "Uzbekistan, Turkmenistan, Kazakhstan, Russia",
+      "o": "Uztransgaz JSC [unknown %]; National Company QazaqGaz JSC [unknown %]; Gazprom PJSC [unknown %]",
+      "w": "https://www.gem.wiki/Bukhara-Ural_Gas_Pipeline"
+     }
+    ]
+   },
+   "Druzhba": {
+    "r": [
+     {
+      "id": "P0653",
+      "n": "Druzhba Oil Pipeline",
+      "t": "Kuibyshev-Unecha-Mozyr-1",
+      "s": "operating",
+      "cap": 739,
+      "u": "kbpd",
+      "km": 1792,
+      "c": "Russia, Belarus",
+      "o": "Transneft-Druzhba JSC; Gomeltransneft Druzhba JSC",
+      "w": "https://www.gem.wiki/Druzhba_Oil_Pipeline"
+     },
+     {
+      "id": "P5207",
+      "n": "Druzhba Oil Pipeline",
+      "t": "Kuibyshev-Unecha 2 oil pipeline",
+      "s": "operating",
+      "cap": 1486,
+      "u": "kbpd",
+      "km": 1228,
+      "c": "Russia",
+      "o": "Transneft-Druzhba JSC [100%]",
+      "w": "https://www.gem.wiki/Druzhba_Oil_Pipeline"
+     },
+     {
+      "id": "P5188",
+      "n": "Druzhba Oil Pipeline",
+      "t": "Mozyr-Brest oil pipeline",
+      "s": "operating",
+      "cap": 458,
+      "u": "kbpd",
+      "km": 441,
+      "c": "Belarus",
+      "o": "PERN Przyjasn SA [100%]",
+      "w": "https://www.gem.wiki/Druzhba_Oil_Pipeline"
+     },
+     {
+      "id": "P5134",
+      "n": "Druzhba Oil Pipeline",
+      "t": "Mozyr-Uzhgorod Oil Pipeline I",
+      "s": "operating",
+      "cap": 351,
+      "u": "kbpd",
+      "km": 684,
+      "c": "Belarus, Ukraine",
+      "o": "Gomeltransneft Druzhba JSC; UkrTransNafta",
+      "w": "https://www.gem.wiki/Druzhba_Oil_Pipeline"
+     },
+     {
+      "id": "P6307",
+      "n": "Druzhba Oil Pipeline",
+      "t": "Mozyr-Uzhgorod Oil Pipeline II",
+      "s": "operating",
+      "cap": 753,
+      "u": "kbpd",
+      "km": 687,
+      "c": "Belarus, Ukraine",
+      "o": "Gomeltransneft Druzhba JSC; UkrTransNafta",
+      "w": "https://www.gem.wiki/Druzhba_Oil_Pipeline"
+     }
+    ],
+    "p": 1
+   },
+   "Central Asia–Center": {
+    "r": [
+     {
+      "id": "P2291",
+      "n": "Central Asia–Center Gas Pipeline",
+      "t": "CAC-2",
+      "s": "operating",
+      "cap": 165,
+      "u": "Mm³/d",
+      "km": 2655,
+      "c": "Turkmenistan, Uzbekistan, Kazakhstan, Russia",
+      "o": "Turkmengas State Concern [unknown %]; Uztransgaz JSC [unknown %]; National Company QazaqGaz JSC [unknown %]; Gazprom PJSC [unknown %]",
+      "w": "https://www.gem.wiki/Central_Asia%E2%80%93Center_Gas_Pipeline"
+     },
+     {
+      "id": "P2292",
+      "n": "Central Asia–Center Gas Pipeline",
+      "t": "CAC-3",
+      "s": "operating",
+      "cap": 165,
+      "u": "Mm³/d",
+      "km": 3600,
+      "c": "Turkmenistan, Kazakhstan, Russia",
+      "o": "Turkmengas State Concern [unknown %]; National Company QazaqGaz JSC [unknown %]; Gazprom PJSC [unknown %]",
+      "w": "https://www.gem.wiki/Central_Asia%E2%80%93Center_Gas_Pipeline"
+     },
+     {
+      "id": "P5770",
+      "n": "Central Asia–Center Gas Pipeline",
+      "t": "CAC-4",
+      "s": "operating",
+      "cap": 165,
+      "u": "Mm³/d",
+      "km": 3700,
+      "c": "Turkmenistan, Uzbekistan, Kazakhstan, Russia",
+      "o": "Turkmengas State Concern [unknown %]; Uztransgaz JSC [unknown %]; National Company QazaqGaz JSC [unknown %]; Gazprom PJSC [unknown %]",
+      "w": "https://www.gem.wiki/Central_Asia%E2%80%93Center_Gas_Pipeline"
+     },
+     {
+      "id": "P5771",
+      "n": "Central Asia–Center Gas Pipeline",
+      "t": "CAC-5",
+      "s": "operating",
+      "cap": 165,
+      "u": "Mm³/d",
+      "km": 2895,
+      "c": "Turkmenistan, Uzbekistan, Kazakhstan, Russia",
+      "o": "Turkmengas State Concern [unknown %]; Uztransgaz JSC [unknown %]; National Company QazaqGaz JSC [unknown %]; Gazprom PJSC [unknown %]",
+      "w": "https://www.gem.wiki/Central_Asia%E2%80%93Center_Gas_Pipeline"
+     }
+    ],
+    "p": 1
+   },
+   "Northern Lights (Siyanie Severa)": {
+    "r": [
+     {
+      "id": "P5541",
+      "n": "Ukhta-Torzhok (Vuktyl) Gas Pipeline",
+      "t": "I",
+      "s": "operating",
+      "km": 1332,
+      "c": "Russia",
+      "o": "Gazprom PJSC [100%]",
+      "w": "https://www.gem.wiki/Ukhta-Torzhok_(Vuktyl)_Gas_Pipeline"
+     },
+     {
+      "id": "P5542",
+      "n": "Ukhta-Torzhok (Vuktyl) Gas Pipeline",
+      "t": "II",
+      "s": "operating",
+      "km": 1333,
+      "c": "Russia",
+      "o": "Gazprom PJSC [100%]",
+      "w": "https://www.gem.wiki/Ukhta-Torzhok_(Vuktyl)_Gas_Pipeline"
+     },
+     {
+      "id": "P5543",
+      "n": "Ukhta-Torzhok (Vuktyl) Gas Pipeline",
+      "t": "III",
+      "s": "operating",
+      "km": 1332,
+      "c": "Russia",
+      "o": "Gazprom PJSC [100%]",
+      "w": "https://www.gem.wiki/Ukhta-Torzhok_(Vuktyl)_Gas_Pipeline"
+     }
+    ],
+    "p": 1
+   },
+   "Nizhnevartovsk–Kurgan–Kuybyshev": {
+    "r": [
+     {
+      "id": "P2349",
+      "n": "Nizhnevartovsk-Kurgan-Kuibyshev Oil Pipeline",
+      "s": "operating",
+      "cap": 1807,
+      "u": "kbpd",
+      "km": 2150,
+      "c": "Russia",
+      "o": "Transneft [100%]",
+      "w": "https://www.gem.wiki/Nizhnevartovsk-Kurgan-Kuibyshev_Oil_Pipeline"
+     }
+    ]
+   },
+   "Soyuz": {
+    "r": [
+     {
+      "id": "P0761",
+      "n": "Soyuz Gas Pipeline",
+      "s": "mothballed",
+      "cap": 69,
+      "u": "Mm³/d",
+      "km": 2750,
+      "c": "Russia, Ukraine, Kazakhstan",
+      "o": "Gas Transmission System Operator of Ukraine LLC [100%]; Gazprom PJSC [unknown %]; National Company QazaqGaz JSC [unknown %]",
+      "w": "https://www.gem.wiki/Soyuz_Gas_Pipeline"
+     }
+    ]
+   },
+   "Urengoy–Pomary–Uzhhorod": {
+    "r": [
+     {
+      "id": "P0768",
+      "n": "Urengoy-Pomary-Uzhgorod Gas Pipeline",
+      "s": "idled",
+      "cap": 88,
+      "u": "Mm³/d",
+      "km": 4451,
+      "c": "Russia, Ukraine",
+      "o": "Gazprom PJSC [100%]; Gas Transmission System Operator of Ukraine LLC [unknown %]",
+      "w": "https://www.gem.wiki/Urengoy-Pomary-Uzhgorod_Gas_Pipeline"
+     }
+    ]
+   },
+   "Yamal–Europe": {
+    "r": [
+     {
+      "id": "P0769",
+      "n": "Yamal-Europe Gas Pipeline",
+      "s": "idled",
+      "cap": 90,
+      "u": "Mm³/d",
+      "km": 1660,
+      "c": "Russia, Belarus, Germany, Poland",
+      "o": "EuRoPol GAZ SA [100%]; GASCADE Gastransport GmbH [unknown %]; Gazprom PJSC [unknown %]",
+      "w": "https://www.gem.wiki/Yamal-Europe_Gas_Pipeline"
+     }
+    ],
+    "p": 1
+   },
+   "Baltic Pipeline System (BPS-1 e BPS-2)": {
+    "r": [
+     {
+      "id": "P2367",
+      "n": "Baltic Pipeline System 1",
+      "t": "Palkino-Primorsk oil pipeline",
+      "s": "operating",
+      "cap": 1245,
+      "u": "kbpd",
+      "km": 713,
+      "c": "Russia",
+      "o": "Transneft [100%]",
+      "w": "https://www.gem.wiki/Baltic_Pipeline_System_1"
+     },
+     {
+      "id": "P5332",
+      "n": "Baltic Pipeline System 1",
+      "t": "Yaroslavl-Kirishi 1 oil pipeline",
+      "s": "operating",
+      "cap": 281,
+      "u": "kbpd",
+      "km": 540,
+      "c": "Russia",
+      "o": "Transneft [100%]",
+      "w": "https://www.gem.wiki/Baltic_Pipeline_System_1"
+     }
+    ],
+    "p": 1
+   },
+   "Caspian Pipeline Consortium (CPC)": {
+    "r": [
+     {
+      "id": "P0646",
+      "n": "Caspian Pipeline",
+      "s": "operating",
+      "cap": 1346,
+      "u": "kbpd",
+      "km": 1511,
+      "c": "Kazakhstan, Russia",
+      "o": "Transneft [24%]; KazMunayGas JSC [19%]; Chevron Caspian Pipeline Consortium Co [15%]; LukArco BV [12.5%]; Mobil Caspian Pipeline Co [7.5%]; Rosneft-Shell Caspian Ventures Ltd [7.5%]; CPC Co [7%]; BG Overseas Holdings Ltd [2%]; Eni International (N.A.) N.V. S.ar.l. [2%]; Kazakhstan Pipeline Ventures LLC [1.75%]; Oryx Caspian Pipeline LLC [1.75%]",
+      "w": "https://www.gem.wiki/Caspian_Pipeline"
+     }
+    ]
+   },
+   "Blue Stream": {
+    "r": [
+     {
+      "id": "P0736",
+      "n": "Blue Stream Gas Pipeline",
+      "s": "operating",
+      "cap": 44,
+      "u": "Mm³/d",
+      "km": 1213,
+      "c": "Russia, Türkiye",
+      "o": "Gazprom PJSC [50%]; Eni SpA [unknown %]; BOTAŞ AŞ [unknown %]",
+      "w": "https://www.gem.wiki/Blue_Stream_Gas_Pipeline"
+     }
+    ]
+   },
+   "Sakhalin-2 pipelines": {
+    "r": [
+     {
+      "id": "P1783",
+      "n": "TransSakhalin Gas Pipeline System",
+      "s": "operating",
+      "cap": 51,
+      "u": "Mm³/d",
+      "km": 637,
+      "c": "Russia",
+      "o": "Sakhalin Energy LLC [100%]",
+      "w": "https://www.gem.wiki/TransSakhalin_Gas_Pipeline_System"
+     }
+    ],
+    "p": 1
+   },
+   "ESPO (Eastern Siberia–Pacific Ocean)": {
+    "r": [
+     {
+      "id": "P0654",
+      "n": "Eastern Siberia–Pacific Ocean Oil Pipeline",
+      "t": "Phase I (ESPO 1)",
+      "s": "operating",
+      "cap": 1607,
+      "u": "kbpd",
+      "km": 2694,
+      "c": "Russia",
+      "o": "Transneft [100%]",
+      "w": "https://www.gem.wiki/Eastern_Siberia%E2%80%93Pacific_Ocean_Oil_Pipeline"
+     },
+     {
+      "id": "P2023",
+      "n": "Eastern Siberia–Pacific Ocean Oil Pipeline",
+      "t": "Phase II (ESPO 2)",
+      "s": "operating",
+      "cap": 1004,
+      "u": "kbpd",
+      "km": 2046,
+      "c": "Russia",
+      "o": "Transneft [100%]",
+      "w": "https://www.gem.wiki/Eastern_Siberia%E2%80%93Pacific_Ocean_Oil_Pipeline"
+     }
+    ]
+   },
+   "Nord Stream 1": {
+    "r": [
+     {
+      "id": "P0753",
+      "n": "Nord Stream Gas Pipeline",
+      "s": "mothballed",
+      "cap": 151,
+      "u": "Mm³/d",
+      "km": 1224,
+      "c": "Russia, Germany",
+      "o": "Nord Stream AG [100%]",
+      "w": "https://www.gem.wiki/Nord_Stream_Gas_Pipeline"
+     }
+    ]
+   },
+   "Sakhalin–Khabarovsk–Vladivostok": {
+    "r": [
+     {
+      "id": "P0758",
+      "n": "Sakhalin-Khabarovsk-Vladivostok Gas Pipeline",
+      "s": "operating",
+      "cap": 55,
+      "u": "Mm³/d",
+      "km": 1822,
+      "c": "Russia",
+      "o": "Gazprom PJSC [100%]",
+      "w": "https://www.gem.wiki/Sakhalin-Khabarovsk-Vladivostok_Gas_Pipeline"
+     }
+    ]
+   },
+   "Bovanenkovo–Ukhta": {
+    "r": [
+     {
+      "id": "P0737",
+      "n": "Bovanenkovo-Ukhta Gas Pipeline",
+      "t": "Pipeline 1",
+      "s": "operating",
+      "cap": 158,
+      "u": "Mm³/d",
+      "km": 1200,
+      "c": "Russia",
+      "o": "Gazprom PJSC [100%]",
+      "w": "https://www.gem.wiki/Bovanenkovo-Ukhta_Gas_Pipeline"
+     },
+     {
+      "id": "P0738",
+      "n": "Bovanenkovo-Ukhta Gas Pipeline",
+      "t": "Pipeline 2",
+      "s": "operating",
+      "cap": 158,
+      "u": "Mm³/d",
+      "km": 1200,
+      "c": "Russia",
+      "o": "Gazprom PJSC [100%]",
+      "w": "https://www.gem.wiki/Bovanenkovo-Ukhta_Gas_Pipeline"
+     }
+    ]
+   },
+   "Power of Siberia": {
+    "r": [
+     {
+      "id": "P2352",
+      "n": "Power of Siberia Gas Pipeline",
+      "t": "Phase I",
+      "s": "operating",
+      "cap": 104,
+      "u": "Mm³/d",
+      "km": 2200,
+      "c": "Russia",
+      "o": "Gazprom PJSC [100%]",
+      "w": "https://www.gem.wiki/Power_of_Siberia_Gas_Pipeline"
+     },
+     {
+      "id": "P2353",
+      "n": "Power of Siberia Gas Pipeline",
+      "t": "Phase II Kovykta-Chayanda Gas Pipeline",
+      "s": "operating",
+      "cap": 104,
+      "u": "Mm³/d",
+      "km": 800,
+      "c": "Russia",
+      "o": "Gazprom PJSC [100%]",
+      "w": "https://www.gem.wiki/Power_of_Siberia_Gas_Pipeline"
+     }
+    ]
+   },
+   "Rota Leste China–Rússia": {
+    "r": [
+     {
+      "id": "P4484",
+      "n": "China–Russia East Pipeline",
+      "t": "Northern Section (Heihe–Changling)",
+      "s": "operating",
+      "cap": 104,
+      "u": "Mm³/d",
+      "km": 837,
+      "c": "China",
+      "o": "National Pipe Network Group North Pipeline Co Ltd [100%]",
+      "w": "https://www.gem.wiki/China%E2%80%93Russia_East_Pipeline"
+     },
+     {
+      "id": "P4483",
+      "n": "China–Russia East Pipeline",
+      "t": "Middle Section (Changling–Yongqing)",
+      "s": "operating",
+      "cap": 71,
+      "u": "Mm³/d",
+      "km": 1110,
+      "c": "China",
+      "o": "National Pipe Network Group North Pipeline Co Ltd [100%]",
+      "w": "https://www.gem.wiki/China%E2%80%93Russia_East_Pipeline"
+     },
+     {
+      "id": "P4486",
+      "n": "China–Russia East Pipeline",
+      "t": "Southern Section (Yongqing – Shanghai)",
+      "s": "operating",
+      "cap": 52,
+      "u": "Mm³/d",
+      "km": 1509,
+      "c": "China",
+      "o": "National Pipe Network Group North Pipeline Co Ltd [100%]",
+      "w": "https://www.gem.wiki/China%E2%80%93Russia_East_Pipeline"
+     }
+    ]
+   },
+   "TurkStream": {
+    "r": [
+     {
+      "id": "P0765",
+      "n": "TurkStream Gas Pipeline",
+      "t": "1",
+      "s": "operating",
+      "cap": 43,
+      "u": "Mm³/d",
+      "km": 930,
+      "c": "Russia, Türkiye",
+      "o": "South Stream Transport BV [100%]",
+      "w": "https://www.gem.wiki/TurkStream_Gas_Pipeline"
+     },
+     {
+      "id": "P1368",
+      "n": "TurkStream Gas Pipeline",
+      "t": "2",
+      "s": "operating",
+      "cap": 43,
+      "u": "Mm³/d",
+      "km": 930,
+      "c": "Russia, Türkiye",
+      "o": "South Stream Transport BV [100%]",
+      "w": "https://www.gem.wiki/TurkStream_Gas_Pipeline"
+     }
+    ]
+   },
+   "Nord Stream 2": {
+    "r": [
+     {
+      "id": "P0752",
+      "n": "Nord Stream 2 Gas Pipeline",
+      "s": "mothballed",
+      "cap": 151,
+      "u": "Mm³/d",
+      "km": 1230,
+      "c": "Russia, Finland, Sweden, Denmark, Germany",
+      "o": "Nord Stream 2 AG [100%]",
+      "w": "https://www.gem.wiki/Nord_Stream_2_Gas_Pipeline"
+     }
+    ]
+   },
+   "Baku–Tbilisi–Ceyhan (BTC)": {
+    "r": [
+     {
+      "id": "P0644",
+      "n": "Baku-Tbilisi-Ceyhan Pipeline",
+      "s": "operating",
+      "cap": 1200,
+      "u": "kbpd",
+      "km": 1768,
+      "c": "Azerbaijan, Georgia, Türkiye",
+      "o": "Baku-Tbilisi-Ceyhan Pipeline Co [100%]",
+      "w": "https://www.gem.wiki/Baku-Tbilisi-Ceyhan_Pipeline"
+     }
+    ]
+   },
+   "Power of Siberia 2": {
+    "r": [
+     {
+      "id": "P0734",
+      "n": "Power of Siberia 2 Gas Pipeline",
+      "t": "Main Line",
+      "s": "proposed",
+      "cap": 137,
+      "u": "Mm³/d",
+      "km": 2700,
+      "c": "Russia",
+      "o": "Gazprom PJSC [100%]",
+      "w": "https://www.gem.wiki/Power_of_Siberia_2_Gas_Pipeline"
+     }
+    ]
+   },
+   "Kharasaveyskoye–Bovanenkovo": {
+    "r": [
+     {
+      "id": "P3607",
+      "n": "Kharasaveyskoye–Bovanenkovskoye Gas Pipeline",
+      "s": "construction",
+      "cap": 88,
+      "u": "Mm³/d",
+      "km": 106,
+      "c": "Russia",
+      "o": "Gazprom PJSC [100%]",
+      "w": "https://www.gem.wiki/Kharasaveyskoye%E2%80%93Bovanenkovskoye_Gas_Pipeline"
+     }
+    ]
+   },
+   "Gryazovets–Vyborg": {
+    "r": [
+     {
+      "id": "P0746",
+      "n": "Gryazovets-Vyborg Gas Pipeline",
+      "t": "I",
+      "s": "operating",
+      "cap": 151,
+      "u": "Mm³/d",
+      "km": 917,
+      "c": "Russia",
+      "o": "Gazprom PJSC [100%]",
+      "w": "https://www.gem.wiki/Gryazovets-Vyborg_Gas_Pipeline"
+     },
+     {
+      "id": "P5585",
+      "n": "Gryazovets-Vyborg Gas Pipeline",
+      "t": "II",
+      "s": "operating",
+      "cap": 151,
+      "u": "Mm³/d",
+      "km": 680,
+      "c": "Russia",
+      "o": "Gazprom PJSC [100%]",
+      "w": "https://www.gem.wiki/Gryazovets-Vyborg_Gas_Pipeline"
+     }
+    ]
+   },
+   "Minsk–Vilnius–Kaliningrado": {
+    "r": [
+     {
+      "id": "P0750",
+      "n": "Minsk-Kaliningrad Interconnection Gas Pipeline",
+      "s": "operating",
+      "cap": 41,
+      "u": "Mm³/d",
+      "km": 155,
+      "c": "Belarus, Lithuania, Russia",
+      "o": "Gazprom PJSC [100%]",
+      "w": "https://www.gem.wiki/Minsk-Kaliningrad_Interconnection_Gas_Pipeline"
+     }
+    ]
+   },
+   "Messoyakha–Norilsk": {
+    "r": [
+     {
+      "id": "P1647",
+      "n": "Messoyakha-Norilsk Pipeline",
+      "t": "I",
+      "s": "retired",
+      "km": 263,
+      "c": "Russia",
+      "o": "Norilsktransgaz JSC [100%]",
+      "w": "https://www.gem.wiki/Messoyaka-Norilsk_Pipeline"
+     },
+     {
+      "id": "P5666",
+      "n": "Messoyakha-Norilsk Pipeline",
+      "t": "II",
+      "s": "operating",
+      "km": 263,
+      "c": "Russia",
+      "o": "Norilsktransgaz JSC [100%]",
+      "w": "https://www.gem.wiki/Messoyaka-Norilsk_Pipeline"
+     },
+     {
+      "id": "P5667",
+      "n": "Messoyakha-Norilsk Pipeline",
+      "t": "III",
+      "s": "operating",
+      "km": 263,
+      "c": "Russia",
+      "o": "Norilsktransgaz JSC [100%]",
+      "w": "https://www.gem.wiki/Messoyaka-Norilsk_Pipeline"
+     },
+     {
+      "id": "P5668",
+      "n": "Messoyakha-Norilsk Pipeline",
+      "t": "IV",
+      "s": "operating",
+      "km": 263,
+      "c": "Russia",
+      "o": "Norilsktransgaz JSC [100%]",
+      "w": "https://www.gem.wiki/Messoyaka-Norilsk_Pipeline"
+     }
+    ]
+   }
+  },
+  "oriente-medio": {
+   "Kirkuk – Haifa (IPC)": {
+    "r": [
+     {
+      "id": "P7906",
+      "n": "Kirkuk—Haifa Oil Pipeline",
+      "s": "retired",
+      "km": 997,
+      "c": "Iraq, Israel",
+      "w": "https://www.gem.wiki/Kirkuk_Haifa_Oil_Pipeline"
+     }
+    ]
+   },
+   "Kirkuk – Trípoli (IPC)": {
+    "r": [
+     {
+      "id": "P5275",
+      "n": "Kirkuk—Tripoli Oil Pipeline",
+      "s": "mothballed",
+      "cap": 421,
+      "u": "kbpd",
+      "km": 928,
+      "c": "Iraq, Lebanon",
+      "o": "Iraq Ministry of Oil [100%]",
+      "w": "https://www.gem.wiki/Kirkuk%E2%80%94Tripoli_Oil_Pipeline?venotify=created"
+     }
+    ]
+   },
+   "Arábia Saudita – Bahrein (AB)": {
+    "r": [
+     {
+      "id": "P1977",
+      "n": "Dhahran-Bapco refinery Oil Pipeline",
+      "s": "retired",
+      "km": 64,
+      "c": "Saudi Arabia, Bahrain",
+      "o": "Saudi Aramco; Bahrain Petroleum Co (Bapco)",
+      "w": "https://www.gem.wiki/Dhahran-Bapco_Refinery_Oil_Pipeline"
+     },
+     {
+      "id": "P0637",
+      "n": "Bahrain Saudi Arabia Oil Pipeline",
+      "s": "operating",
+      "cap": 358,
+      "u": "kbpd",
+      "km": 112,
+      "c": "Saudi Arabia, Bahrain",
+      "o": "Bahrain Petroleum Co (Bapco); BlackRock",
+      "w": "https://www.gem.wiki/Bahrain_Saudi_Arabia_Oil_Pipeline"
+     }
+    ]
+   },
+   "Tapline (Trans-Arabian)": {
+    "r": [
+     {
+      "id": "P0552",
+      "n": "Trans-Arabian Oil Pipeline",
+      "t": "Mainline",
+      "s": "retired",
+      "cap": 500,
+      "u": "kbpd",
+      "km": 1214,
+      "c": "Saudi Arabia, Jordan, Syria, Lebanon",
+      "o": "Saudi Aramco [100%]",
+      "w": "https://www.gem.wiki/Trans-Arabian_Oil_Pipeline"
+     }
+    ]
+   },
+   "Kirkuk – Baniyas": {
+    "r": [
+     {
+      "id": "P0546",
+      "n": "Kirkuk-Baniyas Oil Pipelines",
+      "t": "Main Pipeline",
+      "s": "mothballed",
+      "cap": 300,
+      "u": "kbpd",
+      "km": 850,
+      "c": "Iraq, Syria",
+      "o": "Iraq Petroleum Co [100%]",
+      "w": "https://www.gem.wiki/Kirkuk-Baniyas_Oil_Pipelines"
+     }
+    ]
+   },
+   "Sistema Kharg (Khuzistão–Ilha de Kharg)": {
+    "r": [
+     {
+      "id": "P6072",
+      "n": "Ahwaz PS-Genaveh PS Oil Pipeline",
+      "s": "operating",
+      "cap": 2500,
+      "u": "kbpd",
+      "km": 300,
+      "c": "Iran",
+      "o": "National Iranian Oil Co [100%]",
+      "w": "https://www.gem.wiki/Ahwaz_PS-Genaveh_PS_Oil_Pipeline"
+     },
+     {
+      "id": "P6073",
+      "n": "Ahwaz PS-Bahregansar PS Oil Pipeline",
+      "s": "operating",
+      "cap": 230,
+      "u": "kbpd",
+      "km": 260,
+      "c": "Iran",
+      "w": "https://www.gem.wiki/Ahwaz_PS-Bahregansar_PS_Oil_Pipeline"
+     },
+     {
+      "id": "P5376",
+      "n": "Goreh–Genaveh Oil Pipelines",
+      "s": "operating",
+      "km": 33,
+      "c": "Iran",
+      "o": "National Iranian Oil Co [100%]",
+      "w": "https://www.gem.wiki/Goreh%E2%80%93Genaveh_Oil_Pipelines"
+     }
+    ],
+    "p": 1
+   },
+   "Omã: Linha Principal (Marmul–Fahud–Mina al-Fahal)": {
+    "r": [
+     {
+      "id": "P0630",
+      "n": "Oman Main Oil Line",
+      "s": "operating",
+      "cap": 770,
+      "u": "kbpd",
+      "km": 250,
+      "c": "Oman",
+      "o": "OQ [100%]",
+      "w": "https://www.gem.wiki/Oman_Main_Oil_Line"
+     },
+     {
+      "id": "P0631",
+      "n": "South Oman Oil Line",
+      "s": "operating",
+      "km": 445,
+      "c": "Oman",
+      "o": "OQ [100%]",
+      "w": "https://www.gem.wiki/South_Oman_Oil_Line"
+     }
+    ]
+   },
+   "Eilat – Ashkelon (Trans-Israel)": {
+    "r": [
+     {
+      "id": "P0549",
+      "n": "Trans-Israel Oil Pipeline",
+      "s": "operating",
+      "cap": 1200,
+      "u": "kbpd",
+      "km": 254,
+      "c": "Israel",
+      "o": "Europe Asia Pipeline Co Ltd [100%]",
+      "w": "https://www.gem.wiki/Trans-Israel_Oil_Pipeline"
+     }
+    ]
+   },
+   "Oleoduto Estratégico (Iraque Norte–Sul)": {
+    "r": [
+     {
+      "id": "P0542",
+      "n": "Iraq Strategic Pipeline",
+      "t": "Pipeline 1",
+      "s": "retired",
+      "cap": 1400,
+      "u": "kbpd",
+      "km": 669,
+      "c": "Iraq",
+      "o": "Iraq Ministry of Oil [100%]",
+      "w": "https://www.gem.wiki/Iraq_Strategic_Pipeline"
+     },
+     {
+      "id": "P5244",
+      "n": "Iraq Strategic Pipeline",
+      "t": "Pipeline 2",
+      "s": "operating",
+      "km": 194,
+      "c": "Iraq",
+      "o": "Iraq Ministry of Oil [100%]",
+      "w": "https://www.gem.wiki/Iraq_Strategic_Pipeline"
+     },
+     {
+      "id": "P3876",
+      "n": "Iraq Strategic Pipeline",
+      "t": "Pipeline 3",
+      "s": "operating",
+      "cap": 800,
+      "u": "kbpd",
+      "km": 669,
+      "c": "Iraq",
+      "o": "Iraq Ministry of Oil [100%]",
+      "w": "https://www.gem.wiki/Iraq_Strategic_Pipeline"
+     }
+    ]
+   },
+   "Kirkuk – Ceyhan": {
+    "r": [
+     {
+      "id": "P0547",
+      "n": "Kirkuk-Ceyhan Oil Pipeline",
+      "s": "operating",
+      "cap": 1400,
+      "u": "kbpd",
+      "km": 970,
+      "c": "Iraq, Türkiye",
+      "o": "BOTAŞ [100%]",
+      "w": "https://www.gem.wiki/Kirkuk-Ceyhan_Oil_Pipeline"
+     }
+    ]
+   },
+   "SUMED (Suez–Mediterrâneo)": {
+    "r": [
+     {
+      "id": "P0530",
+      "n": "Sumed Oil Pipeline",
+      "t": "Pipeline 1",
+      "s": "operating",
+      "cap": 1250,
+      "u": "kbpd",
+      "km": 320,
+      "c": "Egypt",
+      "o": "Arab Petroleum Pipelines Co (SUMED) [100%]",
+      "w": "https://www.gem.wiki/Sumed_Oil_Pipeline"
+     },
+     {
+      "id": "P5121",
+      "n": "Sumed Oil Pipeline",
+      "t": "Pipeline 2",
+      "s": "operating",
+      "cap": 1250,
+      "u": "kbpd",
+      "km": 320,
+      "c": "Egypt",
+      "o": "Arab Petroleum Pipelines Co (SUMED) [100%]",
+      "w": "https://www.gem.wiki/Sumed_Oil_Pipeline"
+     }
+    ]
+   },
+   "Petroline (Leste–Oeste)": {
+    "r": [
+     {
+      "id": "P0551",
+      "n": "East-West Crude Oil Pipeline",
+      "s": "operating",
+      "cap": 5000,
+      "u": "kbpd",
+      "km": 1200,
+      "c": "Saudi Arabia",
+      "o": "Saudi Aramco [100%]",
+      "w": "https://www.gem.wiki/East-West_Crude_Oil_Pipeline"
+     }
+    ]
+   },
+   "IPSA (Iraque–Arábia Saudita)": {
+    "r": [
+     {
+      "id": "P0545",
+      "n": "Iraqi Pipeline in Saudi Arabia (IPSA)",
+      "s": "mothballed",
+      "cap": 1650,
+      "u": "kbpd",
+      "km": 1568,
+      "c": "Iraq, Saudi Arabia",
+      "o": "Saudi Aramco [100%]",
+      "w": "https://www.gem.wiki/Iraqi_Pipeline_in_Saudi_Arabia_(IPSA)"
+     }
+    ]
+   },
+   "Shaybah – Abqaiq": {
+    "r": [
+     {
+      "id": "P1954",
+      "n": "Shaybah-Abqaiq Oil Pipeline",
+      "t": "Shbab-1",
+      "s": "operating",
+      "cap": 750,
+      "u": "kbpd",
+      "km": 645,
+      "c": "Saudi Arabia",
+      "o": "Saudi Aramco [100%]",
+      "w": "https://www.gem.wiki/Shaybah-Abqaiq_oil_pipeline"
+     }
+    ]
+   },
+   "Habshan – Fujairah": {
+    "r": [
+     {
+      "id": "P0553",
+      "n": "Bab-Habshan–Fujairah Oil Pipeline",
+      "s": "operating",
+      "cap": 1800,
+      "u": "kbpd",
+      "km": 406,
+      "c": "United Arab Emirates",
+      "o": "Abu Dhabi Crude Oil Pipeline LLC [100%]",
+      "w": "https://www.gem.wiki/Bab-Habshan%E2%80%93Fujairah_Oil_Pipeline"
+     }
+    ]
+   },
+   "Curdistão Iraquiano – Fishkhabur (KRI)": {
+    "r": [
+     {
+      "id": "P0548",
+      "n": "Kurdistan Oil Pipeline",
+      "s": "operating",
+      "cap": 1000,
+      "u": "kbpd",
+      "km": 410,
+      "c": "Iraq",
+      "o": "Kurdistan Regional Government [100%]",
+      "w": "https://www.gem.wiki/Kurdistan_Oil_Pipeline"
+     }
+    ]
+   },
+   "Goreh – Jask": {
+    "r": [
+     {
+      "id": "P2224",
+      "n": "Goreh-Jask Crude Oil Pipeline",
+      "s": "operating",
+      "cap": 300,
+      "u": "kbpd",
+      "km": 1100,
+      "c": "Iran",
+      "o": "Petroleum Engineering and Development Co (PEDEC) [100%]",
+      "w": "https://www.gem.wiki/Goreh-Jask_Crude_Oil_Pipeline"
+     }
+    ]
+   },
+   "Sul do Iraque – Terminais de Al Faw / Basra": {
+    "r": [
+     {
+      "id": "P0578",
+      "n": "PS-1-Al Basra Oil Terminal Oil Pipeline",
+      "s": "operating",
+      "cap": 1800,
+      "u": "kbpd",
+      "km": 209,
+      "c": "Iraq",
+      "o": "Iraq Ministry of Oil [100%]",
+      "w": "https://www.gem.wiki/PS-1-Al_Basra_Oil_Terminal_Oil_Pipeline"
+     },
+     {
+      "id": "P5282",
+      "n": "PS1-Fao Oil Pipeline",
+      "s": "operating",
+      "cap": 1500,
+      "u": "kbpd",
+      "km": 144,
+      "c": "Iraq",
+      "o": "Iraq Ministry of Oil [100%]",
+      "w": "https://www.gem.wiki/PS1-Fao_Oil_Pipeline"
+     }
+    ],
+    "p": 1
+   },
+   "Irã: Tronco Interno (Ahvaz – Isfahan – Teerã – Tabriz)": {
+    "r": [
+     {
+      "id": "P3847",
+      "n": "Marun–Isfahan Oil Pipelines",
+      "t": "Pipeline 1",
+      "s": "operating",
+      "cap": 550,
+      "u": "kbpd",
+      "km": 430,
+      "c": "Iran",
+      "o": "National Iranian Oil Co [100%]",
+      "w": "https://www.gem.wiki/Marun%E2%80%93Isfahan_Oil_Pipeline"
+     },
+     {
+      "id": "P5350",
+      "n": "Isfahan–Ray Oil Pipeline",
+      "s": "operating",
+      "cap": 245,
+      "u": "kbpd",
+      "km": 368,
+      "c": "Iran",
+      "o": "National Iranian Oil Co [100%]",
+      "w": "https://www.gem.wiki/Isfahan-Ray_Oil_Pipeline"
+     },
+     {
+      "id": "P5349",
+      "n": "Ahwaz–Ray Oil Pipeline",
+      "s": "operating",
+      "cap": 600,
+      "u": "kbpd",
+      "km": 755,
+      "c": "Iran",
+      "o": "National Iranian Oil Co [100%]",
+      "w": "https://www.gem.wiki/Ahwaz-_Ray_Oil_Pipeline"
+     },
+     {
+      "id": "P2230",
+      "n": "Tehran-Tabriz Crude Oil Pipeline",
+      "t": "2nd Section",
+      "s": "operating",
+      "cap": 110,
+      "u": "kbpd",
+      "km": 600,
+      "c": "Iran",
+      "o": "National Iranian Oil Refining and Distribution Co [100%]",
+      "w": "https://www.gem.wiki/Tehran-Tabriz_Crude_Oil_Pipeline"
+     }
+    ],
+    "p": 1
+   },
+   "Marib – Ras Isa (Iêmen)": {
+    "r": [
+     {
+      "id": "P0554",
+      "n": "Marib-Ras Isa Oil Pipeline",
+      "s": "idle",
+      "cap": 400,
+      "u": "kbpd",
+      "km": 438,
+      "c": "Yemen",
+      "o": "SAFER Exploration & Production Operations Co [100%]",
+      "w": "https://www.gem.wiki/Marib-Ras_Isa_Oil_Pipeline"
+     }
+    ]
+   },
+   "Omã: Tronco Central – Ras Markaz e Duqm": {
+    "r": [
+     {
+      "id": "P0629",
+      "n": "Oman Main Line–Ras Markaz Oil Pipeline",
+      "s": "proposed",
+      "cap": 700,
+      "u": "kbpd",
+      "km": 440,
+      "c": "Oman",
+      "o": "OQ [100%]",
+      "w": "https://www.gem.wiki/Oman_Main_Line%E2%80%93Ras_Markaz_Oil_Pipeline"
+     },
+     {
+      "id": "P6485",
+      "n": "Ras Markaz-Duqm Refinery Oil Pipeline",
+      "s": "operating",
+      "km": 81,
+      "c": "Oman",
+      "o": "OQ [50%]; Kuwait Petroleum International [50%]",
+      "w": "https://www.gem.wiki/Ras_Markaz-Duqm_Refinery_Oil_Pipeline"
+     }
+    ],
+    "p": 1
+   },
+   "Iraque – Jordânia (Basra – Haditha – Aqaba)": {
+    "r": [
+     {
+      "id": "P0544",
+      "n": "Basra–Aqaba Oil Pipeline",
+      "t": "Basra–Haditha Oil Pipeline",
+      "s": "construction",
+      "cap": 2250,
+      "u": "kbpd",
+      "km": 685,
+      "c": "Iraq",
+      "o": "Iraq Ministry of Oil [100%]",
+      "w": "https://www.gem.wiki/Basra%E2%80%93Aqaba_Oil_Pipeline"
+     },
+     {
+      "id": "P5240",
+      "n": "Basra–Aqaba Oil Pipeline",
+      "t": "Haditha–Aqaba Oil Pipeline",
+      "s": "proposed",
+      "cap": 2250,
+      "u": "kbpd",
+      "km": 972,
+      "c": "Iraq, Jordan",
+      "o": "Iraq Ministry of Oil [100%]",
+      "w": "https://www.gem.wiki/Basra%E2%80%93Aqaba_Oil_Pipeline"
+     }
+    ]
+   },
+   "IGAT-1 (Irã–Azerbaijão / URSS)": {
+    "r": [
+     {
+      "id": "P3957",
+      "n": "IGAT 1 Gas Pipeline",
+      "s": "operating",
+      "cap": 47,
+      "u": "Mm³/d",
+      "km": 1103,
+      "c": "Iran, Azerbaijan",
+      "o": "National Iranian Gas Co [100%]",
+      "w": "https://www.gem.wiki/IGAT_1_Gas_Pipeline"
+     }
+    ]
+   },
+   "Master Gas System (Shedgum – Yanbu)": {
+    "r": [
+     {
+      "id": "P3962",
+      "n": "East–West Gas Pipeline (Saudi Arabia)",
+      "t": "Main Line",
+      "s": "operating",
+      "km": 1200,
+      "c": "Saudi Arabia",
+      "o": "Saudi Arabian Oil Co [100%]",
+      "w": "https://www.gem.wiki/East%E2%80%93West_Gas_Pipeline_(Saudi_Arabia)"
+     }
+    ],
+    "p": 1
+   },
+   "Omã: Rede de Gás (Khazzan – Qalhat e Sohar)": {
+    "r": [
+     {
+      "id": "P0491",
+      "n": "Saih Rawl–Sur Gas Pipeline",
+      "s": "operating",
+      "cap": 33,
+      "u": "Mm³/d",
+      "km": 360,
+      "c": "Oman",
+      "o": "OQ Gas Networks SAOC [100%]",
+      "w": "https://www.gem.wiki/Saih_Rawl%E2%80%93Sur_Gas_Pipeline"
+     },
+     {
+      "id": "P7753",
+      "n": "Fahud-Sohar Gas Pipeline",
+      "t": "Main Line",
+      "s": "operating",
+      "cap": 92,
+      "u": "Mm³/d",
+      "km": 300,
+      "c": "Oman",
+      "o": "OQ Gas Networks SAOC [100%]",
+      "w": "https://www.gem.wiki/Fahud-Sohar_Gas_Pipeline"
+     }
+    ],
+    "p": 1
+   },
+   "Tabriz – Ancara (Irã–Turquia)": {
+    "r": [
+     {
+      "id": "P0459",
+      "n": "Tabriz-Ankara Gas Pipeline",
+      "s": "operating",
+      "cap": 38,
+      "u": "Mm³/d",
+      "km": 2577,
+      "c": "Iran, Türkiye",
+      "o": "National Iranian Gas Co [unknown %]; BOTAŞ AŞ [unknown %]",
+      "w": "https://www.gem.wiki/Tabriz-Ankara_Pipeline"
+     }
+    ]
+   },
+   "Rede IGAT (South Pars – Teerã / Noroeste)": {
+    "r": [
+     {
+      "id": "P0444",
+      "n": "IGAT 4 Gas Pipeline",
+      "s": "operating",
+      "cap": 110,
+      "u": "Mm³/d",
+      "km": 1145,
+      "c": "Iran",
+      "o": "National Iranian Gas Co [100%]",
+      "w": "https://www.gem.wiki/IGAT_4_Gas_Pipeline"
+     },
+     {
+      "id": "P0445",
+      "n": "IGAT 6 Gas Pipeline",
+      "s": "operating",
+      "cap": 109,
+      "u": "Mm³/d",
+      "km": 1082,
+      "c": "Iran",
+      "o": "National Iranian Gas Co [100%]",
+      "w": "https://www.gem.wiki/IGAT_6_Gas_Pipeline"
+     },
+     {
+      "id": "P0447",
+      "n": "IGAT 8 Gas Pipeline",
+      "s": "operating",
+      "cap": 109,
+      "u": "Mm³/d",
+      "km": 1050,
+      "c": "Iran",
+      "o": "National Iranian Gas Co [100%]",
+      "w": "https://www.gem.wiki/IGAT_8_Gas_Pipeline"
+     }
+    ],
+    "p": 1
+   },
+   "Gasoduto Árabe (Egito–Jordânia–Síria–Líbano)": {
+    "r": [
+     {
+      "id": "P0436",
+      "n": "Arab Gas Pipeline",
+      "t": "Arish-Taba Gas Pipeline",
+      "s": "operating",
+      "cap": 28,
+      "u": "Mm³/d",
+      "km": 264,
+      "c": "Egypt",
+      "o": "Egyptian Natural Gas Holding Co [100%]",
+      "w": "https://www.gem.wiki/Arab_Gas_Pipeline"
+     },
+     {
+      "id": "P7511",
+      "n": "Arab Gas Pipeline",
+      "t": "Aqaba-Rihab Gas Pipeline",
+      "s": "operating",
+      "cap": 28,
+      "u": "Mm³/d",
+      "km": 393,
+      "c": "Jordan",
+      "o": "Jordanian Egyptian Fajr Natural Gas Co [100%]",
+      "w": "https://www.gem.wiki/Arab_Gas_Pipeline"
+     },
+     {
+      "id": "P7540",
+      "n": "Arab Gas Pipeline",
+      "t": "Jaber-Homs Gas Pipeline",
+      "s": "operating",
+      "cap": 28,
+      "u": "Mm³/d",
+      "km": 324,
+      "c": "Jordan, Syria",
+      "o": "Syrian Petroleum Co [100%]",
+      "w": "https://www.gem.wiki/Arab_Gas_Pipeline"
+     },
+     {
+      "id": "P7541",
+      "n": "Arab Gas Pipeline",
+      "t": "Homs-Deir Ammar Gas Pipeline",
+      "s": "mothballed",
+      "cap": 28,
+      "u": "Mm³/d",
+      "km": 101,
+      "c": "Syria, Lebanon",
+      "o": "unknown [unknown %]",
+      "w": "https://www.gem.wiki/Arab_Gas_Pipeline"
+     },
+     {
+      "id": "P3482",
+      "n": "Arab Gas Pipeline",
+      "t": "Homs-Aleppo Gas Pipeline",
+      "s": "construction",
+      "cap": 28,
+      "u": "Mm³/d",
+      "km": 240,
+      "c": "Syria",
+      "o": "unknown [unknown %]",
+      "w": "https://www.gem.wiki/Arab_Gas_Pipeline"
+     }
+    ]
+   },
+   "Dolphin (Catar–Emirados–Omã)": {
+    "r": [
+     {
+      "id": "P0437",
+      "n": "Dolphin Qatar–UAE Natural Gas Pipeline",
+      "s": "operating",
+      "cap": 90,
+      "u": "Mm³/d",
+      "km": 364,
+      "c": "Qatar, United Arab Emirates",
+      "o": "Mubadala Investment Company PJSC [51%]; TotalEnergies SE [24.50%]; Occidental Petroleum Corp [24.50%]",
+      "w": "https://www.gem.wiki/Dolphin_Qatar%E2%80%93UAE_Natural_Gas_Pipeline"
+     }
+    ],
+    "p": 1
+   },
+   "Turcomenistão – Irã (Korpeje–Kordkuy e Dauletabad–Khangiran)": {
+    "r": [
+     {
+      "id": "P0749",
+      "n": "Korpeje-Kordkuy Gas Pipeline",
+      "s": "operating",
+      "cap": 22,
+      "u": "Mm³/d",
+      "km": 197,
+      "c": "Turkmenistan, Iran",
+      "o": "Turkmengas State Concern [unknown %]; Ministry of Petroleum (Iran) [unknown %]",
+      "w": "https://www.gem.wiki/Korpeje-Kordkuy_Gas_Pipeline"
+     },
+     {
+      "id": "P0742",
+      "n": "Dauletabad-Sarakhs-Khangiran Gas Pipeline",
+      "t": "Pipeline I",
+      "s": "operating",
+      "cap": 34,
+      "u": "Mm³/d",
+      "km": 182,
+      "c": "Turkmenistan, Iran",
+      "o": "Turkmengas State Concern [unknown %]; Ministry of Petroleum (Iran) [unknown %]",
+      "w": "https://www.gem.wiki/Dauletabad-Sarakhs-Khangiran_Gas_Pipeline"
+     }
+    ]
+   },
+   "EMG (Ashkelon – El Arish, Israel–Egito)": {
+    "r": [
+     {
+      "id": "P0462",
+      "n": "El Arish–Ashkelon Pipeline",
+      "s": "operating",
+      "cap": 19,
+      "u": "Mm³/d",
+      "km": 90,
+      "c": "Israel, Egypt",
+      "o": "East Mediterranean Gas Company SAE [61%]; EMED BV [39%]",
+      "w": "https://www.gem.wiki/El_Arish%E2%80%93Ashkelon_Pipeline"
+     }
+    ]
+   },
+   "Duto de LGN Shedgum – Yanbu": {
+    "r": [
+     {
+      "id": "P1896",
+      "n": "Abqaiq-Yanbu NGL pipeline",
+      "s": "operating",
+      "cap": 290,
+      "u": "kbpd",
+      "km": 1193,
+      "c": "Saudi Arabia",
+      "o": "Saudi Aramco [100%]",
+      "w": "https://www.gem.wiki/Abqaiq-Yanbu_gas_pipeline"
+     }
+    ]
+   },
+   "Irã – Paquistão (Gasoduto da Paz)": {
+    "r": [
+     {
+      "id": "P0452",
+      "n": "Iran-Pakistan Pipeline",
+      "s": "shelved",
+      "cap": 21,
+      "u": "Mm³/d",
+      "km": 2775,
+      "c": "Iran, Pakistan",
+      "o": "Ministry of Petroleum (Iran) [100%]",
+      "w": "https://www.gem.wiki/Iran-Pakistan_Pipeline"
+     }
+    ]
+   }
+  }
+ },
+ "gnl": {
+  "brasil": {
+   "GNL Baía de Guanabara (RJ)": {
+    "n": "Guanabara Bay FSRU",
+    "mtpa": {
+     "operating": 8.05
+    },
+    "c": "Brazil",
+    "op": "Petróleo Brasileiro",
+    "o": "Petróleo Brasileiro SA [100%]",
+    "w": "https://www.gem.wiki/Guanabara_Bay_FSRU"
+   },
+   "GNL Pecém (CE)": {
+    "n": "Pecém FSRU (Petrobras)",
+    "mtpa": {
+     "retired": 3.8
+    },
+    "c": "Brazil",
+    "o": "Petróleo Brasileiro SA [100%]",
+    "w": "https://www.gem.wiki/Pecém_FSRU_(Petrobras)"
+   },
+   "GNL Baía de Todos os Santos (BA)": {
+    "n": "Bahia FSRU",
+    "mtpa": {
+     "operating": 5.37
+    },
+    "c": "Brazil",
+    "op": "Excelerate Energy",
+    "o": "Petróleo Brasileiro SA [100%]",
+    "w": "https://www.gem.wiki/Bahia_FSRU"
+   },
+   "GNL Porto de Sergipe (SE)": {
+    "n": "Sergipe FSRU",
+    "mtpa": {
+     "operating": 5.64
+    },
+    "c": "Brazil",
+    "op": "Eneva",
+    "o": "Eneva SA [100%]",
+    "w": "https://www.gem.wiki/Sergipe_FSRU"
+   },
+   "GNL Porto do Açu (RJ)": {
+    "n": "Porto do Açu FSRU",
+    "mtpa": {
+     "operating": 7.5
+    },
+    "c": "Brazil",
+    "op": "KN Energies",
+    "o": "BP PLC [20%]; Prumo Logistica SA [46%]; Siemens Participacoes Ltda [33%]",
+    "w": "https://www.gem.wiki/Porto_do_A%C3%A7u_FSRU"
+   },
+   "GNL Barcarena (PA)": {
+    "n": "New Fortress Barcarena FSRU",
+    "mtpa": {
+     "operating": 6
+    },
+    "c": "Brazil",
+    "op": "New Fortress Energy / Celba",
+    "o": "New Fortress Energy Inc [100%]",
+    "w": "https://www.gem.wiki/New_Fortress_Barcarena_FSRU"
+   },
+   "GNL Suape (PE)": {
+    "n": "Suape FSRU",
+    "mtpa": {
+     "construction": 3.76
+    },
+    "c": "Brazil",
+    "op": "Aruanã Energia",
+    "o": "Aruanã Energia SA [100%]",
+    "w": "https://www.gem.wiki/Suape_FSRU"
+   },
+   "TRSP (Santos, SP)": {
+    "n": "Cosan FSRU",
+    "mtpa": {
+     "operating": 3.7
+    },
+    "c": "Brazil",
+    "op": "Edge Comercialização",
+    "o": "Cosan SA [100%]",
+    "w": "https://www.gem.wiki/Cosan_FSRU"
+   },
+   "GNL São Francisco do Sul (SC)": {
+    "n": "Terminal Gás Sul FSRU",
+    "mtpa": {
+     "idled": 6
+    },
+    "c": "Brazil",
+    "op": "New Fortress Energy",
+    "o": "New Fortress Energy Inc [100%]",
+    "w": "https://www.gem.wiki/Terminal_G%C3%A1s_Sul_FSRU"
+   }
+  },
+  "eua": {
+   "Sabine Pass LNG (LA)": {
+    "n": "Sabine Pass LNG Terminal",
+    "mtpa": {
+     "proposed": 18,
+     "operating": 30
+    },
+    "c": "United States",
+    "op": "Cheniere Energy",
+    "o": "Sabine Pass Liquefaction LLC [100%]",
+    "w": "https://www.gem.wiki/Sabine_Pass_LNG_Terminal"
+   },
+   "Corpus Christi LNG (TX)": {
+    "n": "Corpus Christi LNG Terminal",
+    "mtpa": {
+     "operating": 25.01,
+     "construction": 5,
+     "proposed": 24
+    },
+    "c": "United States",
+    "op": "Cheniere Energy; Corpus Christi Liquefaction Stage III",
+    "o": "Corpus Christi Liquefaction LLC [100%]; Corpus Christi Liquefaction Stage III LLC [100%]; Cheniere Energy Inc [100%]",
+    "w": "https://www.gem.wiki/Corpus_Christi_LNG_Terminal"
+   },
+   "Cove Point LNG (MD)": {
+    "n": "Cove Point LNG Terminal",
+    "mtpa": {
+     "operating": 5.25
+    },
+    "c": "United States",
+    "op": "Cove Point LNG",
+    "o": "Cove Point LNG LP [100%]",
+    "w": "https://www.gem.wiki/Cove_Point_LNG_Terminal"
+   },
+   "Cameron LNG (LA)": {
+    "n": "Cameron LNG Terminal",
+    "mtpa": {
+     "proposed": 7.43,
+     "operating": 13.5,
+     "cancelled": 5
+    },
+    "c": "United States",
+    "op": "Cameron LNG",
+    "o": "Cameron LNG LLC [100%]",
+    "w": "https://www.gem.wiki/Cameron_LNG_Terminal"
+   },
+   "Freeport LNG (TX)": {
+    "n": "Freeport LNG Terminal",
+    "mtpa": {
+     "operating": 16.5,
+     "proposed": 5.1
+    },
+    "c": "United States",
+    "op": "FLNG Liquefaction; FLNG Liquefaction 2; FLNG Liquefaction 3; Freeport LNG Expansion",
+    "o": "Freeport LNG Development LP [100%]",
+    "w": "https://www.gem.wiki/Freeport_LNG_Terminal"
+   },
+   "Elba Island LNG (GA)": {
+    "n": "Elba Island LNG Terminal",
+    "mtpa": {
+     "construction": 0.4,
+     "operating": 2.5
+    },
+    "c": "United States",
+    "op": "Southern LNG",
+    "o": "Southern LNG Co LLC [100%]",
+    "w": "https://www.gem.wiki/Elba_Island_LNG_Terminal"
+   },
+   "Calcasieu Pass LNG (LA)": {
+    "n": "Calcasieu Pass LNG Terminal",
+    "mtpa": {
+     "operating": 10
+    },
+    "c": "United States",
+    "op": "Venture Global Calcasieu Pass",
+    "o": "Venture Global Calcasieu Pass LLC [100%]",
+    "w": "https://www.gem.wiki/Calcasieu_Pass_LNG_Terminal"
+   },
+   "Plaquemines LNG (LA)": {
+    "n": "Plaquemines LNG Terminal",
+    "mtpa": {
+     "proposed": 17.78,
+     "operating": 20
+    },
+    "c": "United States",
+    "op": "Venture Global LNG,",
+    "o": "Venture Global Plaquemines LNG LLC [100%]",
+    "w": "https://www.gem.wiki/Plaquemines_LNG_Terminal"
+   },
+   "Golden Pass LNG (TX)": {
+    "n": "Golden Pass LNG Terminal",
+    "mtpa": {
+     "operating": 5.2,
+     "construction": 10.4
+    },
+    "c": "United States",
+    "op": "Golden Pass Products",
+    "o": "Golden Pass LNG Terminal LLC [100%]",
+    "w": "https://www.gem.wiki/Golden_Pass_LNG_Terminal"
+   }
+  },
+  "russia": {
+   "Sakhalin-2 (Prigorodnoye)": {
+    "n": "Sakhalin II LNG Terminal",
+    "mtpa": {
+     "operating": 9.6,
+     "proposed": 5.4
+    },
+    "c": "Russia",
+    "op": "Sakhalin Energy",
+    "o": "Sakhalin Energy LLC [100%]",
+    "w": "https://www.gem.wiki/Sakhalin_II_LNG_Terminal"
+   },
+   "Yamal LNG (Sabetta)": {
+    "n": "Yamal LNG Terminal",
+    "mtpa": {
+     "operating": 17.4
+    },
+    "c": "Russia",
+    "op": "Yamal LNG",
+    "o": "Yamal LNG OJSC [100%]",
+    "w": "https://www.gem.wiki/Yamal_LNG_Terminal"
+   },
+   "Vysotsk LNG": {
+    "n": "Vysotsk LNG Terminal",
+    "mtpa": {
+     "idled": 0.82
+    },
+    "c": "Russia",
+    "op": "CryoGAS Vysotsk",
+    "o": "Gazprombank JSC [49%]; Novatek PJSC [51%]",
+    "w": "https://www.gem.wiki/Vysotsk_LNG_Terminal"
+   },
+   "Portovaya LNG": {
+    "n": "Portovaya LNG Terminal",
+    "mtpa": {
+     "operating": 1.5,
+     "shelved": 2
+    },
+    "c": "Russia",
+    "op": "Gazprom LNG Portovaya",
+    "o": "Gazprom LNG Portovaya LLC [100%]; Gazprom PJSC [100%]",
+    "w": "https://www.gem.wiki/Portovaya_LNG_Terminal"
+   },
+   "Arctic LNG 2 (Gydan)": {
+    "n": "Arctic LNG 2 Terminal",
+    "mtpa": {
+     "operating": 13.2,
+     "construction": 6.6
+    },
+    "c": "Russia",
+    "op": "Arctic LNG 2",
+    "o": "Arctic LNG 2 LLC [100%]",
+    "w": "https://www.gem.wiki/Arctic_LNG_2_Terminal"
+   },
+   "Kaliningrado (FSRU Marshal Vasilevskiy)": {
+    "n": "Marshal Vasilevskiy FSRU",
+    "mtpa": {
+     "idled": 3.76
+    },
+    "c": "Russia",
+    "op": "Sovcomflot",
+    "o": "Gazprom Flot LLC [100%]",
+    "w": "https://www.gem.wiki/Marshal_Vasilevskiy_FSRU"
+   },
+   "Baltic LNG (Ust-Luga)": {
+    "n": "Ust Luga LNG Terminal",
+    "mtpa": {
+     "construction": 13.1,
+     "shelved": 6.5
+    },
+    "c": "Russia",
+    "op": "RusKhimAlyans",
+    "o": "RusKhimAlyans LLC [100%]",
+    "w": "https://www.gem.wiki/Ust_Luga_LNG_Terminal"
+   }
+  },
+  "oriente-medio": {
+   "GNL de Das Island": {
+    "n": "Das Island LNG Terminal",
+    "mtpa": {
+     "proposed": 0.9,
+     "operating": 5.8
+    },
+    "c": "United Arab Emirates",
+    "op": "Abu Dhabi Gas Liquefaction Company",
+    "o": "Abu Dhabi Gas Liquefaction Company Ltd [70%]; Mitsui & Co Ltd [15%]; BP PLC [10%]; TotalEnergies SE [5%]",
+    "w": "https://www.gem.wiki/Das_Island_LNG_Terminal"
+   },
+   "GNL de Ras Laffan": {
+    "n": "QatarEnergy LNG (N) + QatarEnergy LNG (S) + Qatar North Field LNG Terminal",
+    "mtpa": {
+     "operating": 77.1,
+     "construction": 48,
+     "proposed": 16
+    },
+    "c": "Qatar",
+    "op": "QatarEnergy LNG",
+    "o": "varia por unidade (ver GEM)",
+    "w": "https://www.gem.wiki/QatarEnergy_LNG_(N)"
+   },
+   "GNL de Qalhat (Sur)": {
+    "n": "Oman Qalhat LNG Terminal",
+    "mtpa": {
+     "operating": 11.4,
+     "proposed": 3.8
+    },
+    "c": "Oman",
+    "op": "Oman LNG",
+    "o": "varia por unidade (ver GEM)",
+    "w": "https://www.gem.wiki/Oman_Qalhat_LNG_Terminal"
+   },
+   "GNL de Idku e Damietta": {
+    "n": "Egyptian LNG Terminal",
+    "mtpa": {
+     "operating": 7.2
+    },
+    "c": "Egypt",
+    "op": "Egyptian LNG",
+    "o": "El Behera Natural Gas Liquefaction Co SA [100%]; IDKU Natural Gas Liquefaction Company SAE [100%]",
+    "w": "https://www.gem.wiki/Egyptian_LNG_Terminal"
+   },
+   "GNL de Balhaf": {
+    "n": "Yemen LNG Terminal",
+    "mtpa": {
+     "mothballed": 6.7
+    },
+    "c": "Yemen",
+    "op": "Yemen LNG Company",
+    "o": "Yemen LNG Company Ltd [100%]",
+    "w": "https://www.gem.wiki/Yemen_LNG_Terminal"
+   },
+   "GNL de Jebel Ali (Dubai)": {
+    "n": "Jebel Ali FLNG Terminal",
+    "mtpa": {
+     "operating": 6
+    },
+    "c": "United Arab Emirates",
+    "op": "Dubai Supply Authority",
+    "o": "Dubai Supply Authority [100%]",
+    "w": "https://www.gem.wiki/Jebel_Ali_FLNG_Terminal"
+   },
+   "GNL de Aqaba": {
+    "n": "Aqaba Jordan FSRU",
+    "mtpa": {
+     "idled": 3.8
+    },
+    "c": "Jordan",
+    "op": "Excelerate Energy",
+    "o": "Jordan Ministry of Energy and Mineral Resources [100%]",
+    "w": "https://www.gem.wiki/Aqaba_Jordan_FSRU"
+   },
+   "GNL do Bahrein (Hidd)": {
+    "n": "Bahrain Hidd FLNG Terminal",
+    "mtpa": {
+     "operating": 6
+    },
+    "c": "Bahrain",
+    "op": "Bahrain LNG",
+    "o": "Bahrain LNG WLL [100%]",
+    "w": "https://www.gem.wiki/Bahrain_Hidd_FLNG_Terminal"
+   },
+   "GNL de Al-Zour (Kuwait)": {
+    "n": "Al Zour LNG Terminal",
+    "mtpa": {
+     "operating": 22
+    },
+    "c": "Kuwait",
+    "op": "Hellenic Gas Transmission System Operator",
+    "o": "Kuwait National Petroleum Co [100%]",
+    "w": "https://www.gem.wiki/Al_Zour_LNG_Terminal"
+   },
+   "GNL de Ruwais": {
+    "n": "Ruwais LNG Terminal",
+    "mtpa": {
+     "construction": 9.6
+    },
+    "c": "United Arab Emirates",
+    "op": "Abu Dhabi Gas Liquefaction Company",
+    "o": "TotalEnergies SE [10%]; Abu Dhabi Gas Liquefaction Company Ltd [60%]; Mitsui & Co Ltd [10%]; Shell PLC [10%]; BP PLC [10%]",
+    "w": "https://www.gem.wiki/Ruwais_LNG_Terminal"
+   }
+  }
+ }
+}

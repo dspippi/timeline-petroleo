@@ -197,16 +197,18 @@ function showField(d){const Y=Math.min(YEAR,YMAX),v=fprodAt(d,Y),u=d.t==="oil"?"
  openSheet(`<h3>${esc(d.n)}</h3><div class="sub">${d.t==="oil"?"Petróleo":"Gás"} · ${esc(d.b||"")}${d.dy?` · descoberto em ${d.dy}`:""}${d.y?` · produz desde ${d.y}`:""}</div>
  <div class="big ${d.t==="oil"?"o":"g"}">${v>0?"≈ "+fmtN(v)+" "+u:"sem dado de produção"}</div><div class="sub">em ${YEAR}${cur?" · "+esc(cur[2]):""}</div>
  ${d.d?`<p>${esc(d.d)}</p>`:""}${notes.map(p=>`<p>${md(p)}</p>`).join("")}<b style="font-size:13px">Operadores</b>${opList(d.ops,YEAR)}`);}
+flowAt=(f=>(d,Y)=>GemUI.flow(f(d,Y),Y))(flowAt);
 function showPipe(d){const Y=Math.min(YEAR,YMAX),f=flowAt(d,Math.min(Y,2026)),s=pipeStatus(d,Y);
  const st={on:"em operação",dead:"parado ou destruído",plan:"planejado"}[s]||"";
  const ds=(Array.isArray(d.desc)?d.desc:[d.desc]).filter(Boolean);
  openSheet(`<h3>${esc(d.n)}</h3><div class="sub">${d.t==="oil"?"Oleoduto":"Gasoduto"} · desde ${d.y} · ${st}</div>
- ${f?`<div class="big ${d.t==="oil"?"o":"g"}">${f.v<0.5?"sem fluxo":(f.est?"≈ ":"")+nf(f.v)+" "+f.u}</div><div class="sub">fluxo médio em ${Math.min(YEAR,2026)}${f.est?" (estimado)":""}</div>`:""}
+ ${f?`<div class="big ${d.t==="oil"?"o":"g"}">${f.v<0.5?"sem fluxo":(f.est?"≈ ":"")+nf(f.v)+" "+f.u}</div><div class="sub">fluxo médio em ${Math.min(YEAR,2026)}${GemUI.label(f)}</div>`:""}
+ ${GemUI.block(d)}
  ${ds.slice(0,2).map(p=>`<p>${md(p)}</p>`).join("")}${d.ops?`<b style="font-size:13px">Operadores</b>${opList(d.ops,YEAR)}`:""}`);}
 function showSea(d){
  openSheet(`<h3>${esc(d.n)}</h3><div class="sub">${d.t==="oil"?"Rota marítima · petróleo":"Rota marítima · GNL"} · ${d.y}${d.y1?"–"+d.y1:"–hoje"}</div><p>${md(d.d||"")}</p>`);}
 function showLng(d){const o=d.op&&opAt(d.op,Math.min(YEAR,YMAX));
- openSheet(`<h3>${esc(d.n)}</h3><div class="sub">Terminal de GNL · ${esc(d.k||"")} · desde ${d.y}${d.cap?" · "+esc(d.cap):""}</div>${o?`<div class="sub">${esc(o[2])}</div>`:""}<p>${md(d.d||"")}</p>`);}
+ openSheet(`<h3>${esc(d.n)}</h3><div class="sub">Terminal de GNL · ${esc(d.k||"")} · desde ${d.y}${d.cap?" · "+esc(d.cap):""}</div>${o?`<div class="sub">${esc(o[2])}</div>`:""}${GemUI.block(d)}<p>${md(d.d||"")}</p>`);}
 function showChapters(){
  if(typeof TRAILS==="undefined"){openSheet("<h3>Capítulos</h3><p>Lista de capítulos indisponível.</p>");return;}
  const caps=TRAILS.filter(t=>t.cap),thems=TRAILS.filter(t=>!t.cap);
@@ -799,7 +801,7 @@ function skTweenTo(tgt,instant){
  step(performance.now());}
 function skRender(instant){
  if(VIEW!=="chart"||CM!=="f"||!skSvgEl)return;
- let M=skBuild(CFUEL,Math.min(YEAR,2026),SK_DOM,SK_SEA);
+ let M=SankeyModo.model(skBuild,CFUEL,Math.min(YEAR,2026),SK_DOM,SK_SEA);
  if(SK_RESUMIDO&&!M.empty)M=skSummarize(M);
  SK_MODEL=M;
  if(M.empty){
@@ -860,8 +862,9 @@ function buildChips(){const el=$("#chips2");let h="";
  if(CM==="s")h+=tg("o","Prod. petróleo","oil")+tg("g","Prod. gás","gas")+tg("p","Brent")+tg("fx","Câmbio");
  else if(CM==="f"){
   h+=`<button data-sk="mode" class="${SK_RESUMIDO?"on":""}">${SK_RESUMIDO?"Resumido":"Detalhado"}</button>`;
-  h+=`<button data-sk="sea" class="${SK_SEA?"on":""}">Mar ${SK_SEA?"✓":"✕"}</button>`;
-  h+=`<button data-sk="dom" class="${SK_DOM?"on":""}">Interno ${SK_DOM?"✓":"✕"}</button>`;
+  h+=`<button data-sk="of" class="on">${SankeyModo.oficial()?"Oficial":"Esquemático"}</button>`;
+  if(!SankeyModo.oficial())h+=`<button data-sk="sea" class="${SK_SEA?"on":""}">Mar ${SK_SEA?"✓":"✕"}</button>`;
+  if(!SankeyModo.oficial())h+=`<button data-sk="dom" class="${SK_DOM?"on":""}">Interno ${SK_DOM?"✓":"✕"}</button>`;
   h+=`<button data-sk="scale" class="${SK_FIXED?"on":""}">Escala: ${SK_FIXED?"fixa":"ano"}</button>`;
  }
  else if(CM==="w")h+=`<button data-w="p" class="${WV==="p"?"on":""}">Países</button><button data-w="b" class="${WV==="b"?"on":""}">Blocos</button>`;
@@ -875,6 +878,7 @@ $("#chips2").onclick=e=>{const b=e.target.closest("button");if(!b)return;
  if(b.dataset.sk){
   const k=b.dataset.sk;
   if(k==="mode")SK_RESUMIDO=!SK_RESUMIDO;
+  else if(k==="of")SankeyModo.toggle();
   else if(k==="sea")SK_SEA=!SK_SEA;
   else if(k==="dom")SK_DOM=!SK_DOM;
   else if(k==="scale")SK_FIXED=!SK_FIXED;

@@ -3,6 +3,7 @@
    tipo: "of" = dado oficial publicado; "est" = estimativa (≈); "conf" = valor oficial, mas a fonte exata ainda não foi registrada.
    Ao mudar um número em data.js, atualize aqui o intervalo e a fonte. */
 var FONTES={
+ GEM:{n:"Global Energy Monitor — Global Oil Infrastructure Tracker e Global Gas Infrastructure Tracker",d:"Capacidade nominal, extensão, países, proprietários e operador de dutos e terminais de GNL (campo gem de PIPES e LNG; nível A). GOIT, oleodutos de petróleo e LGN, edição de jun/2026; GGIT, gasodutos e terminais de GNL, edição de out/2026. Licença CC BY 4.0. O GEM não publica vazão: o fluxo médio anual (FLOW) segue sendo estimativa do atlas (nível C), salvo as séries marcadas m:d. Correspondência entre nomes: scripts/gem-build/mapa.mjs."},
  NK13:{n:"Народное хозяйство в 1913 году (Petrogrado, 1914), p. 337–338",d:"Produção anual do Império em milhões de puds, convertida em toneladas."},
  NKS:{n:"Narodnoe khozyaistvo SSSR (anuários estatísticos da URSS)",d:"Produção de petróleo e gás da URSS e da RSFSR."},
  SOV:{n:"Anuários estatísticos soviéticos (fonte exata não registrada)",d:"Valores compatíveis com os anuários; falta registrar edição e página."},
