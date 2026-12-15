@@ -243,7 +243,7 @@ const HAS_FX=typeof FX!=="undefined"&&Object.keys(FX).length>0;
 const TG={o:true,g:true,p:false,fx:false,eu:true,jkm:false,net:false};
 let WV="p";
 // produção mundial (Energy Institute via Our World in Data) + série sintética do Golfo Pérsico a partir de BPROD
-let WPD=null,WPL=null;const wpLoad=()=>WPL||(WPL=fetch(DS+"world_prod.json?v=sh2").then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(d=>{WPD=d;if(VIEW==="chart"&&CM==="w")chart();}).catch(()=>{WPL=null;}));
+let WPD=null,WPL=null;const wpLoad=()=>WPL||(WPL=fetch(DS+"world_prod.json?v=sh3").then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(d=>{WPD=d;if(VIEW==="chart"&&CM==="w")chart();}).catch(()=>{WPL=null;}));
 const SYN=(()=>{
  const o={};
  const mk=(nm,ns)=>{

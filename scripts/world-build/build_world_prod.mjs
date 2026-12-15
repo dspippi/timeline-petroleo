@@ -52,6 +52,8 @@ for (const [pt, ser] of Object.entries(OLD.c)) {
     if (ser[k]) out.c[pt][k] = serie(ser[k], pt === "Países Baixos" && k === "o" ? null : en, k);
   }
 }
+// Brasil 2026: a mesma projeção do atlas do Brasil (ANP, média jan–jul/2026: 4.268 kbpd; gás ≈ 28,5 bcm = 78,1 Mm³/d)
+for (const [k, v] of [["o", 4268], ["g", 78.1]]) { const s = out.c["Brasil"][k]; while (s[1].length < 2026 - s[0]) s[1].push(null); s[1][2026 - s[0]] = v; }
 // ——— blocos ———
 const names = { Iran: "Iran", Iraq: "Iraq", Kuwait: "Kuwait", "Saudi Arabia": "Saudi Arabia", Venezuela: "Venezuela", Qatar: "Qatar", Indonesia: "Indonesia", Libya: "Libya",
   "United Arab Emirates": "United Arab Emirates", Algeria: "Algeria", Nigeria: "Nigeria", Ecuador: "Ecuador", Gabon: "Gabon", Angola: "Angola", "Equatorial Guinea": "Equatorial Guinea", Congo: "Republic of Congo" };

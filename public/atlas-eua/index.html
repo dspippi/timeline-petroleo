@@ -841,7 +841,8 @@ body.no-fx #cFx,body.no-fx label.opt:has(#cFx),.ly:has(#lPlat){display:none!impo
 <script src="subbacias.js?v=us1"></script>
 <script src="portraits.js?v=us2"></script>
 <script>window.ATLAS_I2_CFG={prefix:"atlasEua"};</script>
-<script src="../atlas-shared/chart_style.js?v=sh2"></script>
+<script src="../atlas-shared/breaks.js?v=1"></script>
+<script src="../atlas-shared/chart_style.js?v=sh3"></script>
 <script src="../atlas-shared/brent.js?v=b1"></script>
 <script>
 {
@@ -2065,7 +2066,7 @@ const KO=20.08,KG=1000/365;
 const CH_MIN=1859,CH_SPAN=2026-CH_MIN;
 const ch=d3.select("#chart");let lockYear=null,FROM=1900,TO=2026,HOVER=false,DRAG=null,lastHoverY=null,hovChartRaf=0,hovChartEv=null,_ctipEl=null,_ctipKey=null,_ctipGeom=null;let CMODE="",CF="o";window.ATLAS_CH={fromTo:()=>[FROM,TO],setRange:(a,b)=>setRange(a,b),modo:()=>CMODE,interp:interp,KO:KO,KG:KG};
 function syncBar(){const FU=CMODE?CF:"";document.querySelectorAll("#chartSec .chartbar label.op,#chartSec .chartbar label.gp").forEach(l=>l.style.display=CMODE==="w"?"none":"");document.querySelectorAll("#chartSec .chartbar label.ser").forEach(l=>l.hidden=!!FU);document.querySelectorAll("#chartSec .chartbar label.op").forEach(l=>l.hidden=FU==="g");document.querySelectorAll("#chartSec .chartbar label.gp").forEach(l=>l.hidden=FU!=="g");document.querySelectorAll("#chartSec .chartbar label.tp").forEach(l=>l.hidden=CMODE!=="t");$("#cfuel").hidden=!CMODE;$("#cwv").hidden=CMODE!=="w";$("#chartSec").classList.toggle("bmode",!!CMODE);}
-let WPD=null,WPL=null;const wpLoad=()=>WPL||(WPL=fetch("../atlas-shared/world_prod.json?v=sh2").then(r=>r.json()).then(d=>{WPD=d;chartDraw();if(window.__atlasWorldColDraw)window.__atlasWorldColDraw();}).catch(()=>{WPL=null;}));
+let WPD=null,WPL=null;const wpLoad=()=>WPL||(WPL=fetch("../atlas-shared/world_prod.json?v=sh3").then(r=>r.json()).then(d=>{WPD=d;chartDraw();if(window.__atlasWorldColDraw)window.__atlasWorldColDraw();}).catch(()=>{WPL=null;}));
 wpLoad();
 const wv=(c,k,y)=>{const d=WPD&&WPD.c[c]&&WPD.c[c][k];if(!d)return null;const i=y-d[0];const v=i>=0&&i<d[1].length?d[1][i]:null;return v==null?null:v;};
 const WHL=["Estados Unidos","Arábia Saudita","Rússia","China"].map(c=>[c,CountryColors.get(c)]);
@@ -2266,6 +2267,9 @@ function chartDraw(){lastHoverY=null;if(hovChartRaf){cancelAnimationFrame(hovCha
  if(!FU&&$("#cOil").checked)ChartStyle.area(gD,rng,y=>interp(oilD,y)!=null,x,yO(0),y=>yO(interp(oilD,y).v),C("--chOil"));
  if(!FU&&$("#cGas").checked)ChartStyle.production(gD,line(gasD,yG),"gas",C);
  if(!FU&&$("#cOil").checked)ChartStyle.production(gD,line(oilD,yO),"oil",C);
+ if(!FU){const ON={oil:$("#cOil").checked,gas:$("#cGas").checked};ChartStyle.breaks(gD,window.CHART_BREAKS?CHART_BREAKS.get(ON):[],x,m.t,H-m.b,C,rng);
+  if(rng[rng.length-1]>=2026){const pj=(T,sc,c,w)=>{const a=interp(T,2025),b=interp(T,2026);if(a&&b)ChartStyle.proj(gD,[x(2025),sc(a.v)],[x(2026),sc(b.v)],C(c),w,C,"Projeção: média dos meses disponíveis de 2026");};
+   if(ON.oil)pj(oilD,yO,"--chOil",3.8);if(ON.gas)pj(gasD,yG,"--chGas",3.2);}}
  if(canLab&&!FU){
   const elab=[],lastY=(T)=>T&&([...rng].reverse().find(y=>interp(T,y)!=null));
   if($("#cGas").checked){const ly=lastY(gasD);if(ly!=null)elab.push(["Gás",C("--chGasTx"),yG(interp(gasD,ly).v)-5,x(ly)-4]);}
@@ -2451,7 +2455,7 @@ readout(null);eraPanel();
 <script src="quadros.js?v=us1"></script>
 <script src="fotos.js?v=us2"></script>
 <script src="modo_simples.js?v=us1"></script>
-<script src="../atlas-shared/interface2.js?v=sh2"></script>
+<script src="../atlas-shared/interface2.js?v=sh3"></script>
 <script>
 (()=>{
  const $=(s)=>document.querySelector(s);

@@ -130,7 +130,7 @@ focoSel.addEventListener("change",()=>{
 });
 
 let WPD=null;
-fetch("../atlas-shared/world_prod.json?v=sh2").then(r=>r.json()).then(d=>{WPD=d;if(CUR&&CUR.id==="wld")render();}).catch(()=>{});
+fetch("../atlas-shared/world_prod.json?v=sh3").then(r=>r.json()).then(d=>{WPD=d;if(CUR&&CUR.id==="wld")render();}).catch(()=>{});
 const SYN=(()=>{const o={};const mk=(nm,ns)=>{const r={};for(const k of ["o","g"]){const m={};for(const n of ns)for(const [y,v] of ((BPROD[n]||{})[k]||[]))m[y]=(m[y]||0)+v;const ys=Object.keys(m).map(Number).sort((a,b)=>a-b);if(!ys.length)continue;const y0=ys[0];r[k]=[y0,Array.from({length:ys[ys.length-1]-y0+1},(_,i)=>m[y0+i]==null?null:m[y0+i])];}o[nm]=r;};PAISES.forEach(p=>mk(p.n,[p.n]));mk("Golfo Pérsico",PAISES.map(p=>p.n));return o;})();
 const wv=(c,k,y)=>{const d=(WPD&&WPD.c&&WPD.c[c]&&WPD.c[c][k])||(SYN[c]&&SYN[c][k]);if(!d)return null;const i=y-d[0];const v=i>=0&&i<d[1].length?d[1][i]:null;return v==null?null:v;};
 
