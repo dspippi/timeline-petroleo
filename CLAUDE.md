@@ -25,7 +25,7 @@ Valide com `npm test` e `npm run build` antes de dar push. `next build` precisa 
 
 ### Fontes dos dados numéricos
 
-A tabela de quais fontes valem em cada situação está em `data/fontes-por-situacao.json` (mostrada em `/sources`) e em `docs/fontes-de-dados.md`. Origem congelada: pasta `Fontes de Dados` (Energy Institute 2026, BACI 202601, JODI, EIA, ANP, Global Energy Monitor); não altere números nos `data.js` sem registrar a fonte em `fontes.js`. Ao mudar uma fonte, atualize o JSON e o `.md`.
+A tabela de quais fontes valem em cada situação está em `data/fontes-por-situacao.json` (mostrada em `/sources`) e em `docs/fontes-de-dados.md`. Origem congelada: pasta `Fontes de Dados` (Energy Institute 2026, BACI 202601, JODI, EIA, ANP, Global Energy Monitor); não altere números nos `data.js` sem registrar a fonte em `fontes.js`. A fonte de tudo isso é `data/canonical/registry.json` (versões e hashes das bases em `manifest.json`): os `fontes.js`, `breaks.js`, a tabela por situação, o `.md`, o bloco "Dados" do botão Fontes e o `SRC` do celular são **gerados** por `node scripts/build-fontes.mjs` e conferidos por `npm run test:dados`. Se editou um `fontes.js` à mão, rode `node scripts/build-fontes.mjs --importar` antes.
 
 ### Data layer
 

@@ -1,5 +1,7 @@
 // Confere os atlas contra o Energy Institute 2026 (scripts/world-build/ei_prod.json) e impede que a conversão de produção volte (auditoria 2026-12).
+// Também confere o registro de fontes (data/canonical/) e o que é gerado dele, e imprime a cobertura por nível.
 // Uso: npm run test:dados. Tolerância 0,5%; anos 2026 (projeção) e séries antes do início do EI ficam de fora.
+import { lerRegistro, derivados } from "./build-fontes.mjs";
 import fs from "fs"; import path from "path"; import { fileURLToPath } from "url";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const rd = f => fs.readFileSync(path.join(ROOT, f), "utf8");
@@ -38,4 +40,71 @@ const files = [];
 for (const a of ["brasil", "eua", "russia", "oriente-medio"]) for (const f of [`atlas-${a}/index.html`, `atlas-${a}/dados.html`, `atlas-${a}/fluxos.js`, `atlas-${a}-mobile/m.js`]) files.push("public/" + f);
 const PROIBIDO = [/\b(OIL|GAS|OILT|GAST|oilD|gasD)\b[^;\n]{0,40}\*\s*(KO|KG|WKO|WKG|20\.08)\b/, /\.v\*(KO|KG)\b/, /COMPPROD[^;\n]{0,40}\*\s*(KO|20\.08)/, /\b(WKO|WKG)\b/];
 for (const f of files) { const s = rd(f); PROIBIDO.forEach(re => { checks++; if (re.test(s)) bad(`${f}: conversão de produção voltou (${re})`); }); }
-console.log(`${fails ? "FALHOU" : "PASS"}: ${checks} conferências com o EI 2026, ${fails} falha(s)`); process.exit(fails ? 1 : 0);
+// 5) registro de fontes: forma, derivados em sincronia e manifesto
+const REG = lerRegistro();
+const ok = (cond, msg) => { checks++; if (!cond) bad(msg); };
+for (const [f, txt] of Object.entries(derivados(REG)))
+  ok(fs.existsSync(path.join(ROOT, f)) && rd(f).replace(/\r\n/g, "\n") === txt, `${f} diferente do registro (rode node scripts/build-fontes.mjs, ou --importar se a edição foi num fontes.js)`);
+for (const [id, A] of Object.entries(REG.atlas)) for (const [k, s] of Object.entries(A.series)) {
+  let fim = -Infinity;
+  for (const [de, ate, cod, tipo, niv] of s.anos) {
+    ok(de <= ate && de > fim, `registro ${id}.${k}: intervalo ${de}–${ate} fora de ordem ou sobreposto`); fim = ate;
+    ok(A.fontes[cod], `registro ${id}.${k}: fonte "${cod}" não cadastrada`);
+    ok(tipo in REG.tipos, `registro ${id}.${k}: tipo "${tipo}" desconhecido`);
+    ok(niv === undefined || niv in REG.niveis, `registro ${id}.${k}: nível "${niv}" desconhecido`);
+    ok(!(de <= 2026 && ate >= 2026 && ate > 2025 && de < 2026 && tipo !== "est" && k !== "FLD"), `registro ${id}.${k}: 2026 não pode entrar em intervalo oficial`);
+  }
+}
+const MAN = JSON.parse(rd("data/canonical/manifest.json"));
+for (const b of MAN.bases) {
+  ok(b.id && b.versao && b.url && b.cobertura && b.nivel in REG.niveis, `manifest ${b.id}: falta versão, URL, cobertura ou nível`);
+  for (const a of b.arquivos) ok(/^[0-9a-f]{64}$/.test(a.sha256 || "") && a.bytes > 0, `manifest ${b.id}: ${a.caminho} sem hash`);
+}
+// 6) número sem fonte: todo ano com valor nas séries nacionais precisa de um intervalo no registro
+const NAC = { brasil: ["OIL", "GAS"], eua: ["OIL", "GAS"], russia: ["OIL", "GAS", "OILT", "GAST"], "oriente-medio": ["OIL", "GAS"] };
+const avisos = [];
+for (const [id, ks] of Object.entries(NAC)) {
+  const src = rd(`public/atlas-${id}/data.js`);
+  for (const k of ks) {
+    let T = obj(src, k);
+    if (id === "oriente-medio") {
+      const P = obj(src, "PROD"), c = k === "OIL" ? "o" : "g"; T = {};
+      for (const p of Object.values(P || {})) for (const [y, v] of Object.entries(p[c] || {})) if (v > 0) T[y] = (T[y] || 0) + v;
+    }
+    ok(T && Object.keys(T).length, `${id} ${k}: série não encontrada em data.js`);
+    const anos = REG.atlas[id].series[k].anos, sem = [];
+    for (const [y, v] of Object.entries(T || {})) if (v > 0 && !anos.some(r => +y >= r[0] && +y <= r[1])) sem.push(+y);
+    if (sem.length) avisos.push(`${id} ${k}: ${sem.length} ano(s) com valor e sem fonte no registro (${Math.min(...sem)}–${Math.max(...sem)})`);
+  }
+}
+// 7) unidade por tela: petróleo em kbpd e gás em Mm³/d no gráfico, na dados.html e no ⓘ do celular
+for (const id of Object.keys(REG.atlas)) {
+  const h = rd(`public/atlas-${id}/index.html`), d = rd(`public/atlas-${id}/dados.html`);
+  ok(/id="cOil"[^\n]*\(kbpd\)/.test(h), `${id}/index.html: série de petróleo sem kbpd no rótulo`);
+  ok(/id="cGas"[^\n]*\(Mm³\/d\)/.test(h), `${id}/index.html: série de gás sem Mm³/d no rótulo`);
+  ok(/dictCol\("oil",[^\n]*"kbpd"/.test(d) && /dictCol\("gas",[^\n]*"Mm³\/d"/.test(d), `${id}/dados.html: colunas nacionais sem rótulo ou sem unidade`);
+  ok(!/dictCol\([^\n]*\$1/.test(d), `${id}/dados.html: rótulo perdido ($1)`);
+  ok(/kbpd/.test(REG.atlas[id].celular.s) && /Mm³\/d/.test(REG.atlas[id].celular.s), `${id}: ⓘ do celular sem kbpd ou Mm³/d`);
+}
+for (const f of ["index.html", "extras.js"]) ok(!/Mtep/.test(rd(`public/atlas-mundo/${f}`)), `atlas-mundo/${f}: rótulo em Mtep`);
+// 8) TSRC × fontes.js × index.html × celular
+for (const id of Object.keys(REG.atlas)) {
+  const data = rd(`public/atlas-${id}/data.js`), h = rd(`public/atlas-${id}/index.html`), m = rd(`public/atlas-${id}-mobile/m.js`);
+  ok(/\bTSRCS?\s*=/.test(data), `${id}/data.js: sem TSRC`);
+  ok(REG.atlas[id].fontes.TRD, `${id}: fonte TRD (comércio) não cadastrada`);
+  ok(/function tsrc\(/.test(h) && /srcBtn\(/.test(h), `${id}/index.html: quadro de comércio sem a fonte do ano`);
+  ok(REG.atlas[id].resumo.some(([r]) => /Comércio/.test(r)), `${id}: botão Fontes sem a linha de comércio`);
+  ok(/fontes\.js/.test(h) && /fontes_ui\.js/.test(h), `${id}/index.html: não carrega fontes.js e fontes_ui.js`);
+  ok(/FontesUI\.celular\(CM\)/.test(m), `${id}-mobile/m.js: ⓘ sem fonte por ano`);
+}
+// 9) relatório de cobertura: anos de série por nível
+const PAD = { of: "A", esp: "B", est: "C", conf: "D" };
+console.log("\nCobertura do registro, em anos de série por nível");
+for (const [id, A] of Object.entries(REG.atlas)) {
+  const n = { A: 0, B: 0, C: 0, D: 0 };
+  for (const s of Object.values(A.series)) for (const [de, ate, , t, nv] of s.anos) n[nv || PAD[t]] += ate - de + 1;
+  const tot = n.A + n.B + n.C + n.D;
+  console.log(`  ${id.padEnd(14)} ` + Object.entries(n).map(([k, v]) => `${k} ${String(v).padStart(4)} (${String(Math.round(100 * v / tot)).padStart(2)}%)`).join("   "));
+}
+avisos.forEach(a => console.log("AVISO:", a));
+console.log(`${fails ? "FALHOU" : "PASS"}: ${checks} conferências (EI 2026, registro de fontes, unidades), ${fails} falha(s)`); process.exit(fails ? 1 : 0);
