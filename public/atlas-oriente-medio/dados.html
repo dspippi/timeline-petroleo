@@ -104,7 +104,7 @@ function tradeAt(y){const T=typeof TRADE!=="undefined"?TRADE:[];y=Math.min(y,202
  let s0=0;for(let j=i;j>=0;j--)if(T[j].brk){s0=j;break;}
  const out={y,ref:T[i].y,ref2:null};
  ["oe","ge","oi","gi"].forEach(k=>{let p=-1;for(let j=i;j>=s0;j--)if(T[j][k]){p=j;break;}if(p<0){out[k]=[];return;}
-  let q=-1;for(let j=i+1;j<T.length;j++){if(T[j].brk)break;if(T[j][k]){q=j;break;}}
+  let q=-1;for(let j=i+1;j<T.length;j++){if(T[j].brk)break;if(T[j][k]){if(T[j].y-T[p].y<=2)q=j;break;}}
   const A=T[p][k],B=q>=0?T[q][k]:null,t=B?(y-T[p].y)/(T[q].y-T[p].y):0;if(B&&t>0)out.ref2=T[q].y;
   const names=new Set([...Object.keys(A),...Object.keys(B||{})]);
   out[k]=[...names].map(n=>{const v0=A[n]||0,v1=B?(B[n]||0):v0;return [n,v0+(v1-v0)*t];}).filter(r=>r[1]>0.05).sort((a,b)=>b[1]-a[1]);});
@@ -195,7 +195,7 @@ function compTab(id,t,fuel,unit,y0){
 compTab("empo","Empresas (petróleo)","o","kbpd",1912);
 compTab("empg","Empresas (gás)","g","Mm³/d",1955);
 function tradeTab(id,t,k,dir,unit,y0){const fk=k+dir;TABS.push({id,t,y0,y1:2026,showSrcCol:true,
- d:`Comércio exterior de ${FOCO_NOME} por país parceiro (${unit}). Anos intermediários interpolados; “Fonte do ano” repete TSRC.`,
+ d:`Comércio exterior de ${FOCO_NOME} por país parceiro (${unit}). De 1995 a 2025 os anos são anuais; antes disso, um ano sem dado próprio repete o último ano de referência; “Fonte do ano” repete TSRC.`,
  cols:()=>{const TR=typeof TRADE!=="undefined"?TRADE:[];const cv=k==="g"?KG:1;const names=new Set();TR.forEach(r=>Object.keys(r[fk]||{}).forEach(n=>names.add(n)));
   const tot={};[...names].forEach(n=>tot[n]=0);TR.forEach(r=>Object.entries(r[fk]||{}).forEach(([n,v])=>tot[n]+=v));
   const ord=[...names].sort((a,b)=>tot[b]-tot[a]);const ref=new Set(TR.map(r=>r.y));
@@ -250,7 +250,7 @@ function srcPage(){
   <ul class="srcl"><li><b>UN Comtrade</b> (comtradeplus.un.org), petróleo bruto HS 2709 e gás HS 271111 e 271121, 1988–2024. Vale o que o país declarou exportar ou, quando ele não detalha parceiros, o que os importadores declararam comprar dele (“espelho”); por parceiro, o maior dos dois. O ano só entra se os parceiros somarem de 80% a 130% do total que o próprio país declarou. Toneladas viram kbpd a 7,33 barris por t e bcm a ≈1,36 bcm por Mt (aproximado). Não captam petróleo triangulado por terceiros nem contrabando, por isso o Irã aparece com menos do que exporta.</li>
   <li><b>Energy Institute</b>, Statistical Review of World Energy 2026, matrizes de comércio de gás de 2025 (GNL e gasodutos, só países nomeados).</li>
   <li><b>Estimativa do atlas</b> (≈): anos sem dado aprovado, em especial antes de 1988 e 2025–2026 para petróleo. Os totais seguem as séries do Energy Institute e da OPEP, mas os parceiros e volumes por país são aproximações.</li></ul>
-  <p style="color:var(--mute)">Anos intermediários entre dois anos com dado são interpolados e marcados como tal. Os totais exportados (“Total exportado”) vêm de TTOT, derivado destas mesmas séries.</p>
+  <p style="color:var(--mute)">O comércio por país é anual de 1995 a 2025; antes disso, um ano sem dado próprio repete o último ano de referência. Os totais exportados (“Total exportado”) vêm de TTOT, derivado destas mesmas séries.</p>
   ${(()=>{const by={};ts.forEach(r=>{const o=/UN Comtrade/.test(r[1]+r[2])?"comtrade":/^Energy Institute/.test(r[1]+" "+r[2])?"ei":"est";(by[o]??=[]).push(r[0]);});const lab={comtrade:"Com dado do UN Comtrade",ei:"Com dado do Energy Institute",est:"Só estimativa"};return Object.keys(by).length?`<p>`+Object.entries(by).map(([k,a])=>`<b>${lab[k]}:</b> ${a.join(", ")}`).join("<br>")+`</p>`:"";})()}
  </div>`:""}</div>`;}
 function render(){tabs();store.set("atlasOMDadosTab",CUR.id);if(CUR.src){srcPage();return;}

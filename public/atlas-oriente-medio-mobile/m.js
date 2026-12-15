@@ -295,7 +295,7 @@ function tradeAt(y){const T=typeof TRADE!=="undefined"?TRADE:[];y=Math.min(y,202
  let s0=0;for(let j=i;j>=0;j--)if(T[j].brk){s0=j;break;}
  const out={};
  ["oe","ge","oi","gi"].forEach(k=>{let p=-1;for(let j=i;j>=s0;j--)if(T[j][k]){p=j;break;}if(p<0){out[k]=[];return;}
-  let q=-1;for(let j=i+1;j<T.length;j++){if(T[j].brk)break;if(T[j][k]){q=j;break;}}
+  let q=-1;for(let j=i+1;j<T.length;j++){if(T[j].brk)break;if(T[j][k]){if(T[j].y-T[p].y<=2)q=j;break;}}
   const A=T[p][k],B=q>=0?T[q][k]:null,t=B?(y-T[p].y)/(T[q].y-T[p].y):0;
   const names=new Set([...Object.keys(A),...Object.keys(B||{})]);
   out[k]=[...names].map(n=>{const v0=A[n]||0,v1=B?(B[n]||0):v0;return [n,v0+(v1-v0)*t];}).filter(r=>r[1]>0.05).sort((a,b)=>b[1]-a[1]);});
@@ -470,7 +470,7 @@ const SRC={
  s:`<b>Séries.</b> Produção de petróleo e gás (${esc(FOCO_NOME)}): Energy Institute (Statistical Review); Omã e Bahrein incluem estimativas históricas. Brent: Energy Institute (até 1986) e EIA (preço mensal, desde 1987). Petróleo em kbpd (barris por dia, com condensado e LGN); gás em Mm³/d (1 bcm/ano ≈ 2,74 Mm³/d).`,
  b:`<b>Produção por país.</b> Soma empilhada dos oito países do Golfo Pérsico (Arábia Saudita, Irã, Iraque, Kuwait, Emirados Árabes, Catar, Omã e Bahrein), a partir do Energy Institute; Omã e Bahrein incluem estimativas históricas (≈).`,
  e:`<b>Produção por empresa.</b> Participação estimada por operadora histórica e estatal nacional (Aramco, NIOC, INOC, KPC, ADNOC, QatarEnergy, PDO, Bapco e antigas concessionárias); “Outras” completa o total.`,
- t:`<b>Comércio por país.</b> Exportações (acima do zero) e importações (abaixo), séries anuais interpoladas entre anos de referência (EI, OPEP, JODI e GIIGNL); “Outros” = total menos os países listados. Gás em Mm³/d.`,
+ t:`<b>Comércio por país.</b> Exportações (acima do zero) e importações (abaixo). Petróleo bruto de 1995 a 2024: divisão por país do BACI 202601 (CEPII) sobre o total oficial; 2025 sem detalhe por país; antes de 1995, estimativas do atlas; “Outros” = total menos os países listados. Gás em Mm³/d.`,
  f:`<b>Fluxos (Sankey em 4 colunas, sem dupla contagem).</b> <b>(1) Origens</b> → <b>(2) Saída do Golfo e dutos</b> (mostra o volume total real que cruza o <b>Estreito de Ormuz</b>, além dos desvios: Petroline/Yanbu, Golfo de Omã/Fujairah, oleodutos ao Mediterrâneo, Goreh–Jask, Qalhat, Dolphin e dutos do Irã, respeitando a capacidade real dos dutos) → <b>(3) Corredor marítimo / acesso</b> (divide o fluxo marítimo entre <b>Bab al-Mandeb · Mar Vermelho · Suez</b>, <b>Oceano Índico / Malaca</b> rumo à Ásia, <b>Cabo da Boa Esperança</b> rumo ao Atlântico e <b>Mediterrâneo / dutos regionais</b>) → <b>(4) Destinos</b>. Assim, um navio do Golfo para a Europa aparece primeiro em Ormuz e depois em Bab al-Mandeb/Suez (e o petróleo da Petroline segue de Yanbu para Suez) sem duplicar o volume total. Fontes: Energy Institute, OPEP, JODI e GIIGNL; divisão estimada por afinidade de destino e balanceamento iterativo (IPF). Bandeiras: flag-icons (MIT).`,
  w:`<b>Produção mundial.</b> Energy Institute, <i>Statistical Review of World Energy</i> (até 2025; antes de 1965, The Shift Data Portal). Petróleo em kbpd (barris por dia, com condensado e LGN); gás em Mm³/d (bcm × 1000/365). Blocos: OPEP com os membros de cada ano; OPEP+ = OPEP mais 10 sócios do acordo de dez/2016.`
 };
