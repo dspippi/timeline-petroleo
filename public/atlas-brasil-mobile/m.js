@@ -407,7 +407,8 @@ function readout(){const y=Math.min(DMAX,YEAR);let h=`<b>${YEAR}</b> · `;const 
   if(!P.length)P.push("sem dado neste ano");}
  el.innerHTML=h+P.join(" · ");}
 // fonte e notas
-const SRC={s:"<b>Séries.</b> Produção nacional: ANP (Anuário Estatístico e Boletim Mensal), Petrobras (relatórios históricos) e Energy Institute (Statistical Review 2026). Brent: Energy Institute (até 1986) e EIA (preço mensal, desde 1987). Câmbio (R$/US$ desde 1994): Banco Central do Brasil / FRED. Petróleo em kbpd (barris por dia, com condensado e LGN); gás em Mm³/d (1 bcm/ano ≈ 2,74 Mm³/d).",
+const SRC={
+ s:"<b>Séries.</b> Produção nacional: ANP (Anuário Estatístico e Boletim Mensal), Petrobras (relatórios históricos) e Energy Institute (Statistical Review 2026). Brent: Energy Institute (até 1986) e EIA (preço mensal, desde 1987). Câmbio (R$/US$ desde 1994): Banco Central do Brasil / FRED. Petróleo em kbpd (barris por dia, com condensado e LGN); gás em Mm³/d (1 bcm/ano ≈ 2,74 Mm³/d).",
  b:"<b>Produção por bacia.</b> Estimativas (≈) interpoladas entre anos de referência a partir da ANP, relatórios da Petrobras e EPE (Santos, Campos, Espírito Santo, Recôncavo, Sergipe-Alagoas, Potiguar, Solimões, Parnaíba e fronteiras).",
  e:"<b>Produção por empresa.</b> No petróleo, produção operada/participação de referência no Brasil (ANP/Petrobras); no gás, soma dos campos do atlas pela operadora do ano. “Outras” completa o total nacional.",
  t:"<b>Comércio por país.</b> Exportações (acima do zero) e importações (abaixo), séries anuais interpoladas entre anos de referência (Comex Stat / MDIC, ANP e Petrobras); “Outros” = total da fonte oficial menos os países listados. Gás em Mm³/d.",

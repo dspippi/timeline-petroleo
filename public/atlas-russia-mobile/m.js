@@ -429,7 +429,8 @@ function readout(){const y=Math.min(DMAX,YEAR);let h=`<b>${YEAR}</b> · `;const 
   if(!P.length)P.push("sem dado neste ano");}
  el.innerHTML=h+P.join(" · ");}
 // fonte e notas
-const SRC={s:"<b>Séries.</b> Produção: Energy Institute (Statistical Review 2026), Rosstat e EIA; Império 1895–1913: <i>Народное хозяйство в 1913 году</i> (linha tracejada: Império/URSS). Brent: Energy Institute (até 1986) e EIA (preço mensal, desde 1987). Câmbio: OECD via FRED. Petróleo em kbpd (barris por dia, com condensado e LGN); gás em Mm³/d (1 bcm/ano ≈ 2,74 Mm³/d).",
+const SRC={
+ s:"<b>Séries.</b> Produção: Energy Institute (Statistical Review 2026), Rosstat e EIA; Império 1895–1913: <i>Народное хозяйство в 1913 году</i> (linha tracejada: Império/URSS). Brent: Energy Institute (até 1986) e EIA (preço mensal, desde 1987). Câmbio: OECD via FRED. Petróleo em kbpd (barris por dia, com condensado e LGN); gás em Mm³/d (1 bcm/ano ≈ 2,74 Mm³/d).",
  b:"<b>Produção por bacia.</b> Toda a bacia, inclusive fora da Rússia depois de 1991. Estimativas (≈) interpoladas entre anos de referência, a partir de Energy Institute, Rosstat e da literatura (Gustafson, Yergin).",
  e:"<b>Produção por empresa.</b> Soma dos campos do atlas pela operadora do ano no gás; no petróleo, produção total de cada empresa na Rússia desde 1993 (≈), todo o total para o Estado de 1920 a 1992 e a Branobel estimada antes de 1918. “Outras” completa o total nacional.",
  t:"<b>Comércio por país.</b> Exportações (acima do zero) e importações (abaixo), séries anuais interpoladas entre anos de referência; “Outros” = total da fonte oficial menos os países listados. Gás em Mm³/d.",

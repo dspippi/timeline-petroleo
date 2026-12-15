@@ -1,0 +1,264 @@
+{
+ "schema": 1,
+ "atualizado": "2026-12-15",
+ "niveis": {
+  "A": "oficial, da fonte primária da base, sem transformação além de unidade",
+  "B": "oficial por via indireta: espelho do parceiro, compilação de terceiro ou conversão de outra medida",
+  "C": "estimativa ou projeção do atlas, sempre marcada com ≈ e ocultável",
+  "D": "valor em uso cuja fonte exata (edição, página) ainda não foi registrada"
+ },
+ "tipos": {
+  "of": "oficial (nível A, salvo indicação)",
+  "esp": "oficial por espelho (nível B)",
+  "est": "estimativa (nível C)",
+  "conf": "fonte exata a registrar (nível D)"
+ },
+ "atlas": {
+  "brasil": {
+   "titulo": "Atlas do Brasil",
+   "fontes": {
+    "FMI": {"n":"FMI, série “Natural gas, EU” (via FRED)","d":"Preço de importação na fronteira alemã, indexado ao petróleo, 1992–2015; desde 2016 vale o TTF (Energy Institute)."},
+    "EIA": {"n":"U.S. Energy Information Administration (EIA) — Spot Prices, Brent (RBRTE)","d":"Preço spot do Brent, série mensal; vale desde maio de 1987. Antes disso, a série emendada do Energy Institute (até 1986). A média de 1987 usa só maio a dezembro."},
+    "EI": {"n":"Energy Institute, Statistical Review of World Energy 2026","d":"Planilha oficial. Brasil: Produção em barris/dia (aba Oil Production - barrels: petróleo bruto, condensado e LGN) e gás natural comercializado em bcm (Gas Production - Bcm), convertido em Mm³/d (× 1000/365); biocombustíveis em kboed; preços internacionais (Brent emendado) e gás (TTF/UE e JKM). O EI cobre 1965–2025 (2025 já publicado; as estimativas anteriores da ANP foram substituídas)."},
+    "ANP": {"n":"Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP) — Painel Dinâmico e Anuário Estatístico","d":"Produção histórica de petróleo (1939–1964) e gás natural (1955–1969), séries por bacia, campo e concessionário e fechamentos de 2025 (liderança de Búzios acima de 1.000 kbpd, entrada de Bacalhau e rampa da Rota 3)."},
+    "EPE": {"n":"Empresa de Pesquisa Energética (EPE) — Balanço Energético Nacional (BEN) e Plano Decenal de Expansão de Energia (PDE)","d":"Consolidação energética nacional, malha de gasodutos e oleodutos de transporte, balanço de gás natural disponível e biocombustíveis (etanol e biodiesel)."},
+    "MDIC": {"n":"MDIC — Comex Stat (Estatísticas de Comércio Exterior do Brasil)","d":"Exportações totais de petróleo bruto e derivados e importações por país de origem (óleo leve e óleo diesel, incluindo o salto das compras da Rússia em 2023–2025)."},
+    "BCB": {"n":"Banco Central do Brasil (BCB) — Série PTAX (média anual R$/US$)","d":"Taxa de câmbio média anual de venda, de 1994 (Plano Real) a 2025. 1994: média jul–dez (Plano Real)."},
+    "PETRO": {"n":"Petrobras — Relatórios Anuais, Form 20-F e Acervo Histórico","d":"Produção de petróleo no período do monopólio (1953–1997) e transição (1998–2002), marcos de descoberta e produção dos grandes campos de Campos e Santos e infraestrutura de escoamento."},
+    "IBGE": {"n":"IBGE — Estatísticas do Século XX / Anuários Estatísticos do Brasil","d":"Série histórica de extração de petróleo bruto na Bahia (Lobato, Candeias, Dom João e Água Grande) de 1939 a 1964."},
+    "OWID": {"n":"The Shift Data Portal (antes de 1965 para petróleo e de 1970 para gás); Energy Institute depois","d":"Usado no gráfico Mundo: antes do início da série do Energy Institute, vem em Mtep (TWh) e foi convertido uma vez para kbpd (× 20,08) e Mm³/d (× 3,1863). Na troca de fonte (1965 e 1970) há um aviso no gráfico."},
+    "REL": {"n":"Relatórios anuais das operadoras (Petrobras, Shell, Equinor, TotalEnergies, PRIO, Brava, Eneva, Galp, Repsol, CNOOC, CNPC) e boletins da ANP","d":"Âncoras de produção por bacia, campo e empresa; anos intermediários interpolados e reconciliados ao total nacional."},
+    "CAP": {"n":"Estimativa do atlas pela capacidade nominal do duto, balanço regional e publicações das transportadoras (TBG, TAG, NTS, Transpetro)","d":"Fluxo médio anual estimado para dutos sem série pública completa (GASBOL usa dado publicado/EI)."},
+    "TRD": {"n":"Comércio por país: fonte do ano no quadro TSRC de data.js","d":"Veja a coluna “Fonte do ano”."}
+   },
+   "series": {
+    "OIL": {"nome":"Produção de petróleo","unidade":"kbpd","anos":[[1939,1952,"IBGE","of"],[1953,1964,"PETRO","of"],[1965,2025,"EI","of"],[2026,2026,"ANP","est"]]},
+    "GAS": {"nome":"Produção de gás","unidade":"Mm³/d","anos":[[1955,1969,"PETRO","est"],[1970,2025,"EI","of"],[2026,2026,"ANP","est"]]},
+    "BIOFUELS": {"nome":"Biocombustíveis","unidade":"kboed","anos":[[1990,2025,"EI","of"],[2026,2026,"EPE","est"]]},
+    "PRICE": {"nome":"Preço do petróleo","unidade":"US$/barril","anos":[[1900,1986,"EI","of"],[1987,2025,"EIA","of"],[2026,2026,"EIA","est"]]},
+    "FX": {"nome":"Câmbio","unidade":"R$/US$","anos":[[1994,2025,"BCB","of"]]},
+    "FX94": {"nome":"Câmbio de 1994 (jul–dez)","unidade":"R$/US$","anos":[[1994,1994,"BCB","est"]]},
+    "GASEU": {"nome":"Gás Europa","unidade":"US$/MMBtu","anos":[[1992,2015,"FMI","of"],[2016,2025,"EI","of"]]},
+    "JKM": {"nome":"GNL Ásia (JKM)","unidade":"US$/MMBtu","anos":[[2009,2025,"EI","of"]]},
+    "TTOTO": {"nome":"Exportação total de petróleo","unidade":"kbpd","anos":[[1960,1996,"PETRO","est"],[1997,2024,"MDIC","of"],[2025,2025,"MDIC","est"]]},
+    "TTOTG": {"nome":"Exportação total de gás","unidade":"bcm/ano","anos":[[2000,2024,"EI","of"],[2025,2025,"EPE","est"]]},
+    "COMP": {"nome":"Produção por empresa","unidade":"kbpd","anos":[[1953,2002,"PETRO","of"],[2003,2025,"REL","est"]]},
+    "BAS": {"nome":"Produção por bacia","unidade":"kbpd e Mm³/d","anos":[[1939,2025,"REL","est"]]},
+    "FLD": {"nome":"Produção por campo","unidade":"kbpd e Mm³/d","anos":[[1939,2026,"REL","est"]]},
+    "WORLD": {"nome":"Produção mundial e por país","unidade":"kbpd e Mm³/d","anos":[[1900,1964,"OWID","of","B"],[1965,2025,"EI","of"],[2026,2026,"EI","est"]]}
+   },
+   "quebras": [
+    {"s":"oil","y":1953,"t":"Mudança de fonte em 1953: até 1952, IBGE (extração na Bahia); desde 1953, Petrobras."},
+    {"s":"oil","y":1965,"t":"Mudança de fonte em 1965: até 1964, ANP/Petrobras (só petróleo bruto); desde 1965, Energy Institute (bruto, condensado e LGN). Parte do salto é efeito da troca."},
+    {"s":"gas","y":1970,"t":"Mudança de fonte em 1970: até 1969, estimativa ANP/Petrobras; desde 1970, Energy Institute (produção comercializada)."}
+   ],
+   "resumo": [
+    ["Petróleo","IBGE (1939–1952), Petrobras (1953–1964), <i>Statistical Review of World Energy</i> 2026 (Energy Institute, EI), 1965–2025, e ANP (2026, estimativa)."],
+    ["Gás e biocombustíveis","gás: Petrobras (1955–1969, estimativa), EI (1970–2025) e ANP (2026, estimativa). Biocombustíveis: EI e EPE."],
+    ["Empresas, bacias e campos","Petrobras, demais operadoras e boletins da ANP; anos intermediários interpolados."],
+    ["Preços e câmbio","Brent: Energy Institute (até 1986) e EIA (preço mensal, desde 1987); gás na Europa e JKM: EI. R$ por dólar: Banco Central (PTAX), desde 1994."],
+    ["Comércio","Petrobras e ANP (até 1996), MDIC/Comex Stat (1997+); gás: EI e EPE."],
+    ["Dutos e fluxos","ANP, Petrobras, Transpetro, TAG, NTS e TBG; sem série publicada, estimativa pela capacidade."]
+   ],
+   "celular": {
+    "s": "<b>Séries.</b> Produção nacional: ANP (Anuário Estatístico e Boletim Mensal), Petrobras (relatórios históricos) e Energy Institute (Statistical Review 2026). Brent: Energy Institute (até 1986) e EIA (preço mensal, desde 1987). Câmbio (R$/US$ desde 1994): Banco Central do Brasil / FRED. Petróleo em kbpd (barris por dia, com condensado e LGN); gás em Mm³/d (1 bcm/ano ≈ 2,74 Mm³/d).",
+    "b": "<b>Produção por bacia.</b> Estimativas (≈) interpoladas entre anos de referência a partir da ANP, relatórios da Petrobras e EPE (Santos, Campos, Espírito Santo, Recôncavo, Sergipe-Alagoas, Potiguar, Solimões, Parnaíba e fronteiras).",
+    "e": "<b>Produção por empresa.</b> No petróleo, produção operada/participação de referência no Brasil (ANP/Petrobras); no gás, soma dos campos do atlas pela operadora do ano. “Outras” completa o total nacional.",
+    "t": "<b>Comércio por país.</b> Exportações (acima do zero) e importações (abaixo), séries anuais interpoladas entre anos de referência (Comex Stat / MDIC, ANP e Petrobras); “Outros” = total da fonte oficial menos os países listados. Gás em Mm³/d.",
+    "f": "<b>Fluxos (Sankey).</b> Produção e exportação total: ANP, Energy Institute e Comex Stat; destino por país: dados do atlas; vazão por corredor: ANP/operadoras quando publicada, senão estimativa proporcional do atlas (≈). Bandeiras: flag-icons (MIT).",
+    "w": "<b>Produção mundial.</b> Energy Institute, <i>Statistical Review of World Energy</i> (até 2025; antes de 1965, The Shift Data Portal). Petróleo em kbpd (barris por dia, com condensado e LGN); gás em Mm³/d (bcm × 1000/365). Blocos: OPEP com os membros de cada ano; OPEP+ = OPEP mais 10 sócios do acordo de dez/2016."
+   }
+  },
+  "eua": {
+   "titulo": "Atlas dos Estados Unidos",
+   "fontes": {
+    "EIA": {"n":"U.S. Energy Information Administration (EIA) — Monthly Energy Review, Petroleum Supply Annual, Natural Gas Annual & Drilling Productivity Report","d":"Séries oficiais de produção americana de petróleo bruto (field production of crude oil, desde 1859/1920), gás natural comercializado (marketed / dry production), biocombustíveis (etanol e biodiesel), preços spot Henry Hub (1997–2025) e WTI Cushing, estoques da SPR e balança de comércio exterior de óleo, derivados e GNL."},
+    "FMI": {"n":"FMI, série “Natural gas, EU” (via FRED)","d":"Preço de importação na fronteira alemã, indexado ao petróleo, 1992–2015; desde 2016 vale o TTF (Energy Institute)."},
+    "EI": {"n":"Energy Institute, Statistical Review of World Energy 2026","d":"Planilha oficial. Produção de petróleo dos EUA em barris/dia (aba Oil Production - barrels: bruto, condensado e LGN; 1965–2025), gás natural (Bcm × 1000/365 = Mm³/d, 1970–2025), biocombustíveis (kboed, 1990–2025), comércio de gás por duto e GNL (2000–2025) e preços internacionais de petróleo (Brent/WTI emendados) e gás (Henry Hub, TTF/UE e JKM)."},
+    "FERC": {"n":"Federal Energy Regulatory Commission (FERC) — Natural Gas Pipelines & LNG Terminals","d":"Autorizações, capacidade nominal e entradas em operação de gasodutos interestaduais (Transco, TETCO, MVP, PHP, Matterhorn) e terminais de exportação de GNL (Sabine Pass, Corpus Christi, Cameron, Freeport, Calcasieu Pass, Plaquemines)."},
+    "TRRC": {"n":"Railroad Commission of Texas (RRC) — Production Data & Prorationing Archives","d":"Registros históricos estaduais de produção no Texas (Spindletop, East Texas, Permian, Eagle Ford, Barnett) e séries das cotas de prorationing (1932–1972)."},
+    "DOE": {"n":"U.S. Department of Energy (DOE) — Office of Fossil Energy & Strategic Petroleum Reserve","d":"Estatísticas da Reserva Estratégica de Petróleo (SPR desde 1977, incluindo a liberação de 180 milhões de barris em 2022) e autorizações de exportação de GNL."},
+    "USGS": {"n":"U.S. Geological Survey (USGS) — Mineral Resources & National Oil and Gas Assessment","d":"Avaliações geológicas históricas e recursos recuperáveis das bacias sedimentares americanas (Apalaches, Permian, Williston/Bakken, Eagle Ford, North Slope)."},
+    "USCENSUS": {"n":"U.S. Census Bureau — Historical Statistics of the United States & USA Trade Online","d":"Séries históricas de extração petrolífera no século XIX e início do século XX (1859–1919) e desagregação comercial por país parceiro."},
+    "BHI": {"n":"Baker Hughes — North America Rotary Rig Count","d":"Contagem histórica de sondas de perfuração em atividade por bacia e por tipo de poço (horizontal/vertical, óleo/gás) nos Estados Unidos."},
+    "OWID": {"n":"The Shift Data Portal (antes de 1965 para petróleo e de 1970 para gás); Energy Institute depois","d":"Usado no gráfico Mundo: antes do início da série do Energy Institute, vem em Mtep (TWh) e foi convertido uma vez para kbpd (× 20,08) e Mm³/d (× 3,1863). Na troca de fonte (1965 e 1970) há um aviso no gráfico."},
+    "REL": {"n":"Relatórios anuais (Form 10-K) das operadoras (ExxonMobil, Chevron, ConocoPhillips, Oxy, EOG, EQT, Expand Energy, Cheniere, Devon, Diamondback, Shell, BP, Venture Global) e boletins estaduais","d":"Âncoras de produção por bacia, campo e empresa; anos intermediários interpolados e reconciliados ao total nacional."},
+    "CAP": {"n":"Estimativa do atlas pela capacidade nominal do duto, balanço regional (EIA/FERC) e relatórios das transportadoras","d":"Fluxo médio anual estimado para oleodutos e gasodutos sem série pública contínua completa."},
+    "TRD": {"n":"Comércio por país: fonte do ano no quadro TSRC de data.js","d":"Veja a coluna “Fonte do ano”."}
+   },
+   "series": {
+    "OIL": {"nome":"Produção de petróleo","unidade":"kbpd","anos":[[1859,1919,"USCENSUS","of"],[1920,1964,"EIA","of"],[1965,2025,"EI","of"],[2026,2026,"EIA","est"]]},
+    "GAS": {"nome":"Produção de gás","unidade":"Mm³/d","anos":[[1900,1969,"EIA","of"],[1970,2025,"EI","of"],[2026,2026,"EIA","est"]]},
+    "BIOFUELS": {"nome":"Biocombustíveis","unidade":"kboed","anos":[[1990,2025,"EI","of"],[2026,2026,"EIA","est"]]},
+    "PRICE": {"nome":"Preço do petróleo","unidade":"US$/barril","anos":[[1859,1899,"USCENSUS","est"],[1900,1986,"EI","of"],[1987,2025,"EIA","of"],[2026,2026,"EIA","est"]]},
+    "GASHH": {"nome":"Gás Henry Hub","unidade":"US$/MMBtu","anos":[[1990,1996,"EI","conf"],[1997,2024,"EIA","of"],[2025,2025,"EIA","est"]]},
+    "GASEU": {"nome":"Gás Europa","unidade":"US$/MMBtu","anos":[[1992,2015,"FMI","of"],[2016,2025,"EI","of"]]},
+    "JKM": {"nome":"GNL Ásia (JKM)","unidade":"US$/MMBtu","anos":[[2009,2025,"EI","of"]]},
+    "TTOTO": {"nome":"Exportação total de petróleo","unidade":"kbpd","anos":[[1949,2024,"EIA","of"],[2025,2025,"EIA","est"]]},
+    "TTOTG": {"nome":"Exportação total de gás","unidade":"bcm/ano","anos":[[1973,1999,"EIA","of"],[2000,2025,"EI","of"],[2026,2026,"EIA","est"]]},
+    "COMP": {"nome":"Produção por empresa","unidade":"kbpd","anos":[[1870,1911,"REL","est"],[1912,2025,"REL","est"]]},
+    "BAS": {"nome":"Produção por bacia","unidade":"kbpd e Mm³/d","anos":[[1859,2025,"REL","est"]]},
+    "FLD": {"nome":"Produção por campo","unidade":"kbpd e Mm³/d","anos":[[1859,2026,"REL","est"]]},
+    "WORLD": {"nome":"Produção mundial e por país","unidade":"kbpd e Mm³/d","anos":[[1900,1964,"OWID","of","B"],[1965,2025,"EI","of"],[2026,2026,"EI","est"]]}
+   },
+   "quebras": [
+    {"s":"oil","y":1920,"t":"Mudança de fonte em 1920: até 1919, US Census; desde 1920, EIA."},
+    {"s":"oil","y":1965,"t":"Mudança de fonte em 1965: até 1964, EIA (só petróleo bruto); desde 1965, Energy Institute (bruto, condensado e LGN). Parte do salto é efeito da troca."},
+    {"s":"gas","y":1970,"t":"Mudança de fonte em 1970: até 1969, EIA (retirada bruta); desde 1970, Energy Institute (produção comercializada)."}
+   ],
+   "resumo": [
+    ["Petróleo e gás","U.S. Energy Information Administration (EIA), <i>Statistical Review of World Energy</i> 2026 (Energy Institute, EI), Texas Railroad Commission (RRC) e registros históricos desde Titusville (1859)."],
+    ["Empresas, bacias e campos","EIA, Texas RRC, BOEM (Golfo do México), Alaska DNR, FERC e relatórios anuais das operadoras; séries intermediárias interpoladas."],
+    ["Preços","Brent: Energy Institute (até 1986) e EIA (preço mensal, desde 1987); WTI: EIA / Energy Institute. Gás natural: <b>Henry Hub</b> (EIA / FRED, desde 1990), TTF / fronteira alemã (Europa) e JKM (GNL Ásia)."],
+    ["Comércio e fluxos","EIA (importações e exportações de petróleo bruto, derivados e GNL), FERC (terminais de liquefação) e Departamento de Energia (DOE)."]
+   ],
+   "celular": {
+    "s": "<b>Séries.</b> Produção nacional: EIA e Energy Institute (Statistical Review 2026). Brent: Energy Institute (até 1986) e EIA (preço mensal, desde 1987). Gás natural: Henry Hub (EIA), Europa (fronteira alemã/TTF) e JKM (Ásia). Petróleo em kbpd (barris por dia, com condensado e LGN); gás em Mm³/d (1 bcm/ano ≈ 2,74 Mm³/d).",
+    "b": "<b>Produção por bacia.</b> Estimativas (≈) interpoladas para as 12 bacias e regiões produtoras dos Estados Unidos (Apalaches, Haynesville, Permian, Eagle Ford, Barnett, East Texas, Anadarko, Williston, DJ/Niobrara, Golfo do México, Alasca e Califórnia).",
+    "e": "<b>Produção por empresa.</b> Participação histórica e atual estimada por operadora nos EUA (Standard Oil, ExxonMobil, Chevron, ConocoPhillips, Occidental, EOG, EQT, Expand, Cheniere, Devon, Diamondback, Shell, BP, Texaco, Venture Global); “Outras” completa o total nacional.",
+    "t": "<b>Comércio por país.</b> Exportações (acima do zero) e importações (abaixo), séries anuais interpoladas a partir da EIA (petróleo bruto, derivados, GNL e gasodutos); “Outros” = total da fonte oficial menos os países listados. Gás em Mm³/d.",
+    "f": "<b>Fluxos (Sankey).</b> Produção e exportação total: EIA, Energy Institute e FERC; destino por país: dados do atlas; divisão por bacia e rota: estimativa proporcional calibrada (≈). Bandeiras: flag-icons (MIT).",
+    "w": "<b>Produção mundial.</b> Energy Institute, <i>Statistical Review of World Energy</i> (até 2025; antes de 1965, The Shift Data Portal). Petróleo em kbpd (barris por dia, com condensado e LGN); gás em Mm³/d (bcm × 1000/365). Blocos: OPEP com os membros de cada ano; OPEP+ = OPEP mais 10 sócios do acordo de dez/2016."
+   }
+  },
+  "oriente-medio": {
+   "titulo": "Atlas do Oriente Médio",
+   "fontes": {
+    "FMI": {"n":"FMI, série “Natural gas, EU” (via FRED)","d":"Preço de importação na fronteira alemã, indexado ao petróleo, 1992–2015; desde 2016 vale o TTF (Energy Institute)."},
+    "EIA": {"n":"U.S. Energy Information Administration (EIA) — Spot Prices, Brent (RBRTE)","d":"Preço spot do Brent, série mensal; vale desde maio de 1987. Antes disso, a série emendada do Energy Institute (até 1986). A média de 1987 usa só maio a dezembro."},
+    "EI": {"n":"Energy Institute, Statistical Review of World Energy 2026","d":"Arábia Saudita, Irã, Iraque, Kuwait, Emirados, Catar e Omã (petróleo e gás) e Bahrein (gás): Produção em barris/dia (aba Oil Production - barrels: petróleo bruto, condensado e LGN) e gás natural comercializado em bcm (Gas Production - Bcm), convertido em Mm³/d (× 1000/365); biocombustíveis em kboed; preços internacionais (Brent emendado) e gás (TTF/UE e JKM). O petróleo do Bahrein não consta do EI: estimativa por pontos (EIA International Energy Statistics e relatórios da Bapco)."},
+    "OWID": {"n":"The Shift Data Portal (antes de 1965 para petróleo e de 1970 para gás); Energy Institute depois","d":"Usado no gráfico Mundo: antes do início da série do Energy Institute, vem em Mtep (TWh) e foi convertido uma vez para kbpd (× 20,08) e Mm³/d (× 3,1863). Na troca de fonte (1965 e 1970) há um aviso no gráfico."},
+    "OPEC": {"n":"OPEP — Annual Statistical Bulletin","d":"Histórico de produção, exportações e capacidade dos países membros do Golfo Pérsico. Exportações de petróleo bruto 1980–2025: Annual Statistical Bulletin 2026, Table 5.2 (kbpd; pode incluir condensado de campo e volumes em trânsito); Omã, que não é membro, consta da mesma tabela. Os parceiros do UN Comtrade dividem esse total; a diferença é \"outros/não informado\"."},
+    "JODI": {"n":"Joint Organisations Data Initiative (JODI Oil & Gas)","d":"Exportações, importações e refino mensais/anuais reportados pelos países do Golfo."},
+    "GIIGNL": {"n":"GIIGNL — The LNG Industry (relatórios anuais)","d":"Fluxos anuais de GNL por país exportador (Catar, Omã, Emirados) e importador (Kuwait, Ásia, Europa)."},
+    "IMF": {"n":"FMI / bancos centrais locais / taxas de referência","d":"Taxas de câmbio médias anuais aproximadas (moeda local por dólar) para cada país do Golfo."},
+    "REL": {"n":"Relatórios das estatais e operadoras (Saudi Aramco, NIOC, INOC/SOMO, KPC, ADNOC, QatarEnergy, PDO, Bapco)","d":"Âncoras de produção aproximada por campo e participação por empresa, reconciliadas ao total nacional."},
+    "CAP": {"n":"Estimativa do atlas pela capacidade dos dutos e balanço regional","d":"Fluxo médio anual aproximado para oleodutos e gasodutos (Dolphin usa dado publicado/EI)."},
+    "TRD": {"n":"Comércio por país: UN Comtrade (1988–2024), Energy Institute (gás, 2025) e estimativas","d":"Cada ano é de uma origem: dado do UN Comtrade aprovado pela regra de cobertura (80–130% do total declarado pelo país), matriz de gás do Energy Institute 2025, ou estimativa do atlas (≈). A coluna “Fonte do ano” e o botão ⓘ do quadro de comércio dizem qual, com o texto completo. Detalhes na aba de fontes."},
+    "COMTRADE": {"n":"UN Comtrade (Divisão de Estatística da ONU), comtradeplus.un.org","d":"Petróleo bruto (HS 2709) e gás natural e GNL (HS 271111, 271121), em toneladas, 1988–2024. Exportação declarada pelo país ou, no espelho, importação declarada pelos parceiros. Conversão a 7,33 barris por t e ≈1,36 bcm por Mt de GNL. Não inclui triangulação nem contrabando."}
+   },
+   "series": {
+    "OIL": {"nome":"Produção de petróleo","unidade":"kbpd","anos":[[1912,1964,"OWID","of","B"],[1965,2025,"EI","of"],[2026,2026,"EI","est"]]},
+    "GAS": {"nome":"Produção de gás","unidade":"Mm³/d","anos":[[1955,1969,"OPEC","est"],[1970,2025,"EI","of"],[2026,2026,"EI","est"]]},
+    "PRICE": {"nome":"Preço do petróleo","unidade":"US$/barril","anos":[[1900,1986,"EI","of"],[1987,2025,"EIA","of"],[2026,2026,"EIA","est"]]},
+    "FX": {"nome":"Câmbio","unidade":"moeda local por US$","anos":[[1970,2025,"IMF","est"]]},
+    "GASEU": {"nome":"Gás Europa","unidade":"US$/MMBtu","anos":[[1992,2015,"FMI","of"],[2016,2025,"EI","of"]]},
+    "JKM": {"nome":"GNL Ásia (JKM)","unidade":"US$/MMBtu","anos":[[2009,2025,"EI","of"]]},
+    "TTOTO": {"nome":"Exportação total de petróleo","unidade":"kbpd","anos":[[1950,1979,"OPEC","est"],[1980,2025,"OPEC","of"]]},
+    "TTOTG": {"nome":"Exportação total de gás","unidade":"bcm/ano","anos":[[1970,2025,"GIIGNL","est"]]},
+    "COMP": {"nome":"Produção por empresa","unidade":"kbpd","anos":[[1912,2025,"REL","est"]]},
+    "BAS": {"nome":"Produção por bacia","unidade":"kbpd e Mm³/d","anos":[[1912,2025,"EI","of"]]},
+    "FLD": {"nome":"Produção por campo","unidade":"kbpd e Mm³/d","anos":[[1912,2025,"REL","est"]]},
+    "WORLD": {"nome":"Produção mundial e por país","unidade":"kbpd e Mm³/d","anos":[[1900,1964,"OWID","of","B"],[1965,2025,"EI","of"],[2026,2026,"EI","est"]]}
+   },
+   "quebras": [
+    {"s":"oil","y":1965,"t":"Mudança de fonte em 1965: até 1964, The Shift Data Portal (convertido de Mtep); desde 1965, Energy Institute (bruto, condensado e LGN). Parte do salto é efeito da troca."},
+    {"s":"gas","y":1970,"t":"Mudança de fonte em 1970: até 1969, estimativa; desde 1970, Energy Institute (produção comercializada)."}
+   ],
+   "resumo": [
+    ["Produção","<i>Statistical Review of World Energy</i> 2026 (Energy Institute, EI), 1965–2025. Antes de 1965, The Shift Data Portal; gás de 1955–1969 estimado a partir da OPEP. Omã e Bahrein incluem estimativas."],
+    ["Empresas e campos","Saudi Aramco, NIOC, SOMO, KPC, ADNOC, QatarEnergy, PDO e Bapco; valores aproximados."],
+    ["Preços e câmbio","Brent: Energy Institute (até 1986) e EIA (preço mensal, desde 1987); TTF e JKM: EI. Câmbio: FMI e bancos centrais (aproximado)."],
+    ["Comércio","OPEP (<i>Annual Statistical Bulletin</i>), IEA, EI, JODI, Kpler e GIIGNL (GNL); por país, sempre aproximado."],
+    ["Dutos e fluxos","estimativa pela capacidade dos dutos e pelo balanço regional."]
+   ],
+   "celular": {
+    "s": "<b>Séries.</b> Produção de petróleo e gás ({FOCO}): Energy Institute (Statistical Review); Omã e Bahrein incluem estimativas históricas. Brent: Energy Institute (até 1986) e EIA (preço mensal, desde 1987). Petróleo em kbpd (barris por dia, com condensado e LGN); gás em Mm³/d (1 bcm/ano ≈ 2,74 Mm³/d).",
+    "b": "<b>Produção por país.</b> Soma empilhada dos oito países do Golfo Pérsico (Arábia Saudita, Irã, Iraque, Kuwait, Emirados Árabes, Catar, Omã e Bahrein), a partir do Energy Institute; Omã e Bahrein incluem estimativas históricas (≈).",
+    "e": "<b>Produção por empresa.</b> Participação estimada por operadora histórica e estatal nacional (Aramco, NIOC, INOC, KPC, ADNOC, QatarEnergy, PDO, Bapco e antigas concessionárias); “Outras” completa o total.",
+    "t": "<b>Comércio por país.</b> Exportações (acima do zero) e importações (abaixo), séries anuais interpoladas entre anos de referência (EI, OPEP, JODI e GIIGNL); “Outros” = total menos os países listados. Gás em Mm³/d.",
+    "f": "<b>Fluxos (Sankey em 4 colunas, sem dupla contagem).</b> <b>(1) Origens</b> → <b>(2) Saída do Golfo e dutos</b> (mostra o volume total real que cruza o <b>Estreito de Ormuz</b>, além dos desvios: Petroline/Yanbu, Golfo de Omã/Fujairah, oleodutos ao Mediterrâneo, Goreh–Jask, Qalhat, Dolphin e dutos do Irã, respeitando a capacidade real dos dutos) → <b>(3) Corredor marítimo / acesso</b> (divide o fluxo marítimo entre <b>Bab al-Mandeb · Mar Vermelho · Suez</b>, <b>Oceano Índico / Malaca</b> rumo à Ásia, <b>Cabo da Boa Esperança</b> rumo ao Atlântico e <b>Mediterrâneo / dutos regionais</b>) → <b>(4) Destinos</b>. Assim, um navio do Golfo para a Europa aparece primeiro em Ormuz e depois em Bab al-Mandeb/Suez (e o petróleo da Petroline segue de Yanbu para Suez) sem duplicar o volume total. Fontes: Energy Institute, OPEP, JODI e GIIGNL; divisão estimada por afinidade de destino e balanceamento iterativo (IPF). Bandeiras: flag-icons (MIT).",
+    "w": "<b>Produção mundial.</b> Energy Institute, <i>Statistical Review of World Energy</i> (até 2025; antes de 1965, The Shift Data Portal). Petróleo em kbpd (barris por dia, com condensado e LGN); gás em Mm³/d (bcm × 1000/365). Blocos: OPEP com os membros de cada ano; OPEP+ = OPEP mais 10 sócios do acordo de dez/2016."
+   }
+  },
+  "russia": {
+   "titulo": "Atlas da Rússia",
+   "fontes": {
+    "NK13": {"n":"Народное хозяйство в 1913 году (Petrogrado, 1914), p. 337–338","d":"Produção anual do Império em milhões de puds, convertida em toneladas."},
+    "NKS": {"n":"Narodnoe khozyaistvo SSSR (anuários estatísticos da URSS)","d":"Produção de petróleo e gás da URSS e da RSFSR."},
+    "SOV": {"n":"Anuários estatísticos soviéticos (fonte exata não registrada)","d":"Valores compatíveis com os anuários; falta registrar edição e página."},
+    "RS": {"n":"Rosstat / Ministério da Energia da Rússia (fonte exata não registrada)","d":"Valores no padrão russo (gás medido a 20 °C). Desde 30/11/2026 petróleo e gás usam o Energy Institute; Rosstat não é mais usado nas séries nacionais."},
+    "EIA": {"n":"U.S. Energy Information Administration (EIA) — Spot Prices, Brent (RBRTE)","d":"Preço spot do Brent, série mensal; vale desde maio de 1987. Antes disso, a série emendada do Energy Institute (até 1986). A média de 1987 usa só maio a dezembro."},
+    "EI": {"n":"Energy Institute, Statistical Review of World Energy 2026","d":"Planilha oficial. Produção em barris/dia (aba Oil Production - barrels: bruto, condensado e LGN) e gás em bcm × 1000/365 (Mm³/d), comércio (abas Oil trade movements e Gas - Trade movements) e preços (Brent emendado: EUA até 1944, Arabian Light 1945–1983, Brent desde 1984)."},
+    "OWID": {"n":"The Shift Data Portal (antes de 1965 para petróleo e de 1970 para gás); Energy Institute depois","d":"Usado no gráfico Mundo: antes do início da série do Energy Institute, vem em Mtep (TWh) e foi convertido uma vez para kbpd (× 20,08) e Mm³/d (× 3,1863). Na troca de fonte (1965 e 1970) há um aviso no gráfico."},
+    "FMI": {"n":"FMI, série “Natural gas, EU” (via FRED)","d":"Preço de importação na fronteira alemã, 1992–2015."},
+    "OECD": {"n":"OECD, câmbio médio anual rublo/dólar (FRED CCUSMA02RUA618N)","d":"Rublos novos (1 novo = 1.000 antigos, 1998). Conferido em 30/11/2026: 1993–2025 iguais aos do FRED."},
+    "VT": {"n":"Vneshnyaya torgovlya SSSR (anuários do comércio exterior da URSS)","d":"Totais de exportação de 1955 a 1991."},
+    "RS92": {"n":"Rosstat ≈ (1992)","d":"Ano de transição, aproximado."},
+    "TIU": {"n":"“История тюменской нефти: добыча” (dados regionais de Tiumen) e Vestnik SurGPU","d":"Sibéria Ocidental, 1965–1985."},
+    "CDU": {"n":"CDU TEK (central estatística do setor de energia) via TASS e Interfax","d":"Produção por empresa na Rússia; anos 2016 e 2021."},
+    "GS": {"n":"GlobalSecurity (1997, 1999); Oil & Gas Journal (2000); Vahtra (2004) para 2002–2003","d":"Produção por empresa nos anos 1990 e início dos 2000."},
+    "REL": {"n":"Relatórios anuais das empresas e imprensa especializada","d":"Âncoras por empresa, campo ou duto; anos intermediários interpolados."},
+    "LIT": {"n":"Literatura sobre os Nobel em Baku","d":"Branobel ≈ 15–20% do petróleo do Império."},
+    "OPD": {"n":"Operadoras dos dutos (Nord Stream AG, Gazprom, GTSOU, ENTSOG, Transneft, CPC)","d":"Fluxo publicado."},
+    "CAP": {"n":"Estimativa do atlas pela capacidade do duto e pelas exportações totais","d":"Sem série pública."},
+    "NR": {"n":"Fonte não registrada no código","d":"Valor em uso no atlas sem a origem anotada; a conferir."},
+    "GZA": {"n":"Relatórios anuais do Grupo Gazprom; Interfax (2025)","d":"Campos da Gazprom em 2022–2025, ajustados à produção anual do grupo (514,8 bcm em 2021; 412,6 em 2022; 359,0 em 2023; 416,2 em 2024; ≈ 405 em 2025). Motivo: com o gás nacional na base do Energy Institute, a soma dos campos passava do total do país, porque esses campos não caíam após o corte das vendas à Europa. A proporção entre os campos foi mantida; Chayandinskoye, Kovykta e Kirinskoye ficaram fora do ajuste."},
+    "TRD": {"n":"Comércio por país: fonte do ano no quadro TSRC de data.js","d":"Veja a coluna “Fonte do ano”."}
+   },
+   "series": {
+    "OIL": {"nome":"Produção de petróleo","unidade":"kbpd","anos":[[1960,1984,"SOV","conf"],[1985,2025,"EI","of"],[2026,2026,"EI","est"]]},
+    "OILT": {"nome":"Produção de petróleo, Império/URSS","unidade":"kbpd","anos":[[1895,1913,"NK13","of"],[1914,1964,"SOV","conf"],[1965,1991,"EI","of"]]},
+    "GAS": {"nome":"Produção de gás","unidade":"Mm³/d","anos":[[1960,1984,"SOV","conf"],[1985,2025,"EI","of"],[2026,2026,"EI","est"]]},
+    "GAST": {"nome":"Produção de gás, URSS","unidade":"Mm³/d","anos":[[1960,1969,"NKS","of"],[1970,1991,"EI","of"]]},
+    "PRICE": {"nome":"Preço do petróleo","unidade":"US$/barril","anos":[[1900,1986,"EI","of"],[1987,2025,"EIA","of"],[2026,2026,"EIA","est"]]},
+    "FX": {"nome":"Câmbio","unidade":"rublos por US$","anos":[[1993,2025,"OECD","of"]]},
+    "GASEU": {"nome":"Gás Europa","unidade":"US$/MMBtu","anos":[[1992,2015,"FMI","of"],[2016,2025,"EI","of"]]},
+    "JKM": {"nome":"GNL Ásia (JKM)","unidade":"US$/MMBtu","anos":[[2009,2025,"EI","of"]]},
+    "TTOTO": {"nome":"Exportação total de petróleo","unidade":"kbpd","anos":[[1955,1991,"VT","of"],[1992,1992,"RS92","est"],[1993,2025,"EI","of"]]},
+    "TTOTG": {"nome":"Exportação total de gás","unidade":"bcm/ano","anos":[[1970,1991,"VT","of"],[1992,1992,"RS92","est"],[1993,1999,"NR","conf"],[2000,2025,"EI","of"]]},
+    "COMP": {"nome":"Produção por empresa","unidade":"kbpd","anos":[[1879,1920,"LIT","est"],[1993,2025,"REL","est"]]},
+    "BAS": {"nome":"Produção por bacia","unidade":"kbpd e Mm³/d","anos":[[1871,2025,"REL","est"]]},
+    "FLD": {"nome":"Produção por campo","unidade":"kbpd e Mm³/d","anos":[[1806,2026,"REL","est"]]},
+    "WORLD": {"nome":"Produção mundial e por país","unidade":"kbpd e Mm³/d","anos":[[1900,1964,"OWID","of","B"],[1965,2025,"EI","of"],[2026,2026,"EI","est"]]}
+   },
+   "quebras": [
+    {"s":"oil","y":1985,"t":"Mudança de fonte em 1985: até 1984, anuários da RSFSR (só bruto, convertido de toneladas); desde 1985, Energy Institute (bruto, condensado e LGN)."},
+    {"s":"gas","y":1985,"t":"Mudança de fonte em 1985: até 1984, anuários da RSFSR; desde 1985, Energy Institute (produção comercializada)."},
+    {"s":"oilT","y":1965,"t":"Mudança de fonte em 1965: até 1964, anuários soviéticos (convertidos de toneladas); desde 1965, Energy Institute (bruto, condensado e LGN) (URSS)."},
+    {"s":"gasT","y":1970,"t":"Mudança de fonte em 1970: até 1969, anuários soviéticos; desde 1970, Energy Institute (produção comercializada) (URSS)."}
+   ],
+   "resumo": [
+    ["Produção","<i>Statistical Review of World Energy</i> 2026 (Energy Institute, EI), de 1985 em diante; anuários soviéticos antes. <b>Império e URSS</b> somam todo o país da época (1895–1913: <i>Narodnoye khozyaystvo v 1913 godu</i>). <b>Rússia</b> (1960+) usa o território atual. Mundo: Energy Institute."],
+    ["Empresas, bacias e campos","CDU TEK (via TASS e Interfax), relatórios anuais, GlobalSecurity, Oil &amp; Gas Journal, Vahtra (2004) e história regional de Tiumen. Campos da Gazprom em 2022–2025 ajustados à produção do grupo."],
+    ["Preços e câmbio","Brent: Energy Institute (até 1986) e EIA (preço mensal, desde 1987); TTF: EI. Gás na Europa em 1992–2015: FMI via FRED. Rublo por dólar: OECD via FRED."],
+    ["Comércio","<i>Vneshnyaya torgovlya SSSR</i> (1955–1991) e EI. Por país, após 1991: ONU Comtrade, Eurostat, alfândegas (China, Índia, Turquia), Kpler, CREA e GIIGNL."],
+    ["Dutos e fluxos","Gazprom, ENTSOG, Nord Stream AG, GTSOU, Transneft e CPC; sem série publicada, estimativa pela capacidade."]
+   ],
+   "celular": {
+    "s": "<b>Séries.</b> Produção: Energy Institute (Statistical Review 2026), Rosstat e EIA; Império 1895–1913: <i>Народное хозяйство в 1913 году</i> (linha tracejada: Império/URSS). Brent: Energy Institute (até 1986) e EIA (preço mensal, desde 1987). Câmbio: OECD via FRED. Petróleo em kbpd (barris por dia, com condensado e LGN); gás em Mm³/d (1 bcm/ano ≈ 2,74 Mm³/d).",
+    "b": "<b>Produção por bacia.</b> Toda a bacia, inclusive fora da Rússia depois de 1991. Estimativas (≈) interpoladas entre anos de referência, a partir de Energy Institute, Rosstat e da literatura (Gustafson, Yergin).",
+    "e": "<b>Produção por empresa.</b> Soma dos campos do atlas pela operadora do ano no gás; no petróleo, produção total de cada empresa na Rússia desde 1993 (≈), todo o total para o Estado de 1920 a 1992 e a Branobel estimada antes de 1918. “Outras” completa o total nacional.",
+    "t": "<b>Comércio por país.</b> Exportações (acima do zero) e importações (abaixo), séries anuais interpoladas entre anos de referência; “Outros” = total da fonte oficial menos os países listados. Gás em Mm³/d.",
+    "f": "<b>Fluxos (Sankey).</b> Produção e exportação total: Energy Institute (Statistical Review 2026) e anuários soviéticos; destino por país: dados do atlas; vazão por duto: operadoras quando publicada, senão estimativa do atlas. A divisão entre bacias, rotas e países é estimativa proporcional do atlas (≈). Bandeiras: flag-icons (MIT).",
+    "w": "<b>Produção mundial.</b> Energy Institute, <i>Statistical Review of World Energy</i> (até 2025; antes de 1965, The Shift Data Portal). Petróleo em kbpd (barris por dia, com condensado e LGN); gás em Mm³/d (bcm × 1000/365). A Rússia aparece desde 1985; até 1991 a linha tracejada é a URSS. Blocos: OPEP com os membros de cada ano; OPEP+ = OPEP mais 10 sócios do acordo de dez/2016."
+   }
+  }
+ },
+ "situacoes": {
+  "bases": [
+   "Energy Institute Statistical Review 2026",
+   "CEPII BACI 202601",
+   "JODI-Oil Extended Primary (baixado em 15/12/2026)",
+   "EIA (preços diários, baixado em 15/12/2026)",
+   "ANP dados abertos (baixado em 15/12/2026)",
+   "Global Energy Monitor GOIT 2026-06 e GGIT 2026-10"
+  ],
+  "linhas": [
+   {"situacao":"Produção de petróleo e gás por país, 1965 (petróleo) e 1970 (gás) a 2025","fonte":"Energy Institute, Statistical Review 2026","validacao":"JODI (mensal, 2002 em diante)","estado":"Em uso","nivel":"Oficial"},
+   {"situacao":"Produção antes de 1965 (petróleo) e 1970 (gás)","fonte":"The Shift Data Portal (convertido de Mtep); EIA e Census nos EUA; IBGE e Petrobras no Brasil","validacao":"—","estado":"Em uso, com aviso de quebra de série; Brasil e Rússia antes de 1970 ainda divergem entre atlas e Mundo","nivel":"Oficial, histórico misto"},
+   {"situacao":"Produção de 2026","fonte":"Projeção rotulada (EIA STEO, ANP, OPEP); sem cópia do ano anterior","validacao":"—","estado":"Em uso","nivel":"Estimativa"},
+   {"situacao":"Preço do petróleo, média anual","fonte":"Energy Institute até 1986; EIA Brent spot desde maio de 1987","validacao":"—","estado":"Em uso","nivel":"Oficial"},
+   {"situacao":"Preço do petróleo, mensal e diário (Brent, WTI)","fonte":"EIA","validacao":"Energy Institute (anual)","estado":"Em uso (mensal); diário adotado, migração pendente","nivel":"Oficial"},
+   {"situacao":"Preço do gás natural","fonte":"Energy Institute (TTF, JKM) e EIA (Henry Hub)","validacao":"—","estado":"Em uso parcial; FMI/FRED 1992–2015 a substituir","nivel":"Oficial"},
+   {"situacao":"Comércio entre países, 1995–2024","fonte":"CEPII BACI, versão 202601 (HS 2709 bruto, 2710 derivados, 2711 gás)","validacao":"Energy Institute (por região) e JODI; alerta acima de 15% de divergência","estado":"Adotada; migração pendente (hoje estimativas do atlas e UN Comtrade no Oriente Médio)","nivel":"Oficial, espelho"},
+   {"situacao":"Comércio em 2025","fonte":"Energy Institute, por região de destino","validacao":"—","estado":"Adotada; migração pendente","nivel":"Oficial"},
+   {"situacao":"Brasil: produção e comércio detalhados","fonte":"ANP, dados abertos","validacao":"Energy Institute","estado":"Em uso parcial","nivel":"Oficial"},
+   {"situacao":"Dutos e terminais de GNL: capacidade e traçado","fonte":"Global Energy Monitor (GOIT jun/2026, GGIT out/2026)","validacao":"—","estado":"Adotada; fluxos médios anuais continuam estimados","nivel":"Oficial (capacidade); estimativa (fluxo)"},
+   {"situacao":"Produção por bacia, campo e empresa fora do Brasil e dos EUA","fonte":"Relatórios anuais das operadoras e das estatais","validacao":"—","estado":"Em uso","nivel":"Estimativa, interpolada entre âncoras"},
+   {"situacao":"Câmbio","fonte":"Banco Central do Brasil, OECD e FMI; série única a definir","validacao":"—","estado":"Pendente","nivel":"Oficial / estimativa"},
+   {"situacao":"Eventos da timeline","fonte":"Link da Wikipedia por evento; fonte por evento a registrar","validacao":"—","estado":"Pendente","nivel":"Referência"}
+  ],
+  "lacunas": "Não há fonte pública na base para: fluxo médio anual de dutos (o GEM dá capacidade), produção por campo e empresa fora do Brasil e dos EUA, e comércio por país antes de 1995 (estimativa rotulada). Reservas: decisão adiada."
+ }
+}

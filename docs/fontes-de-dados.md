@@ -1,6 +1,8 @@
 # Fontes de dados por situação
 
-Atualizado em 15/12/2026. Mesmo conteúdo da página `/sources` (`data/fontes-por-situacao.json`). Regra: poucas fontes, versão congelada; cada arquivo de origem fica na pasta `Fontes de Dados` e só muda por decisão explícita.
+<!-- Gerado por scripts/build-fontes.mjs a partir de data/canonical/registry.json. Não edite à mão. -->
+
+Atualizado em 15/12/2026. Mesmo conteúdo da página `/sources` e da aba "Fontes" das páginas `dados.html` dos atlas. Regra: poucas fontes, versão congelada; cada arquivo de origem fica na pasta `Fontes de Dados` (versões e hashes em `data/canonical/manifest.json`) e só muda por decisão explícita.
 
 Bases congeladas: Energy Institute Statistical Review 2026; CEPII BACI 202601; JODI-Oil Extended Primary (baixado em 15/12/2026); EIA (preços diários, baixado em 15/12/2026); ANP dados abertos (baixado em 15/12/2026); Global Energy Monitor GOIT 2026-06 e GGIT 2026-10.
 
@@ -21,3 +23,152 @@ Bases congeladas: Energy Institute Statistical Review 2026; CEPII BACI 202601; J
 | Eventos da timeline | Link da Wikipedia por evento; fonte por evento a registrar | — | Pendente | Referência |
 
 Não há fonte pública na base para: fluxo médio anual de dutos (o GEM dá capacidade), produção por campo e empresa fora do Brasil e dos EUA, e comércio por país antes de 1995 (estimativa rotulada). Reservas: decisão adiada.
+
+## Níveis
+
+- **A**: oficial, da fonte primária da base, sem transformação além de unidade
+- **B**: oficial por via indireta: espelho do parceiro, compilação de terceiro ou conversão de outra medida
+- **C**: estimativa ou projeção do atlas, sempre marcada com ≈ e ocultável
+- **D**: valor em uso cuja fonte exata (edição, página) ainda não foi registrada
+
+## Fonte de cada série, por atlas
+
+### Atlas do Brasil
+
+| Série | Unidade | Anos | Fonte | Nível |
+| --- | --- | --- | --- | --- |
+| Produção de petróleo | kbpd | 1939–1952 | IBGE — Estatísticas do Século XX / Anuários Estatísticos do Brasil | A |
+| Produção de petróleo | kbpd | 1953–1964 | Petrobras — Relatórios Anuais, Form 20-F e Acervo Histórico | A |
+| Produção de petróleo | kbpd | 1965–2025 | Energy Institute, Statistical Review of World Energy 2026 | A |
+| Produção de petróleo | kbpd | 2026 | Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP) — Painel Dinâmico e Anuário Estatístico | C |
+| Produção de gás | Mm³/d | 1955–1969 | Petrobras — Relatórios Anuais, Form 20-F e Acervo Histórico | C |
+| Produção de gás | Mm³/d | 1970–2025 | Energy Institute, Statistical Review of World Energy 2026 | A |
+| Produção de gás | Mm³/d | 2026 | Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP) — Painel Dinâmico e Anuário Estatístico | C |
+| Biocombustíveis | kboed | 1990–2025 | Energy Institute, Statistical Review of World Energy 2026 | A |
+| Biocombustíveis | kboed | 2026 | Empresa de Pesquisa Energética (EPE) — Balanço Energético Nacional (BEN) e Plano Decenal de Expansão de Energia (PDE) | C |
+| Preço do petróleo | US$/barril | 1900–1986 | Energy Institute, Statistical Review of World Energy 2026 | A |
+| Preço do petróleo | US$/barril | 1987–2025 | U.S. Energy Information Administration (EIA) — Spot Prices, Brent (RBRTE) | A |
+| Preço do petróleo | US$/barril | 2026 | U.S. Energy Information Administration (EIA) — Spot Prices, Brent (RBRTE) | C |
+| Câmbio | R$/US$ | 1994–2025 | Banco Central do Brasil (BCB) — Série PTAX (média anual R$/US$) | A |
+| Câmbio de 1994 (jul–dez) | R$/US$ | 1994 | Banco Central do Brasil (BCB) — Série PTAX (média anual R$/US$) | C |
+| Gás Europa | US$/MMBtu | 1992–2015 | FMI, série “Natural gas, EU” (via FRED) | A |
+| Gás Europa | US$/MMBtu | 2016–2025 | Energy Institute, Statistical Review of World Energy 2026 | A |
+| GNL Ásia (JKM) | US$/MMBtu | 2009–2025 | Energy Institute, Statistical Review of World Energy 2026 | A |
+| Exportação total de petróleo | kbpd | 1960–1996 | Petrobras — Relatórios Anuais, Form 20-F e Acervo Histórico | C |
+| Exportação total de petróleo | kbpd | 1997–2024 | MDIC — Comex Stat (Estatísticas de Comércio Exterior do Brasil) | A |
+| Exportação total de petróleo | kbpd | 2025 | MDIC — Comex Stat (Estatísticas de Comércio Exterior do Brasil) | C |
+| Exportação total de gás | bcm/ano | 2000–2024 | Energy Institute, Statistical Review of World Energy 2026 | A |
+| Exportação total de gás | bcm/ano | 2025 | Empresa de Pesquisa Energética (EPE) — Balanço Energético Nacional (BEN) e Plano Decenal de Expansão de Energia (PDE) | C |
+| Produção por empresa | kbpd | 1953–2002 | Petrobras — Relatórios Anuais, Form 20-F e Acervo Histórico | A |
+| Produção por empresa | kbpd | 2003–2025 | Relatórios anuais das operadoras (Petrobras, Shell, Equinor, TotalEnergies, PRIO, Brava, Eneva, Galp, Repsol, CNOOC, CNPC) e boletins da ANP | C |
+| Produção por bacia | kbpd e Mm³/d | 1939–2025 | Relatórios anuais das operadoras (Petrobras, Shell, Equinor, TotalEnergies, PRIO, Brava, Eneva, Galp, Repsol, CNOOC, CNPC) e boletins da ANP | C |
+| Produção por campo | kbpd e Mm³/d | 1939–2026 | Relatórios anuais das operadoras (Petrobras, Shell, Equinor, TotalEnergies, PRIO, Brava, Eneva, Galp, Repsol, CNOOC, CNPC) e boletins da ANP | C |
+| Produção mundial e por país | kbpd e Mm³/d | 1900–1964 | The Shift Data Portal (antes de 1965 para petróleo e de 1970 para gás); Energy Institute depois | B |
+| Produção mundial e por país | kbpd e Mm³/d | 1965–2025 | Energy Institute, Statistical Review of World Energy 2026 | A |
+| Produção mundial e por país | kbpd e Mm³/d | 2026 | Energy Institute, Statistical Review of World Energy 2026 | C |
+
+### Atlas dos Estados Unidos
+
+| Série | Unidade | Anos | Fonte | Nível |
+| --- | --- | --- | --- | --- |
+| Produção de petróleo | kbpd | 1859–1919 | U.S. Census Bureau — Historical Statistics of the United States & USA Trade Online | A |
+| Produção de petróleo | kbpd | 1920–1964 | U.S. Energy Information Administration (EIA) — Monthly Energy Review, Petroleum Supply Annual, Natural Gas Annual & Drilling Productivity Report | A |
+| Produção de petróleo | kbpd | 1965–2025 | Energy Institute, Statistical Review of World Energy 2026 | A |
+| Produção de petróleo | kbpd | 2026 | U.S. Energy Information Administration (EIA) — Monthly Energy Review, Petroleum Supply Annual, Natural Gas Annual & Drilling Productivity Report | C |
+| Produção de gás | Mm³/d | 1900–1969 | U.S. Energy Information Administration (EIA) — Monthly Energy Review, Petroleum Supply Annual, Natural Gas Annual & Drilling Productivity Report | A |
+| Produção de gás | Mm³/d | 1970–2025 | Energy Institute, Statistical Review of World Energy 2026 | A |
+| Produção de gás | Mm³/d | 2026 | U.S. Energy Information Administration (EIA) — Monthly Energy Review, Petroleum Supply Annual, Natural Gas Annual & Drilling Productivity Report | C |
+| Biocombustíveis | kboed | 1990–2025 | Energy Institute, Statistical Review of World Energy 2026 | A |
+| Biocombustíveis | kboed | 2026 | U.S. Energy Information Administration (EIA) — Monthly Energy Review, Petroleum Supply Annual, Natural Gas Annual & Drilling Productivity Report | C |
+| Preço do petróleo | US$/barril | 1859–1899 | U.S. Census Bureau — Historical Statistics of the United States & USA Trade Online | C |
+| Preço do petróleo | US$/barril | 1900–1986 | Energy Institute, Statistical Review of World Energy 2026 | A |
+| Preço do petróleo | US$/barril | 1987–2025 | U.S. Energy Information Administration (EIA) — Monthly Energy Review, Petroleum Supply Annual, Natural Gas Annual & Drilling Productivity Report | A |
+| Preço do petróleo | US$/barril | 2026 | U.S. Energy Information Administration (EIA) — Monthly Energy Review, Petroleum Supply Annual, Natural Gas Annual & Drilling Productivity Report | C |
+| Gás Henry Hub | US$/MMBtu | 1990–1996 | Energy Institute, Statistical Review of World Energy 2026 | D |
+| Gás Henry Hub | US$/MMBtu | 1997–2024 | U.S. Energy Information Administration (EIA) — Monthly Energy Review, Petroleum Supply Annual, Natural Gas Annual & Drilling Productivity Report | A |
+| Gás Henry Hub | US$/MMBtu | 2025 | U.S. Energy Information Administration (EIA) — Monthly Energy Review, Petroleum Supply Annual, Natural Gas Annual & Drilling Productivity Report | C |
+| Gás Europa | US$/MMBtu | 1992–2015 | FMI, série “Natural gas, EU” (via FRED) | A |
+| Gás Europa | US$/MMBtu | 2016–2025 | Energy Institute, Statistical Review of World Energy 2026 | A |
+| GNL Ásia (JKM) | US$/MMBtu | 2009–2025 | Energy Institute, Statistical Review of World Energy 2026 | A |
+| Exportação total de petróleo | kbpd | 1949–2024 | U.S. Energy Information Administration (EIA) — Monthly Energy Review, Petroleum Supply Annual, Natural Gas Annual & Drilling Productivity Report | A |
+| Exportação total de petróleo | kbpd | 2025 | U.S. Energy Information Administration (EIA) — Monthly Energy Review, Petroleum Supply Annual, Natural Gas Annual & Drilling Productivity Report | C |
+| Exportação total de gás | bcm/ano | 1973–1999 | U.S. Energy Information Administration (EIA) — Monthly Energy Review, Petroleum Supply Annual, Natural Gas Annual & Drilling Productivity Report | A |
+| Exportação total de gás | bcm/ano | 2000–2025 | Energy Institute, Statistical Review of World Energy 2026 | A |
+| Exportação total de gás | bcm/ano | 2026 | U.S. Energy Information Administration (EIA) — Monthly Energy Review, Petroleum Supply Annual, Natural Gas Annual & Drilling Productivity Report | C |
+| Produção por empresa | kbpd | 1870–1911 | Relatórios anuais (Form 10-K) das operadoras (ExxonMobil, Chevron, ConocoPhillips, Oxy, EOG, EQT, Expand Energy, Cheniere, Devon, Diamondback, Shell, BP, Venture Global) e boletins estaduais | C |
+| Produção por empresa | kbpd | 1912–2025 | Relatórios anuais (Form 10-K) das operadoras (ExxonMobil, Chevron, ConocoPhillips, Oxy, EOG, EQT, Expand Energy, Cheniere, Devon, Diamondback, Shell, BP, Venture Global) e boletins estaduais | C |
+| Produção por bacia | kbpd e Mm³/d | 1859–2025 | Relatórios anuais (Form 10-K) das operadoras (ExxonMobil, Chevron, ConocoPhillips, Oxy, EOG, EQT, Expand Energy, Cheniere, Devon, Diamondback, Shell, BP, Venture Global) e boletins estaduais | C |
+| Produção por campo | kbpd e Mm³/d | 1859–2026 | Relatórios anuais (Form 10-K) das operadoras (ExxonMobil, Chevron, ConocoPhillips, Oxy, EOG, EQT, Expand Energy, Cheniere, Devon, Diamondback, Shell, BP, Venture Global) e boletins estaduais | C |
+| Produção mundial e por país | kbpd e Mm³/d | 1900–1964 | The Shift Data Portal (antes de 1965 para petróleo e de 1970 para gás); Energy Institute depois | B |
+| Produção mundial e por país | kbpd e Mm³/d | 1965–2025 | Energy Institute, Statistical Review of World Energy 2026 | A |
+| Produção mundial e por país | kbpd e Mm³/d | 2026 | Energy Institute, Statistical Review of World Energy 2026 | C |
+
+### Atlas do Oriente Médio
+
+| Série | Unidade | Anos | Fonte | Nível |
+| --- | --- | --- | --- | --- |
+| Produção de petróleo | kbpd | 1912–1964 | The Shift Data Portal (antes de 1965 para petróleo e de 1970 para gás); Energy Institute depois | B |
+| Produção de petróleo | kbpd | 1965–2025 | Energy Institute, Statistical Review of World Energy 2026 | A |
+| Produção de petróleo | kbpd | 2026 | Energy Institute, Statistical Review of World Energy 2026 | C |
+| Produção de gás | Mm³/d | 1955–1969 | OPEP — Annual Statistical Bulletin | C |
+| Produção de gás | Mm³/d | 1970–2025 | Energy Institute, Statistical Review of World Energy 2026 | A |
+| Produção de gás | Mm³/d | 2026 | Energy Institute, Statistical Review of World Energy 2026 | C |
+| Preço do petróleo | US$/barril | 1900–1986 | Energy Institute, Statistical Review of World Energy 2026 | A |
+| Preço do petróleo | US$/barril | 1987–2025 | U.S. Energy Information Administration (EIA) — Spot Prices, Brent (RBRTE) | A |
+| Preço do petróleo | US$/barril | 2026 | U.S. Energy Information Administration (EIA) — Spot Prices, Brent (RBRTE) | C |
+| Câmbio | moeda local por US$ | 1970–2025 | FMI / bancos centrais locais / taxas de referência | C |
+| Gás Europa | US$/MMBtu | 1992–2015 | FMI, série “Natural gas, EU” (via FRED) | A |
+| Gás Europa | US$/MMBtu | 2016–2025 | Energy Institute, Statistical Review of World Energy 2026 | A |
+| GNL Ásia (JKM) | US$/MMBtu | 2009–2025 | Energy Institute, Statistical Review of World Energy 2026 | A |
+| Exportação total de petróleo | kbpd | 1950–1979 | OPEP — Annual Statistical Bulletin | C |
+| Exportação total de petróleo | kbpd | 1980–2025 | OPEP — Annual Statistical Bulletin | A |
+| Exportação total de gás | bcm/ano | 1970–2025 | GIIGNL — The LNG Industry (relatórios anuais) | C |
+| Produção por empresa | kbpd | 1912–2025 | Relatórios das estatais e operadoras (Saudi Aramco, NIOC, INOC/SOMO, KPC, ADNOC, QatarEnergy, PDO, Bapco) | C |
+| Produção por bacia | kbpd e Mm³/d | 1912–2025 | Energy Institute, Statistical Review of World Energy 2026 | A |
+| Produção por campo | kbpd e Mm³/d | 1912–2025 | Relatórios das estatais e operadoras (Saudi Aramco, NIOC, INOC/SOMO, KPC, ADNOC, QatarEnergy, PDO, Bapco) | C |
+| Produção mundial e por país | kbpd e Mm³/d | 1900–1964 | The Shift Data Portal (antes de 1965 para petróleo e de 1970 para gás); Energy Institute depois | B |
+| Produção mundial e por país | kbpd e Mm³/d | 1965–2025 | Energy Institute, Statistical Review of World Energy 2026 | A |
+| Produção mundial e por país | kbpd e Mm³/d | 2026 | Energy Institute, Statistical Review of World Energy 2026 | C |
+
+### Atlas da Rússia
+
+| Série | Unidade | Anos | Fonte | Nível |
+| --- | --- | --- | --- | --- |
+| Produção de petróleo | kbpd | 1960–1984 | Anuários estatísticos soviéticos (fonte exata não registrada) | D |
+| Produção de petróleo | kbpd | 1985–2025 | Energy Institute, Statistical Review of World Energy 2026 | A |
+| Produção de petróleo | kbpd | 2026 | Energy Institute, Statistical Review of World Energy 2026 | C |
+| Produção de petróleo, Império/URSS | kbpd | 1895–1913 | Народное хозяйство в 1913 году (Petrogrado, 1914), p. 337–338 | A |
+| Produção de petróleo, Império/URSS | kbpd | 1914–1964 | Anuários estatísticos soviéticos (fonte exata não registrada) | D |
+| Produção de petróleo, Império/URSS | kbpd | 1965–1991 | Energy Institute, Statistical Review of World Energy 2026 | A |
+| Produção de gás | Mm³/d | 1960–1984 | Anuários estatísticos soviéticos (fonte exata não registrada) | D |
+| Produção de gás | Mm³/d | 1985–2025 | Energy Institute, Statistical Review of World Energy 2026 | A |
+| Produção de gás | Mm³/d | 2026 | Energy Institute, Statistical Review of World Energy 2026 | C |
+| Produção de gás, URSS | Mm³/d | 1960–1969 | Narodnoe khozyaistvo SSSR (anuários estatísticos da URSS) | A |
+| Produção de gás, URSS | Mm³/d | 1970–1991 | Energy Institute, Statistical Review of World Energy 2026 | A |
+| Preço do petróleo | US$/barril | 1900–1986 | Energy Institute, Statistical Review of World Energy 2026 | A |
+| Preço do petróleo | US$/barril | 1987–2025 | U.S. Energy Information Administration (EIA) — Spot Prices, Brent (RBRTE) | A |
+| Preço do petróleo | US$/barril | 2026 | U.S. Energy Information Administration (EIA) — Spot Prices, Brent (RBRTE) | C |
+| Câmbio | rublos por US$ | 1993–2025 | OECD, câmbio médio anual rublo/dólar (FRED CCUSMA02RUA618N) | A |
+| Gás Europa | US$/MMBtu | 1992–2015 | FMI, série “Natural gas, EU” (via FRED) | A |
+| Gás Europa | US$/MMBtu | 2016–2025 | Energy Institute, Statistical Review of World Energy 2026 | A |
+| GNL Ásia (JKM) | US$/MMBtu | 2009–2025 | Energy Institute, Statistical Review of World Energy 2026 | A |
+| Exportação total de petróleo | kbpd | 1955–1991 | Vneshnyaya torgovlya SSSR (anuários do comércio exterior da URSS) | A |
+| Exportação total de petróleo | kbpd | 1992 | Rosstat ≈ (1992) | C |
+| Exportação total de petróleo | kbpd | 1993–2025 | Energy Institute, Statistical Review of World Energy 2026 | A |
+| Exportação total de gás | bcm/ano | 1970–1991 | Vneshnyaya torgovlya SSSR (anuários do comércio exterior da URSS) | A |
+| Exportação total de gás | bcm/ano | 1992 | Rosstat ≈ (1992) | C |
+| Exportação total de gás | bcm/ano | 1993–1999 | Fonte não registrada no código | D |
+| Exportação total de gás | bcm/ano | 2000–2025 | Energy Institute, Statistical Review of World Energy 2026 | A |
+| Produção por empresa | kbpd | 1879–1920 | Literatura sobre os Nobel em Baku | C |
+| Produção por empresa | kbpd | 1993–2025 | Relatórios anuais das empresas e imprensa especializada | C |
+| Produção por bacia | kbpd e Mm³/d | 1871–2025 | Relatórios anuais das empresas e imprensa especializada | C |
+| Produção por campo | kbpd e Mm³/d | 1806–2026 | Relatórios anuais das empresas e imprensa especializada | C |
+| Produção mundial e por país | kbpd e Mm³/d | 1900–1964 | The Shift Data Portal (antes de 1965 para petróleo e de 1970 para gás); Energy Institute depois | B |
+| Produção mundial e por país | kbpd e Mm³/d | 1965–2025 | Energy Institute, Statistical Review of World Energy 2026 | A |
+| Produção mundial e por país | kbpd e Mm³/d | 2026 | Energy Institute, Statistical Review of World Energy 2026 | C |
+
+## Como atualizar
+
+1. Mude `data/canonical/registry.json` (uma fonte ou uma série por linha). Em `anos`, cada intervalo é `[desde, até, código, tipo]`, com um quinto item opcional para forçar o nível.
+2. Rode `node scripts/build-fontes.mjs` e depois `npm run test:dados`.
+3. Se você editou um `fontes.js` à mão, `node scripts/build-fontes.mjs --importar` traz a edição para o registro.

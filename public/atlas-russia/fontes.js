@@ -1,45 +1,44 @@
-/* fontes.js — de onde vem cada número do atlas. Lido por dados.html (página de auditoria).
-   Cada fonte tem um código curto (k), usado nas células da tabela. Cada série diz, por intervalo de anos, qual fonte vale.
-   tipo: "of" = dado oficial publicado; "est" = estimativa (≈); "conf" = valor oficial, mas a fonte exata ainda não foi registrada.
-   Ao mudar um número em data.js, atualize aqui o intervalo e a fonte. */
+/* GERADO por scripts/build-fontes.mjs a partir de data/canonical/registry.json. Não edite: mude o registro e rode o gerador.
+   De onde vem cada número: Atlas da Rússia. Lido por dados.html, pelo selo de cobertura dos gráficos e pelo ⓘ do celular.
+   SERIES_SRC: série → [[desde, até, código da fonte, tipo, nível], ...]
+   tipo: "of" oficial · "esp" oficial por espelho · "est" estimativa (≈) · "conf" fonte exata a registrar. Nível: A–D. */
 var FONTES={
- NK13:{n:"Народное хозяйство в 1913 году (Petrogrado, 1914), p. 337–338",d:"Produção anual do Império em milhões de puds, convertida em toneladas."},
- NKS:{n:"Narodnoe khozyaistvo SSSR (anuários estatísticos da URSS)",d:"Produção de petróleo e gás da URSS e da RSFSR."},
- SOV:{n:"Anuários estatísticos soviéticos (fonte exata não registrada)",d:"Valores compatíveis com os anuários; falta registrar edição e página."},
- RS:{n:"Rosstat / Ministério da Energia da Rússia (fonte exata não registrada)",d:"Valores no padrão russo (gás medido a 20 °C). Desde 30/11/2026 petróleo e gás usam o Energy Institute; Rosstat não é mais usado nas séries nacionais."},
- EIA:{n:"U.S. Energy Information Administration (EIA) — Spot Prices, Brent (RBRTE)",d:"Preço spot do Brent, série mensal; vale desde maio de 1987. Antes disso, a série emendada do Energy Institute (até 1986). A média de 1987 usa só maio a dezembro."},
- EI:{n:"Energy Institute, Statistical Review of World Energy 2026",d:"Planilha oficial. Produção em barris/dia (aba Oil Production - barrels: bruto, condensado e LGN) e gás em bcm × 1000/365 (Mm³/d), comércio (abas Oil trade movements e Gas - Trade movements) e preços (Brent emendado: EUA até 1944, Arabian Light 1945–1983, Brent desde 1984)."},
- OWID:{n:"The Shift Data Portal (antes de 1965 para petróleo e de 1970 para gás); Energy Institute depois",d:"Usado no gráfico Mundo: antes do início da série do Energy Institute, vem em Mtep (TWh) e foi convertido uma vez para kbpd (× 20,08) e Mm³/d (× 3,1863). Na troca de fonte (1965 e 1970) há um aviso no gráfico."},
- FMI:{n:"FMI, série “Natural gas, EU” (via FRED)",d:"Preço de importação na fronteira alemã, 1992–2015."},
- OECD:{n:"OECD, câmbio médio anual rublo/dólar (FRED CCUSMA02RUA618N)",d:"Rublos novos (1 novo = 1.000 antigos, 1998). Conferido em 30/11/2026: 1993–2025 iguais aos do FRED."},
- VT:{n:"Vneshnyaya torgovlya SSSR (anuários do comércio exterior da URSS)",d:"Totais de exportação de 1955 a 1991."},
- RS92:{n:"Rosstat ≈ (1992)",d:"Ano de transição, aproximado."},
- TIU:{n:"“История тюменской нефти: добыча” (dados regionais de Tiumen) e Vestnik SurGPU",d:"Sibéria Ocidental, 1965–1985."},
- CDU:{n:"CDU TEK (central estatística do setor de energia) via TASS e Interfax",d:"Produção por empresa na Rússia; anos 2016 e 2021."},
- GS:{n:"GlobalSecurity (1997, 1999); Oil & Gas Journal (2000); Vahtra (2004) para 2002–2003",d:"Produção por empresa nos anos 1990 e início dos 2000."},
- REL:{n:"Relatórios anuais das empresas e imprensa especializada",d:"Âncoras por empresa, campo ou duto; anos intermediários interpolados."},
- LIT:{n:"Literatura sobre os Nobel em Baku",d:"Branobel ≈ 15–20% do petróleo do Império."},
- OPD:{n:"Operadoras dos dutos (Nord Stream AG, Gazprom, GTSOU, ENTSOG, Transneft, CPC)",d:"Fluxo publicado."},
- CAP:{n:"Estimativa do atlas pela capacidade do duto e pelas exportações totais",d:"Sem série pública."},
- NR:{n:"Fonte não registrada no código",d:"Valor em uso no atlas sem a origem anotada; a conferir."},
- GZA:{n:"Relatórios anuais do Grupo Gazprom; Interfax (2025)",d:"Campos da Gazprom em 2022–2025, ajustados à produção anual do grupo (514,8 bcm em 2021; 412,6 em 2022; 359,0 em 2023; 416,2 em 2024; ≈ 405 em 2025). Motivo: com o gás nacional na base do Energy Institute, a soma dos campos passava do total do país, porque esses campos não caíam após o corte das vendas à Europa. A proporção entre os campos foi mantida; Chayandinskoye, Kovykta e Kirinskoye ficaram fora do ajuste."},
- TRD:{n:"Comércio por país: fonte do ano no quadro TSRC de data.js",d:"Veja a coluna “Fonte do ano”."}
+ "NK13":{"n":"Народное хозяйство в 1913 году (Petrogrado, 1914), p. 337–338","d":"Produção anual do Império em milhões de puds, convertida em toneladas."},
+ "NKS":{"n":"Narodnoe khozyaistvo SSSR (anuários estatísticos da URSS)","d":"Produção de petróleo e gás da URSS e da RSFSR."},
+ "SOV":{"n":"Anuários estatísticos soviéticos (fonte exata não registrada)","d":"Valores compatíveis com os anuários; falta registrar edição e página."},
+ "RS":{"n":"Rosstat / Ministério da Energia da Rússia (fonte exata não registrada)","d":"Valores no padrão russo (gás medido a 20 °C). Desde 30/11/2026 petróleo e gás usam o Energy Institute; Rosstat não é mais usado nas séries nacionais."},
+ "EIA":{"n":"U.S. Energy Information Administration (EIA) — Spot Prices, Brent (RBRTE)","d":"Preço spot do Brent, série mensal; vale desde maio de 1987. Antes disso, a série emendada do Energy Institute (até 1986). A média de 1987 usa só maio a dezembro."},
+ "EI":{"n":"Energy Institute, Statistical Review of World Energy 2026","d":"Planilha oficial. Produção em barris/dia (aba Oil Production - barrels: bruto, condensado e LGN) e gás em bcm × 1000/365 (Mm³/d), comércio (abas Oil trade movements e Gas - Trade movements) e preços (Brent emendado: EUA até 1944, Arabian Light 1945–1983, Brent desde 1984)."},
+ "OWID":{"n":"The Shift Data Portal (antes de 1965 para petróleo e de 1970 para gás); Energy Institute depois","d":"Usado no gráfico Mundo: antes do início da série do Energy Institute, vem em Mtep (TWh) e foi convertido uma vez para kbpd (× 20,08) e Mm³/d (× 3,1863). Na troca de fonte (1965 e 1970) há um aviso no gráfico."},
+ "FMI":{"n":"FMI, série “Natural gas, EU” (via FRED)","d":"Preço de importação na fronteira alemã, 1992–2015."},
+ "OECD":{"n":"OECD, câmbio médio anual rublo/dólar (FRED CCUSMA02RUA618N)","d":"Rublos novos (1 novo = 1.000 antigos, 1998). Conferido em 30/11/2026: 1993–2025 iguais aos do FRED."},
+ "VT":{"n":"Vneshnyaya torgovlya SSSR (anuários do comércio exterior da URSS)","d":"Totais de exportação de 1955 a 1991."},
+ "RS92":{"n":"Rosstat ≈ (1992)","d":"Ano de transição, aproximado."},
+ "TIU":{"n":"“История тюменской нефти: добыча” (dados regionais de Tiumen) e Vestnik SurGPU","d":"Sibéria Ocidental, 1965–1985."},
+ "CDU":{"n":"CDU TEK (central estatística do setor de energia) via TASS e Interfax","d":"Produção por empresa na Rússia; anos 2016 e 2021."},
+ "GS":{"n":"GlobalSecurity (1997, 1999); Oil & Gas Journal (2000); Vahtra (2004) para 2002–2003","d":"Produção por empresa nos anos 1990 e início dos 2000."},
+ "REL":{"n":"Relatórios anuais das empresas e imprensa especializada","d":"Âncoras por empresa, campo ou duto; anos intermediários interpolados."},
+ "LIT":{"n":"Literatura sobre os Nobel em Baku","d":"Branobel ≈ 15–20% do petróleo do Império."},
+ "OPD":{"n":"Operadoras dos dutos (Nord Stream AG, Gazprom, GTSOU, ENTSOG, Transneft, CPC)","d":"Fluxo publicado."},
+ "CAP":{"n":"Estimativa do atlas pela capacidade do duto e pelas exportações totais","d":"Sem série pública."},
+ "NR":{"n":"Fonte não registrada no código","d":"Valor em uso no atlas sem a origem anotada; a conferir."},
+ "GZA":{"n":"Relatórios anuais do Grupo Gazprom; Interfax (2025)","d":"Campos da Gazprom em 2022–2025, ajustados à produção anual do grupo (514,8 bcm em 2021; 412,6 em 2022; 359,0 em 2023; 416,2 em 2024; ≈ 405 em 2025). Motivo: com o gás nacional na base do Energy Institute, a soma dos campos passava do total do país, porque esses campos não caíam após o corte das vendas à Europa. A proporção entre os campos foi mantida; Chayandinskoye, Kovykta e Kirinskoye ficaram fora do ajuste."},
+ "TRD":{"n":"Comércio por país: fonte do ano no quadro TSRC de data.js","d":"Veja a coluna “Fonte do ano”."}
 };
-/* série → [[desde, até, código da fonte, tipo], ...] */
 var SERIES_SRC={
- OIL:[[1960,1984,"SOV","conf"],[1985,2025,"EI","of"],[2026,2026,"EI","est"]],
- OILT:[[1895,1913,"NK13","of"],[1914,1964,"SOV","conf"],[1965,1991,"EI","of"]],
- GAS:[[1960,1984,"SOV","conf"],[1985,2025,"EI","of"],[2026,2026,"EI","est"]],
- GAST:[[1960,1969,"NKS","of"],[1970,1991,"EI","of"]],
- PRICE:[[1900,1986,"EI","of"],[1987,2025,"EIA","of"],[2026,2026,"EIA","est"]],
- FX:[[1993,2025,"OECD","of"]],
- GASEU:[[1992,2015,"FMI","of"],[2016,2025,"EI","of"]],
- JKM:[[2009,2025,"EI","of"]],
- TTOTO:[[1955,1991,"VT","of"],[1992,1992,"RS92","est"],[1993,2025,"EI","of"]],
- TTOTG:[[1970,1991,"VT","of"],[1992,1992,"RS92","est"],[1993,1999,"NR","conf"],[2000,2025,"EI","of"]],
- COMP:[[1879,1920,"LIT","est"],[1993,2025,"REL","est"]],
- BAS:[[1871,2025,"REL","est"]],
- FLD:[[1806,2026,"REL","est"]],
- WORLD:[[1900, 1964, "OWID", "of"], [1965, 2025, "EI", "of"], [2026, 2026, "EI", "est"]]
+ "OIL":[[1960,1984,"SOV","conf","D"],[1985,2025,"EI","of","A"],[2026,2026,"EI","est","C"]],
+ "OILT":[[1895,1913,"NK13","of","A"],[1914,1964,"SOV","conf","D"],[1965,1991,"EI","of","A"]],
+ "GAS":[[1960,1984,"SOV","conf","D"],[1985,2025,"EI","of","A"],[2026,2026,"EI","est","C"]],
+ "GAST":[[1960,1969,"NKS","of","A"],[1970,1991,"EI","of","A"]],
+ "PRICE":[[1900,1986,"EI","of","A"],[1987,2025,"EIA","of","A"],[2026,2026,"EIA","est","C"]],
+ "FX":[[1993,2025,"OECD","of","A"]],
+ "GASEU":[[1992,2015,"FMI","of","A"],[2016,2025,"EI","of","A"]],
+ "JKM":[[2009,2025,"EI","of","A"]],
+ "TTOTO":[[1955,1991,"VT","of","A"],[1992,1992,"RS92","est","C"],[1993,2025,"EI","of","A"]],
+ "TTOTG":[[1970,1991,"VT","of","A"],[1992,1992,"RS92","est","C"],[1993,1999,"NR","conf","D"],[2000,2025,"EI","of","A"]],
+ "COMP":[[1879,1920,"LIT","est","C"],[1993,2025,"REL","est","C"]],
+ "BAS":[[1871,2025,"REL","est","C"]],
+ "FLD":[[1806,2026,"REL","est","C"]],
+ "WORLD":[[1900,1964,"OWID","of","B"],[1965,2025,"EI","of","A"],[2026,2026,"EI","est","C"]]
 };
-function srcAt(key,y){var a=SERIES_SRC[key]||[];for(var i=0;i<a.length;i++)if(y>=a[i][0]&&y<=a[i][1])return {k:a[i][2],t:a[i][3]};return null;}
+function srcAt(key,y){var a=SERIES_SRC[key]||[];for(var i=0;i<a.length;i++)if(y>=a[i][0]&&y<=a[i][1])return {k:a[i][2],t:a[i][3],n:a[i][4]};return null;}

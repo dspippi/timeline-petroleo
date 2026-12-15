@@ -1,0 +1,309 @@
+{
+  "schema": 1,
+  "pasta": "Fontes de Dados (fora do repositório, somente leitura)",
+  "baixado_em": "2026-12-15",
+  "nota": "Versões congeladas. Uma base só muda por decisão explícita: troque o arquivo, rode node scripts/build-fontes.mjs --manifest e registre o motivo no commit.",
+  "bases": [
+    {
+      "id": "ei-2026",
+      "nome": "Energy Institute, Statistical Review of World Energy",
+      "versao": "2026",
+      "url": "https://www.energyinst.org/statistical-review",
+      "cobertura": "1965–2025 (gás desde 1970; preços desde 1861; reservas até 2020)",
+      "nivel": "A",
+      "arquivos": [
+        {
+          "caminho": "ei/EI-Stats-Review-ALL-data.xlsx",
+          "bytes": 3988450,
+          "sha256": "ec12a2bb8b56a44080d71d3847b25135fbe1991600c7d1437e12dbdea11b111a"
+        },
+        {
+          "caminho": "ei/Statistical Review of World Energy Narrow format.csv",
+          "bytes": 21056005,
+          "sha256": "0250f86d242cbf032a65ab119ef97db8c5eadc1adeacee35d706d9908146a25f"
+        },
+        {
+          "caminho": "ei/ei_reservas.json",
+          "bytes": 89345,
+          "sha256": "e938e3e4232f11d2a237d630128d40ff46cef700026aba6d0678a2d0d9a893df"
+        }
+      ]
+    },
+    {
+      "id": "baci-202601",
+      "nome": "CEPII BACI, HS92",
+      "versao": "202601",
+      "url": "https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37",
+      "cobertura": "1995–2024",
+      "nivel": "B",
+      "obs": "hash do recorte de energia (2709, 2710, 2711) e das tabelas de códigos; os CSV anuais completos não entram",
+      "arquivos": [
+        {
+          "caminho": "baci/BACI_HS92_V202601/baci_energia_2709_2710_2711.csv",
+          "bytes": 11044637,
+          "sha256": "cf1e6bdd3210707bac6555d94a568369a1a3709c9017f685c845135e5e22ac9f"
+        },
+        {
+          "caminho": "baci/BACI_HS92_V202601/country_codes_V202601.csv",
+          "bytes": 5346,
+          "sha256": "c6892f28bea23d689b29b074d299cea7f5196c708b03026fbe419fa4ecb4e820"
+        },
+        {
+          "caminho": "baci/BACI_HS92_V202601/product_codes_HS92_V202601.csv",
+          "bytes": 525748,
+          "sha256": "51bcc9e8946b5efb0a7c7e9756c42e72c35861f32a7a7059e2d768a0f2f61166"
+        }
+      ]
+    },
+    {
+      "id": "jodi-2026-12",
+      "nome": "JODI-Oil, Extended Primary",
+      "versao": "download de 2026-12-15",
+      "url": "https://www.jodidata.org/oil/",
+      "cobertura": "2002–2026 (2026 parcial), mensal",
+      "nivel": "A",
+      "arquivos": [
+        {
+          "caminho": "jodi/primary/primaryyear2002.csv",
+          "bytes": 11469196,
+          "sha256": "2446b2e037ef8f346d4c64173b6b428cc37b19bc97a9b5473b4a243ab481aeef"
+        },
+        {
+          "caminho": "jodi/primary/primaryyear2003.csv",
+          "bytes": 11477501,
+          "sha256": "571e55d0e85cb6c64ba8443c6a323c1e4ec56922870649e4415c4aaace3c33f7"
+        },
+        {
+          "caminho": "jodi/primary/primaryyear2004.csv",
+          "bytes": 11482379,
+          "sha256": "2ff526b6f6e2f787a728acfcfcbde8c4c7dddec6e24472dbf327fbd35260c43c"
+        },
+        {
+          "caminho": "jodi/primary/primaryyear2005.csv",
+          "bytes": 11481524,
+          "sha256": "2f96d2e3ba28c651440e4271b1480832e17a6ef619b5214a1d4bb446a30a5a1e"
+        },
+        {
+          "caminho": "jodi/primary/primaryyear2006.csv",
+          "bytes": 11481952,
+          "sha256": "2842cf400968f7afa0d4f9489a40455bb36ff7b41c2d52c835b528b5623f635a"
+        },
+        {
+          "caminho": "jodi/primary/primaryyear2007.csv",
+          "bytes": 11486636,
+          "sha256": "0e20c4fdb76392cb98f02d2fbd2ed54d65a90657bdf35b0659c7d0de4d32dfb6"
+        },
+        {
+          "caminho": "jodi/primary/primaryyear2008.csv",
+          "bytes": 11488010,
+          "sha256": "c6241e59fde359e2393337aea77138d1a450a433741fbb250afcd463e6f2d7d0"
+        },
+        {
+          "caminho": "jodi/primary/primaryyear2009.csv",
+          "bytes": 11781967,
+          "sha256": "4ae8bfbb1c347f74cbc4f3e1b887aee7139279ff9ba748eb1d61fbdce32e75f3"
+        },
+        {
+          "caminho": "jodi/primary/primaryyear2010.csv",
+          "bytes": 11785174,
+          "sha256": "f09983525ec95ec3662b5d4f0962add76b76cab2b66d9bb5edfb535c24a1ed18"
+        },
+        {
+          "caminho": "jodi/primary/primaryyear2011.csv",
+          "bytes": 11790353,
+          "sha256": "96fc9977215392ebb91a460bed880e35ed5e235652b6a96f9988db5991510c10"
+        },
+        {
+          "caminho": "jodi/primary/primaryyear2012.csv",
+          "bytes": 11801512,
+          "sha256": "bfe7e984a6e450d1607302c1dfd1e9047d3106fe400a760e953daa5a3ae6b538"
+        },
+        {
+          "caminho": "jodi/primary/primaryyear2013.csv",
+          "bytes": 11822409,
+          "sha256": "ddc05a9c8bd100e4f6c687f1a34e71b2007737e3f1c156a2b4f236193d4464aa"
+        },
+        {
+          "caminho": "jodi/primary/primaryyear2014.csv",
+          "bytes": 11854032,
+          "sha256": "7a169e850af63a816b549a676bb0f7feb940d95a5fb3cf2cbaf8cd0213f53652"
+        },
+        {
+          "caminho": "jodi/primary/primaryyear2015.csv",
+          "bytes": 11856506,
+          "sha256": "08d761f322d81a10c431321515683ebb9bdd4254dd6273c2c8218cb65e6cab4f"
+        },
+        {
+          "caminho": "jodi/primary/primaryyear2016.csv",
+          "bytes": 11778582,
+          "sha256": "e2689657ff553737c3a58bf6806595e10fbecdb17536a25069fd14ee446ce973"
+        },
+        {
+          "caminho": "jodi/primary/primaryyear2017.csv",
+          "bytes": 11659316,
+          "sha256": "e1ec1e41bce3b3ca8b7fa8f3cefbf03828e10d1900c1d5eae7542a786e13209d"
+        },
+        {
+          "caminho": "jodi/primary/primaryyear2018.csv",
+          "bytes": 11656143,
+          "sha256": "eb9bdb984c4264aa58bc4ec69fa8f1b2b2c1a412f90d52511bb0d76542e895fe"
+        },
+        {
+          "caminho": "jodi/primary/primaryyear2019.csv",
+          "bytes": 11641900,
+          "sha256": "1013d3351fc73d9df268451e7c3698bb6fc856637880e567c3973704247b1a23"
+        },
+        {
+          "caminho": "jodi/primary/primaryyear2020.csv",
+          "bytes": 11656353,
+          "sha256": "fa12a096d21bde2e89da503b77e41ab8f7e7a56a2f00b586331994c5438562ff"
+        },
+        {
+          "caminho": "jodi/primary/primaryyear2021.csv",
+          "bytes": 11649796,
+          "sha256": "5af388bfe0e5f0c443651875c4e6186482cdcbda487172b2898c303d21f36248"
+        },
+        {
+          "caminho": "jodi/primary/primaryyear2022.csv",
+          "bytes": 11649999,
+          "sha256": "e0263b8a33248b154d6d3362de10a6bd7fe2a1f633e62359651c1ac474b86e68"
+        },
+        {
+          "caminho": "jodi/primary/primaryyear2023.csv",
+          "bytes": 11637677,
+          "sha256": "34f170c90f39ec05850a8beee7aa196b83231fa5360662d02737deec0e75d26e"
+        },
+        {
+          "caminho": "jodi/primary/primaryyear2024.csv",
+          "bytes": 11603543,
+          "sha256": "99ffe47ceee11220b16a98c2a66987881b760f1d88f1fe9caa8e62bb9282b6ff"
+        },
+        {
+          "caminho": "jodi/primary/primaryyear2025.csv",
+          "bytes": 11581613,
+          "sha256": "b3dafb7d17f7333ca801f40a7d4b5b78ddd43be6f0c46133d039e2200b4d5555"
+        },
+        {
+          "caminho": "jodi/primary/primaryyear2026.csv",
+          "bytes": 8485626,
+          "sha256": "6dd8db502042bbb7a0ccaf33f20803c72d3615439c043c446e8dbf4090faa92f"
+        }
+      ]
+    },
+    {
+      "id": "eia-precos-2026-12",
+      "nome": "EIA, preços diários (Brent, WTI, Henry Hub)",
+      "versao": "download de 2026-12-15",
+      "url": "https://www.eia.gov/dnav/pet/pet_pri_spt_s1_d.htm",
+      "cobertura": "Brent 1987–, WTI 1986–, Henry Hub 1997–, até dez/2026",
+      "nivel": "A",
+      "arquivos": [
+        {
+          "caminho": "eia/precos-diarios/RBRTEd.xlsx",
+          "bytes": 167088,
+          "sha256": "66a778ec70b5d7c3a8bf6d4f13198522345cba7eaff4fc47e3f5fb44bcb750cc"
+        },
+        {
+          "caminho": "eia/precos-diarios/RWTCd.xlsx",
+          "bytes": 174377,
+          "sha256": "1fd81d684f70a6c20097e82991756ea0ebd7be7191fe52531861876fd491d826"
+        },
+        {
+          "caminho": "eia/precos-diarios/RNGWHHDd.xlsx",
+          "bytes": 108155,
+          "sha256": "51e80beae45b6726c9964b44538c76f65a27f1378884ff86af0655a6f0928875"
+        }
+      ]
+    },
+    {
+      "id": "anp-2026-12",
+      "nome": "ANP, dados abertos",
+      "versao": "download de 2026-12-15",
+      "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos",
+      "cobertura": "produção 1997–2026; comércio exterior 2000–2025; reservas em 31/12/2025",
+      "nivel": "A",
+      "arquivos": [
+        {
+          "caminho": "anp/producao/producao-petroleo-m3.csv",
+          "bytes": 463386,
+          "sha256": "88804d43ec7601318b2f155fd6c98cffe26cebf194d2f11b0e49dba4687f8f12"
+        },
+        {
+          "caminho": "anp/producao/producao-lgn-m3.csv",
+          "bytes": 168452,
+          "sha256": "a25ab6f4118cb4e41d93c87fc0b819466901c940c565a85417c00b8a775413c3"
+        },
+        {
+          "caminho": "anp/producao/producao-gas-natural-1000m3.csv",
+          "bytes": 482220,
+          "sha256": "4a2a61496c34a5467667cc3e2824452452fa5c3f18738ebcf13fd0dff30fb022"
+        },
+        {
+          "caminho": "anp/comercio-exterior/importacoes-exportacoes-petroleo-2000-2025.csv",
+          "bytes": 35472,
+          "sha256": "f2e4524451118ec9a959e93977aff3c99b217e4478d051452383cb13ee6f9dea"
+        },
+        {
+          "caminho": "anp/comercio-exterior/importacao-gas-natural-2000-2025.csv",
+          "bytes": 19212,
+          "sha256": "eb849e37828e862625e07e61804384a22a7d99b047f547d603990606db668da5"
+        },
+        {
+          "caminho": "anp/reservas/boletim-anual-reservas-2025.pdf",
+          "bytes": 1155565,
+          "sha256": "f314abd18c3083d9505c634db3e702201f230306f18df76f346cbf3e02592f79"
+        },
+        {
+          "caminho": "anp/reservas/tabela-dados-bar-2025.xlsx",
+          "bytes": 51273,
+          "sha256": "eb5849f89bf5fbce9f5c9424ad4e53e3e0020fe65c659bce018ad93ad5ff010c"
+        }
+      ]
+    },
+    {
+      "id": "gem-2026",
+      "nome": "Global Energy Monitor: GOIT, GGIT e Ownership Tracker",
+      "versao": "GOIT 2026-06; GGIT 2026-10; Ownership 2026-11 v2",
+      "url": "https://globalenergymonitor.org/",
+      "cobertura": "infraestrutura em 2026 (capacidade e traçado; sem fluxo anual)",
+      "nivel": "B",
+      "arquivos": [
+        {
+          "caminho": "gem/oleodutos/GEM-GOIT-Oil-NGL-Pipelines-2026-06.xlsx",
+          "bytes": 573063,
+          "sha256": "48423b71e77e172d6598f022961b074835a0f80ed909e3b9c06d8c6618825cb0"
+        },
+        {
+          "caminho": "gem/oleodutos/GEM-GOIT-Oil-NGL-Pipelines-2026-06-corrected.zip",
+          "bytes": 69531359,
+          "sha256": "ab84978096464958f79a9c2e019d8dc4afbee025f47ada3d4bea85dedb54117c"
+        },
+        {
+          "caminho": "gem/gasodutos/GEM-GGIT-Gas-Pipelines-2026-10.xlsx",
+          "bytes": 1048272,
+          "sha256": "3d0e297186e9a60932748f14b2e261fb44502b48410f1bde3eee4b1b61afc3af"
+        },
+        {
+          "caminho": "gem/gasodutos/GEM-GGIT-Gas-Pipelines-2026-10.zip",
+          "bytes": 62516854,
+          "sha256": "e2defb79fe02d9feb8dffd9baa86e08c8eee0d91624ce92b70d0ea74ce94ba78"
+        },
+        {
+          "caminho": "gem/gnl/GEM-GGIT-LNG-Terminals-2026-10 v2.xlsx",
+          "bytes": 339526,
+          "sha256": "2e864dabc45183472375b612c7aa0012e11d2987a936ce5f72af7a561b65c2a2"
+        },
+        {
+          "caminho": "gem/gnl/GEM-GGIT-LNG-Terminals-2026-10 v2.zip",
+          "bytes": 772008,
+          "sha256": "674596321cf2bbd580d070b905d94da72d087030442b5b1d5e3b6be00da4c0ee"
+        },
+        {
+          "caminho": "gem/Global-Energy-Ownership-Tracker-November-2026-V2.xlsx",
+          "bytes": 64879934,
+          "sha256": "35769baf763f822950cdc32734ad55891fc2a11e4f38d8b5cdea788d845d5538"
+        }
+      ]
+    }
+  ]
+}
