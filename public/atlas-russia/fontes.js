@@ -7,8 +7,8 @@ var FONTES={
  NKS:{n:"Narodnoe khozyaistvo SSSR (anuários estatísticos da URSS)",d:"Produção de petróleo e gás da URSS e da RSFSR."},
  SOV:{n:"Anuários estatísticos soviéticos (fonte exata não registrada)",d:"Valores compatíveis com os anuários; falta registrar edição e página."},
  RS:{n:"Rosstat / Ministério da Energia da Rússia (fonte exata não registrada)",d:"Valores no padrão russo (gás medido a 20 °C). Desde 30/11/2026 petróleo e gás usam o Energy Institute; Rosstat não é mais usado nas séries nacionais."},
- EI:{n:"Energy Institute, Statistical Review of World Energy 2026",d:"Planilha oficial. Produção, comércio (abas Oil trade movements e Gas - Trade movements) e preços (Brent emendado: EUA até 1944, Arabian Light 1945–1983, Brent desde 1984)."},
- OWID:{n:"Energy Institute via Our World in Data (antes de 1965, The Shift Data Portal)",d:"Usado no gráfico Mundo; vem em TWh e é convertido para Mtep."},
+ EI:{n:"Energy Institute, Statistical Review of World Energy 2026",d:"Planilha oficial. Produção em barris/dia (aba Oil Production - barrels: bruto, condensado e LGN) e gás em bcm × 1000/365 (Mm³/d), comércio (abas Oil trade movements e Gas - Trade movements) e preços (Brent emendado: EUA até 1944, Arabian Light 1945–1983, Brent desde 1984)."},
+ OWID:{n:"The Shift Data Portal (antes de 1965 para petróleo e de 1970 para gás); Energy Institute depois",d:"Usado no gráfico Mundo: antes do início da série do Energy Institute, vem em Mtep (TWh) e foi convertido uma vez para kbpd (× 20,08) e Mm³/d (× 3,1863). Na troca de fonte (1965 e 1970) há um aviso no gráfico."},
  FMI:{n:"FMI, série “Natural gas, EU” (via FRED)",d:"Preço de importação na fronteira alemã, 1992–2015."},
  OECD:{n:"OECD, câmbio médio anual rublo/dólar (FRED CCUSMA02RUA618N)",d:"Rublos novos (1 novo = 1.000 antigos, 1998). Conferido em 30/11/2026: 1993–2025 iguais aos do FRED."},
  VT:{n:"Vneshnyaya torgovlya SSSR (anuários do comércio exterior da URSS)",d:"Totais de exportação de 1955 a 1991."},
@@ -26,11 +26,11 @@ var FONTES={
 };
 /* série → [[desde, até, código da fonte, tipo], ...] */
 var SERIES_SRC={
- OIL:[[1960,1984,"SOV","conf"],[1985,2025,"EI","of"]],
+ OIL:[[1960,1984,"SOV","conf"],[1985,2025,"EI","of"],[2026,2026,"EI","est"]],
  OILT:[[1895,1913,"NK13","of"],[1914,1964,"SOV","conf"],[1965,1991,"EI","of"]],
- GAS:[[1960,1984,"SOV","conf"],[1985,2025,"EI","of"]],
+ GAS:[[1960,1984,"SOV","conf"],[1985,2025,"EI","of"],[2026,2026,"EI","est"]],
  GAST:[[1960,1969,"NKS","of"],[1970,1991,"EI","of"]],
- PRICE:[[1900,2024,"EI","of"],[2025,2025,"EI","conf"]],
+ PRICE:[[1900,2024,"EI","of"],[2025,2025,"EI", "of"]],
  FX:[[1993,2025,"OECD","of"]],
  GASEU:[[1992,2015,"FMI","of"],[2016,2025,"EI","of"]],
  JKM:[[2009,2025,"EI","of"]],
@@ -39,6 +39,6 @@ var SERIES_SRC={
  COMP:[[1879,1920,"LIT","est"],[1993,2025,"REL","est"]],
  BAS:[[1871,2025,"REL","est"]],
  FLD:[[1806,2026,"REL","est"]],
- WORLD:[[1900,2024,"OWID","of"]]
+ WORLD:[[1900, 1964, "OWID", "of"], [1965, 2025, "EI", "of"], [2026, 2026, "EI", "est"]]
 };
 function srcAt(key,y){var a=SERIES_SRC[key]||[];for(var i=0;i<a.length;i++)if(y>=a[i][0]&&y<=a[i][1])return {k:a[i][2],t:a[i][3]};return null;}

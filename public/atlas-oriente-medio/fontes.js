@@ -2,8 +2,9 @@
    Cada fonte tem um código curto (k), usado nas células da tabela. Cada série diz, por intervalo de anos, qual fonte vale.
    tipo: "of" = dado oficial publicado; "est" = estimativa (≈); "conf" = valor oficial, fonte exata a registrar. */
 var FONTES={
- EI:{n:"Energy Institute, Statistical Review of World Energy 2026",d:"Produção de petróleo em Mt/ano (1 Mt ≈ 20,08 kbpd) e gás natural comercializado em bcm/ano (1 bcm ≈ 2,74 Mm³/d) para Arábia Saudita, Irã, Iraque, Kuwait, Emirados Árabes e Catar; preços internacionais (Brent, gás Europa/TTF e JKM)."},
- OWID:{n:"Energy Institute via Our World in Data (antes de 1965, The Shift Data Portal)",d:"Usado nas séries históricas de longo prazo e na comparação mundial; convertido de Mtep para Mt/bcm."},
+ FMI:{n:"FMI, série “Natural gas, EU” (via FRED)",d:"Preço de importação na fronteira alemã, indexado ao petróleo, 1992–2015; desde 2016 vale o TTF (Energy Institute)."},
+ EI:{n:"Energy Institute, Statistical Review of World Energy 2026",d:"Arábia Saudita, Irã, Iraque, Kuwait, Emirados, Catar e Omã (petróleo e gás) e Bahrein (gás): Produção em barris/dia (aba Oil Production - barrels: petróleo bruto, condensado e LGN) e gás natural comercializado em bcm (Gas Production - Bcm), convertido em Mm³/d (× 1000/365); biocombustíveis em kboed; preços internacionais (Brent emendado) e gás (TTF/UE e JKM). O petróleo do Bahrein não consta do EI: estimativa por pontos (EIA International Energy Statistics e relatórios da Bapco)."},
+ OWID:{n:"The Shift Data Portal (antes de 1965 para petróleo e de 1970 para gás); Energy Institute depois",d:"Usado no gráfico Mundo: antes do início da série do Energy Institute, vem em Mtep (TWh) e foi convertido uma vez para kbpd (× 20,08) e Mm³/d (× 3,1863). Na troca de fonte (1965 e 1970) há um aviso no gráfico."},
  OPEC:{n:"OPEP — Annual Statistical Bulletin",d:"Histórico de produção, exportações e capacidade dos países membros do Golfo Pérsico."},
  JODI:{n:"Joint Organisations Data Initiative (JODI Oil & Gas)",d:"Exportações, importações e refino mensais/anuais reportados pelos países do Golfo."},
  GIIGNL:{n:"GIIGNL — The LNG Industry (relatórios anuais)",d:"Fluxos anuais de GNL por país exportador (Catar, Omã, Emirados) e importador (Kuwait, Ásia, Europa)."},
@@ -14,17 +15,17 @@ var FONTES={
  COMTRADE:{n:"UN Comtrade (Divisão de Estatística da ONU), comtradeplus.un.org",d:"Petróleo bruto (HS 2709) e gás natural e GNL (HS 271111, 271121), em toneladas, 1988–2024. Exportação declarada pelo país ou, no espelho, importação declarada pelos parceiros. Conversão a 7,33 barris por t e ≈1,36 bcm por Mt de GNL. Não inclui triangulação nem contrabando."}
 };
 var SERIES_SRC={
- OIL:[[1912,1964,"OWID","of"],[1965,2024,"EI","of"],[2025,2025,"EI","est"]],
- GAS:[[1955,1969,"OPEC","est"],[1970,2024,"EI","of"],[2025,2025,"EI","est"]],
- PRICE:[[1900,2024,"EI","of"],[2025,2025,"EI","conf"]],
+ OIL:[[1912,1964,"OWID","of"],[1965,2025,"EI","of"],[2026,2026,"EI","est"]],
+ GAS:[[1955,1969,"OPEC","est"],[1970,2025,"EI","of"],[2026,2026,"EI","est"]],
+ PRICE:[[1900,2024,"EI","of"],[2025,2025,"EI", "of"]],
  FX:[[1970,2025,"IMF","est"]],
- GASEU:[[1992,2015,"EI","conf"],[2016,2025,"EI","of"]],
+ GASEU: [[1992, 2015, "FMI", "of"],[2016,2025,"EI","of"]],
  JKM:[[2009,2025,"EI","of"]],
  TTOTO:[[1950,1978,"OPEC","est"],[1979,2025,"EI","est"]],
  TTOTG:[[1970,2025,"GIIGNL","est"]],
  COMP:[[1912,2025,"REL","est"]],
  BAS:[[1912,2025,"EI","of"]],
  FLD:[[1912,2025,"REL","est"]],
- WORLD:[[1900,2024,"OWID","of"]]
+ WORLD:[[1900, 1964, "OWID", "of"], [1965, 2025, "EI", "of"], [2026, 2026, "EI", "est"]]
 };
 function srcAt(key,y){var a=SERIES_SRC[key]||[];for(var i=0;i<a.length;i++)if(y>=a[i][0]&&y<=a[i][1])return {k:a[i][2],t:a[i][3]};return null;}
