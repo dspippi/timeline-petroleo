@@ -13,6 +13,18 @@ var FONTES = {
     n: "Energy Institute, Statistical Review of World Energy 2026",
     d: "Planilha oficial. Produção de petróleo dos EUA em barris/dia (aba Oil Production - barrels: bruto, condensado e LGN; 1965–2025), gás natural (Bcm × 1000/365 = Mm³/d, 1970–2025), biocombustíveis (kboed, 1990–2025), comércio de gás por duto e GNL (2000–2025) e preços internacionais de petróleo (Brent/WTI emendados) e gás (Henry Hub, TTF/UE e JKM)."
   },
+  EIAPLAY: {
+    n: "EIA — Drilling Productivity Report, produção por região (dpr-data.xlsx)",
+    d: "Petróleo bruto e gás bruto por região produtora, mensal de jan/2007 a jun/2024, quando a EIA encerrou a série. O atlas usa a média anual de 2007 a 2023; o valor de 2024 é a média de janeiro a junho (≈). Apalaches, Haynesville, Permian, Eagle Ford e Williston (região Bakken) correspondem de perto às bacias do atlas; Anadarko e Denver–Julesburg/Niobrara são recortes aproximados, porque as regiões da EIA cobrem menos (ou outros) condados que as bacias do atlas. Sem reescala."
+  },
+  EIAUF: {
+    n: "EIA — produção anual por estado e área (PET_CRD_CRPDN_ADC e NG_PROD_SUM_A, retiradas brutas)",
+    d: "Golfo do México federal (petróleo desde 1981, gás desde 1997), North Slope (petróleo desde 1981) e Califórnia (petróleo desde 1981, gás desde 1967), até 2025. Petróleo bruto com condensado de campo; gás em retiradas brutas. A Califórnia é o estado inteiro. O gás do North Slope continua estimado: a série da EIA é do Alasca inteiro e inclui o grande volume reinjetado."
+  },
+  EIAVAR: {
+    n: "Estimativa do atlas a partir do último dado da EIA por bacia",
+    d: "Anos posteriores ao fim da série da EIA (2025–2026 nas regiões do DPR; 2026 no Golfo, North Slope e Califórnia): último valor da EIA multiplicado pela variação que a estimativa anterior do atlas trazia para o período. Nível C."
+  },
   FERC: {
     n: "Federal Energy Regulatory Commission (FERC) — Natural Gas Pipelines & LNG Terminals",
     d: "Autorizações, capacidade nominal e entradas em operação de gasodutos interestaduais (Transco, TETCO, MVP, PHP, Matterhorn) e terminais de exportação de GNL (Sabine Pass, Corpus Christi, Cameron, Freeport, Calcasieu Pass, Plaquemines)."
@@ -64,7 +76,21 @@ var SERIES_SRC = {
   TTOTO: [[1949, 2024, "EIA", "of"], [2025, 2025, "EIA", "est"]],
   TTOTG: [[1973, 1999, "EIA", "of"], [2000, 2025, "EI", "of"], [2026, 2026, "EIA", "est"]],
   COMP: [[1870, 1911, "REL", "est"], [1912, 2025, "REL", "est"]],
-  BAS: [[1859, 2025, "REL", "est"]],
+  BAS: [[1859, 2026, "REL", "est"]],
+  // por bacia e produto (o = petróleo, g = gás); anos fora daqui caem em BAS
+  ...(function () {
+    var out = {}, dpr = [[2007, 2023, "EIAPLAY", "of"], [2024, 2024, "EIAPLAY", "est"], [2025, 2026, "EIAVAR", "est"]];
+    var uf = function (de) { return [[de, 2025, "EIAUF", "of"], [2026, 2026, "EIAVAR", "est"]]; };
+    ["Apalaches (Marcellus / Utica)", "Haynesville", "Permian (Midland / Delaware)", "Eagle Ford", "Williston (Bakken)", "Anadarko / Mid-Continent", "Denver–Julesburg / Niobrara"].forEach(function (b) {
+      out["BAS:o:" + b] = out["BAS:g:" + b] = dpr;
+    });
+    out["BAS:o:Golfo do México (Offshore)"] = uf(1981);
+    out["BAS:g:Golfo do México (Offshore)"] = uf(1997);
+    out["BAS:o:North Slope (Alasca)"] = uf(1981);
+    out["BAS:o:Califórnia (San Joaquin / LA)"] = uf(1981);
+    out["BAS:g:Califórnia (San Joaquin / LA)"] = uf(1967);
+    return out;
+  })(),
   FLD: [[1859, 2026, "REL", "est"]],
   WORLD: [[1900, 1964, "OWID", "of"], [1965, 2025, "EI", "of"], [2026, 2026, "EI", "est"]]
 };

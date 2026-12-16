@@ -837,7 +837,7 @@ body.no-fx #cFx,body.no-fx label.opt:has(#cFx),.ly:has(#lPlat){display:none!impo
 <script src="../atlas-shared/vendor/d3.min.js"></script>
 <script src="../atlas-shared/vendor/topojson-client.min.js"></script>
 <script src="../atlas-shared/flags.js?v=sh2"></script>
-<script src="data.js?v=us3bg"></script>
+<script src="data.js?v=us4bg"></script>
 <script src="subbacias.js?v=us1"></script>
 <script src="portraits.js?v=us2"></script>
 <script>window.ATLAS_I2_CFG={prefix:"atlasEua"};</script>
@@ -2094,7 +2094,7 @@ function srcBtn(html){return `<button type="button" class="srcb" data-src="${esc
 function chartSrcText(){const y=Math.min(COMMIT??YEAR,2026),F=CF==="g"?"gás":"petróleo";
  if(CMODE==="s"&&window.fluxosFonte)return window.fluxosFonte();
  if(CMODE==="t"){const sr=tsrc(y);return `<b>Comércio de ${F} em ${y}.</b> Fonte: ${esc(CF==="g"?sr[2]:sr[1])}.`;}
- if(CMODE==="b")return "<b>Produção por bacia.</b> As 12 bacias e regiões produtoras dos Estados Unidos (Apalaches, Haynesville, Permian, Eagle Ford, Barnett, East Texas, Anadarko, Williston, DJ/Niobrara, Golfo do México, Alasca e Califórnia), com dados EIA e estimativas históricas (≈). A soma das bacias fica abaixo do total do país no gráfico Geral: o total do Energy Institute inclui os líquidos de gás natural (LGN), e as bacias são estimadas sobretudo em petróleo bruto e condensado.";
+ if(CMODE==="b")return "<b>Produção por bacia.</b> As 12 bacias e regiões produtoras dos Estados Unidos (Apalaches, Haynesville, Permian, Eagle Ford, Barnett, East Texas, Anadarko, Williston, DJ/Niobrara, Golfo do México, Alasca e Califórnia), com séries da EIA desde 2007 nas bacias principais (a série por região termina em jun/2024) e estimativas (≈) no restante, sem reescala. <b>Por que a soma difere do total do país:</b> no petróleo fica abaixo, porque o total do Energy Institute inclui os líquidos de gás natural (LGN), a EIA por bacia mede petróleo bruto e os recortes de Anadarko e DJ/Niobrara são mais estreitos que as bacias; no gás passa do total desde cerca de 2020, porque a EIA mede o gás bruto na cabeça do poço e o total do país é o gás comercializado.";
  if(CMODE==="w")return "<b>Produção mundial por país.</b> Energy Institute, <i>Statistical Review of World Energy</i> (dados até 2025; estimativas 2026 via EIA STEO/OPEP; antes de 1965, The Shift Data Portal). Petróleo em kbpd (barris por dia, com condensado e LGN); gás em Mm³/d (bcm × 1000/365). Destaque para os <b>Estados Unidos</b> ao lado de Arábia Saudita, Rússia (URSS tracejada até 1991) e China.";
  if(CMODE==="e")return "<b>Produção por empresa nos EUA.</b> Participação estimada por operadora histórica e companhias atuais (Standard Oil, ExxonMobil, Chevron, ConocoPhillips, Occidental, EOG, EQT, Expand, Cheniere, Devon, Diamondback, Shell, BP, Texaco, Venture Global); “Outras” completa o total nacional.";
  return "<b>Geral.</b> Produção de petróleo e gás dos Estados Unidos: EIA e Energy Institute (Statistical Review 2026). Brent: Energy Institute (até 1986) e EIA (preço mensal, desde 1987). Gás natural: Henry Hub (EIA, desde 1990), Europa (fronteira alemã/TTF) e JKM (Ásia).";}

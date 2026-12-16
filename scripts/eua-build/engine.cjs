@@ -451,7 +451,8 @@ dd=rep(dd,'Campos / Brasil','Campos / EUA');
 dd=rep(dd,'fieldTab("fo","Campos de petróleo","oil","kbpd",1939);\nfieldTab("fg","Campos de gás","gas","Mm³/d",1941);',
   'fieldTab("fo","Campos de petróleo","oil","kbpd",1859);\nfieldTab("fg","Campos de gás","gas","Mm³/d",1882);');
 dd=rep(dd,'Produção por bacia sedimentar brasileira (${unit}), baseada em boletins da ANP e relatórios operacionais.',
-  'Produção por bacia sedimentar americana (${unit}), baseada em dados da EIA, Texas RRC, USGS e relatórios operacionais.');
+  'Produção por bacia sedimentar americana (${unit}). Desde 2007 (antes disso em alguns casos) as bacias principais seguem a EIA: regiões do Drilling Productivity Report, série que termina em jun/2024 (2024 = média jan–jun), e produção por estado ou área até 2025 para Golfo federal, North Slope (petróleo) e Califórnia. Fort Worth, East Texas / Gulf Coast, o gás do North Slope e os anos antigos continuam estimados (≈). Nada é reescalado. ${f==="o"?"Por que a soma fica bem abaixo do total: o total do Energy Institute inclui condensado e líquidos de gás natural (LGN), a EIA por bacia mede petróleo bruto, e há produção fora dos recortes (sobretudo nos de Anadarko e DJ/Niobrara, mais estreitos que as bacias).":"Por que a soma passa do total desde cerca de 2020: a EIA mede o gás bruto na cabeça do poço (antes de reinjeção, queima, perdas e extração de líquidos) e o total do país é o gás comercializado (Energy Institute)."}');
+dd=rep(dd,'src:y=>sAt(f==="g"?"BASG":"BAS",y)||{k:"ANP",t:"est"}','src:y=>sAt("BAS:"+f+":"+b,y)||sAt("BAS",y)||{k:"EIA",t:"est"}');
 dd=rep(dd,'src:y=>sAt("BAS",y)||{k:"ANP",t:"est"}','src:y=>sAt("BAS",y)||{k:"EIA",t:"est"}');
 dd=rep(dd,'Total do Brasil','Total dos EUA',true);
 dd=rep(dd,'basTab("bo","Bacias, petróleo","o","kbpd",1939);\nbasTab("bg","Bacias, gás","g","Mm³/d",1941);',
