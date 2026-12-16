@@ -25,6 +25,28 @@ for (const [c, nome] of Object.entries(P)) {
   if (ei.length) L.push(`\nExportação de bruto, BACI × Energy Institute (kbpd):\n`, ...ei.map((x) => "- " + x));
   if (gnl.length) L.push(`\nExportação de GNL, BACI × Energy Institute (bcm, BACI a 1,36 bcm/Mt; ${gnl.length} ano(s) com alerta): ${gnl.join("; ")}`);
 }
+// Motivo de cada diferença entre a fonte por país e o total oficial: é o mesmo texto que o quadro de comércio mostra (campo dv dos data.js).
+{
+  const CH = { oe: "exportação de bruto", oi: "importação de bruto", de: "exportação de derivados", di: "importação de derivados", ge: "exportação de gás (GNL)", gi: "importação de gás (GNL)" };
+  const FOCO = { "": "Região", sa: "Arábia Saudita", ir: "Irã", iq: "Iraque", kw: "Kuwait", ae: "Emirados Árabes", qa: "Catar", om: "Omã", bh: "Bahrein" };
+  const faixas = (ys) => ys.sort((a, b) => a - b).reduce((r, y) => { const u = r[r.length - 1]; if (u && u[1] === y - 1) u[1] = y; else r.push([y, y]); return r; }, []).map(([a, b]) => (a === b ? a : `${a}–${b}`)).join(", ");
+  L.push(`\n# Diferenças para o total oficial e o motivo de cada uma
+
+Os destinos e as origens ficam com o valor da fonte por país, sem ajuste ao total oficial. Quando o total oficial é maior, a diferença aparece no quadro de comércio como "não discriminado". Quando a soma por país se afasta mais de 5% do total oficial, o quadro mostra os dois números e o motivo. Onde não há explicação verificável, está escrito "causa não identificada". O BACI traz quantidades em toneladas, então a diferença entre valores CIF e FOB não afeta estes números.`);
+  for (const [dir, nome] of [["brasil", "Brasil"], ["eua", "Estados Unidos"], ["russia", "Rússia"], ["oriente-medio", "Oriente Médio"]]) {
+    const s = fs.readFileSync(path.join(ROOT, `public/atlas-${dir}/data.js`), "utf8"), om = dir === "oriente-medio";
+    const T = JSON.parse(s.match(om ? /^const TRADES=(.*);\r?$/m : /^const TRADE=(.*);\r?$/m)[1]);
+    const g = new Map();
+    for (const [f, t] of om ? Object.entries(T) : [[null, T]]) for (const e of t) for (const [k, txt] of Object.entries(e.dv || {})) {
+      const motivo = (txt.match(/Motivo: (.*?)\.?$/) || [, txt])[1], desc = txt.includes("descartada") ? " (divisão por país descartada)" : "";
+      const id = `${f == null ? "" : FOCO[f] + ", "}${CH[k]}${desc}: ${motivo}`;
+      if (!g.has(id)) g.set(id, []);
+      g.get(id).push(e.y);
+    }
+    L.push(`\n## ${nome}: motivos por ano\n`);
+    for (const [id, ys] of g) L.push(`- ${faixas(ys)} · ${id}`);
+  }
+}
 const semJodi = Object.entries(P).map(([c, nome]) => { const ys = []; for (let y = 2002; y <= 2024; y++) if (!(D.jodi[c]?.oe?.[y] > 0)) ys.push(y); return ys.length ? `- ${nome}: ${ys.join(", ")}` : null; }).filter(Boolean);
 const md = `# Validação do comércio: BACI × JODI × Energy Institute
 

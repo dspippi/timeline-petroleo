@@ -17,12 +17,12 @@ As constantes `TRADE`, `TTOT` e `TSRC` dos atlas do Brasil, dos EUA e da Rússia
 |---|---|---|
 | Petróleo bruto (com condensado) | 270900 | kbpd = t × 7,33 / 365 / 1000 |
 | Derivados | 271000 | kbpd = t × 7,63 / 365 / 1000 (fator da cesta de derivados nas tabelas de comércio do EI 2026: 1.236,4 Mt = 25.774 kbpd em 2024) |
-| GNL | 271111 | só para dividir por país um total do EI em bcm |
+| GNL | 271111 | bcm = t × 1,36 / 1.000.000 |
 | ANP (m³) | | kbpd = m³ × 6,2898 / 365 / 1000 |
 
 ## De onde vem o total e de onde vem a divisão por país
 
-O BACI divide por parceiro e é normalizado ao total da coluna "Total".
+Cada parceiro fica com o valor do BACI (parceiros pequenos somados em "Outros"), **sem ajuste ao total oficial**. O total vem da fonte da coluna "Total". Se o total oficial é maior que a soma por país, a diferença aparece no quadro como "não discriminado" (nas exportações, `TTOT` menos a soma; nas importações, o campo `nd` do ano). Se a soma por país se afasta mais de 5% do total oficial, o ano leva uma nota com os dois números e o motivo (campo `dv`), ou "causa não identificada" quando não há explicação verificável. As notas estão listadas em `comercio-validacao.md`.
 
 | Atlas | Total de bruto exportado, 1995–2024 | 2025 |
 |---|---|---|
@@ -31,7 +31,7 @@ O BACI divide por parceiro e é normalizado ao total da coluna "Total".
 | Rússia | BACI; 2024 EI | EI, por região |
 | Oriente Médio (países) | OPEP ASB 2026, Table 5.2 (já adotado) | OPEP; divisão por região do EI para Arábia Saudita, Iraque, Kuwait e Emirados |
 
-Importação de bruto: ANP no Brasil (2000+), EI nos EUA em 2024–25, BACI nos demais casos. Derivados: BACI; em 2024 ajustados ao total do EI onde o EI tem o país.
+Importação de bruto: ANP no Brasil (2000+), EI nos EUA em 2024–25, BACI nos demais casos. Derivados: BACI; em 2024 o total é o do EI onde o EI tem o país. Em 2025 os valores por região são os do EI, também sem ajuste.
 
 Exceções, sempre ditas na fonte do ano (`TSRC`):
 
@@ -45,7 +45,7 @@ Exceções, sempre ditas na fonte do ano (`TSRC`):
 
 O BACI para gás por duto (HS 271121) não passa na validação (exportação dos EUA por duto em 2024: cerca de 19 bcm no BACI contra 91 no EI). Por isso:
 
-- GNL: total do EI, divisão por país do BACI (EUA, Catar, Omã, Emirados; importação do Brasil e dos EUA), 2000–2024.
+- GNL: total do EI; por país, a quantidade do BACI quando ela fica entre 60% e 130% do total do EI (fora disso, só o total). EUA, Catar, Omã, Emirados; importação do Brasil e dos EUA; 2000–2024.
 - Duto: totais do EI no Brasil e nos EUA; nos demais casos continua a série anterior (nível C).
 - 2025: matrizes de duto e de GNL do EI, por país ou região.
 - Rússia, Irã e a visão Região do Oriente Médio até 2024: série anterior (nível C).

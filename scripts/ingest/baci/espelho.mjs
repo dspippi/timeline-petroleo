@@ -1,6 +1,6 @@
 // Teste de espelho: o fluxo A→B no atlas de A (oe) tem de bater com B←A no atlas de B (oi).
 // Compara petróleo bruto 1995–2024, fluxos de 50 kbpd ou mais, tolerância de 15%.
-// As divergências conhecidas (cada lado é normalizado a um total oficial diferente) ficam em espelho-conhecidas.json;
+// As divergências conhecidas (anos em que um dos lados usa estimativa do atlas ou teve a divisão do BACI descartada) ficam em espelho-conhecidas.json;
 // o teste falha se aparecer uma nova. Para regravar a lista depois de conferir: node scripts/ingest/baci/espelho.mjs --gravar
 import fs from "fs"; import path from "path"; import { fileURLToPath, pathToFileURL } from "url";
 const here = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.join(here, "..", "..", "..");

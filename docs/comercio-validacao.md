@@ -117,6 +117,73 @@ Exportação de bruto, BACI × JODI (kbpd, 10 ano(s) com alerta):
 - 2023: BACI 3 × JODI 148 (-98%)
 - 2024: BACI 0 × JODI 138 (-100%)
 
+# Diferenças para o total oficial e o motivo de cada uma
+
+Os destinos e as origens ficam com o valor da fonte por país, sem ajuste ao total oficial. Quando o total oficial é maior, a diferença aparece no quadro de comércio como "não discriminado". Quando a soma por país se afasta mais de 5% do total oficial, o quadro mostra os dois números e o motivo. Onde não há explicação verificável, está escrito "causa não identificada". O BACI traz quantidades em toneladas, então a diferença entre valores CIF e FOB não afeta estes números.
+
+## Brasil: motivos por ano
+
+- 2001, 2003, 2008–2010 · exportação de bruto: causa não identificada
+- 2001, 2005–2006, 2008 · importação de bruto: causa não identificada
+- 2002, 2004–2006, 2011–2013, 2017, 2023–2024 · exportação de bruto: diferença pequena, compatível com a conversão de toneladas em barris por um fator único, mas a causa exata não foi identificada
+- 2011, 2014, 2016–2017, 2021, 2023 · importação de gás (GNL): causa não identificada
+- 2015, 2018–2019 · importação de gás (GNL): diferença compatível com a conversão de toneladas em m³ por um fator único, mas a causa exata não foi identificada
+- 2020, 2022, 2024 · importação de gás (GNL) (divisão por país descartada): causa não identificada
+
+## Estados Unidos: motivos por ano
+
+- 2000–2001, 2017, 2019, 2021–2024 · exportação de gás (GNL): diferença compatível com a conversão de toneladas em m³ por um fator único, mas a causa exata não foi identificada
+- 2000–2003, 2007, 2009–2011 · importação de gás (GNL): causa não identificada
+- 2002–2003, 2005–2008, 2010–2015 · exportação de gás (GNL) (divisão por país descartada): causa não identificada
+- 2004, 2006 · importação de gás (GNL): diferença compatível com a conversão de toneladas em m³ por um fator único, mas a causa exata não foi identificada
+- 2009, 2016, 2018 · exportação de gás (GNL): causa não identificada
+- 2012–2024 · importação de gás (GNL) (divisão por país descartada): causa não identificada
+- 2017–2019 · exportação de bruto: causa não identificada
+- 2020 · exportação de bruto: diferença pequena, compatível com a conversão de toneladas em barris por um fator único, mas a causa exata não foi identificada
+- 2024 · exportação de derivados: o EI conta como derivados produtos que não estão no HS 2710 (por exemplo GLP); quanto da diferença vem disso não foi medido
+
+## Rússia: motivos por ano
+
+- 2024 · exportação de bruto: cobertura de declarações: desde 2022 a Rússia não publica alfândega, o BACI depende do que os compradores declaram, e parte das vendas sob sanções (frota paralela) chega sem origem declarada
+- 2024 · exportação de derivados: cobertura de declarações: desde 2022 a Rússia não publica alfândega, o BACI depende do que os compradores declaram, e parte das vendas sob sanções (frota paralela) chega sem origem declarada
+
+## Oriente Médio: motivos por ano
+
+- 1995, 1999, 2015 · Arábia Saudita, exportação de bruto: causa não identificada
+- 1996, 1998, 2004, 2014 · Arábia Saudita, exportação de bruto: diferença pequena, compatível com a conversão de toneladas em barris por um fator único, mas a causa exata não foi identificada
+- 2023 · Arábia Saudita, exportação de bruto (divisão por país descartada): causa não identificada
+- 2024 · Arábia Saudita, exportação de derivados: o EI conta como derivados produtos que não estão no HS 2710 (por exemplo GLP); quanto da diferença vem disso não foi medido
+- 2024 · Arábia Saudita, importação de derivados: o EI conta como derivados produtos que não estão no HS 2710 (por exemplo GLP); quanto da diferença vem disso não foi medido
+- 1995–1998, 2000, 2002, 2004–2006, 2011 · Irã, exportação de bruto: causa não identificada
+- 1999, 2001, 2003, 2014 · Irã, exportação de bruto: diferença pequena, compatível com a conversão de toneladas em barris por um fator único, mas a causa exata não foi identificada
+- 2012–2013, 2016, 2019–2024 · Irã, exportação de bruto: sanções: os compradores declaram pouco ou nada do petróleo iraniano
+- 1996, 2003 · Iraque, exportação de bruto (divisão por país descartada): causa não identificada
+- 1997, 1999–2002, 2004–2005, 2008–2009, 2014, 2016 · Iraque, exportação de bruto: causa não identificada
+- 1998, 2006–2007, 2010–2012, 2017, 2019, 2021 · Iraque, exportação de bruto: diferença pequena, compatível com a conversão de toneladas em barris por um fator único, mas a causa exata não foi identificada
+- 2024 · Iraque, exportação de derivados: o EI conta como derivados produtos que não estão no HS 2710 (por exemplo GLP); quanto da diferença vem disso não foi medido
+- 2024 · Iraque, importação de derivados: o EI conta como derivados produtos que não estão no HS 2710 (por exemplo GLP); quanto da diferença vem disso não foi medido
+- 2025 · Iraque, exportação de bruto: o EI por região pode incluir condensado, que o total de bruto da OPEP não conta; parcela não medida
+- 1995, 2004–2005, 2010, 2014, 2024 · Kuwait, exportação de bruto: causa não identificada
+- 1996–1998, 2000, 2003, 2006, 2015, 2020 · Kuwait, exportação de bruto: diferença pequena, compatível com a conversão de toneladas em barris por um fator único, mas a causa exata não foi identificada
+- 1999, 2009, 2023 · Kuwait, exportação de bruto (divisão por país descartada): causa não identificada
+- 2024 · Kuwait, exportação de derivados: o EI conta como derivados produtos que não estão no HS 2710 (por exemplo GLP); quanto da diferença vem disso não foi medido
+- 2025 · Kuwait, exportação de bruto: o EI por região pode incluir condensado, que o total de bruto da OPEP não conta; parcela não medida
+- 2000–2002, 2004, 2006–2013, 2019, 2021–2024 · Emirados Árabes, exportação de gás (GNL): diferença compatível com a conversão de toneladas em m³ por um fator único, mas a causa exata não foi identificada
+- 2000, 2009, 2017–2018, 2020 · Emirados Árabes, exportação de bruto: os Emirados são entreposto e o BACI pode incluir trânsito e reexportação; parcela não medida
+- 2003, 2011, 2013 · Emirados Árabes, exportação de bruto: diferença pequena, compatível com a conversão de toneladas em barris por um fator único, mas a causa exata não foi identificada
+- 2004, 2015 · Emirados Árabes, exportação de bruto: causa não identificada
+- 2021–2024 · Emirados Árabes, exportação de bruto (divisão por país descartada): os Emirados são entreposto e o BACI pode incluir trânsito e reexportação; parcela não medida
+- 2024 · Emirados Árabes, exportação de derivados: o EI conta como derivados produtos que não estão no HS 2710 (por exemplo GLP); quanto da diferença vem disso não foi medido
+- 2024 · Emirados Árabes, importação de derivados: o EI conta como derivados produtos que não estão no HS 2710 (por exemplo GLP); quanto da diferença vem disso não foi medido
+- 2025 · Emirados Árabes, exportação de bruto: o EI por região pode incluir condensado, que o total de bruto da OPEP não conta; parcela não medida
+- 1995–2024 · Catar, exportação de bruto: condensado: o HS 2709 inclui o condensado do campo Norte, que o total de bruto da OPEP não conta
+- 2000–2001, 2006, 2010–2013, 2015–2019, 2021 · Catar, exportação de gás (GNL): diferença compatível com a conversão de toneladas em m³ por um fator único, mas a causa exata não foi identificada
+- 2002, 2008–2009, 2014, 2020, 2022–2024 · Catar, exportação de gás (GNL): causa não identificada
+- 1995–1997, 2003–2005, 2014, 2018, 2022–2024 · Omã, exportação de bruto: diferença pequena, compatível com a conversão de toneladas em barris por um fator único, mas a causa exata não foi identificada
+- 1998–1999 · Omã, exportação de bruto: causa não identificada
+- 2001, 2004–2010, 2014–2016, 2018–2019, 2022–2023 · Omã, exportação de gás (GNL): diferença compatível com a conversão de toneladas em m³ por um fator único, mas a causa exata não foi identificada
+- 2021 · Omã, exportação de bruto (divisão por país descartada): causa não identificada
+
 ## Anos sem JODI completo (12 meses) para comparar
 
 - Brasil: 2023, 2024
