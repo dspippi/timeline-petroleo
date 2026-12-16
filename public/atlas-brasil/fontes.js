@@ -18,6 +18,7 @@ var FONTES={
  STEO:{n:"EIA, Short-Term Energy Outlook, dezembro de 2026 (projeção)",d:"Petróleo em 2026 (4.532 kbpd): valor do Energy Institute de 2025 (3.881 kbpd, com condensado e LGN) vezes a variação 2025→2026 dos líquidos totais do Brasil na Table 3b (4,65 → 5,43 Mb/d; a conta do EIA inclui biocombustíveis, aqui ela entra só como variação). Modelagem de 03/12/2026, https://www.eia.gov/outlooks/steo/pdf/steo_full.pdf, sha256 c7ae559c6b1793a3. Substitui a média jan–jul/2026 da ANP, que não incluía LGN."},
  REL:{n:"Relatórios anuais das operadoras (Petrobras, Shell, Equinor, TotalEnergies, PRIO, Brava, Eneva, Galp, Repsol, CNOOC, CNPC) e boletins da ANP",d:"Âncoras de produção por bacia, campo e empresa; anos intermediários interpolados e reconciliados ao total nacional."},
  CAP:{n:"Estimativa do atlas pela capacidade nominal do duto, balanço regional e publicações das transportadoras (TBG, TAG, NTS, Transpetro)",d:"Fluxo médio anual estimado para dutos sem série pública completa (GASBOL usa dado publicado/EI)."},
+ BACI:{n:"CEPII — BACI, versão 202601 (HS92)",d:"Comércio bilateral 1995–2024, conciliado pelo CEPII a partir das declarações de exportadores e importadores ao UN Comtrade. Petróleo bruto HS 2709 (7,33 barris/t), derivados HS 2710 (7,63 barris/t) e GNL HS 271111. O atlas usa o BACI para dividir por país; onde há total oficial, o total é o oficial. Método: docs/comercio-baci.md."},
  TRD:{n:"Comércio por país: fonte do ano no quadro TSRC de data.js",d:"Veja a coluna “Fonte do ano”."}
 };
 /* série → [[desde, até, código da fonte, tipo], ...] */
@@ -30,7 +31,7 @@ var SERIES_SRC={
  FX94:[[1994,1994,"BCB","est"]],
  GASEU: [[1992, 2015, "FMI", "of"],[2016,2025,"EI","of"]],
  JKM:[[2009,2025,"EI","of"]],
- TTOTO:[[1960,1996,"PETRO","est"],[1997,2024,"MDIC","of"],[2025,2025,"MDIC","est"]],
+ TTOTO:[[1960,1994,"PETRO","est"],[1995,1999,"BACI","of"],[2000,2025,"ANP","of"]],
  TTOTG:[[2000,2024,"EI","of"],[2025,2025,"EPE","est"]],
  COMP:[[1953,2002,"PETRO","of"],[2003,2025,"REL","est"]],
  BAS:[[1939,1940,"REL","est"],[1941,1996,"ANPPOCO","of"],[1997,2025,"ANPPOCO","of"],[2026,2026,"ANPPOCO","est"]],

@@ -277,7 +277,9 @@ for (const country of ["atlas-brasil", "atlas-russia", "atlas-oriente-medio", "a
     }
   }
 
+  // De 1995 em diante os parceiros vêm do BACI/EI (scripts/ingest/baci) e nem todos têm bandeira; a exigência vale para as séries feitas à mão.
   for (const row of A.TRADE) {
+    if (row.y >= 1995) continue;
     for (const key of ["oe", "ge", "oi", "gi"]) {
       for (const name of Object.keys(row[key] || {})) {
         const clean = name.replace(/\s*\(.*\)\s*$/, "").trim();
