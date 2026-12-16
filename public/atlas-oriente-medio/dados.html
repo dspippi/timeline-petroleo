@@ -141,8 +141,8 @@ TABS.push({id:"nac",t:`Séries (${FOCO_NOME})`,y0:1912,y1:2026,showSup:true,
   const oilD=typeof OIL!=="undefined"?OIL:{},gasD=typeof GAS!=="undefined"?GAS:{},toD=typeof TTOT!=="undefined"&&TTOT.o?TTOT.o:{},tgD=typeof TTOT!=="undefined"&&TTOT.g?TTOT.g:{};
   const prD=typeof PRICE!=="undefined"?PRICE:{},gpD=typeof GASP!=="undefined"?GASP:{eu:{},jkm:{}},fxD=typeof FX!=="undefined"?FX:{};
   const cols=[
-   dictCol("oil",$1,oilD,1,"OIL",{raw:"kbpd"}),
-   dictCol("gas",$1,gasD,1,"GAS",{raw:"Mm³/d"}),
+   dictCol("oil",`Petróleo, ${FOCO_NOME}`,"kbpd",oilD,1,"OIL",{raw:"kbpd"}),
+   dictCol("gas",`Gás, ${FOCO_NOME}`,"Mm³/d",gasD,1,"GAS",{raw:"Mm³/d"}),
    dictCol("eo","Exportação de petróleo bruto","kbpd",toD,1,"TTOTO",{raw:"kbpd"}),
    dictCol("eg","Exportação de gás","Mm³/d",tgD,KG,"TTOTG",{raw:"bcm/ano"}),
    {id:"br",label:"Petróleo, preço (Brent)",unit:"US$/barril",src:y=>sAt("PRICE",y),get:y=>prD[y]!=null?{v:prD[y],a:true,raw:prD[y]+" US$/bbl"}:null},
