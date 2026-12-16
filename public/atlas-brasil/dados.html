@@ -143,7 +143,7 @@ function fieldTab(id,t,kind,unit,y0){TABS.push({id,t,y0,y1:2026,
  d:`Produção de cada campo brasileiro como o atlas mostra no mapa e nas fichas (${unit}). Valores interpolados entre anos de referência a partir da ANP, Petrobras e relatórios das operadoras; colunas cinza comparam a soma dos campos selecionados com o total nacional.`,
  cols:()=>{const FL=typeof FIELDS!=="undefined"?FIELDS:[],FP=typeof FPROD!=="undefined"?FPROD:{};
   const F=FL.filter(f=>f.t===kind&&FP[f.n]).sort((a,b)=>(FP[a.n][0]?FP[a.n][0][0]:9999)-(FP[b.n][0]?FP[b.n][0][0]:9999));
-  const cs=F.map(f=>{const A=anchors(FP[f.n]);return {id:f.n,label:f.n,unit:(f.e?"≈ ":"")+unit,head:f.b,get:y=>{const v=arrAt(FP[f.n],y);return v>0?{v,a:A.has(y),raw:fmt(v)+" "+unit}:null;},src:y=>sAt("FLD",y)||{k:"ANP",t:"est"}};});
+  const cs=F.map(f=>{const A=anchors(FP[f.n]);return {id:f.n,label:f.n,unit:(f.e?"≈ ":"")+unit,head:f.b,get:y=>{const v=arrAt(FP[f.n],y);return v>0?{v,a:A.has(y),raw:fmt(v)+" "+unit}:null;},src:y=>sAt(kind==="gas"?"FLDG":"FLD",y)||{k:"ANP",t:"est"}};});
   const k=1,N=kind==="oil"?(typeof OIL!=="undefined"?OIL:{}):(typeof GAS!=="undefined"?GAS:{});
   const sumR=y=>cs.reduce((s,c)=>s+((c.get(y)||{}).v||0),0);
   const nat=y=>{const r=interp(N,y);return r?r.v*k:null;};
@@ -155,7 +155,7 @@ fieldTab("fg","Campos de gás","gas","Mm³/d",1941);
 function basTab(id,t,f,unit,y0){TABS.push({id,t,y0,y1:2026,
  d:`Produção por bacia sedimentar brasileira (${unit}), baseada em boletins da ANP e relatórios operacionais.`,
  cols:()=>{const BP=typeof BPROD!=="undefined"?BPROD:{};const B=Object.keys(BP);const k=1,N=f==="o"?(typeof OIL!=="undefined"?OIL:{}):(typeof GAS!=="undefined"?GAS:{});
-  const cs=B.map(b=>{const A=anchors(BP[b][f]);return {id:b,label:b,unit,src:y=>sAt("BAS",y)||{k:"ANP",t:"est"},get:y=>{const v=arrAt(BP[b][f],y);return v>0?{v,a:A.has(y),raw:fmt(v)+" "+unit}:null;}};});
+  const cs=B.map(b=>{const A=anchors(BP[b][f]);return {id:b,label:b,unit,src:y=>sAt(f==="g"?"BASG":"BAS",y)||{k:"ANP",t:"est"},get:y=>{const v=arrAt(BP[b][f],y);return v>0?{v,a:A.has(y),raw:fmt(v)+" "+unit}:null;}};});
   const sR=y=>cs.reduce((s,c)=>s+((c.get(y)||{}).v||0),0);
   const nat=y=>{const r=interp(N,y);return r?r.v*k:null;};
   return [{id:"sr",label:"Soma das bacias",unit,sum:1,get:y=>({v:sR(y),a:false,over:nat(y)!=null&&sR(y)>nat(y)*1.02})},
