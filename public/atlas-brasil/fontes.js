@@ -39,4 +39,9 @@ var SERIES_SRC={
  "FLDG":[[1939,2005,"REL","est","C"],[2006,2025,"ANPPOCO","of","A"],[2026,2026,"ANPPOCO","est","C"]],
  "WORLD":[[1900,1964,"OWID","of","B"],[1965,2025,"EI","of","A"],[2026,2026,"EI","est","C"]]
 };
+/* SERIES_TXT: série → { primeiro ano do trecho: explicação em linguagem corrente, mostrada na faixa de cobertura } */
+var SERIES_TXT={
+ "OIL":{"2026":"Projeção para o ano. Partimos da produção oficial de 2025 (3,88 milhões de barris/dia) e aplicamos o crescimento que a agência de energia dos EUA (EIA) prevê para o Brasil em 2026, de 17%. Resultado: 4,53 milhões de barris/dia."},
+ "GAS":{"1955":"Não há série oficial para esses anos. São valores aproximados do gás aproveitado no Recôncavo Baiano, crescendo de 0,04 para 0,21 milhão de m³/dia. Servem para dar a ordem de grandeza.","2026":"Projeção para o ano. Supusemos o gasoduto Rota 3, do pré-sal, operando a plena carga, o que leva a produção de 73 (2025) para 78 milhões de m³/dia, alta de 7%. É uma conta do atlas, não uma previsão oficial."}
+};
 function srcAt(key,y){var a=SERIES_SRC[key]||[];for(var i=0;i<a.length;i++)if(y>=a[i][0]&&y<=a[i][1])return {k:a[i][2],t:a[i][3],n:a[i][4]};return null;}

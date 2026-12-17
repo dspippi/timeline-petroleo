@@ -67,6 +67,7 @@ function fontesJs(id, A) {
   const F = Object.entries(A.fontes).map(([k, f]) => ` ${J(k)}:${J(f)}`).join(",\n");
   const S = Object.entries(A.series).map(([k, s]) =>
     ` ${J(k)}:${J(s.anos.map(([a, b, f, t, n]) => [a, b, f, t, n || NIVEL_PADRAO[t]]))}`).join(",\n");
+  const T = Object.entries(A.series).filter(([, s]) => s.texto).map(([k, s]) => ` ${J(k)}:${J(s.texto)}`).join(",\n");
   return `/* GERADO por scripts/build-fontes.mjs a partir de ${REG_PATH}. Não edite: mude o registro e rode o gerador.
    De onde vem cada número: ${A.titulo}. Lido por dados.html, pelo selo de cobertura dos gráficos e pelo ⓘ do celular.
    SERIES_SRC: série → [[desde, até, código da fonte, tipo, nível], ...]
@@ -76,6 +77,10 @@ ${F}
 };
 var SERIES_SRC={
 ${S}
+};
+/* SERIES_TXT: série → { primeiro ano do trecho: explicação em linguagem corrente, mostrada na faixa de cobertura } */
+var SERIES_TXT={
+${T}
 };
 function srcAt(key,y){var a=SERIES_SRC[key]||[];for(var i=0;i<a.length;i++)if(y>=a[i][0]&&y<=a[i][1])return {k:a[i][2],t:a[i][3],n:a[i][4]};return null;}
 `;

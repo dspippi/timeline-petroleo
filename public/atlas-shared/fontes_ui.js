@@ -17,6 +17,13 @@ window.FontesUI=(function(){
  function srcs(){return typeof SERIES_SRC!=="undefined"?SERIES_SRC:{};}
  function fts(){return typeof FONTES!=="undefined"?FONTES:{};}
  function nomeFonte(k,F){F=F||fts();return F[k]?F[k].n:k;}
+ // texto da faixa: o que é o número e, quando não é oficial, como se chegou a ele
+ function dica(s,r){
+  var T=typeof SERIES_TXT!=="undefined"?SERIES_TXT:{},x=(T[KEY[s]]||{})[r[0]],n=NOME[s],h=n.charAt(0).toUpperCase()+n.slice(1)+" · "+anos(r)+"\n";
+  if(r[3]==="est")return h+"Estimativa\n\nComo estimamos: "+(x||nomeFonte(r[2]));
+  if(r[3]==="conf")return h+"Número ainda não conferido na fonte\n\n"+(x||nomeFonte(r[2]));
+  return h+(r[3]==="of"&&nivel(r)==="A"?"Dado oficial":"Dado oficial, obtido por fonte intermediária")+"\nFonte: "+nomeFonte(r[2])+(x?"\n\n"+x:"");
+ }
  function anos(r){return r[0]===r[1]?String(r[0]):r[0]+"–"+r[1];}
  function nivel(r){return r[4]||{of:"A",esp:"B",est:"C",conf:"D"}[r[3]]||"";}
  function store(v){try{if(v===undefined)return localStorage.getItem("atlasSoOficiais")==="1";localStorage.setItem("atlasSoOficiais",v?"1":"0");}catch(e){}return !!v;}
@@ -39,7 +46,7 @@ window.FontesUI=(function(){
     var x0=edge(r[0]-.5),x1=edge(r[1]+.5),t=TIPO[r[3]]||TIPO.conf;
     if(x1-x0<2)x0=x1-2;
     gx.append("rect").attr("x",x0).attr("width",x1-x0).attr("y",yTop+i*(h+1)).attr("height",h).attr("fill",t.c).attr("fill-opacity",.85)
-     .append("title").text("Cobertura, "+NOME[s]+", "+anos(r)+": "+t.n+" (nível "+nivel(r)+"). "+nomeFonte(r[2]));
+     .append("title").text(dica(s,r));
    });
   });
   if(!so)return;

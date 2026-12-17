@@ -34,4 +34,9 @@ var SERIES_SRC={
  "FLD":[[1912,2025,"REL","est","C"]],
  "WORLD":[[1900,1964,"OWID","of","B"],[1965,2025,"EI","of","A"],[2026,2026,"EI","est","C"]]
 };
+/* SERIES_TXT: série → { primeiro ano do trecho: explicação em linguagem corrente, mostrada na faixa de cobertura } */
+var SERIES_TXT={
+ "OIL":{"2026":"Projeção para o ano. Partimos da produção de 2025 de cada país e aplicamos a variação que a agência de energia dos EUA (EIA) prevê para 2026, já com a guerra e o fechamento de Ormuz. Para Arábia Saudita, Irã, Iraque e Kuwait, o 4º trimestre foi calculado por nós. O total do Golfo é a soma dos oito países."},
+ "GAS":{"1955":"Não há série oficial por país para esses anos. Os valores vêm de uma compilação histórica (The Shift Data Portal), publicada em toneladas equivalentes de petróleo e convertida por nós para m³/dia.","2026":"Não há previsão oficial de gás por país do Golfo para 2026. Mantivemos as projeções que o atlas já tinha, feitas antes da guerra, então podem estar altas. O Catar ficou sem valor e, por isso, não há total do Golfo."}
+};
 function srcAt(key,y){var a=SERIES_SRC[key]||[];for(var i=0;i<a.length;i++)if(y>=a[i][0]&&y<=a[i][1])return {k:a[i][2],t:a[i][3],n:a[i][4]};return null;}

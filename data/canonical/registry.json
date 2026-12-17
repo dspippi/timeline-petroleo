@@ -36,8 +36,8 @@
     "TRD": {"n":"Comércio por país: fonte do ano no quadro TSRC de data.js","d":"Veja a coluna “Fonte do ano”."}
    },
    "series": {
-    "OIL": {"nome":"Produção de petróleo","unidade":"kbpd","anos":[[1939,1952,"IBGE","of"],[1953,1964,"PETRO","of"],[1965,2025,"EI","of"],[2026,2026,"STEO","est"]]},
-    "GAS": {"nome":"Produção de gás","unidade":"Mm³/d","anos":[[1955,1969,"PETRO","est"],[1970,2025,"EI","of"],[2026,2026,"ANP","est"]]},
+    "OIL": {"nome":"Produção de petróleo","unidade":"kbpd","anos":[[1939,1952,"IBGE","of"],[1953,1964,"PETRO","of"],[1965,2025,"EI","of"],[2026,2026,"STEO","est"]],"texto":{"2026":"Projeção para o ano. Partimos da produção oficial de 2025 (3,88 milhões de barris/dia) e aplicamos o crescimento que a agência de energia dos EUA (EIA) prevê para o Brasil em 2026, de 17%. Resultado: 4,53 milhões de barris/dia."}},
+    "GAS": {"nome":"Produção de gás","unidade":"Mm³/d","anos":[[1955,1969,"PETRO","est"],[1970,2025,"EI","of"],[2026,2026,"ANP","est"]],"texto":{"1955":"Não há série oficial para esses anos. São valores aproximados do gás aproveitado no Recôncavo Baiano, crescendo de 0,04 para 0,21 milhão de m³/dia. Servem para dar a ordem de grandeza.","2026":"Projeção para o ano. Supusemos o gasoduto Rota 3, do pré-sal, operando a plena carga, o que leva a produção de 73 (2025) para 78 milhões de m³/dia, alta de 7%. É uma conta do atlas, não uma previsão oficial."}},
     "BIOFUELS": {"nome":"Biocombustíveis","unidade":"kboed","anos":[[1990,2025,"EI","of"],[2026,2026,"EPE","est"]]},
     "PRICE": {"nome":"Preço do petróleo","unidade":"US$/barril","anos":[[1900,1986,"EI","of"],[1987,2025,"EIA","of"],[2026,2026,"EIA","est"]]},
     "FX": {"nome":"Câmbio","unidade":"R$/US$","anos":[[1994,2025,"BCB","of"]]},
@@ -98,8 +98,8 @@
     "TRD": {"n":"Comércio por país: fonte do ano no quadro TSRC de data.js","d":"Veja a coluna “Fonte do ano”."}
    },
    "series": {
-    "OIL": {"nome":"Produção de petróleo","unidade":"kbpd","anos":[[1859,1919,"USCENSUS","of"],[1920,1964,"EIA","of"],[1965,2025,"EI","of"],[2026,2026,"EIA","est"]]},
-    "GAS": {"nome":"Produção de gás","unidade":"Mm³/d","anos":[[1900,1969,"EIA","of"],[1970,2025,"EI","of"],[2026,2026,"EIA","est"]]},
+    "OIL": {"nome":"Produção de petróleo","unidade":"kbpd","anos":[[1859,1919,"USCENSUS","of"],[1920,1964,"EIA","of"],[1965,2025,"EI","of"],[2026,2026,"EIA","est"]],"texto":{"2026":"Projeção para o ano. Partimos da produção oficial de 2025 (21,1 milhões de barris/dia) e aplicamos uma alta de 1,5%, o que dá 21,4. O percentual vem de uma versão anterior do atlas, e a previsão de onde ele saiu não ficou registrada."}},
+    "GAS": {"nome":"Produção de gás","unidade":"Mm³/d","anos":[[1900,1969,"EIA","of"],[1970,2025,"EI","of"],[2026,2026,"EIA","est"]],"texto":{"2026":"Projeção para o ano. Partimos da produção oficial de 2025 (2.942 milhões de m³/dia) e aplicamos uma alta de 2%, o que dá 3.001. O percentual vem de uma versão anterior do atlas, e a previsão de onde ele saiu não ficou registrada."}},
     "BIOFUELS": {"nome":"Biocombustíveis","unidade":"kboed","anos":[[1990,2025,"EI","of"],[2026,2026,"EIA","est"]]},
     "PRICE": {"nome":"Preço do petróleo","unidade":"US$/barril","anos":[[1859,1899,"USCENSUS","est"],[1900,1986,"EI","of"],[1987,2025,"EIA","of"],[2026,2026,"EIA","est"]]},
     "GASHH": {"nome":"Gás Henry Hub","unidade":"US$/MMBtu","anos":[[1990,1996,"EI","conf"],[1997,2024,"EIA","of"],[2025,2025,"EIA","est"]]},
@@ -172,8 +172,8 @@
     "COMTRADE": {"n":"UN Comtrade (Divisão de Estatística da ONU), comtradeplus.un.org","d":"Petróleo bruto (HS 2709) e gás natural e GNL (HS 271111, 271121), em toneladas, 1988–2024. Exportação declarada pelo país ou, no espelho, importação declarada pelos parceiros. Conversão a 7,33 barris por t e ≈1,36 bcm por Mt de GNL. Não inclui triangulação nem contrabando."}
    },
    "series": {
-    "OIL": {"nome":"Produção de petróleo","unidade":"kbpd","anos":[[1912,1964,"OWID","of","B"],[1965,2025,"EI","of"],[2026,2026,"STEO","est"]]},
-    "GAS": {"nome":"Produção de gás","unidade":"Mm³/d","anos":[[1955,1969,"OPEC","est"],[1970,2025,"EI","of"],[2026,2026,"SEM26","est"]]},
+    "OIL": {"nome":"Produção de petróleo","unidade":"kbpd","anos":[[1912,1964,"OWID","of","B"],[1965,2025,"EI","of"],[2026,2026,"STEO","est"]],"texto":{"2026":"Projeção para o ano. Partimos da produção de 2025 de cada país e aplicamos a variação que a agência de energia dos EUA (EIA) prevê para 2026, já com a guerra e o fechamento de Ormuz. Para Arábia Saudita, Irã, Iraque e Kuwait, o 4º trimestre foi calculado por nós. O total do Golfo é a soma dos oito países."}},
+    "GAS": {"nome":"Produção de gás","unidade":"Mm³/d","anos":[[1955,1969,"OPEC","est"],[1970,2025,"EI","of"],[2026,2026,"SEM26","est"]],"texto":{"1955":"Não há série oficial por país para esses anos. Os valores vêm de uma compilação histórica (The Shift Data Portal), publicada em toneladas equivalentes de petróleo e convertida por nós para m³/dia.","2026":"Não há previsão oficial de gás por país do Golfo para 2026. Mantivemos as projeções que o atlas já tinha, feitas antes da guerra, então podem estar altas. O Catar ficou sem valor e, por isso, não há total do Golfo."}},
     "PRICE": {"nome":"Preço do petróleo","unidade":"US$/barril","anos":[[1900,1986,"EI","of"],[1987,2025,"EIA","of"],[2026,2026,"EIA","est"]]},
     "FX": {"nome":"Câmbio","unidade":"moeda local por US$","anos":[[1970,2025,"IMF","est"]]},
     "GASEU": {"nome":"Gás Europa","unidade":"US$/MMBtu","anos":[[1992,2015,"FMI","of"],[2016,2025,"EI","of"]]},
@@ -234,9 +234,9 @@
     "TRD": {"n":"Comércio por país: fonte do ano no quadro TSRC de data.js","d":"Veja a coluna “Fonte do ano”."}
    },
    "series": {
-    "OIL": {"nome":"Produção de petróleo","unidade":"kbpd","anos":[[1960,1984,"NKR70","conf"],[1985,2025,"EI","of"],[2026,2026,"EI","est"]]},
-    "OILT": {"nome":"Produção de petróleo, Império/URSS","unidade":"kbpd","anos":[[1895,1913,"NK13","of"],[1914,1964,"SOV","conf"],[1965,1991,"EI","of"]]},
-    "GAS": {"nome":"Produção de gás","unidade":"Mm³/d","anos":[[1960,1984,"NKR70","conf"],[1985,2025,"EI","of"],[2026,2026,"EI","est"]]},
+    "OIL": {"nome":"Produção de petróleo","unidade":"kbpd","anos":[[1960,1984,"NKR70","conf"],[1985,2025,"EI","of"],[2026,2026,"EI","est"]],"texto":{"1960":"Só há pontos de 5 em 5 anos, de 1960 a 1980, e só da Rússia (não da URSS inteira). São atribuídos ao anuário estatístico da república russa, mas ainda não conferimos os números no original.","2026":"Projeção para o ano. Partimos da produção oficial de 2025 (10,74 milhões de barris/dia) e aplicamos uma queda de 1,5%, o que dá 10,58. O percentual vem de uma versão anterior do atlas, e a previsão de onde ele saiu não ficou registrada."}},
+    "OILT": {"nome":"Produção de petróleo, Império/URSS","unidade":"kbpd","anos":[[1895,1913,"NK13","of"],[1914,1964,"SOV","conf"],[1965,1991,"EI","of"]],"texto":{"1914":"Produção do Império Russo e depois da URSS. Os números batem com a série dos anuários soviéticos, mas ainda não conferimos a edição e a página de cada um."}},
+    "GAS": {"nome":"Produção de gás","unidade":"Mm³/d","anos":[[1960,1984,"NKR70","conf"],[1985,2025,"EI","of"],[2026,2026,"EI","est"]],"texto":{"1960":"Só há pontos de 5 em 5 anos, de 1960 a 1980, e só da Rússia (não da URSS inteira). São atribuídos ao anuário estatístico da república russa, mas ainda não conferimos os números no original.","2026":"Projeção para o ano. Partimos da produção oficial de 2025 (1.670 milhões de m³/dia) e aplicamos uma alta de 1,5%, o que dá 1.694. O percentual vem de uma versão anterior do atlas, e a previsão de onde ele saiu não ficou registrada."}},
     "GAST": {"nome":"Produção de gás, URSS","unidade":"Mm³/d","anos":[[1960,1969,"NKS","of"],[1970,1991,"EI","of"]]},
     "PRICE": {"nome":"Preço do petróleo","unidade":"US$/barril","anos":[[1900,1986,"EI","of"],[1987,2025,"EIA","of"],[2026,2026,"EIA","est"]]},
     "FX": {"nome":"Câmbio","unidade":"rublos por US$","anos":[[1993,2025,"OECD","of"]]},

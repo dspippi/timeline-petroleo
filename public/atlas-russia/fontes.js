@@ -44,4 +44,10 @@ var SERIES_SRC={
  "FLD":[[1806,2026,"REL","est","C"]],
  "WORLD":[[1900,1964,"OWID","of","B"],[1965,2025,"EI","of","A"],[2026,2026,"EI","est","C"]]
 };
+/* SERIES_TXT: série → { primeiro ano do trecho: explicação em linguagem corrente, mostrada na faixa de cobertura } */
+var SERIES_TXT={
+ "OIL":{"1960":"Só há pontos de 5 em 5 anos, de 1960 a 1980, e só da Rússia (não da URSS inteira). São atribuídos ao anuário estatístico da república russa, mas ainda não conferimos os números no original.","2026":"Projeção para o ano. Partimos da produção oficial de 2025 (10,74 milhões de barris/dia) e aplicamos uma queda de 1,5%, o que dá 10,58. O percentual vem de uma versão anterior do atlas, e a previsão de onde ele saiu não ficou registrada."},
+ "OILT":{"1914":"Produção do Império Russo e depois da URSS. Os números batem com a série dos anuários soviéticos, mas ainda não conferimos a edição e a página de cada um."},
+ "GAS":{"1960":"Só há pontos de 5 em 5 anos, de 1960 a 1980, e só da Rússia (não da URSS inteira). São atribuídos ao anuário estatístico da república russa, mas ainda não conferimos os números no original.","2026":"Projeção para o ano. Partimos da produção oficial de 2025 (1.670 milhões de m³/dia) e aplicamos uma alta de 1,5%, o que dá 1.694. O percentual vem de uma versão anterior do atlas, e a previsão de onde ele saiu não ficou registrada."}
+};
 function srcAt(key,y){var a=SERIES_SRC[key]||[];for(var i=0;i<a.length;i++)if(y>=a[i][0]&&y<=a[i][1])return {k:a[i][2],t:a[i][3],n:a[i][4]};return null;}
