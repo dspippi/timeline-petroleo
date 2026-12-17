@@ -173,7 +173,7 @@
    },
    "series": {
     "OIL": {"nome":"Produção de petróleo","unidade":"kbpd","anos":[[1912,1964,"OWID","of","B"],[1965,2025,"EI","of"],[2026,2026,"STEO","est"]],"texto":{"2026":"Projeção para o ano. Partimos da produção de 2025 de cada país e aplicamos a variação que a agência de energia dos EUA (EIA) prevê para 2026, já com a guerra e o fechamento de Ormuz. Para Arábia Saudita, Irã, Iraque e Kuwait, o 4º trimestre foi calculado por nós. O total do Golfo é a soma dos oito países."}},
-    "GAS": {"nome":"Produção de gás","unidade":"Mm³/d","anos":[[1955,1969,"OPEC","est"],[1970,2025,"EI","of"],[2026,2026,"SEM26","est"]],"texto":{"1955":"Não há série oficial por país para esses anos. Os valores vêm de uma compilação histórica (The Shift Data Portal), publicada em toneladas equivalentes de petróleo e convertida por nós para m³/dia.","2026":"Não há previsão oficial de gás por país do Golfo para 2026. Mantivemos as projeções que o atlas já tinha, feitas antes da guerra, então podem estar altas. O Catar ficou sem valor e, por isso, não há total do Golfo."}},
+    "GAS": {"nome":"Produção de gás","unidade":"Mm³/d","anos":[[1955,1969,"OWID","est"],[1970,2025,"EI","of"],[2026,2026,"SEM26","est"]],"texto":{"1955":"Não há série oficial por país para esses anos. Os valores vêm de uma compilação histórica (The Shift Data Portal), publicada em toneladas equivalentes de petróleo e convertida por nós para m³/dia.","2026":"Não há previsão oficial de gás por país do Golfo para 2026. Mantivemos as projeções que o atlas já tinha, feitas antes da guerra, então podem estar altas. O Catar ficou sem valor e, por isso, não há total do Golfo."}},
     "PRICE": {"nome":"Preço do petróleo","unidade":"US$/barril","anos":[[1900,1986,"EI","of"],[1987,2025,"EIA","of"],[2026,2026,"EIA","est"]]},
     "FX": {"nome":"Câmbio","unidade":"moeda local por US$","anos":[[1970,2025,"IMF","est"]]},
     "GASEU": {"nome":"Gás Europa","unidade":"US$/MMBtu","anos":[[1992,2015,"FMI","of"],[2016,2025,"EI","of"]]},
@@ -187,10 +187,10 @@
    },
    "quebras": [
     {"s":"oil","y":1965,"t":"Mudança de fonte em 1965: até 1964, The Shift Data Portal (convertido de Mtep); desde 1965, Energy Institute (bruto, condensado e LGN). Parte do salto é efeito da troca."},
-    {"s":"gas","y":1970,"t":"Mudança de fonte em 1970: até 1969, estimativa; desde 1970, Energy Institute (produção comercializada)."}
+    {"s":"gas","y":1970,"t":"Mudança de fonte em 1970: até 1969, The Shift Data Portal (convertido de Mtep, tratado como estimativa); desde 1970, Energy Institute (produção comercializada)."}
    ],
    "resumo": [
-    ["Produção","<i>Statistical Review of World Energy</i> 2026 (Energy Institute, EI), 1965–2025. Antes de 1965, The Shift Data Portal; gás de 1955–1969 estimado a partir da OPEP. Omã e Bahrein incluem estimativas."],
+    ["Produção","<i>Statistical Review of World Energy</i> 2026 (Energy Institute, EI), 1965–2025. Antes de 1965, The Shift Data Portal; o gás de 1955–1969, também do Shift, entra como estimativa. Omã e Bahrein incluem estimativas."],
     ["Empresas e campos","Saudi Aramco, NIOC, SOMO, KPC, ADNOC, QatarEnergy, PDO e Bapco; valores aproximados."],
     ["Preços e câmbio","Brent: Energy Institute (até 1986) e EIA (preço mensal, desde 1987); TTF e JKM: EI. Câmbio: FMI e bancos centrais (aproximado)."],
     ["Comércio","OPEP (<i>Annual Statistical Bulletin</i>), IEA, EI, JODI, Kpler e GIIGNL (GNL); por país, sempre aproximado."],

@@ -174,7 +174,7 @@ Não há fonte pública na base para: fluxo médio anual de dutos (o GEM dá cap
 | Produção de petróleo | kbpd | 1912–1964 | The Shift Data Portal (antes de 1965 para petróleo e de 1970 para gás); Energy Institute depois | B |
 | Produção de petróleo | kbpd | 1965–2025 | Energy Institute, Statistical Review of World Energy 2026 | A |
 | Produção de petróleo | kbpd | 2026 | EIA, Short-Term Energy Outlook, dezembro de 2026 (projeção) | C |
-| Produção de gás | Mm³/d | 1955–1969 | OPEP — Annual Statistical Bulletin | C |
+| Produção de gás | Mm³/d | 1955–1969 | The Shift Data Portal (antes de 1965 para petróleo e de 1970 para gás); Energy Institute depois | C |
 | Produção de gás | Mm³/d | 1970–2025 | Energy Institute, Statistical Review of World Energy 2026 | A |
 | Produção de gás | Mm³/d | 2026 | Gás em 2026: sem projeção do EIA | C |
 | Preço do petróleo | US$/barril | 1900–1986 | Energy Institute, Statistical Review of World Energy 2026 | A |
