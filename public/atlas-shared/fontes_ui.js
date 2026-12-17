@@ -54,6 +54,8 @@ window.FontesUI=(function(){
   });
   if(!series.length)return;
   var gx=g.append("g").attr("class","cob"),h=3;
+  // a faixa fica acima da plotagem: precisa de um grupo FORA do recorte (clip-path) da área do gráfico
+  var gb=d3.select(g.node().ownerSVGElement).append("g").attr("class","cob-bar");
   function edge(y){return x(Math.min(b,Math.max(a,y)));}
   series.forEach(function(s,i){
    var vistos=0,ant=null;
@@ -63,13 +65,13 @@ window.FontesUI=(function(){
     var x0=edge(r[0]-.5),x1=edge(r[1]+.5),t=TIPO[r[3]]||TIPO.conf;
     if(x1-x0<2)x0=x1-2;
     // tons alternados: dois trechos vizinhos nunca têm a mesma cara, mesmo sendo os dois oficiais
-    gx.append("rect").attr("x",x0).attr("width",x1-x0).attr("y",yTop-series.length*(h+1)-1+i*(h+1)).attr("height",h).attr("fill",t.c).attr("fill-opacity",vistos++%2?.6:.95)
+    gb.append("rect").attr("x",x0).attr("width",x1-x0).attr("y",yTop-series.length*(h+1)-1+i*(h+1)).attr("height",h).attr("fill",t.c).attr("fill-opacity",vistos++%2?.6:.95)
      .append("title").text(dica(s,r));
     // traço de quebra onde a fonte muda
     if(prev&&prev[1]+1===r[0]&&prev[2]!==r[2]&&r[0]>a){
      var xb=edge(r[0]-.5),y0=yTop-series.length*(h+1)-1+i*(h+1);
-     gx.append("rect").attr("x",xb-1).attr("width",2).attr("y",y0-2).attr("height",h+4).attr("fill",C("--bg")).attr("pointer-events","none");
-     gx.append("rect").attr("x",xb-4).attr("width",8).attr("y",y0-3).attr("height",h+6).attr("fill","transparent").attr("class","cob-q")
+     gb.append("rect").attr("x",xb-1).attr("width",2).attr("y",y0-2).attr("height",h+4).attr("fill",C("--bg")).attr("pointer-events","none");
+     gb.append("rect").attr("x",xb-4).attr("width",8).attr("y",y0-3).attr("height",h+6).attr("fill","transparent").attr("class","cob-q")
       .append("title").text(quebraTxt(s,prev,r));
     }
    });

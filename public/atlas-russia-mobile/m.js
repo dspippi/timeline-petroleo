@@ -876,7 +876,7 @@ function buildChips(){const el=$("#chips2");let h="";
  else if(CM==="t")h+=tg("net","Saldo");
  else if(CFUEL==="o")h+=tg("p","Brent")+tg("fx","Câmbio");
  else h+=tg("eu","Gás UE")+tg("jkm","GNL Ásia");
- el.innerHTML=h;
+ el.innerHTML=h;if(window.SerMenuM)SerMenuM(el);
  document.querySelectorAll("#chips1 button").forEach(x=>x.classList.toggle("on",x.dataset.m===CM));}
 $("#chips1").onclick=e=>{const b=e.target.closest("button");if(!b||!b.dataset.m)return;CM=b.dataset.m;SK_SEL=null;if(CM==="w"&&!WPD)wpLoad();buildChips();chart();};
 $("#chips2").onclick=e=>{const b=e.target.closest("button");if(!b)return;

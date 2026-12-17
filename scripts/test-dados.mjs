@@ -121,6 +121,17 @@ for (const f of ["index.html", "extras.js"]) ok(!/Mtep/.test(rd(`public/atlas-mu
   ok(!/\b(1[89]\d\d|20\d\d)\b/.test(ui), "fontes_ui.js: ano escrito no código; a flag e a faixa devem ler anos e fontes do registro (fontes.js)");
   ok(!/\b(BACI|Energy Institute|ANP|EIA|OPEP|Petrobras)\b/.test(ui), "fontes_ui.js: nome de fonte escrito no código; use o registro");
 }
+// A faixa de fontes tem de ficar FORA do grupo recortado (clip-path) do gráfico, senão some acima da plotagem
+{
+  const ui = rd("public/atlas-shared/fontes_ui.js");
+  ok(/cob-bar/.test(ui) && /ownerSVGElement/.test(ui), "fontes_ui.js: a faixa de cobertura precisa ser desenhada fora do grupo recortado (cob-bar)");
+  const cm = rd("public/atlas-shared/chart_menu.js");
+  ok(/SerMenuM/.test(cm) && /\.chartbar/.test(cm), "chart_menu.js: menu de séries ausente");
+  for (const id of ["brasil", "eua", "russia", "oriente-medio"]) {
+    ok(/chart_menu\.js/.test(rd(`public/atlas-${id}/index.html`)), `atlas-${id}: não carrega chart_menu.js (menu de séries)`);
+    ok(/chart_menu\.js/.test(rd(`public/atlas-${id}-mobile/index.html`)) && /SerMenuM\(el\)/.test(rd(`public/atlas-${id}-mobile/m.js`)), `atlas-${id}-mobile: menu de séries não ligado`);
+  }
+}
 // Flag de origem: todo gráfico de série carrega a flag, toda fonte usada nele tem sigla
 // e todo trecho estimado ou a conferir tem o "como estimamos" (campo texto da série).
 {
