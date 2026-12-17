@@ -115,6 +115,26 @@ for (const id of Object.keys(REG.atlas)) {
   ok(/kbpd/.test(REG.atlas[id].celular.s) && /Mm³\/d/.test(REG.atlas[id].celular.s), `${id}: ⓘ do celular sem kbpd ou Mm³/d`);
 }
 for (const f of ["index.html", "extras.js"]) ok(!/Mtep/.test(rd(`public/atlas-mundo/${f}`)), `atlas-mundo/${f}: rótulo em Mtep`);
+// Flag de origem: todo gráfico de série carrega a flag, toda fonte usada nele tem sigla
+// e todo trecho estimado ou a conferir tem o "como estimamos" (campo texto da série).
+{
+  const R = JSON.parse(rd("data/canonical/registry.json"));
+  const doGrafico = /^(OIL|OILT|GAS|GAST|PRICE|FX|TTOTO|TTOTG|COMP|BAS|BASG|FLD|FLDG|WORLD)$|^BAS:[og]:/;
+  for (const [id, A] of Object.entries(R.atlas)) {
+    for (const suf of ["", "-mobile"]) {
+      const h = rd(`public/atlas-${id}${suf}/index.html`);
+      ok(/fontes\.js/.test(h) && /fontes_ui\.js/.test(h) && /id="chart"/.test(h), `atlas-${id}${suf}: gráfico de série sem a flag de origem (fontes.js + fontes_ui.js)`);
+    }
+    for (const [k, s] of Object.entries(A.series)) {
+      if (!doGrafico.test(k)) continue;
+      for (const [a, b, c, t] of s.anos) {
+        ok(A.fontes[c] && A.fontes[c].s, `${id}: fonte ${c} (série ${k}) sem sigla "s" para a flag de origem`);
+        if (t === "est" || t === "conf") ok(s.texto && s.texto[a], `${id} ${k} ${a}–${b}: trecho ${t} sem método (campo texto) para a flag de origem`);
+      }
+    }
+  }
+}
+
 // 9) TSRC × fontes.js × index.html × celular
 for (const id of Object.keys(REG.atlas)) {
   const data = rd(`public/atlas-${id}/data.js`), h = rd(`public/atlas-${id}/index.html`), m = rd(`public/atlas-${id}-mobile/m.js`);
