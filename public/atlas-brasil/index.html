@@ -2161,7 +2161,7 @@ function chartDraw(){lastHoverY=null;if(hovChartRaf){cancelAnimationFrame(hovCha
  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
  const compactWs3=document.body.classList.contains("ws3")&&!document.body.classList.contains("chart-fs");
  const small=W<620,tinyH=H<145;const F=FZ,Ef=Math.min(F,Math.max(0.68,W/(compactWs3?500:560)));const fs=compactWs3?Math.max(9.5,Math.min(11.5,11*Ef)):Math.max(10.5,12.5*Ef);const cw=fs*0.58;
- const unitH=tinyH?Math.round(fs+8):Math.round(fs+12);
+ const unitH=(tinyH?Math.round(fs+8):Math.round(fs+12))+(window.CobH?CobH():0);
  const oW=FU==="g"?0:5.4*cw,gW=(gMax>0||WM==="g")?5.0*cw:0;
  const m={t:unitH,r:(!WM&&(showGasPx||showBrent))?Math.max(30,Math.round(5.2*cw)+10):10,b:tinyH?Math.round(12+8*Ef):Math.round((compactWs3?13:16)+(compactWs3?10:13)*Ef),l:Math.max(30,6+gW+(gW&&oW?8:2)+oW+2)};const oX=m.l-6-gW-(gW?8:0);
  if(H<44||W-m.l-m.r<24)return;
@@ -2204,7 +2204,7 @@ function chartDraw(){lastHoverY=null;if(hovChartRaf){cancelAnimationFrame(hovCha
   ChartStyle.mutedText(ar.selectAll("text"),C);
  }
  al.select(".domain").remove();
- const hy=m.t-9;
+ const hy=m.t-9-(window.CobH?CobH():0);
  if(FU!=="g")g.append("text").attr("x",oX>=28?oX:2).attr("y",hy).attr("text-anchor",oX>=28?"end":"start").attr("font-size",fs).attr("font-weight",700).attr("fill",C("--chOil")).text(WB?"% da produção mundial":"kbpd");
  if(gMax>0||WM==="g")g.append("text").attr("x",m.l-6).attr("y",hy).attr("text-anchor","end").attr("font-size",fs).attr("font-weight",700).attr("fill",C("--chGasTx")).text(WB?"% da produção mundial":WM?(WM==="o"?"kbpd":"Mm³/d"):"Mm³/d");
  const rLab=WM?"":showGasPx?"Gás US$/MMBtu":showBrent?"Brent US$/barril":"";

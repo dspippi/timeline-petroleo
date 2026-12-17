@@ -38,6 +38,13 @@ window.FontesUI=(function(){
  var so=store();
 
  /* ---------- gráfico ---------- */
+ function linhasCob(){
+  var S=srcs(),n=0;
+  [["oil","cOil"],["oilT","cOilT"],["gas","cGas"]].forEach(function(p){var i=document.getElementById(p[1]);if(i&&i.checked&&S[KEY[p[0]]])n++;});
+  return n;
+ }
+ // altura que o gráfico reserva acima da área de plotagem para a faixa (0 se não houver)
+ window.CobH=function(){var n=linhasCob();return n?n*4+1:0;};
  function cobertura(g,x,yTop,yBot,C,rng){
   if(!rng||!rng.length)return;
   var S=srcs(),a=rng[0],b=rng[rng.length-1],series=[];
@@ -56,11 +63,11 @@ window.FontesUI=(function(){
     var x0=edge(r[0]-.5),x1=edge(r[1]+.5),t=TIPO[r[3]]||TIPO.conf;
     if(x1-x0<2)x0=x1-2;
     // tons alternados: dois trechos vizinhos nunca têm a mesma cara, mesmo sendo os dois oficiais
-    gx.append("rect").attr("x",x0).attr("width",x1-x0).attr("y",yTop+i*(h+1)).attr("height",h).attr("fill",t.c).attr("fill-opacity",vistos++%2?.6:.95)
+    gx.append("rect").attr("x",x0).attr("width",x1-x0).attr("y",yTop-series.length*(h+1)-1+i*(h+1)).attr("height",h).attr("fill",t.c).attr("fill-opacity",vistos++%2?.6:.95)
      .append("title").text(dica(s,r));
     // traço de quebra onde a fonte muda
     if(prev&&prev[1]+1===r[0]&&prev[2]!==r[2]&&r[0]>a){
-     var xb=edge(r[0]-.5),y0=yTop+i*(h+1);
+     var xb=edge(r[0]-.5),y0=yTop-series.length*(h+1)-1+i*(h+1);
      gx.append("rect").attr("x",xb-1).attr("width",2).attr("y",y0-2).attr("height",h+4).attr("fill",C("--bg")).attr("pointer-events","none");
      gx.append("rect").attr("x",xb-4).attr("width",8).attr("y",y0-3).attr("height",h+6).attr("fill","transparent").attr("class","cob-q")
       .append("title").text(quebraTxt(s,prev,r));
@@ -195,7 +202,7 @@ window.FontesUI=(function(){
   var casa=cel?document.getElementById("chartv"):document.getElementById("fig");
   if(!svg||!casa)return;
   var st=document.createElement("style");
-  st.textContent=".src-flag{position:absolute;z-index:6;display:flex;align-items:center;gap:5px;max-width:62%;background:var(--bg,#fff);border:1px solid var(--line,#8884);color:var(--mute,#667);border-radius:999px;padding:2px 9px 2px 7px;font:500 11px/1.5 system-ui,sans-serif;cursor:pointer;opacity:.9;transition:opacity .15s,color .15s}"+
+  st.textContent=".src-row{display:flex;justify-content:flex-end;padding:1px 2px 3px;min-height:0}.src-row .src-flag{position:static!important;max-width:100%}.src-flag{position:absolute;z-index:6;display:flex;align-items:center;gap:5px;max-width:62%;background:var(--bg,#fff);border:1px solid var(--line,#8884);color:var(--mute,#667);border-radius:999px;padding:2px 9px 2px 7px;font:500 11px/1.5 system-ui,sans-serif;cursor:pointer;opacity:.9;transition:opacity .15s,color .15s}"+
    ".src-flag[hidden],.src-pop[hidden]{display:none}.src-flag:hover,.src-flag.open{opacity:1;color:var(--ink,#222)}"+
    ".src-flag span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.src-flag i{width:7px;height:7px;border-radius:50%;flex:none;background:#2e8b57}"+
    ".src-flag.mix i{background:linear-gradient(90deg,#2e8b57 50%,#d08a00 50%)}.src-flag.est i{background:#d08a00}.src-flag.reg i{background:#8a8f98}"+
@@ -214,7 +221,10 @@ window.FontesUI=(function(){
   if(getComputedStyle(casa).position==="static")casa.style.position="relative";
   var zr=cel&&document.getElementById("zr");
   if(zr){b.style.position="relative";b.style.maxWidth="none";b.style.minWidth="0";b.style.flex="0 1 auto";zr.insertAdjacentElement("afterend",b);}
-  else casa.appendChild(b);
+  else{
+   var lin=document.createElement("div");lin.className="src-row";
+   casa.parentElement.insertBefore(lin,casa);lin.appendChild(b);
+  }
   document.body.appendChild(p);
   var fixo=false,t0=null,ult="";
   function posiciona(){
@@ -235,7 +245,6 @@ window.FontesUI=(function(){
    if(vazio){fecha();return;}
    var q=rotuloFlag(ts,v.y),h=detalhe(ts,v),k=q.join("|")+h;
    if(k!==ult){ult=k;b.className="src-flag "+q[1]+(p.hidden?"":" open");b.innerHTML="<i></i><span>"+esc(q[0])+"</span>";b.setAttribute("aria-label","Origem do dado: "+q[0]);p.innerHTML=h;if(!p.hidden)posiciona();}
-   if(!cel){b.style.top="-3px";b.style.right="6px";}
   }
   var ag=null;function agenda(){if(ag)return;ag=setTimeout(function(){ag=null;atualiza();},80);}
   new MutationObserver(agenda).observe(svg,{childList:true,attributes:true,subtree:true});
