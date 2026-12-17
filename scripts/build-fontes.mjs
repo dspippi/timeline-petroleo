@@ -149,11 +149,22 @@ function docMd(R) {
     L.push("");
   }
   L.push(
-    "## Como atualizar",
+    "## Como atualizar (a flag, a faixa e as quebras seguem sozinhas)",
     "",
-    `1. Mude \`${REG_PATH}\` (uma fonte ou uma série por linha). Em \`anos\`, cada intervalo é \`[desde, até, código, tipo]\`, com um quinto item opcional para forçar o nível.`,
-    "2. Rode `node scripts/build-fontes.mjs` e depois `npm run test:dados`.",
-    "3. Se você editou um `fontes.js` à mão, `node scripts/build-fontes.mjs --importar` traz a edição para o registro.",
+    "A fonte de cada número vive em um só lugar: `" + REG_PATH + "`. A flag de origem do gráfico, a faixa de cobertura, as quebras de fonte, os textos \"Como estimamos\", a página `/sources`, o botão Fontes dos atlas, o ⓘ do celular e este documento são lidos ou gerados dele. Nenhum ano, fonte ou texto fica escrito no código dos atlas.",
+    "",
+    `1. Mude \`${REG_PATH}\` (uma fonte ou uma série por linha). Em \`anos\`, cada intervalo é \`[desde, até, código, tipo]\`, com um quinto item opcional para forçar o nível. Trocar a fonte de uma série é editar o trecho: o ano de corte e o código novo.`,
+    "2. Todo trecho `est` (estimativa) ou `conf` (a conferir) precisa de um texto em `texto`, indexado pelo primeiro ano do trecho: é o \"Como estimamos\" mostrado na flag. Toda fonte usada em série de gráfico precisa de uma sigla `s` (aparece na flag).",
+    "3. Rode `node scripts/build-fontes.mjs`. Ele regenera os `fontes.js`, os `breaks.js`, a tabela por situação, este `.md`, o bloco \"Dados\" do botão Fontes e o `SRC` do celular. A faixa de cobertura, a flag e os traços de mudança de fonte são desenhados a partir disso.",
+    "4. Rode `npm run test:dados`. Ele falha se algum arquivo gerado estiver fora de sincronia com o registro, se um ano com valor em `data.js` não tiver fonte no registro, se um trecho estimado não tiver \"Como estimamos\", se uma fonte de gráfico não tiver sigla, ou se o código da flag voltar a ter ano ou fonte escritos à mão.",
+    "5. Nunca edite um `fontes.js` à mão. Se editou, `node scripts/build-fontes.mjs --importar` traz a edição para o registro (só fontes e séries; quebras, resumo e celular se editam no registro).",
+    "",
+    "### O que continua manual",
+    "",
+    "- Decidir e registrar a fonte de um número novo no registro, e o texto \"Como estimamos\" quando for estimativa.",
+    "- O texto das quebras de série (`quebras`), do resumo do botão Fontes (`resumo`) e do ⓘ do celular (`celular`): são prosa escrita à mão no registro.",
+    "- Os valores em si nos `data.js` (o gerador não calcula números) e os hashes das bases em `manifest.json` (`--manifest`).",
+    "- Gráficos novos: o componente `public/atlas-shared/fontes_ui.js` precisa saber quais séries do registro cada aba usa. Uma série nova só entra na flag depois de mapeada lá.",
     ""
   );
   return L.join("\n");

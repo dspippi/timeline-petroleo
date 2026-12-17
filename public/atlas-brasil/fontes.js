@@ -19,7 +19,8 @@ var FONTES={
  "REL":{"n":"Relatórios anuais das operadoras (Petrobras, Shell, Equinor, TotalEnergies, PRIO, Brava, Eneva, Galp, Repsol, CNOOC, CNPC) e boletins da ANP","d":"Âncoras de produção por bacia, campo e empresa; anos intermediários interpolados e reconciliados ao total nacional.","s":"Relatórios"},
  "CAP":{"n":"Estimativa do atlas pela capacidade nominal do duto, balanço regional e publicações das transportadoras (TBG, TAG, NTS, Transpetro)","d":"Fluxo médio anual estimado para dutos sem série pública completa (GASBOL usa dado publicado/EI)."},
  "BACI":{"n":"CEPII — BACI, versão 202601 (HS92)","d":"Comércio bilateral 1995–2024, conciliado pelo CEPII a partir das declarações de exportadores e importadores ao UN Comtrade. Petróleo bruto HS 2709 (7,33 barris/t), derivados HS 2710 (7,63 barris/t) e GNL HS 271111. O atlas usa o BACI para dividir por país; onde há total oficial, o total é o oficial. Método: docs/comercio-baci.md.","s":"BACI"},
- "TRD":{"n":"Comércio por país: fonte do ano no quadro TSRC de data.js","d":"Veja a coluna “Fonte do ano”."}
+ "TRD":{"n":"Comércio por país: fonte do ano no quadro TSRC de data.js","d":"Veja a coluna “Fonte do ano”."},
+ "ATL":{"n":"Estimativa do atlas","d":"Valor calculado pelo atlas, sem série oficial por trás. O texto \"Como estimamos\" de cada trecho diz como foi feito.","s":"Atlas"}
 };
 var SERIES_SRC={
  "OIL":[[1939,1952,"IBGE","of","A"],[1953,1964,"PETRO","of","A"],[1965,2025,"EI","of","A"],[2026,2026,"STEO","est","C"]],
@@ -37,7 +38,8 @@ var SERIES_SRC={
  "FLD":[[1939,1940,"REL","est","C"],[1941,2025,"ANPPOCO","of","A"],[2026,2026,"ANPPOCO","est","C"]],
  "BASG":[[1939,2005,"REL","est","C"],[2006,2025,"ANPPOCO","of","A"],[2026,2026,"ANPPOCO","est","C"]],
  "FLDG":[[1939,2005,"REL","est","C"],[2006,2025,"ANPPOCO","of","A"],[2026,2026,"ANPPOCO","est","C"]],
- "WORLD":[[1900,1964,"OWID","of","B"],[1965,2025,"EI","of","A"],[2026,2026,"EI","est","C"]]
+ "WORLD":[[1900,1964,"OWID","of","B"],[1965,2025,"EI","of","A"],[2026,2026,"EI","est","C"]],
+ "TPAIS":[[1960,1994,"ATL","est","C"],[1995,2024,"BACI","of","A"],[2025,2025,"EI","of","A"]]
 };
 /* SERIES_TXT: série → { primeiro ano do trecho: explicação em linguagem corrente, mostrada na faixa de cobertura } */
 var SERIES_TXT={
@@ -51,6 +53,7 @@ var SERIES_TXT={
  "FLD":{"1939":"Não há série oficial completa para esses anos. Partimos de valores conhecidos em alguns anos (relatórios da época) e interpolamos os anos do meio.","2026":"O ano não fechou. É a média de janeiro a setembro de 2026 dos dados por poço da ANP."},
  "BASG":{"1939":"Não há série oficial completa para esses anos. Partimos de valores conhecidos em alguns anos (relatórios das operadoras e boletins da ANP) e interpolamos os anos do meio.","2026":"O ano não fechou. É a média dos meses de 2026 já publicados pela ANP, por poço."},
  "FLDG":{"1939":"Não há série oficial completa para esses anos. Partimos de valores conhecidos em alguns anos (relatórios das operadoras e boletins da ANP) e interpolamos os anos do meio.","2026":"O ano não fechou. É a média dos meses de 2026 já publicados pela ANP, por poço."},
- "WORLD":{"2026":"Projeção para o ano. O petróleo do total mundial, dos blocos, do Brasil e dos países do Golfo segue a previsão da EIA de dezembro de 2026. Os demais valores são o dado de 2025 vezes a variação de uma estimativa antiga do atlas, e alguns países ficam sem valor."}
+ "WORLD":{"2026":"Projeção para o ano. O petróleo do total mundial, dos blocos, do Brasil e dos países do Golfo segue a previsão da EIA de dezembro de 2026. Os demais valores são o dado de 2025 vezes a variação de uma estimativa antiga do atlas, e alguns países ficam sem valor."},
+ "TPAIS":{"1960":"A base por país (BACI) começa em 1995. Antes disso, a divisão entre países parceiros é uma estimativa do atlas, sem série oficial por país."}
 };
 function srcAt(key,y){var a=SERIES_SRC[key]||[];for(var i=0;i<a.length;i++)if(y>=a[i][0]&&y<=a[i][1])return {k:a[i][2],t:a[i][3],n:a[i][4]};return null;}

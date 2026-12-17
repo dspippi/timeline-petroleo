@@ -2057,7 +2057,7 @@ applyChartMode(PERSIST_UI?(store.get("atlasBrChartMode")||"below"):"below");
 // ---------- GRÁFICO ----------
 const KO=20.08,KG=1000/365;
 const CH_MIN=1858,CH_SPAN=2026-CH_MIN;
-const ch=d3.select("#chart");let lockYear=null,FROM=1953,TO=2026,HOVER=false,DRAG=null,lastHoverY=null,hovChartRaf=0,hovChartEv=null,_ctipEl=null,_ctipKey=null,_ctipGeom=null;let CMODE="",CF="o";window.ATLAS_CH={fromTo:()=>[FROM,TO],setRange:(a,b)=>setRange(a,b),modo:()=>CMODE,interp:interp,KO:KO,KG:KG};
+const ch=d3.select("#chart");let lockYear=null,FROM=1953,TO=2026,HOVER=false,DRAG=null,lastHoverY=null,hovChartRaf=0,hovChartEv=null,_ctipEl=null,_ctipKey=null,_ctipGeom=null;let CMODE="",CF="o";window.ATLAS_CH={fromTo:()=>[FROM,TO],setRange:(a,b)=>setRange(a,b),modo:()=>CMODE,year:()=>YEAR,hover:()=>lastHoverY,interp:interp,KO:KO,KG:KG};
 function syncBar(){const FU=CMODE?CF:"";document.querySelectorAll("#chartSec .chartbar label.op,#chartSec .chartbar label.gp").forEach(l=>l.style.display=CMODE==="w"?"none":"");document.querySelectorAll("#chartSec .chartbar label.ser").forEach(l=>l.hidden=!!FU);document.querySelectorAll("#chartSec .chartbar label.op").forEach(l=>l.hidden=FU==="g");document.querySelectorAll("#chartSec .chartbar label.gp").forEach(l=>l.hidden=FU!=="g");document.querySelectorAll("#chartSec .chartbar label.tp").forEach(l=>l.hidden=CMODE!=="t");$("#cfuel").hidden=!CMODE;$("#cwv").hidden=CMODE!=="w";$("#chartSec").classList.toggle("bmode",!!CMODE);}
 let WPD=null,WPL=null;const wpLoad=()=>WPL||(WPL=fetch("../atlas-shared/world_prod.json?v=sh3").then(r=>r.json()).then(d=>{WPD=d;chartDraw();if(window.__atlasWorldColDraw)window.__atlasWorldColDraw();}).catch(()=>{WPL=null;}));
 wpLoad();

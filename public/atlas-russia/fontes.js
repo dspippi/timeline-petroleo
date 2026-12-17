@@ -26,7 +26,8 @@ var FONTES={
  "NR":{"n":"Fonte não registrada no código","d":"Valor em uso no atlas sem a origem anotada; a conferir.","s":"Sem fonte"},
  "GZA":{"n":"Relatórios anuais do Grupo Gazprom; Interfax (2025)","d":"Campos da Gazprom em 2022–2025, ajustados à produção anual do grupo (514,8 bcm em 2021; 412,6 em 2022; 359,0 em 2023; 416,2 em 2024; ≈ 405 em 2025). Motivo: com o gás nacional na base do Energy Institute, a soma dos campos passava do total do país, porque esses campos não caíam após o corte das vendas à Europa. A proporção entre os campos foi mantida; Chayandinskoye, Kovykta e Kirinskoye ficaram fora do ajuste."},
  "BACI":{"n":"CEPII — BACI, versão 202601 (HS92)","d":"Comércio bilateral 1995–2024, conciliado pelo CEPII a partir das declarações de exportadores e importadores ao UN Comtrade. Petróleo bruto HS 2709 (7,33 barris/t), derivados HS 2710 (7,63 barris/t) e GNL HS 271111. O atlas usa o BACI para dividir por país; onde há total oficial, o total é o oficial. Método: docs/comercio-baci.md.","s":"BACI"},
- "TRD":{"n":"Comércio por país: fonte do ano no quadro TSRC de data.js","d":"Veja a coluna “Fonte do ano”."}
+ "TRD":{"n":"Comércio por país: fonte do ano no quadro TSRC de data.js","d":"Veja a coluna “Fonte do ano”."},
+ "ATL":{"n":"Estimativa do atlas","d":"Valor calculado pelo atlas, sem série oficial por trás. O texto \"Como estimamos\" de cada trecho diz como foi feito.","s":"Atlas"}
 };
 var SERIES_SRC={
  "OIL":[[1960,1984,"NKR70","conf","D"],[1985,2025,"EI","of","A"],[2026,2026,"EI","est","C"]],
@@ -42,7 +43,8 @@ var SERIES_SRC={
  "COMP":[[1879,1920,"LIT","est","C"],[1993,2025,"REL","est","C"]],
  "BAS":[[1871,2025,"REL","est","C"]],
  "FLD":[[1806,2026,"REL","est","C"]],
- "WORLD":[[1900,1964,"OWID","of","B"],[1965,2025,"EI","of","A"],[2026,2026,"EI","est","C"]]
+ "WORLD":[[1900,1964,"OWID","of","B"],[1965,2025,"EI","of","A"],[2026,2026,"EI","est","C"]],
+ "TPAIS":[[1955,1994,"ATL","est","C"],[1995,2024,"BACI","of","A"],[2025,2025,"EI","of","A"]]
 };
 /* SERIES_TXT: série → { primeiro ano do trecho: explicação em linguagem corrente, mostrada na faixa de cobertura } */
 var SERIES_TXT={
@@ -55,6 +57,7 @@ var SERIES_TXT={
  "COMP":{"1879":"Não há série por empresa. A Branobel, dos irmãos Nobel, é estimada em cerca de 15% a 20% do petróleo do Império, conforme a literatura.","1993":"Não há série oficial por empresa. Partimos de valores conhecidos em alguns anos (relatórios das empresas e imprensa especializada), interpolamos os anos do meio e ajustamos ao total nacional. “Outras” completa o total."},
  "BAS":{"1871":"Não há série oficial completa para esses anos. Partimos de valores conhecidos em alguns anos (relatórios e literatura especializada) e interpolamos os anos do meio."},
  "FLD":{"1806":"Não há série oficial completa para esses anos. Partimos de valores conhecidos em alguns anos (relatórios e literatura especializada) e interpolamos os anos do meio."},
- "WORLD":{"2026":"Projeção para o ano. O petróleo do total mundial, dos blocos, do Brasil e dos países do Golfo segue a previsão da EIA de dezembro de 2026. Os demais valores são o dado de 2025 vezes a variação de uma estimativa antiga do atlas, e alguns países ficam sem valor."}
+ "WORLD":{"2026":"Projeção para o ano. O petróleo do total mundial, dos blocos, do Brasil e dos países do Golfo segue a previsão da EIA de dezembro de 2026. Os demais valores são o dado de 2025 vezes a variação de uma estimativa antiga do atlas, e alguns países ficam sem valor."},
+ "TPAIS":{"1955":"A base por país (BACI) começa em 1995. Antes disso, a divisão entre países parceiros é uma estimativa do atlas, sem série oficial por país."}
 };
 function srcAt(key,y){var a=SERIES_SRC[key]||[];for(var i=0;i<a.length;i++)if(y>=a[i][0]&&y<=a[i][1])return {k:a[i][2],t:a[i][3],n:a[i][4]};return null;}

@@ -1920,7 +1920,7 @@ applyChartMode(PERSIST_UI?(store.get("atlasChartMode")||(store.get("atlasChart")
 // Conversões (só para FLOW e comércio, que seguem em Mt/ano e bcm/ano): 1 Mt/ano ≈ 20,08 kbpd (7,33 barris por tonelada); 1 bcm/ano = 1.000/365 milhões de m³/d. A produção (OIL, GAS, COMPPROD) já é guardada em kbpd e Mm³/d.
 const KO=20.08,KG=1000/365;
 const CH_MIN=1870,CH_SPAN=2026-CH_MIN;
-const ch=d3.select("#chart");let lockYear=null,FROM=1965,TO=2026,HOVER=false,DRAG=null,lastHoverY=null,hovChartRaf=0,hovChartEv=null,_ctipEl=null,_ctipKey=null,_ctipGeom=null;let CMODE="",CF="o";window.ATLAS_CH={fromTo:()=>[FROM,TO],setRange:(a,b)=>setRange(a,b),modo:()=>CMODE,interp:interp,KO:KO,KG:KG};
+const ch=d3.select("#chart");let lockYear=null,FROM=1965,TO=2026,HOVER=false,DRAG=null,lastHoverY=null,hovChartRaf=0,hovChartEv=null,_ctipEl=null,_ctipKey=null,_ctipGeom=null;let CMODE="",CF="o";window.ATLAS_CH={fromTo:()=>[FROM,TO],setRange:(a,b)=>setRange(a,b),modo:()=>CMODE,year:()=>YEAR,hover:()=>lastHoverY,interp:interp,KO:KO,KG:KG};
 function syncBar(){const FU=CMODE?CF:"";document.querySelectorAll("#chartSec .chartbar label.op,#chartSec .chartbar label.gp").forEach(l=>l.style.display=CMODE==="w"?"none":"");document.querySelectorAll("#chartSec .chartbar label.ser").forEach(l=>l.hidden=!!FU);document.querySelectorAll("#chartSec .chartbar label.op").forEach(l=>l.hidden=FU==="g");document.querySelectorAll("#chartSec .chartbar label.gp").forEach(l=>l.hidden=FU!=="g");document.querySelectorAll("#chartSec .chartbar label.tp").forEach(l=>l.hidden=CMODE!=="t");$("#cfuel").hidden=!CMODE;$("#cwv").hidden=CMODE!=="w";$("#chartSec").classList.toggle("bmode",!!CMODE);}
 // produção mundial por país (Energy Institute via Our World in Data, em kbpd e Mm³/d): pré-carregada para alimentar o gráfico de colunas
 let WPD=null,WPL=null;const wpLoad=()=>WPL||(WPL=fetch("../atlas-shared/world_prod.json?v=sh3").then(r=>r.json()).then(d=>{WPD=d;chartDraw();if(window.__atlasWorldColDraw)window.__atlasWorldColDraw();}).catch(()=>{WPL=null;}));
@@ -2184,7 +2184,7 @@ function chartDraw(){lastHoverY=null;if(hovChartRaf){cancelAnimationFrame(hovCha
  if(CMODE==="w"&&!WPD)g.append("text").attr("x",(m.l+W-m.r)/2).attr("y",(m.t+H-m.b)/2).attr("text-anchor","middle").attr("font-size",fs).attr("fill",C("--mute")).text("Carregando a produção mundial…");
  g.append("line").attr("class","cur").attr("y1",m.t).attr("y2",H-m.b).attr("stroke",C("--ink")).attr("stroke-width",1).style("display","none");
  [["cO","--chOil"],["cT","--chOil"],["cG","--chGas"],["cP","--chBrent"],["cF","--fx"]].forEach(([c,v])=>ChartStyle.dot(g.append("circle").attr("class",c),c).attr("fill",C(v)).style("display","none"));
- const yearAt=e=>{const [mx]=d3.pointer(e);const yv=Math.round(x.invert(mx));return yv<Math.floor(FROM)||yv>Math.ceil(TO)||yv<CH_MIN||yv>2026?null:yv;};
+ const yearAt=e=>{const [mx]=d3.pointer(e,ch.node());const yv=Math.round(x.invert(mx));return yv<Math.floor(FROM)||yv>Math.ceil(TO)||yv<CH_MIN||yv>2026?null:yv;};
  // arrastar desloca o período de forma contínua; roda aproxima/afasta mantendo o ano sob o cursor; clique escolhe o ano (no modo Estudar, move apenas o gráfico sem alterar a timeline do mapa)
  const ppy=(x.range()[1]-x.range()[0])/Math.max(1,TO-FROM);
  ch.style("cursor",TO-FROM<CH_SPAN-0.1?"grab":null);

@@ -310,7 +310,7 @@ const BC=n=>{const i=BASINS.findIndex(b=>b.n===n);return BCOLS[(i<0?0:i)%BCOLS.l
 const cname=k=>k==="outras"?"Outras":(COMP.find(c=>c.k===k)||{n:k}).n.replace(/ \(.*\)$/,"").replace(/ \/ .*/,"");
 const nice=(lo,hi,n=4)=>d3.scaleLinear([lo,hi],[0,1]).nice(n).domain();
 let CHX=null,CHCUR=null,CHW=[0,0],CHL=0,CHR=0;
-window.ATLAS_M=()=>({VIEW,CM,CFUEL,TG,FROM,TO}); // estado do gráfico, lido pela flag de origem (atlas-shared/fontes_ui.js)
+window.ATLAS_M=()=>({VIEW,CM,CFUEL,TG,FROM,TO,YEAR}); // estado do gráfico, lido pela flag de origem (atlas-shared/fontes_ui.js)
 function chart(){if(VIEW!=="chart")return;
  const isSk=CM==="f";
  $("#chart").style.display=isSk?"none":"";

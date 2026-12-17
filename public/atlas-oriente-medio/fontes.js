@@ -18,7 +18,8 @@ var FONTES={
  "CAP":{"n":"Estimativa do atlas pela capacidade dos dutos e balanço regional","d":"Fluxo médio anual aproximado para oleodutos e gasodutos (Dolphin usa dado publicado/EI)."},
  "BACI":{"n":"CEPII — BACI, versão 202601 (HS92)","d":"Comércio bilateral 1995–2024, conciliado pelo CEPII a partir das declarações de exportadores e importadores ao UN Comtrade. Petróleo bruto HS 2709 (7,33 barris/t), derivados HS 2710 (7,63 barris/t) e GNL HS 271111. O atlas usa o BACI para dividir por país; onde há total oficial, o total é o oficial. Método: docs/comercio-baci.md.","s":"BACI"},
  "TRD":{"n":"Comércio por país: BACI 202601 (1995–2024), Energy Institute 2026 e estimativas","d":"Petróleo bruto: total nacional da OPEP (ASB 2026, Table 5.2) dividido por país com o BACI; nos anos em que o BACI soma menos de 60% ou mais de 120% desse total, vale a série anterior (UN Comtrade ou estimativa) ou fica só o total. GNL: total do EI dividido com o BACI. 2025: por região, do EI. A coluna “Fonte do ano” e o botão ⓘ do quadro de comércio dizem qual vale em cada ano."},
- "COMTRADE":{"n":"UN Comtrade (Divisão de Estatística da ONU), comtradeplus.un.org","d":"Petróleo bruto (HS 2709) e gás natural e GNL (HS 271111, 271121), em toneladas, 1988–2024. Exportação declarada pelo país ou, no espelho, importação declarada pelos parceiros. Conversão a 7,33 barris por t e ≈1,36 bcm por Mt de GNL. Não inclui triangulação nem contrabando."}
+ "COMTRADE":{"n":"UN Comtrade (Divisão de Estatística da ONU), comtradeplus.un.org","d":"Petróleo bruto (HS 2709) e gás natural e GNL (HS 271111, 271121), em toneladas, 1988–2024. Exportação declarada pelo país ou, no espelho, importação declarada pelos parceiros. Conversão a 7,33 barris por t e ≈1,36 bcm por Mt de GNL. Não inclui triangulação nem contrabando."},
+ "ATL":{"n":"Estimativa do atlas","d":"Valor calculado pelo atlas, sem série oficial por trás. O texto \"Como estimamos\" de cada trecho diz como foi feito.","s":"Atlas"}
 };
 var SERIES_SRC={
  "OIL":[[1912,1964,"OWID","of","B"],[1965,2025,"EI","of","A"],[2026,2026,"STEO","est","C"]],
@@ -32,7 +33,8 @@ var SERIES_SRC={
  "COMP":[[1912,2025,"REL","est","C"]],
  "BAS":[[1912,2025,"EI","of","A"]],
  "FLD":[[1912,2025,"REL","est","C"]],
- "WORLD":[[1900,1964,"OWID","of","B"],[1965,2025,"EI","of","A"],[2026,2026,"EI","est","C"]]
+ "WORLD":[[1900,1964,"OWID","of","B"],[1965,2025,"EI","of","A"],[2026,2026,"EI","est","C"]],
+ "TPAIS":[[1950,1994,"ATL","est","C"],[1995,2024,"BACI","of","A"],[2025,2025,"EI","of","A"]]
 };
 /* SERIES_TXT: série → { primeiro ano do trecho: explicação em linguagem corrente, mostrada na faixa de cobertura } */
 var SERIES_TXT={
@@ -44,6 +46,7 @@ var SERIES_TXT={
  "TTOTG":{"1970":"Valores aproximados das exportações de gás, montados a partir dos relatórios anuais do GIIGNL (associação dos importadores de GNL)."},
  "COMP":{"1912":"Não há série oficial por empresa. Partimos de valores conhecidos em alguns anos (relatórios das estatais e operadoras), interpolamos os anos do meio e ajustamos ao total nacional. “Outras” completa o total."},
  "FLD":{"1912":"Não há série oficial completa para esses anos. Partimos de valores conhecidos em alguns anos (relatórios das estatais e operadoras) e interpolamos os anos do meio."},
- "WORLD":{"2026":"Projeção para o ano. O petróleo do total mundial, dos blocos, do Brasil e dos países do Golfo segue a previsão da EIA de dezembro de 2026. Os demais valores são o dado de 2025 vezes a variação de uma estimativa antiga do atlas, e alguns países ficam sem valor."}
+ "WORLD":{"2026":"Projeção para o ano. O petróleo do total mundial, dos blocos, do Brasil e dos países do Golfo segue a previsão da EIA de dezembro de 2026. Os demais valores são o dado de 2025 vezes a variação de uma estimativa antiga do atlas, e alguns países ficam sem valor."},
+ "TPAIS":{"1950":"A base por país (BACI) começa em 1995. Antes disso, a divisão entre países parceiros é uma estimativa do atlas, sem série oficial por país."}
 };
 function srcAt(key,y){var a=SERIES_SRC[key]||[];for(var i=0;i<a.length;i++)if(y>=a[i][0]&&y<=a[i][1])return {k:a[i][2],t:a[i][3],n:a[i][4]};return null;}

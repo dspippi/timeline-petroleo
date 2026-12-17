@@ -15,6 +15,7 @@ window.FontesUI=(function(){
  var NOME={oil:"petróleo",gas:"gás",oilT:"petróleo, Império/URSS",gasT:"gás, URSS"};
  var KEY={oil:"OIL",gas:"GAS",oilT:"OILT",gasT:"GAST"};
  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+ function ultimo(){var S=srcs(),m=0;Object.keys(S).forEach(function(k){S[k].forEach(function(r){if(r[1]>m)m=r[1];});});return m;}
  function srcs(){return typeof SERIES_SRC!=="undefined"?SERIES_SRC:{};}
  function fts(){return typeof FONTES!=="undefined"?FONTES:{};}
  function nomeFonte(k,F){F=F||fts();return F[k]?F[k].n:k;}
@@ -24,6 +25,12 @@ window.FontesUI=(function(){
   if(r[3]==="est")return h+"Estimativa\n\nComo estimamos: "+(x||nomeFonte(r[2]));
   if(r[3]==="conf")return h+"Número ainda não conferido na fonte\n\n"+(x||nomeFonte(r[2]));
   return h+(r[3]==="of"&&nivel(r)==="A"?"Dado oficial":"Dado oficial, obtido por fonte intermediária")+"\nFonte: "+nomeFonte(r[2])+(x?"\n\n"+x:"");
+ }
+ // "Mudança de fonte em 1970: OPEP → EI" (+ o aviso do registro, se houver)
+ function quebraTxt(s,p,r){
+  var F=fts(),id=atlasId(),n=function(c){return (F[c]&&F[c].s)||nomeFonte(c);},t="Mudança de fonte em "+r[0]+" ("+NOME[s]+"): "+n(p[2])+" → "+n(r[2])+".";
+  var q=((window.CHART_BREAKS&&CHART_BREAKS.all[id])||[]).filter(function(b){return b.s===s&&b.y===r[0];})[0];
+  return q?t+"\n"+q.t:t;
  }
  function anos(r){return r[0]===r[1]?String(r[0]):r[0]+"–"+r[1];}
  function nivel(r){return r[4]||{of:"A",esp:"B",est:"C",conf:"D"}[r[3]]||"";}
@@ -42,12 +49,22 @@ window.FontesUI=(function(){
   var gx=g.append("g").attr("class","cob"),h=3;
   function edge(y){return x(Math.min(b,Math.max(a,y)));}
   series.forEach(function(s,i){
+   var vistos=0,ant=null;
    S[KEY[s]].forEach(function(r){
+    var prev=ant;ant=r;
     if(r[1]<a||r[0]>b)return;
     var x0=edge(r[0]-.5),x1=edge(r[1]+.5),t=TIPO[r[3]]||TIPO.conf;
     if(x1-x0<2)x0=x1-2;
-    gx.append("rect").attr("x",x0).attr("width",x1-x0).attr("y",yTop+i*(h+1)).attr("height",h).attr("fill",t.c).attr("fill-opacity",.85)
+    // tons alternados: dois trechos vizinhos nunca têm a mesma cara, mesmo sendo os dois oficiais
+    gx.append("rect").attr("x",x0).attr("width",x1-x0).attr("y",yTop+i*(h+1)).attr("height",h).attr("fill",t.c).attr("fill-opacity",vistos++%2?.6:.95)
      .append("title").text(dica(s,r));
+    // traço de quebra onde a fonte muda
+    if(prev&&prev[1]+1===r[0]&&prev[2]!==r[2]&&r[0]>a){
+     var xb=edge(r[0]-.5),y0=yTop+i*(h+1);
+     gx.append("rect").attr("x",xb-1).attr("width",2).attr("y",y0-2).attr("height",h+4).attr("fill",C("--bg")).attr("pointer-events","none");
+     gx.append("rect").attr("x",xb-4).attr("width",8).attr("y",y0-3).attr("height",h+6).attr("fill","transparent").attr("class","cob-q")
+      .append("title").text(quebraTxt(s,prev,r));
+    }
    });
   });
   if(!so)return;
@@ -95,16 +112,17 @@ window.FontesUI=(function(){
   function ck(id){var e=document.getElementById(id);return !!(e&&e.checked);}
   if(cel){
    var M=window.ATLAS_M&&ATLAS_M();if(!M||M.VIEW!=="chart")return null;
-   o.m=M.CM==="s"?"":M.CM==="f"?"fluxos":M.CM;o.f=M.CFUEL;o.a=M.FROM;o.b=M.TO;
+   o.m=M.CM==="s"?"":M.CM==="f"?"fluxos":M.CM;o.f=M.CFUEL;o.a=M.FROM;o.b=M.TO;o.y=M.YEAR;
    o.on={OIL:!!M.TG.o,OILT:!!M.TG.o,GAS:!!M.TG.g,PRICE:!!M.TG.p,FX:!!M.TG.fx};
   }else{
    var A=window.ATLAS_CH;if(!A)return null;
    var fb=document.querySelector("#cfuel button.on"),ft=A.fromTo();
-   o.m=A.modo()==="s"?"fluxos":A.modo();o.f=(fb&&fb.dataset.f)||"o";o.a=ft[0];o.b=ft[1];
+   o.m=A.modo()==="s"?"fluxos":A.modo();o.f=(fb&&fb.dataset.f)||"o";o.a=ft[0];o.b=ft[1];o.y=A.hover&&A.hover()!=null?A.hover():A.year&&A.year();
    o.on={OIL:ck("cOil"),OILT:ck("cOilT"),GAS:ck("cGas"),PRICE:ck("cPrice"),FX:ck("cFx")};
   }
   if(o.m==="fluxos")return null;
-  o.a=Math.floor(o.a);o.b=Math.min(2026,Math.ceil(o.b));
+  o.a=Math.floor(o.a);o.b=Math.min(ultimo(),Math.ceil(o.b));
+  o.y=Math.round(Math.max(o.a,Math.min(o.b,o.y==null?o.b:o.y)));
   return o;
  }
  function series(v){
@@ -117,7 +135,7 @@ window.FontesUI=(function(){
    return r.concat(um("BAS",r.length?"Demais bacias e anos":F+" por bacia"));
   }
   if(v.m==="e")return um(g&&S.FLDG?"FLDG":g&&id==="russia"?"FLD":"COMP",F+" por empresa");
-  if(v.m==="t")return um(g?"TTOTG":"TTOTO","Exportação total de "+F.toLowerCase());
+  if(v.m==="t")return um(g?"TTOTG":"TTOTO","Exportação total de "+F.toLowerCase()).concat(um("TPAIS","Divisão por país"));
   if(v.m==="w")return um("WORLD","Produção por país");
   var out=[];
   [["OIL","Petróleo"],["OILT","Petróleo, Império/URSS"],["GAS","Gás"],["PRICE","Brent",1],["FX","Câmbio",1]].forEach(function(q){if(v.on[q[0]])out=out.concat(um(q[0],q[1],q[2]));});
@@ -129,38 +147,46 @@ window.FontesUI=(function(){
    S[s.k].forEach(function(r){
     var a=Math.max(r[0],v.a),b=Math.min(r[1],v.b);if(a>b)return;
     var x=(T[s.k]||{})[r[0]]||"",key=[a,b,r[2],r[3],x].join("|");
+    var aqui=v.y>=r[0]&&v.y<=r[1];
     // bacias com o mesmo trecho e a mesma fonte viram uma linha só
     if(/^BAS:/.test(s.k)&&idx[key]){idx[key].nomes.push(s.n);return;}
-    var t={nomes:[s.n],a:a,b:b,c:r[2],t:r[3],x:x,sec:s.sec};
+    var t={nomes:[s.n],a:a,b:b,c:r[2],t:r[3],x:x,sec:s.sec,aqui:aqui,de:r[0],ate:r[1]};
     if(/^BAS:/.test(s.k))idx[key]=t;
     out.push(t);
    });
   });
-  if(v.m==="t"&&v.a<1995&&out.length)out.push({nomes:["Divisão por país"],a:v.a,b:Math.min(1994,v.b),c:"",t:"est",x:"A base por país (BACI) começa em 1995. Antes disso, a divisão entre países parceiros é uma estimativa do atlas."});
   return out;
  }
- function rotuloFlag(ts){
-  var base=ts.filter(function(t){return !t.sec;});if(!base.length)base=ts;
-  var anosPor={},ate={},est=false,reg=false,F=fts();
+ // texto da flag: a origem do ano selecionado, olhando só as séries que têm valor nesse ano
+ function rotuloFlag(ts,y){
+  var aq=ts.filter(function(t){return t.aqui;}),base=aq.filter(function(t){return !t.sec;});if(!base.length)base=aq;
+  var of=[],est=false,reg=false,F=fts();
   base.forEach(function(t){
    if(t.t==="est")est=true;else if(t.t==="conf")reg=true;
-   else{var s=(F[t.c]&&F[t.c].s)||t.c;anosPor[s]=(anosPor[s]||0)+t.b-t.a+1;ate[s]=Math.max(ate[s]||0,t.b);}
+   else{var s=(F[t.c]&&F[t.c].s)||t.c;if(of.indexOf(s)<0)of.push(s);}
   });
-  var of=Object.keys(anosPor).sort(function(p,q){return ate[q]-ate[p]||anosPor[q]-anosPor[p];});
-  if(!of.length)return est?["Estimativa ≈","est"]:["Fonte a registrar","reg"];
-  if(est)return [of[0]+" + parte estimada","mix"];
-  if(reg)return [of[0]+" + a registrar","mix"];
-  return [of[0]+(of.length>1?" +"+(of.length-1):""),"ok"];
+  var p=y+" · ";
+  if(!of.length)return [p+(est?"Estimativa ≈":"Fonte a registrar"),est?"est":"reg"];
+  if(est)return [p+of[0]+" + estimativa","mix"];
+  if(reg)return [p+of[0]+" + a registrar","mix"];
+  return [p+of[0]+(of.length>1?" +"+(of.length-1):""),"ok"];
+ }
+ function linha(t,F,pt){
+  var n=t.nomes.length>3?t.nomes.slice(0,3).join(", ")+" e mais "+(t.nomes.length-3):t.nomes.join(", "),f=F[t.c],R=ROT[t.t]||ROT.conf,m;
+  if(t.t==="est")m="<b>Como estimamos:</b> "+esc(t.x||(f?f.d:""));
+  else if(t.t==="conf")m=esc(t.x||(f?f.d:""));
+  else m="Fonte: <b>"+esc(f?f.n:t.c)+"</b>."+(f&&f.d?' <span class="sf-d">'+esc(f.d)+"</span>":"");
+  if(pt&&t.de!=null&&t.de!==t.ate&&t.c)m+='<div class="sf-q">Mesma fonte de '+anos([t.de,t.ate])+".</div>";
+  return '<div class="sf-r'+(pt?" sf-a":"")+'"><div class="sf-t"><span>'+esc(n)+" · "+(pt?"em "+pt:anos([t.a,t.b]))+'</span><span class="sf-n" style="background:'+R[1]+'">'+R[0]+'</span></div><div class="sf-m">'+m+"</div></div>";
  }
  function detalhe(ts,v){
-  var F=fts(),h='<h4>De onde vêm os dados deste gráfico</h4>';
-  ts.forEach(function(t){
-   var n=t.nomes.length>3?t.nomes.slice(0,3).join(", ")+" e mais "+(t.nomes.length-3):t.nomes.join(", "),f=F[t.c],R=ROT[t.t]||ROT.conf,m;
-   if(t.t==="est")m="<b>Como estimamos:</b> "+esc(t.x||(f?f.d:""));
-   else if(t.t==="conf")m=esc(t.x||(f?f.d:""));
-   else m="Fonte: <b>"+esc(f?f.n:t.c)+"</b>."+(f&&f.d?' <span class="sf-d">'+esc(f.d)+"</span>":"");
-   h+='<div class="sf-r"><div class="sf-t"><span>'+esc(n)+" · "+anos([t.a,t.b])+'</span><span class="sf-n" style="background:'+R[1]+'">'+R[0]+'</span></div><div class="sf-m">'+m+"</div></div>";
-  });
+  var F=fts(),aq=ts.filter(function(t){return t.aqui;}),h='<h4>Origem do dado em '+v.y+'</h4>';
+  aq.forEach(function(t){h+=linha(t,F,v.y);});
+  if(!aq.length)h+='<div class="sf-r"><div class="sf-m">Sem dado neste ano nas séries mostradas.</div></div>';
+  h+='<details class="sf-todos"><summary>Todos os períodos do gráfico</summary>';
+  ts.forEach(function(t){h+=linha(t,F,0);});
+  h+="</details>";
+  if(!v.cel&&v.m==="")h+='<div class="sf-r sf-q">Faixa no alto do gráfico: verde = oficial, azul = espelho, âmbar = estimativa, cinza = fonte a registrar. Um traço vertical marca a mudança de fonte, mesmo entre duas fontes oficiais.</div>';
   h+='<div class="sf-r sf-l"><a href="/atlas-'+atlasId()+"/dados.html"+(v.cel?"?from=mobile":"")+'#fontes">Fontes por situação →</a>'+(v.cel?'<button type="button" class="sf-notas">Notas do gráfico</button>':"")+"</div>";
   return h;
  }
@@ -180,6 +206,7 @@ window.FontesUI=(function(){
    ".sf-r{padding:7px 0;border-top:1px solid var(--line,#8883)}.sf-r:first-of-type{border-top:0}"+
    ".sf-t{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:600}.sf-n{flex:none;max-width:52%;font-size:10px;font-weight:700;padding:1px 6px;border-radius:4px;color:#fff}"+
    ".sf-m{margin-top:3px;color:var(--mute,#667)}.sf-m b{color:var(--ink,#222);font-weight:600}.sf-d{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}"+
+   ".sf-a{border-left:3px solid var(--line,#8886);padding-left:8px;margin-left:-2px}.sf-q{margin-top:3px;color:var(--mute,#667);font-size:11px}.sf-todos{border-top:1px solid var(--line,#8883);padding-top:6px;margin-top:2px}.sf-todos>summary{cursor:pointer;color:var(--mute,#667);font-weight:600}"+
    ".sf-l{display:flex;justify-content:space-between;align-items:center;gap:8px}.sf-l a{color:inherit;font-weight:600}.sf-notas{font:inherit;color:inherit;background:none;border:1px solid var(--line,#8884);border-radius:8px;padding:6px 10px;cursor:pointer}";
   document.head.appendChild(st);
   var b=document.createElement("button");b.type="button";b.className="src-flag";b.hidden=true;b.setAttribute("aria-expanded","false");
@@ -206,12 +233,15 @@ window.FontesUI=(function(){
    b.hidden=vazio;
    if(cel&&info)info.style.display=vazio?"":"none";
    if(vazio){fecha();return;}
-   var q=rotuloFlag(ts),h=detalhe(ts,v),k=q.join("|")+h;
+   var q=rotuloFlag(ts,v.y),h=detalhe(ts,v),k=q.join("|")+h;
    if(k!==ult){ult=k;b.className="src-flag "+q[1]+(p.hidden?"":" open");b.innerHTML="<i></i><span>"+esc(q[0])+"</span>";b.setAttribute("aria-label","Origem do dado: "+q[0]);p.innerHTML=h;if(!p.hidden)posiciona();}
    if(!cel){b.style.top="-3px";b.style.right="6px";}
   }
   var ag=null;function agenda(){if(ag)return;ag=setTimeout(function(){ag=null;atualiza();},80);}
-  new MutationObserver(agenda).observe(svg,{childList:true,attributes:true});
+  new MutationObserver(agenda).observe(svg,{childList:true,attributes:true,subtree:true});
+  svg.addEventListener("pointermove",agenda,{passive:true});svg.addEventListener("pointerleave",agenda,{passive:true});
+  document.addEventListener("input",agenda,true);document.addEventListener("keyup",agenda,true);
+  setInterval(function(){if(!document.hidden)agenda();},300);
   document.addEventListener("click",agenda,true);document.addEventListener("change",agenda,true);addEventListener("resize",agenda);
   if(!cel){
    function sai(){if(!fixo){clearTimeout(t0);t0=setTimeout(fecha,250);}}

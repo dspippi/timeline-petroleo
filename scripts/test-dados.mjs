@@ -102,7 +102,7 @@ for (const [id, ks] of Object.entries(NAC)) {
     ok(T && Object.keys(T).length, `${id} ${k}: série não encontrada em data.js`);
     const anos = REG.atlas[id].series[k].anos, sem = [];
     for (const [y, v] of Object.entries(T || {})) if (v > 0 && !anos.some(r => +y >= r[0] && +y <= r[1])) sem.push(+y);
-    if (sem.length) avisos.push(`${id} ${k}: ${sem.length} ano(s) com valor e sem fonte no registro (${Math.min(...sem)}–${Math.max(...sem)})`);
+    ok(!sem.length, `${id} ${k}: ${sem.length} ano(s) com valor em data.js e sem fonte no registro (${Math.min(...sem)}–${Math.max(...sem)}); registre o trecho em data/canonical/registry.json`);
   }
 }
 // 8) unidade por tela: petróleo em kbpd e gás em Mm³/d no gráfico, na dados.html e no ⓘ do celular
@@ -115,15 +115,25 @@ for (const id of Object.keys(REG.atlas)) {
   ok(/kbpd/.test(REG.atlas[id].celular.s) && /Mm³\/d/.test(REG.atlas[id].celular.s), `${id}: ⓘ do celular sem kbpd ou Mm³/d`);
 }
 for (const f of ["index.html", "extras.js"]) ok(!/Mtep/.test(rd(`public/atlas-mundo/${f}`)), `atlas-mundo/${f}: rótulo em Mtep`);
+// A flag e a faixa de cobertura leem só o registro: nenhum ano ou fonte escrito no componente
+{
+  const ui = rd("public/atlas-shared/fontes_ui.js").replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+  ok(!/\b(1[89]\d\d|20\d\d)\b/.test(ui), "fontes_ui.js: ano escrito no código; a flag e a faixa devem ler anos e fontes do registro (fontes.js)");
+  ok(!/\b(BACI|Energy Institute|ANP|EIA|OPEP|Petrobras)\b/.test(ui), "fontes_ui.js: nome de fonte escrito no código; use o registro");
+}
 // Flag de origem: todo gráfico de série carrega a flag, toda fonte usada nele tem sigla
 // e todo trecho estimado ou a conferir tem o "como estimamos" (campo texto da série).
 {
   const R = JSON.parse(rd("data/canonical/registry.json"));
-  const doGrafico = /^(OIL|OILT|GAS|GAST|PRICE|FX|TTOTO|TTOTG|COMP|BAS|BASG|FLD|FLDG|WORLD)$|^BAS:[og]:/;
+  const doGrafico = /^(OIL|OILT|GAS|GAST|PRICE|FX|TTOTO|TTOTG|TPAIS|COMP|BAS|BASG|FLD|FLDG|WORLD)$|^BAS:[og]:/;
   for (const [id, A] of Object.entries(R.atlas)) {
     for (const suf of ["", "-mobile"]) {
       const h = rd(`public/atlas-${id}${suf}/index.html`);
       ok(/fontes\.js/.test(h) && /fontes_ui\.js/.test(h) && /id="chart"/.test(h), `atlas-${id}${suf}: gráfico de série sem a flag de origem (fontes.js + fontes_ui.js)`);
+    }
+    ok(/year:\(\)=>YEAR,hover:\(\)=>lastHoverY/.test(rd(`public/atlas-${id}/index.html`)), `atlas-${id}: ATLAS_CH sem year/hover (a flag de origem vale para o ano selecionado)`);
+    ok(/window\.ATLAS_M=\(\)=>\(\{[^}]*YEAR\}\)/.test(rd(`public/atlas-${id}-mobile/m.js`)), `atlas-${id}-mobile: ATLAS_M sem YEAR`);
+    {
     }
     for (const [k, s] of Object.entries(A.series)) {
       if (!doGrafico.test(k)) continue;

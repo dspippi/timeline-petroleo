@@ -120,7 +120,8 @@ window.FONTES_SITUACAO={
    "FLD": "Produção por campo (kbpd e Mm³/d)",
    "BASG": "Produção de gás por bacia (Mm³/d)",
    "FLDG": "Produção de gás por campo (Mm³/d)",
-   "WORLD": "Produção mundial e por país (kbpd e Mm³/d)"
+   "WORLD": "Produção mundial e por país (kbpd e Mm³/d)",
+   "TPAIS": "Divisão do comércio por país (kbpd e Mm³/d)"
   },
   "eua": {
    "OIL": "Produção de petróleo (kbpd)",
@@ -154,7 +155,8 @@ window.FONTES_SITUACAO={
    "BAS:o:Califórnia (San Joaquin / LA)": "Produção de petróleo, Califórnia (San Joaquin / LA) (kbpd)",
    "BAS:g:Califórnia (San Joaquin / LA)": "Produção de gás, Califórnia (San Joaquin / LA) (Mm³/d)",
    "FLD": "Produção por campo (kbpd e Mm³/d)",
-   "WORLD": "Produção mundial e por país (kbpd e Mm³/d)"
+   "WORLD": "Produção mundial e por país (kbpd e Mm³/d)",
+   "TPAIS": "Divisão do comércio por país (kbpd e Mm³/d)"
   },
   "oriente-medio": {
    "OIL": "Produção de petróleo (kbpd)",
@@ -168,7 +170,8 @@ window.FONTES_SITUACAO={
    "COMP": "Produção por empresa (kbpd)",
    "BAS": "Produção por bacia (kbpd e Mm³/d)",
    "FLD": "Produção por campo (kbpd e Mm³/d)",
-   "WORLD": "Produção mundial e por país (kbpd e Mm³/d)"
+   "WORLD": "Produção mundial e por país (kbpd e Mm³/d)",
+   "TPAIS": "Divisão do comércio por país (kbpd e Mm³/d)"
   },
   "russia": {
    "OIL": "Produção de petróleo (kbpd)",
@@ -184,7 +187,8 @@ window.FONTES_SITUACAO={
    "COMP": "Produção por empresa (kbpd)",
    "BAS": "Produção por bacia (kbpd e Mm³/d)",
    "FLD": "Produção por campo (kbpd e Mm³/d)",
-   "WORLD": "Produção mundial e por país (kbpd e Mm³/d)"
+   "WORLD": "Produção mundial e por país (kbpd e Mm³/d)",
+   "TPAIS": "Divisão do comércio por país (kbpd e Mm³/d)"
   }
  }
 };

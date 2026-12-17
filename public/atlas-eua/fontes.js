@@ -20,11 +20,12 @@ var FONTES={
  "REL":{"n":"Relatórios anuais (Form 10-K) das operadoras (ExxonMobil, Chevron, ConocoPhillips, Oxy, EOG, EQT, Expand Energy, Cheniere, Devon, Diamondback, Shell, BP, Venture Global) e boletins estaduais","d":"Âncoras de produção por bacia, campo e empresa; anos intermediários interpolados e reconciliados ao total nacional.","s":"Relatórios"},
  "CAP":{"n":"Estimativa do atlas pela capacidade nominal do duto, balanço regional (EIA/FERC) e relatórios das transportadoras","d":"Fluxo médio anual estimado para oleodutos e gasodutos sem série pública contínua completa."},
  "BACI":{"n":"CEPII — BACI, versão 202601 (HS92)","d":"Comércio bilateral 1995–2024, conciliado pelo CEPII a partir das declarações de exportadores e importadores ao UN Comtrade. Petróleo bruto HS 2709 (7,33 barris/t), derivados HS 2710 (7,63 barris/t) e GNL HS 271111. O atlas usa o BACI para dividir por país; onde há total oficial, o total é o oficial. Método: docs/comercio-baci.md.","s":"BACI"},
- "TRD":{"n":"Comércio por país: fonte do ano no quadro TSRC de data.js","d":"Veja a coluna “Fonte do ano”."}
+ "TRD":{"n":"Comércio por país: fonte do ano no quadro TSRC de data.js","d":"Veja a coluna “Fonte do ano”."},
+ "ATL":{"n":"Estimativa do atlas","d":"Valor calculado pelo atlas, sem série oficial por trás. O texto \"Como estimamos\" de cada trecho diz como foi feito.","s":"Atlas"}
 };
 var SERIES_SRC={
  "OIL":[[1859,1919,"USCENSUS","of","A"],[1920,1964,"EIA","of","A"],[1965,2025,"EI","of","A"],[2026,2026,"EIA","est","C"]],
- "GAS":[[1900,1969,"EIA","of","A"],[1970,2025,"EI","of","A"],[2026,2026,"EIA","est","C"]],
+ "GAS":[[1882,1899,"EIA","est","C"],[1900,1969,"EIA","of","A"],[1970,2025,"EI","of","A"],[2026,2026,"EIA","est","C"]],
  "BIOFUELS":[[1990,2025,"EI","of","A"],[2026,2026,"EIA","est","C"]],
  "PRICE":[[1859,1899,"USCENSUS","est","C"],[1900,1986,"EI","of","A"],[1987,2025,"EIA","of","A"],[2026,2026,"EIA","est","C"]],
  "GASHH":[[1990,1996,"EI","conf","D"],[1997,2024,"EIA","of","A"],[2025,2025,"EIA","est","C"]],
@@ -54,12 +55,13 @@ var SERIES_SRC={
  "BAS:o:Califórnia (San Joaquin / LA)":[[1981,2025,"EIAUF","of","A"],[2026,2026,"EIAVAR","est","C"]],
  "BAS:g:Califórnia (San Joaquin / LA)":[[1967,2025,"EIAUF","of","A"],[2026,2026,"EIAVAR","est","C"]],
  "FLD":[[1859,2026,"REL","est","C"]],
- "WORLD":[[1900,1964,"OWID","of","B"],[1965,2025,"EI","of","A"],[2026,2026,"EI","est","C"]]
+ "WORLD":[[1900,1964,"OWID","of","B"],[1965,2025,"EI","of","A"],[2026,2026,"EI","est","C"]],
+ "TPAIS":[[1949,1994,"ATL","est","C"],[1995,2024,"BACI","of","A"],[2025,2025,"EI","of","A"]]
 };
 /* SERIES_TXT: série → { primeiro ano do trecho: explicação em linguagem corrente, mostrada na faixa de cobertura } */
 var SERIES_TXT={
  "OIL":{"2026":"Projeção para o ano. Partimos da produção oficial de 2025 (21,1 milhões de barris/dia) e aplicamos uma alta de 1,5%, o que dá 21,4. O percentual vem de uma versão anterior do atlas, e a previsão de onde ele saiu não ficou registrada."},
- "GAS":{"2026":"Projeção para o ano. Partimos da produção oficial de 2025 (2.942 milhões de m³/dia) e aplicamos uma alta de 2%, o que dá 3.001. O percentual vem de uma versão anterior do atlas, e a previsão de onde ele saiu não ficou registrada."},
+ "GAS":{"1882":"Antes de 1900 não há série oficial de gás. São valores aproximados, que sobem até cerca de 7 bilhões de m³ por ano em 1900, a partir de séries históricas da EIA e do USGS.","2026":"Projeção para o ano. Partimos da produção oficial de 2025 (2.942 milhões de m³/dia) e aplicamos uma alta de 2%, o que dá 3.001. O percentual vem de uma versão anterior do atlas, e a previsão de onde ele saiu não ficou registrada."},
  "PRICE":{"1859":"Não existia Brent. São valores aproximados do preço do petróleo nos Estados Unidos, a partir das séries históricas americanas.","2026":"O ano não fechou. É a média dos preços mensais do Brent em 2026 já publicados, de janeiro a novembro."},
  "COMP":{"1870":"Não há série oficial por empresa. Partimos de valores conhecidos em alguns anos (relatórios das empresas e boletins estaduais), interpolamos os anos do meio e ajustamos ao total nacional. “Outras” completa o total.","1912":"Não há série oficial por empresa. Partimos de valores conhecidos em alguns anos (relatórios das empresas e boletins estaduais), interpolamos os anos do meio e ajustamos ao total nacional. “Outras” completa o total."},
  "BAS":{"1859":"Não há série oficial completa para esses anos. Partimos de valores conhecidos em alguns anos (relatórios das operadoras e boletins estaduais) e interpolamos os anos do meio. Onde a EIA publica a bacia, vale o número da EIA."},
@@ -83,6 +85,7 @@ var SERIES_TXT={
  "BAS:o:Califórnia (San Joaquin / LA)":{"2026":"Depois do último ano publicado pela EIA, partimos do último valor e aplicamos a variação que o atlas já estimava para o período."},
  "BAS:g:Califórnia (San Joaquin / LA)":{"2026":"Depois do último ano publicado pela EIA, partimos do último valor e aplicamos a variação que o atlas já estimava para o período."},
  "FLD":{"1859":"Não há série oficial completa para esses anos. Partimos de valores conhecidos em alguns anos (relatórios das operadoras e boletins estaduais) e interpolamos os anos do meio."},
- "WORLD":{"2026":"Projeção para o ano. O petróleo do total mundial, dos blocos, do Brasil e dos países do Golfo segue a previsão da EIA de dezembro de 2026. Os demais valores são o dado de 2025 vezes a variação de uma estimativa antiga do atlas, e alguns países ficam sem valor."}
+ "WORLD":{"2026":"Projeção para o ano. O petróleo do total mundial, dos blocos, do Brasil e dos países do Golfo segue a previsão da EIA de dezembro de 2026. Os demais valores são o dado de 2025 vezes a variação de uma estimativa antiga do atlas, e alguns países ficam sem valor."},
+ "TPAIS":{"1949":"A base por país (BACI) começa em 1995. Antes disso, a divisão entre países parceiros é uma estimativa do atlas, sem série oficial por país."}
 };
 function srcAt(key,y){var a=SERIES_SRC[key]||[];for(var i=0;i<a.length;i++)if(y>=a[i][0]&&y<=a[i][1])return {k:a[i][2],t:a[i][3],n:a[i][4]};return null;}
