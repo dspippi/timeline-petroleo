@@ -4,7 +4,7 @@ Registradas em 17/12/2026, para fechar quando os créditos voltarem. Ao concluir
 
 ## Gráficos
 
-- [ ] **Flag com a origem do dado no gráfico.** Selo discreto no canto ("EI", "ANP", "Estimativa"...), com a explicação da fonte ao passar o mouse ou clicar. A flag convive com a faixa de cobertura, não a substitui. Diogo pediu primeiro um modelo, para validar antes de implementar nos atlas.
+- [x] **Flag com a origem do dado no gráfico.** Publicada em 17/12/2026 (b6fe8cb). Ficaram de fora Fluxos (Sankey), mapas e o atlas Mundial. Selo discreto no canto ("EI", "ANP", "Estimativa"...), com a explicação da fonte ao passar o mouse ou clicar. A flag convive com a faixa de cobertura, não a substitui. Diogo pediu primeiro um modelo, para validar antes de implementar nos atlas.
   - Ponto de partida: `public/atlas-shared/fontes_ui.js` (faixa e texto do tooltip) e `texto` das séries em `data/canonical/registry.json`.
 
 ## Dados
