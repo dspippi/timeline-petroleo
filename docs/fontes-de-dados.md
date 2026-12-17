@@ -54,16 +54,26 @@ Não há fonte pública na base para: fluxo médio anual de dutos (o GEM dá cap
 | Gás Europa | US$/MMBtu | 1992–2015 | FMI, série “Natural gas, EU” (via FRED) | A |
 | Gás Europa | US$/MMBtu | 2016–2025 | Energy Institute, Statistical Review of World Energy 2026 | A |
 | GNL Ásia (JKM) | US$/MMBtu | 2009–2025 | Energy Institute, Statistical Review of World Energy 2026 | A |
-| Exportação total de petróleo | kbpd | 1960–1996 | Petrobras — Relatórios Anuais, Form 20-F e Acervo Histórico | C |
-| Exportação total de petróleo | kbpd | 1997–2024 | MDIC — Comex Stat (Estatísticas de Comércio Exterior do Brasil) | A |
-| Exportação total de petróleo | kbpd | 2025 | MDIC — Comex Stat (Estatísticas de Comércio Exterior do Brasil) | C |
+| Exportação total de petróleo | kbpd | 1960–1994 | Petrobras — Relatórios Anuais, Form 20-F e Acervo Histórico | C |
+| Exportação total de petróleo | kbpd | 1995–1999 | CEPII — BACI, versão 202601 (HS92) | A |
+| Exportação total de petróleo | kbpd | 2000–2025 | Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP) — Painel Dinâmico e Anuário Estatístico | A |
 | Exportação total de gás | bcm/ano | 2000–2024 | Energy Institute, Statistical Review of World Energy 2026 | A |
 | Exportação total de gás | bcm/ano | 2025 | Empresa de Pesquisa Energética (EPE) — Balanço Energético Nacional (BEN) e Plano Decenal de Expansão de Energia (PDE) | C |
 | Produção por empresa | kbpd | 1953–2002 | Petrobras — Relatórios Anuais, Form 20-F e Acervo Histórico | A |
 | Produção por empresa | kbpd | 2003–2025 | Relatórios anuais das operadoras (Petrobras, Shell, Equinor, TotalEnergies, PRIO, Brava, Eneva, Galp, Repsol, CNOOC, CNPC) e boletins da ANP | C |
-| Produção por bacia | kbpd e Mm³/d | 1939–1996 | Relatórios anuais das operadoras (Petrobras, Shell, Equinor, TotalEnergies, PRIO, Brava, Eneva, Galp, Repsol, CNOOC, CNPC) e boletins da ANP | C |
-| Produção por bacia | kbpd e Mm³/d | 1997–2026 | ANP, dados abertos — produção de petróleo e LGN por estado e localização (baixado em 15/12/2026) | C |
-| Produção por campo | kbpd e Mm³/d | 1939–2026 | Relatórios anuais das operadoras (Petrobras, Shell, Equinor, TotalEnergies, PRIO, Brava, Eneva, Galp, Repsol, CNOOC, CNPC) e boletins da ANP | C |
+| Produção por bacia | kbpd e Mm³/d | 1939–1940 | Relatórios anuais das operadoras (Petrobras, Shell, Equinor, TotalEnergies, PRIO, Brava, Eneva, Galp, Repsol, CNOOC, CNPC) e boletins da ANP | C |
+| Produção por bacia | kbpd e Mm³/d | 1941–1996 | ANP, dados abertos — produção de petróleo e gás natural por poço (baixado em 15/12/2026) | A |
+| Produção por bacia | kbpd e Mm³/d | 1997–2025 | ANP, dados abertos — produção de petróleo e gás natural por poço (baixado em 15/12/2026) | A |
+| Produção por bacia | kbpd e Mm³/d | 2026 | ANP, dados abertos — produção de petróleo e gás natural por poço (baixado em 15/12/2026) | C |
+| Produção por campo | kbpd e Mm³/d | 1939–1940 | Relatórios anuais das operadoras (Petrobras, Shell, Equinor, TotalEnergies, PRIO, Brava, Eneva, Galp, Repsol, CNOOC, CNPC) e boletins da ANP | C |
+| Produção por campo | kbpd e Mm³/d | 1941–2025 | ANP, dados abertos — produção de petróleo e gás natural por poço (baixado em 15/12/2026) | A |
+| Produção por campo | kbpd e Mm³/d | 2026 | ANP, dados abertos — produção de petróleo e gás natural por poço (baixado em 15/12/2026) | C |
+| Produção de gás por bacia | Mm³/d | 1939–2005 | Relatórios anuais das operadoras (Petrobras, Shell, Equinor, TotalEnergies, PRIO, Brava, Eneva, Galp, Repsol, CNOOC, CNPC) e boletins da ANP | C |
+| Produção de gás por bacia | Mm³/d | 2006–2025 | ANP, dados abertos — produção de petróleo e gás natural por poço (baixado em 15/12/2026) | A |
+| Produção de gás por bacia | Mm³/d | 2026 | ANP, dados abertos — produção de petróleo e gás natural por poço (baixado em 15/12/2026) | C |
+| Produção de gás por campo | Mm³/d | 1939–2005 | Relatórios anuais das operadoras (Petrobras, Shell, Equinor, TotalEnergies, PRIO, Brava, Eneva, Galp, Repsol, CNOOC, CNPC) e boletins da ANP | C |
+| Produção de gás por campo | Mm³/d | 2006–2025 | ANP, dados abertos — produção de petróleo e gás natural por poço (baixado em 15/12/2026) | A |
+| Produção de gás por campo | Mm³/d | 2026 | ANP, dados abertos — produção de petróleo e gás natural por poço (baixado em 15/12/2026) | C |
 | Produção mundial e por país | kbpd e Mm³/d | 1900–1964 | The Shift Data Portal (antes de 1965 para petróleo e de 1970 para gás); Energy Institute depois | B |
 | Produção mundial e por país | kbpd e Mm³/d | 1965–2025 | Energy Institute, Statistical Review of World Energy 2026 | A |
 | Produção mundial e por país | kbpd e Mm³/d | 2026 | Energy Institute, Statistical Review of World Energy 2026 | C |
@@ -91,14 +101,67 @@ Não há fonte pública na base para: fluxo médio anual de dutos (o GEM dá cap
 | Gás Europa | US$/MMBtu | 1992–2015 | FMI, série “Natural gas, EU” (via FRED) | A |
 | Gás Europa | US$/MMBtu | 2016–2025 | Energy Institute, Statistical Review of World Energy 2026 | A |
 | GNL Ásia (JKM) | US$/MMBtu | 2009–2025 | Energy Institute, Statistical Review of World Energy 2026 | A |
-| Exportação total de petróleo | kbpd | 1949–2024 | U.S. Energy Information Administration (EIA) — Monthly Energy Review, Petroleum Supply Annual, Natural Gas Annual & Drilling Productivity Report | A |
-| Exportação total de petróleo | kbpd | 2025 | U.S. Energy Information Administration (EIA) — Monthly Energy Review, Petroleum Supply Annual, Natural Gas Annual & Drilling Productivity Report | C |
+| Exportação total de petróleo | kbpd | 1949–1994 | U.S. Energy Information Administration (EIA) — Monthly Energy Review, Petroleum Supply Annual, Natural Gas Annual & Drilling Productivity Report | A |
+| Exportação total de petróleo | kbpd | 1995–2014 | CEPII — BACI, versão 202601 (HS92) | A |
+| Exportação total de petróleo | kbpd | 2015–2023 | U.S. Energy Information Administration (EIA) — Monthly Energy Review, Petroleum Supply Annual, Natural Gas Annual & Drilling Productivity Report | A |
+| Exportação total de petróleo | kbpd | 2024–2025 | Energy Institute, Statistical Review of World Energy 2026 | A |
 | Exportação total de gás | bcm/ano | 1973–1999 | U.S. Energy Information Administration (EIA) — Monthly Energy Review, Petroleum Supply Annual, Natural Gas Annual & Drilling Productivity Report | A |
 | Exportação total de gás | bcm/ano | 2000–2025 | Energy Institute, Statistical Review of World Energy 2026 | A |
-| Exportação total de gás | bcm/ano | 2026 | U.S. Energy Information Administration (EIA) — Monthly Energy Review, Petroleum Supply Annual, Natural Gas Annual & Drilling Productivity Report | C |
 | Produção por empresa | kbpd | 1870–1911 | Relatórios anuais (Form 10-K) das operadoras (ExxonMobil, Chevron, ConocoPhillips, Oxy, EOG, EQT, Expand Energy, Cheniere, Devon, Diamondback, Shell, BP, Venture Global) e boletins estaduais | C |
 | Produção por empresa | kbpd | 1912–2025 | Relatórios anuais (Form 10-K) das operadoras (ExxonMobil, Chevron, ConocoPhillips, Oxy, EOG, EQT, Expand Energy, Cheniere, Devon, Diamondback, Shell, BP, Venture Global) e boletins estaduais | C |
-| Produção por bacia | kbpd e Mm³/d | 1859–2025 | Relatórios anuais (Form 10-K) das operadoras (ExxonMobil, Chevron, ConocoPhillips, Oxy, EOG, EQT, Expand Energy, Cheniere, Devon, Diamondback, Shell, BP, Venture Global) e boletins estaduais | C |
+| Produção por bacia | kbpd e Mm³/d | 1859–2026 | Relatórios anuais (Form 10-K) das operadoras (ExxonMobil, Chevron, ConocoPhillips, Oxy, EOG, EQT, Expand Energy, Cheniere, Devon, Diamondback, Shell, BP, Venture Global) e boletins estaduais | C |
+| Produção de gás, Apalaches (Marcellus / Utica) | Mm³/d | 2007–2023 | EIA — Drilling Productivity Report, produção por região (dpr-data.xlsx) | A |
+| Produção de gás, Apalaches (Marcellus / Utica) | Mm³/d | 2024 | EIA — Drilling Productivity Report, produção por região (dpr-data.xlsx) | C |
+| Produção de gás, Apalaches (Marcellus / Utica) | Mm³/d | 2025–2026 | Estimativa do atlas a partir do último dado da EIA por bacia | C |
+| Produção de petróleo, Apalaches (Marcellus / Utica) | kbpd | 2007–2023 | EIA — Drilling Productivity Report, produção por região (dpr-data.xlsx) | A |
+| Produção de petróleo, Apalaches (Marcellus / Utica) | kbpd | 2024 | EIA — Drilling Productivity Report, produção por região (dpr-data.xlsx) | C |
+| Produção de petróleo, Apalaches (Marcellus / Utica) | kbpd | 2025–2026 | Estimativa do atlas a partir do último dado da EIA por bacia | C |
+| Produção de gás, Haynesville | Mm³/d | 2007–2023 | EIA — Drilling Productivity Report, produção por região (dpr-data.xlsx) | A |
+| Produção de gás, Haynesville | Mm³/d | 2024 | EIA — Drilling Productivity Report, produção por região (dpr-data.xlsx) | C |
+| Produção de gás, Haynesville | Mm³/d | 2025–2026 | Estimativa do atlas a partir do último dado da EIA por bacia | C |
+| Produção de petróleo, Haynesville | kbpd | 2007–2023 | EIA — Drilling Productivity Report, produção por região (dpr-data.xlsx) | A |
+| Produção de petróleo, Haynesville | kbpd | 2024 | EIA — Drilling Productivity Report, produção por região (dpr-data.xlsx) | C |
+| Produção de petróleo, Haynesville | kbpd | 2025–2026 | Estimativa do atlas a partir do último dado da EIA por bacia | C |
+| Produção de gás, Permian (Midland / Delaware) | Mm³/d | 2007–2023 | EIA — Drilling Productivity Report, produção por região (dpr-data.xlsx) | A |
+| Produção de gás, Permian (Midland / Delaware) | Mm³/d | 2024 | EIA — Drilling Productivity Report, produção por região (dpr-data.xlsx) | C |
+| Produção de gás, Permian (Midland / Delaware) | Mm³/d | 2025–2026 | Estimativa do atlas a partir do último dado da EIA por bacia | C |
+| Produção de petróleo, Permian (Midland / Delaware) | kbpd | 2007–2023 | EIA — Drilling Productivity Report, produção por região (dpr-data.xlsx) | A |
+| Produção de petróleo, Permian (Midland / Delaware) | kbpd | 2024 | EIA — Drilling Productivity Report, produção por região (dpr-data.xlsx) | C |
+| Produção de petróleo, Permian (Midland / Delaware) | kbpd | 2025–2026 | Estimativa do atlas a partir do último dado da EIA por bacia | C |
+| Produção de gás, Eagle Ford | Mm³/d | 2007–2023 | EIA — Drilling Productivity Report, produção por região (dpr-data.xlsx) | A |
+| Produção de gás, Eagle Ford | Mm³/d | 2024 | EIA — Drilling Productivity Report, produção por região (dpr-data.xlsx) | C |
+| Produção de gás, Eagle Ford | Mm³/d | 2025–2026 | Estimativa do atlas a partir do último dado da EIA por bacia | C |
+| Produção de petróleo, Eagle Ford | kbpd | 2007–2023 | EIA — Drilling Productivity Report, produção por região (dpr-data.xlsx) | A |
+| Produção de petróleo, Eagle Ford | kbpd | 2024 | EIA — Drilling Productivity Report, produção por região (dpr-data.xlsx) | C |
+| Produção de petróleo, Eagle Ford | kbpd | 2025–2026 | Estimativa do atlas a partir do último dado da EIA por bacia | C |
+| Produção de gás, Williston (Bakken) | Mm³/d | 2007–2023 | EIA — Drilling Productivity Report, produção por região (dpr-data.xlsx) | A |
+| Produção de gás, Williston (Bakken) | Mm³/d | 2024 | EIA — Drilling Productivity Report, produção por região (dpr-data.xlsx) | C |
+| Produção de gás, Williston (Bakken) | Mm³/d | 2025–2026 | Estimativa do atlas a partir do último dado da EIA por bacia | C |
+| Produção de petróleo, Williston (Bakken) | kbpd | 2007–2023 | EIA — Drilling Productivity Report, produção por região (dpr-data.xlsx) | A |
+| Produção de petróleo, Williston (Bakken) | kbpd | 2024 | EIA — Drilling Productivity Report, produção por região (dpr-data.xlsx) | C |
+| Produção de petróleo, Williston (Bakken) | kbpd | 2025–2026 | Estimativa do atlas a partir do último dado da EIA por bacia | C |
+| Produção de gás, Anadarko / Mid-Continent | Mm³/d | 2007–2023 | EIA — Drilling Productivity Report, produção por região (dpr-data.xlsx) | A |
+| Produção de gás, Anadarko / Mid-Continent | Mm³/d | 2024 | EIA — Drilling Productivity Report, produção por região (dpr-data.xlsx) | C |
+| Produção de gás, Anadarko / Mid-Continent | Mm³/d | 2025–2026 | Estimativa do atlas a partir do último dado da EIA por bacia | C |
+| Produção de petróleo, Anadarko / Mid-Continent | kbpd | 2007–2023 | EIA — Drilling Productivity Report, produção por região (dpr-data.xlsx) | A |
+| Produção de petróleo, Anadarko / Mid-Continent | kbpd | 2024 | EIA — Drilling Productivity Report, produção por região (dpr-data.xlsx) | C |
+| Produção de petróleo, Anadarko / Mid-Continent | kbpd | 2025–2026 | Estimativa do atlas a partir do último dado da EIA por bacia | C |
+| Produção de gás, Denver–Julesburg / Niobrara | Mm³/d | 2007–2023 | EIA — Drilling Productivity Report, produção por região (dpr-data.xlsx) | A |
+| Produção de gás, Denver–Julesburg / Niobrara | Mm³/d | 2024 | EIA — Drilling Productivity Report, produção por região (dpr-data.xlsx) | C |
+| Produção de gás, Denver–Julesburg / Niobrara | Mm³/d | 2025–2026 | Estimativa do atlas a partir do último dado da EIA por bacia | C |
+| Produção de petróleo, Denver–Julesburg / Niobrara | kbpd | 2007–2023 | EIA — Drilling Productivity Report, produção por região (dpr-data.xlsx) | A |
+| Produção de petróleo, Denver–Julesburg / Niobrara | kbpd | 2024 | EIA — Drilling Productivity Report, produção por região (dpr-data.xlsx) | C |
+| Produção de petróleo, Denver–Julesburg / Niobrara | kbpd | 2025–2026 | Estimativa do atlas a partir do último dado da EIA por bacia | C |
+| Produção de petróleo, Golfo do México (Offshore) | kbpd | 1981–2025 | EIA — produção anual por estado e área (PET_CRD_CRPDN_ADC e NG_PROD_SUM_A, retiradas brutas) | A |
+| Produção de petróleo, Golfo do México (Offshore) | kbpd | 2026 | Estimativa do atlas a partir do último dado da EIA por bacia | C |
+| Produção de gás, Golfo do México (Offshore) | Mm³/d | 1997–2025 | EIA — produção anual por estado e área (PET_CRD_CRPDN_ADC e NG_PROD_SUM_A, retiradas brutas) | A |
+| Produção de gás, Golfo do México (Offshore) | Mm³/d | 2026 | Estimativa do atlas a partir do último dado da EIA por bacia | C |
+| Produção de petróleo, North Slope (Alasca) | kbpd | 1981–2025 | EIA — produção anual por estado e área (PET_CRD_CRPDN_ADC e NG_PROD_SUM_A, retiradas brutas) | A |
+| Produção de petróleo, North Slope (Alasca) | kbpd | 2026 | Estimativa do atlas a partir do último dado da EIA por bacia | C |
+| Produção de petróleo, Califórnia (San Joaquin / LA) | kbpd | 1981–2025 | EIA — produção anual por estado e área (PET_CRD_CRPDN_ADC e NG_PROD_SUM_A, retiradas brutas) | A |
+| Produção de petróleo, Califórnia (San Joaquin / LA) | kbpd | 2026 | Estimativa do atlas a partir do último dado da EIA por bacia | C |
+| Produção de gás, Califórnia (San Joaquin / LA) | Mm³/d | 1967–2025 | EIA — produção anual por estado e área (PET_CRD_CRPDN_ADC e NG_PROD_SUM_A, retiradas brutas) | A |
+| Produção de gás, Califórnia (San Joaquin / LA) | Mm³/d | 2026 | Estimativa do atlas a partir do último dado da EIA por bacia | C |
 | Produção por campo | kbpd e Mm³/d | 1859–2026 | Relatórios anuais (Form 10-K) das operadoras (ExxonMobil, Chevron, ConocoPhillips, Oxy, EOG, EQT, Expand Energy, Cheniere, Devon, Diamondback, Shell, BP, Venture Global) e boletins estaduais | C |
 | Produção mundial e por país | kbpd e Mm³/d | 1900–1964 | The Shift Data Portal (antes de 1965 para petróleo e de 1970 para gás); Energy Institute depois | B |
 | Produção mundial e por país | kbpd e Mm³/d | 1965–2025 | Energy Institute, Statistical Review of World Energy 2026 | A |
@@ -155,7 +218,9 @@ Não há fonte pública na base para: fluxo médio anual de dutos (o GEM dá cap
 | GNL Ásia (JKM) | US$/MMBtu | 2009–2025 | Energy Institute, Statistical Review of World Energy 2026 | A |
 | Exportação total de petróleo | kbpd | 1955–1991 | Vneshnyaya torgovlya SSSR (anuários do comércio exterior da URSS) | A |
 | Exportação total de petróleo | kbpd | 1992 | Rosstat ≈ (1992) | C |
-| Exportação total de petróleo | kbpd | 1993–2025 | Energy Institute, Statistical Review of World Energy 2026 | A |
+| Exportação total de petróleo | kbpd | 1993–1994 | Energy Institute, Statistical Review of World Energy 2026 | A |
+| Exportação total de petróleo | kbpd | 1995–2023 | CEPII — BACI, versão 202601 (HS92) | A |
+| Exportação total de petróleo | kbpd | 2024–2025 | Energy Institute, Statistical Review of World Energy 2026 | A |
 | Exportação total de gás | bcm/ano | 1970–1991 | Vneshnyaya torgovlya SSSR (anuários do comércio exterior da URSS) | A |
 | Exportação total de gás | bcm/ano | 1992 | Rosstat ≈ (1992) | C |
 | Exportação total de gás | bcm/ano | 1993–1999 | Fonte não registrada no código | D |

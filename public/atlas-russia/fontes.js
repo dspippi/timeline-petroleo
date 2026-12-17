@@ -25,6 +25,7 @@ var FONTES={
  "CAP":{"n":"Estimativa do atlas pela capacidade do duto e pelas exportações totais","d":"Sem série pública."},
  "NR":{"n":"Fonte não registrada no código","d":"Valor em uso no atlas sem a origem anotada; a conferir."},
  "GZA":{"n":"Relatórios anuais do Grupo Gazprom; Interfax (2025)","d":"Campos da Gazprom em 2022–2025, ajustados à produção anual do grupo (514,8 bcm em 2021; 412,6 em 2022; 359,0 em 2023; 416,2 em 2024; ≈ 405 em 2025). Motivo: com o gás nacional na base do Energy Institute, a soma dos campos passava do total do país, porque esses campos não caíam após o corte das vendas à Europa. A proporção entre os campos foi mantida; Chayandinskoye, Kovykta e Kirinskoye ficaram fora do ajuste."},
+ "BACI":{"n":"CEPII — BACI, versão 202601 (HS92)","d":"Comércio bilateral 1995–2024, conciliado pelo CEPII a partir das declarações de exportadores e importadores ao UN Comtrade. Petróleo bruto HS 2709 (7,33 barris/t), derivados HS 2710 (7,63 barris/t) e GNL HS 271111. O atlas usa o BACI para dividir por país; onde há total oficial, o total é o oficial. Método: docs/comercio-baci.md."},
  "TRD":{"n":"Comércio por país: fonte do ano no quadro TSRC de data.js","d":"Veja a coluna “Fonte do ano”."}
 };
 var SERIES_SRC={
@@ -36,7 +37,7 @@ var SERIES_SRC={
  "FX":[[1993,2025,"OECD","of","A"]],
  "GASEU":[[1992,2015,"FMI","of","A"],[2016,2025,"EI","of","A"]],
  "JKM":[[2009,2025,"EI","of","A"]],
- "TTOTO":[[1955,1991,"VT","of","A"],[1992,1992,"RS92","est","C"],[1993,2025,"EI","of","A"]],
+ "TTOTO":[[1955,1991,"VT","of","A"],[1992,1992,"RS92","est","C"],[1993,1994,"EI","of","A"],[1995,2023,"BACI","of","A"],[2024,2025,"EI","of","A"]],
  "TTOTG":[[1970,1991,"VT","of","A"],[1992,1992,"RS92","est","C"],[1993,1999,"NR","conf","D"],[2000,2025,"EI","of","A"]],
  "COMP":[[1879,1920,"LIT","est","C"],[1993,2025,"REL","est","C"]],
  "BAS":[[1871,2025,"REL","est","C"]],

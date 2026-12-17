@@ -1537,13 +1537,13 @@ function setComp(k,keepCard){state.comp=(typeof COMP!=="undefined"?COMP:[]).find
 const BCMD=1000/365;
 function tradeAt(y){const T=typeof TRADE!=="undefined"?TRADE:[];y=Math.min(y,2026);let i=-1;T.forEach((b,j)=>{if(b.y<=y)i=j;});if(i<0)return null;
  let s0=0;for(let j=i;j>=0;j--)if(T[j].brk){s0=j;break;}
- const out={y,ref:T[i].y,ref2:null,note:T[i].n||""};
- ["oe","ge","oi","gi"].forEach(k=>{let p=-1;for(let j=i;j>=s0;j--)if(T[j][k]){p=j;break;}if(p<0){out[k]=[];return;}
-  let q=-1;for(let j=i+1;j<T.length;j++){if(T[j].brk)break;if(T[j][k]){q=j;break;}}
+ const out={y,ref:T[i].y,ref2:null,note:T[i].n||"",nd:(T[i].y===y&&T[i].nd)||{},dv:(T[i].y===y&&T[i].dv)||{}};
+ ["oe","ge","oi","gi","de","di"].forEach(k=>{let p=-1;for(let j=i;j>=s0;j--)if(T[j][k]){p=j;break;}if(p<0){out[k]=[];return;}
+  let q=-1;for(let j=i+1;j<T.length;j++){if(T[j].brk)break;if(T[j][k]){if(T[j].y-T[p].y<=2)q=j;break;}}
   const A=T[p][k],B=q>=0?T[q][k]:null,t=B?(y-T[p].y)/(T[q].y-T[p].y):0;if(B&&t>0)out.ref2=T[q].y;
   const names=new Set([...Object.keys(A),...Object.keys(B||{})]);
   out[k]=[...names].map(n=>{const v0=A[n]||0,v1=B?(B[n]||0):v0;return [n,v0+(v1-v0)*t];}).filter(r=>r[1]>0.05).sort((a,b)=>b[1]-a[1]);});
- if(out.ref2!=null)out.ref=Math.max(...["oe","ge","oi","gi"].map(k=>{let r=-1;for(let j=i;j>=s0;j--)if(T[j][k]){r=T[j].y;break;}return r;}));
+ if(out.ref2!=null)out.ref=Math.max(...["oe","ge","oi","gi","de","di"].map(k=>{let r=-1;for(let j=i;j>=s0;j--)if(T[j][k]){r=T[j].y;break;}return r;}));
  return out;}
 const tNorm=n=>String(n||"").replace(/\s*\(.*\)\s*$/,"").trim();
 let TRMIN=PERSIST_UI?store.get("atlasBrTradeMin")==="1":true;
@@ -1554,11 +1554,11 @@ function tradePanel(){const el=$("#trade");const on=$("#lTrade").checked;const i
  if(!t){el.innerHTML=head+`<div class="tb2"><p class="tn">Antes de 1953 o consumo brasileiro era suprido por importações de derivados (querosene, gasolina, óleo diesel) sem detalhe anual por país nesta série.</p></div>`;return;}
  const fmt=v=>(v>=100?Math.round(v/10)*10:v>=10?Math.round(v):Math.round(v*10)/10).toLocaleString("pt-BR");
  const flImg=n=>{const cc=FLAG_MAP[tNorm(n)];return cc?`<img class="tc-fl" src="${flagSrc(cc)}" alt="" loading="lazy" onerror="this.style.display='none'">`:"";};
- const sec=(title,rows,unit,cls,conv=1,tt=null)=>{if(!rows.length)return"";const R=rows.map(r=>[r[0],r[1]*conv]),mx=R[0][1],top=R.slice(0,7),rest=R.slice(7);let tot=R.reduce((s,r)=>s+r[1],0);const res=tt!=null&&tt*conv>tot*1.01?tt*conv-tot:0;tot+=res;const ro=rest.reduce((s,r)=>s+r[1],0)+res;
-  return `<h4><span>${title}</span><small title="${res?"Total da fonte oficial; a diferença para os países listados está em outros":"Soma dos países listados"}">≈ ${fmt(tot)} ${unit}</small></h4><ul class="${cls}">${top.map(r=>`<li title="${esc(r[0])}: ≈ ${fmt(r[1])} ${unit} (${Math.round(r[1]/tot*100)}% do total)"><span class="tc-n">${flImg(r[0])}${esc(r[0])}</span><span class="v">${fmt(r[1])}</span><i><b style="width:${Math.max(3,r[1]/mx*100)}%"></b></i></li>`).join("")}${ro>0?`<li class="small" style="color:var(--mute)" title="${rest.length?rest.length+" países menores":""}${rest.length&&res?" e ":""}${res?"diferença entre o total oficial e os países listados":""}"><span>outros${rest.length?" "+rest.length:""}${res?" e não discriminado":""}</span><span class="v">${fmt(ro)}</span></li>`:""}</ul>`;};
- const body=sec("🛢️ Exporta petróleo para",t.oe,"kbpd","o",1,ttot("o",t.y))+sec("🔥 Exporta gás para",t.ge,"Mm³/d","g",BCMD,ttot("g",t.y))+sec("🛢️ Importa petróleo de",t.oi,"kbpd","o")+sec("🔥 Importa gás de",t.gi,"Mm³/d","g",BCMD);
+ const sec=(k,title,rows,unit,cls,conv=1,tt=null)=>{if(!rows.length)return"";const R=rows.map(r=>[r[0],r[1]*conv]),mx=R[0][1],top=R.slice(0,7),rest=R.slice(7);let tot=R.reduce((s,r)=>s+r[1],0);const res=tt!=null?(tt*conv>tot*1.01?tt*conv-tot:0):(t.nd[k]||0)*conv;tot+=res;const ro=rest.reduce((s,r)=>s+r[1],0);
+  return `<h4><span>${title}</span><small title="${res?"Total da fonte oficial; a diferença para os países listados está em não discriminado":"Soma dos países listados"}">≈ ${fmt(tot)} ${unit}</small></h4><ul class="${cls}">${top.map(r=>`<li title="${esc(r[0])}: ≈ ${fmt(r[1])} ${unit} (${Math.round(r[1]/tot*100)}% do total)"><span class="tc-n">${flImg(r[0])}${esc(r[0])}</span><span class="v">${fmt(r[1])}</span><i><b style="width:${Math.max(3,r[1]/mx*100)}%"></b></i></li>`).join("")}${ro>0?`<li class="small" style="color:var(--mute)" title="${rest.length} países menores"><span>outros ${rest.length}</span><span class="v">${fmt(ro)}</span></li>`:""}${res>0?`<li class="small" style="color:var(--mute)" title="Total oficial menos o que a fonte por país registra"><span>não discriminado</span><span class="v">${fmt(res)}</span></li>`:""}</ul>${t.dv[k]?`<p class="tn tdv">${esc(t.dv[k])}</p>`:""}`;};
+ const body=sec("oe",t.y>=1995?"🛢️ Exporta petróleo bruto para":"🛢️ Exporta petróleo para",t.oe,"kbpd","o",1,ttot("o",t.y))+sec("ge","🔥 Exporta gás para",t.ge,"Mm³/d","g",BCMD,ttot("g",t.y))+sec("oi","🛢️ Importa petróleo de",t.oi,"kbpd","o")+sec("gi","🔥 Importa gás de",t.gi,"Mm³/d","g",BCMD)+sec("de","⛽ Exporta derivados para",t.de,"kbpd","o",1,ttot("d",t.y))+sec("di","⛽ Importa derivados de",t.di,"kbpd","o");
  const ref=t.ref2?`interpolado entre ${t.ref} e ${t.ref2}`:`referência ${t.ref}`;
- requestAnimationFrame(placeTrade);const sr=tsrc(t.y);el.innerHTML=head+`<div class="tb2">${body||`<p class="tn">Sem fluxos comerciais relevantes registrados neste ano.</p>`}</div>`;{const h=el.querySelector("h3 [data-tmin]");if(h)h.insertAdjacentHTML("beforebegin",srcBtn(`Médias anuais aproximadas (${ref}).${t.note?" "+esc(t.note)+".":""}<br><b>Fonte, petróleo:</b> ${esc(sr[1])}.${t.ge.length||t.gi.length?` <b>Gás:</b> ${esc(sr[2])}.`:""}`));}}
+ requestAnimationFrame(placeTrade);const sr=tsrc(t.y);el.innerHTML=head+`<div class="tb2">${body||`<p class="tn">${t.y>=2026?"Ainda não há estatística de comércio por país para 2026.":"Sem fluxos comerciais relevantes registrados neste ano."}</p>`}</div>`;{const h=el.querySelector("h3 [data-tmin]");if(h)h.insertAdjacentHTML("beforebegin",srcBtn(`Médias anuais aproximadas (${ref}).${t.note?" "+esc(t.note)+".":""}<br><b>Fonte, petróleo:</b> ${esc(sr[1])}.${t.ge.length||t.gi.length?` <b>Gás:</b> ${esc(sr[2])}.`:""}`));}}
 var RELNOW=new Map(),RELG=null,RELLOAD=false;
 function relUpdate(){const Y=Math.min(YEAR,2026),on=$("#lRel").checked;RELNOW=new Map();
  if(on)(typeof REL!=="undefined"?REL:[]).forEach(r=>{if(Y>=r[2]&&Y<=r[3])r[0].forEach(n=>RELNOW.set(tNorm(n),{tp:r[1],n:r[4],t:r[5],a:r[2],b:r[3],names:r[0]}));});}
@@ -2095,7 +2095,7 @@ function chartSrcText(){const y=Math.min(COMMIT??YEAR,2026),F=CF==="g"?"gás":"p
   pop.innerHTML=html;pop.__b=b;pop.hidden=false;const r=b.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;
   pop.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left))+"px";pop.style.top=(r.bottom+h+8>innerHeight?r.top-h-6:r.bottom+6)+"px";},true);
  document.addEventListener("keydown",e=>{if(e.key==="Escape")pop.hidden=true;});}
-function ttot(k,y){const T=typeof TTOT!=="undefined"&&TTOT[k];const v=T?interp(T,y):null;return v?v.v:null;}
+function ttot(k,y){const T=typeof TTOT!=="undefined"&&TTOT[k];if(!T)return null;if(T[y]==null){const ks=Object.keys(T).map(Number),a=Math.max(...ks.filter(x=>x<y)),b=Math.min(...ks.filter(x=>x>y));if(!(b-a<=2))return null;}const v=interp(T,y);return v?v.v:null;}
 function tradeSeries(k,years){const cv=k==="g"?BCMD:1;
  const rows=years.map(y=>{const t=y>=1950?tradeAt(y):null;const E=new Map((t?t[k+"e"]:[]).map(r=>[r[0],r[1]*cv])),I=new Map((t?t[k+"i"]:[]).map(r=>[r[0],r[1]*cv]));
   const se=d3.sum([...E.values()]),tt=se>0?ttot(k,y):null;return {y,E,I,eTot:tt!=null?Math.max(se,tt*cv):se,iTot:d3.sum([...I.values()])};});

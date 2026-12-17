@@ -460,7 +460,7 @@ var CAPITULOS = [
           "Essa autossuficiência era só de volume. Boa parte do óleo de Campos é **pesado**, e as refinarias construídas entre os anos 1950 e 1970 tinham sido projetadas para o óleo **leve** importado. Por isso o Brasil continuou importando óleo leve e diesel e exportando parte do óleo pesado.",
           "Como o consumo seguiu crescendo, o saldo voltou a ficar negativo em alguns anos, como em 2014. Só com o Pré-Sal, de óleo mais leve e produção muito maior, o país passou a exportar mais do que importa de forma contínua. O diesel ainda é importado, porque a capacidade de refino não acompanhou o consumo."
         ],
-        o: "no gráfico de comércio, a linha tracejada do saldo (exportação menos importação) cruza o zero em 2006–2007, quando a exportação (≈ 370 → 420 mil barris por dia) alcança a importação (≈ 395 → 412 mil). Nos anos seguintes ela oscila.",
+        o: "no gráfico de comércio, a linha tracejada do saldo (exportação menos importação) cruza o zero em 2006–2007, quando a exportação de petróleo bruto (≈ 370 → 420 mil barris por dia) empata com a importação (≈ 360 → 440 mil). Nos anos seguintes ela oscila.",
         hl: { f: ["Albacora Leste", "Marlim", "Roncador"], b: ["Campos"] },
         ch: { m: "t", f: "o", r: [1995, 2016], b: [2006, 2007], a: [[2006, "P-50 (autossuficiência)"]], net: 1, big: 1 }
       }
