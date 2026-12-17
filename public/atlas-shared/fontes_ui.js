@@ -202,7 +202,7 @@ window.FontesUI=(function(){
   var casa=cel?document.getElementById("chartv"):document.getElementById("fig");
   if(!svg||!casa)return;
   var st=document.createElement("style");
-  st.textContent=".src-row{display:flex;justify-content:flex-end;padding:1px 2px 3px;min-height:0}.src-row .src-flag{position:static!important;max-width:100%}.src-flag{position:absolute;z-index:6;display:flex;align-items:center;gap:5px;max-width:62%;background:var(--bg,#fff);border:1px solid var(--line,#8884);color:var(--mute,#667);border-radius:999px;padding:2px 9px 2px 7px;font:500 11px/1.5 system-ui,sans-serif;cursor:pointer;opacity:.9;transition:opacity .15s,color .15s}"+
+  st.textContent=".src-row{display:flex;justify-content:flex-end;padding:1px 2px 3px;min-height:0}.src-row .src-flag,.chead .src-flag{position:static!important;max-width:100%;flex:0 1 auto;white-space:nowrap}.chead .src-flag{margin:0 8px 0 auto;order:3}.src-flag{position:absolute;z-index:6;display:flex;align-items:center;gap:5px;max-width:62%;background:var(--bg,#fff);border:1px solid var(--line,#8884);color:var(--mute,#667);border-radius:999px;padding:2px 9px 2px 7px;font:500 11px/1.5 system-ui,sans-serif;cursor:pointer;opacity:.9;transition:opacity .15s,color .15s}"+
    ".src-flag[hidden],.src-pop[hidden]{display:none}.src-flag:hover,.src-flag.open{opacity:1;color:var(--ink,#222)}"+
    ".src-flag span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.src-flag i{width:7px;height:7px;border-radius:50%;flex:none;background:#2e8b57}"+
    ".src-flag.mix i{background:linear-gradient(90deg,#2e8b57 50%,#d08a00 50%)}.src-flag.est i{background:#d08a00}.src-flag.reg i{background:#8a8f98}"+
@@ -222,8 +222,9 @@ window.FontesUI=(function(){
   var zr=cel&&document.getElementById("zr");
   if(zr){b.style.position="relative";b.style.maxWidth="none";b.style.minWidth="0";b.style.flex="0 1 auto";zr.insertAdjacentElement("afterend",b);}
   else{
-   var lin=document.createElement("div");lin.className="src-row";
-   casa.parentElement.insertBefore(lin,casa);lin.appendChild(b);
+   var cs=document.getElementById("chartFsBtn")||document.getElementById("chartSrc");
+   if(cs)cs.insertAdjacentElement(cs.id==="chartFsBtn"?"beforebegin":"afterend",b);
+   else{var lin=document.createElement("div");lin.className="src-row";casa.parentElement.insertBefore(lin,casa);lin.appendChild(b);}
   }
   document.body.appendChild(p);
   var fixo=false,t0=null,ult="";

@@ -2143,7 +2143,7 @@ function chartDraw(){lastHoverY=null;if(hovChartRaf){cancelAnimationFrame(hovCha
   for(let i=1;i<elab.length;i++)if(elab[i][2]-elab[i-1][2]<fs+2)elab[i][2]=elab[i-1][2]+fs+2;
   for(let i=elab.length-1;i>=0;i--){const mxY=i===elab.length-1?H-m.b-3:elab[i+1][2]-(fs+2);if(elab[i][2]>mxY)elab[i][2]=mxY;if(elab[i][2]<m.t+fs)elab[i][2]=m.t+fs;}
   if(elab.length*(lfs+2)<=ph)elab.forEach(([tx,cl,yy,xx])=>ChartStyle.endLabel(g.append("text"),tx).attr("x",xx).attr("y",yy).attr("text-anchor","end").attr("font-size",lfs).attr("fill",cl).attr("paint-order","stroke").attr("stroke",C("--bg")).attr("stroke-width",3).attr("pointer-events","none").text(tx));
-  if($("#cOilT").checked&&inD(1988))g.append("text").attr("x",x(1988)).attr("y",Math.max(m.t+fs,yO(OILT[1988]||12500)-6)).attr("text-anchor","middle").attr("font-size",fs).attr("font-weight",700).attr("fill",C("--chOil")).attr("paint-order","stroke").attr("stroke",C("--bg")).attr("stroke-width",3).attr("pointer-events","none").text("Império/URSS");}
+  /* rótulo direto "Império/URSS" removido: a série se identifica pela legenda de caixas e pelo hover */}
  if(WM){
   legHtml=(WB?[...WBL,["Rússia","#d32f2f"],["Brasil",CountryColors.get("Brasil")]]:WHL).map(([n,col])=>`<span class="cl-i"><i class="cl-sw" style="background:${col}"></i>${esc(n)}</span>`).join("");
  }

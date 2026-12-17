@@ -23,6 +23,8 @@ window.ChartStyle=(function(){
   prod:{oil:3.8,oilTotal:2,gas:3.2,halo:2.5,areaOpacity:.07,dot:5},
   ctx:{cPrice:{color:"--chBrent",width:1.25,dash:null},cFx:{color:"--fx",width:1.2,dash:"1.5 3.5"},
        opacity:.5,hoverWidth:2.4,overAreaScale:.65,dot:2.8,dotOpacity:.7,labelOpacity:.65},
+  // rótulos diretos nas pontas das linhas (Petróleo, Gás, Império/URSS, Câmbio, Brent): desligados, a informação vem do hover e do rodapé
+  endLabels:false,
   axis:{color:"--mute",opacity:.75}
  };
  var hover="";
@@ -51,7 +53,7 @@ window.ChartStyle=(function(){
    gx.append("circle").attr("cx",p1[0]).attr("cy",p1[1]).attr("r",CFG.prod.dot-1).attr("fill",C("--bg")).attr("stroke",color).attr("stroke-width",2);
    gx.append("title").text(txt);},
   mutedText:function(sel,C){return sel.attr("fill",C(CFG.axis.color)).attr("fill-opacity",CFG.axis.opacity);},
-  endLabel:function(sel,name){var ctx=name==="Brent"||name==="Câmbio";return sel.attr("font-weight",ctx?400:700).attr("fill-opacity",ctx?CFG.ctx.labelOpacity:1);},
+  endLabel:function(sel,name){if(!CFG.endLabels){sel.remove();return sel;}var ctx=name==="Brent"||name==="Câmbio";return sel.attr("font-weight",ctx?400:700).attr("fill-opacity",ctx?CFG.ctx.labelOpacity:1);},
   // marcadores do ano: cls = classe do círculo (cP e cF são contexto)
   dot:function(sel,cls){var ctx=cls==="cP"||cls==="cF";return sel.attr("r",ctx?CFG.ctx.dot:CFG.prod.dot).attr("fill-opacity",ctx?CFG.ctx.dotOpacity:1);},
   // trechos do rodapé
