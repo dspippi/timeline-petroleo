@@ -368,14 +368,29 @@
     return blob.arrayBuffer();
   }
 
+  // mosaicos já pintados (PNG), por URL; ao alternar mês/variável e voltar, não recalcula
+  const cacheMosaicos = new Map();
+  const MAX_MOSAICOS = 300;
   let protocolo = false;
   function registrarProtocolo(maplibregl) {
     if (protocolo || !maplibregl?.addProtocol) return;
     protocolo = true;
-    maplibregl.addProtocol("clima", async (params) => {
+    maplibregl.addProtocol("clima", async (params, abort) => {
       const m = /^clima:\/\/(temp|chuva|koppen|natural)\/(\d+)\/(\d+)\/(\d+)\/(\d+)/.exec(params.url);
       if (!m || !(await carregar())) return { data: await pngDe(new ImageData(256, 256)) };
-      return { data: await pngDe(pintarMosaico(m[1], Number(m[2]), Number(m[3]), Number(m[4]), Number(m[5]))) };
+      const chave = params.url;
+      const guardado = cacheMosaicos.get(chave);
+      if (guardado) {
+        cacheMosaicos.delete(chave); cacheMosaicos.set(chave, guardado); // mais recente
+        return { data: guardado.slice(0) };
+      }
+      // cede a vez ao navegador antes do cálculo pesado; se o pedido já foi cancelado (mapa moveu), nem pinta
+      await new Promise((ok) => setTimeout(ok, 0));
+      if (abort?.signal?.aborted) throw new DOMException("cancelado", "AbortError");
+      const png = await pngDe(pintarMosaico(m[1], Number(m[2]), Number(m[3]), Number(m[4]), Number(m[5])));
+      cacheMosaicos.set(chave, png.slice(0));
+      if (cacheMosaicos.size > MAX_MOSAICOS) cacheMosaicos.delete(cacheMosaicos.keys().next().value);
+      return { data: png };
     });
   }
   const urlMosaicos = (v, m) => `clima://${v || "temp"}/${v === "koppen" || v === "natural" ? 0 : m ?? 0}/{z}/{x}/{y}`;

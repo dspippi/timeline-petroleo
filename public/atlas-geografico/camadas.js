@@ -153,9 +153,18 @@
     const ml = window.maplibregl;
     if (protocolo || !ml?.addProtocol) return;
     protocolo = true;
-    ml.addProtocol("bioma", async (p) => {
+    const guardados = new Map();
+    ml.addProtocol("bioma", async (p, abort) => {
       const m = /^bioma:\/\/(\d+)\/(\d+)\/(\d+)/.exec(p.url);
-      return { data: await mosaicoBioma(Number(m[1]), Number(m[2]), Number(m[3])) };
+      const g = guardados.get(p.url);
+      if (g) return { data: g.slice(0) };
+      await carregarBioma();
+      await new Promise((ok) => setTimeout(ok, 0)); // cede a vez ao navegador
+      if (abort?.signal?.aborted) throw new DOMException("cancelado", "AbortError");
+      const png = await mosaicoBioma(Number(m[1]), Number(m[2]), Number(m[3]));
+      guardados.set(p.url, png.slice(0));
+      if (guardados.size > 200) guardados.delete(guardados.keys().next().value);
+      return { data: png };
     });
   }
 

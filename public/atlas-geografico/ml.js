@@ -815,7 +815,7 @@
           type: "raster-dem",
           tiles: ["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],
           encoding: "terrarium",
-          tileSize: 128, // metade do tamanho = um nível de zoom a mais de detalhe, também com o mapa afastado
+          tileSize: 256, // 256 pede ~4× menos mosaicos por tela que 128 (era o maior custo ao navegar)
           maxzoom: 11,
           attribution: "Relevo: Mapzen / AWS / NASA SRTM",
         },
@@ -2086,6 +2086,10 @@
         maxZoom: 13,
         maxPitch: 70,
         attributionControl: false,
+        fadeDuration: 0, // mosaicos aparecem direto, sem o "piscar" de 300 ms
+        maxTileCacheSize: 400, // guarda mais mosaicos já decodificados ao voltar a áreas vistas
+        maxTileCacheZoomLevels: 8,
+        cancelPendingTileRequestsWhileZooming: true,
       });
 
       window.__geoMap = map;
