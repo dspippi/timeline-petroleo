@@ -42,6 +42,11 @@
   let callbacks = {};
   let selectedEntityName = null;
   let activeChapterOverlay = null;
+  let climaUrl = null; // URL de mosaicos em uso na fonte "clima"
+  let placeMarker = null;
+  let hoverKey = null;
+  const hoverGeoms = new Map(); // "camada:id" -> geometria completa (o mapa só devolve o pedaço visível)
+  let terrainExag = 3; // exagero vertical uniforme do 3D: mantém a proporção entre as altitudes
 
   // Paleta cartográfica para diferenciar territórios/impérios sem poluir o relevo
   const PALETTE_LIGHT = [
@@ -155,6 +160,7 @@
   function ensureGlyphProtocol() {
     if (protocolRegistered || !window.maplibregl) return;
     protocolRegistered = true;
+    window.GeoClima?.registrarProtocolo(maplibregl);
     const b64 = (x) => {
       const t = atob(x);
       const u = new Uint8Array(t.length);
@@ -781,6 +787,17 @@
     ];
   }
 
+  // Mar de cor única, transparente em terra: recorta a camada de clima na linha de costa
+  function seaFlat(color) {
+    const clear = "rgba(0,0,0,0)";
+    return ["interpolate", ["linear"], ["elevation"], -11000, color, -1, color, 0, clear, 9000, clear];
+  }
+
+  function climaTiles(st) {
+    const c = st?.clima;
+    return window.GeoClima ? window.GeoClima.urlMosaicos(c?.v, c?.m) : "clima://temp/0/{z}/{x}/{y}";
+  }
+
   function createStyle() {
     const dark = isDark();
     const sea = cssVar("--sea");
@@ -798,7 +815,7 @@
           type: "raster-dem",
           tiles: ["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],
           encoding: "terrarium",
-          tileSize: 256,
+          tileSize: 128, // metade do tamanho = um nível de zoom a mais de detalhe, também com o mapa afastado
           maxzoom: 11,
           attribution: "Relevo: Mapzen / AWS / NASA SRTM",
         },
@@ -816,6 +833,8 @@
           maxzoom: 17,
           attribution: "Top-O-Map",
         },
+        // Clima mês a mês (GeoClima, mosaicos gerados no navegador; dado de 0,5°, por isso maxzoom 5)
+        clima: { type: "raster", tiles: [(climaUrl = climaTiles(lastState))], tileSize: 256, minzoom: 0, maxzoom: 5 },
         "ctry-base": { type: "geojson", data: EMPTY },
         "ctry-labels": { type: "geojson", data: EMPTY },
         "hist-polys": { type: "geojson", data: EMPTY },
@@ -842,6 +861,7 @@
         "measure-pts": { type: "geojson", data: EMPTY },
         "chapter-lines": { type: "geojson", data: EMPTY },
         "chapter-pts": { type: "geojson", data: EMPTY },
+        "hover-hl": { type: "geojson", data: EMPTY },
       },
       layers: [
         { id: "bg", type: "background", paint: { "background-color": sea } },
@@ -885,6 +905,37 @@
             "raster-brightness-max": dark ? 0.78 : 1,
             "raster-contrast": dark ? 0.08 : 0,
           },
+        },
+
+        // Clima ao longo do ano (temperatura, chuva, Köppen) e o mar repintado por cima dele
+        {
+          id: "clima-l",
+          type: "raster",
+          source: "clima",
+          layout: { visibility: "none" },
+          paint: { "raster-opacity": 0.82, "raster-fade-duration": 260, "raster-resampling": "linear" },
+        },
+        // Modo Natural: montanhas marrons e brancas só acima de ~2.000 m, transparente abaixo
+        {
+          id: "natural-alt",
+          type: "color-relief",
+          source: "dem",
+          layout: { visibility: "none" },
+          paint: {
+            "color-relief-opacity": 0.9,
+            "color-relief-color": [
+              "interpolate", ["linear"], ["elevation"],
+              900, "rgba(160,125,82,0)", 1500, "rgba(160,125,82,0.5)", 2500, "rgba(136,98,66,0.85)",
+              3500, "rgba(120,86,62,0.95)", 4500, "rgba(176,156,140,0.97)", 5500, "rgba(228,224,218,1)", 6500, "rgba(255,255,255,1)",
+            ],
+          },
+        },
+        {
+          id: "clima-mar",
+          type: "color-relief",
+          source: "dem",
+          layout: { visibility: "none" },
+          paint: { "color-relief-color": seaRamp(dark, 0.92), "color-relief-opacity": 1 },
         },
 
         // Coloração política translúcida (países atuais)
@@ -934,6 +985,24 @@
           },
         },
 
+        // Filtro de altitude: terra acima de uma cota (planaltos) ou abaixo dela (subida do mar)
+        {
+          id: "alt-filter",
+          type: "color-relief",
+          source: "dem",
+          layout: { visibility: "none" },
+          paint: { "color-relief-color": ["interpolate", ["linear"], ["elevation"], 0, "rgba(0,0,0,0)", 9000, "rgba(0,0,0,0)"], "color-relief-opacity": 1 },
+        },
+
+        // Modo Natural: oceano liso por cima do sombreamento (o fundo do mar não entra no relevo)
+        {
+          id: "natural-sea",
+          type: "color-relief",
+          source: "dem",
+          layout: { visibility: "none" },
+          paint: { "color-relief-color": seaFlat(dark ? "#26303b" : "#c3cdd5"), "color-relief-opacity": 1 },
+        },
+
         {
           id: "seamask-hist",
           type: "fill",
@@ -976,26 +1045,49 @@
           },
         },
 
-        // Fronteiras contemporâneas
+        // Fronteiras contemporâneas: contorno claro por baixo e traço escuro por cima
+        {
+          id: "ctry-border-halo",
+          type: "line",
+          source: "ctry-base",
+          layout: { "line-join": "round" },
+          paint: {
+            "line-color": dark ? "rgba(8,12,20,0.6)" : "rgba(255,255,255,0.7)",
+            "line-width": ["interpolate", ["linear"], ["zoom"], 1, 2.4, 4, 4.2, 8, 6.5],
+            "line-blur": 0.6,
+          },
+        },
         {
           id: "ctry-border",
           type: "line",
           source: "ctry-base",
+          layout: { "line-join": "round" },
           paint: {
-            "line-color": dark ? "rgba(226,232,240,0.65)" : "rgba(30,41,59,0.62)",
-            "line-width": ["interpolate", ["linear"], ["zoom"], 1, 0.7, 5, 1.25],
+            "line-color": dark ? "rgba(241,245,249,0.95)" : "rgba(23,32,52,0.92)",
+            "line-width": ["interpolate", ["linear"], ["zoom"], 1, 1, 4, 1.8, 8, 2.8],
           },
         },
 
         // Fronteiras históricas (Cliopatria)
+        {
+          id: "hist-border-halo",
+          type: "line",
+          source: "hist-lines",
+          layout: { visibility: "none", "line-join": "round" },
+          paint: {
+            "line-color": dark ? "rgba(8,12,20,0.55)" : "rgba(255,255,255,0.65)",
+            "line-width": ["interpolate", ["linear"], ["zoom"], 1, 2.4, 5, 4.2],
+            "line-blur": 0.6,
+          },
+        },
         {
           id: "hist-border",
           type: "line",
           source: "hist-lines",
           layout: { visibility: "none", "line-join": "round" },
           paint: {
-            "line-color": dark ? "rgba(248,220,165,0.82)" : "rgba(74,38,16,0.78)",
-            "line-width": ["interpolate", ["linear"], ["zoom"], 1, 0.85, 5, 1.5],
+            "line-color": dark ? "rgba(253,230,178,0.96)" : "rgba(64,30,10,0.92)",
+            "line-width": ["interpolate", ["linear"], ["zoom"], 1, 1, 5, 2],
           },
         },
 
@@ -1311,6 +1403,43 @@
           paint: { "text-color": dark ? "#7dd3fc" : "#075985", "text-halo-color": halo, "text-halo-width": 1.4 },
         },
 
+        // Destaque do elemento sob o mouse (rio, cordilheira, pico, estreito, região, traçado de capítulo)
+        {
+          id: "hover-line-halo",
+          type: "line",
+          source: "hover-hl",
+          filter: ["in", ["geometry-type"], ["literal", ["LineString", "MultiLineString"]]],
+          layout: { "line-cap": "round", "line-join": "round" },
+          paint: {
+            "line-color": "rgba(255,196,48,0.55)",
+            "line-width": ["interpolate", ["linear"], ["zoom"], 1, 8, 5, 13, 9, 18],
+            "line-blur": 3,
+          },
+        },
+        {
+          id: "hover-line",
+          type: "line",
+          source: "hover-hl",
+          filter: ["in", ["geometry-type"], ["literal", ["LineString", "MultiLineString"]]],
+          layout: { "line-cap": "round", "line-join": "round" },
+          paint: {
+            "line-color": "#ff7a00",
+            "line-width": ["interpolate", ["linear"], ["zoom"], 1, 3, 5, 4.6, 9, 6],
+          },
+        },
+        {
+          id: "hover-pt",
+          type: "circle",
+          source: "hover-hl",
+          filter: ["==", ["geometry-type"], "Point"],
+          paint: {
+            "circle-radius": 15,
+            "circle-color": "rgba(255,196,48,0.28)",
+            "circle-stroke-color": "#ff7a00",
+            "circle-stroke-width": 2.6,
+          },
+        },
+
         // Rótulos de países (contemporâneos e históricos): ficam por cima para ter prioridade
         {
           id: "ctry-label",
@@ -1320,14 +1449,16 @@
           layout: {
             "text-field": ["get", "n"],
             "text-font": FBOLD,
-            "text-size": ["interpolate", ["linear"], ["zoom"], 1.5, 9.5, 5, 12.5],
+            "text-size": ["interpolate", ["linear"], ["zoom"], 1.5, 10.5, 4, 13.5, 7, 17],
             "text-max-width": 8,
+            "text-transform": "uppercase",
+            "text-letter-spacing": 0.07,
             "symbol-sort-key": ["-", 0, ["get", "area"]],
             "text-variable-anchor": ["center", "top", "bottom"],
             "text-radial-offset": 0.4,
             "text-justify": "auto",
           },
-          paint: { "text-color": ink, "text-halo-color": halo, "text-halo-width": 1.5 },
+          paint: { "text-color": dark ? "#f8fafc" : "#101826", "text-halo-color": dark ? "rgba(8,12,20,0.95)" : "rgba(255,255,255,0.96)", "text-halo-width": 2.4, "text-halo-blur": 0.4 },
         },
         {
           id: "hist-label",
@@ -1338,14 +1469,16 @@
             visibility: "none",
             "text-field": ["get", "n"],
             "text-font": FBOLD,
-            "text-size": ["interpolate", ["linear"], ["zoom"], 1.5, 10, 5, 12.5],
+            "text-size": ["interpolate", ["linear"], ["zoom"], 1.5, 11, 4, 13.5, 7, 17],
             "text-max-width": 9,
+            "text-letter-spacing": 0.04,
             "symbol-sort-key": ["-", 0, ["get", "s"]],
           },
           paint: {
-            "text-color": dark ? "#fde68a" : "#451a03",
-            "text-halo-color": halo,
-            "text-halo-width": 1.6,
+            "text-color": dark ? "#fde68a" : "#3a1a05",
+            "text-halo-color": dark ? "rgba(8,12,20,0.95)" : "rgba(255,255,255,0.96)",
+            "text-halo-width": 2.4,
+            "text-halo-blur": 0.4,
           },
         },
 
@@ -1500,7 +1633,43 @@
       }))
     ));
 
+    hoverGeoms.clear();
+    G.ranges.forEach((r) => hoverGeoms.set("ranges-l:" + r.id, { type: "LineString", coordinates: r.coords }));
+    G.rivers.forEach((r) => hoverGeoms.set("rivers-l:" + r.id, hidro.rivers[r.id]
+      ? { type: "MultiLineString", coordinates: hidro.rivers[r.id].l }
+      : { type: "LineString", coordinates: r.coords }));
+    G.peaks.forEach((p) => hoverGeoms.set("peaks-i:" + p.id, { type: "Point", coordinates: p.c }));
+    G.straits.forEach((s) => hoverGeoms.set("straits-i:" + s.id, { type: "Point", coordinates: s.c }));
+    G.regionsPhys.forEach((p) => hoverGeoms.set("phys-reg-t:" + p.id, { type: "Point", coordinates: p.c }));
+
     staticGeoSet = true;
+  }
+
+  function applySky(on) {
+    if (!map || typeof map.setSky !== "function") return;
+    try {
+      const dk = isDark();
+      map.setSky(on ? {
+        "sky-color": dk ? "#0f1c33" : "#7fb0e6",
+        "horizon-color": dk ? "#27364d" : "#dbe7f2",
+        "fog-color": dk ? "#27364d" : "#dbe7f2",
+        "sky-horizon-blend": 0.55,
+        "horizon-fog-blend": 0.6,
+        "fog-ground-blend": 0.25,
+      } : { "sky-color": "rgba(0,0,0,0)", "horizon-color": "rgba(0,0,0,0)", "fog-color": "rgba(0,0,0,0)", "sky-horizon-blend": 0, "horizon-fog-blend": 0, "fog-ground-blend": 0 });
+    } catch (e) { console.warn("sky:", e.message); }
+  }
+
+  function setHover(hit) {
+    if (!map || !styleReady) return;
+    const key = hit ? hit.layer.id + ":" + (hit.properties.id ?? hit.properties.n) : null;
+    if (key === hoverKey) return;
+    hoverKey = key;
+    const src = map.getSource("hover-hl");
+    if (!src) return;
+    if (!hit) { src.setData(EMPTY); return; }
+    const geom = hoverGeoms.get(hit.layer.id + ":" + hit.properties.id) || hit.geometry;
+    src.setData(fc([feat(geom, {})]));
   }
 
   function applyBaseMode(state) {
@@ -1514,10 +1683,21 @@
     const isTopoRel = bm === "topo-relief";
     const isTopoFull = bm === "topo";
     const isPol = bm === "political";
+    const isNat = bm === "natural";
+    const rc = state.reliefColor || "vegetacao";
+    const natAlt = isNat && rc === "altitude";
+    const natFlat = isNat && !natAlt; // vegetação ou temperatura: a cor vem do clima
+    const climaOn = Boolean(state.clima?.v) || natFlat;
 
-    setVis("ctry-land", isHill || isPol);
-    setVis("hypso-l", isHypso);
-    setVis("hillshade-l", isHypso || isHill);
+    // com o clima ligado, a hipsometria daria cor de altitude por baixo: troca pela terra neutra
+    setVis("ctry-land", isHill || isPol || (climaOn && (isHypso || isNat)));
+    setVis("hypso-l", (isHypso || natAlt) && !climaOn);
+    setVis("natural-alt", isNat && rc === "vegetacao" && !state.clima?.v);
+    setVis("natural-sea", natFlat && !state.clima?.v);
+    if (natFlat && map.getLayer("natural-sea")) {
+      map.setPaintProperty("natural-sea", "color-relief-color", seaFlat(isDark() ? "#26303b" : "#c3cdd5"));
+    }
+    setVis("hillshade-l", isHypso || isHill || isNat);
     setVis("topo-rel-l", isTopoRel);
     setVis("topo-full-l", isTopoFull);
 
@@ -1528,7 +1708,11 @@
       map.setPaintProperty("hypso-sea", "color-relief-color", seaRamp(isDark(), relOp));
     }
     if (map.getLayer("hillshade-l")) {
-      map.setPaintProperty("hillshade-l", "hillshade-exaggeration", Math.max(0.05, Math.min(1, relExag)));
+      map.setPaintProperty("hillshade-l", "hillshade-method", isNat ? "multidirectional" : "standard");
+      map.setPaintProperty("hillshade-l", "hillshade-shadow-color", isNat ? "#1c1710" : isDark() ? "#000000" : "#3a342e");
+      map.setPaintProperty("hillshade-l", "hillshade-highlight-color", isNat ? "#fffaf0" : isDark() ? "#7c8ea8" : "#fffdf7");
+      map.setPaintProperty("hillshade-l", "hillshade-accent-color", isNat ? "#3a2f22" : isDark() ? "#141d2b" : "#70665c");
+      map.setPaintProperty("hillshade-l", "hillshade-exaggeration", Math.max(0.05, Math.min(1, isNat ? Math.max(relExag, 0.85) : relExag)));
     }
     if (map.getLayer("topo-rel-l")) {
       map.setPaintProperty("topo-rel-l", "raster-opacity", relOp);
@@ -1537,7 +1721,7 @@
       map.setPaintProperty("topo-full-l", "raster-opacity", relOp);
     }
 
-    const effTint = isPol ? Math.max(0.42, tintOp) : isTopoFull ? Math.min(0.18, tintOp) : tintOp;
+    const effTint = climaOn ? 0 : isPol ? Math.max(0.42, tintOp) : isTopoFull ? Math.min(0.18, tintOp) : tintOp;
     if (map.getLayer("ctry-tint")) {
       map.setPaintProperty("ctry-tint", "fill-opacity", state.layers.tint ? effTint : 0);
     }
@@ -1545,8 +1729,53 @@
       map.setPaintProperty("hist-tint", "fill-opacity", state.layers.tint ? Math.min(0.85, effTint + 0.08) : 0);
     }
 
+    applyClima(state, isHypso || natAlt, relOp);
+    applyAltFiltro(state);
+
     // No Top-O-Map completo, ocultamos rótulos modernos redundantes para não poluir
     return { isTopoFull, isTopoAny: isTopoRel || isTopoFull };
+  }
+
+  // Filtro de altitude. modo "acima": realça o terreno acima de m metros; modo "mar": mostra o que ficaria
+  // abaixo da cota m (nível do mar + m), sem checar conexão com o oceano.
+  let altFiltroKey = null;
+  function applyAltFiltro(state) {
+    const f = state.altFiltro || { modo: "off", m: 0 };
+    const on = (f.modo === "acima" || f.modo === "mar") && map.getLayer("alt-filter");
+    setVis("alt-filter", Boolean(on));
+    if (!on) { altFiltroKey = null; return; }
+    const key = f.modo + ":" + f.m;
+    if (key === altFiltroKey) return;
+    altFiltroKey = key;
+    const m = Math.max(1, Math.min(8800, Number(f.m) || 1));
+    const ramp = f.modo === "acima"
+      ? ["interpolate", ["linear"], ["elevation"], m - 1, "rgba(214,40,40,0)", m, "rgba(214,40,40,0.62)", 9000, "rgba(214,40,40,0.62)"]
+      : ["interpolate", ["linear"], ["elevation"], 0, "rgba(20,90,230,0)", 1, "rgba(20,90,230,0.72)", m, "rgba(20,90,230,0.72)", m + 1, "rgba(20,90,230,0)"];
+    map.setPaintProperty("alt-filter", "color-relief-color", ramp);
+  }
+
+  function applyClima(state, isHypso, relOp) {
+    const rcor = state.reliefColor || "vegetacao";
+    const nat = (state.baseMode || "") === "natural" && rcor !== "altitude" && !state.clima?.v;
+    const natC = rcor === "temperatura" ? { v: "temp", m: window.GeoClima?.ANO ?? 12, op: 1 } : { v: "natural", m: 0, op: 1 };
+    const c = nat ? natC : state.clima || {};
+    const on = Boolean(c.v) && Boolean(window.GeoClima);
+    setVis("clima-l", on);
+    setVis("clima-mar", on);
+    if (!on) return;
+    const url = nat ? window.GeoClima.urlMosaicos(natC.v, natC.m) : climaTiles(state);
+    if (url !== climaUrl) {
+      map.getSource("clima")?.setTiles([url]);
+      climaUrl = url;
+    }
+    if (map.getLayer("clima-l")) {
+      map.setPaintProperty("clima-l", "raster-opacity", typeof c.op === "number" ? c.op : 0.82);
+      // categorias (Köppen) não se interpolam entre células
+      map.setPaintProperty("clima-l", "raster-resampling", c.v === "koppen" ? "nearest" : "linear");
+    }
+    if (map.getLayer("clima-mar")) {
+      map.setPaintProperty("clima-mar", "color-relief-color", nat ? seaFlat(isDark() ? "#26303b" : "#c3cdd5") : isHypso ? seaRamp(isDark(), relOp) : seaFlat(cssVar("--sea")));
+    }
   }
 
   function updateSelectionHighlight(state, useHist, snapData) {
@@ -1631,10 +1860,12 @@
     // "Cores políticas" desligada usa opacidade 0 (ver applyBaseMode): a camada segue respondendo ao mouse
     setVis("ctry-tint", !useHist);
     setVis("ctry-border", !useHist && showBorders);
+    setVis("ctry-border-halo", !useHist && showBorders);
     setVis("ctry-label", !useHist && showLabels);
 
     setVis("hist-tint", useHist);
     setVis("hist-border", useHist && showBorders);
+    setVis("hist-border-halo", useHist && showBorders);
     setVis("hist-label", useHist && Boolean(state.layers.labels));
     // A máscara fica ativa em todo modo histórico (também serve para ignorar cliques no mar);
     // no hipsométrico é invisível e quem cobre as entidades é a camada hypso-sea.
@@ -1690,10 +1921,12 @@
         callbacks.onCoords(e.lngLat.lat, e.lngLat.lng);
       }
       if (measureMode) {
+        setHover(null);
         map.getCanvas().style.cursor = "crosshair";
         return;
       }
       const geoHits = map.queryRenderedFeatures(e.point, { layers: pickLayers.filter((id) => map.getLayer(id)) });
+      setHover(geoHits[0] || null);
       if (geoHits.length) {
         map.getCanvas().style.cursor = "pointer";
         const p = geoHits[0].properties;
@@ -1729,6 +1962,7 @@
     });
 
     map.on("mouseleave", () => {
+      setHover(null);
       if (callbacks.onHover) callbacks.onHover(null);
     });
 
@@ -1737,6 +1971,15 @@
         measurePts.push([e.lngLat.lng, e.lngLat.lat]);
         updateMeasureLayer();
         return;
+      }
+
+      if (callbacks.onPlace) {
+        const terr = polityAt(e.point);
+        const histNow = lastHistY !== null;
+        callbacks.onPlace({
+          lngLat: [e.lngLat.lng, e.lngLat.lat],
+          territorio: terr ? { nome: terr.properties.n || terr.properties.name, hist: histNow, ano: histNow ? lastHistY : lastState?.year || 2026 } : null,
+        });
       }
 
       const geoHits = map.queryRenderedFeatures(e.point, { layers: pickLayers.filter((id) => map.getLayer(id)) });
@@ -1884,8 +2127,11 @@
           map.setProjection({ type: "globe" });
         }
         if (terrain3D && typeof map.setTerrain === "function") {
-          map.setTerrain({ source: "dem", exaggeration: 1.6 });
+          map.setTerrain({ source: "dem", exaggeration: terrainExag });
+          applySky(true);
         }
+        hoverKey = null;
+        altFiltroKey = null;
         if (lastState) updateMapData(lastState);
         if (measurePts.length) updateMeasureLayer();
         if (activeChapterOverlay) window.geoMap.setChapterOverlay(activeChapterOverlay);
@@ -1920,12 +2166,19 @@
       return projMode;
     },
 
+    setTerrainExag(v) {
+      terrainExag = Math.max(1, Math.min(8, Number(v) || 3));
+      if (map && styleReady && terrain3D) map.setTerrain({ source: "dem", exaggeration: terrainExag });
+      return terrainExag;
+    },
+
     setTerrain3D(enabled) {
       terrain3D = Boolean(enabled);
       if (!map || !styleReady) return terrain3D;
+      applySky(terrain3D);
       if (terrain3D) {
         if (typeof map.setTerrain === "function") {
-          map.setTerrain({ source: "dem", exaggeration: 1.7 });
+          map.setTerrain({ source: "dem", exaggeration: terrainExag });
         }
         if (map.getPitch() < 35) {
           map.easeTo({ pitch: 52, duration: 650 });
@@ -1945,9 +2198,34 @@
       return measureMode;
     },
 
+    getMeasurePoints() {
+      return measurePts.slice();
+    },
+
+    setMeasurePoints(pts) {
+      measurePts = (pts || []).map((p) => [p[0], p[1]]);
+      updateMeasureLayer();
+    },
+
     clearMeasure() {
       measurePts = [];
       updateMeasureLayer();
+    },
+
+    // Alfinete do ponto da ficha do lugar (marcador DOM: sobrevive à troca de estilo e acompanha o 3D)
+    setPlaceMarker(lngLat) {
+      if (!map) return;
+      if (!lngLat) {
+        placeMarker?.remove();
+        placeMarker = null;
+        return;
+      }
+      if (!placeMarker) {
+        const el = document.createElement("div");
+        el.className = "place-pin";
+        placeMarker = new maplibregl.Marker({ element: el });
+      }
+      placeMarker.setLngLat(lngLat).addTo(map);
     },
 
     selectEntityByName(name) {

@@ -1,13 +1,14 @@
 /* GERADO por scripts/build-fontes.mjs a partir de data/canonical/registry.json. Não edite. Tabela "fonte usada em cada situação" das páginas dados.html. */
 window.FONTES_SITUACAO={
- "atualizado": "2026-12-15",
+ "atualizado": "2026-12-18",
  "bases": [
   "Energy Institute Statistical Review 2026",
   "CEPII BACI 202601",
   "JODI-Oil Extended Primary (baixado em 15/12/2026)",
   "EIA (preços diários, baixado em 15/12/2026)",
   "ANP dados abertos (baixado em 15/12/2026)",
-  "Global Energy Monitor GOIT 2026-06 e GGIT 2026-10"
+  "Global Energy Monitor GOIT 2026-06 e GGIT 2026-10",
+  "University of Delaware Air Temperature & Precipitation v5.01, normais 1981–2010 (NOAA PSL, baixado em 18/12/2026)"
  ],
  "linhas": [
   {
@@ -93,6 +94,13 @@ window.FONTES_SITUACAO={
    "validacao": "—",
    "estado": "Pendente",
    "nivel": "Oficial / estimativa"
+  },
+  {
+   "situacao": "Atlas Geográfico: temperatura e chuva médias de cada mês e tipo de clima (Köppen)",
+   "fonte": "University of Delaware Air Temperature & Precipitation v5.01 (NOAA PSL), médias de 1981–2010, grade de 0,5°; tipo de clima calculado pelos critérios de Peel et al. (2007)",
+   "validacao": "—",
+   "estado": "Em uso",
+   "nivel": "Oficial (normal climatológica); Köppen calculado"
   },
   {
    "situacao": "Eventos da timeline",

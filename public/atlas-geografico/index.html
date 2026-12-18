@@ -45,10 +45,16 @@
       <button type="button" class="chip on" id="btnChaptersQuick" title="Explorar os capítulos de Prisioneiros da Geografia e O Poder da Geografia">📖 Capítulos</button>
       <div class="mode-seg" id="baseModeSeg" role="group" aria-label="Estilo de relevo e mapa-base">
         <button type="button" class="on" data-base="hypsometric" title="Cores de altitude (batimetria + hipsometria) com sombreamento">Hipsométrico</button>
+        <button type="button" data-base="natural" title="Relevo com sombreamento forte e três esquemas de cor: altitude, vegetação ou temperatura média">Relevo</button>
         <button type="button" data-base="hillshade" title="Relevo sombreado neutro (SRTM / Terrarium)">Sombreado</button>
         <button type="button" data-base="topo-relief" title="Relevo topográfico Copernicus 30 m (Top-O-Map, sem rótulos)">Topo Relevo</button>
         <button type="button" data-base="topo" title="Mapa topográfico completo com curvas de nível (OpenTopoMap)">Topo Completo</button>
         <button type="button" data-base="political" title="Mapa político limpo com fronteiras">Político</button>
+      </div>
+      <div class="mode-seg" id="reliefColorSeg" role="group" aria-label="Cores do relevo" hidden>
+        <button type="button" data-rc="altitude" title="Cores pela altitude e profundidade">Altitude</button>
+        <button type="button" data-rc="vegetacao" title="Vegetação pelo clima: verde onde chove, ocre onde é seco">Vegetação</button>
+        <button type="button" data-rc="temperatura" title="Temperatura média anual (1981–2010)">Temperatura média</button>
       </div>
     </div>
   </nav>
@@ -66,7 +72,28 @@
         <button type="button" class="mc-btn" id="btnProj" title="Alternar entre mapa plano e globo 3D">Globo</button>
         <button type="button" class="mc-btn" id="btn3D" title="Ativar ou desativar relevo 3D inclinado (Terreno DEM)">Terreno 3D</button>
         <button type="button" class="mc-btn" id="btnMeasure" title="Medir distância geodésica clicando em pontos no mapa">📏 Medir</button>
+        <button type="button" class="mc-btn" id="btnClima" title="Clima ao longo do ano: temperatura e chuva de cada mês e tipos de clima">🌡 Clima</button>
       </div>
+
+      <div id="climaBar" hidden aria-label="Clima ao longo do ano">
+        <div class="cb-top">
+          <div class="mode-seg" id="climaVarSeg" role="group" aria-label="Variável de clima">
+            <button type="button" data-v="temp" title="Temperatura média do mês">Temperatura</button>
+            <button type="button" data-v="chuva" title="Chuva acumulada no mês">Chuva</button>
+            <button type="button" data-v="koppen" title="Tipos de clima pela classificação de Köppen-Geiger">Tipos de clima</button>
+          </div>
+          <span class="cb-title" id="climaTitle" aria-live="polite"></span>
+          <button type="button" class="cb-x" id="climaClose" title="Desligar o clima" aria-label="Desligar o clima">×</button>
+        </div>
+        <div class="cb-months" id="climaMonths">
+          <button type="button" class="cb-play" id="climaPlay" title="Animar os 12 meses">▶</button>
+        </div>
+        <div class="cb-leg" id="climaLeg"></div>
+        <div class="cb-src">Médias de 1981–2010 · University of Delaware v5.01 · grade de 0,5° (≈ 55 km) · só continentes</div>
+      </div>
+
+      <aside id="placeCard" hidden aria-label="Ficha do lugar" aria-live="polite"></aside>
+      <aside id="perfilCard" hidden aria-label="Perfil topográfico"></aside>
 
       <div id="hypsoLeg" aria-label="Legenda de altitude hipsométrica">
         <div class="hl-title">
@@ -84,6 +111,7 @@
           <div class="hud-pill" id="coordHud">Lat 18.00° · Lon 12.00°</div>
           <div class="hud-pill" id="measureHud" hidden>
             <span id="measureTxt">Clique no mapa para medir</span>
+            <button type="button" id="btnProfile" hidden title="Perfil do terreno ao longo da linha medida">📈 Perfil</button>
             <button type="button" id="btnMeasureClear">Limpar</button>
           </div>
         </div>
@@ -124,6 +152,10 @@
     <div class="era-chips" id="eraChips"></div>
   </footer>
 
+  <div id="popCompare" hidden role="dialog" aria-modal="true" aria-label="Comparar lugares">
+    <div class="help-card cmp-card" id="cmpBody"></div>
+  </div>
+
   <div id="popHelp" hidden role="dialog" aria-modal="true" aria-labelledby="helpTitle">
     <div class="help-card">
       <h2 id="helpTitle">Atlas Geográfico Mundial</h2>
@@ -134,12 +166,17 @@
         <li><b>Relevo &amp; Topologia:</b> alterne entre <i>Hipsométrico</i> (altitude em cores + sombreamento), <i>Sombreado</i>, <i>Topo Relevo</i> (Copernicus 30 m), <i>Topo Completo</i> (OpenTopoMap) e <i>Político</i>.</li>
         <li><b>Terreno 3D e Globo:</b> clique em <b>Terreno 3D</b> para extrudar montanhas em relevo real (arraste com o botão direito para girar/inclinar) ou em <b>Globo</b> para projeção esférica.</li>
         <li><b>Fronteiras Históricas (1299–1991):</b> deslize a linha do tempo inferior ou clique nas épocas marcantes. Usa 208 snapshots do projeto <b>Cliopatria</b> e fronteiras atuais a partir de 1992 (Estados criados depois do ano escolhido aparecem reunidos).</li>
+        <li><b>Ficha do lugar:</b> clique em qualquer ponto do mapa para ver altitude (ou profundidade do mar), horas de luz nos solstícios, tipo de clima e o <i>climograma</i> (chuva e temperatura de cada mês). Meses em laranja são secos: chovem menos que o dobro da temperatura.</li>
+        <li><b>Clima ao longo do ano:</b> o botão <b>🌡 Clima</b> pinta a temperatura média ou a chuva de cada mês (▶ anima o ano) e os tipos de clima de Köppen. Passe o mouse para ler o valor.</li>
+        <li><b>Perfil do terreno:</b> ative <b>Medir</b>, trace uma linha e clique em <b>📈 Perfil</b> para ver o corte do relevo (altitude × distância), com subida e descida acumuladas e o exagero vertical do gráfico. As paradas dos capítulos abrem perfis prontos (de Berlim a Moscou, de Delhi a Lhasa…).</li>
+        <li><b>Filtro de altitude:</b> na aba Camadas, realce o terreno acima de uma cota (Tibete acima de 4.000 m) ou veja o que ficaria abaixo dela (Bangladesh, Países Baixos). A simulação do mar mostra todo terreno abaixo da cota, mesmo sem ligação com o oceano.</li>
+        <li><b>Comparar lugares:</b> na ficha do lugar, <b>＋ Comparar</b> guarda até 4 pontos e <b>Ver comparação</b> mostra os climogramas lado a lado, na mesma escala.</li>
         <li><b>Medir distâncias:</b> ative <b>Medir</b> e clique em pontos no mapa para traçar arcos geodésicos (grande círculo) com distância em quilômetros.</li>
         <li><b>Capítulos Tim Marshall:</b> na aba <b>Capítulos</b>, navegue pelos 20 capítulos de <i>Prisioneiros da Geografia</i> e <i>O Poder da Geografia</i> com paradas guiadas em 3D, estreitos, barreiras e fronteiras históricas.</li>
         <li><b>Atalhos:</b> <code>/</code> abre a busca · <code>Espaço</code> inicia/pausa a animação histórica · <code>←</code> <code>→</code> mudam de parada dentro de um capítulo · <code>Esc</code> limpa seleção/medição.</li>
       </ul>
       <p style="font-size:11.5px;color:var(--mute);margin:0 0 12px">
-        <b>Fontes:</b> Elevação Terrarium DEM (Mapzen / AWS / NASA SRTM); Top-O-Map (OpenStreetMap, Copernicus/Sonny, OpenTopoMap CC-BY-SA); Fronteiras históricas Cliopatria (Seshat, CC BY 4.0); Fronteiras atuais Natural Earth / World Atlas; rios e lagos Natural Earth.
+        <b>Fontes:</b> Elevação Terrarium DEM (Mapzen / AWS / NASA SRTM); Top-O-Map (OpenStreetMap, Copernicus/Sonny, OpenTopoMap CC-BY-SA); Fronteiras históricas Cliopatria (Seshat, CC BY 4.0); Fronteiras atuais Natural Earth / World Atlas; rios e lagos Natural Earth; clima: University of Delaware Air Temperature &amp; Precipitation v5.01 (NOAA PSL), normais 1981–2010, com tipos de clima calculados pelos critérios de Köppen-Geiger de Peel et al. (2007).
       </p>
       <button type="button" class="tb on" id="helpClose">Fechar</button>
     </div>
@@ -149,6 +186,9 @@
   <script src="hidro_data.js"></script>
   <script src="rotas_data.js"></script>
   <script src="tim_marshall.js"></script>
+  <script src="estudo_paradas.js"></script>
+  <script src="clima.js"></script>
+  <script src="lugar.js"></script>
   <script src="ml.js"></script>
   <script>
     (() => {
@@ -171,8 +211,10 @@
 
       const state = {
         year: 2026,
-        baseMode: lsGet("baseMode", "hypsometric"),
+        baseMode: lsGet("baseMode2", "natural"),
+        reliefColor: lsGet("reliefColor", "vegetacao"),
         reliefExag: lsGet("reliefExag", 0.6),
+        terrainExag: lsGet("terrainExag", 3),
         reliefOpacity: lsGet("reliefOpacity", 0.92),
         tintOpacity: lsGet("tintOpacity", 0.24),
         proj: "mercator",
@@ -187,6 +229,12 @@
         geoCat: "all",
         polFilter: "",
         selected: null,
+        // clima: v = null | "temp" | "chuva" | "koppen"; m = mês 0–11 ou 12 (ano)
+        clima: { v: null, m: new Date().getMonth(), op: lsGet("climaOp", 0.82) },
+        place: null,
+        altFiltro: { modo: "off", m: 4000 },
+        compare: [],
+        estudoPrev: null,
         layers: {
           borders: true,
           histBorders: true,
@@ -277,15 +325,36 @@
 
       function syncAttribution() {
         const isTopo = state.baseMode === "topo" || state.baseMode === "topo-relief";
-        $("#hypsoLeg").hidden = state.baseMode !== "hypsometric";
+        const rcor = state.baseMode === "natural" ? state.reliefColor : null;
+        $("#hypsoLeg").hidden = !(state.baseMode === "hypsometric" || rcor === "altitude" || rcor === "temperatura") || Boolean(state.clima.v);
+        $("#reliefColorSeg").hidden = state.baseMode !== "natural";
+        $$("#reliefColorSeg button").forEach((b) => b.classList.toggle("on", b.dataset.rc === state.reliefColor));
         renderLegend();
         $("#attrHud").innerHTML = isTopo
           ? '<span>Top-O-Map · © <a href="https://openstreetmap.org/copyright" target="_blank" rel="noopener">OSM</a> · Copernicus/Sonny · <a href="https://opentopomap.org" target="_blank" rel="noopener">OpenTopoMap</a> (CC-BY-SA) · Cliopatria</span>'
           : '<span>Relevo: NASA SRTM / Mapzen · Fronteiras: Cliopatria (CC BY 4.0) &amp; Natural Earth</span>';
+        if (state.clima.v) $("#attrHud").insertAdjacentHTML("beforeend", "<span>· Clima: U. Delaware v5.01</span>");
+        if (state.altFiltro.modo !== "off") {
+          const m = state.altFiltro.m.toLocaleString("pt-BR");
+          $("#attrHud").insertAdjacentHTML("afterbegin", state.altFiltro.modo === "acima"
+            ? `<span><b>Filtro:</b> terreno acima de ${m} m (vermelho)</span>`
+            : `<span><b>Filtro:</b> terreno abaixo de ${m} m (azul) · sem checar ligação com o mar</span>`);
+        }
       }
 
       // Legenda gerada da mesma escala de cores do mapa (paradas igualmente espaçadas)
       function renderLegend() {
+        const temp = state.baseMode === "natural" && state.reliefColor === "temperatura";
+        const tt = $("#hypsoLeg .hl-title");
+        if (tt) tt.innerHTML = temp ? "<span>Temperatura média do ano</span><span>°C</span>" : "<span>Hipsometria &amp; Batimetria</span><span>metros</span>";
+        if (temp) {
+          const st = window.GeoClima.legenda("temp", window.GeoClima.ANO).paradas.filter((_, i) => i % 2 === 0);
+          const n = st.length - 1;
+          const p = (i) => ((i / n) * 100).toFixed(1);
+          $("#hlBar").style.background = `linear-gradient(90deg, ${st.map(([, c], i) => `${c} ${p(i)}%`).join(", ")})`;
+          $("#hlTicks").innerHTML = st.map(([v], i) => `<span style="left:${p(i)}%;transform:translateX(-${p(i)}%)">${String(v).replace("-", "−")}</span>`).join("");
+          return;
+        }
         const ramp = window.geoMap.hypsoRamp();
         const last = ramp.length - 1;
         const pct = (i) => ((i / last) * 100).toFixed(1);
@@ -324,6 +393,261 @@
           const ey = Number(b.dataset.year);
           b.classList.toggle("on", ey === state.year);
         });
+      }
+
+      // ---------- Clima ao longo do ano ----------
+      let climaTimer = null;
+      const MES_BTN = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
+
+      function stopClimaPlay() {
+        if (!climaTimer) return;
+        clearInterval(climaTimer);
+        climaTimer = null;
+        $("#climaPlay").textContent = "▶";
+        $("#climaPlay").classList.remove("on");
+      }
+
+      function setClima(v) {
+        state.clima.v = v || null;
+        if (!state.clima.v) stopClimaPlay();
+        if (state.clima.v) window.GeoClima.carregar().then(() => renderClimaBar());
+        refreshMap();
+        renderClimaBar();
+        renderPlace();
+        if (state.tab === "layers") renderTabPane();
+      }
+
+      function setClimaMes(m) {
+        state.clima.m = m;
+        refreshMap();
+        renderClimaBar();
+        renderPlace();
+      }
+
+      function toggleClimaPlay() {
+        if (climaTimer) { stopClimaPlay(); return; }
+        if (state.clima.v === "koppen" || !state.clima.v) setClima("temp");
+        if (state.clima.m === window.GeoClima.ANO) setClimaMes(0);
+        $("#climaPlay").textContent = "⏸";
+        $("#climaPlay").classList.add("on");
+        climaTimer = setInterval(() => setClimaMes((state.clima.m + 1) % 12), 1300);
+      }
+
+      function renderClimaBar() {
+        const C = window.GeoClima;
+        const on = Boolean(state.clima.v);
+        $("#climaBar").hidden = !on;
+        document.body.classList.toggle("clima-on", on);
+        $("#btnClima").classList.toggle("on", on);
+        if (!on) return;
+        $$("#climaVarSeg button").forEach((b) => b.classList.toggle("on", b.dataset.v === state.clima.v));
+        const isK = state.clima.v === "koppen";
+        $("#climaMonths").hidden = isK;
+        $$("#climaMonths [data-m]").forEach((b) => {
+          const on2 = Number(b.dataset.m) === state.clima.m;
+          b.classList.toggle("on", on2);
+          b.setAttribute("aria-pressed", String(on2));
+        });
+        const leg = C.legenda(state.clima.v, state.clima.m);
+        $("#climaTitle").textContent = leg.titulo + (C.pronto() ? "" : " · carregando…");
+        const box = $("#climaLeg");
+        if (leg.categorias) {
+          box.innerHTML = `<div class="cb-kgrid">${leg.categorias.map((k) => `<span title="${escapeHtml(k.code + " · " + k.nome)}"><i style="background:${k.cor}"></i>${escapeHtml(k.code)}</span>`).join("")}</div>`;
+          return;
+        }
+        const st = leg.paradas;
+        const last = st.length - 1;
+        const pct = (i) => ((i / last) * 100).toFixed(1);
+        const marcas = st.map((_, i) => i).filter((i) => i % 2 === 0 || i === last);
+        box.innerHTML = `
+          <div class="hl-bar" style="background:linear-gradient(90deg, ${st.map(([, c], i) => `${c} ${pct(i)}%`).join(", ")})"></div>
+          <div class="hl-ticks">${marcas.map((i) => `<span style="left:${pct(i)}%;transform:translateX(-${pct(i)}%)">${String(st[i][0]).replace("-", "−")}${i === last ? " " + leg.unidade : ""}</span>`).join("")}</div>`;
+      }
+
+      // ---------- Perfil topográfico ----------
+      let perfilSeq = 0;
+      let perfilR = null;
+
+      function closePerfil() {
+        perfilSeq++;
+        perfilR = null;
+        $("#perfilCard").hidden = true;
+        $("#perfilCard").innerHTML = "";
+      }
+
+      async function showPerfil(pts, titulo) {
+        if (!pts || pts.length < 2) return;
+        const seq = ++perfilSeq;
+        const card = $("#perfilCard");
+        const head = (extra) => `<div class="pf-head"><div><div class="card-kicker">Perfil do terreno</div><strong>${escapeHtml(titulo || "Ao longo da linha medida")}</strong></div><button type="button" class="pl-x" data-acao="fechar-perfil" title="Fechar perfil" aria-label="Fechar perfil">×</button></div>${extra}`;
+        card.innerHTML = head('<p class="pl-nota">Lendo o relevo…</p>');
+        card.hidden = false;
+        $('[data-acao="fechar-perfil"]', card).addEventListener("click", closePerfil);
+        const r = await window.GeoLugar.perfil(pts);
+        if (seq !== perfilSeq) return;
+        if (!r) { closePerfil(); return; }
+        perfilR = r;
+        const nf = (v) => Math.round(v).toLocaleString("pt-BR");
+        const ve = window.GeoLugar.exageroVertical(r);
+        card.innerHTML = head(`
+          ${window.GeoLugar.perfilSVG(r)}
+          <div class="pf-stats">
+            <span><b>${nf(r.total)} km</b> em linha reta sobre a Terra</span>
+            <span>Máx. <b>${nf(r.max)} m</b></span>
+            <span>Mín. <b>${nf(r.min).replace("-", "−")} m</b></span>
+            <span>Subida <b>+${nf(r.subida)} m</b></span>
+            <span>Descida <b>−${nf(r.descida)} m</b></span>
+          </div>
+          <div class="pf-foot"><span id="pfRead">Passe o mouse sobre o gráfico</span><span>Gráfico exagerado ≈ ${ve >= 10 ? nf(ve) : ve.toFixed(1).replace(".", ",")}× na vertical · relevo Terrarium</span></div>`);
+        $('[data-acao="fechar-perfil"]', card).addEventListener("click", closePerfil);
+        const svg = $(".perfil-svg", card);
+        const cur = $(".pf-cursor", card);
+        svg.addEventListener("mousemove", (e) => {
+          const b = svg.getBoundingClientRect();
+          const vx = ((e.clientX - b.left) / b.width) * 560;
+          const f = (vx - 40) / 510;
+          if (f < 0 || f > 1) { cur.setAttribute("hidden", ""); return; }
+          const i = Math.round(f * (r.d.length - 1));
+          cur.removeAttribute("hidden");
+          cur.setAttribute("x1", String(40 + f * 510));
+          cur.setAttribute("x2", String(40 + f * 510));
+          $("#pfRead").textContent = `km ${nf(r.d[i])} · ${nf(r.h[i]).replace("-", "−")} m · ${formatCoord(r.p[i][1], r.p[i][0])}`;
+        });
+        svg.addEventListener("mouseleave", () => { cur.setAttribute("hidden", ""); $("#pfRead").textContent = "Passe o mouse sobre o gráfico"; });
+      }
+
+      // ---------- Comparar lugares ----------
+      const CMP_LETRAS = ["A", "B", "C", "D"];
+      function compareAdd() {
+        const p = state.place;
+        if (!p || !p.clima || state.compare.length >= 4) return;
+        state.compare.push({ lngLat: p.lngLat, nome: p.territorio?.nome || "Ponto", alt: p.alt, clima: p.clima });
+        renderPlace();
+      }
+
+      function openCompare() {
+        const L = state.compare;
+        const C = window.GeoClima;
+        const esc2 = C.escalaComum(L.map((x) => x.clima));
+        $("#cmpBody").innerHTML = `
+          <h2>Comparar lugares</h2>
+          <p style="margin:0 0 10px;color:var(--mute);font-size:12px">Mesma escala nos ${L.length} climogramas: 10 °C equivalem a 20 mm de chuva. Meses em laranja são secos.</p>
+          <div class="cmp-grid">${L.map((x, i) => {
+            const r = C.resumo(x.clima, x.lngLat[1]);
+            return `<div class="cmp-item">
+              <div class="cmp-top"><span class="cmp-l">${CMP_LETRAS[i]}</span><div><strong>${escapeHtml(x.nome)}</strong><span>${formatCoord(x.lngLat[1], x.lngLat[0])}</span></div><button type="button" class="pl-x" data-rm="${i}" title="Tirar da comparação" aria-label="Tirar da comparação">×</button></div>
+              <div class="cmp-k"><b style="background:${r.koppen.cor}">${r.koppen.code}</b> ${escapeHtml(r.koppen.nome)}</div>
+              ${C.climograma(x.clima.t, x.clima.p, { escala: esc2, rotulo: "Climograma de " + x.nome })}
+              <div class="cmp-st"><span>Altitude <b>${typeof x.alt === "number" ? x.alt.toLocaleString("pt-BR") + " m" : "—"}</b></span><span>Média <b>${C.fmtC(r.mediaAnual)}</b></span><span>Chuva <b>${C.fmtMm(r.chuvaAnual)}</b></span><span>Amplitude <b>${C.fmtC(r.amplitude).replace("−", "")}</b></span></div>
+            </div>`;
+          }).join("")}</div>
+          <div class="cmp-act"><button type="button" class="tb" id="cmpLimpar">Limpar tudo</button><button type="button" class="tb on" id="cmpFechar">Fechar</button></div>`;
+        $("#popCompare").hidden = false;
+        $$("[data-rm]", $("#cmpBody")).forEach((b) => b.addEventListener("click", () => {
+          state.compare.splice(Number(b.dataset.rm), 1);
+          renderPlace();
+          if (state.compare.length) openCompare(); else $("#popCompare").hidden = true;
+        }));
+        $("#cmpFechar").addEventListener("click", () => { $("#popCompare").hidden = true; });
+        $("#cmpLimpar").addEventListener("click", () => { state.compare = []; $("#popCompare").hidden = true; renderPlace(); });
+      }
+
+      // ---------- O que a parada liga no mapa (clima, perfil, filtro de altitude) ----------
+      function applyEstudo(ex) {
+        if (ex && !state.estudoPrev) {
+          state.estudoPrev = { clima: { ...state.clima }, altFiltro: { ...state.altFiltro } };
+        }
+        if (ex?.clima) { state.clima.v = ex.clima.v; state.clima.m = ex.clima.m; }
+        else if (state.estudoPrev) { state.clima.v = state.estudoPrev.clima.v; state.clima.m = state.estudoPrev.clima.m; }
+        if (ex?.alt) state.altFiltro = { modo: ex.alt.modo, m: ex.alt.m };
+        else if (state.estudoPrev) state.altFiltro = { ...state.estudoPrev.altFiltro };
+        if (!ex) state.estudoPrev = null;
+        if (!state.clima.v) stopClimaPlay();
+      }
+
+      function afterEstudo(ex) {
+        renderClimaBar();
+        if (ex?.perfil) {
+          window.geoMap.setMeasurePoints(ex.perfil.pts);
+          showPerfil(ex.perfil.pts, ex.perfil.titulo);
+        } else if (perfilR || !$("#perfilCard").hidden) {
+          closePerfil();
+          if (!state.measure) window.geoMap.clearMeasure();
+        }
+      }
+
+      // ---------- Ficha do lugar ----------
+      let placeSeq = 0;
+
+      async function showPlace(p) {
+        const seq = ++placeSeq;
+        state.place = { lngLat: p.lngLat, territorio: p.territorio, alt: undefined, clima: undefined, mar: false };
+        window.geoMap.setPlaceMarker(p.lngLat);
+        revealPanel();
+        renderPlace();
+        const [lon, lat] = p.lngLat;
+        const [alt, ok] = await Promise.all([window.GeoLugar.altitude(lon, lat, 11), window.GeoClima.carregar()]);
+        if (seq !== placeSeq || !state.place) return;
+        const amostra = ok ? window.GeoClima.amostra(lon, lat) : null;
+        // mar: fora de qualquer território e abaixo de zero (depressões em terra, como o Mar Morto, têm território)
+        const mar = !p.territorio && (alt === null ? !(amostra && !amostra.aprox) : alt < 0);
+        Object.assign(state.place, { alt, mar, clima: mar ? null : amostra });
+        renderPlace();
+      }
+
+      function closePlace() {
+        placeSeq++;
+        state.place = null;
+        window.geoMap.setPlaceMarker(null);
+        renderPlace();
+      }
+
+      function renderPlace() {
+        const card = $("#placeCard");
+        // no celular a ficha vai para o topo da gaveta; no computador flutua sobre o mapa
+        const lugar = narrowMq.matches ? $("#rightPanel") : $("#mapWrap");
+        if (card.parentElement !== lugar) {
+          if (narrowMq.matches) lugar.insertBefore(card, $("#rTop"));
+          else lugar.appendChild(card);
+        }
+        if (!state.place) {
+          card.hidden = true;
+          card.innerHTML = "";
+          return;
+        }
+        const mes = state.clima.v === "temp" || state.clima.v === "chuva" ? state.clima.m : null;
+        card.innerHTML = window.GeoLugar.fichaHTML({ ...state.place, mes, nComp: state.compare.length });
+        card.hidden = false;
+        $('[data-acao="comparar"]', card)?.addEventListener("click", compareAdd);
+        $('[data-acao="ver-comparacao"]', card)?.addEventListener("click", openCompare);
+        if (narrowMq.matches) $("#rightPanel").scrollTop = 0;
+        $('[data-acao="fechar"]', card)?.addEventListener("click", closePlace);
+      }
+
+      // Altitude e valor do clima sob o cursor (com intervalo, para não pedir mosaicos a cada pixel)
+      let hoverPos = null;
+      let hoverTimer = null;
+      let hoverSeq = 0;
+      const nf0 = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 0 });
+      function hoverInfo(lat, lon) {
+        hoverPos = [lat, lon];
+        if (hoverTimer) return;
+        hoverTimer = setTimeout(async () => {
+          hoverTimer = null;
+          const [la, lo] = hoverPos;
+          const seq = ++hoverSeq;
+          const z = Math.min(11, Math.max(2, Math.floor(window.__geoMap?.getZoom?.() ?? 2) + 1));
+          const alt = await window.GeoLugar.altitude(lo, la, z);
+          if (seq !== hoverSeq) return;
+          const parts = [formatCoord(la, lo)];
+          if (alt !== null) parts.push(alt < 0 ? `≈ ${nf0.format(alt).replace("-", "−")} m` : `≈ ${nf0.format(alt)} m`);
+          const v = state.clima.v && window.GeoClima.valorEm(state.clima.v, state.clima.m, lo, la);
+          if (v) {
+            const quando = state.clima.v === "koppen" ? "" : state.clima.m === window.GeoClima.ANO ? "ano: " : `${window.GeoClima.MES_CURTO[state.clima.m]}: `;
+            parts.push(quando + v);
+          }
+          $("#coordHud").textContent = parts.join(" · ");
+        }, 90);
       }
 
       function renderTopCard() {
@@ -463,7 +787,9 @@
         state.activeChapter = null;
         state.activeStop = 0;
         window.geoMap.setChapterOverlay(null);
-        const saved = lsGet("baseMode", "hypsometric");
+        applyEstudo(null);
+        afterEstudo(null);
+        const saved = lsGet("baseMode2", "natural");
         if (state.baseMode !== saved) {
           setBaseMode(saved);
           refreshMap();
@@ -567,6 +893,9 @@
         // modo de relevo pedido pela parada é temporário: não altera a preferência salva
         if (wantBase && state.baseMode !== wantBase) setBaseMode(wantBase);
 
+        const exEstudo = window.GEO_ESTUDO?.[ch.id + ":" + idx] || null;
+        applyEstudo(exEstudo);
+
         const wantYear = st.year !== undefined ? st.year : ch.year;
         if (typeof wantYear === "number" && state.year !== wantYear) {
           stopPlay();
@@ -584,6 +913,7 @@
           markers: st.markers || [],
           lines: st.lines || [],
         });
+        afterEstudo(exEstudo);
 
         renderTopCard();
         renderTabPane();
@@ -752,6 +1082,10 @@
               <input type="range" id="slExag" min="10" max="100" value="${Math.round(state.reliefExag * 100)}" />
             </div>
             <div class="sl-row">
+              <label><span>Exagero vertical do 3D (mesma escala para todas as altitudes)</span><strong id="vTerExag">${state.terrainExag.toFixed(1).replace(".", ",")}×</strong></label>
+              <input type="range" id="slTerExag" min="10" max="80" value="${Math.round(state.terrainExag * 10)}" />
+            </div>
+            <div class="sl-row">
               <label><span>Opacidade do relevo / mapa-base</span><strong id="vRelOp">${Math.round(state.reliefOpacity * 100)}%</strong></label>
               <input type="range" id="slRelOp" min="20" max="100" value="${Math.round(state.reliefOpacity * 100)}" />
             </div>
@@ -759,6 +1093,30 @@
               <label><span>Cor dos territórios sobre o relevo</span><strong id="vTintOp">${Math.round(state.tintOpacity * 100)}%</strong></label>
               <input type="range" id="slTintOp" min="0" max="80" value="${Math.round(state.tintOpacity * 100)}" />
             </div>
+
+            <div class="sec-h">Clima ao longo do ano (1981–2010)</div>
+            <div class="f-grid" role="radiogroup" aria-label="Variável de clima">
+              <label class="f-chk"><input type="radio" name="climaV" value="" ${!state.clima.v ? "checked" : ""}/> Desligado</label>
+              <label class="f-chk"><input type="radio" name="climaV" value="temp" ${state.clima.v === "temp" ? "checked" : ""}/> Temperatura</label>
+              <label class="f-chk"><input type="radio" name="climaV" value="chuva" ${state.clima.v === "chuva" ? "checked" : ""}/> Chuva</label>
+              <label class="f-chk"><input type="radio" name="climaV" value="koppen" ${state.clima.v === "koppen" ? "checked" : ""}/> Tipos de clima</label>
+            </div>
+            <div class="sl-row">
+              <label><span>Opacidade do clima</span><strong id="vClimaOp">${Math.round(state.clima.op * 100)}%</strong></label>
+              <input type="range" id="slClimaOp" min="30" max="100" value="${Math.round(state.clima.op * 100)}" />
+            </div>
+
+            <div class="sec-h">Filtro de altitude</div>
+            <div class="f-grid" role="radiogroup" aria-label="Filtro de altitude">
+              <label class="f-chk"><input type="radio" name="altV" value="off" ${state.altFiltro.modo === "off" ? "checked" : ""}/> Desligado</label>
+              <label class="f-chk"><input type="radio" name="altV" value="acima" ${state.altFiltro.modo === "acima" ? "checked" : ""}/> Terra acima de…</label>
+              <label class="f-chk"><input type="radio" name="altV" value="mar" ${state.altFiltro.modo === "mar" ? "checked" : ""}/> Mar sobe…</label>
+            </div>
+            ${state.altFiltro.modo !== "off" ? `<div class="sl-row">
+              <label><span>${state.altFiltro.modo === "acima" ? "Terreno acima de" : "Terreno abaixo de"}</span><strong id="vAlt">${state.altFiltro.m.toLocaleString("pt-BR")} m</strong></label>
+              <input type="range" id="slAlt" min="${state.altFiltro.modo === "acima" ? 300 : 1}" max="${state.altFiltro.modo === "acima" ? 8000 : 100}" step="${state.altFiltro.modo === "acima" ? 100 : 1}" value="${state.altFiltro.m}" />
+              <p class="pl-nota">${state.altFiltro.modo === "acima" ? "Vermelho: onde o terreno passa da cota (planaltos e barreiras)." : "Azul: todo terreno abaixo da cota, mesmo sem ligação com o oceano (depressões no interior também aparecem)."}</p>
+            </div>` : ""}
 
             <div class="sec-h">Fronteiras &amp; Referência</div>
             <div class="f-grid">
@@ -786,6 +1144,12 @@
             lsSet("reliefExag", state.reliefExag);
             refreshMap();
           });
+          $("#slTerExag").addEventListener("input", (e) => {
+            state.terrainExag = Number(e.target.value) / 10;
+            $("#vTerExag").textContent = `${state.terrainExag.toFixed(1).replace(".", ",")}×`;
+            lsSet("terrainExag", state.terrainExag);
+            window.geoMap.setTerrainExag(state.terrainExag);
+          });
           $("#slRelOp").addEventListener("input", (e) => {
             state.reliefOpacity = Number(e.target.value) / 100;
             $("#vRelOp").textContent = `${e.target.value}%`;
@@ -796,6 +1160,28 @@
             state.tintOpacity = Number(e.target.value) / 100;
             $("#vTintOp").textContent = `${e.target.value}%`;
             lsSet("tintOpacity", state.tintOpacity);
+            refreshMap();
+          });
+          $$('input[name="altV"]', pane).forEach((r) => {
+            r.addEventListener("change", (e) => {
+              const modo = e.target.value;
+              state.altFiltro = { modo, m: modo === "mar" ? 10 : 4000 };
+              refreshMap();
+              renderTabPane();
+            });
+          });
+          $("#slAlt")?.addEventListener("input", (e) => {
+            state.altFiltro.m = Number(e.target.value);
+            $("#vAlt").textContent = `${state.altFiltro.m.toLocaleString("pt-BR")} m`;
+            refreshMap();
+          });
+          $$('input[name="climaV"]', pane).forEach((r) => {
+            r.addEventListener("change", (e) => setClima(e.target.value));
+          });
+          $("#slClimaOp").addEventListener("input", (e) => {
+            state.clima.op = Number(e.target.value) / 100;
+            $("#vClimaOp").textContent = `${e.target.value}%`;
+            lsSet("climaOp", state.clima.op);
             refreshMap();
           });
           $$("input[data-layer]", pane).forEach((chk) => {
@@ -1188,11 +1574,18 @@
           btn.classList.toggle("on", btn.dataset.base === state.baseMode);
           btn.addEventListener("click", () => {
             state.baseMode = btn.dataset.base;
-            lsSet("baseMode", state.baseMode);
+            lsSet("baseMode2", state.baseMode);
             $$("#baseModeSeg button").forEach((b) => b.classList.toggle("on", b === btn));
             refreshMap();
           });
         });
+
+        // Cores do relevo (altitude, vegetação, temperatura média)
+        $$("#reliefColorSeg button").forEach((b) => b.addEventListener("click", () => {
+          state.reliefColor = b.dataset.rc;
+          lsSet("reliefColor", state.reliefColor);
+          refreshMap();
+        }));
 
         // Navegação
         $("#homeLink").addEventListener("click", (e) => {
@@ -1248,7 +1641,25 @@
           $("#measureHud").hidden = !state.measure;
           if (!state.measure) window.geoMap.clearMeasure();
         });
-        $("#btnMeasureClear").addEventListener("click", () => window.geoMap.clearMeasure());
+        $("#btnMeasureClear").addEventListener("click", () => { window.geoMap.clearMeasure(); closePerfil(); });
+        $("#btnProfile").addEventListener("click", () => showPerfil(window.geoMap.getMeasurePoints(), "Ao longo da linha medida"));
+        $("#popCompare").addEventListener("click", (e) => { if (e.target === $("#popCompare")) $("#popCompare").hidden = true; });
+
+        // Clima ao longo do ano
+        $("#climaMonths").insertAdjacentHTML("beforeend",
+          MES_BTN.map((n, i) => `<button type="button" class="cb-m" data-m="${i}" title="${window.GeoClima.MESES[i]}">${n}</button>`).join("") +
+          `<button type="button" class="cb-m cb-ano" data-m="${window.GeoClima.ANO}" title="Média (temperatura) ou total (chuva) do ano">Ano</button>`);
+        $$("#climaMonths [data-m]").forEach((b) => b.addEventListener("click", () => {
+          stopClimaPlay();
+          setClimaMes(Number(b.dataset.m));
+        }));
+        $("#climaPlay").addEventListener("click", toggleClimaPlay);
+        $("#btnClima").addEventListener("click", () => setClima(state.clima.v ? null : "temp"));
+        $("#climaClose").addEventListener("click", () => setClima(null));
+        $$("#climaVarSeg button").forEach((b) => b.addEventListener("click", () => {
+          if (b.dataset.v === "koppen") stopClimaPlay();
+          setClima(b.dataset.v);
+        }));
 
         // Painel lateral
         $("#btnChaptersQuick")?.addEventListener("click", () => {
@@ -1298,6 +1709,8 @@
             togglePlay();
           } else if (e.key === "Escape") {
             $("#popHelp").hidden = true;
+            $("#popCompare").hidden = true;
+            if (!$("#perfilCard").hidden && !state.measure) closePerfil();
             if (state.measure) {
               state.measure = false;
               $("#btnMeasure").classList.remove("on");
@@ -1308,12 +1721,16 @@
               state.selected = null;
               window.geoMap.selectEntityByName(null);
               renderTopCard();
+              closePlace();
             }
           }
         });
 
         setPanel(!narrowMq.matches);
-        narrowMq.addEventListener("change", () => setPanel(!narrowMq.matches));
+        narrowMq.addEventListener("change", () => {
+          setPanel(!narrowMq.matches);
+          renderPlace();
+        });
         matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
           if (document.documentElement.hasAttribute("data-theme")) return;
           applyTheme(null);
@@ -1328,6 +1745,7 @@
         syncAttribution();
 
         // Inicializa MapLibre
+        window.geoMap.setTerrainExag(state.terrainExag);
         const initInfo = await window.geoMap.init("map", {
           initialState: state,
           onClioReady(years) {
@@ -1346,7 +1764,10 @@
             return [0, -Math.round($("#rightPanel").offsetHeight / 2)];
           },
           onCoords(lat, lon) {
-            $("#coordHud").textContent = formatCoord(lat, lon);
+            hoverInfo(lat, lon);
+          },
+          onPlace(p) {
+            showPlace(p);
           },
           onHover(info) {
             const tip = $("#mapTip");
@@ -1367,6 +1788,7 @@
           },
           onMeasureChange({ points, totalKm }) {
             $("#measureHud").hidden = !state.measure && !points.length;
+            $("#btnProfile").hidden = points.length < 2;
             $("#measureTxt").textContent = points.length < 2
               ? `Pontos: ${points.length} (clique para traçar distância)`
               : `Distância geodésica: ${Math.round(totalKm).toLocaleString("pt-BR")} km (${points.length} pts)`;
