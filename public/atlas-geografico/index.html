@@ -230,7 +230,7 @@
   <script src="lugar.js"></script>
   <script src="energia_data.js"></script>
   <script src="camadas.js?v=2"></script>
-  <script src="ml.js?v=2"></script>
+  <script src="ml.js?v=3"></script>
   <script>
     (() => {
       "use strict";
@@ -252,7 +252,7 @@
 
       const state = {
         year: 2026,
-        baseMode: lsGet("baseMode3", "hypsometric"),
+        baseMode: lsGet("baseMode4", "natural"),
         reliefColor: lsGet("reliefColor2", "altitude"),
         reliefExag: lsGet("reliefExag", 0.6),
         hideSeabed: lsGet("hideSeabed", true),
@@ -1978,7 +1978,7 @@ const kindLabels = {
           btn.classList.toggle("on", btn.dataset.base === state.baseMode);
           btn.addEventListener("click", () => {
             state.baseMode = btn.dataset.base;
-            lsSet("baseMode3", state.baseMode);
+            lsSet("baseMode4", state.baseMode);
             $$("#baseModeSeg button").forEach((b) => b.classList.toggle("on", b === btn));
             refreshMap();
           });

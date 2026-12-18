@@ -555,6 +555,22 @@
     }
   }
 
+  // Só a máscara do mar (1 MB), usada para pintar oceanos e mares com um tom liso
+  let seaLoad = null;
+  function ensureSeaMask() {
+    if (seaMaskFeat || seaLoad) return;
+    seaLoad = fetchJson(`${SHARED}sea_mask.json`)
+      .then((d) => {
+        seaMaskFeat = feat(d, {});
+        if (lastState) {
+          updateMapData(lastState); // grava a máscara na fonte
+          const res = updateMapData(lastState); // e só então os modos passam a usá-la
+          if (callbacks.onDataUpdated) callbacks.onDataUpdated(res);
+        }
+      })
+      .catch(() => { seaLoad = null; });
+  }
+
   // Carregamento sob demanda de Cliopatria + sea_mask
   function ensureClioAndSeaMask() {
     if (CLP && seaMaskFeat) return Promise.resolve(true);
@@ -1013,6 +1029,16 @@
           source: "dem",
           layout: { visibility: "none" },
           paint: { "color-relief-color": seaFlat(dark ? "#26303b" : "#c3cdd5"), "color-relief-opacity": 1 },
+        },
+
+        // Oceano e mares pela máscara de polígonos (não pela elevação): depressões em terra,
+        // como a planície ao norte do Cáspio, não viram "mar"
+        {
+          id: "sea-flat",
+          type: "fill",
+          source: "seamask",
+          layout: { visibility: "none" },
+          paint: { "fill-color": dark ? "#26303b" : "#c3cdd5", "fill-antialias": false },
         },
 
         {
@@ -1707,7 +1733,13 @@
     setVis("natural-alt", isNat && rc === "vegetacao" && !state.clima?.v);
     // fundo do mar oculto (padrão): mar liso em qualquer modo, sem relevo submarino nem fossas
     const hideSea = state.hideSeabed !== false;
-    setVis("natural-sea", (natFlat && !state.clima?.v) || hideSea);
+    const flatWanted = (natFlat && !state.clima?.v) || hideSea;
+    const maskOk = Boolean(seaMaskFeat) && seaMaskSet;
+    setVis("natural-sea", flatWanted && !maskOk);
+    setVis("sea-flat", flatWanted && maskOk);
+    if (map.getLayer("sea-flat")) {
+      map.setPaintProperty("sea-flat", "fill-color", isNat ? (isDark() ? "#26303b" : "#c3cdd5") : cssVar("--sea"));
+    }
     if (map.getLayer("natural-sea")) {
       map.setPaintProperty("natural-sea", "color-relief-color", seaFlat(isNat ? (isDark() ? "#26303b" : "#c3cdd5") : cssVar("--sea")));
     }
@@ -1778,7 +1810,7 @@
     const c = nat ? natC : state.clima || {};
     const on = Boolean(c.v) && Boolean(window.GeoClima);
     setVis("clima-l", on);
-    setVis("clima-mar", on);
+    setVis("clima-mar", on && !(seaMaskFeat && seaMaskSet && state.hideSeabed !== false));
     if (!on) return;
     const url = nat ? window.GeoClima.urlMosaicos(natC.v, natC.m) : climaTiles(state);
     if (url !== climaUrl) {
@@ -1828,6 +1860,12 @@
       map.getSource("ctry-base")?.setData(fc(tinted));
       map.getSource("ctry-labels")?.setData(curWorld.labels);
       baseWorldKey = curWorld.key;
+    }
+    if (!seaMaskSet && seaMaskFeat) {
+      map.getSource("seamask")?.setData(seaMaskFeat);
+      seaMaskSet = true;
+    } else if (!seaMaskFeat) {
+      ensureSeaMask();
     }
     const wantHist = Boolean(state.layers.borders) && Boolean(state.layers.histBorders) && Y <= 1991;
     const clioSnap = wantHist && CLP && seaMaskFeat ? clioSnapshotFor(Y) : null;
