@@ -39,6 +39,8 @@
     { g: "Terra", id: "gelo", nome: "Geleiras e mantos de gelo", nota: "Natural Earth 50m" },
     { g: "Natureza", id: "biomas", nome: "Biomas do mundo", nota: "14 biomas terrestres (RESOLVE Ecoregions 2017)" },
     { g: "Natureza", id: "geloMar", nome: "Gelo marinho (borda mediana do mês)", nota: "NSIDC, mediana 1981–2010, concentração ≥ 15%" },
+    { g: "Natureza", id: "geloAno", nome: "Gelo marinho: % do ano congelado", nota: "NSIDC, 1981–2010: parcela dos meses com 15% ou mais de gelo; cada pixel tem ≈ 25 km" },
+    { g: "Oceanos", id: "portosRU", nome: "Portos da Rússia e o gelo", nota: "Gelo no mar vizinho (NSIDC, 1981–2010); passe o mouse para ver os 12 meses" },
     { g: "Oceanos", id: "correntes", nome: "Correntes oceânicas (esquema)", nota: "Quentes em laranja, frias em azul; traçado didático" },
     { g: "Oceanos", id: "rotas", nome: "Rotas marítimas (esquema)", nota: "Principais rotas de navegação; traçado didático" },
     { g: "Oceanos", id: "zee", nome: "Zonas econômicas exclusivas", nota: "Limites de 200 milhas; vermelho = disputado (Marine Regions)" },
@@ -61,6 +63,8 @@
     vulcoes: ["Vulcões do Holoceno", [["#ff4d00", "Vulcão"]]],
     gelo: ["Geleiras e mantos de gelo", [["#e8f6ff", "Gelo"]]],
     geloMar: ["Gelo marinho", [["#ffffff", "Borda com 15% ou mais de gelo"]]],
+    geloAno: ["Gelo marinho: % do ano congelado", [["#dbeef9", "1 a 10%"], ["#a9d6ef", "10 a 25%"], ["#6bb0e0", "25 a 50%"], ["#3b78c4", "50 a 75%"], ["#3a479f", "75 a 90%"], ["#2b1d6b", "90 a 100% (gelo quase perene)"]]],
+    portosRU: ["Portos da Rússia: gelo no mar vizinho", [["#2a9d8f", "até 5% do ano (livre)"], ["#e9c46a", "5 a 25%"], ["#f4a261", "25 a 50%"], ["#e76f51", "50 a 75%"], ["#9d0208", "mais de 75%"], ["#9aa5b1", "sem dado"]]],
     correntes: ["Correntes oceânicas", [["#e4572e", "Quente"], ["#2a6fdb", "Fria"]]],
     rotas: ["Rotas marítimas", [["#0b3d91", "Rota (esquema)"]]],
     zee: ["Zonas econômicas exclusivas", [["#0a6fb0", "Acordada"], ["#d62828", "Disputada"], ["#8e44ad", "Regime conjunto"]]],
@@ -83,6 +87,8 @@
     gelo: ["cam-gelo", "cam-gelo-l"],
     biomas: ["cam-bioma"],
     geloMar: ["cam-gelomar-c", "cam-gelomar-l"],
+    geloAno: ["cam-geloano"],
+    portosRU: ["cam-pru", "cam-pru-t"],
     correntes: ["cam-corr-l", "cam-corr-p", "cam-corr-t"],
     rotas: ["cam-rota-l", "cam-rota-t"],
     zee: ["cam-zee-l"],
@@ -114,6 +120,7 @@
   }
   const dadosCam = () => script("camadas_data.js?v=2", "GEO_CAMADAS");
   const dadosGelo = () => script("gelo_marinho.js?v=1", "GEO_GELO");
+  const dadosPortosRU = () => script("gelo_portos.js?v=1", "GEO_GELO_PORTOS");
   const dadosZee = () => script("zee_data.js?v=1", "GEO_ZEE");
   const dadosEsq = () => script("esquemas.js?v=1", "GEO_ESQUEMAS");
   const dadosEne = () => script("energia_data.js?v=1", "GEO_ENERGIA");
@@ -133,6 +140,54 @@
     })().catch(() => { gradePromessa = null; return null; });
     return gradePromessa;
   }
+  // grade 1440 × 720 (0,25°), linha 0 = 90°N: % dos meses com gelo (0–100), 255 = sem dado
+  let gradeGelo = null;
+  let gradeGeloPromessa = null;
+  function carregarGeloAno() {
+    if (gradeGelo) return Promise.resolve(gradeGelo);
+    if (gradeGeloPromessa) return gradeGeloPromessa;
+    gradeGeloPromessa = (async () => {
+      const r = await fetch("gelo_ano.bin.gz?v=1");
+      const ds = new DecompressionStream("gzip");
+      gradeGelo = new Uint8Array(await new Response(r.body.pipeThrough(ds)).arrayBuffer());
+      return gradeGelo;
+    })().catch(() => { gradeGeloPromessa = null; return null; });
+    return gradeGeloPromessa;
+  }
+  // classes de cor: [limite superior (%), r, g, b]
+  const GELO_CLASSES = [[10, 219, 238, 249], [25, 169, 214, 239], [50, 107, 176, 224], [75, 59, 120, 196], [90, 58, 71, 159], [100, 43, 29, 107]];
+  async function mosaicoGeloAno(z, x, y) {
+    await carregarGeloAno();
+    const img = new ImageData(256, 256);
+    const n = Math.pow(2, z);
+    const d = img.data;
+    for (let py = 0; py < 256; py++) {
+      const my = Math.PI * (1 - (2 * (y + (py + 0.5) / 256)) / n);
+      const lat = (Math.atan(Math.sinh(my)) * 180) / Math.PI;
+      if (Math.abs(lat) < 30) continue;
+      const r = Math.min(719, Math.max(0, Math.floor((90 - lat) / 0.25)));
+      for (let px = 0; px < 256; px++) {
+        const lon = ((x + (px + 0.5) / 256) / n) * 360 - 180;
+        const c = Math.min(1439, Math.max(0, Math.floor((lon + 180) / 0.25)));
+        const v = gradeGelo ? gradeGelo[r * 1440 + c] : 255;
+        if (!v || v > 100) continue;
+        const k = GELO_CLASSES.find((q) => v <= q[0]);
+        const o = (py * 256 + px) * 4;
+        d[o] = k[1]; d[o + 1] = k[2]; d[o + 2] = k[3]; d[o + 3] = 255;
+      }
+    }
+    if (typeof OffscreenCanvas !== "undefined") {
+      const cv = new OffscreenCanvas(256, 256);
+      cv.getContext("2d").putImageData(img, 0, 0);
+      return (await cv.convertToBlob({ type: "image/png" })).arrayBuffer();
+    }
+    const cv = document.createElement("canvas");
+    cv.width = cv.height = 256;
+    cv.getContext("2d").putImageData(img, 0, 0);
+    const blob = await new Promise((rs) => cv.toBlob(rs, "image/png"));
+    return blob.arrayBuffer();
+  }
+
   const biomaIdx = (lon, lat) => {
     const c = Math.min(3599, Math.max(0, Math.floor((lon + 180) / 0.1)));
     const r = Math.min(1799, Math.max(0, Math.floor((90 - lat) / 0.1)));
@@ -199,6 +254,17 @@
       if (guardados.size > 200) guardados.delete(guardados.keys().next().value);
       return { data: png };
     });
+    ml.addProtocol("geloano", async (p, abort) => {
+      const m = /^geloano:\/\/(\d+)\/(\d+)\/(\d+)/.exec(p.url);
+      const g = guardados.get(p.url);
+      if (g) return { data: g.slice(0) };
+      await carregarGeloAno();
+      if (abort?.signal?.aborted) throw new DOMException("cancelado", "AbortError");
+      const png = await mosaicoGeloAno(Number(m[1]), Number(m[2]), Number(m[3]));
+      guardados.set(p.url, png.slice(0));
+      if (guardados.size > 200) guardados.delete(guardados.keys().next().value);
+      return { data: png };
+    });
   }
 
   // ---------- fontes e camadas ----------
@@ -231,6 +297,7 @@
     if (["placas", "terremotos", "vulcoes", "gelo", "portos", "cidades", "populacao"].includes(id)) await dadosCam();
     if (id === "geloMar") await dadosGelo();
     if (id === "zee") await dadosZee();
+    if (id === "portosRU") await dadosPortosRU();
     if (["correntes", "rotas", "mon_v", "mon_i"].includes(id)) await dadosEsq();
     if (["petroleo", "rotaNorte", "minerais", "barragens", "transf"].includes(id)) await dadosEne();
     const D = window.GEO_CAMADAS;
@@ -321,6 +388,28 @@
       fonte("cam-gelomar", dadosGeloMes());
       map.addLayer({ id: "cam-gelomar-c", type: "line", source: "cam-gelomar", paint: { "line-color": "#1d4f91", "line-width": 4.2, "line-opacity": 0.9 }, layout: { "line-join": "round" } });
       map.addLayer({ id: "cam-gelomar-l", type: "line", source: "cam-gelomar", paint: { "line-color": "#ffffff", "line-width": 1.9 }, layout: { "line-join": "round" } });
+    }
+    if (id === "geloAno" && !map.getLayer("cam-geloano")) {
+      registrarProtocolo();
+      carregarGeloAno();
+      if (!map.getSource("cam-geloano")) map.addSource("cam-geloano", { type: "raster", tiles: ["geloano://{z}/{x}/{y}"], tileSize: 256, maxzoom: 6 });
+      map.addLayer({ id: "cam-geloano", type: "raster", source: "cam-geloano", paint: { "raster-opacity": 0.82, "raster-resampling": "nearest" } }, antes());
+    }
+    if (id === "portosRU" && !map.getLayer("cam-pru")) {
+      const P = window.GEO_GELO_PORTOS.portos;
+      fonte("cam-pru", fc(P.map((p) => pt([p.lon, p.lat], {
+        n: p.n, mar: p.mar, pct: p.pct == null ? -1 : p.pct, m: JSON.stringify(p.m), nota: p.nota, d: p.d == null ? -1 : p.d,
+        l: p.pct == null ? p.n : p.n + " · " + p.pct + "%",
+      }))));
+      map.addLayer({
+        id: "cam-pru", type: "circle", source: "cam-pru",
+        paint: {
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 4.6, 6, 8],
+          "circle-color": ["step", ["get", "pct"], "#9aa5b1", 0, "#2a9d8f", 5.5, "#e9c46a", 25.5, "#f4a261", 50.5, "#e76f51", 75.5, "#9d0208"],
+          "circle-stroke-color": "#fff", "circle-stroke-width": 1.6,
+        },
+      });
+      map.addLayer({ id: "cam-pru-t", type: "symbol", source: "cam-pru", minzoom: 1.5, ...texto("l", "#1b1b2f", 11, 0.9) });
     }
     if (id === "zee" && !map.getLayer("cam-zee-l")) {
       fonte("cam-zee", fc(window.GEO_ZEE.linhas.map((l) => ({
@@ -481,7 +570,7 @@
   }
 
   // ---------- dicas ao passar o mouse ----------
-  const CAMADAS_HOVER = ["cam-pet", "cam-min", "cam-bar", "cam-rnorte-l", "cam-transf-l", "cam-quake", "cam-volc", "cam-porto", "cam-cid", "cam-placas-l", "cam-zee-l", "cam-corr-l", "cam-corr-p", "cam-rota-l", "cam-monv-l", "cam-monv-p", "cam-moni-l", "cam-moni-p"];
+  const CAMADAS_HOVER = ["cam-pru", "cam-pet", "cam-min", "cam-bar", "cam-rnorte-l", "cam-transf-l", "cam-quake", "cam-volc", "cam-porto", "cam-cid", "cam-placas-l", "cam-zee-l", "cam-corr-l", "cam-corr-p", "cam-rota-l", "cam-monv-l", "cam-monv-p", "cam-moni-l", "cam-moni-p"];
   function dica(e) {
     if (!tip) {
       tip = document.createElement("div");
@@ -489,7 +578,7 @@
       tip.hidden = true;
       (document.getElementById("mapWrap") || document.body).appendChild(tip);
     }
-    const f = e.features && e.features[0];
+    const f = e.features && (e.features.find((x) => x.layer.id === "cam-pru") || e.features[0]);
     if (!f) { tip.hidden = true; map.getCanvas().style.cursor = ""; return; }
     const p = f.properties;
     const nf = (v) => Number(v).toLocaleString("pt-BR");
@@ -499,6 +588,15 @@
     else if (id === "cam-volc") {
       const u = p.u === "null" || p.u == null ? "data desconhecida" : Number(p.u) < 0 ? `${nf(-p.u)} a.C.` : String(p.u);
       h = `<b>${p.n}</b><br>${p.p} · ${p.t}${p.e && p.e !== "null" ? ` · ${nf(p.e)} m` : ""}<br>Última erupção: ${u}`;
+    } else if (id === "cam-pru") {
+      const m = JSON.parse(p.m || "null");
+      const pct = Number(p.pct);
+      if (pct < 0 || !m) h = `<b>${p.n}</b> · ${p.mar}<br>Sem dado de gelo no NSIDC para este mar.<br>${p.nota}`;
+      else {
+        const nm = m.filter((v) => v >= 50).length;
+        const cel = m.map((v, i) => `<i title="${MESES[i]}: ${v}%" style="display:inline-block;width:14px;height:14px;margin-right:1px;border-radius:2px;background:rgba(40,80,170,${(0.08 + 0.92 * v / 100).toFixed(2)});color:${v > 55 ? "#fff" : "#345"};font:9px/14px sans-serif;text-align:center;font-style:normal">${MESES[i].slice(0, 1)}</i>`).join("");
+        h = `<b>${p.n}</b> · ${p.mar}<br>Gelo no mar vizinho: <b>${pct}% do ano</b> (gelo em metade ou mais dos anos em ${nm} ${nm === 1 ? "mês" : "meses"})<br><span style="display:inline-block;margin:3px 0">${cel}</span><br>${p.nota}<br><i>Pixel de 25 km, a ${nf(p.d)} km do porto; em baías estreitas o gelo local pode diferir. Fonte: NSIDC, 1981–2010.</i>`;
+      }
     } else if (id === "cam-porto") h = `<b>Porto de ${p.n}</b>`;
     else if (id === "cam-cid") h = `<b>${p.n}</b><br>${p.p} · ${nf(p.h)} hab.`;
     else if (id === "cam-placas-l") h = `<b>Limite de placas ${p.n}</b><br>${Number(p.t) === 1 ? "Subducção" : "Divergente, transformante ou convergente (sem subducção)"}`;
@@ -532,6 +630,7 @@
       f.biomas = "RESOLVE Ecoregions 2017 (Dinerstein et al., 2017, CC BY 4.0)";
       f.geoMar = "NSIDC Sea Ice Index G02135 v4";
       f.geloMar = f.geoMar;
+      f.geloAno = f.portosRU = "NSIDC Sea Ice Index G02135 v4.0, extensão mensal 1981–2010";
       f.zee = "Marine Regions (VLIZ), Maritime Boundaries v12 (CC BY 4.0)";
       f.luzes = "NASA GIBS, VIIRS Black Marble";
       f.populacao = f.pop || "Natural Earth 10m, população urbana";

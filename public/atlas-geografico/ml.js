@@ -965,6 +965,15 @@
           paint: { "raster-opacity": 1, "raster-brightness-max": dark ? 0.85 : 1 },
         },
 
+        // Sobreposição de altitude (opcional): cores contínuas ou faixas de nível, só em terra
+        {
+          id: "alt-ov",
+          type: "color-relief",
+          source: "dem",
+          layout: { visibility: "none" },
+          paint: { "color-relief-color": ["interpolate", ["linear"], ["elevation"], 0, "rgba(0,0,0,0)", 9000, "rgba(0,0,0,0)"], "color-relief-opacity": 0.6 },
+        },
+
         // Clima ao longo do ano (temperatura, chuva, Köppen) e o mar repintado por cima dele
         {
           id: "clima-l",
@@ -1817,6 +1826,7 @@
 
     applyClima(state, isHypso || natAlt, relOp);
     applyAltFiltro(state);
+    applyAltOv(state);
 
     // No Top-O-Map completo, ocultamos rótulos modernos redundantes para não poluir
     return { isTopoFull, isTopoAny: isTopoRel || isTopoFull };
@@ -1824,6 +1834,34 @@
 
   // Filtro de altitude. modo "acima": realça o terreno acima de m metros; modo "mar": mostra o que ficaria
   // abaixo da cota m (nível do mar + m), sem checar conexão com o oceano.
+  // Sobreposição de altitude: "cores" (gradiente contínuo) ou "niveis" (faixas de 0–200, 200–500 … acima de 5.000 m)
+  const ALT_CORES = [[0, "#3f9b5a"], [200, "#8cc063"], [500, "#d8d96a"], [1000, "#f0c35a"], [2000, "#e08a3c"], [3000, "#b4552f"], [4000, "#8a3b3b"], [5000, "#c9b3b3"], [6500, "#ffffff"]];
+  const ALT_NIVEIS = [[0, 200, "#4c9f70"], [200, 500, "#a6cf6a"], [500, 1000, "#f3e07a"], [1000, 2000, "#f0a64a"], [2000, 3000, "#d9703a"], [3000, 4000, "#a8452f"], [4000, 5000, "#7b2f3c"], [5000, 9000, "#f2f2f5"]];
+  const CLARO = "rgba(0,0,0,0)";
+  function altOvRamp(modo) {
+    if (modo === "cores") {
+      return ["interpolate", ["linear"], ["elevation"], -1, CLARO, 0, CLARO, 1, ALT_CORES[0][1], ...ALT_CORES.slice(1).flat()];
+    }
+    const r = ["interpolate", ["linear"], ["elevation"], -1, CLARO, 0, CLARO, 1, ALT_NIVEIS[0][2]];
+    ALT_NIVEIS.forEach(([lo, hi, cor], i) => {
+      if (i > 0) r.push(lo, cor);
+      if (i < ALT_NIVEIS.length - 1) r.push(hi - 0.5, cor);
+    });
+    r.push(9000, ALT_NIVEIS[ALT_NIVEIS.length - 1][2]);
+    return r;
+  }
+  let altOvKey = null;
+  function applyAltOv(state) {
+    const modo = state.altOv === "cores" || state.altOv === "niveis" ? state.altOv : "off";
+    const on = modo !== "off" && map.getLayer("alt-ov");
+    setVis("alt-ov", Boolean(on));
+    if (!on) { altOvKey = null; return; }
+    if (modo === altOvKey) return;
+    altOvKey = modo;
+    map.setPaintProperty("alt-ov", "color-relief-color", altOvRamp(modo));
+    map.setPaintProperty("alt-ov", "color-relief-opacity", modo === "cores" ? 0.5 : 0.62);
+  }
+
   let altFiltroKey = null;
   function applyAltFiltro(state) {
     const f = state.altFiltro || { modo: "off", m: 0 };
@@ -2345,6 +2383,10 @@
 
     ensureClio() {
       return ensureClioAndSeaMask();
+    },
+
+    altOvLegenda() {
+      return { cores: ALT_CORES, niveis: ALT_NIVEIS };
     },
 
     hypsoRamp() {

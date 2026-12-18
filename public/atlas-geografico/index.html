@@ -60,9 +60,9 @@
       <div class="mn-pop mn-wide" id="popMap" hidden>
         <div class="mn-h">Mapa-base</div>
         <div id="baseModeSeg" class="mn-radios" role="radiogroup" aria-label="Mapa-base">
+          <button type="button" role="radio" aria-checked="false" data-base="esri-physical" title="Relevo suave no estilo de atlas impresso (Esri)"><i class="thumb" style="background:linear-gradient(135deg,#f3efb2,#bcd3a5 45%,#e9eef0 75%,#8db7d8)"></i><span><b>Atlas físico</b><small>Relevo suave no estilo de atlas impresso (Esri)</small></span></button>
           <button type="button" role="radio" aria-checked="false" data-base="hypsometric" title="Altitude e profundidade em cores, com sombreamento"><i class="thumb" style="background:linear-gradient(135deg,#2b6a8f,#8fbf7a 40%,#e5d08a 70%,#a77c5a)"></i><span><b>Hipsométrico</b><small>Altitude e profundidade em cores, com sombreamento</small></span></button>
           <button type="button" role="radio" aria-checked="false" data-base="natural" title="Sombreamento forte; cor por altitude ou vegetação"><i class="thumb" style="background:linear-gradient(135deg,#7aa36b,#cdbf8e 55%,#8c6f4f)"></i><span><b>Relevo</b><small>Sombreamento forte; cor por altitude ou vegetação</small></span></button>
-          <button type="button" role="radio" aria-checked="false" data-base="esri-physical" title="Relevo suave no estilo de atlas impresso (Esri)"><i class="thumb" style="background:linear-gradient(135deg,#f3efb2,#bcd3a5 45%,#e9eef0 75%,#8db7d8)"></i><span><b>Atlas físico</b><small>Relevo suave no estilo de atlas impresso (Esri)</small></span></button>
           <button type="button" role="radio" aria-checked="false" data-base="esri-imagery" title="Imagem de satélite (Esri), sem rótulos"><i class="thumb" style="background:linear-gradient(135deg,#4d6b3a,#b08f4e 50%,#3f5e3a 80%,#1f4a63)"></i><span><b>Satélite</b><small>Imagem de satélite (Esri), sem rótulos</small></span></button>
           <button type="button" role="radio" aria-checked="false" data-base="hillshade" title="Relevo neutro, sem cor (SRTM / Terrarium)"><i class="thumb" style="background:linear-gradient(135deg,#f1f1f1,#9a9a9a 55%,#e7e7e7)"></i><span><b>Sombreado</b><small>Relevo neutro, sem cor (SRTM / Terrarium)</small></span></button>
           <button type="button" role="radio" aria-checked="false" data-base="topo-relief" title="Copernicus 30 m, sem rótulos"><i class="thumb" style="background:linear-gradient(135deg,#b9c98f,#d9c9a0 55%,#8a7b5c)"></i><span><b>Topo Relevo</b><small>Copernicus 30 m, sem rótulos</small></span></button>
@@ -76,6 +76,13 @@
             <button type="button" role="radio" aria-checked="false" data-rc="vegetacao" title="Vegetação pelo clima: verde onde chove, ocre onde é seco">Vegetação</button>
           </div>
         </div>
+        <div class="mn-h">Altitude (sobreposição, só em terra)</div>
+        <div id="altOvSeg" class="mn-opts" role="radiogroup" aria-label="Altitude">
+          <button type="button" role="radio" aria-checked="false" data-aov="off" title="Sem camada de altitude">Nenhuma</button>
+          <button type="button" role="radio" aria-checked="false" data-aov="cores" title="Gradiente contínuo de altitude, do verde ao branco">Cores</button>
+          <button type="button" role="radio" aria-checked="false" data-aov="niveis" title="Faixas de altitude: 0–200, 200–500, 500–1.000, 1.000–2.000 … acima de 5.000 m">Níveis</button>
+        </div>
+        <p class="mn-note">Cores: gradiente contínuo. Níveis: faixas bem marcadas de altitude, com legenda.</p>
         <div class="mn-h">Sobreposição temática: clima</div>
         <div id="climaOvSeg" class="mn-opts" role="radiogroup" aria-label="Clima">
           <button type="button" role="radio" aria-checked="false" data-ov="" title="Sem camada de clima">Nenhuma</button>
@@ -231,8 +238,8 @@
   <script src="clima.js"></script>
   <script src="lugar.js"></script>
   <script src="energia_data.js"></script>
-  <script src="camadas.js?v=2"></script>
-  <script src="ml.js?v=4"></script>
+  <script src="camadas.js?v=3"></script>
+  <script src="ml.js?v=5"></script>
   <script>
     (() => {
       "use strict";
@@ -254,7 +261,8 @@
 
       const state = {
         year: 2026,
-        baseMode: lsGet("baseMode4", "natural"),
+        baseMode: lsGet("baseMode5", "esri-physical"),
+        altOv: lsGet("altOv", "off"),
         reliefColor: lsGet("reliefColor2", "altitude"),
         reliefExag: lsGet("reliefExag", 0.6),
         hideSeabed: lsGet("hideSeabed", true),
@@ -374,6 +382,7 @@
         $$("#baseModeSeg button").forEach((b) => b.classList.toggle("on", b.dataset.base === state.baseMode));
         $$("#reliefColorSeg button").forEach((b) => b.classList.toggle("on", b.dataset.rc === state.reliefColor));
         $$("#climaOvSeg button").forEach((b) => b.classList.toggle("on", b.dataset.ov === (state.clima.v || "")));
+        $$("#altOvSeg button").forEach((b) => b.classList.toggle("on", b.dataset.aov === (state.altOv || "off")));
         $$("#popMap [role=radio]").forEach((b) => b.setAttribute("aria-checked", String(b.classList.contains("on"))));
         renderLegend();
         renderLegendStack();
@@ -385,6 +394,7 @@
           ? '<span>Top-O-Map · © <a href="https://openstreetmap.org/copyright" target="_blank" rel="noopener">OSM</a> · Copernicus/Sonny · <a href="https://opentopomap.org" target="_blank" rel="noopener">OpenTopoMap</a> (CC-BY-SA) · Cliopatria</span>'
           : '<span>Relevo: NASA SRTM / Mapzen · Fronteiras: Cliopatria (CC BY 4.0) &amp; Natural Earth</span>';
         if (state.clima.v) $("#attrHud").insertAdjacentHTML("beforeend", "<span>· Clima: U. Delaware v5.01</span>");
+        if (state.altOv && state.altOv !== "off") $("#attrHud").insertAdjacentHTML("beforeend", "<span>· Altitude: Mapzen Terrarium (SRTM, NASA)</span>");
         {
           const F = window.GeoCamadas?.FONTES();
           const a = window.GeoCamadas?.ativas() || [];
@@ -865,6 +875,7 @@ const kindLabels = {
           cam: { ...C.estado().on },
           clima: { v: state.clima.v, m: state.clima.m },
           alt: { ...state.altFiltro },
+          altOv: state.altOv,
           layers: { ...state.layers },
           tintOpacity: state.tintOpacity,
           view: { center: [c.lng, c.lat], zoom: m.getZoom(), pitch: m.getPitch() },
@@ -893,6 +904,7 @@ const kindLabels = {
         state.clima.v = s.clima.v;
         state.clima.m = s.clima.m;
         state.altFiltro = { ...s.alt };
+        state.altOv = s.altOv || "off";
         state.estudoPrev = null;
         if (!state.clima.v) stopClimaPlay();
         if (state.proj !== s.proj) {
@@ -1332,6 +1344,7 @@ const kindLabels = {
         Clima: { cam: ["mon_v", "correntes"], clima: "temp", nota: "Temperatura, monções e correntes" },
         Sociedade: { cam: ["cidades", "populacao", "portos"], nota: "Cidades, densidade urbana e portos" },
         Energia: { cam: ["petroleo", "rotas", "portos", "rotaNorte", "minerais", "barragens"], nota: "Petróleo e gás, rotas, minerais e barragens" },
+        "Rússia: gelo e portos": { cam: ["geloAno", "portosRU", "rotaNorte"], fly: [95, 63], zoom: 2.1, nota: "Quanto do ano o mar fica congelado e quais portos russos sofrem mais com o gelo" },
       };
       const GRUPOS_CAM = ["Terra", "Natureza", "Oceanos", "Clima", "Água", "Sociedade", "Energia"];
 
@@ -1340,6 +1353,7 @@ const kindLabels = {
         if (!C) return [];
         const out = C.ativas().map((id) => ({ k: "cam:" + id, nome: C.CATALOGO.find((c) => c.id === id).nome.replace(/ \(.*\)$/, "") }));
         if (state.clima.v) out.push({ k: "clima", nome: "Clima: " + ({ temp: "temperatura", chuva: "chuva", koppen: "tipos de clima" })[state.clima.v] });
+        if (state.altOv && state.altOv !== "off") out.push({ k: "altov", nome: "Altitude em " + (state.altOv === "cores" ? "cores" : "níveis") });
         if (state.altFiltro.modo !== "off") out.push({ k: "alt", nome: state.altFiltro.modo === "acima" ? "Filtro: terra acima de " + state.altFiltro.m.toLocaleString("pt-BR") + " m" : "Filtro: mar sobe " + state.altFiltro.m + " m" });
         if (!state.hideSeabed) out.push({ k: "mar", nome: "Relevo do fundo do mar" });
         return out;
@@ -1366,6 +1380,9 @@ const kindLabels = {
           lsSet("camadas", C.exportar());
         } else if (k === "clima") {
           setClima(null);
+        } else if (k === "altov") {
+          state.altOv = "off";
+          lsSet("altOv", "off");
         } else if (k === "alt") {
           state.altFiltro = { modo: "off", m: 4000 };
         } else if (k === "mar") {
@@ -1380,6 +1397,8 @@ const kindLabels = {
         const C = window.GeoCamadas;
         await C.limpar();
         lsSet("camadas", C.exportar());
+        state.altOv = "off";
+        lsSet("altOv", "off");
         state.altFiltro = { modo: "off", m: 4000 };
         state.hideSeabed = true;
         lsSet("hideSeabed", true);
@@ -1400,6 +1419,7 @@ const kindLabels = {
         if (P.clima) setClima(P.clima);
         refreshMap();
         renderTabPane();
+        if (P.fly) window.geoMap.flyTo(P.fly, P.zoom);
       }
 
       function renderLayersPane(pane) {
@@ -1793,6 +1813,20 @@ const kindLabels = {
         if (!box || !C) return;
         const sw = (arr, cls) => `<div class="leg-sw ${cls || ""}">${arr.map(([c, l]) => `<span><i style="background:${c}"></i>${escapeHtml(l)}</span>`).join("")}</div>`;
         const parts = [];
+        if (state.altOv && state.altOv !== "off") {
+          const L = window.geoMap.altOvLegenda();
+          const fm = (v) => v.toLocaleString("pt-BR");
+          if (state.altOv === "niveis") {
+            parts.push(`<div class="leg-it"><div class="hl-title"><span>Altitude em níveis</span><span>metros</span></div>${sw(L.niveis.map(([lo, hi, c]) => [c, hi >= 9000 ? "> " + fm(lo) : fm(lo) + "–" + fm(hi)]), "leg-2col")}</div>`);
+          } else {
+            const st = L.cores;
+            const last = st.length - 1;
+            const p = (i) => ((i / last) * 100).toFixed(1);
+            parts.push(`<div class="leg-it"><div class="hl-title"><span>Altitude em cores</span><span>metros</span></div>
+              <div class="hl-bar" style="background:linear-gradient(90deg, ${st.map(([, c], i) => `${c} ${p(i)}%`).join(", ")})"></div>
+              <div class="hl-ticks">${st.map(([v], i) => i % 2 === 0 ? `<span style="left:${p(i)}%;transform:translateX(-${p(i)}%)">${fm(v)}</span>` : "").join("")}</div></div>`);
+          }
+        }
         if (state.clima.v && window.GeoClima) {
           const leg = window.GeoClima.legenda(state.clima.v, state.clima.m);
           if (leg.categorias) {
@@ -1983,11 +2017,19 @@ const kindLabels = {
           btn.classList.toggle("on", btn.dataset.base === state.baseMode);
           btn.addEventListener("click", () => {
             state.baseMode = btn.dataset.base;
-            lsSet("baseMode4", state.baseMode);
+            lsSet("baseMode5", state.baseMode);
             $$("#baseModeSeg button").forEach((b) => b.classList.toggle("on", b === btn));
             refreshMap();
           });
         });
+
+        // Altitude em cores ou em níveis, sobre qualquer mapa-base
+        $$("#altOvSeg button").forEach((b) => b.addEventListener("click", () => {
+          state.altOv = b.dataset.aov;
+          lsSet("altOv", state.altOv);
+          refreshMap();
+          if (state.tab === "layers") renderTabPane();
+        }));
 
         // Cores do relevo (altitude, vegetação, temperatura média)
         $$("#reliefColorSeg button").forEach((b) => b.addEventListener("click", () => {
