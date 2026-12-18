@@ -51,6 +51,11 @@ const cidades = lerJson("ne_10m_populated_places_simple.geojson").features
   .map((f) => [r2(f.geometry.coordinates[0]), r2(f.geometry.coordinates[1]), f.properties.name, f.properties.adm0name, f.properties.pop_max])
   .sort((a, b) => b[4] - a[4]);
 
+// População urbana: localidades com 100 mil ou mais [lon, lat, população]
+const pop = lerJson("ne_10m_populated_places_simple.geojson").features
+  .filter((f) => (f.properties.pop_max || 0) >= 100_000)
+  .map((f) => [r2(f.geometry.coordinates[0]), r2(f.geometry.coordinates[1]), f.properties.pop_max]);
+
 const dados = {
   fonte: {
     placas: "Bird (2003), PB2002 — Geochem. Geophys. Geosyst. 4(3)",
@@ -59,8 +64,9 @@ const dados = {
     gelo: "Natural Earth 50m, geleiras e mantos de gelo",
     portos: "Natural Earth 10m, portos",
     cidades: "Natural Earth 10m, localidades com 1 milhão ou mais de habitantes",
+    pop: "Natural Earth 10m, localidades com 100 mil ou mais habitantes (população urbana)",
   },
-  placas, quakes, volc, gelo, portos, cidades,
+  placas, quakes, volc, gelo, portos, cidades, pop,
 };
 const js = "/* Gerado por scripts/geografico-build/camadas.mjs — não edite. Fontes em dados.fonte. */\nwindow.GEO_CAMADAS=" + JSON.stringify(dados) + ";\n";
 fs.writeFileSync(OUT, js);

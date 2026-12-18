@@ -169,6 +169,8 @@
     }
     linhas.push(["Luz do dia", `jun ${fmtH(horasDeLuz(lat, 23.44))} · dez ${fmtH(horasDeLuz(lat, -23.44))}`]);
 
+    if (info.bioma) linhas.push(["Bioma", info.bioma]);
+
     let clima = "";
     if (info.clima === undefined) {
       clima = '<p class="pl-nota">Carregando dados de clima…</p>';

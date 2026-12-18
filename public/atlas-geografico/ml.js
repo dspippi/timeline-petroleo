@@ -1693,9 +1693,14 @@
     setVis("ctry-land", isHill || isPol || (climaOn && (isHypso || isNat)));
     setVis("hypso-l", (isHypso || natAlt) && !climaOn);
     setVis("natural-alt", isNat && rc === "vegetacao" && !state.clima?.v);
-    setVis("natural-sea", natFlat && !state.clima?.v);
-    if (natFlat && map.getLayer("natural-sea")) {
-      map.setPaintProperty("natural-sea", "color-relief-color", seaFlat(isDark() ? "#26303b" : "#c3cdd5"));
+    // fundo do mar oculto (padrão): mar liso em qualquer modo, sem relevo submarino nem fossas
+    const hideSea = state.hideSeabed !== false;
+    setVis("natural-sea", (natFlat && !state.clima?.v) || hideSea);
+    if (map.getLayer("natural-sea")) {
+      map.setPaintProperty("natural-sea", "color-relief-color", seaFlat(isNat ? (isDark() ? "#26303b" : "#c3cdd5") : cssVar("--sea")));
+    }
+    if (map.getLayer("peaks-i")) {
+      map.setFilter("peaks-i", hideSea ? ["==", ["get", "kind"], "peak"] : null);
     }
     setVis("hillshade-l", isHypso || isHill || isNat);
     setVis("topo-rel-l", isTopoRel);
@@ -1705,7 +1710,7 @@
       map.setPaintProperty("hypso-l", "color-relief-opacity", relOp);
     }
     if (map.getLayer("hypso-sea")) {
-      map.setPaintProperty("hypso-sea", "color-relief-color", seaRamp(isDark(), relOp));
+      map.setPaintProperty("hypso-sea", "color-relief-color", state.hideSeabed !== false ? seaFlat(cssVar("--sea")) : seaRamp(isDark(), relOp));
     }
     if (map.getLayer("hillshade-l")) {
       map.setPaintProperty("hillshade-l", "hillshade-method", isNat ? "multidirectional" : "standard");
@@ -1774,7 +1779,7 @@
       map.setPaintProperty("clima-l", "raster-resampling", c.v === "koppen" ? "nearest" : "linear");
     }
     if (map.getLayer("clima-mar")) {
-      map.setPaintProperty("clima-mar", "color-relief-color", nat ? seaFlat(isDark() ? "#26303b" : "#c3cdd5") : isHypso ? seaRamp(isDark(), relOp) : seaFlat(cssVar("--sea")));
+      map.setPaintProperty("clima-mar", "color-relief-color", nat ? seaFlat(isDark() ? "#26303b" : "#c3cdd5") : isHypso && state.hideSeabed === false ? seaRamp(isDark(), relOp) : seaFlat(cssVar("--sea")));
     }
   }
 

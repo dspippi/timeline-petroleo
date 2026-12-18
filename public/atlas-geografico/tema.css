@@ -1090,6 +1090,11 @@ body.presenting #perfilCard { bottom: 150px; }
 #camTip[hidden] { display: none; }
 .f-grid.f-col1 { grid-template-columns: 1fr; }
 .cam-leg { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 6px; font-size: 10.5px; color: var(--mute); }
+.glossario { margin: 6px 0 0; font-size: 12px; line-height: 1.45; }
+.glossario dt { font-weight: 700; margin-top: 6px; }
+.glossario dd { margin: 0; color: var(--mute); }
+.cam-grp { margin: 8px 0 2px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mute); }
+.cam-leg-col { flex-direction: column; gap: 2px; margin: 6px 0 8px; }
 .cam-leg i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; }
 
 /* ---------- Perfil topográfico, comparação e ficha: ações ---------- */

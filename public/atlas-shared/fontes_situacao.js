@@ -9,7 +9,8 @@ window.FONTES_SITUACAO={
   "ANP dados abertos (baixado em 15/12/2026)",
   "Global Energy Monitor GOIT 2026-06 e GGIT 2026-10",
   "University of Delaware Air Temperature & Precipitation v5.01, normais 1981–2010 (NOAA PSL, baixado em 18/12/2026)",
-  "Placas PB2002 (Bird 2003), USGS Earthquake Catalog, Smithsonian GVP e Natural Earth (baixados em 18/12/2026)"
+  "Placas PB2002 (Bird 2003), USGS Earthquake Catalog, Smithsonian GVP e Natural Earth (baixados em 18/12/2026)",
+  "RESOLVE Ecoregions 2017, NSIDC Sea Ice Index G02135 v4 e Marine Regions Maritime Boundaries v12 (baixados em 18/12/2026)"
  ],
  "linhas": [
   {
@@ -130,6 +131,41 @@ window.FONTES_SITUACAO={
    "validacao": "—",
    "estado": "Em uso",
    "nivel": "Oficial (normal climatológica); Köppen calculado"
+  },
+  {
+   "situacao": "Atlas Geográfico: biomas do mundo",
+   "fonte": "RESOLVE Ecoregions 2017 (Dinerstein et al., 2017, BioScience), CC BY 4.0, rasterizado em grade de 0,1°",
+   "validacao": "—",
+   "estado": "Em uso",
+   "nivel": "Oficial (base científica publicada)"
+  },
+  {
+   "situacao": "Atlas Geográfico: borda mediana do gelo marinho por mês",
+   "fonte": "NSIDC Sea Ice Index G02135 v4 (Fetterer et al.), mediana 1981–2010, concentração ≥ 15%",
+   "validacao": "—",
+   "estado": "Em uso",
+   "nivel": "Oficial"
+  },
+  {
+   "situacao": "Atlas Geográfico: zonas econômicas exclusivas e disputas marítimas",
+   "fonte": "Marine Regions (VLIZ), Maritime Boundaries v12, CC BY 4.0; linhas simplificadas a 0,03°",
+   "validacao": "—",
+   "estado": "Em uso",
+   "nivel": "Oficial (compilação de terceiro)"
+  },
+  {
+   "situacao": "Atlas Geográfico: luzes noturnas",
+   "fonte": "NASA GIBS, VIIRS Black Marble (2016), servido por mosaicos da NASA em tempo de uso",
+   "validacao": "—",
+   "estado": "Em uso",
+   "nivel": "Oficial"
+  },
+  {
+   "situacao": "Atlas Geográfico: correntes oceânicas, rotas marítimas e monções",
+   "fonte": "Traçados esquemáticos desenhados pelo atlas, sem arquivo de dados; só ilustram o caminho geral",
+   "validacao": "—",
+   "estado": "Em uso",
+   "nivel": "Estimativa do atlas"
   },
   {
    "situacao": "Eventos da timeline",

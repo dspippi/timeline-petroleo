@@ -4,7 +4,7 @@
 
 Atualizado em 18/12/2026. Mesmo conteúdo da página `/sources` e da aba "Fontes" das páginas `dados.html` dos atlas. Regra: poucas fontes, versão congelada; cada arquivo de origem fica na pasta `Fontes de Dados` (versões e hashes em `data/canonical/manifest.json`) e só muda por decisão explícita.
 
-Bases congeladas: Energy Institute Statistical Review 2026; CEPII BACI 202601; JODI-Oil Extended Primary (baixado em 15/12/2026); EIA (preços diários, baixado em 15/12/2026); ANP dados abertos (baixado em 15/12/2026); Global Energy Monitor GOIT 2026-06 e GGIT 2026-10; University of Delaware Air Temperature & Precipitation v5.01, normais 1981–2010 (NOAA PSL, baixado em 18/12/2026); Placas PB2002 (Bird 2003), USGS Earthquake Catalog, Smithsonian GVP e Natural Earth (baixados em 18/12/2026).
+Bases congeladas: Energy Institute Statistical Review 2026; CEPII BACI 202601; JODI-Oil Extended Primary (baixado em 15/12/2026); EIA (preços diários, baixado em 15/12/2026); ANP dados abertos (baixado em 15/12/2026); Global Energy Monitor GOIT 2026-06 e GGIT 2026-10; University of Delaware Air Temperature & Precipitation v5.01, normais 1981–2010 (NOAA PSL, baixado em 18/12/2026); Placas PB2002 (Bird 2003), USGS Earthquake Catalog, Smithsonian GVP e Natural Earth (baixados em 18/12/2026); RESOLVE Ecoregions 2017, NSIDC Sea Ice Index G02135 v4 e Marine Regions Maritime Boundaries v12 (baixados em 18/12/2026).
 
 | Situação | Fonte | Validação | Estado | Nível |
 | --- | --- | --- | --- | --- |
@@ -25,6 +25,11 @@ Bases congeladas: Energy Institute Statistical Review 2026; CEPII BACI 202601; J
 | Atlas Geográfico: vulcões do Holoceno | Smithsonian Institution, Global Volcanism Program, Volcanoes of the World | — | Em uso | Oficial |
 | Atlas Geográfico: geleiras, portos e cidades com 1 milhão ou mais | Natural Earth (50m geleiras; 10m portos e localidades), domínio público | — | Em uso | Referência |
 | Atlas Geográfico: temperatura e chuva médias de cada mês e tipo de clima (Köppen) | University of Delaware Air Temperature & Precipitation v5.01 (NOAA PSL), médias de 1981–2010, grade de 0,5°; tipo de clima calculado pelos critérios de Peel et al. (2007) | — | Em uso | Oficial (normal climatológica); Köppen calculado |
+| Atlas Geográfico: biomas do mundo | RESOLVE Ecoregions 2017 (Dinerstein et al., 2017, BioScience), CC BY 4.0, rasterizado em grade de 0,1° | — | Em uso | Oficial (base científica publicada) |
+| Atlas Geográfico: borda mediana do gelo marinho por mês | NSIDC Sea Ice Index G02135 v4 (Fetterer et al.), mediana 1981–2010, concentração ≥ 15% | — | Em uso | Oficial |
+| Atlas Geográfico: zonas econômicas exclusivas e disputas marítimas | Marine Regions (VLIZ), Maritime Boundaries v12, CC BY 4.0; linhas simplificadas a 0,03° | — | Em uso | Oficial (compilação de terceiro) |
+| Atlas Geográfico: luzes noturnas | NASA GIBS, VIIRS Black Marble (2016), servido por mosaicos da NASA em tempo de uso | — | Em uso | Oficial |
+| Atlas Geográfico: correntes oceânicas, rotas marítimas e monções | Traçados esquemáticos desenhados pelo atlas, sem arquivo de dados; só ilustram o caminho geral | — | Em uso | Estimativa do atlas |
 | Eventos da timeline | Link da Wikipedia por evento; fonte por evento a registrar | — | Pendente | Referência |
 
 Não há fonte pública na base para: fluxo médio anual de dutos (o GEM dá capacidade), produção por campo e empresa fora do Brasil e dos EUA, e comércio por país antes de 1995 (estimativa rotulada). Reservas: decisão adiada.

@@ -121,3 +121,7 @@ Fica para depois (dependem de dados externos e conferência de licença): gelo m
 Segunda leva (18/12/2026): camadas de placas tectônicas, terremotos, vulcões, geleiras, portos e cidades com 1 milhão ou mais; exportar imagem; modo apresentação.
 
 Ainda sem fazer: gelo marinho e neve por mês, ventos de monção, biomas, bacias, rios navegáveis, população em grade e luzes noturnas, grupos étnicos, ZEE, rotas marítimas e correntes, glossário, redesenho do layout.
+
+Terceira leva (18/12/2026): biomas, gelo marinho por mês, ZEE e disputas marítimas, correntes, rotas e monções (esquemas), concentração urbana, luzes noturnas, glossário e opção de ocultar o relevo do fundo do mar (padrão: oculto).
+
+Não feitos por falta de dado confiável e livre: bacias hidrográficas, rios navegáveis, grupos étnicos e neve por mês.

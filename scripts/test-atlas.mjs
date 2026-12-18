@@ -68,6 +68,7 @@ const jsFiles = [
   "atlas-geografico/tim_marshall.js",
   "atlas-geografico/estudo_paradas.js",
   "atlas-geografico/camadas.js",
+  "atlas-geografico/esquemas.js",
   "atlas-geografico/clima.js",
   "atlas-geografico/lugar.js",
   "atlas-geografico/ml.js",

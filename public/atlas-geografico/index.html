@@ -173,7 +173,9 @@
         <li><b>Clima ao longo do ano:</b> o botão <b>🌡 Clima</b> pinta a temperatura média ou a chuva de cada mês (▶ anima o ano) e os tipos de clima de Köppen. Passe o mouse para ler o valor.</li>
         <li><b>Perfil do terreno:</b> ative <b>Medir</b>, trace uma linha e clique em <b>📈 Perfil</b> para ver o corte do relevo (altitude × distância), com subida e descida acumuladas e o exagero vertical do gráfico. As paradas dos capítulos abrem perfis prontos (de Berlim a Moscou, de Delhi a Lhasa…).</li>
         <li><b>Filtro de altitude:</b> na aba Camadas, realce o terreno acima de uma cota (Tibete acima de 4.000 m) ou veja o que ficaria abaixo dela (Bangladesh, Países Baixos). A simulação do mar mostra todo terreno abaixo da cota, mesmo sem ligação com o oceano.</li>
-        <li><b>Terra e sociedade:</b> na aba Camadas, ligue placas tectônicas, terremotos (filtre pela magnitude), vulcões, geleiras, portos e grandes cidades. Passe o mouse sobre um ponto para ver os detalhes.</li>
+        <li><details><summary><b>Glossário</b></summary><dl class="glossario"><dt>Altitude (hipsometria)</dt><dd>Altura de um ponto acima do nível médio do mar. Hipsometria é a coloração do mapa por faixas de altitude.</dd><dt>Batimetria</dt><dd>Medida da profundidade do mar. É o equivalente submarino da altitude.</dd><dt>Bioma</dt><dd>Grande conjunto de ecossistemas com clima e vegetação parecidos, como a floresta tropical ou a tundra.</dd><dt>Chokepoint (gargalo)</dt><dd>Passagem estreita por onde passa boa parte do comércio ou das forças navais, como Ormuz, Malaca e Suez.</dd><dt>Climograma</dt><dd>Gráfico que mostra, mês a mês, a temperatura (linha) e a chuva (colunas) de um lugar.</dd><dt>Corrente oceânica</dt><dd>Fluxo contínuo de água do mar. As quentes levam calor para latitudes altas; as frias esfriam e ressecam as costas.</dd><dt>Divergência e convergência de placas</dt><dd>Placas que se afastam (dorsais, rifts) ou se aproximam (cadeias de montanhas, fossas, vulcões).</dd><dt>Köppen-Geiger</dt><dd>Sistema que classifica o clima pela temperatura e pela chuva de cada mês (A tropical, B seco, C temperado, D frio, E polar).</dd><dt>Monção</dt><dd>Vento sazonal que muda de sentido: no verão traz chuva do oceano, no inverno sopra seco do continente.</dd><dt>Mês seco</dt><dd>Mês em que a chuva (mm) é menor que o dobro da temperatura (°C), critério usado no climograma.</dd><dt>Perfil topográfico</dt><dd>Corte do relevo ao longo de uma linha, mostrando as subidas e descidas do terreno.</dd><dt>Placa tectônica</dt><dd>Bloco rígido da crosta terrestre que se move lentamente. Terremotos e vulcões se concentram nas bordas.</dd><dt>Subducção</dt><dd>Quando uma placa mergulha sob outra. Forma as fossas oceânicas e as cordilheiras vulcânicas, como os Andes.</dd><dt>Zona Econômica Exclusiva (ZEE)</dt><dd>Faixa de até 200 milhas náuticas (≈ 370 km) da costa onde o país tem direito sobre pesca, petróleo e outros recursos.</dd><dt>Nível do mar, cota</dt><dd>A cota é uma altitude de referência. O filtro de altitude do atlas realça o terreno acima ou abaixo dela.</dd><dt>Exagero vertical</dt><dd>Aumento da altura do relevo em relação à largura, para o 3D ficar legível. No atlas o padrão é 3 vezes.</dd></dl></details></li>
+        <li><b>Fundo do mar:</b> por padrão o oceano aparece liso. Para ver o relevo submarino e as fossas, ligue <b>Mostrar relevo do fundo do mar</b> na aba Camadas.</li>
+        <li><b>Terra, natureza, oceanos e sociedade:</b> na aba Camadas, ligue placas tectônicas, terremotos, vulcões, geleiras, biomas, gelo marinho (mês a mês), correntes, rotas marítimas, zonas econômicas exclusivas, monções, cidades, concentração urbana e luzes noturnas. Passe o mouse sobre um elemento para ver os detalhes. Correntes, rotas e monções são traçados esquemáticos, não dados medidos.</li>
         <li><b>Comparar lugares:</b> na ficha do lugar, <b>＋ Comparar</b> guarda até 4 pontos e <b>Ver comparação</b> mostra os climogramas lado a lado, na mesma escala.</li>
         <li><b>Medir distâncias:</b> ative <b>Medir</b> e clique em pontos no mapa para traçar arcos geodésicos (grande círculo) com distância em quilômetros.</li>
         <li><b>Capítulos Tim Marshall:</b> na aba <b>Capítulos</b>, navegue pelos 20 capítulos de <i>Prisioneiros da Geografia</i> e <i>O Poder da Geografia</i> com paradas guiadas em 3D, estreitos, barreiras e fronteiras históricas.</li>
@@ -219,6 +221,7 @@
         baseMode: lsGet("baseMode2", "natural"),
         reliefColor: lsGet("reliefColor", "vegetacao"),
         reliefExag: lsGet("reliefExag", 0.6),
+        hideSeabed: lsGet("hideSeabed", true),
         terrainExag: lsGet("terrainExag", 3),
         reliefOpacity: lsGet("reliefOpacity", 0.92),
         tintOpacity: lsGet("tintOpacity", 0.24),
@@ -342,7 +345,7 @@
         {
           const F = window.GeoCamadas?.FONTES();
           const a = window.GeoCamadas?.ativas() || [];
-          if (F && a.length) $("#attrHud").insertAdjacentHTML("beforeend", `<span>· ${a.map((k) => F[k]).join(" · ")}</span>`);
+          if (F && a.length) $("#attrHud").insertAdjacentHTML("beforeend", `<span>· ${[...new Set(a.map((k) => F[k]))].join(" · ")}</span>`);
         }
         if (state.altFiltro.modo !== "off") {
           const m = state.altFiltro.m.toLocaleString("pt-BR");
@@ -659,12 +662,12 @@
         revealPanel();
         renderPlace();
         const [lon, lat] = p.lngLat;
-        const [alt, ok] = await Promise.all([window.GeoLugar.altitude(lon, lat, 11), window.GeoClima.carregar()]);
+        const [alt, ok, bioma] = await Promise.all([window.GeoLugar.altitude(lon, lat, 11), window.GeoClima.carregar(), window.GeoCamadas.biomaEm(lon, lat).catch(() => null)]);
         if (seq !== placeSeq || !state.place) return;
         const amostra = ok ? window.GeoClima.amostra(lon, lat) : null;
         // mar: fora de qualquer território e abaixo de zero (depressões em terra, como o Mar Morto, têm território)
         const mar = !p.territorio && (alt === null ? !(amostra && !amostra.aprox) : alt < 0);
-        Object.assign(state.place, { alt, mar, clima: mar ? null : amostra });
+        Object.assign(state.place, { alt, mar, clima: mar ? null : amostra, bioma: mar ? null : bioma });
         renderPlace();
       }
 
@@ -1192,10 +1195,19 @@
               <p class="pl-nota">${state.altFiltro.modo === "acima" ? "Vermelho: onde o terreno passa da cota (planaltos e barreiras)." : "Azul: todo terreno abaixo da cota, mesmo sem ligação com o oceano (depressões no interior também aparecem)."}</p>
             </div>` : ""}
 
-            <div class="sec-h">Terra e sociedade</div>
+            <div class="sec-h">Fundo do mar</div>
             <div class="f-grid f-col1">
-              ${window.GeoCamadas.CATALOGO.map((c) => `<label class="f-chk" title="${c.nota}"><input type="checkbox" data-cam="${c.id}" ${window.GeoCamadas.estado().on[c.id] ? "checked" : ""}/> ${c.nome}</label>`).join("")}
+              <label class="f-chk" title="Quando desligado, o oceano aparece liso, sem relevo submarino nem fossas"><input type="checkbox" id="cbSeabed" ${state.hideSeabed ? "" : "checked"}/> Mostrar relevo do fundo do mar (batimetria e fossas)</label>
             </div>
+
+            <div class="sec-h">Terra, natureza, oceanos e sociedade</div>
+            ${["Terra", "Natureza", "Oceanos", "Clima", "Sociedade"].map((g) => `<div class="cam-grp">${g}</div><div class="f-grid f-col1">${window.GeoCamadas.CATALOGO.filter((c) => c.g === g).map((c) => `<label class="f-chk" title="${c.nota}"><input type="checkbox" data-cam="${c.id}" ${window.GeoCamadas.estado().on[c.id] ? "checked" : ""}/> ${c.nome}</label>`).join("")}</div>`).join("")}
+            ${window.GeoCamadas.estado().on.geloMar ? `<div class="sl-row">
+              <label><span>Mês do gelo marinho</span><strong id="vMesGelo">${window.GeoCamadas.MESES[window.GeoCamadas.estado().mes]}</strong></label>
+              <input type="range" id="slMesGelo" min="0" max="11" step="1" value="${window.GeoCamadas.estado().mes}" />
+              <p class="pl-nota">Linha branca = onde o mar costuma ter 15% ou mais de gelo (mediana de 1981 a 2010).</p>
+            </div>` : ""}
+            ${window.GeoCamadas.estado().on.biomas ? `<div class="cam-leg cam-leg-col">${window.GeoCamadas.legendaBiomas().map((b) => `<span><i style="background:${b[1]}"></i>${b[0]}</span>`).join("")}</div>` : ""}
             ${window.GeoCamadas.estado().on.terremotos ? `<div class="sl-row">
               <label><span>Magnitude mínima</span><strong id="vMag">${String(window.GeoCamadas.estado().magMin.toFixed(1)).replace(".", ",")}</strong></label>
               <input type="range" id="slMag" min="65" max="90" step="1" value="${Math.round(window.GeoCamadas.estado().magMin * 10)}" />
@@ -1253,6 +1265,15 @@
               syncAttribution();
               renderTabPane();
             });
+          });
+          $("#cbSeabed")?.addEventListener("change", (e) => {
+            state.hideSeabed = !e.target.checked;
+            lsSet("hideSeabed", state.hideSeabed);
+            refreshMap();
+          });
+          $("#slMesGelo")?.addEventListener("input", (e) => {
+            window.GeoCamadas.setMes(e.target.value);
+            $("#vMesGelo").textContent = window.GeoCamadas.MESES[Number(e.target.value)];
           });
           $("#slMag")?.addEventListener("input", (e) => {
             const v = Number(e.target.value) / 10;
