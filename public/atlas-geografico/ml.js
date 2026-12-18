@@ -861,6 +861,21 @@
           maxzoom: 17,
           attribution: "Top-O-Map",
         },
+        // Mapas-base raster da Esri: relevo físico no estilo de atlas e imagem de satélite (sem rótulos)
+        "esri-phys": {
+          type: "raster",
+          tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Physical_Map/MapServer/tile/{z}/{y}/{x}"],
+          tileSize: 256,
+          maxzoom: 8,
+          attribution: "Esri, USGS, NOAA",
+        },
+        "esri-img": {
+          type: "raster",
+          tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],
+          tileSize: 256,
+          maxzoom: 17,
+          attribution: "Esri, Maxar, Earthstar Geographics e a comunidade GIS",
+        },
         // Clima mês a mês (GeoClima, mosaicos gerados no navegador; dado de 0,5°, por isso maxzoom 5)
         clima: { type: "raster", tiles: [(climaUrl = climaTiles(lastState))], tileSize: 256, minzoom: 0, maxzoom: 5 },
         "ctry-base": { type: "geojson", data: EMPTY },
@@ -933,6 +948,21 @@
             "raster-brightness-max": dark ? 0.78 : 1,
             "raster-contrast": dark ? 0.08 : 0,
           },
+        },
+
+        {
+          id: "esri-phys-l",
+          type: "raster",
+          source: "esri-phys",
+          layout: { visibility: "none" },
+          paint: { "raster-opacity": 1, "raster-brightness-max": dark ? 0.7 : 1, "raster-contrast": dark ? 0.08 : 0 },
+        },
+        {
+          id: "esri-img-l",
+          type: "raster",
+          source: "esri-img",
+          layout: { visibility: "none" },
+          paint: { "raster-opacity": 1, "raster-brightness-max": dark ? 0.85 : 1 },
         },
 
         // Clima ao longo do ano (temperatura, chuva, Köppen) e o mar repintado por cima dele
@@ -1720,6 +1750,9 @@
     const isHill = bm === "hillshade";
     const isTopoRel = bm === "topo-relief";
     const isTopoFull = bm === "topo";
+    const isEsriPhys = bm === "esri-physical";
+    const isEsriImg = bm === "esri-imagery";
+    const isEsri = isEsriPhys || isEsriImg;
     const isPol = bm === "political";
     const isNat = bm === "natural";
     const rc = state.reliefColor || "vegetacao";
@@ -1733,7 +1766,7 @@
     setVis("natural-alt", isNat && rc === "vegetacao" && !state.clima?.v);
     // fundo do mar oculto (padrão): mar liso em qualquer modo, sem relevo submarino nem fossas
     const hideSea = state.hideSeabed !== false;
-    const flatWanted = (natFlat && !state.clima?.v) || hideSea;
+    const flatWanted = ((natFlat && !state.clima?.v) || hideSea) && !isEsri; // as bases da Esri já trazem o mar
     const maskOk = Boolean(seaMaskFeat) && seaMaskSet;
     setVis("natural-sea", flatWanted && !maskOk);
     setVis("sea-flat", flatWanted && maskOk);
@@ -1749,6 +1782,8 @@
     setVis("hillshade-l", isHypso || isHill || isNat);
     setVis("topo-rel-l", isTopoRel);
     setVis("topo-full-l", isTopoFull);
+    setVis("esri-phys-l", isEsriPhys);
+    setVis("esri-img-l", isEsriImg);
 
     if (map.getLayer("hypso-l")) {
       map.setPaintProperty("hypso-l", "color-relief-opacity", relOp);
@@ -1769,8 +1804,10 @@
     if (map.getLayer("topo-full-l")) {
       map.setPaintProperty("topo-full-l", "raster-opacity", relOp);
     }
+    if (map.getLayer("esri-phys-l")) map.setPaintProperty("esri-phys-l", "raster-opacity", relOp);
+    if (map.getLayer("esri-img-l")) map.setPaintProperty("esri-img-l", "raster-opacity", relOp);
 
-    const effTint = climaOn ? 0 : isPol ? Math.max(0.42, tintOp) : isTopoFull ? Math.min(0.18, tintOp) : tintOp;
+    const effTint = climaOn ? 0 : isPol ? Math.max(0.42, tintOp) : isTopoFull ? Math.min(0.18, tintOp) : isEsriImg ? Math.min(0.1, tintOp) : tintOp;
     if (map.getLayer("ctry-tint")) {
       map.setPaintProperty("ctry-tint", "fill-opacity", state.layers.tint ? effTint : 0);
     }

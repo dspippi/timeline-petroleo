@@ -62,6 +62,8 @@
         <div id="baseModeSeg" class="mn-radios" role="radiogroup" aria-label="Mapa-base">
           <button type="button" role="radio" aria-checked="false" data-base="hypsometric" title="Altitude e profundidade em cores, com sombreamento"><i class="thumb" style="background:linear-gradient(135deg,#2b6a8f,#8fbf7a 40%,#e5d08a 70%,#a77c5a)"></i><span><b>Hipsométrico</b><small>Altitude e profundidade em cores, com sombreamento</small></span></button>
           <button type="button" role="radio" aria-checked="false" data-base="natural" title="Sombreamento forte; cor por altitude ou vegetação"><i class="thumb" style="background:linear-gradient(135deg,#7aa36b,#cdbf8e 55%,#8c6f4f)"></i><span><b>Relevo</b><small>Sombreamento forte; cor por altitude ou vegetação</small></span></button>
+          <button type="button" role="radio" aria-checked="false" data-base="esri-physical" title="Relevo suave no estilo de atlas impresso (Esri)"><i class="thumb" style="background:linear-gradient(135deg,#f3efb2,#bcd3a5 45%,#e9eef0 75%,#8db7d8)"></i><span><b>Atlas físico</b><small>Relevo suave no estilo de atlas impresso (Esri)</small></span></button>
+          <button type="button" role="radio" aria-checked="false" data-base="esri-imagery" title="Imagem de satélite (Esri), sem rótulos"><i class="thumb" style="background:linear-gradient(135deg,#4d6b3a,#b08f4e 50%,#3f5e3a 80%,#1f4a63)"></i><span><b>Satélite</b><small>Imagem de satélite (Esri), sem rótulos</small></span></button>
           <button type="button" role="radio" aria-checked="false" data-base="hillshade" title="Relevo neutro, sem cor (SRTM / Terrarium)"><i class="thumb" style="background:linear-gradient(135deg,#f1f1f1,#9a9a9a 55%,#e7e7e7)"></i><span><b>Sombreado</b><small>Relevo neutro, sem cor (SRTM / Terrarium)</small></span></button>
           <button type="button" role="radio" aria-checked="false" data-base="topo-relief" title="Copernicus 30 m, sem rótulos"><i class="thumb" style="background:linear-gradient(135deg,#b9c98f,#d9c9a0 55%,#8a7b5c)"></i><span><b>Topo Relevo</b><small>Copernicus 30 m, sem rótulos</small></span></button>
           <button type="button" role="radio" aria-checked="false" data-base="topo" title="Curvas de nível (OpenTopoMap)"><i class="thumb" style="background:linear-gradient(135deg,#e8e0c8,#9bbf8a 55%,#c9a46a)"></i><span><b>Topo Completo</b><small>Curvas de nível (OpenTopoMap)</small></span></button>
@@ -230,7 +232,7 @@
   <script src="lugar.js"></script>
   <script src="energia_data.js"></script>
   <script src="camadas.js?v=2"></script>
-  <script src="ml.js?v=3"></script>
+  <script src="ml.js?v=4"></script>
   <script>
     (() => {
       "use strict";
@@ -376,7 +378,10 @@
         renderLegend();
         renderLegendStack();
         updateLayerCount();
-        $("#attrHud").innerHTML = isTopo
+        const esriTxt = { "esri-physical": "Base: Esri, USGS, NOAA", "esri-imagery": "Base: Esri, Maxar, Earthstar Geographics e a comunidade GIS" }[state.baseMode];
+        $("#attrHud").innerHTML = esriTxt
+          ? `<span>${esriTxt} · Fronteiras: Natural Earth</span>`
+          : isTopo
           ? '<span>Top-O-Map · © <a href="https://openstreetmap.org/copyright" target="_blank" rel="noopener">OSM</a> · Copernicus/Sonny · <a href="https://opentopomap.org" target="_blank" rel="noopener">OpenTopoMap</a> (CC-BY-SA) · Cliopatria</span>'
           : '<span>Relevo: NASA SRTM / Mapzen · Fronteiras: Cliopatria (CC BY 4.0) &amp; Natural Earth</span>';
         if (state.clima.v) $("#attrHud").insertAdjacentHTML("beforeend", "<span>· Clima: U. Delaware v5.01</span>");
@@ -1348,7 +1353,7 @@ const kindLabels = {
           el.textContent = String(n);
           el.hidden = !n;
         }
-        const nome = { hypsometric: "Hipsométrico", natural: "Relevo", hillshade: "Sombreado", "topo-relief": "Topo Relevo", topo: "Topo Completo", political: "Político" }[state.baseMode];
+        const nome = { hypsometric: "Hipsométrico", natural: "Relevo", hillshade: "Sombreado", "topo-relief": "Topo Relevo", topo: "Topo Completo", "esri-physical": "Atlas físico", "esri-imagery": "Satélite", political: "Político" }[state.baseMode];
         const cor = state.baseMode === "natural" ? ` · ${state.reliefColor === "vegetacao" ? "vegetação" : "altitude"}` : "";
         const bs = $("#barSum");
         if (bs) bs.textContent = `${nome}${cor}${state.clima.v ? " + clima" : ""}`;
