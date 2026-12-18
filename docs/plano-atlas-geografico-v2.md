@@ -117,3 +117,7 @@ No computador a ficha flutua sobre o mapa; no celular entra no topo da gaveta.
 Feito: ficha do lugar com climograma; clima mês a mês (temperatura, chuva, Köppen); modo Relevo natural com cores por Altitude, Vegetação e Temperatura; fronteiras e nomes reforçados; realce de rios e estruturas ao passar o mouse; perfil de altitude entre pontos; filtro de altitude (terra acima de uma cota, mar sobe); comparação de até 4 lugares; paradas dos capítulos que ligam clima, perfil e filtro.
 
 Fica para depois (dependem de dados externos e conferência de licença): gelo marinho e neve por mês, ventos de monção, biomas, bacias, tectônica e vulcões, população e luzes noturnas, grupos étnicos, ZEE, rotas marítimas e correntes, modo apresentação e exportação de imagem.
+
+Segunda leva (18/12/2026): camadas de placas tectônicas, terremotos, vulcões, geleiras, portos e cidades com 1 milhão ou mais; exportar imagem; modo apresentação.
+
+Ainda sem fazer: gelo marinho e neve por mês, ventos de monção, biomas, bacias, rios navegáveis, população em grade e luzes noturnas, grupos étnicos, ZEE, rotas marítimas e correntes, glossário, redesenho do layout.

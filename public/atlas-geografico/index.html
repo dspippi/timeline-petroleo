@@ -72,6 +72,8 @@
         <button type="button" class="mc-btn" id="btnProj" title="Alternar entre mapa plano e globo 3D">Globo</button>
         <button type="button" class="mc-btn" id="btn3D" title="Ativar ou desativar relevo 3D inclinado (Terreno DEM)">Terreno 3D</button>
         <button type="button" class="mc-btn" id="btnMeasure" title="Medir distância geodésica clicando em pontos no mapa">📏 Medir</button>
+        <button type="button" class="mc-btn" id="btnExport" title="Salvar o mapa atual como imagem PNG, com título e fontes">📷 Imagem</button>
+        <button type="button" class="mc-btn" id="btnPresent" title="Modo apresentação: só o mapa e a legenda da parada; setas trocam de parada, Esc sai">🎞 Apresentar</button>
         <button type="button" class="mc-btn" id="btnClima" title="Clima ao longo do ano: temperatura e chuva de cada mês e tipos de clima">🌡 Clima</button>
       </div>
 
@@ -94,6 +96,7 @@
 
       <aside id="placeCard" hidden aria-label="Ficha do lugar" aria-live="polite"></aside>
       <aside id="perfilCard" hidden aria-label="Perfil topográfico"></aside>
+      <div id="presBar" hidden aria-live="polite"></div>
 
       <div id="hypsoLeg" aria-label="Legenda de altitude hipsométrica">
         <div class="hl-title">
@@ -170,6 +173,7 @@
         <li><b>Clima ao longo do ano:</b> o botão <b>🌡 Clima</b> pinta a temperatura média ou a chuva de cada mês (▶ anima o ano) e os tipos de clima de Köppen. Passe o mouse para ler o valor.</li>
         <li><b>Perfil do terreno:</b> ative <b>Medir</b>, trace uma linha e clique em <b>📈 Perfil</b> para ver o corte do relevo (altitude × distância), com subida e descida acumuladas e o exagero vertical do gráfico. As paradas dos capítulos abrem perfis prontos (de Berlim a Moscou, de Delhi a Lhasa…).</li>
         <li><b>Filtro de altitude:</b> na aba Camadas, realce o terreno acima de uma cota (Tibete acima de 4.000 m) ou veja o que ficaria abaixo dela (Bangladesh, Países Baixos). A simulação do mar mostra todo terreno abaixo da cota, mesmo sem ligação com o oceano.</li>
+        <li><b>Terra e sociedade:</b> na aba Camadas, ligue placas tectônicas, terremotos (filtre pela magnitude), vulcões, geleiras, portos e grandes cidades. Passe o mouse sobre um ponto para ver os detalhes.</li>
         <li><b>Comparar lugares:</b> na ficha do lugar, <b>＋ Comparar</b> guarda até 4 pontos e <b>Ver comparação</b> mostra os climogramas lado a lado, na mesma escala.</li>
         <li><b>Medir distâncias:</b> ative <b>Medir</b> e clique em pontos no mapa para traçar arcos geodésicos (grande círculo) com distância em quilômetros.</li>
         <li><b>Capítulos Tim Marshall:</b> na aba <b>Capítulos</b>, navegue pelos 20 capítulos de <i>Prisioneiros da Geografia</i> e <i>O Poder da Geografia</i> com paradas guiadas em 3D, estreitos, barreiras e fronteiras históricas.</li>
@@ -189,6 +193,7 @@
   <script src="estudo_paradas.js"></script>
   <script src="clima.js"></script>
   <script src="lugar.js"></script>
+  <script src="camadas.js"></script>
   <script src="ml.js"></script>
   <script>
     (() => {
@@ -334,6 +339,11 @@
           ? '<span>Top-O-Map · © <a href="https://openstreetmap.org/copyright" target="_blank" rel="noopener">OSM</a> · Copernicus/Sonny · <a href="https://opentopomap.org" target="_blank" rel="noopener">OpenTopoMap</a> (CC-BY-SA) · Cliopatria</span>'
           : '<span>Relevo: NASA SRTM / Mapzen · Fronteiras: Cliopatria (CC BY 4.0) &amp; Natural Earth</span>';
         if (state.clima.v) $("#attrHud").insertAdjacentHTML("beforeend", "<span>· Clima: U. Delaware v5.01</span>");
+        {
+          const F = window.GeoCamadas?.FONTES();
+          const a = window.GeoCamadas?.ativas() || [];
+          if (F && a.length) $("#attrHud").insertAdjacentHTML("beforeend", `<span>· ${a.map((k) => F[k]).join(" · ")}</span>`);
+        }
         if (state.altFiltro.modo !== "off") {
           const m = state.altFiltro.m.toLocaleString("pt-BR");
           $("#attrHud").insertAdjacentHTML("afterbegin", state.altFiltro.modo === "acima"
@@ -462,6 +472,69 @@
         box.innerHTML = `
           <div class="hl-bar" style="background:linear-gradient(90deg, ${st.map(([, c], i) => `${c} ${pct(i)}%`).join(", ")})"></div>
           <div class="hl-ticks">${marcas.map((i) => `<span style="left:${pct(i)}%;transform:translateX(-${pct(i)}%)">${String(st[i][0]).replace("-", "−")}${i === last ? " " + leg.unidade : ""}</span>`).join("")}</div>`;
+      }
+
+      // ---------- Exportar imagem e modo apresentação ----------
+      function exportarImagem() {
+        const m = window.__geoMap;
+        if (!m) return;
+        m.once("render", () => {
+          const c = m.getCanvas();
+          const esc = c.width / Math.max(1, c.clientWidth);
+          const faixa = Math.round(46 * esc);
+          const out = document.createElement("canvas");
+          out.width = c.width;
+          out.height = c.height + faixa;
+          const g = out.getContext("2d");
+          g.fillStyle = "#fff";
+          g.fillRect(0, 0, out.width, out.height);
+          g.drawImage(c, 0, 0);
+          const ch = window.TIM_MARSHALL_BOOKS?.chapters.find((x) => x.id === state.activeChapter);
+          const st = ch?.stops?.[state.activeStop];
+          const titulo = ch ? `${ch.title}: ${st?.title || ""}` : "Atlas Geográfico Mundial";
+          const c0 = m.getCenter();
+          const fonte = $("#attrHud").innerText.replace(/\s+/g, " ").trim();
+          g.fillStyle = "#1a1f36";
+          g.font = `700 ${Math.round(14 * esc)}px sans-serif`;
+          g.fillText(titulo, 10 * esc, c.height + 19 * esc);
+          g.fillStyle = "#555";
+          g.font = `${Math.round(10 * esc)}px sans-serif`;
+          let txt = `${fonte} · Atlas Geográfico, ${new Date().toLocaleDateString("pt-BR")}`;
+          const max = out.width - 20 * esc;
+          while (g.measureText(txt).width > max && txt.length > 20) txt = txt.slice(0, -4) + "…";
+          g.fillText(txt, 10 * esc, c.height + 37 * esc);
+          out.toBlob((b) => {
+            if (!b) return;
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(b);
+            a.download = `atlas-geografico_${c0.lat.toFixed(1)}_${c0.lng.toFixed(1)}.png`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+          }, "image/png");
+        });
+        m.triggerRepaint();
+      }
+
+      function renderPres() {
+        const bar = $("#presBar");
+        const ch = window.TIM_MARSHALL_BOOKS?.chapters.find((x) => x.id === state.activeChapter);
+        const st = ch?.stops?.[state.activeStop];
+        if (!document.body.classList.contains("presenting")) { bar.hidden = true; return; }
+        if (!ch || !st) {
+          bar.innerHTML = `<div class="pb-t">Modo apresentação</div><div class="pb-x">Abra um capítulo e use as setas para trocar de parada. Esc sai.</div>`;
+        } else {
+          bar.innerHTML = `<div class="pb-k">${escapeHtml(ch.title)} · parada ${state.activeStop + 1} de ${ch.stops.length}</div><div class="pb-t">${escapeHtml(st.title)}</div><div class="pb-x">${escapeHtml((st.text || [])[0] || "")}</div><div class="pb-k">← → trocam de parada · Esc sai</div>`;
+        }
+        bar.hidden = false;
+      }
+
+      function setPresent(on) {
+        document.body.classList.toggle("presenting", on);
+        $("#btnPresent").classList.toggle("on", on);
+        renderPres();
+        setTimeout(() => window.__geoMap?.resize(), 80);
       }
 
       // ---------- Perfil topográfico ----------
@@ -914,6 +987,7 @@
           lines: st.lines || [],
         });
         afterEstudo(exEstudo);
+        renderPres();
 
         renderTopCard();
         renderTabPane();
@@ -1118,6 +1192,16 @@
               <p class="pl-nota">${state.altFiltro.modo === "acima" ? "Vermelho: onde o terreno passa da cota (planaltos e barreiras)." : "Azul: todo terreno abaixo da cota, mesmo sem ligação com o oceano (depressões no interior também aparecem)."}</p>
             </div>` : ""}
 
+            <div class="sec-h">Terra e sociedade</div>
+            <div class="f-grid f-col1">
+              ${window.GeoCamadas.CATALOGO.map((c) => `<label class="f-chk" title="${c.nota}"><input type="checkbox" data-cam="${c.id}" ${window.GeoCamadas.estado().on[c.id] ? "checked" : ""}/> ${c.nome}</label>`).join("")}
+            </div>
+            ${window.GeoCamadas.estado().on.terremotos ? `<div class="sl-row">
+              <label><span>Magnitude mínima</span><strong id="vMag">${String(window.GeoCamadas.estado().magMin.toFixed(1)).replace(".", ",")}</strong></label>
+              <input type="range" id="slMag" min="65" max="90" step="1" value="${Math.round(window.GeoCamadas.estado().magMin * 10)}" />
+              <div class="cam-leg"><span><i style="background:#e63946"></i>até 70 km</span><span><i style="background:#f4a261"></i>70–300</span><span><i style="background:#2a9d8f"></i>300–700</span><span><i style="background:#3a0ca3"></i>&gt; 700 km</span></div>
+            </div>` : ""}
+
             <div class="sec-h">Fronteiras &amp; Referência</div>
             <div class="f-grid">
               <label class="f-chk"><input type="checkbox" data-layer="borders" ${state.layers.borders ? "checked" : ""}/> Fronteiras</label>
@@ -1161,6 +1245,20 @@
             $("#vTintOp").textContent = `${e.target.value}%`;
             lsSet("tintOpacity", state.tintOpacity);
             refreshMap();
+          });
+          $$("[data-cam]", pane).forEach((cb) => {
+            cb.addEventListener("change", async (e) => {
+              await window.GeoCamadas.set(e.target.dataset.cam, e.target.checked);
+              lsSet("camadas", window.GeoCamadas.exportar());
+              syncAttribution();
+              renderTabPane();
+            });
+          });
+          $("#slMag")?.addEventListener("input", (e) => {
+            const v = Number(e.target.value) / 10;
+            window.GeoCamadas.setMagMin(v);
+            $("#vMag").textContent = v.toFixed(1).replace(".", ",");
+            lsSet("camadas", window.GeoCamadas.exportar());
           });
           $$('input[name="altV"]', pane).forEach((r) => {
             r.addEventListener("change", (e) => {
@@ -1642,6 +1740,8 @@
           if (!state.measure) window.geoMap.clearMeasure();
         });
         $("#btnMeasureClear").addEventListener("click", () => { window.geoMap.clearMeasure(); closePerfil(); });
+        $("#btnExport").addEventListener("click", exportarImagem);
+        $("#btnPresent").addEventListener("click", () => setPresent(!document.body.classList.contains("presenting")));
         $("#btnProfile").addEventListener("click", () => showPerfil(window.geoMap.getMeasurePoints(), "Ao longo da linha medida"));
         $("#popCompare").addEventListener("click", (e) => { if (e.target === $("#popCompare")) $("#popCompare").hidden = true; });
 
@@ -1710,6 +1810,7 @@
           } else if (e.key === "Escape") {
             $("#popHelp").hidden = true;
             $("#popCompare").hidden = true;
+            if (document.body.classList.contains("presenting")) setPresent(false);
             if (!$("#perfilCard").hidden && !state.measure) closePerfil();
             if (state.measure) {
               state.measure = false;
@@ -1794,6 +1895,8 @@
               : `Distância geodésica: ${Math.round(totalKm).toLocaleString("pt-BR")} km (${points.length} pts)`;
           },
         });
+
+        window.GeoCamadas.init(window.__geoMap, lsGet("camadas", null)).then(() => { syncAttribution(); if (state.tab === "layers") renderTabPane(); });
 
         if (initInfo) {
           mapInfo = initInfo;

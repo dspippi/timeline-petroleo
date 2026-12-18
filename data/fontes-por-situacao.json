@@ -7,7 +7,8 @@
     "EIA (preços diários, baixado em 15/12/2026)",
     "ANP dados abertos (baixado em 15/12/2026)",
     "Global Energy Monitor GOIT 2026-06 e GGIT 2026-10",
-    "University of Delaware Air Temperature & Precipitation v5.01, normais 1981–2010 (NOAA PSL, baixado em 18/12/2026)"
+    "University of Delaware Air Temperature & Precipitation v5.01, normais 1981–2010 (NOAA PSL, baixado em 18/12/2026)",
+    "Placas PB2002 (Bird 2003), USGS Earthquake Catalog, Smithsonian GVP e Natural Earth (baixados em 18/12/2026)"
   ],
   "linhas": [
     {
@@ -93,6 +94,34 @@
       "validacao": "—",
       "estado": "Pendente",
       "nivel": "Oficial / estimativa"
+    },
+    {
+      "situacao": "Atlas Geográfico: placas tectônicas",
+      "fonte": "Bird (2003), modelo PB2002 (GeoJSON de fraxen/tectonicplates)",
+      "validacao": "—",
+      "estado": "Em uso",
+      "nivel": "Oficial (modelo publicado)"
+    },
+    {
+      "situacao": "Atlas Geográfico: terremotos de magnitude 6,5 ou mais, 1900 a 2026",
+      "fonte": "USGS Earthquake Catalog (consulta de 18/12/2026); catálogo antigo menos completo antes de 1960",
+      "validacao": "—",
+      "estado": "Em uso",
+      "nivel": "Oficial"
+    },
+    {
+      "situacao": "Atlas Geográfico: vulcões do Holoceno",
+      "fonte": "Smithsonian Institution, Global Volcanism Program, Volcanoes of the World",
+      "validacao": "—",
+      "estado": "Em uso",
+      "nivel": "Oficial"
+    },
+    {
+      "situacao": "Atlas Geográfico: geleiras, portos e cidades com 1 milhão ou mais",
+      "fonte": "Natural Earth (50m geleiras; 10m portos e localidades), domínio público",
+      "validacao": "—",
+      "estado": "Em uso",
+      "nivel": "Referência"
     },
     {
       "situacao": "Atlas Geográfico: temperatura e chuva médias de cada mês e tipo de clima (Köppen)",

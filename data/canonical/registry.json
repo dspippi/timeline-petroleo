@@ -288,7 +288,8 @@
    "EIA (preços diários, baixado em 15/12/2026)",
    "ANP dados abertos (baixado em 15/12/2026)",
    "Global Energy Monitor GOIT 2026-06 e GGIT 2026-10",
-   "University of Delaware Air Temperature & Precipitation v5.01, normais 1981–2010 (NOAA PSL, baixado em 18/12/2026)"
+   "University of Delaware Air Temperature & Precipitation v5.01, normais 1981–2010 (NOAA PSL, baixado em 18/12/2026)",
+   "Placas PB2002 (Bird 2003), USGS Earthquake Catalog, Smithsonian GVP e Natural Earth (baixados em 18/12/2026)"
   ],
   "linhas": [
    {"situacao":"Produção de petróleo e gás por país, 1965 (petróleo) e 1970 (gás) a 2025","fonte":"Energy Institute, Statistical Review 2026","validacao":"JODI (mensal, 2002 em diante)","estado":"Em uso","nivel":"Oficial"},
@@ -303,6 +304,10 @@
    {"situacao":"Dutos e terminais de GNL: capacidade e traçado","fonte":"Global Energy Monitor (GOIT jun/2026, GGIT out/2026)","validacao":"—","estado":"Adotada; fluxos médios anuais continuam estimados","nivel":"Oficial (capacidade); estimativa (fluxo)"},
    {"situacao":"Produção por bacia, campo e empresa fora do Brasil e dos EUA","fonte":"Relatórios anuais das operadoras e das estatais","validacao":"—","estado":"Em uso","nivel":"Estimativa, interpolada entre âncoras"},
    {"situacao":"Câmbio","fonte":"Banco Central do Brasil, OECD e FMI; série única a definir","validacao":"—","estado":"Pendente","nivel":"Oficial / estimativa"},
+   {"situacao":"Atlas Geográfico: placas tectônicas","fonte":"Bird (2003), modelo PB2002 (GeoJSON de fraxen/tectonicplates)","validacao":"—","estado":"Em uso","nivel":"Oficial (modelo publicado)"},
+   {"situacao":"Atlas Geográfico: terremotos de magnitude 6,5 ou mais, 1900 a 2026","fonte":"USGS Earthquake Catalog (consulta de 18/12/2026); catálogo antigo menos completo antes de 1960","validacao":"—","estado":"Em uso","nivel":"Oficial"},
+   {"situacao":"Atlas Geográfico: vulcões do Holoceno","fonte":"Smithsonian Institution, Global Volcanism Program, Volcanoes of the World","validacao":"—","estado":"Em uso","nivel":"Oficial"},
+   {"situacao":"Atlas Geográfico: geleiras, portos e cidades com 1 milhão ou mais","fonte":"Natural Earth (50m geleiras; 10m portos e localidades), domínio público","validacao":"—","estado":"Em uso","nivel":"Referência"},
    {"situacao":"Atlas Geográfico: temperatura e chuva médias de cada mês e tipo de clima (Köppen)","fonte":"University of Delaware Air Temperature & Precipitation v5.01 (NOAA PSL), médias de 1981–2010, grade de 0,5°; tipo de clima calculado pelos critérios de Peel et al. (2007)","validacao":"—","estado":"Em uso","nivel":"Oficial (normal climatológica); Köppen calculado"},
    {"situacao":"Eventos da timeline","fonte":"Link da Wikipedia por evento; fonte por evento a registrar","validacao":"—","estado":"Pendente","nivel":"Referência"}
   ],
