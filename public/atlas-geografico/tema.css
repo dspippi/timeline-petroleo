@@ -1273,3 +1273,158 @@ body.clima-on #perfilCard { bottom: 188px; }
     padding: 12px 14px 10px;
   }
 }
+
+/* =====================================================================
+   Revisão de navegação: menus suspensos, painel em quatro abas,
+   legenda única e docks do mapa
+   ===================================================================== */
+.ic { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; vertical-align: -2px; margin-right: 5px; }
+.tb .ic { margin-right: 0; }
+.cnt { display: inline-block; min-width: 17px; padding: 0 5px; margin-left: 5px; border-radius: 99px; background: var(--accent); color: var(--accentInk); font-size: 10.5px; font-weight: 700; line-height: 16px; text-align: center; }
+
+/* Cabeçalho: abas do site */
+.site-tabs { display: flex; align-items: center; gap: 2px; }
+.st { height: 28px; padding: 0 9px; border: 0; border-radius: 6px; background: transparent; color: var(--mute); font-size: calc(12px * var(--fz)); font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; white-space: nowrap; }
+.st:hover { color: var(--ink); background: var(--surf2); }
+.st.on { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); cursor: default; }
+.st-dd { position: relative; }
+.hdr-title span { display: none; }
+.srch { flex: 1 1 auto; width: min(380px, 32vw); }
+#qres { width: max(100%, 440px); right: auto; overflow-x: hidden; max-height: min(420px, 70vh); }
+#qres li > span:first-child { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+#qres li .qr-tag { flex: none; }
+.hdr-right { flex: 1 1 auto; justify-content: flex-end; }
+
+/* Menus suspensos */
+.mn-pop { position: absolute; top: calc(100% + 4px); left: 0; z-index: 60; min-width: 190px; max-height: min(78vh, 560px); overflow-y: auto; padding: 6px; border: 1px solid var(--line); border-radius: 10px; background: var(--surf); box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 1px; }
+.mn-pop.mn-right { left: auto; right: 0; }
+.mn-pop.mn-wide { width: 340px; }
+.mn-pop > button:not(.cfg-wide), .mn-pop .mn-opts button { text-align: left; border: 0; background: transparent; color: var(--ink); font-size: calc(12.2px * var(--fz)); padding: 6px 9px; border-radius: 6px; cursor: pointer; }
+.mn-pop > button:hover { background: var(--surf2); }
+.mn-pop > button.on { color: var(--accent); font-weight: 700; background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.mn-h { margin: 6px 4px 2px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mute); }
+.mn-h:first-child { margin-top: 2px; }
+.mn-note { margin: 4px 6px 2px; font-size: 11px; color: var(--mute); }
+.mn-radios { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.mn-radios button { display: flex; align-items: center; gap: 7px; text-align: left; padding: 5px; border: 1px solid var(--line); border-radius: 8px; background: var(--surf); color: var(--ink); cursor: pointer; min-width: 0; }
+.mn-radios button:hover { border-color: var(--accent); }
+.mn-radios button.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; background: color-mix(in srgb, var(--accent) 9%, var(--surf)); }
+.mn-radios .thumb { flex: none; width: 34px; height: 34px; border-radius: 6px; border: 1px solid rgba(0, 0, 0, 0.18); }
+.mn-radios b { display: block; font-size: calc(12px * var(--fz)); }
+.mn-radios small { display: block; font-size: calc(9.8px * var(--fz)); line-height: 1.25; color: var(--mute); }
+.mn-opts { display: flex; flex-wrap: wrap; gap: 4px; }
+.mn-opts button { border: 1px solid var(--line) !important; background: var(--surf) !important; text-align: center !important; }
+.mn-opts button:hover { border-color: var(--accent) !important; }
+.mn-opts button.on { border-color: var(--accent) !important; color: var(--accent); font-weight: 700; background: color-mix(in srgb, var(--accent) 12%, var(--surf)) !important; }
+.cfg-row { display: flex; gap: 6px; padding: 0 4px; }
+.cfg-wide { width: calc(100% - 8px); margin: 0 4px 4px; }
+
+/* Barra de menus */
+#topBar { justify-content: flex-start; gap: 8px; min-height: 36px; padding: 4px 12px; }
+.mn { position: relative; }
+.mn-btn { height: 27px; padding: 0 12px; border-radius: 7px; border: 1px solid var(--line); background: var(--surf); color: var(--ink); font-size: calc(12px * var(--fz)); font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; }
+.mn-btn:hover, .mn-btn[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
+.bar-sum { margin-left: auto; font-size: calc(11px * var(--fz)); color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Hierarquia: azul cheio só para a escolha principal; secundárias em contorno */
+.chip.on { background: color-mix(in srgb, var(--accent) 13%, var(--surf)); color: var(--accent); border-color: var(--accent); }
+.era-chips .chip.on { background: var(--accent); color: var(--accentInk); }
+
+/* Controles do mapa */
+.map-ctl .mode-seg { box-shadow: var(--shadow); }
+.map-ctl .mode-seg button { padding: 5px 10px; }
+.mc-btn { display: inline-flex; align-items: center; }
+.mc-btn.sw.on { background: var(--surf); color: var(--ink); border-color: var(--accent); }
+.sw-k { position: relative; width: 24px; height: 13px; margin-right: 7px; border-radius: 99px; background: var(--line); transition: background 0.15s; }
+.sw-k::after { content: ""; position: absolute; top: 2px; left: 2px; width: 9px; height: 9px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25); transition: left 0.15s; }
+.mc-btn.sw.on .sw-k { background: var(--accent); }
+.mc-btn.sw.on .sw-k::after { left: 13px; }
+
+/* Legenda única, empilhada no canto inferior esquerdo */
+#legStack { position: absolute; left: 12px; bottom: 36px; z-index: 7; width: 232px; max-height: calc(100% - 150px); overflow-y: auto; display: flex; flex-direction: column; gap: 5px; pointer-events: none; }
+#legStack > * { pointer-events: auto; }
+#legStack #hypsoLeg { position: static; width: auto; }
+.leg-it { padding: 6px 9px; border-radius: 8px; border: 1px solid var(--line); background: color-mix(in srgb, var(--surf) 92%, transparent); backdrop-filter: blur(5px); box-shadow: var(--shadow); font-size: 10.5px; color: var(--mute); }
+.leg-sw { display: flex; flex-wrap: wrap; gap: 2px 10px; }
+.leg-sw span { display: inline-flex; align-items: center; gap: 4px; }
+.leg-sw i { width: 10px; height: 10px; border-radius: 2px; border: 1px solid rgba(0, 0, 0, 0.18); flex: none; }
+.leg-sw.leg-col { flex-direction: column; flex-wrap: nowrap; gap: 1px; }
+.leg-sw.leg-2col { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 2px 8px; }
+.tag-atual { font-style: normal; font-size: 9.5px; font-weight: 700; padding: 0 5px; border-radius: 99px; border: 1px solid var(--accent2); color: var(--accent2); white-space: nowrap; }
+.cb-leg, .cb-src { display: none; }
+
+/* Docks: perfil e clima, um por vez, ao lado da legenda */
+@media (min-width: 701px) {
+  #climaBar { left: 256px; transform: none; width: min(620px, calc(100% - 270px)); bottom: 36px; }
+  #perfilCard { left: 256px; width: min(600px, calc(100% - 270px)); bottom: 36px; }
+  body.clima-on #perfilCard { bottom: 36px; }
+}
+body.perfil-on #climaBar { display: none; }
+
+/* Créditos recolhidos */
+.hud-r { display: flex; align-items: flex-end; gap: 6px; margin-left: auto; min-width: 0; }
+.hud-i { cursor: pointer; border: 1px solid var(--line); font-size: 13px; padding: 1px 8px; }
+#attrHud { max-width: min(640px, 60vw); white-space: normal; flex-wrap: wrap; line-height: 1.3; }
+
+/* Painel direito: abas e conteúdo */
+.r-tabs button .cnt { margin-left: 4px; }
+.empty-sel { margin: 14px 4px; color: var(--mute); font-size: calc(12.5px * var(--fz)); }
+.ent-card { padding: 2px 2px 10px; border-bottom: 1px solid var(--line); margin-bottom: 10px; }
+.place-box { font-size: calc(11.8px * var(--fz)); }
+.cam-det { border: 1px solid var(--line); border-radius: 9px; margin: 6px 0; background: var(--surf); }
+.cam-det > summary { cursor: pointer; padding: 8px 10px; font-weight: 700; font-size: calc(12.5px * var(--fz)); list-style: none; display: flex; justify-content: space-between; align-items: center; }
+.cam-det > summary::-webkit-details-marker { display: none; }
+.cam-det > summary::before { content: "▸"; margin-right: 7px; color: var(--mute); }
+.cam-det[open] > summary::before { content: "▾"; }
+.cam-det > summary > span:first-child { flex: 1; }
+.cam-body { padding: 2px 10px 10px; }
+.lay-top { padding-bottom: 4px; }
+.lay-h { display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mute); }
+.lay-h2 { margin-top: 10px; }
+.lay-chips { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0 2px; }
+.lay-none { font-size: calc(11.5px * var(--fz)); color: var(--mute); }
+.lay-chip { display: inline-flex; align-items: center; gap: 3px; padding: 2px 3px 2px 9px; border-radius: 99px; border: 1px solid var(--accent); background: color-mix(in srgb, var(--accent) 11%, var(--surf)); color: var(--accent); font-size: calc(11px * var(--fz)); font-weight: 600; }
+.lay-chip button { width: 18px; height: 18px; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; font-size: 14px; line-height: 1; }
+.lay-chip button:hover { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+.lay-pre { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+.lay-pre .chip { height: 27px; }
+.rota-ctl { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+.rota-ctl select { width: 100%; padding: 4px; border-radius: 6px; border: 1px solid var(--line); background: var(--surf); color: var(--ink); font-size: calc(12px * var(--fz)); }
+.rota-ctl label { font-size: calc(11.5px * var(--fz)); color: var(--mute); display: flex; align-items: center; gap: 6px; }
+.rota-t { width: 100%; border-collapse: collapse; font-size: calc(11.5px * var(--fz)); }
+.rota-t th { text-align: right; color: var(--mute); font-weight: 600; padding: 2px 4px; }
+.rota-t th:first-child, .rota-t td:first-child { text-align: left; }
+.rota-t td { text-align: right; padding: 3px 4px; border-top: 1px dashed var(--line); }
+.rota-t i { display: inline-block; width: 14px; height: 4px; margin-right: 5px; border-radius: 2px; vertical-align: middle; }
+.rota-x { margin: 8px 0 4px; font-size: calc(12px * var(--fz)); }
+
+/* Pino da busca */
+.search-pin { display: flex; flex-direction: column; align-items: center; pointer-events: none; }
+.sp-lbl { max-width: 220px; padding: 3px 9px; border-radius: 7px; background: var(--accent); color: var(--accentInk); font-size: 12px; font-weight: 700; box-shadow: var(--shadow); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sp-dot { width: 13px; height: 13px; margin-top: 3px; border-radius: 50%; background: #fff; border: 3px solid var(--accent); box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.25); }
+
+/* Tour */
+#tour { position: fixed; top: 92px; left: 50%; transform: translateX(-50%); z-index: 90; width: min(380px, calc(100% - 24px)); padding: 12px 14px; border-radius: 12px; border: 1px solid var(--accent); background: var(--surf); box-shadow: var(--shadow); }
+.tour-k { font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mute); }
+.tour-t { font-size: calc(15px * var(--fz)); font-weight: 800; margin: 2px 0 4px; }
+.tour-x { margin: 0 0 10px; font-size: calc(12.5px * var(--fz)); }
+.tour-a { display: flex; justify-content: flex-end; gap: 6px; }
+.tour-hl { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+#mapWrap.tour-hl { outline-offset: -3px; }
+
+@media (max-width: 900px) {
+  .hdr-title { display: none; }
+  .srch { width: min(300px, 40vw); }
+}
+@media (max-width: 700px) {
+  .site-tabs .st:not(.on) { padding: 0 6px; }
+  .site-tabs .st.on { display: none; }
+  #topBar { flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .bar-sum { display: none; }
+  .mn-pop.mn-wide { width: min(340px, calc(100vw - 24px)); }
+  #legStack { display: none; }
+  #climaBar { left: 6px; width: calc(100% - 12px); }
+  #perfilCard { left: 6px; }
+  #qres { width: 100%; }
+  .map-ctl .mode-seg button { padding: 4px 8px; }
+}

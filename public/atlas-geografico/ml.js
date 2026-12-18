@@ -46,6 +46,18 @@
   let placeMarker = null;
   let hoverKey = null;
   const hoverGeoms = new Map(); // "camada:id" -> geometria completa (o mapa só devolve o pedaço visível)
+  const WORLD_BOUNDS = [[-180, -58], [180, 80]];
+  const GLOBE_ZOOM = 2.3;
+  // zoom mínimo: o mundo nunca fica menor que a largura do mapa (sem cópias repetidas)
+  function minZoomFor(el) {
+    const w = (el && el.clientWidth) || 1000;
+    return Math.max(0.4, Math.log2(w / 512) - 0.15);
+  }
+  // no globo, só os nomes de países maiores aparecem até aproximar
+  function applyProjLabels() {
+    if (!map || !map.getLayer || !map.getLayer("ctry-label")) return;
+    try { map.setLayerZoomRange("ctry-label", projMode === "globe" ? 3.2 : 1.3, 24); } catch { /* estilo em troca */ }
+  }
   let terrainExag = 3; // exagero vertical uniforme do 3D: mantém a proporção entre as altitudes
 
   // Paleta cartográfica para diferenciar territórios/impérios sem poluir o relevo
@@ -2080,9 +2092,10 @@
       map = new maplibregl.Map({
         container: containerId,
         style: createStyle(),
-        center: [12, 18],
-        zoom: 1.55,
-        minZoom: 1.0,
+        bounds: WORLD_BOUNDS,
+        fitBoundsOptions: { padding: 4 },
+        renderWorldCopies: false, // uma cópia só do planeta
+        minZoom: minZoomFor(document.getElementById(containerId)),
         maxZoom: 13,
         maxPitch: 70,
         attributionControl: false,
@@ -2093,6 +2106,7 @@
       });
 
       window.__geoMap = map;
+      map.on("resize", () => map.setMinZoom(minZoomFor(map.getContainer())));
 
       await new Promise((resolve) => {
         map.on("load", () => {
@@ -2135,6 +2149,7 @@
         if (projMode === "globe" && typeof map.setProjection === "function") {
           map.setProjection({ type: "globe" });
         }
+        applyProjLabels();
         if (terrain3D && typeof map.setTerrain === "function") {
           map.setTerrain({ source: "dem", exaggeration: terrainExag });
           applySky(true);
@@ -2159,7 +2174,11 @@
 
     fitWorld() {
       if (!map) return;
-      map.flyTo({ center: [12, 18], zoom: matchMedia("(max-width: 700px)").matches ? 1.0 : 1.55, pitch: terrain3D ? 38 : 0, bearing: 0, duration: 850 });
+      if (projMode === "globe") {
+        map.flyTo({ center: [12, 18], zoom: GLOBE_ZOOM, pitch: 0, bearing: 0, duration: 850 });
+        return;
+      }
+      map.fitBounds(WORLD_BOUNDS, { padding: 4, pitch: terrain3D ? 38 : 0, bearing: 0, duration: 850 });
     },
 
     zoomBy(delta) {
@@ -2171,6 +2190,9 @@
       projMode = mode === "globe" ? "globe" : "mercator";
       if (map && typeof map.setProjection === "function") {
         map.setProjection({ type: projMode });
+        applyProjLabels();
+        // o globo abre maior e com menos nomes de países
+        if (projMode === "globe" && map.getZoom() < GLOBE_ZOOM - 0.3) map.easeTo({ zoom: GLOBE_ZOOM, duration: 600 });
       }
       return projMode;
     },

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Atlas Geográfico Mundial — Relevo, Topologia e Fronteiras Históricas</title>
+  <title>Atlas Geográfico Mundial — Relevo, Topologia e Fronteiras Atuais</title>
   <link rel="stylesheet" href="tema.css" />
 </head>
 <body>
@@ -11,19 +11,24 @@
     <div class="hdr-left">
       <nav class="hdr-nav" aria-label="Navegação entre estudos">
         <a class="hdr-home" id="homeLink" href="/" target="_top">← Início</a>
-        <select class="hdr-sw" id="atlasSw" aria-label="Trocar de estudo">
-          <option value="/geografico" selected>Atlas Geográfico</option>
-          <option value="/mundo">Mapa Mundial</option>
-          <option value="/brasil">Brasil</option>
-          <option value="/russia">Rússia</option>
-          <option value="/oriente-medio">Oriente Médio</option>
-          <option value="/eua">Estados Unidos</option>
-          <option value="/timeline">Linha do Tempo</option>
-        </select>
+        <div class="site-tabs" role="group" aria-label="Páginas do site">
+          <button type="button" class="st" data-href="/timeline">Linha do Tempo</button>
+          <div class="st-dd">
+            <button type="button" class="st" id="btnPaises" data-pop="popPaises" aria-haspopup="true" aria-expanded="false">Mapas por país ▾</button>
+            <div class="mn-pop" id="popPaises" role="menu" hidden>
+              <button type="button" role="menuitem" data-href="/mundo">Mapa Mundial</button>
+              <button type="button" role="menuitem" data-href="/brasil">Brasil</button>
+              <button type="button" role="menuitem" data-href="/russia">Rússia</button>
+              <button type="button" role="menuitem" data-href="/oriente-medio">Oriente Médio</button>
+              <button type="button" role="menuitem" data-href="/eua">Estados Unidos</button>
+            </div>
+          </div>
+          <span class="st on" aria-current="page">Atlas geográfico</span>
+        </div>
       </nav>
       <div class="hdr-title">
         <h1>Atlas Geográfico Mundial</h1>
-        <span>Relevo · Topologia · Fronteiras (1299–Hoje) · Capítulos Tim Marshall</span>
+        <span>Relevo · Fronteiras atuais · Capítulos</span>
       </div>
     </div>
 
@@ -32,31 +37,57 @@
         <input id="q" type="search" placeholder="Buscar país, império, pico, rio, estreito…" autocomplete="off" spellcheck="false" aria-label="Buscar no atlas geográfico (tecla /)" title="Buscar (tecla /)" />
         <ul id="qres" role="listbox" hidden></ul>
       </div>
-      <button type="button" class="tb" id="fzMinus" title="Diminuir texto">A−</button>
-      <button type="button" class="tb" id="fzPlus" title="Aumentar texto">A+</button>
-      <button type="button" class="tb" id="themeBtn" title="Alternar tema claro/escuro">☾</button>
+      <div class="st-dd">
+        <button type="button" class="tb" data-pop="popCfg" aria-haspopup="true" aria-expanded="false" title="Tamanho do texto e tema" aria-label="Tamanho do texto e tema"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4"/></svg></button>
+        <div class="mn-pop mn-right" id="popCfg" hidden>
+          <div class="mn-h">Tamanho do texto</div>
+          <div class="cfg-row"><button type="button" class="tb" id="fzMinus" title="Diminuir texto">A−</button><button type="button" class="tb" id="fzPlus" title="Aumentar texto">A+</button></div>
+          <div class="mn-h">Tema</div>
+          <button type="button" class="tb cfg-wide" id="themeBtn" title="Alternar tema claro/escuro">Tema escuro</button>
+        </div>
+      </div>
       <button type="button" class="tb" id="helpBtn" title="Como usar e fontes">?</button>
     </div>
   </header>
 
-  <nav id="topBar" aria-label="Regiões e modo de relevo">
-    <div class="bar-grp" id="regionChips"></div>
-    <div class="bar-grp">
-      <button type="button" class="chip on" id="btnChaptersQuick" title="Explorar os capítulos de Prisioneiros da Geografia e O Poder da Geografia">📖 Capítulos</button>
-      <div class="mode-seg" id="baseModeSeg" role="group" aria-label="Estilo de relevo e mapa-base">
-        <button type="button" class="on" data-base="hypsometric" title="Cores de altitude (batimetria + hipsometria) com sombreamento">Hipsométrico</button>
-        <button type="button" data-base="natural" title="Relevo com sombreamento forte e três esquemas de cor: altitude, vegetação ou temperatura média">Relevo</button>
-        <button type="button" data-base="hillshade" title="Relevo sombreado neutro (SRTM / Terrarium)">Sombreado</button>
-        <button type="button" data-base="topo-relief" title="Relevo topográfico Copernicus 30 m (Top-O-Map, sem rótulos)">Topo Relevo</button>
-        <button type="button" data-base="topo" title="Mapa topográfico completo com curvas de nível (OpenTopoMap)">Topo Completo</button>
-        <button type="button" data-base="political" title="Mapa político limpo com fronteiras">Político</button>
-      </div>
-      <div class="mode-seg" id="reliefColorSeg" role="group" aria-label="Cores do relevo" hidden>
-        <button type="button" data-rc="altitude" title="Cores pela altitude e profundidade">Altitude</button>
-        <button type="button" data-rc="vegetacao" title="Vegetação pelo clima: verde onde chove, ocre onde é seco">Vegetação</button>
-        <button type="button" data-rc="temperatura" title="Temperatura média anual (1981–2010)">Temperatura média</button>
+  <nav id="topBar" aria-label="Menus do mapa">
+    <div class="mn">
+      <button type="button" class="mn-btn" id="mnGo" data-pop="popGo" aria-haspopup="true" aria-expanded="false">Ir para ▾</button>
+      <div class="mn-pop" id="popGo" role="menu" hidden></div>
+    </div>
+    <div class="mn">
+      <button type="button" class="mn-btn" id="mnMap" data-pop="popMap" aria-haspopup="true" aria-expanded="false">Mapa ▾</button>
+      <div class="mn-pop mn-wide" id="popMap" hidden>
+        <div class="mn-h">Mapa-base</div>
+        <div id="baseModeSeg" class="mn-radios" role="radiogroup" aria-label="Mapa-base">
+          <button type="button" role="radio" aria-checked="false" data-base="hypsometric" title="Altitude e profundidade em cores, com sombreamento"><i class="thumb" style="background:linear-gradient(135deg,#2b6a8f,#8fbf7a 40%,#e5d08a 70%,#a77c5a)"></i><span><b>Hipsométrico</b><small>Altitude e profundidade em cores, com sombreamento</small></span></button>
+          <button type="button" role="radio" aria-checked="false" data-base="natural" title="Sombreamento forte; cor por altitude ou vegetação"><i class="thumb" style="background:linear-gradient(135deg,#7aa36b,#cdbf8e 55%,#8c6f4f)"></i><span><b>Relevo</b><small>Sombreamento forte; cor por altitude ou vegetação</small></span></button>
+          <button type="button" role="radio" aria-checked="false" data-base="hillshade" title="Relevo neutro, sem cor (SRTM / Terrarium)"><i class="thumb" style="background:linear-gradient(135deg,#f1f1f1,#9a9a9a 55%,#e7e7e7)"></i><span><b>Sombreado</b><small>Relevo neutro, sem cor (SRTM / Terrarium)</small></span></button>
+          <button type="button" role="radio" aria-checked="false" data-base="topo-relief" title="Copernicus 30 m, sem rótulos"><i class="thumb" style="background:linear-gradient(135deg,#b9c98f,#d9c9a0 55%,#8a7b5c)"></i><span><b>Topo Relevo</b><small>Copernicus 30 m, sem rótulos</small></span></button>
+          <button type="button" role="radio" aria-checked="false" data-base="topo" title="Curvas de nível (OpenTopoMap)"><i class="thumb" style="background:linear-gradient(135deg,#e8e0c8,#9bbf8a 55%,#c9a46a)"></i><span><b>Topo Completo</b><small>Curvas de nível (OpenTopoMap)</small></span></button>
+          <button type="button" role="radio" aria-checked="false" data-base="political" title="Mapa político limpo, com fronteiras"><i class="thumb" style="background:linear-gradient(135deg,#dbe7f0,#f3e6c8 55%,#d6e4d0)"></i><span><b>Político</b><small>Mapa político limpo, com fronteiras</small></span></button>
+        </div>
+        <div id="reliefColorSeg" hidden>
+          <div class="mn-h">Cor do relevo</div>
+          <div class="mn-opts" role="radiogroup" aria-label="Cor do relevo">
+            <button type="button" role="radio" aria-checked="false" data-rc="altitude" title="Cores pela altitude e profundidade">Altitude</button>
+            <button type="button" role="radio" aria-checked="false" data-rc="vegetacao" title="Vegetação pelo clima: verde onde chove, ocre onde é seco">Vegetação</button>
+          </div>
+        </div>
+        <div class="mn-h">Sobreposição temática: clima</div>
+        <div id="climaOvSeg" class="mn-opts" role="radiogroup" aria-label="Clima">
+          <button type="button" role="radio" aria-checked="false" data-ov="" title="Sem camada de clima">Nenhuma</button>
+          <button type="button" role="radio" aria-checked="false" data-ov="temp" title="Temperatura média do mês ou do ano">Temperatura</button>
+          <button type="button" role="radio" aria-checked="false" data-ov="chuva" title="Chuva acumulada no mês ou no ano">Chuva</button>
+          <button type="button" role="radio" aria-checked="false" data-ov="koppen" title="Tipos de clima de Köppen-Geiger">Tipos de clima</button>
+        </div>
+        <p class="mn-note">Com o clima ligado, o mês se escolhe na barra do rodapé do mapa.</p>
       </div>
     </div>
+    <div class="mn">
+      <button type="button" class="mn-btn" id="mnLay" title="Abrir a aba Camadas">Camadas <span class="cnt" id="layCount" hidden>0</span></button>
+    </div>
+    <span class="bar-sum" id="barSum" aria-live="polite"></span>
   </nav>
 
   <main id="stage">
@@ -65,16 +96,18 @@
 
       <div class="map-ctl">
         <div class="mc-grp">
-          <button type="button" id="btnZoomIn" title="Aproximar">+</button>
-          <button type="button" id="btnZoomOut" title="Afastar">−</button>
+          <button type="button" id="btnZoomIn" title="Aproximar" aria-label="Aproximar">+</button>
+          <button type="button" id="btnZoomOut" title="Afastar" aria-label="Afastar">−</button>
         </div>
-        <button type="button" class="mc-btn" id="btnWorld" title="Enquadrar o mundo todo">🌐 Mundo</button>
-        <button type="button" class="mc-btn" id="btnProj" title="Alternar entre mapa plano e globo 3D">Globo</button>
-        <button type="button" class="mc-btn" id="btn3D" title="Ativar ou desativar relevo 3D inclinado (Terreno DEM)">Terreno 3D</button>
-        <button type="button" class="mc-btn" id="btnMeasure" title="Medir distância geodésica clicando em pontos no mapa">📏 Medir</button>
-        <button type="button" class="mc-btn" id="btnExport" title="Salvar o mapa atual como imagem PNG, com título e fontes">📷 Imagem</button>
-        <button type="button" class="mc-btn" id="btnPresent" title="Modo apresentação: só o mapa e a legenda da parada; setas trocam de parada, Esc sai">🎞 Apresentar</button>
-        <button type="button" class="mc-btn" id="btnClima" title="Clima ao longo do ano: temperatura e chuva de cada mês e tipos de clima">🌡 Clima</button>
+        <button type="button" class="mc-btn" id="btnWorld" title="Enquadrar o mundo todo"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M1.8 8h12.4M8 1.8c2.2 2 2.2 10.4 0 12.4M8 1.8c-2.2 2-2.2 10.4 0 12.4"/></svg>Mundo</button>
+        <div class="mode-seg" id="projSeg" role="group" aria-label="Projeção do mapa">
+          <button type="button" class="on" data-proj="mercator" aria-pressed="true" title="Mapa plano">Plano</button>
+          <button type="button" data-proj="globe" aria-pressed="false" title="Globo 3D">Globo</button>
+        </div>
+        <button type="button" class="mc-btn sw" id="btn3D" role="switch" aria-checked="false" title="Relevo 3D inclinado (terreno DEM)"><span class="sw-k"></span>Terreno 3D</button>
+        <button type="button" class="mc-btn" id="btnMeasure" title="Medir distância geodésica clicando em pontos no mapa"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="5" width="13" height="6" rx="1"/><path d="M4.5 5v2.5M7 5v1.8M9.5 5v2.5M12 5v1.8"/></svg>Medir</button>
+        <button type="button" class="mc-btn" id="btnExport" title="Salvar o mapa atual como imagem PNG, com título e fontes"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="4" width="13" height="9" rx="1.5"/><circle cx="8" cy="8.5" r="2.4"/><path d="M5.5 4l1-1.5h3l1 1.5"/></svg>Imagem</button>
+        <button type="button" class="mc-btn" id="btnPresent" title="Modo apresentação: só o mapa e a legenda da parada; setas trocam de parada, Esc sai"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="8.5" rx="1"/><path d="M8 11v3M5 14h6"/></svg>Apresentar</button>
       </div>
 
       <div id="climaBar" hidden aria-label="Clima ao longo do ano">
@@ -94,32 +127,35 @@
         <div class="cb-src">Médias de 1981–2010 · University of Delaware v5.01 · grade de 0,5° (≈ 55 km) · só continentes</div>
       </div>
 
-      <aside id="placeCard" hidden aria-label="Ficha do lugar" aria-live="polite"></aside>
-      <aside id="perfilCard" hidden aria-label="Perfil topográfico"></aside>
+            <aside id="perfilCard" hidden aria-label="Perfil topográfico"></aside>
       <div id="presBar" hidden aria-live="polite"></div>
 
-      <div id="hypsoLeg" aria-label="Legenda de altitude hipsométrica">
-        <div class="hl-title">
-          <span>Hipsometria &amp; Batimetria</span>
-          <span>metros</span>
+      <div id="legStack" aria-label="Legenda">
+        <div id="legDyn"></div>
+        <div id="hypsoLeg" aria-label="Legenda de altitude hipsométrica">
+          <div class="hl-title">
+            <span>Hipsometria &amp; Batimetria</span>
+            <span>metros</span>
+          </div>
+          <div class="hl-bar" id="hlBar"></div>
+          <div class="hl-ticks" id="hlTicks"></div>
         </div>
-        <div class="hl-bar" id="hlBar"></div>
-        <div class="hl-ticks" id="hlTicks"></div>
       </div>
-
-      <div class="hud-note" id="yearNote" role="status" hidden></div>
 
       <div class="map-hud">
         <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
           <div class="hud-pill" id="coordHud">Lat 18.00° · Lon 12.00°</div>
           <div class="hud-pill" id="measureHud" hidden>
             <span id="measureTxt">Clique no mapa para medir</span>
-            <button type="button" id="btnProfile" hidden title="Perfil do terreno ao longo da linha medida">📈 Perfil</button>
+            <button type="button" id="btnProfile" hidden title="Perfil do terreno ao longo da linha medida">Perfil</button>
             <button type="button" id="btnMeasureClear">Limpar</button>
           </div>
         </div>
-        <div class="hud-pill" id="attrHud">
-          <span>Relevo: NASA SRTM / Mapzen · Fronteiras: Cliopatria (CC BY 4.0)</span>
+        <div class="hud-r">
+          <div class="hud-pill" id="attrHud" hidden>
+            <span>Relevo: NASA SRTM / Mapzen · Fronteiras: Cliopatria (CC BY 4.0)</span>
+          </div>
+          <button type="button" class="hud-pill hud-i" id="btnCredits" aria-expanded="false" title="Fontes e créditos" aria-label="Fontes e créditos">ⓘ</button>
         </div>
       </div>
 
@@ -129,61 +165,58 @@
     <button type="button" id="rightTab" aria-expanded="true" title="Recolher ou mostrar painel">›</button>
     <div id="splitR" role="separator" aria-orientation="vertical" title="Arraste para redimensionar o painel"></div>
 
-    <aside id="rightPanel" aria-label="Painel de informações, camadas e catálogo geográfico">
+    <aside id="rightPanel" aria-label="Painel: explorar, camadas, lugares e seleção">
       <div id="rTop"></div>
       <div class="r-tabs" role="tablist">
-        <button type="button" class="on" data-tab="chapters" role="tab" aria-selected="true">Capítulos</button>
-        <button type="button" data-tab="layers" role="tab" aria-selected="false">Camadas</button>
-        <button type="button" data-tab="geo" role="tab" aria-selected="false">Geografia</button>
-        <button type="button" data-tab="polities" role="tab" aria-selected="false">Territórios</button>
+        <button type="button" class="on" data-tab="chapters" role="tab" aria-selected="true">Explorar</button>
+        <button type="button" data-tab="layers" role="tab" aria-selected="false">Camadas <span class="cnt" id="tabLayCnt" hidden>0</span></button>
+        <button type="button" data-tab="geo" role="tab" aria-selected="false">Lugares</button>
+        <button type="button" data-tab="sel" role="tab" aria-selected="false">Seleção</button>
       </div>
       <div class="r-tabpane" id="rTabPane"></div>
     </aside>
   </main>
 
-  <footer id="timeBar" aria-label="Linha do tempo de fronteiras históricas">
-    <div class="tb-top">
-      <button type="button" class="tb" id="btnPlay" title="Animar evolução histórica (Espaço)">▶</button>
-      <button type="button" class="tb" id="btnPrevSnap" title="Snapshot histórico anterior">‹</button>
-      <button type="button" class="tb" id="btnNextSnap" title="Próximo snapshot histórico">›</button>
-      <div class="year-box">
-        <span id="yearVal">2026</span>
-        <span id="yearSnap">Fronteiras atuais</span>
-      </div>
-      <input type="range" id="yearSlider" class="tb-slider" min="1299" max="2026" step="1" value="2026" aria-label="Ano das fronteiras históricas" />
-    </div>
-    <div class="era-chips" id="eraChips"></div>
-  </footer>
-
   <div id="popCompare" hidden role="dialog" aria-modal="true" aria-label="Comparar lugares">
     <div class="help-card cmp-card" id="cmpBody"></div>
+  </div>
+
+  <div id="tour" hidden role="dialog" aria-label="Tour do atlas" aria-live="polite">
+    <div class="tour-k" id="tourK"></div>
+    <div class="tour-t" id="tourT"></div>
+    <p class="tour-x" id="tourX"></p>
+    <div class="tour-a">
+      <button type="button" class="tb" id="tourSkip">Pular</button>
+      <button type="button" class="tb on" id="tourNext">Próximo</button>
+    </div>
   </div>
 
   <div id="popHelp" hidden role="dialog" aria-modal="true" aria-labelledby="helpTitle">
     <div class="help-card">
       <h2 id="helpTitle">Atlas Geográfico Mundial</h2>
       <p style="margin:0 0 8px;color:var(--mute);font-size:12.5px">
-        Exploração cartográfica global combinando relevo físico, topologia e evolução das fronteiras históricas de 1299 até hoje.
+        Exploração cartográfica global combinando relevo físico, topologia, clima e fronteiras atuais.
       </p>
       <ul>
-        <li><b>Relevo &amp; Topologia:</b> alterne entre <i>Hipsométrico</i> (altitude em cores + sombreamento), <i>Sombreado</i>, <i>Topo Relevo</i> (Copernicus 30 m), <i>Topo Completo</i> (OpenTopoMap) e <i>Político</i>.</li>
-        <li><b>Terreno 3D e Globo:</b> clique em <b>Terreno 3D</b> para extrudar montanhas em relevo real (arraste com o botão direito para girar/inclinar) ou em <b>Globo</b> para projeção esférica.</li>
-        <li><b>Fronteiras Históricas (1299–1991):</b> deslize a linha do tempo inferior ou clique nas épocas marcantes. Usa 208 snapshots do projeto <b>Cliopatria</b> e fronteiras atuais a partir de 1992 (Estados criados depois do ano escolhido aparecem reunidos).</li>
-        <li><b>Ficha do lugar:</b> clique em qualquer ponto do mapa para ver altitude (ou profundidade do mar), horas de luz nos solstícios, tipo de clima e o <i>climograma</i> (chuva e temperatura de cada mês). Meses em laranja são secos: chovem menos que o dobro da temperatura.</li>
-        <li><b>Clima ao longo do ano:</b> o botão <b>🌡 Clima</b> pinta a temperatura média ou a chuva de cada mês (▶ anima o ano) e os tipos de clima de Köppen. Passe o mouse para ler o valor.</li>
-        <li><b>Perfil do terreno:</b> ative <b>Medir</b>, trace uma linha e clique em <b>📈 Perfil</b> para ver o corte do relevo (altitude × distância), com subida e descida acumuladas e o exagero vertical do gráfico. As paradas dos capítulos abrem perfis prontos (de Berlim a Moscou, de Delhi a Lhasa…).</li>
+        <li><b>Menus:</b> <b>Ir para</b> leva às regiões e às vistas 3D. <b>Mapa</b> troca o mapa-base (Hipsométrico, Relevo, Sombreado, Topo Relevo, Topo Completo e Político), a cor do relevo e a camada de clima. <b>Camadas</b> abre a aba com tudo o que se liga por cima do mapa, com predefinições (Física, Clima, Sociedade, Energia) e o botão <i>Limpar tudo</i>.</li>
+        <li><b>Terreno 3D e Globo:</b> ligue <b>Terreno 3D</b> para extrudar montanhas em relevo real (arraste com o botão direito para girar/inclinar) ou escolha <b>Globo</b> em Plano | Globo para a projeção esférica.</li>
+        <li><b>Ficha do lugar:</b> clique em qualquer ponto do mapa e abra a aba <b>Seleção</b> para ver altitude (ou profundidade do mar), horas de luz nos solstícios, tipo de clima e o <i>climograma</i> (chuva e temperatura de cada mês). Meses em laranja são secos: chovem menos que o dobro da temperatura.</li>
+        <li><b>Clima ao longo do ano:</b> no menu <b>Mapa</b>, a sobreposição de clima pinta a temperatura média ou a chuva de cada mês (▶ anima o ano) e os tipos de clima de Köppen. Passe o mouse para ler o valor.</li>
+        <li><b>Perfil do terreno:</b> ative <b>Medir</b>, trace uma linha e clique em <b>Perfil</b> para ver o corte do relevo (altitude × distância), com subida e descida acumuladas e o exagero vertical do gráfico. As paradas dos capítulos e a aba Explorar abrem perfis prontos (Berlim a Moscou, Delhi a Lhasa, Andes, Cáucaso, Zagros…).</li>
         <li><b>Filtro de altitude:</b> na aba Camadas, realce o terreno acima de uma cota (Tibete acima de 4.000 m) ou veja o que ficaria abaixo dela (Bangladesh, Países Baixos). A simulação do mar mostra todo terreno abaixo da cota, mesmo sem ligação com o oceano.</li>
         <li><details><summary><b>Glossário</b></summary><dl class="glossario"><dt>Altitude (hipsometria)</dt><dd>Altura de um ponto acima do nível médio do mar. Hipsometria é a coloração do mapa por faixas de altitude.</dd><dt>Batimetria</dt><dd>Medida da profundidade do mar. É o equivalente submarino da altitude.</dd><dt>Bioma</dt><dd>Grande conjunto de ecossistemas com clima e vegetação parecidos, como a floresta tropical ou a tundra.</dd><dt>Chokepoint (gargalo)</dt><dd>Passagem estreita por onde passa boa parte do comércio ou das forças navais, como Ormuz, Malaca e Suez.</dd><dt>Climograma</dt><dd>Gráfico que mostra, mês a mês, a temperatura (linha) e a chuva (colunas) de um lugar.</dd><dt>Corrente oceânica</dt><dd>Fluxo contínuo de água do mar. As quentes levam calor para latitudes altas; as frias esfriam e ressecam as costas.</dd><dt>Divergência e convergência de placas</dt><dd>Placas que se afastam (dorsais, rifts) ou se aproximam (cadeias de montanhas, fossas, vulcões).</dd><dt>Köppen-Geiger</dt><dd>Sistema que classifica o clima pela temperatura e pela chuva de cada mês (A tropical, B seco, C temperado, D frio, E polar).</dd><dt>Monção</dt><dd>Vento sazonal que muda de sentido: no verão traz chuva do oceano, no inverno sopra seco do continente.</dd><dt>Mês seco</dt><dd>Mês em que a chuva (mm) é menor que o dobro da temperatura (°C), critério usado no climograma.</dd><dt>Perfil topográfico</dt><dd>Corte do relevo ao longo de uma linha, mostrando as subidas e descidas do terreno.</dd><dt>Placa tectônica</dt><dd>Bloco rígido da crosta terrestre que se move lentamente. Terremotos e vulcões se concentram nas bordas.</dd><dt>Subducção</dt><dd>Quando uma placa mergulha sob outra. Forma as fossas oceânicas e as cordilheiras vulcânicas, como os Andes.</dd><dt>Zona Econômica Exclusiva (ZEE)</dt><dd>Faixa de até 200 milhas náuticas (≈ 370 km) da costa onde o país tem direito sobre pesca, petróleo e outros recursos.</dd><dt>Nível do mar, cota</dt><dd>A cota é uma altitude de referência. O filtro de altitude do atlas realça o terreno acima ou abaixo dela.</dd><dt>Exagero vertical</dt><dd>Aumento da altura do relevo em relação à largura, para o 3D ficar legível. No atlas o padrão é 3 vezes.</dd></dl></details></li>
         <li><b>Fundo do mar:</b> por padrão o oceano aparece liso. Para ver o relevo submarino e as fossas, ligue <b>Mostrar relevo do fundo do mar</b> na aba Camadas.</li>
-        <li><b>Terra, natureza, oceanos e sociedade:</b> na aba Camadas, ligue placas tectônicas, terremotos, vulcões, geleiras, biomas, gelo marinho (mês a mês), correntes, rotas marítimas, zonas econômicas exclusivas, monções, cidades, concentração urbana e luzes noturnas. Passe o mouse sobre um elemento para ver os detalhes. Correntes, rotas e monções são traçados esquemáticos, não dados medidos.</li>
+        <li><b>Terra, natureza, oceanos e sociedade:</b> na aba Camadas (grupos recolhidos), ligue placas tectônicas, terremotos, vulcões, geleiras, biomas, gelo marinho (mês a mês), correntes, rotas marítimas, zonas econômicas exclusivas, monções, cidades, densidade populacional urbana e luzes noturnas. O grupo <b>Energia</b> traz petróleo e gás, minerais críticos, grandes barragens e a Rota do Mar do Norte; o grupo <b>Água</b>, os rios que cruzam fronteiras. Passe o mouse sobre um elemento para ver os detalhes. Correntes, rotas e monções são traçados esquemáticos, não dados medidos.</li>
         <li><b>Comparar lugares:</b> na ficha do lugar, <b>＋ Comparar</b> guarda até 4 pontos e <b>Ver comparação</b> mostra os climogramas lado a lado, na mesma escala.</li>
         <li><b>Medir distâncias:</b> ative <b>Medir</b> e clique em pontos no mapa para traçar arcos geodésicos (grande círculo) com distância em quilômetros.</li>
-        <li><b>Capítulos Tim Marshall:</b> na aba <b>Capítulos</b>, navegue pelos 20 capítulos de <i>Prisioneiros da Geografia</i> e <i>O Poder da Geografia</i> com paradas guiadas em 3D, estreitos, barreiras e fronteiras históricas.</li>
-        <li><b>Atalhos:</b> <code>/</code> abre a busca · <code>Espaço</code> inicia/pausa a animação histórica · <code>←</code> <code>→</code> mudam de parada dentro de um capítulo · <code>Esc</code> limpa seleção/medição.</li>
+        <li><b>Capítulos Tim Marshall:</b> na aba <b>Explorar</b>, navegue pelos 20 capítulos de <i>Prisioneiros da Geografia</i> e <i>O Poder da Geografia</i> com paradas guiadas em 3D, estreitos, barreiras e fronteiras históricas.</li>
+        <li><b>Distância e tempo de navegação:</b> na aba Explorar, compare o caminho por um estreito (Suez, Malaca) com a alternativa mais longa. O cálculo é uma estimativa a partir de pontos de passagem simplificados.</li>
+        <li><b>Atalhos:</b> <code>/</code> abre a busca · <code>←</code> <code>→</code> mudam de parada dentro de um capítulo · <code>Esc</code> limpa seleção/medição.</li>
       </ul>
       <p style="font-size:11.5px;color:var(--mute);margin:0 0 12px">
-        <b>Fontes:</b> Elevação Terrarium DEM (Mapzen / AWS / NASA SRTM); Top-O-Map (OpenStreetMap, Copernicus/Sonny, OpenTopoMap CC-BY-SA); Fronteiras históricas Cliopatria (Seshat, CC BY 4.0); Fronteiras atuais Natural Earth / World Atlas; rios e lagos Natural Earth; clima: University of Delaware Air Temperature &amp; Precipitation v5.01 (NOAA PSL), normais 1981–2010, com tipos de clima calculados pelos critérios de Köppen-Geiger de Peel et al. (2007).
+        <b>Fontes:</b> Elevação Terrarium DEM (Mapzen / AWS / NASA SRTM); Top-O-Map (OpenStreetMap, Copernicus/Sonny, OpenTopoMap CC-BY-SA); Fronteiras atuais Natural Earth / World Atlas; rios e lagos Natural Earth; clima: University of Delaware Air Temperature &amp; Precipitation v5.01 (NOAA PSL), normais 1981–2010, com tipos de clima calculados pelos critérios de Köppen-Geiger de Peel et al. (2007).
       </p>
+      <button type="button" class="tb" id="helpTour">Rever o tour</button>
       <button type="button" class="tb on" id="helpClose">Fechar</button>
     </div>
   </div>
@@ -195,8 +228,9 @@
   <script src="estudo_paradas.js"></script>
   <script src="clima.js"></script>
   <script src="lugar.js"></script>
-  <script src="camadas.js"></script>
-  <script src="ml.js"></script>
+  <script src="energia_data.js"></script>
+  <script src="camadas.js?v=2"></script>
+  <script src="ml.js?v=2"></script>
   <script>
     (() => {
       "use strict";
@@ -218,11 +252,14 @@
 
       const state = {
         year: 2026,
-        baseMode: lsGet("baseMode2", "natural"),
-        reliefColor: lsGet("reliefColor", "vegetacao"),
+        baseMode: lsGet("baseMode3", "hypsometric"),
+        reliefColor: lsGet("reliefColor2", "altitude"),
         reliefExag: lsGet("reliefExag", 0.6),
         hideSeabed: lsGet("hideSeabed", true),
-        terrainExag: lsGet("terrainExag", 3),
+        terrainExag: Math.min(4, lsGet("terrainExag", 3)),
+        openGroups: [],
+        snap: null,
+        cmpRota: { id: "suez", vel: 14 },
         reliefOpacity: lsGet("reliefOpacity", 0.92),
         tintOpacity: lsGet("tintOpacity", 0.24),
         proj: "mercator",
@@ -245,7 +282,6 @@
         estudoPrev: null,
         layers: {
           borders: true,
-          histBorders: true,
           tint: true,
           labels: true,
           graticule: true,
@@ -258,17 +294,14 @@
         },
       };
 
+      let searchPin = null;
       let mapInfo = { useHist: false, snapYear: 2026, polities: [], totalSnapshots: 0 };
-      let clioYears = [];
-      let playTimer = null;
       let fz = lsGet("fz", 1);
       let playBusy = false;
       let lastHash = "";
       let hashReady = false;
       let hashTimer = null;
       const narrowMq = matchMedia("(max-width: 700px)");
-      // anos com mudança de fronteira depois do fim do acervo histórico
-      const MODERN_YEARS = [1992, 1993, 1999, 2006, 2008, 2011, 2026];
 
       // busca sem diferenciar acentos nem maiúsculas
       function fold(s) {
@@ -298,7 +331,7 @@
         const darkNow =
           theme === "dark" ||
           (!theme && matchMedia("(prefers-color-scheme: dark)").matches);
-        $("#themeBtn").textContent = darkNow ? "☀" : "☾";
+        $("#themeBtn").textContent = darkNow ? "Usar tema claro" : "Usar tema escuro";
       }
 
       function setFz(v) {
@@ -336,8 +369,13 @@
         const rcor = state.baseMode === "natural" ? state.reliefColor : null;
         $("#hypsoLeg").hidden = !(state.baseMode === "hypsometric" || rcor === "altitude" || rcor === "temperatura") || Boolean(state.clima.v);
         $("#reliefColorSeg").hidden = state.baseMode !== "natural";
+        $$("#baseModeSeg button").forEach((b) => b.classList.toggle("on", b.dataset.base === state.baseMode));
         $$("#reliefColorSeg button").forEach((b) => b.classList.toggle("on", b.dataset.rc === state.reliefColor));
+        $$("#climaOvSeg button").forEach((b) => b.classList.toggle("on", b.dataset.ov === (state.clima.v || "")));
+        $$("#popMap [role=radio]").forEach((b) => b.setAttribute("aria-checked", String(b.classList.contains("on"))));
         renderLegend();
+        renderLegendStack();
+        updateLayerCount();
         $("#attrHud").innerHTML = isTopo
           ? '<span>Top-O-Map · © <a href="https://openstreetmap.org/copyright" target="_blank" rel="noopener">OSM</a> · Copernicus/Sonny · <a href="https://opentopomap.org" target="_blank" rel="noopener">OpenTopoMap</a> (CC-BY-SA) · Cliopatria</span>'
           : '<span>Relevo: NASA SRTM / Mapzen · Fronteiras: Cliopatria (CC BY 4.0) &amp; Natural Earth</span>';
@@ -377,37 +415,6 @@
           .join("");
       }
 
-      function updateYearNote() {
-        let msg = "";
-        if (state.year >= 1992 && state.year < 2026) {
-          const m = mapInfo.merged || [];
-          msg = `${state.year}: fronteiras de hoje${m.length ? `, reunindo Estados criados depois (${m.join(", ")})` : ""}. O acervo histórico vai até 1991.`;
-        } else if (state.year <= 1991 && state.layers.borders && !state.layers.histBorders) {
-          msg = `${state.year}: as fronteiras históricas estão desligadas; o mapa mostra as de hoje.`;
-        }
-        const el = $("#yearNote");
-        el.textContent = msg;
-        el.hidden = !msg;
-      }
-
-      function updateTimeUI() {
-        updateYearNote();
-        $("#yearVal").textContent = state.year >= 2026 ? "Hoje" : String(state.year);
-        $("#yearSlider").value = String(state.year);
-        if (state.year <= 1991 && state.layers.histBorders) {
-          $("#yearSnap").textContent = mapInfo.useHist
-            ? `Mapa ${mapInfo.snapYear} · ${mapInfo.polities.length} entidades`
-            : "Carregando Cliopatria…";
-        } else {
-          const adj = mapInfo.merged?.length ? " ajustadas" : "";
-          $("#yearSnap").textContent = `Fronteiras atuais${adj} · ${mapInfo.polities.length || 242} territórios`;
-        }
-        $$("#eraChips .chip").forEach((b) => {
-          const ey = Number(b.dataset.year);
-          b.classList.toggle("on", ey === state.year);
-        });
-      }
-
       // ---------- Clima ao longo do ano ----------
       let climaTimer = null;
       const MES_BTN = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
@@ -422,6 +429,7 @@
 
       function setClima(v) {
         state.clima.v = v || null;
+        if (v && !$("#perfilCard").hidden) { closePerfil(); if (!state.measure) window.geoMap.clearMeasure(); }
         if (!state.clima.v) stopClimaPlay();
         if (state.clima.v) window.GeoClima.carregar().then(() => renderClimaBar());
         refreshMap();
@@ -451,8 +459,7 @@
         const on = Boolean(state.clima.v);
         $("#climaBar").hidden = !on;
         document.body.classList.toggle("clima-on", on);
-        $("#btnClima").classList.toggle("on", on);
-        if (!on) return;
+                if (!on) return;
         $$("#climaVarSeg button").forEach((b) => b.classList.toggle("on", b.dataset.v === state.clima.v));
         const isK = state.clima.v === "koppen";
         $("#climaMonths").hidden = isK;
@@ -547,6 +554,7 @@
       function closePerfil() {
         perfilSeq++;
         perfilR = null;
+        document.body.classList.remove("perfil-on");
         $("#perfilCard").hidden = true;
         $("#perfilCard").innerHTML = "";
       }
@@ -558,6 +566,7 @@
         const head = (extra) => `<div class="pf-head"><div><div class="card-kicker">Perfil do terreno</div><strong>${escapeHtml(titulo || "Ao longo da linha medida")}</strong></div><button type="button" class="pl-x" data-acao="fechar-perfil" title="Fechar perfil" aria-label="Fechar perfil">×</button></div>${extra}`;
         card.innerHTML = head('<p class="pl-nota">Lendo o relevo…</p>');
         card.hidden = false;
+        document.body.classList.add("perfil-on");
         $('[data-acao="fechar-perfil"]', card).addEventListener("click", closePerfil);
         const r = await window.GeoLugar.perfil(pts);
         if (seq !== perfilSeq) return;
@@ -659,8 +668,9 @@
         const seq = ++placeSeq;
         state.place = { lngLat: p.lngLat, territorio: p.territorio, alt: undefined, clima: undefined, mar: false };
         window.geoMap.setPlaceMarker(p.lngLat);
+        clearSearchPin();
         revealPanel();
-        renderPlace();
+        switchTab("sel");
         const [lon, lat] = p.lngLat;
         const [alt, ok, bioma] = await Promise.all([window.GeoLugar.altitude(lon, lat, 11), window.GeoClima.carregar(), window.GeoCamadas.biomaEm(lon, lat).catch(() => null)]);
         if (seq !== placeSeq || !state.place) return;
@@ -679,25 +689,7 @@
       }
 
       function renderPlace() {
-        const card = $("#placeCard");
-        // no celular a ficha vai para o topo da gaveta; no computador flutua sobre o mapa
-        const lugar = narrowMq.matches ? $("#rightPanel") : $("#mapWrap");
-        if (card.parentElement !== lugar) {
-          if (narrowMq.matches) lugar.insertBefore(card, $("#rTop"));
-          else lugar.appendChild(card);
-        }
-        if (!state.place) {
-          card.hidden = true;
-          card.innerHTML = "";
-          return;
-        }
-        const mes = state.clima.v === "temp" || state.clima.v === "chuva" ? state.clima.m : null;
-        card.innerHTML = window.GeoLugar.fichaHTML({ ...state.place, mes, nComp: state.compare.length });
-        card.hidden = false;
-        $('[data-acao="comparar"]', card)?.addEventListener("click", compareAdd);
-        $('[data-acao="ver-comparacao"]', card)?.addEventListener("click", openCompare);
-        if (narrowMq.matches) $("#rightPanel").scrollTop = 0;
-        $('[data-acao="fechar"]', card)?.addEventListener("click", closePlace);
+        if (state.tab === "sel") renderTabPane();
       }
 
       // Altitude e valor do clima sob o cursor (com intervalo, para não pedir mosaicos a cada pixel)
@@ -728,39 +720,34 @@
 
       function renderTopCard() {
         const box = $("#rTop");
-        const sel = state.selected;
-        // no celular, o cartão de panorama/capítulo some e só o do elemento selecionado aparece
-        box.classList.toggle("is-overview", !sel);
-        if (!sel && state.activeChapter) {
-          const TM = window.TIM_MARSHALL_BOOKS;
-          const ch = TM?.chapters.find((c) => c.id === state.activeChapter);
-          if (ch) {
-            const bk = TM.books.find((b) => b.id === ch.bookId);
-            box.innerHTML = `
-              <div class="card-kicker">${escapeHtml(bk?.short || "Tim Marshall")} · Capítulo ${ch.num} · ${escapeHtml(ch.region)}</div>
-              <h2 class="card-title">${escapeHtml(ch.title)}</h2>
-              <div class="card-meta">${escapeHtml(ch.subtitle)}</div>
-              <p class="card-desc">${escapeHtml(ch.thesis)}</p>
-              ${ch.ref ? `<p class="ch-ref">${escapeHtml(ch.ref)}. Resumo próprio inspirado no livro.</p>` : ""}
-              <div class="card-actions">
-                <button type="button" class="tb" id="btnBackChapters">← Capítulos</button>
-                <button type="button" class="tb" id="btnCloseChapter">Limpar foco</button>
-              </div>
-            `;
-            $("#btnBackChapters")?.addEventListener("click", () => {
-              closeChapter();
-              switchTab("chapters");
-              renderTopCard();
-            });
-            $("#btnCloseChapter")?.addEventListener("click", () => {
-              closeChapter();
-              renderTopCard();
-              if (state.tab === "chapters") renderTabPane();
-            });
-            return;
-          }
-        }
-        if (!sel) {
+        const TM = window.TIM_MARSHALL_BOOKS;
+        const ch = state.activeChapter ? TM?.chapters.find((c) => c.id === state.activeChapter) : null;
+        // o topo mostra só o capítulo ou o panorama; o que foi clicado vai para a aba Seleção
+        box.classList.add("is-overview");
+        if (ch) {
+          const bk = TM.books.find((b) => b.id === ch.bookId);
+          box.innerHTML = `
+            <div class="card-kicker">${escapeHtml(bk?.short || "Tim Marshall")} · Capítulo ${ch.num} · ${escapeHtml(ch.region)}</div>
+            <h2 class="card-title">${escapeHtml(ch.title)}</h2>
+            <div class="card-meta">${escapeHtml(ch.subtitle)}</div>
+            <p class="card-desc">${escapeHtml(ch.thesis)}</p>
+            ${ch.ref ? `<p class="ch-ref">${escapeHtml(ch.ref)}. Resumo próprio inspirado no livro.</p>` : ""}
+            <div class="card-actions">
+              <button type="button" class="tb" id="btnBackChapters">← Capítulos</button>
+              <button type="button" class="tb" id="btnCloseChapter" title="Volta o mapa ao estado de antes do capítulo">Limpar foco</button>
+            </div>
+          `;
+          $("#btnBackChapters")?.addEventListener("click", () => {
+            closeChapter();
+            switchTab("chapters");
+            renderTopCard();
+          });
+          $("#btnCloseChapter")?.addEventListener("click", () => {
+            closeChapter();
+            renderTopCard();
+            if (state.tab === "chapters") renderTabPane();
+          });
+        } else {
           const era = nearestEra(state.year);
           const count = mapInfo.polities.length;
           box.innerHTML = `
@@ -769,10 +756,13 @@
             <div class="card-meta">${count ? `${count} entidades políticas mapeadas` : "Carregando fronteiras…"} · Clique em um capítulo ou elemento no mapa</div>
             <p class="card-desc">${escapeHtml(era.desc)}</p>
           `;
-          return;
         }
+        if (state.tab === "sel") renderTabPane();
+      }
 
-        const kindLabels = {
+      // Cartão do elemento escolhido (país, pico, estreito…), mostrado na aba Seleção
+      function renderEntity(box, sel) {
+const kindLabels = {
           country: "País / Território Atual",
           polity: `Entidade Histórica (${sel.year})`,
           peak: "Pico Culminante",
@@ -830,14 +820,14 @@
         });
         $("#btnFocusSel3D")?.addEventListener("click", () => {
           state.terrain3D = true;
-          $("#btn3D").classList.add("on");
+          syncSwitch3D();
           window.geoMap.setTerrain3D(true);
           window.geoMap.flyTo(sel.lngLat, 6.8, 60);
         });
         $("#btnClearSel")?.addEventListener("click", () => {
           state.selected = null;
           window.geoMap.selectEntityByName(null);
-          renderTopCard();
+          renderTabPane();
         });
       }
 
@@ -848,7 +838,6 @@
           b.classList.toggle("on", on);
           b.setAttribute("aria-selected", String(on));
         });
-        $("#btnChaptersQuick")?.classList.toggle("on", tabName === "chapters");
         renderTabPane();
       }
 
@@ -857,19 +846,76 @@
         $$("#baseModeSeg button").forEach((b) => b.classList.toggle("on", b.dataset.base === mode));
       }
 
-      // Sai do capítulo e volta ao modo de relevo que o usuário havia escolhido
+      // ---------- Estado guardado ao entrar num capítulo (restaurado em "Limpar foco" e ao sair) ----------
+      function takeSnap() {
+        const C = window.GeoCamadas;
+        const m = window.__geoMap;
+        const c = m.getCenter();
+        state.snap = {
+          baseMode: state.baseMode,
+          reliefColor: state.reliefColor,
+          proj: state.proj,
+          terrain3D: state.terrain3D,
+          year: state.year,
+          cam: { ...C.estado().on },
+          clima: { v: state.clima.v, m: state.clima.m },
+          alt: { ...state.altFiltro },
+          layers: { ...state.layers },
+          tintOpacity: state.tintOpacity,
+          view: { center: [c.lng, c.lat], zoom: m.getZoom(), pitch: m.getPitch() },
+        };
+      }
+
+      async function setCamadasTo(want) {
+        const C = window.GeoCamadas;
+        for (const c of C.CATALOGO) {
+          const on = Boolean(want[c.id]);
+          if (Boolean(C.estado().on[c.id]) !== on) await C.set(c.id, on);
+        }
+        syncAttribution();
+        if (state.tab === "layers") renderTabPane();
+      }
+
+      function restoreSnap() {
+        const s = state.snap;
+        if (!s) return;
+        state.snap = null;
+        state.baseMode = s.baseMode;
+        state.reliefColor = s.reliefColor;
+        state.layers = { ...s.layers };
+        state.tintOpacity = s.tintOpacity;
+        state.year = s.year;
+        state.clima.v = s.clima.v;
+        state.clima.m = s.clima.m;
+        state.altFiltro = { ...s.alt };
+        state.estudoPrev = null;
+        if (!state.clima.v) stopClimaPlay();
+        if (state.proj !== s.proj) {
+          state.proj = s.proj;
+          window.geoMap.setProjection(s.proj);
+          syncProjUI();
+        }
+        if (state.terrain3D !== s.terrain3D) {
+          state.terrain3D = s.terrain3D;
+          window.geoMap.setTerrain3D(s.terrain3D);
+          syncSwitch3D();
+        }
+        setCamadasTo(s.cam);
+      }
+
+      // Sai do capítulo e devolve o mapa ao estado que o leitor tinha ao entrar
       function closeChapter() {
         if (!state.activeChapter) return;
         state.activeChapter = null;
         state.activeStop = 0;
         window.geoMap.setChapterOverlay(null);
+        const v = state.snap?.view;
         applyEstudo(null);
         afterEstudo(null);
-        const saved = lsGet("baseMode2", "natural");
-        if (state.baseMode !== saved) {
-          setBaseMode(saved);
-          refreshMap();
-        }
+        restoreSnap();
+        setBaseMode(state.baseMode);
+        refreshMap();
+        if (v) window.geoMap.flyTo(v.center, v.zoom, v.pitch);
         scheduleHash();
       }
 
@@ -883,7 +929,7 @@
       function scheduleHash() {
         clearTimeout(hashTimer);
         hashTimer = setTimeout(() => {
-          if (!hashReady || playTimer) return;
+          if (!hashReady) return;
           const h = currentHash();
           if (h === lastHash) return;
           lastHash = h;
@@ -898,11 +944,11 @@
         const r = window.GEO_DATA.regions.find((x) => x.id === id);
         if (!r) return;
         state.region = id;
-        $$("#regionChips .chip").forEach((c) => c.classList.toggle("on", c.dataset.reg === id));
+        $$("#popGo [data-reg]").forEach((c) => c.classList.toggle("on", c.dataset.reg === id));
         if (!fly) return;
         if (r.pitch > 0 && !state.terrain3D) {
           state.terrain3D = true;
-          $("#btn3D").classList.add("on");
+          syncSwitch3D();
           window.geoMap.setTerrain3D(true);
         }
         window.geoMap.flyTo(r.center, r.zoom, r.pitch);
@@ -911,7 +957,6 @@
       // Aplica um endereço (abertura do link, voltar/avançar do navegador)
       function applyHash(h) {
         lastHash = h;
-        stopPlay();
         const map = /^#mapa-([a-z]+)-(\d{4})$/.exec(h);
         const cap = !map && /^#([\w-]+)-(\d+)$/.exec(h);
         const ch = cap && window.TIM_MARSHALL_BOOKS?.chapters.find((c) => c.id === cap[1]);
@@ -922,7 +967,6 @@
         }
         closeChapter();
         setRegion(map ? map[1] : "world", true);
-        setYear(map ? Number(map[2]) : 2026);
         renderTabPane();
       }
 
@@ -949,34 +993,32 @@
         window.geoMap.selectEntityByName(null);
         revealPanel();
 
+        if (!state.snap) takeSnap();
         const st = stops[idx] || {};
         const targetProj = st.proj || ch.proj || "mercator";
         if (state.proj !== targetProj) {
           state.proj = targetProj;
           window.geoMap.setProjection(state.proj);
-          $("#btnProj").classList.toggle("on", state.proj === "globe");
-          $("#btnProj").textContent = state.proj === "globe" ? "Plano" : "Globo";
+          syncProjUI();
         }
 
         const want3D = st.terrain3D !== undefined ? Boolean(st.terrain3D) : Boolean(ch.terrain3D);
         if (state.terrain3D !== want3D) {
           state.terrain3D = want3D;
           window.geoMap.setTerrain3D(state.terrain3D);
-          $("#btn3D").classList.toggle("on", state.terrain3D);
+          syncSwitch3D();
         }
 
-        const wantBase = st.baseMode || ch.baseMode;
-        // modo de relevo pedido pela parada é temporário: não altera a preferência salva
-        if (wantBase && state.baseMode !== wantBase) setBaseMode(wantBase);
+        // cada parada liga só o que usa: o resto volta ao que o leitor tinha ao entrar no capítulo
+        const wantBase = st.baseMode || ch.baseMode || state.snap.baseMode;
+        if (state.baseMode !== wantBase) setBaseMode(wantBase);
 
         const exEstudo = window.GEO_ESTUDO?.[ch.id + ":" + idx] || null;
         applyEstudo(exEstudo);
+        const wantCam = { ...state.snap.cam };
+        for (const cid of exEstudo?.camadas || []) wantCam[cid] = true;
+        setCamadasTo(wantCam);
 
-        const wantYear = st.year !== undefined ? st.year : ch.year;
-        if (typeof wantYear === "number" && state.year !== wantYear) {
-          stopPlay();
-          state.year = Math.max(1299, Math.min(2026, Math.round(wantYear)));
-        }
 
         refreshMap();
 
@@ -1014,7 +1056,6 @@
             const prevCh = chPos > 0 ? allChs[chPos - 1] : null;
             const nextCh = chPos >= 0 && chPos < allChs.length - 1 ? allChs[chPos + 1] : null;
             const f = activeCh.summary || {};
-            const stYear = st?.year ?? activeCh.year ?? 2026;
 
             pane.innerHTML = `
               <div class="ch-nav-row">
@@ -1045,7 +1086,6 @@
                     <button type="button" class="tb" id="chPrevStop" ${state.activeStop > 0 ? "" : "disabled"}>‹ Parada</button>
                     <button type="button" class="tb on" id="chNextStop" ${state.activeStop < stops.length - 1 ? "" : "disabled"}>Próxima parada ›</button>
                     <button type="button" class="tb" id="chRefocus">Recentrar</button>
-                    ${stYear <= 1991 ? `<button type="button" class="tb" id="chTodayBtn">Ver hoje (2026)</button>` : ""}
                   </div>
                 </div>
               ` : ""}
@@ -1085,7 +1125,6 @@
             $("#chRefocus", pane)?.addEventListener("click", () => {
               if (st?.center) window.geoMap.flyTo(st.center, st.zoom ?? activeCh.zoom, st.pitch ?? activeCh.pitch ?? 0);
             });
-            $("#chTodayBtn", pane)?.addEventListener("click", () => setYear(2026));
             return;
           }
 
@@ -1108,6 +1147,7 @@
             </div>
             <input type="search" id="chapSearch" class="filter-in" placeholder="Filtrar capítulos, barreiras, estreitos…" value="${escapeHtml(state.chapFilter)}" />
             <p class="ch-ref">Resumos e roteiros próprios, inspirados nos livros de Tim Marshall; não reproduzem o texto original.</p>
+            ${ferramentasHTML()}
             <div id="chapList">
               ${list.map((c) => {
                 const bk = TM.books.find((b) => b.id === c.bookId);
@@ -1148,30 +1188,239 @@
               if (ch) applyChapterStop(ch, 0);
             });
           });
+          bindFerramentas(pane);
           return;
         }
 
-        if (state.tab === "layers") {
-          pane.innerHTML = `
-            <div class="sec-h">Ajuste do Relevo &amp; Fronteiras</div>
-            <div class="sl-row">
-              <label><span>Intensidade do sombreamento</span><strong id="vExag">${Math.round(state.reliefExag * 100)}%</strong></label>
-              <input type="range" id="slExag" min="10" max="100" value="${Math.round(state.reliefExag * 100)}" />
-            </div>
-            <div class="sl-row">
-              <label><span>Exagero vertical do 3D (mesma escala para todas as altitudes)</span><strong id="vTerExag">${state.terrainExag.toFixed(1).replace(".", ",")}×</strong></label>
-              <input type="range" id="slTerExag" min="10" max="80" value="${Math.round(state.terrainExag * 10)}" />
-            </div>
-            <div class="sl-row">
-              <label><span>Opacidade do relevo / mapa-base</span><strong id="vRelOp">${Math.round(state.reliefOpacity * 100)}%</strong></label>
-              <input type="range" id="slRelOp" min="20" max="100" value="${Math.round(state.reliefOpacity * 100)}" />
-            </div>
-            <div class="sl-row">
-              <label><span>Cor dos territórios sobre o relevo</span><strong id="vTintOp">${Math.round(state.tintOpacity * 100)}%</strong></label>
-              <input type="range" id="slTintOp" min="0" max="80" value="${Math.round(state.tintOpacity * 100)}" />
-            </div>
+        if (state.tab === "layers") { renderLayersPane(pane); return; }
+        if (state.tab === "geo") { renderPlacesPane(pane); return; }
+        if (state.tab === "sel") renderSelPane(pane);
+      }
 
-            <div class="sec-h">Clima ao longo do ano (1981–2010)</div>
+      // ---------- Aba Seleção: o que foi clicado, com a ficha do lugar ----------
+      function renderSelPane(pane) {
+        if (!state.selected && !state.place) {
+          pane.innerHTML = '<p class="empty-sel">Clique em um ponto do mapa, em um país ou em um item da aba <b>Lugares</b> para ver aqui a ficha, com altitude, clima e climograma.</p>';
+          return;
+        }
+        pane.innerHTML = '<div id="selEntity"></div><div id="selPlace"></div>';
+        if (state.selected) {
+          const box = $("#selEntity", pane);
+          box.className = "ent-card";
+          renderEntity(box, state.selected);
+        }
+        if (state.place) {
+          const mes = state.clima.v === "temp" || state.clima.v === "chuva" ? state.clima.m : null;
+          const host = $("#selPlace", pane);
+          host.className = "place-box";
+          host.innerHTML = window.GeoLugar.fichaHTML({ ...state.place, mes, nComp: state.compare.length });
+          $('[data-acao="comparar"]', host)?.addEventListener("click", compareAdd);
+          $('[data-acao="ver-comparacao"]', host)?.addEventListener("click", openCompare);
+          $('[data-acao="fechar"]', host)?.addEventListener("click", closePlace);
+        }
+      }
+
+      // ---------- Aba Lugares: geografia e territórios numa lista só ----------
+      function renderPlacesPane(pane) {
+        const G = window.GEO_DATA;
+        const cats = [
+          ["all", "Todos"],
+          ["countries", "Países"],
+          ["peaks", "Picos e fossas"],
+          ["ranges", "Cordilheiras"],
+          ["rivers", "Rios"],
+          ["phys", "Desertos e planaltos"],
+          ["straits", "Estreitos"],
+        ];
+        const want = (c) => state.geoCat === "all" || state.geoCat === c;
+        const items = [];
+        if (want("peaks")) {
+          G.peaks.forEach((p) => items.push({
+            name: p.n, sub: p.reg, badge: `${p.alt.toLocaleString("pt-BR")} m`,
+            sel: { type: p.kind, name: p.n, reg: p.reg, alt: p.alt, desc: p.desc, lngLat: p.c }, fly: p.c, zoom: 5.6, pin: true,
+          }));
+        }
+        if (want("ranges")) {
+          G.ranges.forEach((r) => items.push({
+            name: r.n, sub: r.reg, badge: r.len,
+            sel: { type: "range", name: r.n, reg: r.reg, len: r.len, maxAlt: r.maxAlt, desc: r.desc, lngLat: r.l }, fly: r.l, zoom: 4.5,
+          }));
+        }
+        if (want("rivers")) {
+          G.rivers.forEach((r) => {
+            const mid = riverMid(r);
+            items.push({
+              name: r.n, sub: r.reg, badge: r.len,
+              sel: { type: "river", name: r.n, reg: r.reg, len: r.len, desc: r.desc, lngLat: mid }, fly: mid, zoom: 4.4,
+            });
+          });
+        }
+        if (want("phys")) {
+          G.regionsPhys.forEach((p) => items.push({
+            name: p.n, sub: p.reg, badge: p.kind === "desert" ? "Deserto" : p.kind === "plateau" ? "Planalto" : "Bacia",
+            sel: { type: "phys", name: p.n, reg: p.reg, desc: p.desc, lngLat: p.c }, fly: p.c, zoom: 4.3,
+          }));
+        }
+        if (want("straits")) {
+          G.straits.forEach((s) => items.push({
+            name: s.n, sub: s.reg, badge: "Passagem",
+            sel: { type: "strait", name: s.n, reg: s.reg, desc: s.desc, lngLat: s.c }, fly: s.c, zoom: 5.0, pin: true,
+          }));
+        }
+        if (want("countries")) {
+          mapInfo.polities.forEach((p) => items.push({
+            name: p.name, sub: p.isHist ? `Cliopatria · ${p.year}` : "Fronteiras atuais", badge: "Ir →",
+            sel: { type: p.isHist ? "polity" : "country", name: p.name, year: p.isHist ? p.year : state.year, lngLat: p.center },
+            fly: p.center, zoom: 4.1, ent: p.name,
+          }));
+        }
+        const q = fold(state.polFilter.trim());
+        const list = items.filter((it) => !q || fold(`${it.name} ${it.sub}`).includes(q));
+        const shown = list.slice(0, 150);
+        pane.innerHTML = `
+          <input type="search" id="polSearch" class="filter-in" placeholder="Filtrar entre ${items.length} lugares…" value="${escapeHtml(state.polFilter)}" aria-label="Filtrar lugares" />
+          <div class="cat-pills">
+            ${cats.map(([id, lbl]) => `<button type="button" class="chip ${state.geoCat === id ? "on" : ""}" data-cat="${id}" aria-pressed="${state.geoCat === id}">${lbl}</button>`).join("")}
+          </div>
+          <div id="geoList">
+            ${shown.map((it, idx) => `
+              <button type="button" class="list-item" data-idx="${idx}">
+                <span class="li-main"><strong>${escapeHtml(it.name)}</strong><span>${escapeHtml(it.sub)}</span></span>
+                <span class="li-badge">${escapeHtml(it.badge)}</span>
+              </button>
+            `).join("") || '<p style="color:var(--mute);font-size:12px">Nenhum lugar encontrado.</p>'}
+            ${list.length > shown.length ? `<p class="pl-nota">Mostrando ${shown.length} de ${list.length}. Filtre pelo nome para ver os demais.</p>` : ""}
+          </div>
+        `;
+        const inp = $("#polSearch", pane);
+        inp.addEventListener("input", (e) => {
+          state.polFilter = e.target.value;
+          renderTabPane();
+          const again = $("#polSearch", pane);
+          if (again) {
+            again.focus();
+            again.setSelectionRange(again.value.length, again.value.length);
+          }
+        });
+        $$(".cat-pills .chip", pane).forEach((b) => {
+          b.addEventListener("click", () => {
+            state.geoCat = b.dataset.cat;
+            renderTabPane();
+          });
+        });
+        $$("#geoList .list-item", pane).forEach((b) => {
+          b.addEventListener("click", () => {
+            const it = shown[Number(b.dataset.idx)];
+            state.selected = it.sel;
+            revealPanel();
+            window.geoMap.selectEntityByName(it.ent || null);
+            if (it.fly) window.geoMap.flyTo(it.fly, it.zoom);
+            if (it.pin && it.fly) showSearchPin(it.fly, it.name); else clearSearchPin();
+            switchTab("sel");
+          });
+        });
+      }
+
+      // ---------- Aba Camadas ----------
+      const PRESETS = {
+        Física: { cam: ["placas", "terremotos", "vulcoes"], nota: "Placas, terremotos e vulcões" },
+        Clima: { cam: ["mon_v", "correntes"], clima: "temp", nota: "Temperatura, monções e correntes" },
+        Sociedade: { cam: ["cidades", "populacao", "portos"], nota: "Cidades, densidade urbana e portos" },
+        Energia: { cam: ["petroleo", "rotas", "portos", "rotaNorte", "minerais", "barragens"], nota: "Petróleo e gás, rotas, minerais e barragens" },
+      };
+      const GRUPOS_CAM = ["Terra", "Natureza", "Oceanos", "Clima", "Água", "Sociedade", "Energia"];
+
+      function ativosLista() {
+        const C = window.GeoCamadas;
+        if (!C) return [];
+        const out = C.ativas().map((id) => ({ k: "cam:" + id, nome: C.CATALOGO.find((c) => c.id === id).nome.replace(/ \(.*\)$/, "") }));
+        if (state.clima.v) out.push({ k: "clima", nome: "Clima: " + ({ temp: "temperatura", chuva: "chuva", koppen: "tipos de clima" })[state.clima.v] });
+        if (state.altFiltro.modo !== "off") out.push({ k: "alt", nome: state.altFiltro.modo === "acima" ? "Filtro: terra acima de " + state.altFiltro.m.toLocaleString("pt-BR") + " m" : "Filtro: mar sobe " + state.altFiltro.m + " m" });
+        if (!state.hideSeabed) out.push({ k: "mar", nome: "Relevo do fundo do mar" });
+        return out;
+      }
+
+      function updateLayerCount() {
+        const n = ativosLista().length;
+        for (const id of ["layCount", "tabLayCnt"]) {
+          const el = $("#" + id);
+          if (!el) continue;
+          el.textContent = String(n);
+          el.hidden = !n;
+        }
+        const nome = { hypsometric: "Hipsométrico", natural: "Relevo", hillshade: "Sombreado", "topo-relief": "Topo Relevo", topo: "Topo Completo", political: "Político" }[state.baseMode];
+        const cor = state.baseMode === "natural" ? ` · ${state.reliefColor === "vegetacao" ? "vegetação" : "altitude"}` : "";
+        const bs = $("#barSum");
+        if (bs) bs.textContent = `${nome}${cor}${state.clima.v ? " + clima" : ""}`;
+      }
+
+      async function desligar(k) {
+        const C = window.GeoCamadas;
+        if (k.startsWith("cam:")) {
+          await C.set(k.slice(4), false);
+          lsSet("camadas", C.exportar());
+        } else if (k === "clima") {
+          setClima(null);
+        } else if (k === "alt") {
+          state.altFiltro = { modo: "off", m: 4000 };
+        } else if (k === "mar") {
+          state.hideSeabed = true;
+          lsSet("hideSeabed", true);
+        }
+        refreshMap();
+        renderTabPane();
+      }
+
+      async function limparTudo() {
+        const C = window.GeoCamadas;
+        await C.limpar();
+        lsSet("camadas", C.exportar());
+        state.altFiltro = { modo: "off", m: 4000 };
+        state.hideSeabed = true;
+        lsSet("hideSeabed", true);
+        stopClimaPlay();
+        state.clima.v = null;
+        refreshMap();
+        renderClimaBar();
+        renderTabPane();
+      }
+
+      async function aplicarPreset(nome) {
+        const P = PRESETS[nome];
+        if (!P) return;
+        const C = window.GeoCamadas;
+        await limparTudo();
+        for (const id of P.cam || []) await C.set(id, true);
+        lsSet("camadas", C.exportar());
+        if (P.clima) setClima(P.clima);
+        refreshMap();
+        renderTabPane();
+      }
+
+      function renderLayersPane(pane) {
+        const C = window.GeoCamadas;
+        const ativos = ativosLista();
+        const on = C.estado().on;
+        const pct = (v) => Math.round(v * 100);
+        const nCam = (g) => C.CATALOGO.filter((c) => c.g === g && on[c.id]).length;
+        const det = (id, titulo, corpo, n) =>
+          `<details class="cam-det" data-g="${id}" ${state.openGroups.includes(id) ? "open" : ""}><summary><span>${titulo}</span>${n ? `<span class="cnt">${n}</span>` : ""}</summary><div class="cam-body">${corpo}</div></details>`;
+        const chk = (c) =>
+          `<label class="f-chk" title="${escapeHtml(c.nota)}"><input type="checkbox" data-cam="${c.id}" ${on[c.id] ? "checked" : ""}/> <span>${escapeHtml(c.nome)}</span></label>`;
+        const lay = (k, t) => `<label class="f-chk"><input type="checkbox" data-layer="${k}" ${state.layers[k] ? "checked" : ""}/> <span>${t}</span></label>`;
+
+        const extras = {
+          Terra: on.terremotos ? `<div class="sl-row">
+              <label><span>Magnitude mínima</span><strong id="vMag">${String(C.estado().magMin.toFixed(1)).replace(".", ",")}</strong></label>
+              <input type="range" id="slMag" min="65" max="90" step="1" value="${Math.round(C.estado().magMin * 10)}" aria-label="Magnitude mínima" />
+            </div>` : "",
+          Natureza: on.geloMar ? `<div class="sl-row">
+              <label><span>Mês do gelo marinho</span><strong id="vMesGelo">${C.MESES[C.estado().mes]}</strong></label>
+              <input type="range" id="slMesGelo" min="0" max="11" step="1" value="${C.estado().mes}" aria-label="Mês do gelo marinho" />
+              <p class="pl-nota">Linha branca = onde o mar costuma ter 15% ou mais de gelo (mediana de 1981 a 2010).</p>
+            </div>` : "",
+          Clima: `
+            <div class="cam-grp">Clima ao longo do ano (1981–2010)</div>
             <div class="f-grid" role="radiogroup" aria-label="Variável de clima">
               <label class="f-chk"><input type="radio" name="climaV" value="" ${!state.clima.v ? "checked" : ""}/> Desligado</label>
               <label class="f-chk"><input type="radio" name="climaV" value="temp" ${state.clima.v === "temp" ? "checked" : ""}/> Temperatura</label>
@@ -1179,11 +1428,63 @@
               <label class="f-chk"><input type="radio" name="climaV" value="koppen" ${state.clima.v === "koppen" ? "checked" : ""}/> Tipos de clima</label>
             </div>
             <div class="sl-row">
-              <label><span>Opacidade do clima</span><strong id="vClimaOp">${Math.round(state.clima.op * 100)}%</strong></label>
-              <input type="range" id="slClimaOp" min="30" max="100" value="${Math.round(state.clima.op * 100)}" />
-            </div>
+              <label><span>Opacidade do clima</span><strong id="vClimaOp">${pct(state.clima.op)}%</strong></label>
+              <input type="range" id="slClimaOp" min="30" max="100" value="${pct(state.clima.op)}" aria-label="Opacidade do clima" />
+            </div>`,
+        };
+        const grupos = GRUPOS_CAM.map((g) => det(
+          "g" + g,
+          g,
+          `<div class="f-grid f-col1">${C.CATALOGO.filter((c) => c.g === g).map(chk).join("")}</div>${extras[g] || ""}`,
+          nCam(g) + (g === "Clima" && state.clima.v ? 1 : 0),
+        )).join("");
 
-            <div class="sec-h">Filtro de altitude</div>
+        pane.innerHTML = `
+          <div class="lay-top">
+            <div class="lay-h"><span>Ligadas agora (${ativos.length})</span>${ativos.length ? '<button type="button" class="tb" id="btnLimparTudo">Limpar tudo</button>' : ""}</div>
+            <div class="lay-chips">${ativos.length
+              ? ativos.map((a) => `<span class="lay-chip">${escapeHtml(a.nome)}<button type="button" data-off="${a.k}" aria-label="Desligar ${escapeHtml(a.nome)}" title="Desligar">×</button></span>`).join("")
+              : '<span class="lay-none">Nenhuma camada extra ligada.</span>'}</div>
+            <div class="lay-h lay-h2"><span>Predefinições</span></div>
+            <div class="lay-pre">${Object.keys(PRESETS).map((n) => `<button type="button" class="chip" data-preset="${n}" title="${escapeHtml(PRESETS[n].nota)}">${n}</button>`).join("")}</div>
+          </div>
+          ${det("relevo", "Relevo e fronteiras", `
+            <div class="sl-row">
+              <label><span>Intensidade do sombreamento</span><strong id="vExag">${pct(state.reliefExag)}%</strong></label>
+              <input type="range" id="slExag" min="10" max="100" value="${pct(state.reliefExag)}" aria-label="Intensidade do sombreamento" />
+            </div>
+            <div class="sl-row">
+              <label><span>Exagero vertical do 3D</span><strong id="vTerExag">${state.terrainExag.toFixed(1).replace(".", ",")}×</strong></label>
+              <input type="range" id="slTerExag" min="10" max="60" value="${Math.round(state.terrainExag * 10)}" aria-label="Exagero vertical do 3D" />
+            </div>
+            <div class="sl-row">
+              <label><span>Opacidade do relevo / mapa-base</span><strong id="vRelOp">${pct(state.reliefOpacity)}%</strong></label>
+              <input type="range" id="slRelOp" min="20" max="100" value="${pct(state.reliefOpacity)}" aria-label="Opacidade do relevo" />
+            </div>
+            <div class="sl-row">
+              <label><span>Cor dos territórios sobre o relevo</span><strong id="vTintOp">${pct(state.tintOpacity)}%</strong></label>
+              <input type="range" id="slTintOp" min="0" max="80" value="${pct(state.tintOpacity)}" aria-label="Cor dos territórios" />
+            </div>
+            <div class="f-grid">
+              ${lay("borders", "Fronteiras")}
+              ${lay("tint", "Cores políticas")}
+              ${lay("labels", "Nomes de Estados")}
+              ${lay("graticule", "Lat / Lon e Trópicos")}
+              ${lay("seas", "Oceanos e mares")}
+            </div>
+            <div class="f-grid f-col1">
+              <label class="f-chk" title="Quando desligado, o oceano aparece liso, sem relevo submarino nem fossas"><input type="checkbox" id="cbSeabed" ${state.hideSeabed ? "" : "checked"}/> <span>Mostrar relevo do fundo do mar (batimetria e fossas)</span></label>
+            </div>`)}
+          ${det("fisica", "Geografia física", `
+            <div class="f-grid">
+              ${lay("ranges", "Cordilheiras")}
+              ${lay("peaks", "Picos e fossas")}
+              ${lay("rivers", "Grandes rios")}
+              ${lay("physReg", "Planaltos e desertos")}
+              ${lay("straits", "Estreitos e canais")}
+            </div>`)}
+          ${grupos}
+          ${det("altitude", "Filtro de altitude", `
             <div class="f-grid" role="radiogroup" aria-label="Filtro de altitude">
               <label class="f-chk"><input type="radio" name="altV" value="off" ${state.altFiltro.modo === "off" ? "checked" : ""}/> Desligado</label>
               <label class="f-chk"><input type="radio" name="altV" value="acima" ${state.altFiltro.modo === "acima" ? "checked" : ""}/> Terra acima de…</label>
@@ -1191,304 +1492,106 @@
             </div>
             ${state.altFiltro.modo !== "off" ? `<div class="sl-row">
               <label><span>${state.altFiltro.modo === "acima" ? "Terreno acima de" : "Terreno abaixo de"}</span><strong id="vAlt">${state.altFiltro.m.toLocaleString("pt-BR")} m</strong></label>
-              <input type="range" id="slAlt" min="${state.altFiltro.modo === "acima" ? 300 : 1}" max="${state.altFiltro.modo === "acima" ? 8000 : 100}" step="${state.altFiltro.modo === "acima" ? 100 : 1}" value="${state.altFiltro.m}" />
+              <input type="range" id="slAlt" min="${state.altFiltro.modo === "acima" ? 300 : 1}" max="${state.altFiltro.modo === "acima" ? 8000 : 100}" step="${state.altFiltro.modo === "acima" ? 100 : 1}" value="${state.altFiltro.m}" aria-label="Cota do filtro" />
               <p class="pl-nota">${state.altFiltro.modo === "acima" ? "Vermelho: onde o terreno passa da cota (planaltos e barreiras)." : "Azul: todo terreno abaixo da cota, mesmo sem ligação com o oceano (depressões no interior também aparecem)."}</p>
-            </div>` : ""}
+            </div>` : ""}`, state.altFiltro.modo !== "off" ? 1 : 0)}
+        `;
 
-            <div class="sec-h">Fundo do mar</div>
-            <div class="f-grid f-col1">
-              <label class="f-chk" title="Quando desligado, o oceano aparece liso, sem relevo submarino nem fossas"><input type="checkbox" id="cbSeabed" ${state.hideSeabed ? "" : "checked"}/> Mostrar relevo do fundo do mar (batimetria e fossas)</label>
-            </div>
+        $$("details.cam-det", pane).forEach((d) => d.addEventListener("toggle", () => {
+          const g = d.dataset.g;
+          const i = state.openGroups.indexOf(g);
+          if (d.open && i < 0) state.openGroups.push(g);
+          if (!d.open && i >= 0) state.openGroups.splice(i, 1);
+        }));
+        $("#btnLimparTudo", pane)?.addEventListener("click", limparTudo);
+        $$("[data-off]", pane).forEach((b) => b.addEventListener("click", () => desligar(b.dataset.off)));
+        $$("[data-preset]", pane).forEach((b) => b.addEventListener("click", () => aplicarPreset(b.dataset.preset)));
 
-            <div class="sec-h">Terra, natureza, oceanos e sociedade</div>
-            ${["Terra", "Natureza", "Oceanos", "Clima", "Sociedade"].map((g) => `<div class="cam-grp">${g}</div><div class="f-grid f-col1">${window.GeoCamadas.CATALOGO.filter((c) => c.g === g).map((c) => `<label class="f-chk" title="${c.nota}"><input type="checkbox" data-cam="${c.id}" ${window.GeoCamadas.estado().on[c.id] ? "checked" : ""}/> ${c.nome}</label>`).join("")}</div>`).join("")}
-            ${window.GeoCamadas.estado().on.geloMar ? `<div class="sl-row">
-              <label><span>Mês do gelo marinho</span><strong id="vMesGelo">${window.GeoCamadas.MESES[window.GeoCamadas.estado().mes]}</strong></label>
-              <input type="range" id="slMesGelo" min="0" max="11" step="1" value="${window.GeoCamadas.estado().mes}" />
-              <p class="pl-nota">Linha branca = onde o mar costuma ter 15% ou mais de gelo (mediana de 1981 a 2010).</p>
-            </div>` : ""}
-            ${window.GeoCamadas.estado().on.biomas ? `<div class="cam-leg cam-leg-col">${window.GeoCamadas.legendaBiomas().map((b) => `<span><i style="background:${b[1]}"></i>${b[0]}</span>`).join("")}</div>` : ""}
-            ${window.GeoCamadas.estado().on.terremotos ? `<div class="sl-row">
-              <label><span>Magnitude mínima</span><strong id="vMag">${String(window.GeoCamadas.estado().magMin.toFixed(1)).replace(".", ",")}</strong></label>
-              <input type="range" id="slMag" min="65" max="90" step="1" value="${Math.round(window.GeoCamadas.estado().magMin * 10)}" />
-              <div class="cam-leg"><span><i style="background:#e63946"></i>até 70 km</span><span><i style="background:#f4a261"></i>70–300</span><span><i style="background:#2a9d8f"></i>300–700</span><span><i style="background:#3a0ca3"></i>&gt; 700 km</span></div>
-            </div>` : ""}
-
-            <div class="sec-h">Fronteiras &amp; Referência</div>
-            <div class="f-grid">
-              <label class="f-chk"><input type="checkbox" data-layer="borders" ${state.layers.borders ? "checked" : ""}/> Fronteiras</label>
-              <label class="f-chk"><input type="checkbox" data-layer="histBorders" ${state.layers.histBorders ? "checked" : ""}/> Históricas (≤1991)</label>
-              <label class="f-chk"><input type="checkbox" data-layer="tint" ${state.layers.tint ? "checked" : ""}/> Cores políticas</label>
-              <label class="f-chk"><input type="checkbox" data-layer="labels" ${state.layers.labels ? "checked" : ""}/> Nomes de Estados</label>
-              <label class="f-chk"><input type="checkbox" data-layer="graticule" ${state.layers.graticule ? "checked" : ""}/> Lat / Lon &amp; Trópicos</label>
-              <label class="f-chk"><input type="checkbox" data-layer="seas" ${state.layers.seas ? "checked" : ""}/> Oceanos e mares</label>
-            </div>
-
-            <div class="sec-h">Geografia Física &amp; Topologia</div>
-            <div class="f-grid">
-              <label class="f-chk"><input type="checkbox" data-layer="ranges" ${state.layers.ranges ? "checked" : ""}/> Cordilheiras</label>
-              <label class="f-chk"><input type="checkbox" data-layer="peaks" ${state.layers.peaks ? "checked" : ""}/> Picos e fossas</label>
-              <label class="f-chk"><input type="checkbox" data-layer="rivers" ${state.layers.rivers ? "checked" : ""}/> Grandes rios</label>
-              <label class="f-chk"><input type="checkbox" data-layer="physReg" ${state.layers.physReg ? "checked" : ""}/> Planaltos e desertos</label>
-              <label class="f-chk"><input type="checkbox" data-layer="straits" ${state.layers.straits ? "checked" : ""}/> Estreitos e canais</label>
-            </div>
-          `;
-
-          $("#slExag").addEventListener("input", (e) => {
-            state.reliefExag = Number(e.target.value) / 100;
-            $("#vExag").textContent = `${e.target.value}%`;
-            lsSet("reliefExag", state.reliefExag);
-            refreshMap();
-          });
-          $("#slTerExag").addEventListener("input", (e) => {
-            state.terrainExag = Number(e.target.value) / 10;
-            $("#vTerExag").textContent = `${state.terrainExag.toFixed(1).replace(".", ",")}×`;
-            lsSet("terrainExag", state.terrainExag);
-            window.geoMap.setTerrainExag(state.terrainExag);
-          });
-          $("#slRelOp").addEventListener("input", (e) => {
-            state.reliefOpacity = Number(e.target.value) / 100;
-            $("#vRelOp").textContent = `${e.target.value}%`;
-            lsSet("reliefOpacity", state.reliefOpacity);
-            refreshMap();
-          });
-          $("#slTintOp").addEventListener("input", (e) => {
-            state.tintOpacity = Number(e.target.value) / 100;
-            $("#vTintOp").textContent = `${e.target.value}%`;
-            lsSet("tintOpacity", state.tintOpacity);
-            refreshMap();
-          });
-          $$("[data-cam]", pane).forEach((cb) => {
-            cb.addEventListener("change", async (e) => {
-              await window.GeoCamadas.set(e.target.dataset.cam, e.target.checked);
-              lsSet("camadas", window.GeoCamadas.exportar());
-              syncAttribution();
-              renderTabPane();
-            });
-          });
-          $("#cbSeabed")?.addEventListener("change", (e) => {
-            state.hideSeabed = !e.target.checked;
-            lsSet("hideSeabed", state.hideSeabed);
-            refreshMap();
-          });
-          $("#slMesGelo")?.addEventListener("input", (e) => {
-            window.GeoCamadas.setMes(e.target.value);
-            $("#vMesGelo").textContent = window.GeoCamadas.MESES[Number(e.target.value)];
-          });
-          $("#slMag")?.addEventListener("input", (e) => {
-            const v = Number(e.target.value) / 10;
-            window.GeoCamadas.setMagMin(v);
-            $("#vMag").textContent = v.toFixed(1).replace(".", ",");
-            lsSet("camadas", window.GeoCamadas.exportar());
-          });
-          $$('input[name="altV"]', pane).forEach((r) => {
-            r.addEventListener("change", (e) => {
-              const modo = e.target.value;
-              state.altFiltro = { modo, m: modo === "mar" ? 10 : 4000 };
-              refreshMap();
-              renderTabPane();
-            });
-          });
-          $("#slAlt")?.addEventListener("input", (e) => {
-            state.altFiltro.m = Number(e.target.value);
-            $("#vAlt").textContent = `${state.altFiltro.m.toLocaleString("pt-BR")} m`;
-            refreshMap();
-          });
-          $$('input[name="climaV"]', pane).forEach((r) => {
-            r.addEventListener("change", (e) => setClima(e.target.value));
-          });
-          $("#slClimaOp").addEventListener("input", (e) => {
-            state.clima.op = Number(e.target.value) / 100;
-            $("#vClimaOp").textContent = `${e.target.value}%`;
-            lsSet("climaOp", state.clima.op);
-            refreshMap();
-          });
-          $$("input[data-layer]", pane).forEach((chk) => {
-            chk.addEventListener("change", (e) => {
-              state.layers[e.target.dataset.layer] = e.target.checked;
-              refreshMap();
-            });
-          });
-          return;
-        }
-
-        if (state.tab === "geo") {
-          const G = window.GEO_DATA;
-          const cats = [
-            ["all", "Todos"],
-            ["peaks", "Picos & Fossas"],
-            ["ranges", "Cordilheiras"],
-            ["rivers", "Rios"],
-            ["phys", "Desertos & Planaltos"],
-            ["straits", "Estreitos"],
-          ];
-          const items = [];
-          if (state.geoCat === "all" || state.geoCat === "peaks") {
-            G.peaks.forEach((p) => items.push({
-              type: p.kind, name: p.n, sub: p.reg, badge: `${p.alt.toLocaleString("pt-BR")} m`,
-              lngLat: p.c, zoom: 6.2, desc: p.desc, alt: p.alt, reg: p.reg,
-            }));
-          }
-          if (state.geoCat === "all" || state.geoCat === "ranges") {
-            G.ranges.forEach((r) => items.push({
-              type: "range", name: r.n, sub: r.reg, badge: r.len,
-              lngLat: r.l, zoom: 4.5, desc: r.desc, len: r.len, maxAlt: r.maxAlt, reg: r.reg,
-            }));
-          }
-          if (state.geoCat === "all" || state.geoCat === "rivers") {
-            G.rivers.forEach((r) => items.push({
-              type: "river", name: r.n, sub: r.reg, badge: r.len,
-              lngLat: riverMid(r), zoom: 4.4, desc: r.desc, len: r.len, reg: r.reg,
-            }));
-          }
-          if (state.geoCat === "all" || state.geoCat === "phys") {
-            G.regionsPhys.forEach((p) => items.push({
-              type: "phys", name: p.n, sub: p.reg, badge: p.kind === "desert" ? "Deserto" : p.kind === "plateau" ? "Planalto" : "Bacia",
-              lngLat: p.c, zoom: 4.3, desc: p.desc, reg: p.reg,
-            }));
-          }
-          if (state.geoCat === "all" || state.geoCat === "straits") {
-            G.straits.forEach((s) => items.push({
-              type: "strait", name: s.n, sub: s.reg, badge: "Passagem",
-              lngLat: s.c, zoom: 6.2, desc: s.desc, reg: s.reg,
-            }));
-          }
-
-          pane.innerHTML = `
-            <div class="cat-pills">
-              ${cats.map(([id, lbl]) => `<button type="button" class="chip ${state.geoCat === id ? "on" : ""}" data-cat="${id}">${lbl}</button>`).join("")}
-            </div>
-            <div id="geoList">
-              ${items.map((it, idx) => `
-                <button type="button" class="list-item" data-idx="${idx}">
-                  <span class="li-main"><strong>${escapeHtml(it.name)}</strong><span>${escapeHtml(it.sub)}</span></span>
-                  <span class="li-badge">${escapeHtml(it.badge)}</span>
-                </button>
-              `).join("")}
-            </div>
-          `;
-          $$(".cat-pills .chip", pane).forEach((b) => {
-            b.addEventListener("click", () => {
-              state.geoCat = b.dataset.cat;
-              renderTabPane();
-            });
-          });
-          $$("#geoList .list-item", pane).forEach((b) => {
-            b.addEventListener("click", () => {
-              const it = items[Number(b.dataset.idx)];
-              state.selected = it;
-              revealPanel();
-              window.geoMap.selectEntityByName(null);
-              window.geoMap.flyTo(it.lngLat, it.zoom);
-              renderTopCard();
-            });
-          });
-          return;
-        }
-
-        if (state.tab === "polities") {
-          const q = fold(state.polFilter.trim());
-          const list = mapInfo.polities.filter((p) => !q || fold(p.name).includes(q));
-          pane.innerHTML = `
-            <input type="search" id="polSearch" class="filter-in" placeholder="Filtrar ${mapInfo.polities.length} territórios em ${state.year >= 2026 ? "Hoje" : state.year}…" value="${escapeHtml(state.polFilter)}" />
-            <div id="polList">
-              ${list.slice(0, 120).map((p, idx) => `
-                <button type="button" class="list-item" data-idx="${idx}">
-                  <span class="li-main"><strong>${escapeHtml(p.name)}</strong><span>${p.isHist ? `Cliopatria · ${p.year}` : "Fronteiras atuais"}</span></span>
-                  <span class="li-badge">Ir →</span>
-                </button>
-              `).join("") || '<p style="color:var(--mute);font-size:12px">Nenhum território encontrado.</p>'}
-            </div>
-          `;
-          const inp = $("#polSearch", pane);
-          inp.addEventListener("input", (e) => {
-            state.polFilter = e.target.value;
+        $("#slExag").addEventListener("input", (e) => {
+          state.reliefExag = Number(e.target.value) / 100;
+          $("#vExag").textContent = `${e.target.value}%`;
+          lsSet("reliefExag", state.reliefExag);
+          refreshMap();
+        });
+        $("#slTerExag").addEventListener("input", (e) => {
+          state.terrainExag = Number(e.target.value) / 10;
+          $("#vTerExag").textContent = `${state.terrainExag.toFixed(1).replace(".", ",")}×`;
+          lsSet("terrainExag", state.terrainExag);
+          window.geoMap.setTerrainExag(state.terrainExag);
+        });
+        $("#slRelOp").addEventListener("input", (e) => {
+          state.reliefOpacity = Number(e.target.value) / 100;
+          $("#vRelOp").textContent = `${e.target.value}%`;
+          lsSet("reliefOpacity", state.reliefOpacity);
+          refreshMap();
+        });
+        $("#slTintOp").addEventListener("input", (e) => {
+          state.tintOpacity = Number(e.target.value) / 100;
+          $("#vTintOp").textContent = `${e.target.value}%`;
+          lsSet("tintOpacity", state.tintOpacity);
+          refreshMap();
+        });
+        $$("[data-cam]", pane).forEach((cb) => {
+          cb.addEventListener("change", async (e) => {
+            await C.set(e.target.dataset.cam, e.target.checked);
+            lsSet("camadas", C.exportar());
+            syncAttribution();
             renderTabPane();
-            const again = $("#polSearch", pane);
-            if (again) {
-              again.focus();
-              again.setSelectionRange(again.value.length, again.value.length);
-            }
           });
-          $$("#polList .list-item", pane).forEach((b) => {
-            b.addEventListener("click", () => {
-              const p = list[Number(b.dataset.idx)];
-              state.selected = {
-                type: p.isHist ? "polity" : "country",
-                name: p.name,
-                year: p.isHist ? p.year : state.year,
-                lngLat: p.center,
-              };
-              window.geoMap.selectEntityByName(p.name);
-              if (p.center) window.geoMap.flyTo(p.center, 4.1);
-              renderTopCard();
-            });
+        });
+        $("#cbSeabed")?.addEventListener("change", (e) => {
+          state.hideSeabed = !e.target.checked;
+          lsSet("hideSeabed", state.hideSeabed);
+          refreshMap();
+          renderTabPane();
+        });
+        $("#slMesGelo")?.addEventListener("input", (e) => {
+          C.setMes(e.target.value);
+          $("#vMesGelo").textContent = C.MESES[Number(e.target.value)];
+        });
+        $("#slMag")?.addEventListener("input", (e) => {
+          const v = Number(e.target.value) / 10;
+          C.setMagMin(v);
+          $("#vMag").textContent = v.toFixed(1).replace(".", ",");
+          lsSet("camadas", C.exportar());
+        });
+        $$('input[name="altV"]', pane).forEach((r) => {
+          r.addEventListener("change", (e) => {
+            const modo = e.target.value;
+            state.altFiltro = { modo, m: modo === "mar" ? 10 : 4000 };
+            refreshMap();
+            renderTabPane();
           });
-        }
+        });
+        $("#slAlt")?.addEventListener("input", (e) => {
+          state.altFiltro.m = Number(e.target.value);
+          $("#vAlt").textContent = `${state.altFiltro.m.toLocaleString("pt-BR")} m`;
+          refreshMap();
+        });
+        $$('input[name="climaV"]', pane).forEach((r) => {
+          r.addEventListener("change", (e) => setClima(e.target.value));
+        });
+        $("#slClimaOp")?.addEventListener("input", (e) => {
+          state.clima.op = Number(e.target.value) / 100;
+          $("#vClimaOp").textContent = `${e.target.value}%`;
+          lsSet("climaOp", state.clima.op);
+          refreshMap();
+        });
+        $$("input[data-layer]", pane).forEach((chk2) => {
+          chk2.addEventListener("change", (e) => {
+            state.layers[e.target.dataset.layer] = e.target.checked;
+            refreshMap();
+          });
+        });
       }
 
       function refreshMap() {
         const res = window.geoMap.update(state);
         if (res) mapInfo = res;
         syncAttribution();
-        updateTimeUI();
         renderTopCard();
-        if (state.tab === "polities") renderTabPane();
+        if (state.tab === "geo") renderTabPane();
         scheduleHash();
-      }
-
-      function setYear(y) {
-        state.year = Math.max(1299, Math.min(2026, Math.round(y)));
-        refreshMap();
-      }
-
-      function stopPlay() {
-        if (playTimer) {
-          clearInterval(playTimer);
-          playTimer = null;
-        }
-        $("#btnPlay").textContent = "▶";
-        $("#btnPlay").classList.remove("on");
-      }
-
-      // Anos navegáveis; carrega o acervo histórico só quando for usado
-      async function snapYears() {
-        if (state.layers.histBorders) {
-          await window.geoMap.ensureClio();
-          clioYears = window.geoMap.getClioYears();
-        }
-        return clioYears.length ? [...clioYears, ...MODERN_YEARS] : window.GEO_DATA.eras.map((e) => e.y);
-      }
-
-      async function togglePlay() {
-        if (playTimer) {
-          stopPlay();
-          scheduleHash();
-          return;
-        }
-        if (playBusy) return;
-        playBusy = true;
-        const years = await snapYears();
-        playBusy = false;
-        let idx = years.findIndex((y) => y > state.year);
-        if (idx < 0) idx = 0;
-        $("#btnPlay").textContent = "⏸";
-        $("#btnPlay").classList.add("on");
-        playTimer = setInterval(() => {
-          setYear(years[idx]);
-          idx++;
-          if (idx >= years.length) {
-            stopPlay();
-            scheduleHash();
-          }
-        }, 750);
-      }
-
-      async function stepSnap(dir) {
-        stopPlay();
-        const years = await snapYears();
-        const next = dir < 0 ? [...years].reverse().find((y) => y < state.year) : years.find((y) => y > state.year);
-        if (next !== undefined) setYear(next);
       }
 
       function wireSearch() {
@@ -1552,8 +1655,8 @@
                 onPick: () => {
                   state.selected = { type: p.kind, name: p.n, reg: p.reg, alt: p.alt, desc: p.desc, lngLat: p.c };
                   window.geoMap.selectEntityByName(null);
-                  window.geoMap.flyTo(p.c, 6.4);
-                  renderTopCard();
+                  window.geoMap.flyTo(p.c, 5.6);
+                  showSearchPin(p.c, p.n);
                 },
               });
             }
@@ -1595,8 +1698,8 @@
                 onPick: () => {
                   state.selected = { type: "strait", name: s.n, reg: s.reg, desc: s.desc, lngLat: s.c };
                   window.geoMap.selectEntityByName(null);
-                  window.geoMap.flyTo(s.c, 6.4);
-                  renderTopCard();
+                  window.geoMap.flyTo(s.c, 5.0);
+                  showSearchPin(s.c, s.n);
                 },
               });
             }
@@ -1620,7 +1723,9 @@
             li.addEventListener("mousedown", (e) => {
               e.preventDefault();
               revealPanel();
+              clearSearchPin();
               curResults[Number(li.dataset.i)].onPick();
+              if (state.selected) switchTab("sel");
               inp.value = "";
               ul.hidden = true;
             });
@@ -1633,7 +1738,9 @@
           if (e.key === "Enter" && curResults.length) {
             e.preventDefault();
             revealPanel();
+            clearSearchPin();
             curResults[0].onPick();
+            if (state.selected) switchTab("sel");
             inp.value = "";
             inp.blur();
             ul.hidden = true;
@@ -1660,40 +1767,218 @@
         window.addEventListener("mouseup", () => { dragging = false; });
       }
 
+      // ---------- Projeção e 3D: controles com estado ----------
+      function syncProjUI() {
+        $$("#projSeg button").forEach((b) => {
+          const on = b.dataset.proj === state.proj;
+          b.classList.toggle("on", on);
+          b.setAttribute("aria-pressed", String(on));
+        });
+      }
+      function syncSwitch3D() {
+        const b = $("#btn3D");
+        b.classList.toggle("on", state.terrain3D);
+        b.setAttribute("aria-checked", String(state.terrain3D));
+      }
+
+      // ---------- Legenda única, empilhando a de cada camada ligada ----------
+      function renderLegendStack() {
+        const box = $("#legDyn");
+        const C = window.GeoCamadas;
+        if (!box || !C) return;
+        const sw = (arr, cls) => `<div class="leg-sw ${cls || ""}">${arr.map(([c, l]) => `<span><i style="background:${c}"></i>${escapeHtml(l)}</span>`).join("")}</div>`;
+        const parts = [];
+        if (state.clima.v && window.GeoClima) {
+          const leg = window.GeoClima.legenda(state.clima.v, state.clima.m);
+          if (leg.categorias) {
+            parts.push(`<div class="leg-it"><div class="hl-title"><span>${escapeHtml(leg.titulo)}</span></div>${sw(leg.categorias.map((k) => [k.cor, k.code]), "leg-2col")}</div>`);
+          } else {
+            const st = leg.paradas;
+            const last = st.length - 1;
+            const p = (i) => ((i / last) * 100).toFixed(1);
+            const marcas = st.map((_, i) => i).filter((i) => i % 2 === 0 || i === last);
+            parts.push(`<div class="leg-it"><div class="hl-title"><span>${escapeHtml(leg.titulo)}</span><span>${escapeHtml(leg.unidade || "")}</span></div>
+              <div class="hl-bar" style="background:linear-gradient(90deg, ${st.map(([, c], i) => `${c} ${p(i)}%`).join(", ")})"></div>
+              <div class="hl-ticks">${marcas.map((i) => `<span style="left:${p(i)}%;transform:translateX(-${p(i)}%)">${String(st[i][0]).replace("-", "−")}</span>`).join("")}</div></div>`);
+          }
+        }
+        for (const id of C.ativas()) {
+          if (id === "biomas") {
+            parts.push(`<div class="leg-it"><div class="hl-title"><span>Biomas</span></div>${sw(C.legendaBiomas().map((b) => [b[1], b[0]]), "leg-col")}</div>`);
+            continue;
+          }
+          const L = C.legenda(id);
+          if (L) parts.push(`<div class="leg-it"><div class="hl-title"><span>${escapeHtml(L[0])}</span></div>${sw(L[1])}</div>`);
+        }
+        box.innerHTML = parts.join("");
+      }
+
+      // ---------- Menus suspensos ----------
+      function closePops(except) {
+        $$(".mn-pop").forEach((p) => {
+          if (p.id === except) return;
+          p.hidden = true;
+          const t = $(`[data-pop="${p.id}"]`);
+          if (t) t.setAttribute("aria-expanded", "false");
+        });
+      }
+      function wirePops() {
+        $$("[data-pop]").forEach((b) => b.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const p = $("#" + b.dataset.pop);
+          const abrir = p.hidden;
+          closePops();
+          p.hidden = !abrir;
+          b.setAttribute("aria-expanded", String(abrir));
+        }));
+        document.addEventListener("click", (e) => { if (!e.target.closest(".mn-pop")) closePops(); });
+        $$("[data-href]").forEach((b) => b.addEventListener("click", () => goTop(b.dataset.href)));
+      }
+
+      // ---------- Pino e nome do lugar achado na busca ----------
+      function clearSearchPin() {
+        searchPin?.remove();
+        searchPin = null;
+      }
+      function showSearchPin(lngLat, label) {
+        clearSearchPin();
+        if (!lngLat || !window.__geoMap) return;
+        const el = document.createElement("div");
+        el.className = "search-pin";
+        el.innerHTML = `<span class="sp-lbl">${escapeHtml(label)}</span><span class="sp-dot"></span>`;
+        searchPin = new maplibregl.Marker({ element: el, anchor: "bottom" }).setLngLat(lngLat).addTo(window.__geoMap);
+      }
+
+      // ---------- Tour da primeira visita ----------
+      const TOUR = [
+        { alvo: "#mnGo", t: "Ir para", x: "Escolha uma região do mundo ou uma vista 3D, como o Himalaia e os Andes." },
+        { alvo: "#mnMap", t: "Mapa", x: "Troque o mapa-base e a cor do relevo, e ligue a camada de clima, com temperatura e chuva mês a mês." },
+        { alvo: "#mnLay", t: "Camadas", x: "Ligue placas tectônicas, rotas, petróleo, minerais, barragens e mais. O número mostra quantas estão ligadas, e há predefinições e o botão Limpar tudo." },
+        { alvo: "#mapWrap", t: "Clique no mapa", x: "Qualquer ponto abre a ficha do lugar na aba Seleção: altitude, clima e climograma." },
+        { alvo: "#rightPanel", t: "Capítulos e perfis", x: "Na aba Explorar estão os capítulos de Tim Marshall, com paradas guiadas, perfis de terreno prontos e a comparação de rotas marítimas." },
+      ];
+      let tourI = -1;
+      function tourStep(i) {
+        $$(".tour-hl").forEach((e) => e.classList.remove("tour-hl"));
+        if (i >= TOUR.length) {
+          tourI = -1;
+          $("#tour").hidden = true;
+          lsSet("tourDone", true);
+          return;
+        }
+        tourI = i;
+        const s = TOUR[i];
+        $(s.alvo)?.classList.add("tour-hl");
+        $("#tourK").textContent = `Passo ${i + 1} de ${TOUR.length}`;
+        $("#tourT").textContent = s.t;
+        $("#tourX").textContent = s.x;
+        $("#tourNext").textContent = i === TOUR.length - 1 ? "Concluir" : "Próximo";
+        $("#tour").hidden = false;
+      }
+      function wireTour() {
+        $("#tourNext").addEventListener("click", () => tourStep(tourI + 1));
+        $("#tourSkip").addEventListener("click", () => tourStep(TOUR.length));
+        $("#helpTour").addEventListener("click", () => { $("#popHelp").hidden = true; tourStep(0); });
+      }
+
+      // ---------- Perfis de terreno prontos e distância de navegação ----------
+      const PERFIS = [
+        { t: "Planície do Norte Europeu", s: "Berlim a Moscou", pts: [[13.4, 52.5], [21.0, 52.2], [37.6, 55.75]] },
+        { t: "Himalaia", s: "Delhi a Lhasa (Índia ao Tibete)", pts: [[77.2, 28.6], [91.1, 29.65]] },
+        { t: "Andes e Amazônia", s: "Lima a Manaus", pts: [[-77.0, -12.0], [-60.0, -3.1]] },
+        { t: "Andes do Sul", s: "Santiago a Buenos Aires, passando pelo Aconcágua", pts: [[-70.65, -33.45], [-58.4, -34.6]] },
+        { t: "Cáucaso", s: "Mozdok (Rússia) a Tbilisi e Baku", pts: [[44.65, 43.75], [44.8, 41.7], [49.9, 40.4]] },
+        { t: "Zagros", s: "Bagdá a Kermanshah e Teerã", pts: [[44.4, 33.3], [47.1, 34.3], [51.4, 35.7]] },
+        { t: "Planalto etíope", s: "Cartum a Adis Abeba", pts: [[32.5, 15.6], [38.7, 9.0]] },
+      ];
+
+      function ferramentasHTML() {
+        const E = window.GEO_ENERGIA;
+        const aberto = (g) => (state.openGroups.includes(g) ? "open" : "");
+        const r = E.comparar.find((c) => c.id === state.cmpRota.id) || E.comparar[0];
+        return `
+          <details class="cam-det" data-g="perfis" ${aberto("perfis")}><summary><span>Perfis de terreno prontos</span></summary><div class="cam-body">
+            ${PERFIS.map((p, i) => `<button type="button" class="list-item" data-perfil="${i}"><span class="li-main"><strong>${escapeHtml(p.t)}</strong><span>${escapeHtml(p.s)}</span></span><span class="li-badge">Ver</span></button>`).join("")}
+          </div></details>
+          <details class="cam-det" data-g="rotas" ${aberto("rotas")}><summary><span>Distância e tempo de navegação</span></summary><div class="cam-body">
+            <div class="rota-ctl">
+              <select id="selRota" aria-label="Rota">${E.comparar.map((c) => `<option value="${c.id}" ${c.id === r.id ? "selected" : ""}>${escapeHtml(c.titulo)}</option>`).join("")}</select>
+              <label>Velocidade <select id="selVel" aria-label="Velocidade do navio">${[12, 14, 16].map((v) => `<option value="${v}" ${v === state.cmpRota.vel ? "selected" : ""}>${v} nós</option>`).join("")}</select></label>
+              <div><button type="button" class="tb on" id="btnRotaMostrar">Mostrar no mapa</button> <button type="button" class="tb" id="btnRotaLimpar">Tirar do mapa</button></div>
+            </div>
+            ${rotaResultado(r, state.cmpRota.vel)}
+          </div></details>`;
+      }
+
+      function rotaResultado(r, vel) {
+        const C = window.GeoCamadas;
+        const calc = (p) => { const nm = C.distMn(p.pts); return { nm, km: nm * 1.852, d: nm / (vel * 24) }; };
+        const a = calc(r.a);
+        const b = calc(r.b);
+        const nf = (v) => Math.round(v).toLocaleString("pt-BR");
+        const d1 = (v) => v.toFixed(1).replace(".", ",");
+        return `<table class="rota-t"><thead><tr><th></th><th>Milhas náuticas</th><th>Km</th><th>Dias</th></tr></thead><tbody>
+          <tr><td><i style="background:#0f766e"></i>${escapeHtml(r.a.n)}</td><td>${nf(a.nm)}</td><td>${nf(a.km)}</td><td>${d1(a.d)}</td></tr>
+          <tr><td><i style="background:#c2410c"></i>${escapeHtml(r.b.n)}</td><td>${nf(b.nm)}</td><td>${nf(b.km)}</td><td>${d1(b.d)}</td></tr></tbody></table>
+          <p class="rota-x">Se a passagem por <b>${escapeHtml(r.estreito)}</b> fechar, a viagem fica cerca de <b>${nf(b.nm - a.nm)} milhas</b> (${Math.round((b.nm / a.nm - 1) * 100)}%) e <b>${d1(b.d - a.d)} dias</b> mais longa a ${vel} nós.</p>
+          <p class="pl-nota">Estimativa a partir de pontos de passagem simplificados, em linha reta entre eles. Não inclui espera em canais, clima nem desvios de segurança.</p>`;
+      }
+
+      function fitPts(pts, bottom) {
+        const lo = pts.map((p) => p[0]);
+        const la = pts.map((p) => p[1]);
+        window.__geoMap.fitBounds([[Math.min(...lo), Math.min(...la)], [Math.max(...lo), Math.max(...la)]], { padding: { top: 70, bottom: bottom || 80, left: 70, right: 70 }, maxZoom: 7, duration: 900 });
+      }
+
+      function bindFerramentas(pane) {
+        const E = window.GEO_ENERGIA;
+        $$("details.cam-det", pane).forEach((d) => d.addEventListener("toggle", () => {
+          const g = d.dataset.g;
+          const i = state.openGroups.indexOf(g);
+          if (d.open && i < 0) state.openGroups.push(g);
+          if (!d.open && i >= 0) state.openGroups.splice(i, 1);
+        }));
+        $$("[data-perfil]", pane).forEach((b) => b.addEventListener("click", () => {
+          const p = PERFIS[Number(b.dataset.perfil)];
+          window.geoMap.setMeasurePoints(p.pts);
+          showPerfil(p.pts, `${p.t}: ${p.s}`);
+          fitPts(p.pts, 300);
+        }));
+        const rota = () => E.comparar.find((c) => c.id === state.cmpRota.id) || E.comparar[0];
+        $("#selRota", pane)?.addEventListener("change", (e) => { state.cmpRota.id = e.target.value; renderTabPane(); });
+        $("#selVel", pane)?.addEventListener("change", (e) => { state.cmpRota.vel = Number(e.target.value); renderTabPane(); });
+        $("#btnRotaMostrar", pane)?.addEventListener("click", () => {
+          const r = rota();
+          window.GeoCamadas.comparar(r);
+          fitPts([...r.a.pts, ...r.b.pts], 80);
+        });
+        $("#btnRotaLimpar", pane)?.addEventListener("click", () => window.GeoCamadas.comparar(null));
+      }
+
       async function boot() {
         applyTheme(lsGet("Theme", null));
         setFz(fz);
 
-        // Chips de regiões
-        const regBox = $("#regionChips");
-        regBox.innerHTML = window.GEO_DATA.regions
-          .map((r, i) => `<button type="button" class="chip ${i === 0 ? "on" : ""}" data-reg="${r.id}">${escapeHtml(r.label)}</button>`)
-          .join("");
-        $$(".chip", regBox).forEach((btn) => {
-          btn.addEventListener("click", () => {
+        // Menu "Ir para": destinos e vistas 3D
+        {
+          const regs = window.GEO_DATA.regions;
+          const item = (r) => `<button type="button" role="menuitem" data-reg="${r.id}" class="${r.id === state.region ? "on" : ""}">${escapeHtml(r.label)}</button>`;
+          $("#popGo").innerHTML = `<div class="mn-h">Destinos</div>${regs.filter((r) => !(r.pitch > 0)).map(item).join("")}<div class="mn-h">Vistas 3D</div>${regs.filter((r) => r.pitch > 0).map(item).join("")}`;
+          $$("#popGo [data-reg]").forEach((btn) => btn.addEventListener("click", () => {
             setRegion(btn.dataset.reg, true);
             scheduleHash();
-          });
-        });
-
-        // Chips de épocas históricas
-        const eraBox = $("#eraChips");
-        eraBox.innerHTML = window.GEO_DATA.eras
-          .map((e) => `<button type="button" class="chip" data-year="${e.y}" title="${escapeHtml(e.title)}">${escapeHtml(e.label)}</button>`)
-          .join("");
-        $$(".chip", eraBox).forEach((btn) => {
-          btn.addEventListener("click", () => {
-            stopPlay();
-            setYear(Number(btn.dataset.year));
-          });
-        });
+            closePops();
+          }));
+        }
+        syncProjUI();
+        syncSwitch3D();
 
         // Modo de relevo
         $$("#baseModeSeg button").forEach((btn) => {
           btn.classList.toggle("on", btn.dataset.base === state.baseMode);
           btn.addEventListener("click", () => {
             state.baseMode = btn.dataset.base;
-            lsSet("baseMode2", state.baseMode);
+            lsSet("baseMode3", state.baseMode);
             $$("#baseModeSeg button").forEach((b) => b.classList.toggle("on", b === btn));
             refreshMap();
           });
@@ -1702,7 +1987,7 @@
         // Cores do relevo (altitude, vegetação, temperatura média)
         $$("#reliefColorSeg button").forEach((b) => b.addEventListener("click", () => {
           state.reliefColor = b.dataset.rc;
-          lsSet("reliefColor", state.reliefColor);
+          lsSet("reliefColor2", state.reliefColor);
           refreshMap();
         }));
 
@@ -1713,10 +1998,8 @@
             goTop("/");
           }
         });
-        $("#atlasSw").addEventListener("change", (e) => {
-          const v = e.target.value;
-          if (v && v !== "/geografico") goTop(v);
-        });
+        wirePops();
+        wireTour();
 
         // Tema, fonte, ajuda
         $("#fzMinus").addEventListener("click", () => setFz(fz - 0.05));
@@ -1742,16 +2025,16 @@
           window.geoMap.fitWorld();
           scheduleHash();
         });
-        $("#btnProj").addEventListener("click", () => {
-          state.proj = state.proj === "mercator" ? "globe" : "mercator";
+        $$("#projSeg button").forEach((b) => b.addEventListener("click", () => {
+          if (state.proj === b.dataset.proj) return;
+          state.proj = b.dataset.proj;
           window.geoMap.setProjection(state.proj);
-          $("#btnProj").classList.toggle("on", state.proj === "globe");
-          $("#btnProj").textContent = state.proj === "globe" ? "Plano" : "Globo";
-        });
+          syncProjUI();
+        }));
         $("#btn3D").addEventListener("click", () => {
           state.terrain3D = !state.terrain3D;
           window.geoMap.setTerrain3D(state.terrain3D);
-          $("#btn3D").classList.toggle("on", state.terrain3D);
+          syncSwitch3D();
         });
         $("#btnMeasure").addEventListener("click", () => {
           state.measure = !state.measure;
@@ -1775,7 +2058,10 @@
           setClimaMes(Number(b.dataset.m));
         }));
         $("#climaPlay").addEventListener("click", toggleClimaPlay);
-        $("#btnClima").addEventListener("click", () => setClima(state.clima.v ? null : "temp"));
+        $$("#climaOvSeg button").forEach((b) => b.addEventListener("click", () => {
+          stopClimaPlay();
+          setClima(b.dataset.ov);
+        }));
         $("#climaClose").addEventListener("click", () => setClima(null));
         $$("#climaVarSeg button").forEach((b) => b.addEventListener("click", () => {
           if (b.dataset.v === "koppen") stopClimaPlay();
@@ -1783,9 +2069,15 @@
         }));
 
         // Painel lateral
-        $("#btnChaptersQuick")?.addEventListener("click", () => {
+        $("#mnLay").addEventListener("click", () => {
+          closePops();
           setPanel(true);
-          switchTab("chapters");
+          switchTab("layers");
+        });
+        $("#btnCredits").addEventListener("click", () => {
+          const h = $("#attrHud");
+          h.hidden = !h.hidden;
+          $("#btnCredits").setAttribute("aria-expanded", String(!h.hidden));
         });
         $("#rightTab").addEventListener("click", () => {
           setPanel(document.body.classList.contains("panel-closed"));
@@ -1793,15 +2085,6 @@
         $$(".r-tabs button").forEach((btn) => {
           btn.addEventListener("click", () => switchTab(btn.dataset.tab));
         });
-
-        // Linha do tempo
-        $("#yearSlider").addEventListener("input", (e) => {
-          stopPlay();
-          setYear(Number(e.target.value));
-        });
-        $("#btnPlay").addEventListener("click", togglePlay);
-        $("#btnPrevSnap").addEventListener("click", () => stepSnap(-1));
-        $("#btnNextSnap").addEventListener("click", () => stepSnap(1));
 
         // Setas mudam de parada no modo capítulo (captura: antes do teclado do MapLibre)
         window.addEventListener("keydown", (e) => {
@@ -1825,10 +2108,10 @@
           if (e.key === "/") {
             e.preventDefault();
             $("#q").focus();
-          } else if (e.key === " ") {
-            e.preventDefault();
-            togglePlay();
           } else if (e.key === "Escape") {
+            clearSearchPin();
+            closePops();
+            if (!$("#tour").hidden) tourStep(TOUR.length);
             $("#popHelp").hidden = true;
             $("#popCompare").hidden = true;
             if (document.body.classList.contains("presenting")) setPresent(false);
@@ -1870,15 +2153,11 @@
         window.geoMap.setTerrainExag(state.terrainExag);
         const initInfo = await window.geoMap.init("map", {
           initialState: state,
-          onClioReady(years) {
-            clioYears = years;
-          },
           onDataUpdated(info) {
             if (info) {
               mapInfo = info;
-              updateTimeUI();
               renderTopCard();
-              if (state.tab === "polities") renderTabPane();
+              if (state.tab === "geo") renderTabPane();
             }
           },
           getFlyOffset() {
@@ -1904,9 +2183,11 @@
           },
           onSelect(sel) {
             state.selected = sel;
-            if (sel) revealPanel();
-            renderTopCard();
-            if (sel) $("#rightPanel").scrollTop = 0;
+            if (sel) {
+              revealPanel();
+              switchTab("sel");
+              $("#rightPanel").scrollTop = 0;
+            } else renderTopCard();
           },
           onMeasureChange({ points, totalKm }) {
             $("#measureHud").hidden = !state.measure && !points.length;
@@ -1921,7 +2202,6 @@
 
         if (initInfo) {
           mapInfo = initInfo;
-          updateTimeUI();
           renderTopCard();
         }
 
@@ -1934,6 +2214,7 @@
         }
         hashReady = true;
         scheduleHash();
+        if (!lsGet("tourDone", false) && !state.activeChapter && !location.hash) setTimeout(() => tourStep(0), 900);
 
         window.addEventListener("message", (e) => {
           if (e.origin !== location.origin || e.source !== window.parent || e.data?.atlas !== "goto") return;

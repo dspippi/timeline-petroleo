@@ -46,9 +46,36 @@
     { g: "Clima", id: "mon_v", nome: "Monção de verão (esquema)", nota: "Ventos úmidos de jun a set; traçado didático" },
     { g: "Clima", id: "mon_i", nome: "Monção de inverno (esquema)", nota: "Ventos secos de dez a mar; traçado didático" },
     { g: "Sociedade", id: "cidades", nome: "Cidades com 1 milhão ou mais", nota: "População urbana (Natural Earth)" },
-    { g: "Sociedade", id: "populacao", nome: "Concentração urbana (mapa de calor)", nota: "Localidades com 100 mil ou mais habitantes" },
+    { g: "Sociedade", id: "populacao", nome: "Densidade populacional urbana", nota: "Localidades com 100 mil ou mais habitantes; escala de uma cor (roxo)" },
     { g: "Sociedade", id: "luzes", nome: "Luzes noturnas (2016)", nota: "NASA Black Marble; cobre o mapa, reduza a opacidade do relevo se quiser" },
+    { g: "Energia", id: "petroleo", nome: "Petróleo e gás: campos e terminais", nota: "Seleção editorial de lugares conhecidos; coordenadas aproximadas" },
+    { g: "Energia", id: "rotaNorte", nome: "Rota do Mar do Norte (Ártico)", nota: "Traçado esquemático entre Murmansk e o Estreito de Bering" },
+    { g: "Energia", id: "minerais", nome: "Minerais críticos: lítio, cobre, terras raras, urânio", nota: "Seleção editorial de minas e salares; coordenadas aproximadas" },
+    { g: "Energia", id: "barragens", nome: "Grandes barragens", nota: "Hidrelétricas e reservatórios de peso geopolítico" },
+    { g: "Água", id: "transf", nome: "Rios que cruzam fronteiras", nota: "Nilo, Tigre e Eufrates, Indo, Mekong, Ganges, Danúbio, Congo e Níger" },
   ];
+  // legendas da pilha única do mapa: [cor, rótulo]
+  const LEG = {
+    placas: ["Placas tectônicas", [["#d62828", "Subducção"], ["#f77f00", "Outros limites"]]],
+    terremotos: ["Terremotos (profundidade)", [["#e63946", "até 70 km"], ["#f4a261", "70 a 300 km"], ["#2a9d8f", "300 a 700 km"], ["#3a0ca3", "mais de 700 km"]]],
+    vulcoes: ["Vulcões do Holoceno", [["#ff4d00", "Vulcão"]]],
+    gelo: ["Geleiras e mantos de gelo", [["#e8f6ff", "Gelo"]]],
+    geloMar: ["Gelo marinho", [["#ffffff", "Borda com 15% ou mais de gelo"]]],
+    correntes: ["Correntes oceânicas", [["#e4572e", "Quente"], ["#2a6fdb", "Fria"]]],
+    rotas: ["Rotas marítimas", [["#0b3d91", "Rota (esquema)"]]],
+    zee: ["Zonas econômicas exclusivas", [["#0a6fb0", "Acordada"], ["#d62828", "Disputada"], ["#8e44ad", "Regime conjunto"]]],
+    portos: ["Portos", [["#0b3d91", "Porto"]]],
+    mon_v: ["Monção de verão", [["#0a8f6a", "Ventos úmidos"]]],
+    mon_i: ["Monção de inverno", [["#b5651d", "Ventos secos"]]],
+    cidades: ["Cidades de 1 milhão ou mais", [["#ffb703", "Cidade"]]],
+    populacao: ["Densidade populacional urbana", [["#cbbeeb", "Baixa"], ["#9e88d6", "Média"], ["#6a51a3", "Alta"], ["#3f007d", "Muito alta"]]],
+    luzes: ["Luzes noturnas (2016)", [["#f5d76e", "Luz elétrica"]]],
+    petroleo: ["Petróleo e gás", [["#7c2d12", "Campo de petróleo"], ["#0e7490", "Campo de gás"], ["#b45309", "Terminal"], ["#6d28d9", "Polo de refino e comércio"]]],
+    rotaNorte: ["Rota do Mar do Norte", [["#0369a1", "Rota (esquema)"]]],
+    minerais: ["Minerais críticos", [["#0d9488", "Lítio"], ["#c2410c", "Cobre"], ["#be185d", "Terras raras"], ["#65a30d", "Urânio"], ["#475569", "Níquel e cobalto"], ["#a16207", "Nióbio"]]],
+    barragens: ["Grandes barragens", [["#1e3a8a", "Barragem"]]],
+    transf: ["Rios que cruzam fronteiras", [["#0e7490", "Cores por rio"]]],
+  };
   const IDS = {
     placas: ["cam-placas-l"],
     terremotos: ["cam-quake"],
@@ -65,6 +92,11 @@
     cidades: ["cam-cid", "cam-cid-t"],
     populacao: ["cam-pop"],
     luzes: ["cam-luzes"],
+    petroleo: ["cam-pet", "cam-pet-t"],
+    rotaNorte: ["cam-rnorte-c", "cam-rnorte-l", "cam-rnorte-t"],
+    minerais: ["cam-min", "cam-min-t"],
+    barragens: ["cam-bar", "cam-bar-t"],
+    transf: ["cam-transf-c", "cam-transf-l", "cam-transf-t"],
   };
 
   // ---------- carregamento ----------
@@ -84,6 +116,7 @@
   const dadosGelo = () => script("gelo_marinho.js?v=1", "GEO_GELO");
   const dadosZee = () => script("zee_data.js?v=1", "GEO_ZEE");
   const dadosEsq = () => script("esquemas.js?v=1", "GEO_ESQUEMAS");
+  const dadosEne = () => script("energia_data.js?v=1", "GEO_ENERGIA");
 
   // grade de biomas 3600 × 1800 (0,1°), linha 0 = 90°N
   let gradeBioma = null;
@@ -199,6 +232,7 @@
     if (id === "geloMar") await dadosGelo();
     if (id === "zee") await dadosZee();
     if (["correntes", "rotas", "mon_v", "mon_i"].includes(id)) await dadosEsq();
+    if (["petroleo", "rotaNorte", "minerais", "barragens", "transf"].includes(id)) await dadosEne();
     const D = window.GEO_CAMADAS;
 
     if (id === "placas" && !map.getLayer("cam-placas-l")) {
@@ -263,7 +297,7 @@
           "heatmap-intensity": ["interpolate", ["linear"], ["zoom"], 1, 0.7, 6, 2.2],
           "heatmap-radius": ["interpolate", ["linear"], ["zoom"], 1, 7, 4, 20, 8, 38],
           "heatmap-opacity": 0.85,
-          "heatmap-color": ["interpolate", ["linear"], ["heatmap-density"], 0, "rgba(255,255,178,0)", 0.15, "rgba(254,217,118,0.55)", 0.4, "rgba(253,141,60,0.75)", 0.7, "rgba(240,59,32,0.85)", 1, "rgba(150,0,38,0.95)"],
+          "heatmap-color": ["interpolate", ["linear"], ["heatmap-density"], 0, "rgba(237,233,250,0)", 0.15, "rgba(203,190,235,0.5)", 0.4, "rgba(158,136,214,0.7)", 0.7, "rgba(106,81,163,0.85)", 1, "rgba(63,0,125,0.95)"],
         },
       }, antes());
     }
@@ -326,6 +360,68 @@
         paint: { "text-color": "#0b3d91", "text-halo-color": "rgba(255,255,255,0.95)", "text-halo-width": 1.8 },
       });
     }
+    if (id === "petroleo" && !map.getLayer("cam-pet")) {
+      const E = window.GEO_ENERGIA;
+      fonte("cam-pet", fc(E.petroleo.map((p) => pt([p[0], p[1]], { n: p[2], t: p[3], p: p[4], d: p[5] }))));
+      map.addLayer({
+        id: "cam-pet", type: "circle", source: "cam-pet",
+        paint: {
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 3.6, 6, 7],
+          "circle-color": ["match", ["get", "t"], "p", "#7c2d12", "g", "#0e7490", "t", "#b45309", "#6d28d9"],
+          "circle-stroke-color": "#fff", "circle-stroke-width": 1.4,
+        },
+      });
+      map.addLayer({ id: "cam-pet-t", type: "symbol", source: "cam-pet", minzoom: 3.6, ...texto("n", "#4a1d0c", 10.5, 0.9) });
+    }
+    if (id === "minerais" && !map.getLayer("cam-min")) {
+      const E = window.GEO_ENERGIA;
+      fonte("cam-min", fc(E.minerais.map((p) => pt([p[0], p[1]], { n: p[2], k: p[3], p: p[4], d: p[5] }))));
+      map.addLayer({
+        id: "cam-min", type: "circle", source: "cam-min",
+        paint: {
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 3.6, 6, 7],
+          "circle-color": ["match", ["get", "k"], "li", "#0d9488", "cu", "#c2410c", "tr", "#be185d", "u", "#65a30d", "ni", "#475569", "#a16207"],
+          "circle-stroke-color": "#fff", "circle-stroke-width": 1.4,
+        },
+      });
+      map.addLayer({ id: "cam-min-t", type: "symbol", source: "cam-min", minzoom: 3.6, ...texto("n", "#1f2937", 10.5, 0.9) });
+    }
+    if (id === "barragens" && !map.getLayer("cam-bar")) {
+      const E = window.GEO_ENERGIA;
+      fonte("cam-bar", fc(E.barragens.map((p) => pt([p[0], p[1]], { n: p[2], p: p[3], d: p[4] }))));
+      map.addLayer({
+        id: "cam-bar", type: "circle", source: "cam-bar",
+        paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 3.4, 6, 6.5], "circle-color": "#1e3a8a", "circle-stroke-color": "#bfdbfe", "circle-stroke-width": 1.6 },
+      });
+      map.addLayer({ id: "cam-bar-t", type: "symbol", source: "cam-bar", minzoom: 3.6, ...texto("n", "#1e3a8a", 10.5, 0.9) });
+    }
+    if (id === "rotaNorte" && !map.getLayer("cam-rnorte-l")) {
+      const E = window.GEO_ENERGIA;
+      fonte("cam-rnorte", fc(E.rotaNorte.map((c) => linha(c, { n: "Rota do Mar do Norte", d: E.rotaNorteNota }))));
+      map.addLayer({ id: "cam-rnorte-c", type: "line", source: "cam-rnorte", paint: { "line-color": "#ffffff", "line-width": 5, "line-opacity": 0.75 } });
+      map.addLayer({ id: "cam-rnorte-l", type: "line", source: "cam-rnorte", paint: { "line-color": "#0369a1", "line-width": 2.4, "line-dasharray": [2, 1.2] } });
+      map.addLayer({
+        id: "cam-rnorte-t", type: "symbol", source: "cam-rnorte", minzoom: 2.2,
+        layout: { "symbol-placement": "line", "text-field": ["get", "n"], "text-font": FONT, "text-size": 11 },
+        paint: { "text-color": "#0369a1", "text-halo-color": "rgba(255,255,255,0.95)", "text-halo-width": 1.8 },
+      });
+    }
+    if (id === "transf" && !map.getLayer("cam-transf-l")) {
+      const E = window.GEO_ENERGIA;
+      const H = window.GEO_HIDRO?.rivers || {};
+      const feats = E.transf.filter((r) => H[r.id]).map((r) => ({
+        type: "Feature", properties: { n: r.n, c: r.c, d: r.d },
+        geometry: { type: "MultiLineString", coordinates: H[r.id].l },
+      }));
+      fonte("cam-transf", fc(feats));
+      map.addLayer({ id: "cam-transf-c", type: "line", source: "cam-transf", paint: { "line-color": "#ffffff", "line-width": ["interpolate", ["linear"], ["zoom"], 1, 3.6, 6, 7], "line-opacity": 0.8 }, layout: { "line-join": "round" } });
+      map.addLayer({ id: "cam-transf-l", type: "line", source: "cam-transf", paint: { "line-color": ["get", "c"], "line-width": ["interpolate", ["linear"], ["zoom"], 1, 2, 6, 4.2] }, layout: { "line-join": "round" } });
+      map.addLayer({
+        id: "cam-transf-t", type: "symbol", source: "cam-transf", minzoom: 2.4,
+        layout: { "symbol-placement": "line", "text-field": ["get", "n"], "text-font": FONT, "text-size": 11.5 },
+        paint: { "text-color": ["get", "c"], "text-halo-color": "rgba(255,255,255,0.95)", "text-halo-width": 1.8 },
+      });
+    }
     for (const [mid, pre, cor, idx] of [["mon_v", "cam-monv", "#0a8f6a", 0], ["mon_i", "cam-moni", "#b5651d", 1]]) {
       if (id === mid && !map.getLayer(pre + "-l")) {
         const e = window.GEO_ESQUEMAS.monsoes[idx];
@@ -348,16 +444,44 @@
     if (map.getLayer("cam-quake")) map.setFilter("cam-quake", [">=", ["get", "m"], ESTADO.magMin]);
   }
 
+  // ---------- comparação de rotas (distância e tempo de navegação) ----------
+  let cmpAtual = null;
+  const RAIO_MN = 6371 / 1.852;
+  function distMn(pts) {
+    let s = 0;
+    const r = Math.PI / 180;
+    for (let i = 1; i < pts.length; i++) {
+      const [a, b] = [pts[i - 1], pts[i]];
+      const x = Math.sin(((b[1] - a[1]) * r) / 2) ** 2 + Math.cos(a[1] * r) * Math.cos(b[1] * r) * Math.sin(((b[0] - a[0]) * r) / 2) ** 2;
+      s += 2 * RAIO_MN * Math.asin(Math.sqrt(x));
+    }
+    return s;
+  }
+  function desenharCmp() {
+    if (!map || !map.getStyle()) return;
+    for (const l of ["cam-cmp-b", "cam-cmp-a", "cam-cmp-t"]) if (map.getLayer(l)) map.removeLayer(l);
+    if (!cmpAtual) { if (map.getSource("cam-cmp")) map.getSource("cam-cmp").setData(fc([])); return; }
+    fonte("cam-cmp", fc([linha(cmpAtual.b.pts, { n: cmpAtual.b.n, k: "b" }), linha(cmpAtual.a.pts, { n: cmpAtual.a.n, k: "a" })]));
+    map.addLayer({ id: "cam-cmp-b", type: "line", source: "cam-cmp", filter: ["==", ["get", "k"], "b"], paint: { "line-color": "#c2410c", "line-width": 3, "line-dasharray": [2, 1.3] } });
+    map.addLayer({ id: "cam-cmp-a", type: "line", source: "cam-cmp", filter: ["==", ["get", "k"], "a"], paint: { "line-color": "#0f766e", "line-width": 3.4 } });
+    map.addLayer({
+      id: "cam-cmp-t", type: "symbol", source: "cam-cmp", minzoom: 1.5,
+      layout: { "symbol-placement": "line", "text-field": ["get", "n"], "text-font": FONT, "text-size": 11.5 },
+      paint: { "text-color": ["match", ["get", "k"], "a", "#0f766e", "#c2410c"], "text-halo-color": "rgba(255,255,255,0.95)", "text-halo-width": 1.8 },
+    });
+  }
+
   async function refazer() {
     if (!map) return;
     const ligados = CATALOGO.filter((c) => ESTADO.on[c.id]);
-    if (!ligados.length) return;
+    if (!ligados.length) { desenharCmp(); return; }
     for (const c of ligados) { try { await montar(c.id); } catch { /* arquivo indisponível: pula a camada */ } }
     aplicarVis();
+    desenharCmp();
   }
 
   // ---------- dicas ao passar o mouse ----------
-  const CAMADAS_HOVER = ["cam-quake", "cam-volc", "cam-porto", "cam-cid", "cam-placas-l", "cam-zee-l", "cam-corr-l", "cam-corr-p", "cam-rota-l", "cam-monv-l", "cam-monv-p", "cam-moni-l", "cam-moni-p"];
+  const CAMADAS_HOVER = ["cam-pet", "cam-min", "cam-bar", "cam-rnorte-l", "cam-transf-l", "cam-quake", "cam-volc", "cam-porto", "cam-cid", "cam-placas-l", "cam-zee-l", "cam-corr-l", "cam-corr-p", "cam-rota-l", "cam-monv-l", "cam-monv-p", "cam-moni-l", "cam-moni-p"];
   function dica(e) {
     if (!tip) {
       tip = document.createElement("div");
@@ -381,10 +505,15 @@
     else if (id === "cam-zee-l") {
       const k = p.k === "c" ? "Disputado ou sem acordo" : p.k === "j" ? "Regime conjunto" : "Limite acordado ou de 200 milhas";
       h = `<b>${p.n}</b><br>${k} · ${p.t}`;
-    } else if (id === "cam-corr-l" || id === "cam-corr-p") h = `<b>${p.n}</b> · corrente ${p.t === "q" ? "quente" : "fria"}<br>${p.d}`;
+    } else if (id === "cam-pet") h = `<b>${p.n}</b><br>${{ p: "Campo de petróleo", g: "Campo de gás", t: "Terminal", h: "Polo de refino e comércio" }[p.t]} · ${p.p}<br>${p.d}<br><i>${window.GEO_ENERGIA.aviso}</i>`;
+    else if (id === "cam-min") h = `<b>${p.n}</b><br>${{ li: "Lítio", cu: "Cobre", tr: "Terras raras", u: "Urânio", ni: "Níquel e cobalto", nb: "Nióbio" }[p.k]} · ${p.p}<br>${p.d}<br><i>${window.GEO_ENERGIA.aviso}</i>`;
+    else if (id === "cam-bar") h = `<b>Barragem ${p.n}</b><br>${p.p}<br>${p.d}`;
+    else if (id === "cam-rnorte-l") h = `<b>${p.n}</b><br>${p.d}`;
+    else if (id === "cam-transf-l") h = `<b>${p.n}</b><br>${p.d}`;
+    else if (id === "cam-corr-l" || id === "cam-corr-p") h = `<b>${p.n}</b> · corrente ${p.t === "q" ? "quente" : "fria"}<br>${p.d}`;
     else if (id === "cam-rota-l" || /^cam-mon/.test(id)) h = `<b>${p.n}</b><br>${p.d}`;
     else { tip.hidden = true; return; }
-    tip.innerHTML = h + (/(corr|rota|mon)/.test(id) ? `<br><i>${window.GEO_ESQUEMAS.aviso}</i>` : "");
+    tip.innerHTML = h + (/(corr|cam-rota|mon)/.test(id) ? `<br><i>${window.GEO_ESQUEMAS.aviso}</i>` : "");
     tip.hidden = false;
     map.getCanvas().style.cursor = "pointer";
     const r = map.getCanvas().getBoundingClientRect();
@@ -407,10 +536,19 @@
       f.luzes = "NASA GIBS, VIIRS Black Marble";
       f.populacao = f.pop || "Natural Earth 10m, população urbana";
       f.correntes = f.rotas = f.mon_v = f.mon_i = "traçados esquemáticos do atlas";
+      f.petroleo = f.minerais = f.barragens = f.rotaNorte = "seleção editorial do atlas (coordenadas aproximadas)";
+      f.transf = "Natural Earth 1:10m (rios)";
       return f;
     },
     estado: () => ESTADO,
     ativas: () => CATALOGO.filter((c) => ESTADO.on[c.id]).map((c) => c.id),
+    legenda: (id) => LEG[id] || null,
+    distMn,
+    comparar(c) { cmpAtual = c; desenharCmp(); },
+    async limpar() {
+      for (const c of CATALOGO) if (ESTADO.on[c.id]) ESTADO.on[c.id] = false;
+      aplicarVis();
+    },
     biomaEm,
     init(m, salvo) {
       map = m;

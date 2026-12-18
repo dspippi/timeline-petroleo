@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import GeograficoFrame from "@/components/GeograficoFrame";
 
-const titulo = "Atlas Geográfico Mundial — Relevo, Topologia e Fronteiras Históricas";
+const titulo = "Atlas Geográfico Mundial — Relevo, Topologia e Fronteiras Atuais";
 const descricao =
-  "Mapa-múndi geográfico interativo com relevo hipsométrico, sombreamento SRTM, terreno 3D, Top-O-Map, acidentes físicos (cordilheiras, picos, rios, estreitos) e fronteiras históricas de 1299 até hoje.";
+  "Mapa-múndi geográfico interativo com relevo hipsométrico, sombreamento SRTM, terreno 3D, Top-O-Map, acidentes físicos (cordilheiras, picos, rios, estreitos), clima, energia e fronteiras atuais.";
 
 export const metadata: Metadata = {
   title: titulo,
