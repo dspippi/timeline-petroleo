@@ -239,7 +239,7 @@
   <script src="lugar.js"></script>
   <script src="energia_data.js"></script>
   <script src="camadas.js?v=3"></script>
-  <script src="ml.js?v=5"></script>
+  <script src="ml.js?v=6"></script>
   <script>
     (() => {
       "use strict";
@@ -262,7 +262,7 @@
       const state = {
         year: 2026,
         baseMode: lsGet("baseMode5", "esri-physical"),
-        altOv: lsGet("altOv", "off"),
+        altOv: lsGet("altOv", "niveis"),
         reliefColor: lsGet("reliefColor2", "altitude"),
         reliefExag: lsGet("reliefExag", 0.6),
         hideSeabed: lsGet("hideSeabed", true),
@@ -1397,8 +1397,6 @@ const kindLabels = {
         const C = window.GeoCamadas;
         await C.limpar();
         lsSet("camadas", C.exportar());
-        state.altOv = "off";
-        lsSet("altOv", "off");
         state.altFiltro = { modo: "off", m: 4000 };
         state.hideSeabed = true;
         lsSet("hideSeabed", true);
@@ -1817,7 +1815,7 @@ const kindLabels = {
           const L = window.geoMap.altOvLegenda();
           const fm = (v) => v.toLocaleString("pt-BR");
           if (state.altOv === "niveis") {
-            parts.push(`<div class="leg-it"><div class="hl-title"><span>Altitude em níveis</span><span>metros</span></div>${sw(L.niveis.map(([lo, hi, c]) => [c, hi >= 9000 ? "> " + fm(lo) : fm(lo) + "–" + fm(hi)]), "leg-2col")}</div>`);
+            parts.push(`<div class="leg-it"><div class="hl-title"><span>Altitude em níveis</span><span>metros</span></div>${sw(L.niveis.map(([lo, hi, c]) => [c, hi >= 9000 ? "> " + fm(lo) : fm(lo) + "–" + fm(hi) + " m"]), "leg-col")}</div>`);
           } else {
             const st = L.cores;
             const last = st.length - 1;

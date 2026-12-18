@@ -2048,7 +2048,7 @@
 
     map.on("mousemove", (e) => {
       if (callbacks.onCoords) {
-        callbacks.onCoords(e.lngLat.lat, e.lngLat.lng);
+        callbacks.onCoords(e.lngLat.lat, e.lngLat.wrap().lng);
       }
       if (measureMode) {
         setHover(null);
@@ -2107,7 +2107,7 @@
         const terr = polityAt(e.point);
         const histNow = lastHistY !== null;
         callbacks.onPlace({
-          lngLat: [e.lngLat.lng, e.lngLat.lat],
+          lngLat: [e.lngLat.wrap().lng, e.lngLat.lat],
           territorio: terr ? { nome: terr.properties.n || terr.properties.name, hist: histNow, ano: histNow ? lastHistY : lastState?.year || 2026 } : null,
         });
       }
@@ -2128,7 +2128,7 @@
             len: p.len,
             maxAlt: p.maxAlt,
             desc: p.desc,
-            lngLat: [e.lngLat.lng, e.lngLat.lat],
+            lngLat: [e.lngLat.wrap().lng, e.lngLat.lat],
           });
         }
         return;
@@ -2150,7 +2150,7 @@
             name,
             year: useHist ? lastHistY : lastState?.year || 2026,
             iso: p.iso,
-            lngLat: [e.lngLat.lng, e.lngLat.lat],
+            lngLat: [e.lngLat.wrap().lng, e.lngLat.lat],
           });
         }
         return;
@@ -2207,7 +2207,7 @@
         style: createStyle(),
         bounds: WORLD_BOUNDS,
         fitBoundsOptions: { padding: 4 },
-        renderWorldCopies: false, // uma cópia só do planeta
+        renderWorldCopies: true, // mapa contínuo: dá para girar além de ±180° (Rússia → Alasca → EUA)
         minZoom: minZoomFor(document.getElementById(containerId)),
         maxZoom: 13,
         maxPitch: 70,
