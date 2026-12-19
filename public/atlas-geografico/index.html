@@ -770,7 +770,8 @@
           hoverTimer = null;
           const [la, lo] = hoverPos;
           const seq = ++hoverSeq;
-          const z = Math.min(11, Math.max(2, Math.floor(window.__geoMap?.getZoom?.() ?? 2) + 1));
+          // mosaico 2 níveis mais fino que o zoom da tela (pixel do relevo = ¼ do pixel da tela); no zoom máximo usa o nível 11 (≈ 75 m)
+          const z = Math.min(11, Math.max(3, Math.floor(window.__geoMap?.getZoom?.() ?? 2) + 2));
           const [alt, bioma] = await Promise.all([window.GeoLugar.altitude(lo, la, z), window.GeoCamadas.biomaEm(lo, la).catch(() => null), window.GeoRegioes.carregar()]);
           if (seq !== hoverSeq) return;
           hoverDados = { alt, bioma, regiao: window.GeoRegioes.em(lo, la) };

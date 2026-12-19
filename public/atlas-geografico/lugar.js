@@ -39,9 +39,13 @@
     const tx = Math.floor(fx), ty = Math.min(n - 1, Math.floor(fy));
     const d = await lerMosaico(zz, tx, ty);
     if (!d) return null;
-    const px = Math.min(255, Math.floor((fx - tx) * 256)), py = Math.min(255, Math.floor((fy - ty) * 256));
-    const i = (py * 256 + px) * 4;
-    return Math.round(d[i] * 256 + d[i + 1] + d[i + 2] / 256 - 32768);
+    // interpolação bilinear entre os 4 pixels vizinhos (o centro de cada pixel é o ponto de amostra): evita o "degrau" de um pixel
+    const gx = Math.max(0, Math.min(255, (fx - tx) * 256 - 0.5)), gy = Math.max(0, Math.min(255, (fy - ty) * 256 - 0.5));
+    const x0 = Math.floor(gx), y0 = Math.floor(gy), x1 = Math.min(255, x0 + 1), y1 = Math.min(255, y0 + 1);
+    const el = (x, y) => { const i = (y * 256 + x) * 4; return d[i] * 256 + d[i + 1] + d[i + 2] / 256 - 32768; };
+    const ax = gx - x0, ay = gy - y0;
+    const v = el(x0, y0) * (1 - ax) * (1 - ay) + el(x1, y0) * ax * (1 - ay) + el(x0, y1) * (1 - ax) * ay + el(x1, y1) * ax * ay;
+    return Math.round(v);
   }
 
   // ---------- Perfil topográfico ----------

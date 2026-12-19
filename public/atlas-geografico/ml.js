@@ -1314,22 +1314,7 @@
         },
 
         // Cordilheiras (traçado topológico estilizado)
-        // as cadeias maiores aparecem sempre; as menores (mn = 1) só a partir do zoom 3
-        ...[["ranges-l", 0, 1.2], ["ranges-l-min", 1, 3]].map(([id, menor, minzoom]) => ({
-          id,
-          type: "line",
-          source: "ranges",
-          minzoom,
-          filter: menor ? ["==", ["get", "mn"], 1] : ["!=", ["get", "mn"], 1],
-          layout: { "line-cap": "round", "line-join": "round" },
-          paint: {
-            "line-color": dark ? "#f59e0b" : "#7c2d12",
-            "line-width": ["interpolate", ["linear"], ["zoom"], 1.2, 1.8, 5, 3.0],
-            "line-dasharray": [2.2, 1.6],
-            "line-opacity": menor ? 0.6 : 0.75,
-          },
-        })),
-
+        // Cordilheiras: sem traçado fixo no mapa (só o rótulo); o contorno aparece no realce ao passar o mouse
         // Destaque de capítulos geopolíticos (rotas, corredores e barreiras)
         {
           id: "chapter-l-halo",
@@ -2201,7 +2186,7 @@
     setVis("grat-spec-l", Boolean(L.graticule));
     setVis("grat-lab-t", Boolean(L.graticule));
     setVis("seas-t", Boolean(L.seas) && !isTopoFull);
-    for (const id of ["ranges-l", "ranges-l-min", "ranges-t", "ranges-t-min"]) setVis(id, Boolean(L.ranges));
+    for (const id of ["ranges-t", "ranges-t-min"]) setVis(id, Boolean(L.ranges));
     setVis("rivers-l", Boolean(L.rivers));
     setVis("rivers-t", Boolean(L.rivers));
     for (const id of ["rivers-sec-2_5", "rivers-sec-3_8", "rivers-sec-5", "rivers-sec-t", "rivers-sec-t-maj"]) setVis(id, Boolean(L.rivers));
@@ -2238,7 +2223,7 @@
     const pickLayers = [
       "chapter-p", "chapter-l", "chapter-l-barrier",
       "peaks-i", "straits-i", "phys-reg-t",
-      "ranges-l", "ranges-l-min", "ranges-t", "ranges-t-min", "rivers-l", "rivers-t",
+      "ranges-t", "ranges-t-min", "rivers-l", "rivers-t",
       "rivers-sec-2_5", "rivers-sec-3_8", "rivers-sec-5", "rivers-sec-t", "rivers-sec-t-maj",
       "lakes-t", "seas-t", "lakes-f", "grat-spec-l",
     ];
