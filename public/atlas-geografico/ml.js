@@ -2457,6 +2457,17 @@
       });
 
       window.__geoMap = map;
+      // preferência do sistema por menos movimento: voos e zooms viram saltos
+      {
+        const reduz = window.matchMedia("(prefers-reduced-motion: reduce)");
+        for (const [nome, i] of [["flyTo", 0], ["easeTo", 0], ["fitBounds", 1], ["zoomTo", 1], ["panTo", 1]]) {
+          const orig = map[nome].bind(map);
+          map[nome] = (...args) => {
+            if (reduz.matches) args[i] = { ...(args[i] || {}), duration: 0 };
+            return orig(...args);
+          };
+        }
+      }
       // mapa-base externo (Esri, OpenTopoMap) fora do ar: depois de várias falhas seguidas, avisa uma vez por fonte
       {
         const BASES_EXT = ["esri-phys", "esri-img", "topo-rel", "topo-full"];

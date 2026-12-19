@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Atlas Geográfico Mundial — Relevo, Topologia e Fronteiras Atuais</title>
   <link rel="preload" href="fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="tema.css?v=8" />
+  <link rel="stylesheet" href="tema.css?v=10" />
 </head>
 <body class="sheet-half">
   <header id="hdr">
@@ -98,7 +98,7 @@
         </div>
       </div>
     </aside>
-    <div id="splitR" role="separator" aria-orientation="vertical" title="Arraste para redimensionar o painel"></div>
+    <div id="splitR" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Largura do painel" aria-valuemin="340" aria-valuemax="560" aria-valuenow="340" title="Arraste ou use as setas ← → para redimensionar o painel"></div>
 
     <section id="mapWrap" aria-label="Mapa geográfico interativo">
       <div id="map"></div>
@@ -275,7 +275,7 @@
   <script src="regioes.js"></script>
   <script src="energia_data.js"></script>
   <script src="camadas.js?v=6"></script>
-  <script src="ml.js?v=15"></script>
+  <script src="ml.js?v=16"></script>
   <script src="textorico.js?v=2"></script>
   <script src="didatica.js?v=2"></script>
   <script src="desenho.js?v=4"></script>
@@ -445,6 +445,27 @@
         return best;
       }
 
+      // Grupos de rádio (role=radiogroup): só o marcado entra na ordem de Tab; ← → ↑ ↓ trocam a escolha
+      function sincronizarRadios() {
+        $$('[role="radiogroup"]').forEach((g) => {
+          const rs = $$('[role="radio"]', g);
+          const marcado = rs.find((r) => r.getAttribute("aria-checked") === "true") || rs[0];
+          rs.forEach((r) => r.setAttribute("tabindex", r === marcado ? "0" : "-1"));
+        });
+      }
+      document.addEventListener("keydown", (e) => {
+        const r = e.target.closest?.('[role="radio"]');
+        if (!r || !["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
+        const rs = $$('[role="radio"]', r.closest('[role="radiogroup"]')).filter((x) => !x.hidden && x.offsetParent !== null);
+        const i = rs.indexOf(r);
+        const j = (i + (e.key === "ArrowLeft" || e.key === "ArrowUp" ? rs.length - 1 : 1)) % rs.length;
+        e.preventDefault();
+        rs[j].focus();
+        rs[j].click();
+        sincronizarRadios();
+        rs[j].focus();
+      });
+
       function syncAttribution() {
         const isTopo = state.baseMode === "topo" || state.baseMode === "topo-relief";
         const rcor = state.baseMode === "natural" ? state.reliefColor : null;
@@ -455,6 +476,7 @@
         $$("#climaOvSeg button").forEach((b) => b.classList.toggle("on", b.dataset.ov === (state.clima.v || "")));
         $$("#altOvSeg button").forEach((b) => b.classList.toggle("on", b.dataset.aov === (state.altOv || "off")));
         $$("#paneBase [role=radio]").forEach((b) => b.setAttribute("aria-checked", String(b.classList.contains("on"))));
+        sincronizarRadios();
         renderLegend();
         renderLegendStack();
         updateLayerCount();
@@ -2417,19 +2439,35 @@ const kindLabels = {
 
       function wireSplitter() {
         const split = $("#splitR");
+        const MIN = 340, MAX = 560;
+        const aplicar = (w, salvar) => {
+          w = Math.round(Math.max(MIN, Math.min(MAX, w)));
+          document.documentElement.style.setProperty("--rightW", `${w}px`);
+          split.setAttribute("aria-valuenow", String(w));
+          if (salvar) lsSet("rightW", w);
+          if (window.__geoMap) window.__geoMap.resize();
+        };
+        const salva = lsNum("rightW", MIN, MAX, null);
+        if (salva) aplicar(salva, false);
         let dragging = false;
         split.addEventListener("pointerdown", (e) => {
           dragging = true;
+          split.setPointerCapture(e.pointerId);
           e.preventDefault();
         });
-        window.addEventListener("pointermove", (e) => {
-          if (!dragging) return;
-          const w = Math.max(280, Math.min(560, e.clientX - $("#rightPanel").getBoundingClientRect().left));
-          document.documentElement.style.setProperty("--rightW", `${w}px`);
-          if (window.__geoMap) window.__geoMap.resize();
+        split.addEventListener("pointermove", (e) => {
+          if (dragging) aplicar(e.clientX - $("#rightPanel").getBoundingClientRect().left, false);
         });
-        window.addEventListener("pointerup", () => { dragging = false; });
-        window.addEventListener("pointercancel", () => { dragging = false; });
+        const fim = () => { if (dragging) { dragging = false; aplicar($("#rightPanel").getBoundingClientRect().width, true); } };
+        split.addEventListener("pointerup", fim);
+        split.addEventListener("pointercancel", fim);
+        split.addEventListener("keydown", (e) => {
+          const w = $("#rightPanel").getBoundingClientRect().width;
+          if (e.key === "ArrowLeft") { e.preventDefault(); aplicar(w - 20, true); }
+          else if (e.key === "ArrowRight") { e.preventDefault(); aplicar(w + 20, true); }
+          else if (e.key === "Home") { e.preventDefault(); aplicar(MIN, true); }
+          else if (e.key === "End") { e.preventDefault(); aplicar(MAX, true); }
+        });
       }
 
       // ---------- Projeção e 3D: controles com estado ----------
@@ -2498,6 +2536,24 @@ const kindLabels = {
           b.setAttribute("aria-expanded", String(abrir));
         }));
         document.addEventListener("click", (e) => { if (!e.target.closest(".mn-pop")) closePops(); });
+        // teclado nos menus: ↓/↑ percorrem os itens, Esc fecha e devolve o foco ao botão
+        document.addEventListener("keydown", (e) => {
+          const pop = e.target.closest?.(".mn-pop") || (["ArrowDown", "ArrowUp"].includes(e.key) ? $(`#${e.target.dataset?.pop}`) : null);
+          if (!pop || pop.hidden) return;
+          const gatilho = $(`[data-pop="${pop.id}"]`);
+          if (e.key === "Escape") {
+            e.stopPropagation();
+            closePops();
+            gatilho?.focus();
+          } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+            const itens = $$("button, a[href], input, select", pop).filter((x) => !x.disabled && x.offsetParent !== null);
+            if (!itens.length) return;
+            e.preventDefault();
+            const i = itens.indexOf(document.activeElement);
+            const j = e.key === "ArrowDown" ? (i + 1) % itens.length : (i <= 0 ? itens.length - 1 : i - 1);
+            itens[j].focus();
+          }
+        }, true);
         $$("[data-href]").forEach((b) => b.addEventListener("click", () => goTop(b.dataset.href)));
       }
 

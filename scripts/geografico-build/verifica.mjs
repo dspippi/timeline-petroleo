@@ -155,6 +155,23 @@ try {
   const busca = async (t) => { await q(b, `(()=>{const i=document.querySelector('#q'); i.focus(); i.value=${JSON.stringify(t)}; i.dispatchEvent(new Event('input'));})()`); await b.sleep(1800); return q(b, `[...document.querySelectorAll('#qres li')].map(l=>l.innerText)`); };
   for (const t of ["Deserto do Saara", "Cairo", "Vesúvio"]) check("C4", `busca acha '${t}'`, (await busca(t)).some((x) => !/Nenhum/.test(x) && new RegExp(t.split(" ").pop().normalize("NFD").replace(/[\u0300-\u036f]/g, "").slice(0, 5), "i").test(x.normalize("NFD").replace(/[\u0300-\u036f]/g, ""))));
 
+  // A2 rádios com setas, A3 separador do painel, menus com Esc
+  await fresh(b);
+  await q(b, `document.querySelector('[data-tab=base]')?.click()`); await b.sleep(300);
+  const antes = await q(b, `document.querySelector('#baseModeSeg [aria-checked=true]')?.dataset.base`);
+  await q(b, `(()=>{const r=document.querySelector('#baseModeSeg [aria-checked=true]'); r.focus(); r.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowDown',bubbles:true}))})()`); await b.sleep(500);
+  const depois = await q(b, `document.querySelector('#baseModeSeg [aria-checked=true]')?.dataset.base`);
+  check("A2", "setas trocam o mapa-base (rádio com tabindex móvel)", antes && depois && antes !== depois && (await q(b, `document.querySelectorAll('#baseModeSeg [tabindex="0"]').length`)) === 1, `${antes} → ${depois}`);
+  await q(b, `document.querySelector('#btnPaises').click()`); await b.sleep(200);
+  await q(b, `document.querySelector('#btnPaises').dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowDown',bubbles:true}))`); await b.sleep(100);
+  const foco = await q(b, `!!document.activeElement.closest('#popPaises')`);
+  await q(b, `document.activeElement.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))`); await b.sleep(150);
+  check("A2", "menu Estudos: ↓ entra nos itens, Esc fecha e devolve o foco", foco && (await q(b, `document.querySelector('#popPaises').hidden && document.activeElement.id==='btnPaises'`)));
+  const w0 = await q(b, `document.querySelector('#splitR').getAttribute('aria-valuenow')`);
+  await q(b, `(()=>{const s=document.querySelector('#splitR'); s.focus(); s.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}))})()`); await b.sleep(200);
+  const w1 = await q(b, `document.querySelector('#splitR').getAttribute('aria-valuenow')`);
+  check("A3", "separador da gaveta: focável e as setas mudam a largura", (await q(b, `document.querySelector('#splitR').tabIndex`)) === 0 && Number(w1) > Number(w0), `${w0} → ${w1}`);
+
   // U3 desenhos no "No mapa agora"
   await fresh(b);
   await q(b, `document.querySelector('#btnDraw').click()`); await b.sleep(300);
