@@ -104,9 +104,14 @@ try {
   check("B1", "'Limpar tudo' zera as camadas ligadas", (await q(b, `document.querySelectorAll('.lay-chip').length`)) === 0);
 
   // B6 valores inválidos no localStorage
-  await fresh(b, "", `localStorage.setItem('atlasGeo_baseMode5','"foo"'); localStorage.setItem('atlasGeo_altOv','"xx"')`);
+  await fresh(b, "", `localStorage.setItem('atlasGeo_baseMode6','"foo"'); localStorage.setItem('atlasGeo_altOv2','"xx"')`);
   const nb = await q(b, `document.querySelector('#nowBar').innerText`);
   check("B6", "valor inválido salvo não vira 'undefined'", !/undefined/.test(nb), nb.replace(/\n/g, " | "));
+
+  // padrão do mapa ao abrir sem preferências salvas: Atlas físico com a altitude em níveis
+  await fresh(b, "", `localStorage.clear()`);
+  { const r = await q(b, `({base:document.querySelector('#nowBar').innerText.replace(/\\n/g,' | '), alt:document.querySelector('#altOvSeg .on')?.dataset.aov, camada:window.__geoMap.getLayoutProperty('alt-ov-px','visibility')})`);
+    check("—", "padrão: Atlas físico com altitude em níveis", /Atlas físico/i.test(r.base) && /níveis/.test(r.base) && r.alt === "niveis" && r.camada === "visible", JSON.stringify(r)); }
 
   // B2 camada do leitor sobrevive à próxima parada; B4 clima; B3 clique no mapa; B5 Esc
   await fresh(b, "#p6-middle-east-1");
@@ -193,6 +198,23 @@ try {
   await q(b, `document.querySelector('[data-tab=layers]').click()`); await b.sleep(300);
   await q(b, `document.querySelector('#btnExport').click()`); await b.sleep(1500);
 
+  // P3: o terreno 3D usa a fonte própria dem-3d (não a do relevo e do sombreado)
+  await fresh(b);
+  await q(b, `window.geoMap.setTerrain3D(true)`); await b.sleep(1200);
+  { const t = await q(b, `(window.__geoMap.getTerrain()||{}).source||null`); check("P3", "terreno 3D usa a fonte raster-dem própria 'dem-3d'", t === "dem-3d", String(t));
+    await q(b, `window.geoMap.setTerrain3D(false)`); await b.sleep(300); }
+  // P4: o bioma de um ponto e o mosaico de biomas vêm do Worker (a grade não é baixada na thread principal)
+  await fresh(b);
+  { const r = await q(b, `(async()=>{const nome=await window.GeoCamadas.biomaEm(-60,-3);const n=performance.getEntriesByName(new URL('bioma.bin.gz?v=1',location.href).href).length;return {nome,principal:n}})()`);
+    check("P4", "bioma do ponto (Amazônia) calculado pelo Worker, sem baixar a grade na thread principal", !!r.nome && r.principal === 0, JSON.stringify(r)); }
+  { await q(b, `window.GeoCamadas.set('biomas', true)`); await b.sleep(3500);
+    const r = await q(b, `(()=>{const m=window.__geoMap;const l=m.getLayer('cam-bioma');const c=document.createElement('canvas');return {camada:!!l, vis:l?m.getLayoutProperty('cam-bioma','visibility')!=='none':false, mosaicos:m.isSourceLoaded('cam-bioma')}})()`);
+    check("P4", "camada de biomas desenha os mosaicos feitos no Worker", r.camada && r.vis && r.mosaicos, JSON.stringify(r));
+    await q(b, `window.GeoCamadas.set('biomas', false)`);
+    await q(b, `window.GeoCamadas.set('geloAno', true)`); await b.sleep(3500);
+    const g = await q(b, `window.__geoMap.isSourceLoaded('cam-geloano')`);
+    check("P4", "camada de gelo marinho em % do ano desenha os mosaicos feitos no Worker", g === true, String(g));
+    await q(b, `window.GeoCamadas.set('geloAno', false)`); }
   check("—", "sem exceções JavaScript no desktop", !b.logs.length, b.logs.slice(0, 2).join(" | "));
 
   if (SHOTS) {

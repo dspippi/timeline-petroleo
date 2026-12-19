@@ -273,8 +273,8 @@
   <script src="lugar.js?v=2"></script>
   <script src="regioes.js"></script>
   <script src="energia_data.js"></script>
-  <script src="camadas.js?v=6"></script>
-  <script src="ml.js?v=17"></script>
+  <script src="camadas.js?v=7"></script>
+  <script src="ml.js?v=18"></script>
   <script src="textorico.js?v=2"></script>
   <script src="didatica.js?v=2"></script>
   <script src="desenho.js?v=4"></script>
@@ -310,8 +310,8 @@
       const BASES_VALIDAS = ["esri-physical", "natural", "esri-imagery", "hillshade", "topo-relief", "topo", "political"];
 
       const state = {
-        baseMode: lsEnum("baseMode5", BASES_VALIDAS, "esri-physical"), // "hypsometric" (retirado) cai no padrão
-        altOv: lsEnum("altOv", ["off", "cores", "niveis"], "niveis"),
+        baseMode: lsEnum("baseMode6", BASES_VALIDAS, "esri-physical"), // "hypsometric" (retirado) cai no padrão
+        altOv: lsEnum("altOv2", ["off", "cores", "niveis"], "niveis"),
         reliefColor: lsEnum("reliefColor2", ["altitude", "vegetacao"], "altitude"),
         reliefExag: lsNum("reliefExag", 0.1, 1, 0.6),
         hideSeabed: lsGet("hideSeabed", true) !== false,
@@ -2649,7 +2649,7 @@ const kindLabels = {
           btn.classList.toggle("on", btn.dataset.base === state.baseMode);
           btn.addEventListener("click", () => {
             state.baseMode = btn.dataset.base;
-            lsSet("baseMode5", state.baseMode);
+            lsSet("baseMode6", state.baseMode);
             $$("#baseModeSeg button").forEach((b) => b.classList.toggle("on", b === btn));
             refreshMap();
           });
@@ -2658,7 +2658,7 @@ const kindLabels = {
         // Altitude em cores ou em níveis, sobre qualquer mapa-base
         $$("#altOvSeg button").forEach((b) => b.addEventListener("click", () => {
           state.altOv = b.dataset.aov;
-          lsSet("altOv", state.altOv);
+          lsSet("altOv2", state.altOv);
           refreshMap();
           if (state.tab === "layers") renderTabPane();
         }));
