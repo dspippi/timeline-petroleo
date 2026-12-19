@@ -689,6 +689,16 @@
           maxzoom: 11,
           attribution: "Relevo: Mapzen / AWS / NASA SRTM",
         },
+        // Mesmos mosaicos, fonte própria: o terreno 3D não divide a fonte com o relevo e o sombreado,
+        // que a recortam e a redesenham de outro jeito (a divisão causa falhas e tremor ao inclinar).
+        // O navegador reaproveita os arquivos já baixados; o 3D pede no máximo o zoom 10.
+        "dem-3d": {
+          type: "raster-dem",
+          tiles: ["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],
+          encoding: "terrarium",
+          tileSize: 256,
+          maxzoom: 10,
+        },
         "topo-rel": {
           type: "raster",
           tiles: ["https://tile.top-o-map.de/relief/{z}/{x}/{y}.png"],
@@ -2178,7 +2188,7 @@
         }
         applyProjLabels();
         if (terrain3D && typeof map.setTerrain === "function") {
-          map.setTerrain({ source: "dem", exaggeration: terrainExag });
+          map.setTerrain({ source: "dem-3d", exaggeration: terrainExag });
           applySky(true);
         }
         hoverKey = null;
@@ -2226,7 +2236,7 @@
 
     setTerrainExag(v) {
       terrainExag = Math.max(1, Math.min(50, Number(v) || 3));
-      if (map && styleReady && terrain3D) map.setTerrain({ source: "dem", exaggeration: terrainExag });
+      if (map && styleReady && terrain3D) map.setTerrain({ source: "dem-3d", exaggeration: terrainExag });
       return terrainExag;
     },
 
@@ -2236,7 +2246,7 @@
       applySky(terrain3D);
       if (terrain3D) {
         if (typeof map.setTerrain === "function") {
-          map.setTerrain({ source: "dem", exaggeration: terrainExag });
+          map.setTerrain({ source: "dem-3d", exaggeration: terrainExag });
         }
         if (map.getPitch() < 35) {
           map.easeTo({ pitch: 52, duration: 650 });

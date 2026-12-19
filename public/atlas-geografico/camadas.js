@@ -194,6 +194,10 @@
     return gradeBioma[r * 3600 + c];
   };
   async function biomaEm(lon, lat) {
+    try {
+      const r = await wkCall({ t: "biomaEm", lon, lat });
+      return r.v ? BIOMAS[r.v][0] : null;
+    } catch (e) { /* sem Worker: lê a grade aqui */ }
     if (!(await carregarBioma())) return null;
     let b = biomaIdx(lon, lat);
     if (!b) {
@@ -204,6 +208,45 @@
       }
     }
     return b ? BIOMAS[b][0] : null;
+  }
+
+  // ---------- Worker dos mosaicos (biomas e gelo em % do ano) ----------
+  // As grades e a pintura dos mosaicos ficam num Worker; se o navegador não tiver Worker ou
+  // OffscreenCanvas (ou o Worker falhar), tudo volta a ser feito aqui, na thread principal.
+  let wk = null, wkOk = typeof Worker !== "undefined" && typeof OffscreenCanvas !== "undefined" && typeof DecompressionStream !== "undefined";
+  let wkId = 0;
+  const wkPend = new Map();
+  const wkBase = (() => { try { return new URL(".", document.currentScript?.src || location.href).href; } catch (e) { return ""; } })();
+  function wkFalhou() {
+    wkOk = false;
+    if (wk) { try { wk.terminate(); } catch (e) {} }
+    wk = null;
+    for (const [, p] of wkPend) p.rej(new Error("worker"));
+    wkPend.clear();
+  }
+  function wkCall(msg) {
+    if (!wkOk) return Promise.reject(new Error("sem worker"));
+    if (!wk) {
+      try {
+        wk = new Worker(wkBase + "mosaicos_worker.js?v=1");
+        wk.onmessage = (e) => {
+          const p = wkPend.get(e.data.id);
+          if (!p) return;
+          wkPend.delete(e.data.id);
+          if (e.data.erro) p.rej(new Error(e.data.erro)); else p.ok(e.data);
+        };
+        wk.onerror = wkFalhou;
+      } catch (e) { wkFalhou(); return Promise.reject(e); }
+    }
+    return new Promise((ok, rej) => {
+      const id = ++wkId;
+      wkPend.set(id, { ok, rej });
+      wk.postMessage({ id, base: wkBase, cores: BIO_RGB, ...msg });
+    });
+  }
+  // pré-carrega a grade no Worker; sem Worker, na thread principal
+  function preCarregar(qual) {
+    wkCall({ t: "pre", qual }).catch(() => (qual === "bioma" ? carregarBioma() : carregarGeloAno()));
   }
 
   const hex = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
@@ -246,10 +289,16 @@
       const m = /^bioma:\/\/(\d+)\/(\d+)\/(\d+)/.exec(p.url);
       const g = guardados.get(p.url);
       if (g) return { data: g.slice(0) };
-      await carregarBioma();
-      await new Promise((ok) => setTimeout(ok, 0)); // cede a vez ao navegador
+      let png;
+      try {
+        png = (await wkCall({ t: "bioma", z: Number(m[1]), x: Number(m[2]), y: Number(m[3]) })).png;
+      } catch (e) {
+        await carregarBioma();
+        await new Promise((ok) => setTimeout(ok, 0)); // cede a vez ao navegador
+        if (abort?.signal?.aborted) throw new DOMException("cancelado", "AbortError");
+        png = await mosaicoBioma(Number(m[1]), Number(m[2]), Number(m[3]));
+      }
       if (abort?.signal?.aborted) throw new DOMException("cancelado", "AbortError");
-      const png = await mosaicoBioma(Number(m[1]), Number(m[2]), Number(m[3]));
       guardados.set(p.url, png.slice(0));
       if (guardados.size > 200) guardados.delete(guardados.keys().next().value);
       return { data: png };
@@ -258,9 +307,15 @@
       const m = /^geloano:\/\/(\d+)\/(\d+)\/(\d+)/.exec(p.url);
       const g = guardados.get(p.url);
       if (g) return { data: g.slice(0) };
-      await carregarGeloAno();
+      let png;
+      try {
+        png = (await wkCall({ t: "gelo", z: Number(m[1]), x: Number(m[2]), y: Number(m[3]) })).png;
+      } catch (e) {
+        await carregarGeloAno();
+        if (abort?.signal?.aborted) throw new DOMException("cancelado", "AbortError");
+        png = await mosaicoGeloAno(Number(m[1]), Number(m[2]), Number(m[3]));
+      }
       if (abort?.signal?.aborted) throw new DOMException("cancelado", "AbortError");
-      const png = await mosaicoGeloAno(Number(m[1]), Number(m[2]), Number(m[3]));
       guardados.set(p.url, png.slice(0));
       if (guardados.size > 200) guardados.delete(guardados.keys().next().value);
       return { data: png };
@@ -422,7 +477,7 @@
     }
     if (id === "biomas" && !map.getLayer("cam-bioma")) {
       registrarProtocolo();
-      carregarBioma();
+      preCarregar("bioma");
       if (!map.getSource("cam-bioma")) map.addSource("cam-bioma", { type: "raster", tiles: ["bioma://{z}/{x}/{y}"], tileSize: 256, maxzoom: 6 });
       addL({ id: "cam-bioma", type: "raster", source: "cam-bioma", paint: { "raster-opacity": 0.78, "raster-resampling": "nearest" } });
     }
@@ -433,7 +488,7 @@
     }
     if (id === "geloAno" && !map.getLayer("cam-geloano")) {
       registrarProtocolo();
-      carregarGeloAno();
+      preCarregar("gelo");
       if (!map.getSource("cam-geloano")) map.addSource("cam-geloano", { type: "raster", tiles: ["geloano://{z}/{x}/{y}"], tileSize: 256, maxzoom: 6 });
       addL({ id: "cam-geloano", type: "raster", source: "cam-geloano", paint: { "raster-opacity": 0.82, "raster-resampling": "nearest" } });
     }
