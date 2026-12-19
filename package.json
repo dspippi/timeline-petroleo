@@ -24,7 +24,8 @@
     "excel:import": "node scripts/events-excel.mjs import",
     "excel:ui": "node scripts/events-excel.mjs",
     "preexcel:exe": "node -e \"require('fs').mkdirSync('dist',{recursive:true})\"",
-    "excel:exe": "pkg -t node18-win-x64 -o dist/events-excel.exe scripts/events-excel-ui.cjs"
+    "excel:exe": "pkg -t node18-win-x64 -o dist/events-excel.exe scripts/events-excel-ui.cjs",
+    "test:geografico": "node scripts/geografico-build/verifica.mjs"
   },
   "dependencies": {
     "date-fns": "^3.6.0",
