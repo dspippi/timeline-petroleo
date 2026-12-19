@@ -171,7 +171,10 @@ try {
   // C8 exportação inclui legenda: texto de fontes com espaço
   await fresh(b);
   await q(b, `document.querySelector('#btnCredits').click()`); await b.sleep(300);
-  check("C8", "linha de fontes separada por ' · ' (sem '· ' colado)", !/\w·\s/.test((await q(b, `document.querySelector('#attrHud').innerText.replace(/\\n/g,'')`))));
+  { const t = await q(b, `window.geoFonteTexto()`); check("C8", "linha de fontes da imagem separada por ' · ' (sem '· ' colado)", /Esri.*·.*Natural Earth/.test(t) && !/\w·/.test(t), t.slice(0, 160)); }
+  // exportar a imagem com a coluna de legenda não pode lançar exceção
+  await q(b, `document.querySelector('[data-tab=layers]').click()`); await b.sleep(300);
+  await q(b, `document.querySelector('#btnExport').click()`); await b.sleep(1500);
 
   check("—", "sem exceções JavaScript no desktop", !b.logs.length, b.logs.slice(0, 2).join(" | "));
 

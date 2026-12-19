@@ -19,7 +19,10 @@
   function carregar() {
     try { const v = JSON.parse(localStorage.getItem(KEY) || "[]"); if (Array.isArray(v)) tracos = v; } catch (e) { tracos = []; }
   }
-  function salvar() { try { localStorage.setItem(KEY, JSON.stringify(tracos)); } catch (e) { /* cheio ou bloqueado */ } }
+  function salvar() {
+    try { localStorage.setItem(KEY, JSON.stringify(tracos)); } catch (e) { /* cheio ou bloqueado */ }
+    document.dispatchEvent(new CustomEvent("geo-desenho", { detail: { total: tracos.length } }));
+  }
 
   function proj(p) { const q = map.project(p); return [q.x, q.y]; }
 
@@ -285,6 +288,9 @@
     toggle: ligar,
     get ativo() { return ativo; },
     get total() { return tracos.length; },
+    limpar,
+    desfazer,
+    get podeDesfazer() { return !!apagados && !tracos.length; },
   };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar); else iniciar();

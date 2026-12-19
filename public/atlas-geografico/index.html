@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Atlas Geográfico Mundial — Relevo, Topologia e Fronteiras Atuais</title>
   <link rel="preload" href="fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="tema.css?v=6" />
+  <link rel="stylesheet" href="tema.css?v=7" />
 </head>
 <body class="sheet-half">
   <header id="hdr">
@@ -260,7 +260,7 @@
   <script src="ml.js?v=15"></script>
   <script src="textorico.js?v=2"></script>
   <script src="didatica.js?v=2"></script>
-  <script src="desenho.js?v=3"></script>
+  <script src="desenho.js?v=4"></script>
   <script src="janelas.js?v=2"></script>
   <script>
     (() => {
@@ -446,12 +446,12 @@
           : isTopo
           ? '<span>Top-O-Map · © <a href="https://openstreetmap.org/copyright" target="_blank" rel="noopener">OSM</a> · Copernicus/Sonny · <a href="https://opentopomap.org" target="_blank" rel="noopener">OpenTopoMap</a> (CC-BY-SA) · Cliopatria</span>'
           : '<span>Relevo: NASA SRTM / Mapzen · Fronteiras: Cliopatria (CC BY 4.0) &amp; Natural Earth</span>';
-        if (state.clima.v) $("#attrHud").insertAdjacentHTML("beforeend", "<span>· Clima: U. Delaware v5.01</span>");
-        if (state.altOv && state.altOv !== "off") $("#attrHud").insertAdjacentHTML("beforeend", "<span>· Altitude: Mapzen Terrarium (SRTM, NASA)</span>");
+        if (state.clima.v) $("#attrHud").insertAdjacentHTML("beforeend", "<span> · Clima: U. Delaware v5.01</span>");
+        if (state.altOv && state.altOv !== "off") $("#attrHud").insertAdjacentHTML("beforeend", "<span> · Altitude: Mapzen Terrarium (SRTM, NASA)</span>");
         {
           const F = window.GeoCamadas?.FONTES();
           const a = window.GeoCamadas?.ativas() || [];
-          if (F && a.length) $("#attrHud").insertAdjacentHTML("beforeend", `<span>· ${[...new Set(a.map((k) => F[k]))].join(" · ")}</span>`);
+          if (F && a.length) $("#attrHud").insertAdjacentHTML("beforeend", `<span> · ${[...new Set(a.map((k) => F[k]))].join(" · ")}</span>`);
         }
         if (state.altFiltro.modo !== "off") {
           const m = state.altFiltro.m.toLocaleString("pt-BR");
@@ -584,19 +584,22 @@
           const c = m.getCanvas();
           const esc = c.width / Math.max(1, c.clientWidth);
           const faixa = Math.round(46 * esc);
+          const leg = legendaDados();
+          const colW = leg.length ? Math.round(210 * esc) : 0; // coluna de legenda à direita, com os mesmos dados da pilha
           const out = document.createElement("canvas");
-          out.width = c.width;
+          out.width = c.width + colW;
           out.height = c.height + faixa;
           const g = out.getContext("2d");
           g.fillStyle = "#fff";
           g.fillRect(0, 0, out.width, out.height);
           g.drawImage(c, 0, 0);
           window.GeoDesenho?.paint(g, esc);
+          if (leg.length) desenharLegenda(g, leg, c.width, c.height, colW, esc);
           const ch = window.TIM_MARSHALL_BOOKS?.chapters.find((x) => x.id === state.activeChapter);
           const st = ch?.stops?.[state.activeStop];
           const titulo = ch ? `${ch.title}: ${st?.title || ""}` : "Atlas Geográfico Mundial";
           const c0 = m.getCenter();
-          const fonte = $("#attrHud").innerText.replace(/\s+/g, " ").trim();
+          const fonte = fonteTexto();
           g.fillStyle = "#1a1f36";
           g.font = `700 ${Math.round(14 * esc)}px ${getComputedStyle(document.body).fontFamily}`;
           g.fillText(titulo, 10 * esc, c.height + 19 * esc);
@@ -618,6 +621,66 @@
           }, "image/png");
         });
         m.triggerRepaint();
+      }
+
+      // Linha de fontes (mapa-base, clima, altitude, camadas) unida por " · ", como vai na imagem exportada
+      function fonteTexto() {
+        return [...$("#attrHud").children].map((s) => s.textContent.replace(/^[\s·]+/, "").replace(/\s+/g, " ").trim()).filter(Boolean).join(" · ");
+      }
+      window.geoFonteTexto = fonteTexto;
+
+      // Coluna de legenda da imagem exportada: mesmos itens da pilha do mapa
+      function desenharLegenda(g, leg, x0, altura, larg, esc) {
+        const fam = getComputedStyle(document.body).fontFamily;
+        const pad = 12 * esc;
+        let y = pad;
+        g.save();
+        g.beginPath();
+        g.rect(x0, 0, larg, altura);
+        g.clip();
+        g.fillStyle = "#f6f7fb";
+        g.fillRect(x0, 0, larg, altura);
+        g.strokeStyle = "#d8dce8";
+        g.beginPath(); g.moveTo(x0 + 0.5, 0); g.lineTo(x0 + 0.5, altura); g.stroke();
+        const x = x0 + pad, w = larg - 2 * pad;
+        for (const d of leg) {
+          g.globalAlpha = d.dim ? 0.55 : 1;
+          g.fillStyle = "#1a1f36";
+          g.font = `700 ${Math.round(11.5 * esc)}px ${fam}`;
+          y += 12 * esc;
+          g.fillText(d.t + (d.u ? ` (${d.u})` : ""), x, y, w);
+          y += 6 * esc;
+          g.font = `${Math.round(10.5 * esc)}px ${fam}`;
+          if (d.par) {
+            const gr = g.createLinearGradient(x, 0, x + w, 0);
+            d.par.forEach(([, cor], i) => gr.addColorStop(i / (d.par.length - 1), cor));
+            g.fillStyle = gr;
+            g.fillRect(x, y, w, 9 * esc);
+            y += 9 * esc + 11 * esc;
+            g.fillStyle = "#555";
+            const f = (v) => (typeof v === "number" ? v.toLocaleString("pt-BR") : String(v)).replace("-", "−");
+            g.textAlign = "left"; g.fillText(f(d.par[0][0]), x, y);
+            g.textAlign = "right"; g.fillText(f(d.par[d.par.length - 1][0]), x + w, y);
+            g.textAlign = "left";
+            y += 8 * esc;
+          } else {
+            const cols = d.cols2 ? 3 : 1;
+            const cw = w / cols;
+            const lh = 14 * esc;
+            d.sw.forEach(([cor, rot], i) => {
+              const cx = x + (i % cols) * cw, cy = y + Math.floor(i / cols) * lh;
+              g.fillStyle = cor;
+              g.fillRect(cx, cy, 10 * esc, 10 * esc);
+              g.fillStyle = "#333";
+              g.fillText(rot, cx + 14 * esc, cy + 9 * esc, cw - 16 * esc);
+            });
+            y += Math.ceil(d.sw.length / cols) * lh + 4 * esc;
+          }
+          g.globalAlpha = 1;
+          y += 4 * esc;
+          if (y > altura) break;
+        }
+        g.restore();
       }
 
       function renderPres() {
@@ -1758,9 +1821,10 @@ const kindLabels = {
         if (!C) return [];
         const out = C.ativas().map((id) => ({ k: "cam:" + id, nome: C.CATALOGO.find((c) => c.id === id).nome.replace(/ \(.*\)$/, "") }));
         if (state.clima.v) out.push({ k: "clima", nome: "Clima: " + ({ temp: "temperatura", chuva: "chuva", koppen: "tipos de clima" })[state.clima.v] });
-        if (state.altOv && state.altOv !== "off") out.push({ k: "altov", nome: "Altitude em " + (state.altOv === "cores" ? "cores" : "níveis") });
         if (state.altFiltro.modo !== "off") out.push({ k: "alt", nome: state.altFiltro.modo === "acima" ? "Filtro: terra acima de " + state.altFiltro.m.toLocaleString("pt-BR") + " m" : "Filtro: mar sobe " + state.altFiltro.m + " m" });
         if (!state.hideSeabed) out.push({ k: "mar", nome: "Relevo do fundo do mar" });
+        const nd = window.GeoDesenho?.total || 0;
+        if (nd) out.push({ k: "desenhos", nome: `Desenhos (${nd})` });
         return out;
       }
 
@@ -1773,7 +1837,9 @@ const kindLabels = {
           el.hidden = !n;
         }
         const nome = { hypsometric: "Hipsométrico", natural: "Relevo", hillshade: "Sombreado", "topo-relief": "Topo Relevo", topo: "Topo Completo", "esri-physical": "Atlas físico", "esri-imagery": "Satélite", political: "Político" }[state.baseMode];
-        const cor = state.baseMode === "natural" ? ` · ${state.reliefColor === "vegetacao" ? "vegetação" : "altitude"}` : "";
+        // a altitude (cores ou níveis) é parte da base de leitura, não uma camada: aparece no nome do mapa-base
+        const cor = (state.baseMode === "natural" ? ` · ${state.reliefColor === "vegetacao" ? "vegetação" : "altitude"}` : "") +
+          (state.altOv === "niveis" ? " · níveis" : state.altOv === "cores" ? " · altitude em cores" : "");
         const bs = $("#barSum");
         if (bs) bs.textContent = `${nome}${cor}${state.clima.v ? " + clima" : ""}`;
         const cc = $("#railCmpCnt");
@@ -1795,6 +1861,10 @@ const kindLabels = {
           ${ativos.map((a) => `<span class="nb-chip">${escapeHtml(a.nome)}<button type="button" data-nb-off="${a.k}" title="Desligar ${escapeHtml(a.nome)}" aria-label="Desligar ${escapeHtml(a.nome)}">×</button></span>`).join("")}
           <button type="button" class="nb-chip nb-add" data-nb-add title="Ligar mais camadas">＋ camada</button>
         `;
+        if (state.desenhoApagado && window.GeoDesenho?.podeDesfazer) {
+          bar.insertAdjacentHTML("beforeend", '<span class="nb-chip nb-undo">Desenhos apagados<button type="button" data-nb-undo>Desfazer</button></span>');
+          $("[data-nb-undo]", bar).addEventListener("click", () => { state.desenhoApagado = false; window.GeoDesenho.desfazer(); });
+        }
         $("[data-nb-base]", bar).addEventListener("click", () => switchTab("base"));
         $("[data-nb-add]", bar).addEventListener("click", () => switchTab("layers"));
         $$("[data-nb-off]", bar).forEach((b) => b.addEventListener("click", () => desligar(b.dataset.nbOff)));
@@ -1807,9 +1877,11 @@ const kindLabels = {
           lsSet("camadas", C.exportar());
         } else if (k === "clima") {
           setClima(null);
-        } else if (k === "altov") {
-          state.altOv = "off";
-          lsSet("altOv", "off");
+        } else if (k === "desenhos") {
+          window.GeoDesenho?.limpar();
+          state.desenhoApagado = true;
+          clearTimeout(state.desenhoTimer);
+          state.desenhoTimer = setTimeout(() => { state.desenhoApagado = false; updateLayerCount(); }, 10000);
         } else if (k === "alt") {
           state.altFiltro = { modo: "off", m: 4000 };
         } else if (k === "mar") {
@@ -1823,11 +1895,7 @@ const kindLabels = {
       async function limparTudo(opt) {
         const C = window.GeoCamadas;
         await C.limpar();
-        // "Limpar tudo" tira também a altitude; as predefinições a mantêm (fazem parte da base de leitura)
-        if (!opt?.manterAltitude) {
-          state.altOv = "off";
-          lsSet("altOv", "off");
-        }
+        // a altitude em cores ou níveis é parte do mapa-base: "Limpar tudo" e as predefinições não a tiram (troque em Mapa-base)
         lsSet("camadas", C.exportar());
         state.altFiltro = { modo: "off", m: 4000 };
         state.hideSeabed = true;
@@ -2361,38 +2429,36 @@ const kindLabels = {
       }
 
       // ---------- Legenda única, empilhando a de cada camada ligada ----------
-      function renderLegendStack() {
-        const box = $("#legDyn");
+      // Dados das legendas ativas (pilha do mapa e coluna da imagem exportada). Cada item: { t, u, sw: [[cor, rótulo]] | par: paradas, dim }
+      function legendaDados() {
         const C = window.GeoCamadas;
-        if (!box || !C) return;
-        const sw = (arr, cls) => `<div class="leg-sw ${cls || ""}">${arr.map(([c, l]) => `<span><i style="background:${c}"></i>${escapeHtml(l)}</span>`).join("")}</div>`;
-        const parts = [];
+        const out = [];
+        if (!C) return out;
+        const fm = (v) => v.toLocaleString("pt-BR");
+        const clima = !!(state.clima.v && window.GeoClima);
         if (state.altOv && state.altOv !== "off") {
           const L = window.geoMap.altOvLegenda();
-          const fm = (v) => v.toLocaleString("pt-BR");
-          if (state.altOv === "niveis") {
-            parts.push(`<div class="leg-it"><div class="hl-title"><span>Altitude em níveis</span><span>metros</span></div>${sw(L.niveis.map(([lo, hi, c]) => [c, hi >= 9000 ? "> " + fm(lo) : fm(lo) + "–" + fm(hi) + " m"]), "leg-col")}</div>`);
-          } else {
-            parts.push(`<div class="leg-it"><div class="hl-title"><span>Altitude em cores</span><span>metros</span></div>${gradienteHTML(L.cores).html}</div>`);
-          }
+          if (state.altOv === "niveis") out.push({ t: "Altitude em níveis", u: "metros", cols: true, sw: L.niveis.map(([lo, hi, c]) => [c, hi >= 9000 ? "> " + fm(lo) : fm(lo) + "–" + fm(hi) + " m"]), dim: clima });
+          else out.push({ t: "Altitude em cores", u: "metros", par: L.cores, dim: clima });
         }
-        if (state.clima.v && window.GeoClima) {
+        if (clima) {
           const leg = window.GeoClima.legenda(state.clima.v, state.clima.m);
-          if (leg.categorias) {
-            parts.push(`<div class="leg-it"><div class="hl-title"><span>${escapeHtml(leg.titulo)}</span></div>${sw(leg.categorias.map((k) => [k.cor, k.code]), "leg-2col")}</div>`);
-          } else {
-            parts.push(`<div class="leg-it"><div class="hl-title"><span>${escapeHtml(leg.titulo)}</span><span>${escapeHtml(leg.unidade || "")}</span></div>${gradienteHTML(leg.paradas).html}</div>`);
-          }
+          if (leg.categorias) out.push({ t: leg.titulo, sw: leg.categorias.map((k) => [k.cor, k.code]), cols2: true });
+          else out.push({ t: leg.titulo, u: leg.unidade || "", par: leg.paradas });
         }
         for (const id of C.ativas()) {
-          if (id === "biomas") {
-            parts.push(`<div class="leg-it"><div class="hl-title"><span>Biomas</span></div>${sw(C.legendaBiomas().map((b) => [b[1], b[0]]), "leg-col")}</div>`);
-            continue;
-          }
+          if (id === "biomas") { out.push({ t: "Biomas", cols: true, sw: C.legendaBiomas().map((b) => [b[1], b[0]]) }); continue; }
           const L = C.legenda(id);
-          if (L) parts.push(`<div class="leg-it"><div class="hl-title"><span>${escapeHtml(L[0])}</span></div>${sw(L[1])}</div>`);
+          if (L) out.push({ t: L[0], sw: L[1] });
         }
-        box.innerHTML = parts.join("");
+        return out;
+      }
+
+      function renderLegendStack() {
+        const box = $("#legDyn");
+        if (!box || !window.GeoCamadas) return;
+        const sw = (arr, cls) => `<div class="leg-sw ${cls || ""}">${arr.map(([c, l]) => `<span><i style="background:${c}"></i>${escapeHtml(l)}</span>`).join("")}</div>`;
+        box.innerHTML = legendaDados().map((d) => `<div class="leg-it${d.dim ? " dim" : ""}"><div class="hl-title"><span>${escapeHtml(d.t)}</span>${d.u ? `<span>${escapeHtml(d.u)}</span>` : ""}</div>${d.par ? gradienteHTML(d.par).html : sw(d.sw, d.cols ? "leg-col" : d.cols2 ? "leg-2col" : "")}${d.dim ? '<p class="leg-nota">Coberta pelo clima enquanto ele estiver ligado.</p>' : ""}</div>`).join("");
       }
 
       // ---------- Menus suspensos ----------
@@ -2806,6 +2872,7 @@ const kindLabels = {
 
         window.__geoMap.on("move", posPlaceCard);
         wireSheet();
+        document.addEventListener("geo-desenho", () => updateLayerCount());
         window.GeoCamadas.init(window.__geoMap, lsGet("camadas", null)).then(() => { syncAttribution(); if (state.tab === "layers") renderTabPane(); });
 
         // abre em 3D só se a pessoa tiver ligado antes (o padrão é 2D)
