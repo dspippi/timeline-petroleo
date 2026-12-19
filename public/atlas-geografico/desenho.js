@@ -10,6 +10,9 @@
   let apagados = null; // cópia para desfazer "Limpar"
   let ativo = false, ferramenta = "pen", cor = CORES[0];
   let atual = null, input = null;
+  const dedos = new Map(); // ponteiros ativos (id -> [x, y]); com 2 dedos o traço é cancelado e o mapa se move
+  let gesto = null; // { cx, cy, d } do gesto de 2 dedos
+  let arrasto = null; // posição anterior ao mover o mapa com a ferramenta "Mover"
 
   const $ = (s, r = document) => r.querySelector(s);
 
@@ -121,9 +124,27 @@
     setTimeout(() => input && input.focus(), 0);
   }
 
+  function centroDedos() {
+    const p = [...dedos.values()];
+    return { cx: (p[0][0] + p[1][0]) / 2, cy: (p[0][1] + p[1][1]) / 2, d: Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]) || 1 };
+  }
   function aoPressionar(e) {
     if (!ativo || e.button > 0) return;
     const xy = pos(e);
+    dedos.set(e.pointerId, xy);
+    if (dedos.size >= 2) {
+      // segundo dedo: descarta o traço em andamento e passa a mover/dar zoom no mapa
+      atual = null; arrasto = null; fecharInput(false);
+      gesto = centroDedos();
+      redesenhar();
+      return;
+    }
+    if (ferramenta === "pan") {
+      e.preventDefault();
+      cv.setPointerCapture(e.pointerId);
+      arrasto = xy;
+      return;
+    }
     if (ferramenta === "text") { e.preventDefault(); abrirInput(xy); return; }
     if (ferramenta === "erase") {
       e.preventDefault();
@@ -138,6 +159,21 @@
     redesenhar();
   }
   function aoMover(e) {
+    if (dedos.has(e.pointerId)) dedos.set(e.pointerId, pos(e));
+    if (dedos.size >= 2 && gesto) {
+      const g = centroDedos();
+      map.panBy([gesto.cx - g.cx, gesto.cy - g.cy], { duration: 0 });
+      const dz = Math.log2(g.d / gesto.d);
+      if (Math.abs(dz) > 0.01) map.easeTo({ zoom: map.getZoom() + dz, around: map.unproject([g.cx, g.cy]), duration: 0 });
+      gesto = g;
+      return;
+    }
+    if (arrasto) {
+      const xy = pos(e);
+      map.panBy([arrasto[0] - xy[0], arrasto[1] - xy[1]], { duration: 0 });
+      arrasto = xy;
+      return;
+    }
     if (!atual) return;
     const xy = pos(e);
     if (atual.t === "arrow") atual.pts[1] = geo(xy);
@@ -148,7 +184,10 @@
     }
     redesenhar();
   }
-  function aoSoltar() {
+  function aoSoltar(e) {
+    if (e && e.pointerId !== undefined) dedos.delete(e.pointerId);
+    if (dedos.size < 2) gesto = null;
+    arrasto = null;
     if (!atual) return;
     const t = atual; atual = null; delete t._xy;
     const ok = t.t === "arrow" ? (t.pts[0][0] !== t.pts[1][0] || t.pts[0][1] !== t.pts[1][1]) : t.pts.length > 1;

@@ -136,7 +136,8 @@ try {
   const trans = [];
   for (const [w, fz] of [[340, 1.1], [400, 1.25], [340, 1.25]]) {
     await q(b, `document.documentElement.style.setProperty('--rightW','${w}px'); document.documentElement.style.setProperty('--fz','${fz}')`); await b.sleep(400);
-    if (await q(b, `(()=>{const d=document.querySelector('#rightPanel .dr-body');return d.scrollWidth>d.clientWidth+1})()`)) trans.push(`${w}px/fz${fz}`);
+    const quem = await q(b, `(()=>{const d=document.querySelector('#rightPanel .dr-body');if(d.scrollWidth<=d.clientWidth+1)return '';const R=d.getBoundingClientRect().right;return [...d.querySelectorAll('*')].filter(e=>e.getBoundingClientRect().right>R+1&&e.getBoundingClientRect().width>0).slice(0,4).map(e=>e.tagName.toLowerCase()+(e.className&&e.className.baseVal===undefined?'.'+String(e.className).split(' ')[0]:'')).join(',')})()`);
+    if (quem !== "") trans.push(`${w}px/fz${fz}: ${quem}`);
   }
   check("B7", "gaveta sem rolagem horizontal (340 px, fonte 1,25)", !trans.length, trans.join(" "));
 
@@ -189,7 +190,7 @@ for (const [w, h, nome] of [[390, 844, "celular"], [820, 1180, "tablet"]]) {
   const m = await launch(w, h, true);
   try {
     await fresh(m, "#p1-russia-1");
-    const r = await m.ev(`(()=>{const g=s=>{const e=document.querySelector(s);if(!e||e.hidden)return null;return e.getBoundingClientRect()};const d=g('#rightPanel'),p=g('#perfilCard'),mw=g('#mapWrap');const cobertas=[d&&d.top, p&&p.bottom];const lado=innerWidth>700;const livre=lado?Math.round(mw.width):(d?Math.max(0,d.top-Math.max(p?p.bottom:0, 0)-110):null);return {lado,drTop:d&&Math.round(d.top),perfilBottom:p&&Math.round(p.bottom),livre}})()`);
+    const r = await m.ev(`(()=>{const g=s=>{const e=document.querySelector(s);if(!e||e.hidden)return null;return e.getBoundingClientRect()};const d=g('#rightPanel'),p=g('#perfilCard'),mw=g('#mapWrap');const cobertas=[d&&d.top, p&&p.bottom];const lado=innerWidth>700;const livre=lado?Math.round(mw.width):(d?Math.max(0,(p?Math.min(p.top,d.top):d.top)-110):null);return {lado,drTop:d&&Math.round(d.top),perfilBottom:p&&Math.round(p.bottom),livre}})()`);
     check("U1", `${nome}: com capítulo aberto o mapa tem espaço livre (≥160 px de altura; ≥480 px de largura ao lado da gaveta)`, r.livre >= (r.lado ? 480 : 160), JSON.stringify(r));
     const peq = await m.ev(`[...document.querySelectorAll('.map-tools button,.nb-chip,#btnCredits,#rail button,.hdr-right button')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&(r.height<40||r.width<40)}).length`);
     check("U2", `${nome}: alvos de toque ≥ 40 px nos controles principais`, peq === 0, `${peq} pequenos`);

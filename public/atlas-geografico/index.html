@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Atlas Geográfico Mundial — Relevo, Topologia e Fronteiras Atuais</title>
   <link rel="preload" href="fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="tema.css?v=5" />
+  <link rel="stylesheet" href="tema.css?v=6" />
 </head>
-<body>
+<body class="sheet-half">
   <header id="hdr">
     <a class="hdr-logo" id="homeLink" href="/" target="_top" title="Voltar ao início"><span class="lg-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M1.8 8h12.4M8 1.8c2.2 2 2.2 10.4 0 12.4M8 1.8c-2.2 2-2.2 10.4 0 12.4"/></svg></span><h1>Atlas Geográfico</h1></a>
     <div class="st-dd">
@@ -54,6 +54,7 @@
     </nav>
 
     <aside id="rightPanel" aria-label="Painel do atlas">
+      <div id="sheetGrip" role="button" tabindex="0" aria-label="Altura do painel. Toque para mudar."><i></i></div>
       <div class="dr-h">
         <h2 id="drTitle">Capítulos</h2>
         <button type="button" class="dr-x" id="drClose" title="Fechar o painel" aria-label="Fechar o painel">×</button>
@@ -116,6 +117,7 @@
       </div>
 
       <div id="drawBar" role="toolbar" aria-label="Ferramentas de desenho" hidden>
+        <button type="button" data-dw="pan" title="Mover o mapa sem desenhar (no celular, dois dedos também movem)">Mover</button>
         <button type="button" data-dw="pen" title="Caneta (mão livre)">Caneta</button>
         <button type="button" data-dw="arrow" title="Seta: arraste do início ao fim">Seta</button>
         <button type="button" data-dw="text" title="Texto: clique no mapa e escreva">Texto</button>
@@ -255,10 +257,10 @@
   <script src="regioes.js"></script>
   <script src="energia_data.js"></script>
   <script src="camadas.js?v=6"></script>
-  <script src="ml.js?v=14"></script>
+  <script src="ml.js?v=15"></script>
   <script src="textorico.js?v=2"></script>
   <script src="didatica.js?v=2"></script>
-  <script src="desenho.js?v=2"></script>
+  <script src="desenho.js?v=3"></script>
   <script src="janelas.js?v=2"></script>
   <script>
     (() => {
@@ -684,7 +686,9 @@
         $('[data-acao="fechar-perfil"]', card).addEventListener("click", closePerfil);
         const svg = $(".perfil-svg", card);
         const cur = $(".pf-cursor", card);
-        svg.addEventListener("mousemove", (e) => {
+        card.classList.remove("pf-open");
+        $(".pf-head", card).addEventListener("click", (e) => { if (!e.target.closest("button")) card.classList.toggle("pf-open"); });
+        svg.addEventListener("pointermove", (e) => {
           const b = svg.getBoundingClientRect();
           const vx = ((e.clientX - b.left) / b.width) * 560;
           const f = (vx - 40) / 510;
@@ -696,7 +700,7 @@
           const alt = r.h[i] === null ? "sem dado" : `${nf(r.h[i]).replace("-", "−")} m`;
           $("#pfRead").textContent = `km ${nf(r.d[i])} · ${alt} · ${formatCoord(r.p[i][1], r.p[i][0])}`;
         });
-        svg.addEventListener("mouseleave", () => { cur.setAttribute("hidden", ""); $("#pfRead").textContent = "Passe o mouse sobre o gráfico"; });
+        svg.addEventListener("pointerleave", () => { cur.setAttribute("hidden", ""); $("#pfRead").textContent = "Passe o mouse sobre o gráfico"; });
       }
 
       // ---------- Comparar lugares ----------
@@ -1211,6 +1215,36 @@ const kindLabels = {
         renderTabPane();
       }
 
+      // Celular (≤ 700 px): a gaveta é uma folha inferior com 3 alturas
+      function setSheet(m) {
+        const b = document.body;
+        b.classList.remove("sheet-peek", "sheet-half", "sheet-full");
+        b.classList.add("sheet-" + m);
+        state.sheet = m;
+        $("#sheetGrip")?.setAttribute("aria-label", `Altura do painel: ${{ peek: "recolhido", half: "metade", full: "cheio" }[m]}. Toque para mudar.`);
+        setTimeout(() => { if (window.__geoMap) window.__geoMap.resize(); }, 80);
+      }
+      function wireSheet() {
+        const g = $("#sheetGrip");
+        const ordem = ["peek", "half", "full"];
+        const prox = (d) => ordem[Math.max(0, Math.min(2, ordem.indexOf(state.sheet || "half") + d))];
+        let y0 = null;
+        g.addEventListener("pointerdown", (e) => { y0 = e.clientY; g.setPointerCapture(e.pointerId); });
+        g.addEventListener("pointerup", (e) => {
+          if (y0 === null) return;
+          const dy = e.clientY - y0;
+          y0 = null;
+          if (Math.abs(dy) > 28) setSheet(prox(dy < 0 ? 1 : -1));
+          else setSheet(state.sheet === "full" ? "peek" : prox(1));
+        });
+        g.addEventListener("pointercancel", () => { y0 = null; });
+        g.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowUp") { e.preventDefault(); setSheet(prox(1)); }
+          else if (e.key === "ArrowDown") { e.preventDefault(); setSheet(prox(-1)); }
+          else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setSheet(state.sheet === "full" ? "peek" : prox(1)); }
+        });
+      }
+
       function setPanel(open) {
         document.body.classList.toggle("panel-closed", !open);
         syncRail();
@@ -1225,6 +1259,7 @@ const kindLabels = {
       function applyChapterStop(ch, stopIdx) {
         if (!ch) return;
         hidePlaceCard();
+        if (narrowMq.matches && state.sheet !== "full") setSheet("half"); // o capítulo abre na metade da tela
         clearSearchPin();
         const stops = ch.stops || [];
         const idx = Math.max(0, Math.min(stops.length - 1, stopIdx || 0));
@@ -2770,6 +2805,7 @@ const kindLabels = {
         }
 
         window.__geoMap.on("move", posPlaceCard);
+        wireSheet();
         window.GeoCamadas.init(window.__geoMap, lsGet("camadas", null)).then(() => { syncAttribution(); if (state.tab === "layers") renderTabPane(); });
 
         // abre em 3D só se a pessoa tiver ligado antes (o padrão é 2D)

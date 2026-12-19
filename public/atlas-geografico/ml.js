@@ -1666,8 +1666,9 @@
             "text-field": ["to-string", ["get", "i"]],
             "text-font": FBOLD,
             "text-size": 11,
-            "text-allow-overlap": true,
-            "text-ignore-placement": true,
+            "text-allow-overlap": true, // o número do marcador sempre aparece...
+            "text-ignore-placement": false, // ...mas ocupa espaço: rótulos de países e lugares desviam dele
+            "text-padding": 12,
           },
           paint: { "text-color": dark ? "#0b1220" : "#ffffff" },
         },

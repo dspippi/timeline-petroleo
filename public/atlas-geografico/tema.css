@@ -1751,3 +1751,35 @@ strong.kp { font-weight: 700; color: var(--ink); }
 
 .ch2-fontes { margin: 8px 0 0; font-size: calc(11px * var(--fz)); color: var(--mute); line-height: 1.5; }
 .ch2-fontes a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+/* ---- Fase 5: gaveta sem transbordo, folha inferior no celular, alvos de toque ---- */
+.ch2-foot { flex-wrap: wrap; }
+.ch2-next { flex: 1 1 auto; min-width: 0; height: auto; min-height: 38px; padding: 6px 14px; white-space: normal; line-height: 1.2; }
+.ch2-prev { flex: 0 0 auto; height: auto; min-height: 38px; }
+.ch2-title, .ch2-sub, .ch2-obs, .ch2-kq, .ch2-q, .ch2-fontes { overflow-wrap: anywhere; }
+.nb-chip, .nb-base { white-space: nowrap; }
+#sheetGrip { display: none; }
+@media (max-width: 700px) {
+  #sheetGrip { display: flex; justify-content: center; align-items: center; height: 24px; cursor: grab; touch-action: none; flex: none; }
+  #sheetGrip i { display: block; width: 44px; height: 5px; border-radius: 3px; background: var(--line); }
+  #sheetGrip:hover i, #sheetGrip:focus-visible i { background: var(--mute); }
+  body.sheet-peek #rightPanel { height: 96px; }
+  body.sheet-half #rightPanel { height: 52%; }
+  body.sheet-full #rightPanel { height: calc(100% - 58px - 56px); }
+  body.sheet-peek #climaBar, body.sheet-peek #perfilCard { bottom: 166px; }
+  body.sheet-full #climaBar, body.sheet-full #perfilCard { display: none; }
+  body.sheet-full #nowBar { display: none; }
+  body.sheet-peek .dr-body { display: none; }
+  /* perfil recolhido sobre a folha: só o título; toque para abrir */
+  body.sheet-half #perfilCard:not(.pf-open) > :not(.pf-head) { display: none; }
+  body.sheet-half #perfilCard:not(.pf-open) .card-kicker::after { content: " ▸ toque para abrir"; color: var(--accent); font-weight: 600; }
+  #perfilCard .pf-head { cursor: pointer; }
+}
+@media (pointer: coarse), (max-width: 900px) {
+  .map-tools button, #btnCredits, .hdr-right button, #rail button { min-width: 44px; min-height: 44px; }
+  .nb-chip { min-height: 44px; }
+  .nb-chip button { min-width: 36px; min-height: 36px; }
+  #drawBar > button { min-height: 40px; }
+  .perfil-svg { touch-action: none; }
+}
+#drawCv[data-tool="pan"] { cursor: grab; }
