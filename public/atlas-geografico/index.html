@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Atlas Geográfico Mundial — Relevo, Topologia e Fronteiras Atuais</title>
   <link rel="preload" href="fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="tema.css?v=10" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233b47a8'/%3E%3Ccircle cx='16' cy='16' r='8.5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M7.5 16h17M16 7.5c-3.6 4.6-3.6 12.4 0 17M16 7.5c3.6 4.6 3.6 12.4 0 17' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="tema.css?v=11" />
 </head>
 <body class="sheet-half">
   <header id="hdr">
@@ -60,7 +61,6 @@
         <button type="button" class="dr-x" id="drClose" title="Fechar o painel" aria-label="Fechar o painel">×</button>
       </div>
       <div class="dr-body">
-        <div id="rTop"></div>
         <div class="r-tabpane" id="rTabPane"></div>
         <div class="r-tabpane" id="paneBase" hidden>
         <div class="mn-h">Mapa-base</div>
@@ -267,7 +267,6 @@
 
   <script src="geo_data.js?v=2"></script>
   <script src="hidro_data.js"></script>
-  <script src="rotas_data.js"></script>
   <script src="tim_marshall.js?v=2"></script>
   <script src="estudo_paradas.js"></script>
   <script src="clima.js"></script>
@@ -275,7 +274,7 @@
   <script src="regioes.js"></script>
   <script src="energia_data.js"></script>
   <script src="camadas.js?v=6"></script>
-  <script src="ml.js?v=16"></script>
+  <script src="ml.js?v=17"></script>
   <script src="textorico.js?v=2"></script>
   <script src="didatica.js?v=2"></script>
   <script src="desenho.js?v=4"></script>
@@ -311,7 +310,6 @@
       const BASES_VALIDAS = ["esri-physical", "natural", "esri-imagery", "hillshade", "topo-relief", "topo", "political"];
 
       const state = {
-        year: 2026,
         baseMode: lsEnum("baseMode5", BASES_VALIDAS, "esri-physical"), // "hypsometric" (retirado) cai no padrão
         altOv: lsEnum("altOv", ["off", "cores", "niveis"], "niveis"),
         reliefColor: lsEnum("reliefColor2", ["altitude", "vegetacao"], "altitude"),
@@ -433,16 +431,6 @@
         const ns = lat >= 0 ? "N" : "S";
         const ew = lon >= 0 ? "L" : "O";
         return `${Math.abs(lat).toFixed(2)}°${ns} · ${Math.abs(lon).toFixed(2)}°${ew}`;
-      }
-
-      function nearestEra(y) {
-        const eras = window.GEO_DATA.eras;
-        let best = eras[0];
-        for (const e of eras) {
-          if (e.y <= y) best = e;
-          else break;
-        }
-        return best;
       }
 
       // Grupos de rádio (role=radiogroup): só o marcado entra na ordem de Tab; ← → ↑ ↓ trocam a escolha
@@ -1007,45 +995,8 @@
         }, 90);
       }
 
-      function renderTopCard() {
-        const box = $("#rTop");
-        const TM = window.TIM_MARSHALL_BOOKS;
-        const ch = state.activeChapter ? TM?.chapters.find((c) => c.id === state.activeChapter) : null;
-        // o topo mostra só o capítulo ou o panorama; o que foi clicado vai para a aba Seleção
-        box.classList.add("is-overview");
-        if (ch) {
-          const bk = TM.books.find((b) => b.id === ch.bookId);
-          box.innerHTML = `
-            <div class="card-kicker">${escapeHtml(bk?.short || "Tim Marshall")} · Capítulo ${ch.num} · ${escapeHtml(ch.region)}</div>
-            <h2 class="card-title">${escapeHtml(ch.title)}</h2>
-            <div class="card-meta">${escapeHtml(ch.subtitle)}</div>
-            <p class="card-desc">${GeoTexto.rich(ch.thesis)}</p>
-            ${ch.ref ? `<p class="ch-ref">${escapeHtml(ch.ref)}. Resumo próprio inspirado no livro.</p>` : ""}
-            <div class="card-actions">
-              <button type="button" class="tb" id="btnBackChapters">← Capítulos</button>
-              <button type="button" class="tb" id="btnCloseChapter" title="Volta o mapa ao estado de antes do capítulo">Limpar foco</button>
-            </div>
-          `;
-          $("#btnBackChapters")?.addEventListener("click", () => {
-            closeChapter();
-            switchTab("chapters");
-            renderTopCard();
-          });
-          $("#btnCloseChapter")?.addEventListener("click", () => {
-            closeChapter();
-            renderTopCard();
-            if (state.tab === "chapters") renderTabPane();
-          });
-        } else {
-          const era = nearestEra(state.year);
-          const count = mapInfo.polities.length;
-          box.innerHTML = `
-            <div class="card-kicker">${state.year <= 1991 ? `Panorama Histórico · ${state.year}` : state.year < 2026 ? `${state.year} · sobre as fronteiras atuais` : "Mapa Geográfico Contemporâneo"}</div>
-            <h2 class="card-title">${escapeHtml(era.title)}</h2>
-            <div class="card-meta">${count ? `${count} entidades políticas mapeadas` : "Carregando fronteiras…"} · Clique em um capítulo ou elemento no mapa</div>
-            <p class="card-desc">${escapeHtml(era.desc)}</p>
-          `;
-        }
+      // Atualiza o trilho e, se a aba Seleção estiver aberta, o seu conteúdo
+      function atualizarPainel() {
         syncRail();
         if (state.tab === "sel") renderTabPane();
       }
@@ -1054,7 +1005,6 @@
       function renderEntity(box, sel) {
 const kindLabels = {
           country: "País / Território Atual",
-          polity: `Entidade Histórica (${sel.year})`,
           peak: "Pico Culminante",
           dep: "Depressão Continental",
           trench: "Fossa Oceânica",
@@ -1090,8 +1040,6 @@ const kindLabels = {
             const what = ["corridor", "route", "barrier"].includes(sel.type) && !String(sel.reg || "").startsWith("Barreira") ? "Traçado" : "Marcador";
             fallback = `${what} da parada “${st.title}”.`;
           }
-        } else if (sel.type === "polity") {
-          fallback = `Fronteiras registradas em ${sel.year} (Cliopatria).`;
         } else if (sel.type === "country") {
           fallback = "Território com fronteiras contemporâneas. Clique em um capítulo, no trilho à esquerda, para ver como a geografia moldou a história desta região.";
         } else if (sel.type === "equator") {
@@ -1118,7 +1066,7 @@ const kindLabels = {
         `;
 
         $("#btnFocusSel")?.addEventListener("click", () => {
-          window.geoMap.flyTo(sel.lngLat, sel.type === "country" || sel.type === "polity" ? 4.2 : 6.0);
+          window.geoMap.flyTo(sel.lngLat, sel.type === "country" ? 4.2 : 6.0);
         });
         $("#btnFocusSel3D")?.addEventListener("click", () => {
           state.terrain3D = true;
@@ -1142,8 +1090,6 @@ const kindLabels = {
           b.setAttribute("aria-pressed", String(on));
         });
         $("#drTitle").textContent = TAB_TITULO[state.tab] || "";
-        // o cartão do capítulo só aparece na gaveta Capítulos, com um capítulo aberto
-        $("#rTop").hidden = true; // o painel do capítulo (renderTabPane) traz cabeçalho, texto e navegação
         $("#rTabPane").hidden = state.tab === "base";
         $("#paneBase").hidden = state.tab !== "base";
       }
@@ -1172,7 +1118,6 @@ const kindLabels = {
           reliefColor: state.reliefColor,
           proj: state.proj,
           terrain3D: state.terrain3D,
-          year: state.year,
           cam: { ...C.estado().on },
           clima: { v: state.clima.v, m: state.clima.m },
           alt: { ...state.altFiltro },
@@ -1201,7 +1146,6 @@ const kindLabels = {
         state.reliefColor = s.reliefColor;
         state.layers = { ...s.layers };
         state.tintOpacity = s.tintOpacity;
-        state.year = s.year;
         state.clima.v = s.clima.v;
         state.clima.m = s.clima.m;
         state.altFiltro = { ...s.alt };
@@ -1359,6 +1303,19 @@ const kindLabels = {
         if (document.body.classList.contains("panel-closed")) setPanel(true);
       }
 
+      let rotasCarga = null;
+      function carregarRotas() {
+        if (window.GEO_ROTAS) return Promise.resolve();
+        rotasCarga ||= new Promise((res) => {
+          const s = document.createElement("script");
+          s.src = "rotas_data.js?v=1";
+          s.onload = () => res();
+          s.onerror = () => { rotasCarga = null; res(); };
+          document.head.appendChild(s);
+        });
+        return rotasCarga;
+      }
+
       function applyChapterStop(ch, stopIdx) {
         if (!ch) return;
         hidePlaceCard();
@@ -1407,14 +1364,18 @@ const kindLabels = {
         const pitch = st.pitch ?? ch.pitch ?? 0;
         if (center) window.geoMap.flyTo(center, zoom, pitch);
 
-        window.geoMap.setChapterOverlay({
-          markers: st.markers || [],
-          lines: st.lines || [],
-        });
+        const overlay = { markers: st.markers || [], lines: st.lines || [] };
+        window.geoMap.setChapterOverlay(overlay);
+        // o traçado detalhado das linhas (rotas_data.js, 160 KB) só é baixado no primeiro capítulo; ao chegar, redesenha
+        if (!window.GEO_ROTAS && overlay.lines.length) {
+          carregarRotas().then(() => {
+            if (state.activeChapter === ch.id && state.activeStop === idx) window.geoMap.setChapterOverlay(overlay);
+          });
+        }
         afterEstudo(exEstudo);
         renderPres();
 
-        renderTopCard();
+        atualizarPainel();
         renderTabPane();
         scheduleHash();
       }
@@ -1543,7 +1504,7 @@ const kindLabels = {
 
             $("#chListBtn", pane)?.addEventListener("click", () => {
               closeChapter();
-              renderTopCard();
+              atualizarPainel();
               renderTabPane();
             });
             $("#chPrevBookBtn", pane)?.addEventListener("click", () => { if (prevCh) applyChapterStop(prevCh, 0); });
@@ -1769,8 +1730,8 @@ const kindLabels = {
         }
         if (want("countries")) {
           mapInfo.polities.forEach((p) => items.push({
-            name: p.name, sub: p.isHist ? `Cliopatria · ${p.year}` : "Fronteiras atuais", badge: "Ir →",
-            sel: { type: p.isHist ? "polity" : "country", name: p.name, year: p.isHist ? p.year : state.year, lngLat: p.center },
+            name: p.name, sub: "Fronteiras atuais", badge: "Ir →",
+            sel: { type: "country", name: p.name, lngLat: p.center },
             fly: p.center, zoom: 4.1, ent: p.name,
           }));
         }
@@ -2179,7 +2140,7 @@ const kindLabels = {
         const res = window.geoMap.update(state);
         if (res) mapInfo = res;
         syncAttribution();
-        renderTopCard();
+        atualizarPainel();
         if (state.tab === "explore") renderTabPane();
         scheduleHash();
       }
@@ -2271,12 +2232,12 @@ const kindLabels = {
               nPol++;
               out.push({
                 label: p.name,
-                tag: p.isHist ? `Estado (${p.year})` : "País",
+                tag: "País",
                 onPick: () => {
-                  state.selected = { type: p.isHist ? "polity" : "country", name: p.name, year: p.isHist ? p.year : state.year, lngLat: p.center };
+                  state.selected = { type: "country", name: p.name, lngLat: p.center };
                   window.geoMap.selectEntityByName(p.name);
                   if (p.center) window.geoMap.flyTo(p.center, 4.3);
-                  renderTopCard();
+                  atualizarPainel();
                 },
               });
             }
@@ -2305,7 +2266,7 @@ const kindLabels = {
                   state.selected = { type: "range", name: r.n, reg: r.reg, len: r.len, maxAlt: r.maxAlt, desc: r.desc, lngLat: r.l };
                   window.geoMap.selectEntityByName(null);
                   window.geoMap.flyTo(r.l, 4.5);
-                  renderTopCard();
+                  atualizarPainel();
                 },
               });
             }
@@ -2320,7 +2281,7 @@ const kindLabels = {
                   state.selected = { type: "river", name: r.n, reg: r.reg, len: r.len, desc: r.desc, lngLat: mid };
                   window.geoMap.selectEntityByName(null);
                   window.geoMap.flyTo(mid, 4.4);
-                  renderTopCard();
+                  atualizarPainel();
                 },
               });
             }
@@ -2842,7 +2803,7 @@ const kindLabels = {
             } else {
               state.selected = null;
               window.geoMap.selectEntityByName(null);
-              renderTopCard();
+              atualizarPainel();
               closePlace();
             }
           }
@@ -2876,7 +2837,7 @@ const kindLabels = {
           if ((e.key === "Enter" || e.key === " ") && e.target.classList?.contains("loc")) { e.preventDefault(); irAoLugar(e.target); }
         });
         renderTabPane();
-        renderTopCard();
+        atualizarPainel();
         syncAttribution();
 
         // Inicializa MapLibre
@@ -2896,7 +2857,7 @@ const kindLabels = {
           onDataUpdated(info) {
             if (info) {
               mapInfo = info;
-              renderTopCard();
+              atualizarPainel();
               if (state.tab === "explore") renderTabPane();
             }
           },
@@ -2926,7 +2887,7 @@ const kindLabels = {
               switchTab("sel");
               $("#rightPanel .dr-body").scrollTop = 0;
             } else {
-              renderTopCard();
+              atualizarPainel();
               if (cliqueCompacto() && !state.place) hidePlaceCard();
             }
           },
@@ -2955,7 +2916,7 @@ const kindLabels = {
 
         if (initInfo) {
           mapInfo = initInfo;
-          renderTopCard();
+          atualizarPainel();
         }
 
         // Deep link: hash (#<capítulo>-<parada> ou #mapa-<região>) ou ?cap=<capítulo>

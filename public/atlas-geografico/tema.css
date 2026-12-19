@@ -527,14 +527,6 @@ body.panel-closed #rightTab { right: 0; }
   z-index: 10;
 }
 
-#rTop {
-  flex: none;
-  padding: 12px 14px;
-  border-bottom: 1px solid var(--line);
-  background: var(--surf);
-  max-height: 42%;
-  overflow-y: auto;
-}
 
 .card-kicker {
   font-size: 11.5px;
@@ -1258,8 +1250,6 @@ body.clima-on #perfilCard { bottom: 188px; }
     border-radius: 14px 14px 0 0;
     box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.2);
   }
-  #rTop { max-height: none; overflow: visible; }
-  #rTop.is-overview { display: none; }
   .r-tabs { position: sticky; top: 0; z-index: 2; }
   .r-tabpane { flex: none; overflow: visible; }
 
@@ -1495,7 +1485,6 @@ body.perfil-on #climaBar { display: none; }
 .dr-x { width: 30px; height: 30px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--mute); font-size: 20px; line-height: 1; cursor: pointer; }
 .dr-x:hover { color: var(--ink); border-color: var(--line); }
 .dr-body { flex: 1; min-height: 0; overflow-y: auto; }
-.dr-body #rTop { max-height: none; overflow: visible; }
 .dr-body .r-tabpane { flex: none; overflow: visible; padding: 6px 16px 16px; }
 .go-chips { display: flex; flex-wrap: wrap; gap: 5px; }
 .cmp-row { cursor: default; display: flex; align-items: center; gap: 9px; }

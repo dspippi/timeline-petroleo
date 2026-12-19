@@ -1,6 +1,6 @@
 /* Atlas Geográfico Mundial — Motor MapLibre GL (v5.6+)
    Combina relevo hipsométrico (color-relief + hillshade + terreno 3D sobre Terrarium DEM),
-   Top-O-Map (Copernicus 30m / OpenTopoMap), fronteiras históricas Cliopatria (1299–1991),
+   Top-O-Map (Copernicus 30m / OpenTopoMap),
    fronteiras contemporâneas (world_hi.json + nomes_pt.json), acidentes geográficos e medidor geodésico. */
 (() => {
   "use strict";
@@ -25,17 +25,12 @@
 
   let wtopo = null;
   let nomesPt = {};
-  let CLP = null;
   let seaMaskFeat = null;
-  let clioLoadPromise = null;
-  const clioSnapCache = new Map();
-  let lastHistY = null;
   let baseWorldKey = null;
   let worldGeoms = [];
   let neighbors = [];
   const worldCache = new Map();
   let curWorld = null;
-  let seaRasterData = null;
   let seaMaskSet = false;
   let staticGeoSet = false;
   let lastState = null;
@@ -348,21 +343,9 @@
     return { center: best, area, bbox: [x0, y0, x1, y1] };
   }
 
-  // Estados surgidos depois de 1992: para anos anteriores à criação, reúne-os ao território de origem.
-  function mergesFor(year) {
-    const m = [];
-    if (year < 1992 || year >= 2026) return m;
-    if (year < 1993) m.push(["Tchecoslováquia", ["Czechia", "Slovakia"]], ["Etiópia", ["Ethiopia", "Eritrea"]]);
-    if (year < 1999) m.push(["Indonésia", ["Indonesia", "Timor-Leste"]]);
-    if (year < 2006) m.push([year < 2003 ? "Iugoslávia" : "Sérvia e Montenegro", ["Serbia", "Montenegro", "Kosovo"]]);
-    else if (year < 2008) m.push(["Sérvia", ["Serbia", "Kosovo"]]);
-    if (year < 2011) m.push(["Sudão", ["Sudan", "S. Sudan"]]);
-    return m;
-  }
-
   // Feições, rótulos e cores das fronteiras atuais ajustadas ao ano
   function worldFor(year) {
-    const merges = mergesFor(year);
+    const merges = [];
     const key = JSON.stringify(merges);
     if (worldCache.has(key)) return worldCache.get(key);
 
@@ -398,63 +381,6 @@
     const out = { key, features, labels: fc(labels), colors, merged: merges.map((x) => x[0]) };
     worldCache.set(key, out);
     return out;
-  }
-
-  // Máscara do oceano rasterizada (0,25°) para separar costa de divisa terrestre
-  function seaRaster() {
-    if (seaRasterData) return seaRasterData;
-    const W = 1440, H = 720;
-    const c = document.createElement("canvas");
-    c.width = W;
-    c.height = H;
-    const ctx = c.getContext("2d", { willReadFrequently: true });
-    const g = seaMaskFeat.geometry;
-    for (const poly of g.type === "Polygon" ? [g.coordinates] : g.coordinates) {
-      ctx.beginPath();
-      for (const ring of poly) {
-        ring.forEach(([x, y], i) => ctx[i ? "lineTo" : "moveTo"]((x + 180) * 4, (90 - y) * 4));
-        ctx.closePath();
-      }
-      ctx.fill("evenodd");
-    }
-    const px = ctx.getImageData(0, 0, W, H).data;
-    seaRasterData = (lon, lat) => {
-      const x = Math.floor(((((lon + 180) % 360) + 360) % 360) * 4);
-      const y = Math.floor((90 - lat) * 4);
-      for (let dy = -1; dy <= 1; dy++) {
-        for (let dx = -1; dx <= 1; dx++) {
-          const yy = y + dy;
-          if (yy < 0 || yy >= H) continue;
-          if (px[(yy * W + ((x + dx + W) % W)) * 4 + 3] > 100) return true;
-        }
-      }
-      return false;
-    };
-    return seaRasterData;
-  }
-
-  // Divisas históricas sem repetir o litoral: arcos entre entidades diferentes +
-  // trechos de borda externa que estão longe do mar (limite com áreas sem Estado).
-  function histBorderLines(st) {
-    const geoms = st.i.map((gi) => ({ ...CLP.topo.objects.r.geometries[gi], properties: { o: CLP.geo[gi].o } }));
-    const col = { type: "GeometryCollection", geometries: geoms };
-    const lines = window.topojson.mesh(CLP.topo, col, (a, b) => a.properties.o !== b.properties.o).coordinates.slice();
-    const coastal = seaRaster();
-    for (const l of window.topojson.mesh(CLP.topo, col, (a, b) => a === b).coordinates) {
-      let run = [];
-      for (let i = 1; i < l.length; i++) {
-        const a = l[i - 1], b = l[i];
-        if (coastal((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)) {
-          if (run.length > 1) lines.push(run);
-          run = [];
-        } else {
-          if (!run.length) run.push(a);
-          run.push(b);
-        }
-      }
-      if (run.length > 1) lines.push(run);
-    }
-    return lines;
   }
 
   // Grade geográfica (paralelos, meridianos, Equador, Trópicos, Círculos Polares)
@@ -613,134 +539,6 @@
         }
       })
       .catch(() => { seaLoad = null; });
-  }
-
-  // Carregamento sob demanda de Cliopatria + sea_mask
-  function ensureClioAndSeaMask() {
-    if (CLP && seaMaskFeat) return Promise.resolve(true);
-    if (clioLoadPromise) return clioLoadPromise;
-    clioLoadPromise = Promise.all([
-      CLP ? Promise.resolve(CLP) : fetchJson(`${SHARED}fronteiras_clio.json?v=sh3`),
-      seaMaskFeat ? Promise.resolve(seaMaskFeat) : fetchJson(`${SHARED}sea_mask.json`),
-    ])
-      .then(([clioData, seaData]) => {
-        CLP = clioData;
-        seaMaskFeat = feat(seaData, {});
-        if (callbacks.onClioReady) {
-          callbacks.onClioReady(CLP.st.map((s) => s.y));
-        }
-        return true;
-      })
-      .catch((err) => {
-        console.warn("Fronteiras históricas indisponíveis:", err);
-        clioLoadPromise = null;
-        return false;
-      });
-    return clioLoadPromise;
-  }
-
-  function clioSnapshotFor(year) {
-    if (!CLP || !Array.isArray(CLP.st) || !CLP.st.length) return null;
-    let best = CLP.st[0];
-    for (const s of CLP.st) {
-      if (s.y <= year) best = s;
-      else break;
-    }
-    return best;
-  }
-
-  function decodeClioGeom(gi) {
-    const g = CLP.geo[gi];
-    if (!g.c) {
-      const topoGeom = CLP.topo.objects.r.geometries[gi];
-      g.c = window.topojson.feature(CLP.topo, topoGeom).geometry.coordinates;
-    }
-    return g;
-  }
-
-  function dedupLabels(rawList) {
-    const kept = [];
-    return [...rawList]
-      .sort((a, b) => b[2] - a[2])
-      .filter(([n, [x, y]]) => {
-        const dup = kept.some(
-          ([m, u, v]) => m === n && Math.hypot((x - u) * Math.cos((y * Math.PI) / 180), y - v) < 12
-        );
-        if (dup) return false;
-        kept.push([n, x, y]);
-        return true;
-      });
-  }
-
-  function buildHistSnapshotData(st) {
-    if (clioSnapCache.has(st.y)) return clioSnapCache.get(st.y);
-    const polGroups = new Map();
-    const rawLabels = [];
-
-    for (const gi of st.i) {
-      const g = decodeClioGeom(gi);
-      const pol = CLP.pol[g.o];
-      let grp = polGroups.get(g.o);
-      if (!grp) {
-        grp = { pol, coords: [], maxScore: 0, labelPt: null };
-        polGroups.set(g.o, grp);
-      }
-      for (const poly of g.c) grp.coords.push(poly);
-      for (const [x, y, s] of g.l || []) {
-        rawLabels.push([pol.n, [x, y], s]);
-        if (s > grp.maxScore) {
-          grp.maxScore = s;
-          grp.labelPt = [x, y];
-        }
-      }
-    }
-
-    for (const [x, y, n] of st.g || []) {
-      rawLabels.push([n, [x, y], 1]);
-    }
-
-    const histBordersFC = fc([feat({ type: "MultiLineString", coordinates: histBorderLines(st) }, {})]);
-    const histLabelsFC = fc(
-      dedupLabels(rawLabels).map(([n, coords, s]) => feat({ type: "Point", coordinates: coords }, { n, s }))
-    );
-
-    const polEntries = [...polGroups.values()];
-    const geoms = st.i.map((gi) => CLP.topo.objects.r.geometries[gi]);
-    const nameOf = (i) => CLP.pol[CLP.geo[st.i[i]].o].n;
-    const colors = colorGraph([...new Set(st.i.map((_, i) => nameOf(i)))], adjacency(window.topojson.neighbors(geoms), nameOf));
-    const polFeatsLight = [];
-    const polFeatsDark = [];
-    const polSummary = [];
-
-    for (const grp of polEntries) {
-      const gm = splitAM({ type: "MultiPolygon", coordinates: grp.coords });
-      const center = grp.labelPt || roughCenter(gm)?.center || [0, 0];
-      polFeatsLight.push(feat(gm, {
-        kind: "polity",
-        n: grp.pol.n,
-        y: st.y,
-        fill: PALETTE_LIGHT[colors.get(grp.pol.n)],
-      }));
-      polFeatsDark.push(feat(gm, {
-        kind: "polity",
-        n: grp.pol.n,
-        y: st.y,
-        fill: PALETTE_DARK[colors.get(grp.pol.n)],
-      }));
-      polSummary.push({ name: grp.pol.n, center, score: grp.maxScore, year: st.y, isHist: true });
-    }
-    polSummary.sort((a, b) => b.score - a.score || a.name.localeCompare(b.name, "pt-BR"));
-
-    const out = {
-      y: st.y,
-      histBordersFC,
-      histLabelsFC,
-      polLightFC: fc(polFeatsLight),
-      polDarkFC: fc(polFeatsDark),
-      polSummary,
-    };
-    clioSnapCache.set(st.y, out);
-    return out;
   }
 
   function makeIcons() {
@@ -925,9 +723,6 @@
         clima: { type: "raster", tiles: [(climaUrl = climaTiles(lastState))], tileSize: 256, minzoom: 0, maxzoom: 5 },
         "ctry-base": { type: "geojson", data: EMPTY },
         "ctry-labels": { type: "geojson", data: EMPTY },
-        "hist-polys": { type: "geojson", data: EMPTY },
-        "hist-lines": { type: "geojson", data: EMPTY },
-        "hist-labels": { type: "geojson", data: EMPTY },
         "sel-entity": { type: "geojson", data: EMPTY },
         seamask: { type: "geojson", data: EMPTY },
         lakes: { type: "geojson", data: EMPTY },
@@ -1063,27 +858,7 @@
           },
         },
 
-        // Coloração política translúcida (impérios/Estados históricos Cliopatria)
-        {
-          id: "hist-tint",
-          type: "fill",
-          source: "hist-polys",
-          layout: { visibility: "none" },
-          paint: {
-            "fill-color": ["get", "fill"],
-            "fill-opacity": 0.32,
-          },
-        },
 
-        // Recorte do oceano sobre polígonos históricos (Cliopatria avança sobre o mar).
-        // No hipsométrico o mar é repintado pela própria elevação; nos demais, pela máscara.
-        {
-          id: "hypso-sea",
-          type: "color-relief",
-          source: "dem",
-          layout: { visibility: "none" },
-          paint: { "color-relief-color": seaRamp(dark, 0.92), "color-relief-opacity": 1 },
-        },
 
         // Relevo sombreado (hillshade sobre Terrarium)
         {
@@ -1127,13 +902,6 @@
           paint: { "fill-color": dark ? "#26303b" : "#c3cdd5", "fill-antialias": false },
         },
 
-        {
-          id: "seamask-hist",
-          type: "fill",
-          source: "seamask",
-          layout: { visibility: "none" },
-          paint: { "fill-color": sea, "fill-opacity": 0.95 },
-        },
 
         // Grandes lagos
         {
@@ -1192,28 +960,6 @@
           },
         },
 
-        // Fronteiras históricas (Cliopatria)
-        {
-          id: "hist-border-halo",
-          type: "line",
-          source: "hist-lines",
-          layout: { visibility: "none", "line-join": "round" },
-          paint: {
-            "line-color": dark ? "rgba(8,12,20,0.55)" : "rgba(255,255,255,0.65)",
-            "line-width": ["interpolate", ["linear"], ["zoom"], 1, 2.4, 5, 4.2],
-            "line-blur": 0.6,
-          },
-        },
-        {
-          id: "hist-border",
-          type: "line",
-          source: "hist-lines",
-          layout: { visibility: "none", "line-join": "round" },
-          paint: {
-            "line-color": dark ? "rgba(253,230,178,0.96)" : "rgba(64,30,10,0.92)",
-            "line-width": ["interpolate", ["linear"], ["zoom"], 1, 1, 5, 2],
-          },
-        },
 
         // Destaque da entidade selecionada: interior levemente pintado e borda com brilho (glow)
         {
@@ -1617,27 +1363,6 @@
             "text-halo-blur": 0.4,
           },
         },
-        {
-          id: "hist-label",
-          type: "symbol",
-          source: "hist-labels",
-          minzoom: 1.3,
-          layout: {
-            visibility: "none",
-            "text-field": ["get", "n"],
-            "text-font": FBOLD,
-            "text-size": ["interpolate", ["linear"], ["zoom"], 1.5, 8, 3, 10, 5, 13, 8, 17],
-            "text-max-width": 9,
-            "text-letter-spacing": 0.04,
-            "symbol-sort-key": ["-", 0, ["get", "s"]],
-          },
-          paint: {
-            "text-color": dark ? "#fde68a" : "#3a1a05",
-            "text-halo-color": dark ? "rgba(8,12,20,0.95)" : "rgba(255,255,255,0.96)",
-            "text-halo-width": 2.4,
-            "text-halo-blur": 0.4,
-          },
-        },
 
         // Marcadores de foco do capítulo ativo (Tim Marshall)
         {
@@ -1966,9 +1691,6 @@
     if (map.getLayer("hypso-l")) {
       map.setPaintProperty("hypso-l", "color-relief-opacity", relOp);
     }
-    if (map.getLayer("hypso-sea")) {
-      map.setPaintProperty("hypso-sea", "color-relief-color", state.hideSeabed !== false ? seaFlat(cssVar("--sea")) : seaRamp(isDark(), relOp));
-    }
     if (map.getLayer("hillshade-l")) {
       map.setPaintProperty("hillshade-l", "hillshade-method", isNat ? "multidirectional" : "standard");
       map.setPaintProperty("hillshade-l", "hillshade-shadow-color", isNat ? "#1c1710" : isDark() ? "#000000" : "#3a342e");
@@ -1988,9 +1710,6 @@
     const effTint = climaOn ? 0 : isPol ? Math.max(0.42, tintOp) : isTopoFull ? Math.min(0.18, tintOp) : isEsriImg ? Math.min(0.1, tintOp) : tintOp;
     if (map.getLayer("ctry-tint")) {
       map.setPaintProperty("ctry-tint", "fill-opacity", state.layers.tint ? effTint : 0);
-    }
-    if (map.getLayer("hist-tint")) {
-      map.setPaintProperty("hist-tint", "fill-opacity", state.layers.tint ? Math.min(0.85, effTint + 0.08) : 0);
     }
 
     applyClima(state, isHypso || natAlt, relOp);
@@ -2078,14 +1797,12 @@
     }
   }
 
-  function updateSelectionHighlight(state, useHist, snapData) {
+  function updateSelectionHighlight() {
     if (!selectedEntityName) {
       map.getSource("sel-entity")?.setData(EMPTY);
       return;
     }
-    const list = useHist && snapData
-      ? (isDark() ? snapData.polDarkFC.features : snapData.polLightFC.features)
-      : curWorld?.features || [];
+    const list = curWorld?.features || [];
     const hit = list.find((f) => (f.properties.n || f.properties.name) === selectedEntityName);
     map.getSource("sel-entity")?.setData(hit ? fc([hit]) : EMPTY);
   }
@@ -2097,7 +1814,7 @@
     populateStaticGeo();
     const dark = isDark();
 
-    const Y = state.year;
+    const Y = 2026; // o atlas mostra só as fronteiras atuais
     const { isTopoFull } = applyBaseMode(state);
     curWorld = worldFor(Y);
     if (baseWorldKey !== curWorld.key) {
@@ -2118,69 +1835,18 @@
     } else if (!seaMaskFeat) {
       ensureSeaMask();
     }
-    const wantHist = Boolean(state.layers.borders) && Boolean(state.layers.histBorders) && Y <= 1991;
-    const clioSnap = wantHist && CLP && seaMaskFeat ? clioSnapshotFor(Y) : null;
-    const useHist = Boolean(clioSnap);
-
-    let activePolities = [];
-    let activeSnapYear = Y;
-    let snapData = null;
-
-    if (useHist) {
-      snapData = buildHistSnapshotData(clioSnap);
-      activeSnapYear = clioSnap.y;
-      activePolities = snapData.polSummary;
-      if (lastHistY !== clioSnap.y) {
-        map.getSource("hist-polys")?.setData(dark ? snapData.polDarkFC : snapData.polLightFC);
-        map.getSource("hist-lines")?.setData(snapData.histBordersFC);
-        map.getSource("hist-labels")?.setData(snapData.histLabelsFC);
-        lastHistY = clioSnap.y;
-      }
-      if (!seaMaskSet && seaMaskFeat) {
-        map.getSource("seamask")?.setData(seaMaskFeat);
-        seaMaskSet = true;
-      }
-    } else {
-      activePolities = curWorld.features
-        .map((f) => ({ name: f.properties.name, center: f.properties.center, area: f.properties.area, iso: f.properties.iso, isHist: false }))
-        .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
-      if (lastHistY !== null) {
-        map.getSource("hist-polys")?.setData(EMPTY);
-        map.getSource("hist-lines")?.setData(EMPTY);
-        map.getSource("hist-labels")?.setData(EMPTY);
-        lastHistY = null;
-      }
-      if (wantHist && (!CLP || !seaMaskFeat)) {
-        ensureClioAndSeaMask().then((ok) => {
-          if (ok && lastState) {
-            const res = updateMapData(lastState);
-            if (callbacks.onDataUpdated) callbacks.onDataUpdated(res);
-          }
-        });
-      }
-    }
+    const activePolities = curWorld.features
+      .map((f) => ({ name: f.properties.name, center: f.properties.center, area: f.properties.area, iso: f.properties.iso, isHist: false }))
+      .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
 
     const showBorders = Boolean(state.layers.borders);
     const showLabels = Boolean(state.layers.labels) && !isTopoFull;
 
     // "Cores políticas" desligada usa opacidade 0 (ver applyBaseMode): a camada segue respondendo ao mouse
-    setVis("ctry-tint", !useHist);
-    setVis("ctry-border", !useHist && showBorders);
-    setVis("ctry-border-halo", !useHist && showBorders);
-    setVis("ctry-label", !useHist && showLabels);
-
-    setVis("hist-tint", useHist);
-    setVis("hist-border", useHist && showBorders);
-    setVis("hist-border-halo", useHist && showBorders);
-    setVis("hist-label", useHist && Boolean(state.layers.labels));
-    // A máscara fica ativa em todo modo histórico (também serve para ignorar cliques no mar);
-    // no hipsométrico é invisível e quem cobre as entidades é a camada hypso-sea.
-    const hypsoMode = (state.baseMode || "esri-physical") === "hypsometric";
-    setVis("seamask-hist", useHist);
-    if (map.getLayer("seamask-hist")) {
-      map.setPaintProperty("seamask-hist", "fill-opacity", hypsoMode ? 0 : 0.95);
-    }
-    setVis("hypso-sea", useHist && hypsoMode);
+    setVis("ctry-tint", true);
+    setVis("ctry-border", showBorders);
+    setVis("ctry-border-halo", showBorders);
+    setVis("ctry-label", showLabels);
 
     const L = state.layers;
     setVis("grat-reg-l", Boolean(L.graticule));
@@ -2198,24 +1864,15 @@
     setVis("peaks-i", Boolean(L.peaks));
     setVis("straits-i", Boolean(L.straits));
 
-    updateSelectionHighlight(state, useHist, snapData);
+    updateSelectionHighlight();
 
-    return {
-      useHist,
-      snapYear: activeSnapYear,
-      polities: activePolities,
-      merged: useHist ? [] : curWorld.merged,
-      totalSnapshots: CLP?.st?.length || 0,
-    };
+    return { useHist: false, snapYear: Y, polities: activePolities, merged: curWorld.merged, totalSnapshots: 0 };
   }
 
-  // Entidade sob o cursor; no modo histórico, ignora o mar (Cliopatria avança sobre a água)
+  // País sob o cursor
   function polityAt(point) {
-    const useHist = lastHistY !== null;
-    const layer = useHist ? "hist-tint" : "ctry-tint";
-    if (!map.getLayer(layer)) return null;
-    if (useHist && map.queryRenderedFeatures(point, { layers: ["seamask-hist"] }).length) return null;
-    return map.queryRenderedFeatures(point, { layers: [layer] })[0] || null;
+    if (!map.getLayer("ctry-tint")) return null;
+    return map.queryRenderedFeatures(point, { layers: ["ctry-tint"] })[0] || null;
   }
 
   function wireInteractions() {
@@ -2275,7 +1932,6 @@
         return;
       }
 
-      const useHist = lastHistY !== null;
       const hit = polityAt(e.point);
       if (hit) {
         map.getCanvas().style.cursor = "pointer";
@@ -2285,9 +1941,9 @@
             x: e.point.x,
             y: e.point.y,
             title: p.n || p.name,
-            // no mapa atual o balão é completado pela interface (altitude, temperatura, região); no histórico, só o ano
-            sub: useHist ? `Fronteiras históricas (${lastHistY})` : "",
-            pais: !useHist,
+            // o balão é completado pela interface (altitude, temperatura, região)
+            sub: "",
+            pais: true,
             lngLat: [e.lngLat.wrap().lng, e.lngLat.lat],
           });
         }
@@ -2324,10 +1980,9 @@
 
       if (callbacks.onPlace) {
         const terr = polityAt(e.point);
-        const histNow = lastHistY !== null;
         callbacks.onPlace({
           lngLat: [e.lngLat.wrap().lng, e.lngLat.lat],
-          territorio: terr ? { nome: terr.properties.n || terr.properties.name, hist: histNow, ano: histNow ? lastHistY : lastState?.year || 2026 } : null,
+          territorio: terr ? { nome: terr.properties.n || terr.properties.name } : null,
         });
       }
 
@@ -2363,21 +2018,17 @@
         return;
       }
 
-      const useHist = lastHistY !== null;
       const hit = polityAt(e.point);
       if (hit) {
         const p = hit.properties;
         const name = p.n || p.name;
         selectedEntityName = name;
-        if (lastState) {
-          const snap = useHist && CLP ? buildHistSnapshotData(clioSnapshotFor(lastState.year)) : null;
-          updateSelectionHighlight(lastState, useHist, snap);
-        }
+        if (lastState) updateSelectionHighlight();
         if (callbacks.onSelect) {
           callbacks.onSelect({
-            type: useHist ? "polity" : "country",
+            type: "country",
             name,
-            year: useHist ? lastHistY : lastState?.year || 2026,
+            year: lastState?.year || 2026,
             iso: p.iso,
             lngLat: [e.lngLat.wrap().lng, e.lngLat.lat],
           });
@@ -2492,7 +2143,6 @@
           baseWorldKey = null;
           seaMaskSet = false;
           staticGeoSet = false;
-          lastHistY = null;
           makeIcons();
           if (projMode === "globe" && typeof map.setProjection === "function") {
             map.setProjection({ type: "globe" });
@@ -2518,7 +2168,6 @@
       baseWorldKey = null;
       seaMaskSet = false;
       staticGeoSet = false;
-      lastHistY = null;
       // diff:false garante o evento style.load (com diff o MapLibre não o dispara)
       map.setStyle(createStyle(), { diff: false });
       map.once("style.load", () => {
@@ -2653,15 +2302,7 @@
 
     selectEntityByName(name) {
       selectedEntityName = name || null;
-      if (lastState && styleReady) {
-        const useHist = lastHistY !== null;
-        const snap = useHist && CLP ? buildHistSnapshotData(clioSnapshotFor(lastState.year)) : null;
-        updateSelectionHighlight(lastState, useHist, snap);
-      }
-    },
-
-    ensureClio() {
-      return ensureClioAndSeaMask();
+      if (lastState && styleReady) updateSelectionHighlight();
     },
 
     altOvLegenda() {
@@ -2675,10 +2316,6 @@
     hypsoRamp() {
       const r = hypsometricRamp(isDark()).slice(3);
       return Array.from({ length: r.length / 2 }, (_, i) => [r[2 * i], r[2 * i + 1]]);
-    },
-
-    getClioYears() {
-      return CLP?.st ? CLP.st.map((s) => s.y) : [];
     },
 
     setChapterOverlay(overlay) {
