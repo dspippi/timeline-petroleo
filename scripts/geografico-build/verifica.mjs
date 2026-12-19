@@ -119,6 +119,9 @@ try {
   check("B4", "barra de clima sem 'carregando…' com dados prontos", !/carregando/.test((await q(b, `document.querySelector('#climaTitle')?.innerText||''`))), "");
   await b.click(900, 500); await b.sleep(2500);
   check("B3", "clique no mapa não tira o capítulo da gaveta", (await q(b, `document.querySelector('#drTitle').innerText`)) === "Capítulos");
+  check("B3", "clique no mapa mostra o cartão compacto junto ao ponto", await q(b, `(()=>{const c=document.querySelector('#placeCard');return !!c && !c.hidden && /Abrir ficha completa/.test(c.innerText)})()`));
+  await q(b, `document.querySelector('#placeCard .pc-open')?.click()`); await b.sleep(600);
+  check("B3", "'Abrir ficha completa' abre a ficha na gaveta e some o cartão", (await q(b, `document.querySelector('#drTitle').innerText`)) !== "Capítulos" && (await q(b, `document.querySelector('#placeCard').hidden`)));
 
   // B5 Esc fecha perfil
   await fresh(b);

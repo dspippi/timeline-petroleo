@@ -2395,6 +2395,15 @@
       callbacks = opts || {};
       await Promise.all([loadMapLibre(), loadFonts()]);
       ensureGlyphProtocol();
+      // sem WebGL o MapLibre falha de um jeito pouco claro: avisa antes de criar o mapa
+      try {
+        const cv = document.createElement("canvas");
+        if (!(cv.getContext("webgl2") || cv.getContext("webgl"))) throw new Error("sem webgl");
+      } catch (e) {
+        const err = new Error("WEBGL_INDISPONIVEL");
+        err.code = "WEBGL";
+        throw err;
+      }
 
       if (!wtopo) {
         const [topo, ptNames] = await Promise.all([
@@ -2447,6 +2456,22 @@
       });
 
       window.__geoMap = map;
+      // mapa-base externo (Esri, OpenTopoMap) fora do ar: depois de várias falhas seguidas, avisa uma vez por fonte
+      {
+        const BASES_EXT = ["esri-phys", "esri-img", "topo-rel", "topo-full"];
+        const falhas = {};
+        const avisados = {};
+        map.on("error", (e) => {
+          const sid = e?.sourceId;
+          if (!sid || !BASES_EXT.includes(sid) || avisados[sid]) return;
+          const t = Date.now();
+          falhas[sid] = (falhas[sid] || []).filter((x) => t - x < 15000).concat(t);
+          if (falhas[sid].length >= 6) {
+            avisados[sid] = true;
+            if (callbacks.onBaseFalha) callbacks.onBaseFalha(sid);
+          }
+        });
+      }
       map.on("resize", () => map.setMinZoom(minZoomFor(map.getContainer())));
 
       await new Promise((resolve) => {

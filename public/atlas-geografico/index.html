@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Atlas Geográfico Mundial — Relevo, Topologia e Fronteiras Atuais</title>
   <link rel="preload" href="fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="tema.css" />
+  <link rel="stylesheet" href="tema.css?v=3" />
 </head>
 <body>
   <header id="hdr">
@@ -196,6 +196,8 @@
       </div>
 
       <div id="mapTip" hidden></div>
+      <div id="mapAviso" hidden role="alert"></div>
+      <div id="placeCard" hidden role="dialog" aria-label="Resumo do ponto clicado"></div>
     </section>
   </main>
 
@@ -253,7 +255,7 @@
   <script src="regioes.js"></script>
   <script src="energia_data.js"></script>
   <script src="camadas.js?v=5"></script>
-  <script src="ml.js?v=13"></script>
+  <script src="ml.js?v=14"></script>
   <script src="textorico.js?v=2"></script>
   <script src="didatica.js?v=1"></script>
   <script src="desenho.js?v=2"></script>
@@ -752,8 +754,11 @@
         state.place = { lngLat: p.lngLat, territorio: p.territorio, alt: undefined, clima: undefined, mar: false };
         window.geoMap.setPlaceMarker(p.lngLat);
         clearSearchPin();
-        revealPanel();
-        switchTab("sel");
+        hidePlaceCard();
+        if (!cliqueCompacto()) {
+          revealPanel();
+          switchTab("sel");
+        }
         const [lon, lat] = p.lngLat;
         const [alt, ok, bioma] = await Promise.all([window.GeoLugar.altitude(lon, lat, 11), window.GeoClima.carregar(), window.GeoCamadas.biomaEm(lon, lat).catch(() => null), window.GeoRegioes.carregar()]);
         if (seq !== placeSeq || !state.place) return;
@@ -763,6 +768,53 @@
         Object.assign(state.place, { alt, mar, clima: mar ? null : amostra, bioma: mar ? null : bioma, regiao: mar ? null : window.GeoRegioes.em(lon, lat) });
         window.geoMap.setPlaceTip(window.GeoLugar.dicaPonto(state.place));
         renderPlace();
+        if (cliqueCompacto()) renderPlaceCard();
+      }
+
+      // Durante um capítulo, o clique no mapa não troca a gaveta: mostra um cartão junto ao ponto
+      function cliqueCompacto() {
+        return !!state.activeChapter && state.tab !== "sel";
+      }
+
+      function hidePlaceCard() {
+        const c = $("#placeCard");
+        if (c) c.hidden = true;
+      }
+
+      function posPlaceCard() {
+        const c = $("#placeCard");
+        const ll = state.place?.lngLat || state.selected?.lngLat;
+        if (!c || c.hidden || !ll || !window.__geoMap) return;
+        const pt = window.__geoMap.project(ll);
+        const W = $("#mapWrap").clientWidth, H = $("#mapWrap").clientHeight;
+        const w = c.offsetWidth || 240, h = c.offsetHeight || 120;
+        c.style.left = `${Math.max(8, Math.min(pt.x + 14, W - w - 8))}px`;
+        c.style.top = `${Math.max(8, Math.min(pt.y - h - 12 < 8 ? pt.y + 14 : pt.y - h - 12, H - h - 8))}px`;
+      }
+
+      function renderPlaceCard() {
+        const c = $("#placeCard");
+        const pl = state.place, sel = state.selected;
+        if (!pl && !sel) { hidePlaceCard(); return; }
+        const titulo = sel?.name || pl?.territorio?.nome || (pl?.mar ? "Mar ou oceano" : "Ponto no mapa");
+        const l = [];
+        if (pl?.regiao) l.push(pl.regiao.nome + (pl.regiao.tipo ? ` (${pl.regiao.tipo})` : ""));
+        if (pl && typeof pl.alt === "number") l.push(pl.mar && pl.alt < 0 ? `profundidade ${nf0.format(-pl.alt)} m` : `${pl.alt < 0 ? "−" : ""}${nf0.format(Math.abs(pl.alt))} m de altitude`);
+        else if (pl && pl.alt === undefined) l.push("lendo altitude…");
+        if (pl?.clima) {
+          const r = window.GeoClima.resumo(pl.clima, pl.lngLat[1]);
+          l.push(`${r.koppen.code} · ${window.GeoClima.fmtC(r.mediaAnual)} em média`);
+        }
+        c.innerHTML = `<button class="pc-x" aria-label="Fechar" title="Fechar">×</button><strong>${escapeHtml(titulo)}</strong>${l.map((t) => `<span>${escapeHtml(t)}</span>`).join("")}<button class="pc-open">Abrir ficha completa</button>`;
+        c.hidden = false;
+        $(".pc-x", c).addEventListener("click", () => { hidePlaceCard(); closePlace(); state.selected = null; });
+        $(".pc-open", c).addEventListener("click", () => {
+          hidePlaceCard();
+          revealPanel();
+          switchTab("sel");
+          $("#rightPanel .dr-body").scrollTop = 0;
+        });
+        posPlaceCard();
       }
 
       function closePlace() {
@@ -1082,6 +1134,7 @@ const kindLabels = {
         state.aplicado = null;
         state.activeChapter = null;
         state.activeStop = 0;
+        hidePlaceCard();
         window.geoMap.setChapterOverlay(null);
         const v = state.snap?.view;
         applyEstudo(null);
@@ -1157,6 +1210,7 @@ const kindLabels = {
 
       function applyChapterStop(ch, stopIdx) {
         if (!ch) return;
+        hidePlaceCard();
         clearSearchPin();
         const stops = ch.stops || [];
         const idx = Math.max(0, Math.min(stops.length - 1, stopIdx || 0));
@@ -2450,6 +2504,7 @@ const kindLabels = {
             $("#q").focus();
           } else if (e.key === "Escape") {
             clearSearchPin();
+            hidePlaceCard();
             closePops();
             if (!$("#tour").hidden) tourStep(TOUR.length);
             $("#popHelp").hidden = true;
@@ -2504,8 +2559,18 @@ const kindLabels = {
 
         // Inicializa MapLibre
         window.geoMap.setTerrainExag(state.terrainExag);
-        const initInfo = await window.geoMap.init("map", {
+        let initInfo;
+        try {
+          initInfo = await window.geoMap.init("map", {
           initialState: state,
+          onBaseFalha(sid) {
+            const nomes = { "esri-phys": "Atlas físico (Esri)", "esri-img": "Satélite (Esri)", "topo-rel": "Topo Relevo", "topo-full": "Topo Completo (OpenTopoMap)" };
+            const a = $("#mapAviso");
+            a.innerHTML = `<span>O mapa-base <b>${escapeHtml(nomes[sid] || sid)}</b> não está respondendo (servidor externo fora do ar ou sem rede).</span><button type="button" id="avisoTrocar">Usar o Relevo</button><button type="button" id="avisoX" aria-label="Fechar aviso">×</button>`;
+            a.hidden = false;
+            $("#avisoTrocar").addEventListener("click", () => { a.hidden = true; $('#baseModeSeg [data-base="natural"]')?.click(); });
+            $("#avisoX").addEventListener("click", () => { a.hidden = true; });
+          },
           onDataUpdated(info) {
             if (info) {
               mapInfo = info;
@@ -2534,10 +2599,14 @@ const kindLabels = {
           onSelect(sel) {
             state.selected = sel;
             if (sel) {
+              if (cliqueCompacto()) { renderPlaceCard(); return; }
               revealPanel();
               switchTab("sel");
               $("#rightPanel .dr-body").scrollTop = 0;
-            } else renderTopCard();
+            } else {
+              renderTopCard();
+              if (cliqueCompacto() && !state.place) hidePlaceCard();
+            }
           },
           onMeasureChange({ points, totalKm }) {
             $("#measureHud").hidden = !state.measure && !points.length;
@@ -2547,7 +2616,14 @@ const kindLabels = {
               : `Distância geodésica: ${Math.round(totalKm).toLocaleString("pt-BR")} km (${points.length} pts)`;
           },
         });
+        } catch (err) {
+          const webgl = err?.code === "WEBGL";
+          $("#mapWrap").insertAdjacentHTML("beforeend", `<div id="mapErro" role="alert"><strong>${webgl ? "Este navegador não conseguiu iniciar o mapa (WebGL indisponível)." : "O mapa não pôde ser carregado."}</strong><span>${webgl ? "Ative a aceleração de hardware nas configurações do navegador ou tente outro navegador." : "Verifique a conexão e recarregue a página."}</span><button type="button" onclick="location.reload()">Tentar de novo</button></div>`);
+          console.error(err);
+          return;
+        }
 
+        window.__geoMap.on("move", posPlaceCard);
         window.GeoCamadas.init(window.__geoMap, lsGet("camadas", null)).then(() => { syncAttribution(); if (state.tab === "layers") renderTabPane(); });
 
         // abre em 3D só se a pessoa tiver ligado antes (o padrão é 2D)

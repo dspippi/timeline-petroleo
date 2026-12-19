@@ -1701,3 +1701,43 @@ strong.kp { font-weight: 700; color: var(--ink); }
 @media (max-width: 700px) { .ch2-hint { display: none; } }
 .ch2-prev, .ch2-next, .ch2-hint { white-space: nowrap; }
 .ch2-foot { flex-wrap: nowrap; }
+
+/* Cartão compacto do ponto clicado durante um capítulo */
+#placeCard {
+  position: absolute;
+  z-index: 26;
+  width: 232px;
+  padding: 9px 11px 10px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--surf) 97%, transparent);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  font-size: calc(12px * var(--fz));
+}
+#placeCard strong { display: block; color: var(--ink); padding-right: 20px; margin-bottom: 2px; }
+#placeCard span { display: block; color: var(--mute); font-size: calc(11.5px * var(--fz)); line-height: 1.4; }
+#placeCard .pc-x {
+  position: absolute; top: 4px; right: 4px; width: 24px; height: 24px;
+  border: 0; background: none; color: var(--mute); font-size: 17px; line-height: 1; cursor: pointer; border-radius: 6px;
+}
+#placeCard .pc-x:hover { background: var(--line); color: var(--ink); }
+#placeCard .pc-open {
+  margin-top: 8px; width: 100%; padding: 6px 8px; border-radius: 7px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--surf); color: var(--ink); font: inherit; font-weight: 600;
+}
+#placeCard .pc-open:hover { border-color: var(--accent, currentColor); }
+
+/* Avisos do mapa: mapa-base fora do ar e falha ao iniciar */
+#mapAviso {
+  position: absolute; z-index: 30; left: 50%; top: 56px; transform: translateX(-50%);
+  display: flex; gap: 8px; align-items: center; max-width: min(520px, calc(100% - 24px));
+  padding: 8px 10px; border-radius: 9px; background: var(--surf); border: 1px solid var(--line);
+  box-shadow: var(--shadow); font-size: calc(12px * var(--fz)); color: var(--ink);
+}
+#mapAviso[hidden] { display: none; }
+#mapAviso button, #mapErro button { cursor: pointer; border: 1px solid var(--line); background: var(--surf); color: var(--ink); border-radius: 7px; padding: 5px 9px; font: inherit; font-weight: 600; white-space: nowrap; }
+#mapErro {
+  position: absolute; inset: 0; z-index: 40; display: flex; flex-direction: column; gap: 8px; align-items: center; justify-content: center;
+  text-align: center; padding: 24px; background: var(--surf); color: var(--ink);
+}
+#mapErro span { color: var(--mute); max-width: 420px; }
