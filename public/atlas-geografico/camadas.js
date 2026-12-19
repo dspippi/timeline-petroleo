@@ -711,6 +711,11 @@
       aplicarVis();
     },
     biomaEm,
+    // dados para a busca do atlas: cidades, vulcões e portos, mais petróleo, minerais e barragens
+    async dadosBusca() {
+      const [c, e] = await Promise.all([dadosCam(), dadosEne()]);
+      return { cidades: c.cidades, volc: c.volc, portos: c.portos, petroleo: e.petroleo, minerais: e.minerais, barragens: e.barragens };
+    },
     init(m, salvo) {
       map = m;
       if (salvo && typeof salvo === "object") {

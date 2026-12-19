@@ -1741,3 +1741,10 @@ strong.kp { font-weight: 700; color: var(--ink); }
   text-align: center; padding: 24px; background: var(--surf); color: var(--ink);
 }
 #mapErro span { color: var(--mute); max-width: 420px; }
+
+/* Fase 3: filtro de capítulos e lista de lugares agrupada */
+.ch-card-hit { margin-top: 4px; font-size: calc(11px * var(--fz)); color: var(--accent, var(--ink)); font-weight: 600; }
+.geo-grp { margin: 12px 0 4px; font-size: calc(11px * var(--fz)); letter-spacing: .04em; text-transform: uppercase; color: var(--mute); }
+.geo-grp small { font-weight: 500; margin-left: 4px; }
+.geo-more { margin: 4px 0 2px; padding: 5px 8px; width: 100%; border: 1px dashed var(--line); border-radius: 7px; background: none; color: var(--mute); font: inherit; cursor: pointer; }
+.geo-more:hover { color: var(--ink); border-color: var(--ink); }

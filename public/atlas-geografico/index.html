@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Atlas Geográfico Mundial — Relevo, Topologia e Fronteiras Atuais</title>
   <link rel="preload" href="fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="tema.css?v=3" />
+  <link rel="stylesheet" href="tema.css?v=4" />
 </head>
 <body>
   <header id="hdr">
@@ -24,7 +24,7 @@
       </div>
     </div>
     <div class="srch">
-      <input id="q" type="search" placeholder="Buscar lugar, rio, estreito, império, capítulo…" autocomplete="off" spellcheck="false" aria-label="Buscar no atlas geográfico (tecla /)" title="Buscar (tecla /)" />
+      <input id="q" type="search" placeholder="Buscar lugar, cidade, rio, deserto, vulcão, capítulo…" role="combobox" aria-expanded="false" aria-controls="qres" aria-autocomplete="list" autocomplete="off" spellcheck="false" aria-label="Buscar no atlas geográfico (tecla /)" title="Buscar (tecla /)" />
       <kbd class="srch-k" aria-hidden="true">/</kbd>
       <ul id="qres" role="listbox" hidden></ul>
     </div>
@@ -254,7 +254,7 @@
   <script src="lugar.js?v=2"></script>
   <script src="regioes.js"></script>
   <script src="energia_data.js"></script>
-  <script src="camadas.js?v=5"></script>
+  <script src="camadas.js?v=6"></script>
   <script src="ml.js?v=14"></script>
   <script src="textorico.js?v=2"></script>
   <script src="didatica.js?v=1"></script>
@@ -349,6 +349,20 @@
       // busca sem diferenciar acentos nem maiúsculas
       function fold(s) {
         return String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+      }
+      // texto de cada parada (títulos, parágrafos, "observe", marcadores), sem acentos, para o filtro de capítulos
+      const textosCache = new Map();
+      function textosParadas(c) {
+        if (textosCache.has(c.id)) return textosCache.get(c.id);
+        const juntar = (v, out) => {
+          if (typeof v === "string") out.push(v);
+          else if (Array.isArray(v)) v.forEach((x) => juntar(x, out));
+          else if (v && typeof v === "object") Object.values(v).forEach((x) => juntar(x, out));
+          return out;
+        };
+        const r = (c.stops || []).map((s) => fold(juntar([s.title, s.text, s.observe, s.markers, s.ficha], []).join(" ")));
+        textosCache.set(c.id, r);
+        return r;
       }
       function riverMid(r) {
         return window.GEO_HIDRO?.rivers[r.id]?.m || r.coords[Math.floor(r.coords.length / 2)];
@@ -1416,15 +1430,19 @@ const kindLabels = {
           }
 
           const q = fold(state.chapFilter.trim());
+          const achadas = new Map(); // capítulo -> parada onde o termo apareceu (quando só o texto das paradas tem o termo)
           const list = TM.chapters.filter((c) => {
             if (state.bookFilter !== "all" && c.bookId !== state.bookFilter) return false;
             if (!q) return true;
-            return (
+            if (
               fold(c.title).includes(q) ||
               fold(c.subtitle).includes(q) ||
               fold(c.region).includes(q) ||
               fold(c.thesis).includes(q)
-            );
+            ) return true;
+            const i = textosParadas(c).findIndex((t) => t.includes(q));
+            if (i >= 0) { achadas.set(c.id, i); return true; }
+            return false;
           });
 
           pane.innerHTML = `
@@ -1432,7 +1450,7 @@ const kindLabels = {
               <button type="button" class="chip ${state.bookFilter === "all" ? "on" : ""}" data-bk="all">Todos (${TM.chapters.length})</button>
               ${TM.books.map((b) => `<button type="button" class="chip ${state.bookFilter === b.id ? "on" : ""}" data-bk="${b.id}">${escapeHtml(b.short)}</button>`).join("")}
             </div>
-            <input type="search" id="chapSearch" class="filter-in" placeholder="Filtrar capítulos, barreiras, estreitos…" value="${escapeHtml(state.chapFilter)}" />
+            <input type="search" id="chapSearch" class="filter-in" placeholder="Filtrar capítulos, paradas, barreiras, estreitos…" aria-label="Filtrar capítulos e paradas" value="${escapeHtml(state.chapFilter)}" />
             <p class="ch-ref">Resumos e roteiros próprios, inspirados nos livros de Tim Marshall; não reproduzem o texto original.</p>
             <div id="chapList">
               ${list.map((c) => {
@@ -1446,6 +1464,7 @@ const kindLabels = {
                     </div>
                     <div class="ch-card-title">${escapeHtml(c.title)}</div>
                     <div class="ch-card-sub">${escapeHtml(c.subtitle)}</div>
+                    ${achadas.has(c.id) ? `<div class="ch-card-hit">Aparece na parada ${achadas.get(c.id) + 1}: ${escapeHtml(c.stops[achadas.get(c.id)].title)}</div>` : ""}
                   </button>
                 `;
               }).join("") || '<p style="color:var(--mute);font-size:12px">Nenhum capítulo encontrado.</p>'}
@@ -1471,7 +1490,7 @@ const kindLabels = {
           $$(".ch-card", pane).forEach((b) => {
             b.addEventListener("click", () => {
               const ch = TM.chapters.find((x) => x.id === b.dataset.chid);
-              if (ch) applyChapterStop(ch, 0);
+              if (ch) applyChapterStop(ch, achadas.get(ch.id) ?? 0);
             });
           });
           return;
@@ -1569,7 +1588,12 @@ const kindLabels = {
           ["phys", "Desertos e planaltos"],
           ["straits", "Estreitos"],
         ];
-        const want = (c) => state.geoCat === "all" || state.geoCat === c;
+        const grupos = []; // [categoria, índice do primeiro item]
+        const want = (c) => {
+          const ok = state.geoCat === "all" || state.geoCat === c;
+          if (ok) grupos.push([c, items.length]);
+          return ok;
+        };
         const items = [];
         if (want("peaks")) {
           G.peaks.forEach((p) => items.push({
@@ -1613,20 +1637,37 @@ const kindLabels = {
         }
         const q = fold(state.polFilter.trim());
         const list = items.filter((it) => !q || fold(`${it.name} ${it.sub}`).includes(q));
-        const shown = list.slice(0, 150);
+        const agrupar = state.geoCat === "all" && !q;
+        state.geoAbertos = state.geoAbertos || {};
+        const itemHTML = (it, idx) => `
+              <button type="button" class="list-item" data-idx="${idx}">
+                <span class="li-main"><strong>${escapeHtml(it.name)}</strong><span>${escapeHtml(it.sub)}</span></span>
+                <span class="li-badge">${escapeHtml(it.badge)}</span>
+              </button>`;
+        let shown = [];
+        let corpo = "";
+        if (agrupar) {
+          grupos.forEach(([id, ini], k) => {
+            const g = items.slice(ini, k + 1 < grupos.length ? grupos[k + 1][1] : items.length);
+            if (!g.length) return;
+            const aberto = !!state.geoAbertos[id];
+            const lim = aberto ? g.length : 6;
+            corpo += `<h4 class="geo-grp">${escapeHtml(cats.find((c) => c[0] === id)?.[1] || id)} <small>${g.length}</small></h4>`;
+            g.slice(0, lim).forEach((it) => { shown.push(it); corpo += itemHTML(it, shown.length - 1); });
+            if (g.length > 6) corpo += `<button type="button" class="geo-more" data-grp="${id}">${aberto ? "Mostrar menos" : `Mostrar mais (${g.length - 6})`}</button>`;
+          });
+        } else {
+          shown = list.slice(0, 150);
+          corpo = shown.map((it, idx) => itemHTML(it, idx)).join("");
+        }
         pane.innerHTML = `
           <input type="search" id="polSearch" class="filter-in" placeholder="Filtrar entre ${items.length} lugares…" value="${escapeHtml(state.polFilter)}" aria-label="Filtrar lugares" />
           <div class="cat-pills">
             ${cats.map(([id, lbl]) => `<button type="button" class="chip ${state.geoCat === id ? "on" : ""}" data-cat="${id}" aria-pressed="${state.geoCat === id}">${lbl}</button>`).join("")}
           </div>
           <div id="geoList">
-            ${shown.map((it, idx) => `
-              <button type="button" class="list-item" data-idx="${idx}">
-                <span class="li-main"><strong>${escapeHtml(it.name)}</strong><span>${escapeHtml(it.sub)}</span></span>
-                <span class="li-badge">${escapeHtml(it.badge)}</span>
-              </button>
-            `).join("") || '<p style="color:var(--mute);font-size:12px">Nenhum lugar encontrado.</p>'}
-            ${list.length > shown.length ? `<p class="pl-nota">Mostrando ${shown.length} de ${list.length}. Filtre pelo nome para ver os demais.</p>` : ""}
+            ${corpo || '<p style="color:var(--mute);font-size:12px">Nenhum lugar encontrado.</p>'}
+            ${!agrupar && list.length > shown.length ? `<p class="pl-nota">Mostrando ${shown.length} de ${list.length}. Filtre pelo nome para ver os demais.</p>` : ""}
           </div>
         `;
         const inp = $("#polSearch", pane);
@@ -1643,6 +1684,14 @@ const kindLabels = {
           b.addEventListener("click", () => {
             state.geoCat = b.dataset.cat;
             renderTabPane();
+          });
+        });
+        $$("#geoList .geo-more", pane).forEach((b) => {
+          b.addEventListener("click", () => {
+            state.geoAbertos[b.dataset.grp] = !state.geoAbertos[b.dataset.grp];
+            const y = $("#rightPanel .dr-body").scrollTop;
+            renderTabPane();
+            $("#rightPanel .dr-body").scrollTop = y;
           });
         });
         $$("#geoList .list-item", pane).forEach((b) => {
@@ -1995,24 +2044,69 @@ const kindLabels = {
         const inp = $("#q");
         const ul = $("#qres");
         let curResults = [];
+        let ativo = 0;
+        let extra = null; // cidades, vulcões, portos e energia: carregados na 1ª vez que a busca ganha foco
+        // pares português ↔ inglês para os nomes que os dados trazem em inglês (e vice-versa)
+        const SIN = [["saara","sahara"],["toquio","tokyo"],["pequim","beijing"],["moscou","moscow"],["nova york","new york"],["londres","london"],["roma","rome"],["egito","egypt"],["alemanha","germany"],["japao","japan"],["franca","france"],["italia","italy"],["espanha","spain"],["reino unido","united kingdom"],["estados unidos","united states"],["arabia saudita","saudi arabia"],["turquia","turkey"],["grecia","greece"],["suica","switzerland"],["cidade do mexico","mexico city"],["sao petersburgo","saint petersburg"],["atenas","athens"],["viena","vienna"],["varsovia","warsaw"],["bruxelas","brussels"],["lisboa","lisbon"],["xangai","shanghai"],["bombaim","mumbai"],["nova deli","new delhi"],["vesuvio","vesuvius"],["bosforo","bosphorus"],["mar vermelho","red sea"],["mar negro","black sea"],["mediterraneo","mediterranean"],["atlantico","atlantic"],["pacifico","pacific"],["artico","arctic"],["antartida","antarctica"],["siberia","siberia"],["cairo","cairo"],["istambul","istanbul"],["jerusalem","jerusalem"],["teera","tehran"],["bagda","baghdad"],["kiev","kyiv"],["praga","prague"],["copenhague","copenhagen"],["estocolmo","stockholm"],["fuji","fuji"],["krakatoa","krakatau"]];
+        function variantes(t) {
+          const v = new Set([t]);
+          for (const [a, b] of SIN) {
+            if (t === a || (t.length >= 4 && a.startsWith(t))) v.add(b);
+            if (t === b || (t.length >= 4 && b.startsWith(t))) v.add(a);
+          }
+          return [...v];
+        }
+        function carregarExtra() {
+          if (extra) return;
+          extra = window.GeoCamadas.dadosBusca().then((d) => { extra = d; if (document.activeElement === inp && inp.value) search(inp.value); }).catch(() => { extra = null; });
+        }
+        inp.addEventListener("focus", carregarExtra);
+
+        function fechar() {
+          ul.hidden = true;
+          inp.setAttribute("aria-expanded", "false");
+          inp.removeAttribute("aria-activedescendant");
+        }
+        function marcar(i) {
+          ativo = i;
+          $$("li[data-i]", ul).forEach((li) => {
+            const on = Number(li.dataset.i) === i;
+            li.classList.toggle("act", on);
+            li.setAttribute("aria-selected", on ? "true" : "false");
+            if (on) { inp.setAttribute("aria-activedescendant", li.id); li.scrollIntoView({ block: "nearest" }); }
+          });
+        }
+        function escolher(i) {
+          const r = curResults[i];
+          if (!r) return;
+          revealPanel();
+          clearSearchPin();
+          r.onPick();
+          if (state.selected) switchTab("sel");
+          inp.value = "";
+          fechar();
+        }
 
         function search(term) {
-          const t = fold(term.trim());
-          if (!t) {
-            ul.hidden = true;
+          const t0 = fold(term.trim());
+          if (!t0) {
+            fechar();
             curResults = [];
             return;
           }
+          const vs = variantes(t0);
+          const t = t0;
+          const casa = (txt) => { const f = fold(txt); return vs.some((v) => f.includes(v)); };
           const G = window.GEO_DATA;
           const TM = window.TIM_MARSHALL_BOOKS;
           const out = [];
           if (TM) {
             for (const c of TM.chapters) {
               if (
-                fold(c.title).includes(t) ||
-                fold(c.subtitle).includes(t) ||
-                fold(c.region).includes(t) ||
-                fold(c.thesis).includes(t)
+                casa(c.title) ||
+                casa(c.subtitle) ||
+                casa(c.region) ||
+                casa(c.thesis)
               ) {
                 const bk = TM.books.find((b) => b.id === c.bookId);
                 out.push({
@@ -2029,7 +2123,7 @@ const kindLabels = {
           }
           let nPol = 0;
           for (const p of mapInfo.polities) {
-            if (fold(p.name).includes(t)) {
+            if (casa(p.name)) {
               nPol++;
               out.push({
                 label: p.name,
@@ -2045,7 +2139,7 @@ const kindLabels = {
             if (nPol >= 40) break;
           }
           for (const p of G.peaks) {
-            if (fold(p.n).includes(t)) {
+            if (casa(p.n)) {
               out.push({
                 label: p.n,
                 tag: `${p.alt.toLocaleString("pt-BR")} m`,
@@ -2059,7 +2153,7 @@ const kindLabels = {
             }
           }
           for (const r of G.ranges) {
-            if (fold(r.n).includes(t)) {
+            if (casa(r.n)) {
               out.push({
                 label: r.n,
                 tag: "Cordilheira",
@@ -2073,7 +2167,7 @@ const kindLabels = {
             }
           }
           for (const r of G.rivers) {
-            if (fold(r.n).includes(t)) {
+            if (casa(r.n)) {
               const mid = riverMid(r);
               out.push({
                 label: r.n,
@@ -2088,7 +2182,7 @@ const kindLabels = {
             }
           }
           for (const s of G.straits) {
-            if (fold(s.n).includes(t)) {
+            if (casa(s.n)) {
               out.push({
                 label: s.n,
                 tag: "Estreito",
@@ -2101,48 +2195,99 @@ const kindLabels = {
               });
             }
           }
+          for (const p of G.regionsPhys) {
+            if (casa(p.n)) {
+              const tag = { desert: "Deserto", plateau: "Planalto", basin: "Bacia" }[p.kind] || "Região física";
+              out.push({
+                label: p.n,
+                tag,
+                onPick: () => {
+                  state.selected = { type: p.kind, name: p.n, reg: p.reg, desc: p.desc, lngLat: p.c };
+                  window.geoMap.selectEntityByName(null);
+                  window.geoMap.flyTo(p.c, 3.8);
+                  showSearchPin(p.c, p.n);
+                },
+              });
+            }
+          }
+          for (const m of G.seas) {
+            if (casa(m[0])) {
+              out.push({
+                label: m[0],
+                tag: "Mar / oceano",
+                onPick: () => {
+                  window.geoMap.selectEntityByName(null);
+                  window.geoMap.flyTo([m[1], m[2]], 3.2);
+                  showSearchPin([m[1], m[2]], m[0]);
+                },
+              });
+            }
+          }
+          if (extra && typeof extra.then !== "function") {
+            const pino = (lon, lat, nome, z) => () => {
+              window.geoMap.selectEntityByName(null);
+              window.geoMap.flyTo([lon, lat], z);
+              showSearchPin([lon, lat], nome);
+            };
+            const familia = (lista, n, tag, z, nomeDe, detalhe) => {
+              let k = 0;
+              for (const p of lista) {
+                if (k >= n) break;
+                const nome = nomeDe(p);
+                if (!nome || !casa(nome)) continue;
+                k++;
+                out.push({ label: nome, tag: detalhe ? `${tag} · ${detalhe(p)}` : tag, onPick: pino(p[0], p[1], nome, z) });
+              }
+            };
+            familia(extra.cidades, 6, "Cidade", 7, (p) => p[2], (p) => p[3]);
+            familia(extra.volc, 6, "Vulcão", 8, (p) => p[2], (p) => p[3]);
+            familia(extra.portos, 5, "Porto", 8, (p) => p[2]);
+            familia(extra.petroleo, 5, "Petróleo e gás", 7, (p) => p[2], (p) => p[4]);
+            familia(extra.minerais, 4, "Mineral crítico", 7, (p) => p[2]);
+            familia(extra.barragens, 4, "Barragem", 7, (p) => p[2], (p) => p[3]);
+          }
           // nome exato ou começando pelo termo vem antes de menções no texto
           const rank = (r) => {
             const n = fold(r.name || r.label);
-            return n === t ? 0 : n.startsWith(t) ? 1 : n.includes(t) ? 2 : 3;
+            return vs.some((v) => n === v) ? 0 : vs.some((v) => n.startsWith(v)) ? 1 : vs.some((v) => n.includes(v)) ? 2 : 3;
           };
-          curResults = out.sort((a, b) => rank(a) - rank(b)).slice(0, 14);
+          curResults = out.sort((a, b) => rank(a) - rank(b)).slice(0, 16);
+          ativo = 0;
           if (!curResults.length) {
-            ul.innerHTML = '<li style="color:var(--mute);cursor:default">Nenhum resultado encontrado</li>';
+            ul.innerHTML = `<li style="color:var(--mute);cursor:default">Nenhum resultado encontrado${extra && typeof extra.then === "function" ? " (ainda carregando cidades e vulcões…)" : ""}</li>`;
             ul.hidden = false;
+            inp.setAttribute("aria-expanded", "true");
             return;
           }
           ul.innerHTML = curResults
-            .map((r, i) => `<li data-i="${i}"><span>${escapeHtml(r.label)}</span><span class="qr-tag">${escapeHtml(r.tag)}</span></li>`)
+            .map((r, i) => `<li data-i="${i}" id="qopt-${i}" role="option" aria-selected="${i === 0}" class="${i === 0 ? "act" : ""}"><span>${escapeHtml(r.label)}</span><span class="qr-tag">${escapeHtml(r.tag)}</span></li>`)
             .join("");
           ul.hidden = false;
+          ul.setAttribute("role", "listbox");
+          inp.setAttribute("aria-expanded", "true");
+          inp.setAttribute("aria-activedescendant", "qopt-0");
           $$("li[data-i]", ul).forEach((li) => {
             li.addEventListener("mousedown", (e) => {
               e.preventDefault();
-              revealPanel();
-              clearSearchPin();
-              curResults[Number(li.dataset.i)].onPick();
-              if (state.selected) switchTab("sel");
-              inp.value = "";
-              ul.hidden = true;
+              escolher(Number(li.dataset.i));
             });
           });
         }
 
-        inp.addEventListener("input", () => search(inp.value));
-        inp.addEventListener("blur", () => setTimeout(() => { ul.hidden = true; }, 160));
+        inp.addEventListener("input", () => { carregarExtra(); search(inp.value); });
+        inp.addEventListener("blur", () => setTimeout(fechar, 160));
         inp.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" && curResults.length) {
+          if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+            if (!curResults.length) return;
             e.preventDefault();
-            revealPanel();
-            clearSearchPin();
-            curResults[0].onPick();
-            if (state.selected) switchTab("sel");
-            inp.value = "";
+            ul.hidden = false;
+            marcar((ativo + (e.key === "ArrowDown" ? 1 : curResults.length - 1)) % curResults.length);
+          } else if (e.key === "Enter" && curResults.length) {
+            e.preventDefault();
+            escolher(ativo);
             inp.blur();
-            ul.hidden = true;
           } else if (e.key === "Escape") {
-            ul.hidden = true;
+            fechar();
             inp.blur();
           }
         });

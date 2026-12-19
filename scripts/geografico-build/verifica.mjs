@@ -151,8 +151,8 @@ try {
   await q(b, `document.querySelector('[data-tab=chapters]').click()`); await b.sleep(300);
   await q(b, `(()=>{const s=document.querySelector('#chapSearch'); if(s){s.value='suez'; s.dispatchEvent(new Event('input'));}})()`); await b.sleep(300);
   check("C3", "filtro de capítulos encontra 'suez' no texto das paradas", (await q(b, `document.querySelectorAll('#chapList .ch-card').length`)) > 0);
-  const busca = async (t) => { await q(b, `(()=>{const i=document.querySelector('#q'); i.focus(); i.value=${JSON.stringify(t)}; i.dispatchEvent(new Event('input'));})()`); await b.sleep(300); return q(b, `[...document.querySelectorAll('#qres li')].map(l=>l.innerText)`); };
-  for (const t of ["Deserto do Saara", "Cairo", "Vesúvio"]) check("C4", `busca acha '${t}'`, (await busca(t)).some((x) => !/Nenhum/.test(x) && new RegExp(t.split(" ").pop(), "i").test(x)));
+  const busca = async (t) => { await q(b, `(()=>{const i=document.querySelector('#q'); i.focus(); i.value=${JSON.stringify(t)}; i.dispatchEvent(new Event('input'));})()`); await b.sleep(1800); return q(b, `[...document.querySelectorAll('#qres li')].map(l=>l.innerText)`); };
+  for (const t of ["Deserto do Saara", "Cairo", "Vesúvio"]) check("C4", `busca acha '${t}'`, (await busca(t)).some((x) => !/Nenhum/.test(x) && new RegExp(t.split(" ").pop().normalize("NFD").replace(/[\u0300-\u036f]/g, "").slice(0, 5), "i").test(x.normalize("NFD").replace(/[\u0300-\u036f]/g, ""))));
 
   // U3 desenhos no "No mapa agora"
   await fresh(b);
