@@ -179,6 +179,27 @@
       for (let i = 0; i < t.length; i++) u[i] = t.charCodeAt(i);
       return u.buffer;
     };
+    // Altitude em níveis pré-calculada: mosaicos PNG num só arquivo (alt_niveis.pack), lidos por faixa de bytes (Range)
+    const PNG_VAZIO = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==";
+    const altnGuard = new Map();
+    maplibregl.addProtocol("altn", async (p) => {
+      const m = /^altn:\/\/(\d+)\/(\d+)\/(\d+)/.exec(p.url);
+      const vazio = () => ({ data: b64(PNG_VAZIO) });
+      if (!m || !altnIdx) return vazio();
+      const z = Number(m[1]), x = Number(m[2]), y = Number(m[3]);
+      if (z > 6) return vazio();
+      const pos = ((4 ** z - 1) / 3 + x * 2 ** z + y) * 2;
+      const off = altnIdx[pos], len = altnIdx[pos + 1];
+      if (!len) return vazio();
+      const g = altnGuard.get(p.url);
+      if (g) return { data: g.slice(0) };
+      const r = await fetch("alt_niveis.pack?v=1", { headers: { Range: `bytes=${off}-${off + len - 1}` } });
+      if (r.status !== 206) return vazio();
+      const buf = await r.arrayBuffer();
+      altnGuard.set(p.url, buf.slice(0));
+      if (altnGuard.size > 300) altnGuard.delete(altnGuard.keys().next().value);
+      return { data: buf };
+    });
     maplibregl.addProtocol("mlf", async (p) => {
       const m = /^mlf:\/\/([^/]+)\/([^/]+)$/.exec(p.url);
       const f = m && decodeURIComponent(m[1]).replace(/^NotoSans-/, "");
@@ -557,6 +578,28 @@
 
   // Só a máscara do mar (1 MB), usada para pintar oceanos e mares com um tom liso
   let seaLoad = null;
+  // Altitude em níveis pré-calculada (zoom 0–6): confere o índice e se o servidor aceita Range; senão usa o cálculo ao vivo
+  let altnIdx = null;
+  let altnOk = null;
+  let altnLoad = null;
+  function ensureAltn() {
+    if (altnLoad) return;
+    altnLoad = (async () => {
+      try {
+        const r = await fetch("alt_niveis_idx.bin?v=1");
+        if (!r.ok) throw new Error("sem índice");
+        altnIdx = new Uint32Array(await r.arrayBuffer());
+        const t = await fetch("alt_niveis.pack?v=1", { headers: { Range: "bytes=0-0" } });
+        altnOk = t.status === 206;
+        try { await t.body?.cancel(); } catch { /* corpo já lido */ }
+      } catch { altnOk = false; }
+      if (lastState) {
+        const res = updateMapData(lastState);
+        if (callbacks.onDataUpdated) callbacks.onDataUpdated(res);
+      }
+    })();
+  }
+
   function ensureSeaMask() {
     if (seaMaskFeat || seaLoad) return;
     seaLoad = fetchJson(`${SHARED}sea_mask.json`)
@@ -876,6 +919,7 @@
           maxzoom: 17,
           attribution: "Esri, Maxar, Earthstar Geographics e a comunidade GIS",
         },
+        altn: { type: "raster", tiles: ["altn://{z}/{x}/{y}"], tileSize: 256, maxzoom: 6 },
         // Clima mês a mês (GeoClima, mosaicos gerados no navegador; dado de 0,5°, por isso maxzoom 5)
         clima: { type: "raster", tiles: [(climaUrl = climaTiles(lastState))], tileSize: 256, minzoom: 0, maxzoom: 5 },
         "ctry-base": { type: "geojson", data: EMPTY },
@@ -973,6 +1017,8 @@
           layout: { visibility: "none" },
           paint: { "color-relief-color": ["interpolate", ["linear"], ["elevation"], 0, "rgba(0,0,0,0)", 9000, "rgba(0,0,0,0)"], "color-relief-opacity": 0.6 },
         },
+
+        { id: "alt-ov-px", type: "raster", source: "altn", maxzoom: 6.5, layout: { visibility: "none" }, paint: { "raster-opacity": 0.62, "raster-resampling": "linear", "raster-fade-duration": 0 } },
 
         // Clima ao longo do ano (temperatura, chuva, Köppen) e o mar repintado por cima dele
         {
@@ -1168,7 +1214,37 @@
           },
         },
 
-        // Destaque da entidade selecionada
+        // Destaque da entidade selecionada: interior levemente pintado e borda com brilho (glow)
+        {
+          id: "sel-entity-fill",
+          type: "fill",
+          source: "sel-entity",
+          paint: { "fill-color": dark ? "#fbbf24" : "#f59e0b", "fill-opacity": dark ? 0.16 : 0.18 },
+        },
+        {
+          id: "sel-entity-glow-wide",
+          type: "line",
+          source: "sel-entity",
+          layout: { "line-cap": "round", "line-join": "round" },
+          paint: {
+            "line-color": dark ? "#fbbf24" : "#f59e0b",
+            "line-width": ["interpolate", ["linear"], ["zoom"], 1, 8, 5, 16, 9, 24],
+            "line-blur": ["interpolate", ["linear"], ["zoom"], 1, 6, 5, 11, 9, 16],
+            "line-opacity": 0.38,
+          },
+        },
+        {
+          id: "sel-entity-glow",
+          type: "line",
+          source: "sel-entity",
+          layout: { "line-cap": "round", "line-join": "round" },
+          paint: {
+            "line-color": dark ? "#fde68a" : "#fbbf24",
+            "line-width": ["interpolate", ["linear"], ["zoom"], 1, 4, 5, 7, 9, 10],
+            "line-blur": 2.5,
+            "line-opacity": 0.75,
+          },
+        },
         {
           id: "sel-entity-line",
           type: "line",
@@ -1750,7 +1826,7 @@
   }
 
   function applyBaseMode(state) {
-    const bm = state.baseMode || "hypsometric";
+    const bm = state.baseMode || "esri-physical";
     const relExag = typeof state.reliefExag === "number" ? state.reliefExag : 0.6;
     const relOp = typeof state.reliefOpacity === "number" ? state.reliefOpacity : 0.92;
     const tintOp = typeof state.tintOpacity === "number" ? state.tintOpacity : 0.24;
@@ -1854,10 +1930,16 @@
   function applyAltOv(state) {
     const modo = state.altOv === "cores" || state.altOv === "niveis" ? state.altOv : "off";
     const on = modo !== "off" && map.getLayer("alt-ov");
+    if (modo === "niveis" && altnOk === null) ensureAltn();
+    // níveis: mosaicos prontos até o zoom 6,5 e cálculo ao vivo acima disso (mais nítido); sem o pacote, tudo ao vivo
+    const px = Boolean(on) && modo === "niveis" && altnOk === true && map.getLayer("alt-ov-px");
     setVis("alt-ov", Boolean(on));
+    setVis("alt-ov-px", Boolean(px));
     if (!on) { altOvKey = null; return; }
-    if (modo === altOvKey) return;
-    altOvKey = modo;
+    const chave = modo + (px ? "-px" : "");
+    if (chave === altOvKey) return;
+    altOvKey = chave;
+    try { map.setLayerZoomRange("alt-ov", px ? 6.5 : 0, 24); } catch { /* estilo em troca */ }
     map.setPaintProperty("alt-ov", "color-relief-color", altOvRamp(modo));
     map.setPaintProperty("alt-ov", "color-relief-opacity", modo === "cores" ? 0.5 : 0.62);
   }
@@ -1999,7 +2081,7 @@
     setVis("hist-label", useHist && Boolean(state.layers.labels));
     // A máscara fica ativa em todo modo histórico (também serve para ignorar cliques no mar);
     // no hipsométrico é invisível e quem cobre as entidades é a camada hypso-sea.
-    const hypsoMode = (state.baseMode || "hypsometric") === "hypsometric";
+    const hypsoMode = (state.baseMode || "esri-physical") === "hypsometric";
     setVis("seamask-hist", useHist);
     if (map.getLayer("seamask-hist")) {
       map.setPaintProperty("seamask-hist", "fill-opacity", hypsoMode ? 0 : 0.95);
@@ -2046,18 +2128,25 @@
   function wireInteractions() {
     const pickLayers = ["chapter-p", "chapter-l", "chapter-l-barrier", "peaks-i", "straits-i", "phys-reg-t", "ranges-l", "rivers-l"];
 
-    map.on("mousemove", (e) => {
+    // Uma passada por quadro: o mouse dispara 60–200 eventos por segundo, mas só a posição mais recente importa.
+    // Ordem das consultas (para na primeira que achar): capítulos e acidentes → camadas de dados → países.
+    let movEv = null;
+    let movRaf = 0;
+    const camadasDados = () => window.GeoCamadas;
+    function aoMover(e) {
       if (callbacks.onCoords) {
         callbacks.onCoords(e.lngLat.lat, e.lngLat.wrap().lng);
       }
       if (measureMode) {
         setHover(null);
+        camadasDados()?.esconderDica();
         map.getCanvas().style.cursor = "crosshair";
         return;
       }
       const geoHits = map.queryRenderedFeatures(e.point, { layers: pickLayers.filter((id) => map.getLayer(id)) });
       setHover(geoHits[0] || null);
       if (geoHits.length) {
+        camadasDados()?.esconderDica();
         map.getCanvas().style.cursor = "pointer";
         const p = geoHits[0].properties;
         if (callbacks.onHover) {
@@ -2068,6 +2157,12 @@
             sub: p.alt ? `${Number(p.alt).toLocaleString("pt-BR")} m · ${p.reg || ""}` : (p.len ? `${p.len} · ${p.reg || ""}` : (p.reg || "")),
           });
         }
+        return;
+      }
+
+      // camada de dados (cidade, vulcão, porto…) sob o cursor: mostra a dica dela e não consulta os países
+      if (camadasDados()?.dicaEm(e)) {
+        if (callbacks.onHover) callbacks.onHover(null);
         return;
       }
 
@@ -2089,9 +2184,21 @@
 
       map.getCanvas().style.cursor = "";
       if (callbacks.onHover) callbacks.onHover(null);
+    }
+    map.on("mousemove", (e) => {
+      movEv = e;
+      if (movRaf) return;
+      movRaf = requestAnimationFrame(() => {
+        movRaf = 0;
+        const ev = movEv;
+        movEv = null;
+        if (ev) aoMover(ev);
+      });
     });
 
     map.on("mouseleave", () => {
+      movEv = null;
+      camadasDados()?.esconderDica();
       setHover(null);
       if (callbacks.onHover) callbacks.onHover(null);
     });
@@ -2311,7 +2418,7 @@
     },
 
     setTerrainExag(v) {
-      terrainExag = Math.max(1, Math.min(8, Number(v) || 3));
+      terrainExag = Math.max(1, Math.min(50, Number(v) || 3));
       if (map && styleReady && terrain3D) map.setTerrain({ source: "dem", exaggeration: terrainExag });
       return terrainExag;
     },
@@ -2389,6 +2496,10 @@
       return { cores: ALT_CORES, niveis: ALT_NIVEIS };
     },
 
+    /** Países atuais (nome em português, ponto central e área) para os links de lugar dos textos. */
+    paises() {
+      return (worldGeoms || []).map((g) => ({ n: g.feature.properties.name, c: g.feature.properties.center, a: g.feature.properties.area }));
+    },
     hypsoRamp() {
       const r = hypsometricRamp(isDark()).slice(3);
       return Array.from({ length: r.length / 2 }, (_, i) => [r[2 * i], r[2 * i + 1]]);

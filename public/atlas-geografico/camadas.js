@@ -8,7 +8,7 @@
   "use strict";
   const FONT = ["NotoSans-Regular"];
   const MESES = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
-  const ESTADO = { on: {}, magMin: 6.5, mes: new Date().getMonth() };
+  const ESTADO = { on: {}, magMin: 6.5, mes: new Date().getMonth(), op: {} };
   let map = null;
   let tip = null;
   const arquivos = {};
@@ -267,6 +267,53 @@
     });
   }
 
+  // ---------- ordem fixa da pilha ----------
+  // Cada camada entra numa faixa e numa posição fixas, qualquer que seja a ordem em que foi ligada
+  // (e igual depois de trocar o tema). De baixo para cima:
+  //   área    (rasters, calor e polígonos): abaixo da grade, das fronteiras, dos rios e dos capítulos;
+  //   forma   (linhas e depois pontos): acima dos rios e cordilheiras, abaixo das linhas dos capítulos;
+  //   texto   (rótulos das camadas): abaixo dos nomes do mapa.
+  const BANDAS = {
+    area: { ancora: "grat-reg-l", ids: ["cam-bioma", "cam-geloano", "cam-luzes", "cam-pop", "cam-gelo", "cam-gelo-l"] },
+    forma: {
+      ancora: "chapter-l-halo",
+      ids: [
+        "cam-placas-l", "cam-zee-l", "cam-gelomar-c", "cam-gelomar-l", "cam-transf-c", "cam-transf-l",
+        "cam-corr-l", "cam-rota-c", "cam-rota-l", "cam-rnorte-c", "cam-rnorte-l", "cam-monv-l", "cam-moni-l", "cam-cmp-b", "cam-cmp-a",
+        "cam-quake", "cam-cid", "cam-porto", "cam-volc", "cam-pru", "cam-pet", "cam-min", "cam-bar", "cam-corr-p", "cam-monv-p", "cam-moni-p",
+      ],
+    },
+    texto: {
+      ancora: "seas-t",
+      ids: ["cam-volc-t", "cam-porto-t", "cam-cid-t", "cam-pru-t", "cam-pet-t", "cam-min-t", "cam-bar-t", "cam-corr-t", "cam-rota-t", "cam-rnorte-t", "cam-transf-t", "cam-cmp-t"],
+    },
+  };
+  const AREAS = ["biomas", "geloAno", "luzes", "populacao", "gelo"]; // camadas de área, de baixo para cima
+  // camada abaixo da qual entra `id`: a próxima da mesma faixa que já existe ou, se não houver, a âncora da faixa
+  function posicao(id) {
+    for (const b of Object.values(BANDAS)) {
+      const i = b.ids.indexOf(id);
+      if (i < 0) continue;
+      for (let j = i + 1; j < b.ids.length; j++) if (map.getLayer(b.ids[j])) return b.ids[j];
+      return map.getLayer(b.ancora) ? b.ancora : undefined;
+    }
+    return undefined;
+  }
+  function addL(def) { map.addLayer(def, posicao(def.id)); }
+
+  // opacidade ajustável: item do catálogo → [[camada, propriedade], padrão]
+  const OPAC = {
+    placas: [["cam-placas-l", "line-opacity"], 0.92],
+    terremotos: [["cam-quake", "circle-opacity"], 0.62],
+    vulcoes: [["cam-volc", "circle-opacity"], 0.92],
+    gelo: [["cam-gelo", "fill-opacity"], 0.92],
+    biomas: [["cam-bioma", "raster-opacity"], 0.78],
+    geloAno: [["cam-geloano", "raster-opacity"], 0.82],
+    zee: [["cam-zee-l", "line-opacity"], 0.95],
+    luzes: [["cam-luzes", "raster-opacity"], 0.92],
+    populacao: [["cam-pop", "heatmap-opacity"], 0.85],
+  };
+
   // ---------- fontes e camadas ----------
   const fc = (feats) => ({ type: "FeatureCollection", features: feats });
   const pt = (c, p) => ({ type: "Feature", geometry: { type: "Point", coordinates: c }, properties: p });
@@ -275,11 +322,6 @@
     const src = map.getSource(id);
     if (src) src.setData(data);
     else map.addSource(id, { type: "geojson", data });
-  }
-  // área colorida entra abaixo dos nomes do mapa
-  function antes() {
-    const l = map.getStyle().layers.find((x) => x.type === "symbol" && !x.id.startsWith("cam-"));
-    return l ? l.id : undefined;
   }
   const texto = (campo, cor, tam, dy) => ({
     layout: { "text-field": ["get", campo], "text-font": FONT, "text-size": tam, "text-offset": [0, dy], "text-anchor": "top", "text-optional": true },
@@ -304,7 +346,7 @@
 
     if (id === "placas" && !map.getLayer("cam-placas-l")) {
       fonte("cam-placas", fc(D.placas.map((p) => linha(p.c, { n: p.n, t: p.t }))));
-      map.addLayer({
+      addL({
         id: "cam-placas-l", type: "line", source: "cam-placas",
         paint: {
           "line-color": ["case", ["==", ["get", "t"], 1], "#d62828", "#f77f00"],
@@ -315,7 +357,7 @@
     }
     if (id === "terremotos" && !map.getLayer("cam-quake")) {
       fonte("cam-quake", fc(D.quakes.map((q) => pt([q[0], q[1]], { m: q[2], a: q[3], d: q[4] }))));
-      map.addLayer({
+      addL({
         id: "cam-quake", type: "circle", source: "cam-quake",
         filter: [">=", ["get", "m"], ESTADO.magMin],
         paint: {
@@ -327,37 +369,37 @@
     }
     if (id === "vulcoes" && !map.getLayer("cam-volc")) {
       fonte("cam-volc", fc(D.volc.map((v) => pt([v[0], v[1]], { n: v[2], p: v[3], t: v[4], u: v[5], e: v[6] }))));
-      map.addLayer({
+      addL({
         id: "cam-volc", type: "circle", source: "cam-volc",
         paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 2.4, 6, 5], "circle-color": "#ff4d00", "circle-stroke-color": "#fff", "circle-stroke-width": 1, "circle-opacity": 0.92 },
       });
       const t = texto("n", "#8a2300", 10.5, 0.9);
-      map.addLayer({ id: "cam-volc-t", type: "symbol", source: "cam-volc", minzoom: 5.2, ...t });
+      addL({ id: "cam-volc-t", type: "symbol", source: "cam-volc", minzoom: 5.2, ...t });
     }
     if (id === "gelo" && !map.getLayer("cam-gelo")) {
       fonte("cam-gelo", fc(D.gelo.map((g) => ({ type: "Feature", geometry: g, properties: {} }))));
-      map.addLayer({ id: "cam-gelo", type: "fill", source: "cam-gelo", paint: { "fill-color": "#e8f6ff", "fill-opacity": 0.92 } });
-      map.addLayer({ id: "cam-gelo-l", type: "line", source: "cam-gelo", paint: { "line-color": "#5fa8d3", "line-width": 0.8 } });
+      addL({ id: "cam-gelo", type: "fill", source: "cam-gelo", paint: { "fill-color": "#e8f6ff", "fill-opacity": 0.92 } });
+      addL({ id: "cam-gelo-l", type: "line", source: "cam-gelo", paint: { "line-color": "#5fa8d3", "line-width": 0.8 } });
     }
     if (id === "portos" && !map.getLayer("cam-porto")) {
       fonte("cam-porto", fc(D.portos.map((p) => pt([p[0], p[1]], { n: p[2] }))));
-      map.addLayer({
+      addL({
         id: "cam-porto", type: "circle", source: "cam-porto",
         paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 1.8, 7, 4.5], "circle-color": "#0b3d91", "circle-stroke-color": "#fff", "circle-stroke-width": 1 },
       });
-      map.addLayer({ id: "cam-porto-t", type: "symbol", source: "cam-porto", minzoom: 5, ...texto("n", "#0b3d91", 10, 0.8) });
+      addL({ id: "cam-porto-t", type: "symbol", source: "cam-porto", minzoom: 5, ...texto("n", "#0b3d91", 10, 0.8) });
     }
     if (id === "cidades" && !map.getLayer("cam-cid")) {
       fonte("cam-cid", fc(D.cidades.map((c) => pt([c[0], c[1]], { n: c[2], p: c[3], h: c[4] }))));
-      map.addLayer({
+      addL({
         id: "cam-cid", type: "circle", source: "cam-cid",
         paint: { "circle-radius": ["interpolate", ["linear"], ["get", "h"], 1e6, 2.6, 5e6, 5.5, 3e7, 12], "circle-color": "#ffb703", "circle-opacity": 0.78, "circle-stroke-color": "#7a4b00", "circle-stroke-width": 0.8 },
       });
-      map.addLayer({ id: "cam-cid-t", type: "symbol", source: "cam-cid", minzoom: 3.4, ...texto("n", "#4a2f00", 10.5, 0.9) });
+      addL({ id: "cam-cid-t", type: "symbol", source: "cam-cid", minzoom: 3.4, ...texto("n", "#4a2f00", 10.5, 0.9) });
     }
     if (id === "populacao" && !map.getLayer("cam-pop")) {
       fonte("cam-pop", fc(D.pop.map((p) => pt([p[0], p[1]], { w: Math.max(0.05, Math.log10(p[2]) - 4.7) }))));
-      map.addLayer({
+      addL({
         id: "cam-pop", type: "heatmap", source: "cam-pop",
         paint: {
           "heatmap-weight": ["interpolate", ["linear"], ["get", "w"], 0.05, 0.05, 1, 0.6, 2.3, 1],
@@ -366,7 +408,7 @@
           "heatmap-opacity": 0.85,
           "heatmap-color": ["interpolate", ["linear"], ["heatmap-density"], 0, "rgba(237,233,250,0)", 0.15, "rgba(203,190,235,0.5)", 0.4, "rgba(158,136,214,0.7)", 0.7, "rgba(106,81,163,0.85)", 1, "rgba(63,0,125,0.95)"],
         },
-      }, antes());
+      });
     }
     if (id === "luzes" && !map.getLayer("cam-luzes")) {
       if (!map.getSource("cam-luzes")) {
@@ -376,24 +418,24 @@
           attribution: "NASA Earth Observatory / GIBS, VIIRS Black Marble",
         });
       }
-      map.addLayer({ id: "cam-luzes", type: "raster", source: "cam-luzes", paint: { "raster-opacity": 0.92 } }, antes());
+      addL({ id: "cam-luzes", type: "raster", source: "cam-luzes", paint: { "raster-opacity": 0.92 } });
     }
     if (id === "biomas" && !map.getLayer("cam-bioma")) {
       registrarProtocolo();
       carregarBioma();
       if (!map.getSource("cam-bioma")) map.addSource("cam-bioma", { type: "raster", tiles: ["bioma://{z}/{x}/{y}"], tileSize: 256, maxzoom: 6 });
-      map.addLayer({ id: "cam-bioma", type: "raster", source: "cam-bioma", paint: { "raster-opacity": 0.78, "raster-resampling": "nearest" } }, antes());
+      addL({ id: "cam-bioma", type: "raster", source: "cam-bioma", paint: { "raster-opacity": 0.78, "raster-resampling": "nearest" } });
     }
     if (id === "geloMar" && !map.getLayer("cam-gelomar-l")) {
       fonte("cam-gelomar", dadosGeloMes());
-      map.addLayer({ id: "cam-gelomar-c", type: "line", source: "cam-gelomar", paint: { "line-color": "#1d4f91", "line-width": 4.2, "line-opacity": 0.9 }, layout: { "line-join": "round" } });
-      map.addLayer({ id: "cam-gelomar-l", type: "line", source: "cam-gelomar", paint: { "line-color": "#ffffff", "line-width": 1.9 }, layout: { "line-join": "round" } });
+      addL({ id: "cam-gelomar-c", type: "line", source: "cam-gelomar", paint: { "line-color": "#1d4f91", "line-width": 4.2, "line-opacity": 0.9 }, layout: { "line-join": "round" } });
+      addL({ id: "cam-gelomar-l", type: "line", source: "cam-gelomar", paint: { "line-color": "#ffffff", "line-width": 1.9 }, layout: { "line-join": "round" } });
     }
     if (id === "geloAno" && !map.getLayer("cam-geloano")) {
       registrarProtocolo();
       carregarGeloAno();
       if (!map.getSource("cam-geloano")) map.addSource("cam-geloano", { type: "raster", tiles: ["geloano://{z}/{x}/{y}"], tileSize: 256, maxzoom: 6 });
-      map.addLayer({ id: "cam-geloano", type: "raster", source: "cam-geloano", paint: { "raster-opacity": 0.82, "raster-resampling": "nearest" } }, antes());
+      addL({ id: "cam-geloano", type: "raster", source: "cam-geloano", paint: { "raster-opacity": 0.82, "raster-resampling": "nearest" } });
     }
     if (id === "portosRU" && !map.getLayer("cam-pru")) {
       const P = window.GEO_GELO_PORTOS.portos;
@@ -401,7 +443,7 @@
         n: p.n, mar: p.mar, pct: p.pct == null ? -1 : p.pct, m: JSON.stringify(p.m), nota: p.nota, d: p.d == null ? -1 : p.d,
         l: p.pct == null ? p.n : p.n + " · " + p.pct + "%",
       }))));
-      map.addLayer({
+      addL({
         id: "cam-pru", type: "circle", source: "cam-pru",
         paint: {
           "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 4.6, 6, 8],
@@ -409,14 +451,14 @@
           "circle-stroke-color": "#fff", "circle-stroke-width": 1.6,
         },
       });
-      map.addLayer({ id: "cam-pru-t", type: "symbol", source: "cam-pru", minzoom: 1.5, ...texto("l", "#1b1b2f", 11, 0.9) });
+      addL({ id: "cam-pru-t", type: "symbol", source: "cam-pru", minzoom: 1.5, ...texto("l", "#1b1b2f", 11, 0.9) });
     }
     if (id === "zee" && !map.getLayer("cam-zee-l")) {
       fonte("cam-zee", fc(window.GEO_ZEE.linhas.map((l) => ({
         type: "Feature", properties: { k: l.k, n: l.n, t: l.t, a: l.a, b: l.b || "" },
         geometry: { type: "MultiLineString", coordinates: l.c },
       }))));
-      map.addLayer({
+      addL({
         id: "cam-zee-l", type: "line", source: "cam-zee",
         paint: {
           "line-color": ["match", ["get", "k"], "c", "#d62828", "j", "#8e44ad", "#0a6fb0"],
@@ -430,9 +472,9 @@
       fonte("cam-corr", fc(E.correntes.map((c) => linha(c.c, { n: c.n, t: c.t, d: c.d }))));
       fonte("cam-corr-p", fc(E.correntes.map((c) => pt(c.c[c.c.length - 1], { n: c.n, t: c.t, d: c.d }))));
       const cor = ["case", ["==", ["get", "t"], "q"], "#e4572e", "#2a6fdb"];
-      map.addLayer({ id: "cam-corr-l", type: "line", source: "cam-corr", paint: { "line-color": cor, "line-width": ["interpolate", ["linear"], ["zoom"], 1, 2, 6, 4], "line-opacity": 0.88, "line-dasharray": [3, 1.2] } });
-      map.addLayer({ id: "cam-corr-p", type: "circle", source: "cam-corr-p", paint: { "circle-radius": 4.2, "circle-color": cor, "circle-stroke-color": "#fff", "circle-stroke-width": 1 } });
-      map.addLayer({
+      addL({ id: "cam-corr-l", type: "line", source: "cam-corr", paint: { "line-color": cor, "line-width": ["interpolate", ["linear"], ["zoom"], 1, 2, 6, 4], "line-opacity": 0.88, "line-dasharray": [3, 1.2] } });
+      addL({ id: "cam-corr-p", type: "circle", source: "cam-corr-p", paint: { "circle-radius": 4.2, "circle-color": cor, "circle-stroke-color": "#fff", "circle-stroke-width": 1 } });
+      addL({
         id: "cam-corr-t", type: "symbol", source: "cam-corr", minzoom: 2.5,
         layout: { "symbol-placement": "line", "text-field": ["get", "n"], "text-font": FONT, "text-size": 11, "text-letter-spacing": 0.04 },
         paint: { "text-color": cor, "text-halo-color": "rgba(255,255,255,0.95)", "text-halo-width": 1.8 },
@@ -441,9 +483,9 @@
     if (id === "rotas" && !map.getLayer("cam-rota-l")) {
       const E = window.GEO_ESQUEMAS;
       fonte("cam-rota", fc(E.rotas.map((c) => linha(c.c, { n: c.n, d: c.d }))));
-      map.addLayer({ id: "cam-rota-c", type: "line", source: "cam-rota", paint: { "line-color": "#ffffff", "line-width": 4, "line-opacity": 0.7 } });
-      map.addLayer({ id: "cam-rota-l", type: "line", source: "cam-rota", paint: { "line-color": "#0b3d91", "line-width": 1.8, "line-dasharray": [2, 1.4] } });
-      map.addLayer({
+      addL({ id: "cam-rota-c", type: "line", source: "cam-rota", paint: { "line-color": "#ffffff", "line-width": 4, "line-opacity": 0.7 } });
+      addL({ id: "cam-rota-l", type: "line", source: "cam-rota", paint: { "line-color": "#0b3d91", "line-width": 1.8, "line-dasharray": [2, 1.4] } });
+      addL({
         id: "cam-rota-t", type: "symbol", source: "cam-rota", minzoom: 2.5,
         layout: { "symbol-placement": "line", "text-field": ["get", "n"], "text-font": FONT, "text-size": 11 },
         paint: { "text-color": "#0b3d91", "text-halo-color": "rgba(255,255,255,0.95)", "text-halo-width": 1.8 },
@@ -452,7 +494,7 @@
     if (id === "petroleo" && !map.getLayer("cam-pet")) {
       const E = window.GEO_ENERGIA;
       fonte("cam-pet", fc(E.petroleo.map((p) => pt([p[0], p[1]], { n: p[2], t: p[3], p: p[4], d: p[5] }))));
-      map.addLayer({
+      addL({
         id: "cam-pet", type: "circle", source: "cam-pet",
         paint: {
           "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 3.6, 6, 7],
@@ -460,12 +502,12 @@
           "circle-stroke-color": "#fff", "circle-stroke-width": 1.4,
         },
       });
-      map.addLayer({ id: "cam-pet-t", type: "symbol", source: "cam-pet", minzoom: 3.6, ...texto("n", "#4a1d0c", 10.5, 0.9) });
+      addL({ id: "cam-pet-t", type: "symbol", source: "cam-pet", minzoom: 3.6, ...texto("n", "#4a1d0c", 10.5, 0.9) });
     }
     if (id === "minerais" && !map.getLayer("cam-min")) {
       const E = window.GEO_ENERGIA;
       fonte("cam-min", fc(E.minerais.map((p) => pt([p[0], p[1]], { n: p[2], k: p[3], p: p[4], d: p[5] }))));
-      map.addLayer({
+      addL({
         id: "cam-min", type: "circle", source: "cam-min",
         paint: {
           "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 3.6, 6, 7],
@@ -473,23 +515,23 @@
           "circle-stroke-color": "#fff", "circle-stroke-width": 1.4,
         },
       });
-      map.addLayer({ id: "cam-min-t", type: "symbol", source: "cam-min", minzoom: 3.6, ...texto("n", "#1f2937", 10.5, 0.9) });
+      addL({ id: "cam-min-t", type: "symbol", source: "cam-min", minzoom: 3.6, ...texto("n", "#1f2937", 10.5, 0.9) });
     }
     if (id === "barragens" && !map.getLayer("cam-bar")) {
       const E = window.GEO_ENERGIA;
       fonte("cam-bar", fc(E.barragens.map((p) => pt([p[0], p[1]], { n: p[2], p: p[3], d: p[4] }))));
-      map.addLayer({
+      addL({
         id: "cam-bar", type: "circle", source: "cam-bar",
         paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 3.4, 6, 6.5], "circle-color": "#1e3a8a", "circle-stroke-color": "#bfdbfe", "circle-stroke-width": 1.6 },
       });
-      map.addLayer({ id: "cam-bar-t", type: "symbol", source: "cam-bar", minzoom: 3.6, ...texto("n", "#1e3a8a", 10.5, 0.9) });
+      addL({ id: "cam-bar-t", type: "symbol", source: "cam-bar", minzoom: 3.6, ...texto("n", "#1e3a8a", 10.5, 0.9) });
     }
     if (id === "rotaNorte" && !map.getLayer("cam-rnorte-l")) {
       const E = window.GEO_ENERGIA;
       fonte("cam-rnorte", fc(E.rotaNorte.map((c) => linha(c, { n: "Rota do Mar do Norte", d: E.rotaNorteNota }))));
-      map.addLayer({ id: "cam-rnorte-c", type: "line", source: "cam-rnorte", paint: { "line-color": "#ffffff", "line-width": 5, "line-opacity": 0.75 } });
-      map.addLayer({ id: "cam-rnorte-l", type: "line", source: "cam-rnorte", paint: { "line-color": "#0369a1", "line-width": 2.4, "line-dasharray": [2, 1.2] } });
-      map.addLayer({
+      addL({ id: "cam-rnorte-c", type: "line", source: "cam-rnorte", paint: { "line-color": "#ffffff", "line-width": 5, "line-opacity": 0.75 } });
+      addL({ id: "cam-rnorte-l", type: "line", source: "cam-rnorte", paint: { "line-color": "#0369a1", "line-width": 2.4, "line-dasharray": [2, 1.2] } });
+      addL({
         id: "cam-rnorte-t", type: "symbol", source: "cam-rnorte", minzoom: 2.2,
         layout: { "symbol-placement": "line", "text-field": ["get", "n"], "text-font": FONT, "text-size": 11 },
         paint: { "text-color": "#0369a1", "text-halo-color": "rgba(255,255,255,0.95)", "text-halo-width": 1.8 },
@@ -503,9 +545,9 @@
         geometry: { type: "MultiLineString", coordinates: H[r.id].l },
       }));
       fonte("cam-transf", fc(feats));
-      map.addLayer({ id: "cam-transf-c", type: "line", source: "cam-transf", paint: { "line-color": "#ffffff", "line-width": ["interpolate", ["linear"], ["zoom"], 1, 3.6, 6, 7], "line-opacity": 0.8 }, layout: { "line-join": "round" } });
-      map.addLayer({ id: "cam-transf-l", type: "line", source: "cam-transf", paint: { "line-color": ["get", "c"], "line-width": ["interpolate", ["linear"], ["zoom"], 1, 2, 6, 4.2] }, layout: { "line-join": "round" } });
-      map.addLayer({
+      addL({ id: "cam-transf-c", type: "line", source: "cam-transf", paint: { "line-color": "#ffffff", "line-width": ["interpolate", ["linear"], ["zoom"], 1, 3.6, 6, 7], "line-opacity": 0.8 }, layout: { "line-join": "round" } });
+      addL({ id: "cam-transf-l", type: "line", source: "cam-transf", paint: { "line-color": ["get", "c"], "line-width": ["interpolate", ["linear"], ["zoom"], 1, 2, 6, 4.2] }, layout: { "line-join": "round" } });
+      addL({
         id: "cam-transf-t", type: "symbol", source: "cam-transf", minzoom: 2.4,
         layout: { "symbol-placement": "line", "text-field": ["get", "n"], "text-font": FONT, "text-size": 11.5 },
         paint: { "text-color": ["get", "c"], "text-halo-color": "rgba(255,255,255,0.95)", "text-halo-width": 1.8 },
@@ -516,8 +558,8 @@
         const e = window.GEO_ESQUEMAS.monsoes[idx];
         fonte(pre, fc(e.linhas.map((c) => linha(c, { n: e.n, d: e.d }))));
         fonte(pre + "-p", fc(e.linhas.map((c) => pt(c[c.length - 1], { n: e.n, d: e.d }))));
-        map.addLayer({ id: pre + "-l", type: "line", source: pre, paint: { "line-color": cor, "line-width": 3, "line-opacity": 0.9 } });
-        map.addLayer({ id: pre + "-p", type: "circle", source: pre + "-p", paint: { "circle-radius": 5, "circle-color": cor, "circle-stroke-color": "#fff", "circle-stroke-width": 1.2 } });
+        addL({ id: pre + "-l", type: "line", source: pre, paint: { "line-color": cor, "line-width": 3, "line-opacity": 0.9 } });
+        addL({ id: pre + "-p", type: "circle", source: pre + "-p", paint: { "circle-radius": 5, "circle-color": cor, "circle-stroke-color": "#fff", "circle-stroke-width": 1.2 } });
       }
     }
   }
@@ -531,6 +573,11 @@
       }
     }
     if (map.getLayer("cam-quake")) map.setFilter("cam-quake", [">=", ["get", "m"], ESTADO.magMin]);
+    for (const [id, v] of Object.entries(ESTADO.op)) {
+      const o = OPAC[id];
+      if (o && typeof v === "number" && map.getLayer(o[0][0])) map.setPaintProperty(o[0][0], o[0][1], v);
+    }
+    hoverLista = CAMADAS_HOVER.filter((l) => map.getLayer(l) && map.getLayoutProperty(l, "visibility") !== "none");
   }
 
   // ---------- comparação de rotas (distância e tempo de navegação) ----------
@@ -551,9 +598,9 @@
     for (const l of ["cam-cmp-b", "cam-cmp-a", "cam-cmp-t"]) if (map.getLayer(l)) map.removeLayer(l);
     if (!cmpAtual) { if (map.getSource("cam-cmp")) map.getSource("cam-cmp").setData(fc([])); return; }
     fonte("cam-cmp", fc([linha(cmpAtual.b.pts, { n: cmpAtual.b.n, k: "b" }), linha(cmpAtual.a.pts, { n: cmpAtual.a.n, k: "a" })]));
-    map.addLayer({ id: "cam-cmp-b", type: "line", source: "cam-cmp", filter: ["==", ["get", "k"], "b"], paint: { "line-color": "#c2410c", "line-width": 3, "line-dasharray": [2, 1.3] } });
-    map.addLayer({ id: "cam-cmp-a", type: "line", source: "cam-cmp", filter: ["==", ["get", "k"], "a"], paint: { "line-color": "#0f766e", "line-width": 3.4 } });
-    map.addLayer({
+    addL({ id: "cam-cmp-b", type: "line", source: "cam-cmp", filter: ["==", ["get", "k"], "b"], paint: { "line-color": "#c2410c", "line-width": 3, "line-dasharray": [2, 1.3] } });
+    addL({ id: "cam-cmp-a", type: "line", source: "cam-cmp", filter: ["==", ["get", "k"], "a"], paint: { "line-color": "#0f766e", "line-width": 3.4 } });
+    addL({
       id: "cam-cmp-t", type: "symbol", source: "cam-cmp", minzoom: 1.5,
       layout: { "symbol-placement": "line", "text-field": ["get", "n"], "text-font": FONT, "text-size": 11.5 },
       paint: { "text-color": ["match", ["get", "k"], "a", "#0f766e", "#c2410c"], "text-halo-color": "rgba(255,255,255,0.95)", "text-halo-width": 1.8 },
@@ -571,6 +618,7 @@
 
   // ---------- dicas ao passar o mouse ----------
   const CAMADAS_HOVER = ["cam-pru", "cam-pet", "cam-min", "cam-bar", "cam-rnorte-l", "cam-transf-l", "cam-quake", "cam-volc", "cam-porto", "cam-cid", "cam-placas-l", "cam-zee-l", "cam-corr-l", "cam-corr-p", "cam-rota-l", "cam-monv-l", "cam-monv-p", "cam-moni-l", "cam-moni-p"];
+  let hoverLista = []; // camadas de hover visíveis; refeita em aplicarVis, não a cada movimento do mouse
   function dica(e) {
     if (!tip) {
       tip = document.createElement("div");
@@ -654,16 +702,11 @@
       if (salvo && typeof salvo === "object") {
         Object.assign(ESTADO.on, salvo.on || {});
         if (salvo.magMin) ESTADO.magMin = salvo.magMin;
+        if (salvo.op && typeof salvo.op === "object") Object.assign(ESTADO.op, salvo.op);
       }
       registrarProtocolo();
       map.on("style.load", refazer);
-      map.on("mousemove", (e) => {
-        const camadas = CAMADAS_HOVER.filter((l) => map.getLayer(l) && map.getLayoutProperty(l, "visibility") !== "none");
-        if (!camadas.length) { if (tip) tip.hidden = true; return; }
-        const box = [[e.point.x - 6, e.point.y - 6], [e.point.x + 6, e.point.y + 6]];
-        e.features = map.queryRenderedFeatures(box, { layers: camadas });
-        dica(e);
-      });
+      // a dica é pedida por dicaEm(), chamada pelo ml.js no máximo uma vez por quadro (sem listener próprio de mousemove)
       map.on("mouseout", () => { if (tip) tip.hidden = true; });
       return refazer();
     },
@@ -681,6 +724,26 @@
       if (map && map.getSource("cam-gelomar")) map.getSource("cam-gelomar").setData(dadosGeloMes());
     },
     legendaBiomas: () => BIOMAS.filter(Boolean),
-    exportar: () => ({ on: { ...ESTADO.on }, magMin: ESTADO.magMin }),
+    exportar: () => ({ on: { ...ESTADO.on }, magMin: ESTADO.magMin, op: { ...ESTADO.op } }),
+    // opacidade por camada (só as que têm controle em OPAC); v em 0–1, null volta ao padrão
+    temOpacidade: (id) => Boolean(OPAC[id]),
+    opacidade: (id) => (typeof ESTADO.op[id] === "number" ? ESTADO.op[id] : OPAC[id] ? OPAC[id][1] : 1),
+    setOpacidade(id, v) {
+      if (!OPAC[id]) return;
+      if (v == null) delete ESTADO.op[id]; else ESTADO.op[id] = Math.max(0.05, Math.min(1, Number(v)));
+      const [[lid, prop]] = OPAC[id];
+      if (map && map.getLayer(lid)) map.setPaintProperty(lid, prop, this.opacidade(id));
+    },
+    // camadas de área ligadas, de baixo para cima (se cobrem umas às outras)
+    areasAtivas: () => AREAS.filter((id) => ESTADO.on[id]).map((id) => CATALOGO.find((c) => c.id === id).nome),
+    // consulta as camadas de dados sob o cursor e mostra a dica; true se há dica visível
+    dicaEm(e) {
+      if (!map || !hoverLista.length) { if (tip) tip.hidden = true; return false; }
+      const box = [[e.point.x - 6, e.point.y - 6], [e.point.x + 6, e.point.y + 6]];
+      e.features = map.queryRenderedFeatures(box, { layers: hoverLista });
+      dica(e);
+      return Boolean(tip) && !tip.hidden;
+    },
+    esconderDica() { if (tip && !tip.hidden) tip.hidden = true; },
   };
 })();
