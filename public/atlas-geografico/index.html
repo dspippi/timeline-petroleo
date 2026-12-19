@@ -266,15 +266,29 @@
   </div>
 
   <script src="geo_data.js?v=2"></script>
-  <script src="hidro_data.js"></script>
+  <script>
+    // Rios completos e lagos (hidro_data.js, 342 KB) entram depois do primeiro desenho do mapa: até lá os rios
+    // saem pelo traçado simplificado de geo_data.js e os lagos aparecem em seguida. Quem precisa dos dados antes
+    // (camada Rios e lagos para energia) espera por esta função.
+    window.geoCarregaHidro = function () {
+      if (window.GEO_HIDRO) return Promise.resolve(window.GEO_HIDRO);
+      return (window.__hidroProm ||= new Promise((ok) => {
+        const s = document.createElement("script");
+        s.src = "hidro_data.js?v=2";
+        s.onload = () => ok(window.GEO_HIDRO);
+        s.onerror = () => { window.__hidroProm = null; ok(null); };
+        document.head.appendChild(s);
+      }));
+    };
+  </script>
   <script src="tim_marshall.js?v=2"></script>
   <script src="estudo_paradas.js"></script>
   <script src="clima.js"></script>
   <script src="lugar.js?v=2"></script>
   <script src="regioes.js"></script>
   <script src="energia_data.js"></script>
-  <script src="camadas.js?v=7"></script>
-  <script src="ml.js?v=18"></script>
+  <script src="camadas.js?v=8"></script>
+  <script src="ml.js?v=19"></script>
   <script src="textorico.js?v=2"></script>
   <script src="didatica.js?v=2"></script>
   <script src="desenho.js?v=4"></script>
@@ -2906,6 +2920,7 @@ const kindLabels = {
           return;
         }
 
+        window.geoCarregaHidro().then((h) => { if (h) window.geoMap.recarregarHidro(); });
         window.__geoMap.on("move", posPlaceCard);
         wireSheet();
         document.addEventListener("geo-desenho", () => updateLayerCount());

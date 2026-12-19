@@ -392,6 +392,7 @@
   async function montar(id) {
     if (!map) return;
     if (["placas", "terremotos", "vulcoes", "gelo", "portos", "cidades", "populacao"].includes(id)) await dadosCam();
+    if (id === "transf") await window.geoCarregaHidro?.();
     if (id === "geloMar") await dadosGelo();
     if (id === "zee") await dadosZee();
     if (id === "portosRU") await dadosPortosRU();

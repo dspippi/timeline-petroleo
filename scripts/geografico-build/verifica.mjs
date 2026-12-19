@@ -215,6 +215,10 @@ try {
     const g = await q(b, `window.__geoMap.isSourceLoaded('cam-geloano')`);
     check("P4", "camada de gelo marinho em % do ano desenha os mosaicos feitos no Worker", g === true, String(g));
     await q(b, `window.GeoCamadas.set('geloAno', false)`); }
+  // P1: hidro_data.js entra depois do primeiro desenho e o mapa passa a usar os rios completos e os lagos
+  await fresh(b); await b.sleep(2500);
+  { const r = await q(b, `({tag:!!document.querySelector('script[src^="hidro_data"]'), tem:!!window.GEO_HIDRO, lagos:(window.__geoMap.getSource('lakes')?._data?.features||[]).length})`);
+    check("P1", "hidro_data.js carregado sob demanda (depois do mapa) e lagos desenhados", r.tem && r.lagos > 10, JSON.stringify(r)); }
   check("—", "sem exceções JavaScript no desktop", !b.logs.length, b.logs.slice(0, 2).join(" | "));
 
   if (SHOTS) {

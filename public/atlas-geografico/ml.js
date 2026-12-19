@@ -2234,6 +2234,11 @@
       return projMode;
     },
 
+    // rios completos e lagos chegam depois do primeiro desenho (index.html: geoCarregaHidro)
+    recarregarHidro() {
+      staticGeoSet = false;
+      populateStaticGeo();
+    },
     setTerrainExag(v) {
       terrainExag = Math.max(1, Math.min(50, Number(v) || 3));
       if (map && styleReady && terrain3D) map.setTerrain({ source: "dem-3d", exaggeration: terrainExag });
