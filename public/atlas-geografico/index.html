@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Atlas Geográfico Mundial — Relevo, Topologia e Fronteiras Atuais</title>
   <link rel="preload" href="fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="tema.css?v=7" />
+  <link rel="stylesheet" href="tema.css?v=8" />
 </head>
 <body class="sheet-half">
   <header id="hdr">
@@ -219,31 +219,49 @@
 
   <div id="popHelp" hidden role="dialog" aria-modal="true" aria-labelledby="helpTitle">
     <div class="help-card">
-      <h2 id="helpTitle">Atlas Geográfico Mundial</h2>
-      <p style="margin:0 0 8px;color:var(--mute);font-size:12.5px">
-        Exploração cartográfica global combinando relevo físico, topologia, clima e fronteiras atuais.
-      </p>
-      <ul>
+      <div class="help-head">
+        <h2 id="helpTitle">Atlas Geográfico Mundial</h2>
+        <button type="button" class="help-x" id="helpX" aria-label="Fechar a ajuda" title="Fechar (Esc)">×</button>
+      </div>
+      <p class="help-lead">Exploração cartográfica global combinando relevo físico, topologia, clima e fronteiras atuais.</p>
+      <details class="help-sec" open><summary>Painéis</summary><ul>
         <li><b>Painéis:</b> a barra à esquerda abre um painel por vez. <b>Capítulos</b> traz os roteiros guiados; <b>Explorar</b>, as regiões, vistas 3D, perfis prontos e a lista de lugares; <b>Mapa-base</b> troca o mapa de fundo, a altitude e o clima; <b>Camadas</b> abre tudo o que se liga por cima do mapa, com predefinições (Física, Clima, Sociedade, Energia) e o botão <i>Limpar tudo</i>.</li>
+      </ul></details>
+      <details class="help-sec"><summary>Mapa</summary><ul>
         <li><b>Terreno 3D e Globo:</b> ligue <b>3D</b> (em Plano · Globo · 3D, no alto do mapa) para extrudar montanhas em relevo real (arraste com o botão direito para girar/inclinar) ou escolha <b>Globo</b> para a projeção esférica.</li>
         <li><b>Ficha do lugar:</b> clique em qualquer ponto do mapa: o painel <b>Lugar</b> abre com altitude (ou profundidade do mar), horas de luz nos solstícios, tipo de clima e o <i>climograma</i> (chuva e temperatura de cada mês). Meses em laranja são secos: chovem menos que o dobro da temperatura.</li>
         <li><b>Clima ao longo do ano:</b> no painel <b>Mapa-base</b>, a sobreposição de clima pinta a temperatura média ou a chuva de cada mês (▶ anima o ano) e os tipos de clima de Köppen. Passe o mouse para ler o valor.</li>
-        <li><b>Perfil do terreno:</b> ative <b>Medir</b>, trace uma linha e clique em <b>Perfil</b> para ver o corte do relevo (altitude × distância), com subida e descida acumuladas e o exagero vertical do gráfico. As paradas dos capítulos e o painel Explorar abrem perfis prontos (Berlim a Moscou, Delhi a Lhasa, Andes, Cáucaso, Zagros…).</li>
         <li><b>Filtro de altitude:</b> no painel Camadas, realce o terreno acima de uma cota (Tibete acima de 4.000 m) ou veja o que ficaria abaixo dela (Bangladesh, Países Baixos). A simulação do mar mostra todo terreno abaixo da cota, mesmo sem ligação com o oceano.</li>
-        <li><details><summary><b>Glossário</b></summary><dl class="glossario"><dt>Altitude (hipsometria)</dt><dd>Altura de um ponto acima do nível médio do mar. Hipsometria é a coloração do mapa por faixas de altitude.</dd><dt>Batimetria</dt><dd>Medida da profundidade do mar. É o equivalente submarino da altitude.</dd><dt>Bioma</dt><dd>Grande conjunto de ecossistemas com clima e vegetação parecidos, como a floresta tropical ou a tundra.</dd><dt>Chokepoint (gargalo)</dt><dd>Passagem estreita por onde passa boa parte do comércio ou das forças navais, como Ormuz, Malaca e Suez.</dd><dt>Climograma</dt><dd>Gráfico que mostra, mês a mês, a temperatura (linha) e a chuva (colunas) de um lugar.</dd><dt>Corrente oceânica</dt><dd>Fluxo contínuo de água do mar. As quentes levam calor para latitudes altas; as frias esfriam e ressecam as costas.</dd><dt>Divergência e convergência de placas</dt><dd>Placas que se afastam (dorsais, rifts) ou se aproximam (cadeias de montanhas, fossas, vulcões).</dd><dt>Köppen-Geiger</dt><dd>Sistema que classifica o clima pela temperatura e pela chuva de cada mês (A tropical, B seco, C temperado, D frio, E polar).</dd><dt>Monção</dt><dd>Vento sazonal que muda de sentido: no verão traz chuva do oceano, no inverno sopra seco do continente.</dd><dt>Mês seco</dt><dd>Mês em que a chuva (mm) é menor que o dobro da temperatura (°C), critério usado no climograma.</dd><dt>Perfil topográfico</dt><dd>Corte do relevo ao longo de uma linha, mostrando as subidas e descidas do terreno.</dd><dt>Placa tectônica</dt><dd>Bloco rígido da crosta terrestre que se move lentamente. Terremotos e vulcões se concentram nas bordas.</dd><dt>Subducção</dt><dd>Quando uma placa mergulha sob outra. Forma as fossas oceânicas e as cordilheiras vulcânicas, como os Andes.</dd><dt>Zona Econômica Exclusiva (ZEE)</dt><dd>Faixa de até 200 milhas náuticas (≈ 370 km) da costa onde o país tem direito sobre pesca, petróleo e outros recursos.</dd><dt>Nível do mar, cota</dt><dd>A cota é uma altitude de referência. O filtro de altitude do atlas realça o terreno acima ou abaixo dela.</dd><dt>Exagero vertical</dt><dd>Aumento da altura do relevo em relação à largura, para o 3D ficar legível. No atlas o padrão é 3 vezes.</dd></dl></details></li>
         <li><b>Fundo do mar:</b> por padrão o oceano aparece liso. Para ver o relevo submarino e as fossas, ligue <b>Mostrar relevo do fundo do mar</b> no painel Camadas.</li>
         <li><b>Terra, natureza, oceanos e sociedade:</b> no painel Camadas (grupos recolhidos), ligue placas tectônicas, terremotos, vulcões, geleiras, biomas, gelo marinho (mês a mês), correntes, rotas marítimas, zonas econômicas exclusivas, monções, cidades, densidade populacional urbana e luzes noturnas. O grupo <b>Energia</b> traz petróleo e gás, minerais críticos, grandes barragens e a Rota do Mar do Norte; o grupo <b>Água</b>, os rios que cruzam fronteiras. Passe o mouse sobre um elemento para ver os detalhes. Correntes, rotas e monções são traçados esquemáticos, não dados medidos.</li>
-        <li><b>Comparar lugares:</b> na ficha do lugar, <b>＋ Comparar</b> guarda até 4 pontos e <b>Ver comparação</b> mostra os climogramas lado a lado, na mesma escala.</li>
+      </ul></details>
+      <details class="help-sec"><summary>Ferramentas</summary><ul>
         <li><b>Medir distâncias:</b> ative <b>Medir</b> e clique em pontos no mapa para traçar arcos geodésicos (grande círculo) com distância em quilômetros.</li>
-        <li><b>Capítulos Tim Marshall:</b> no painel <b>Capítulos</b>, navegue pelos 20 capítulos de <i>Prisioneiros da Geografia</i> e <i>O Poder da Geografia</i> com paradas guiadas em 3D, estreitos, barreiras e fronteiras históricas.</li>
+        <li><b>Perfil do terreno:</b> ative <b>Medir</b>, trace uma linha e clique em <b>Perfil</b> para ver o corte do relevo (altitude × distância), com subida e descida acumuladas e o exagero vertical do gráfico. As paradas dos capítulos e o painel Explorar abrem perfis prontos (Berlim a Moscou, Delhi a Lhasa, Andes, Cáucaso, Zagros…).</li>
+        <li><b>Comparar lugares:</b> na ficha do lugar, <b>＋ Comparar</b> guarda até 4 pontos e <b>Ver comparação</b> mostra os climogramas lado a lado, na mesma escala.</li>
         <li><b>Distância e tempo de navegação:</b> no painel Explorar, compare o caminho por um estreito (Suez, Malaca) com a alternativa mais longa. O cálculo é uma estimativa a partir de pontos de passagem simplificados.</li>
-        <li><b>Atalhos:</b> <code>/</code> abre a busca · <code>←</code> <code>→</code> mudam de parada dentro de um capítulo · <code>Esc</code> limpa seleção/medição.</li>
-      </ul>
-      <p style="font-size:11.5px;color:var(--mute);margin:0 0 12px">
-        <b>Fontes:</b> Elevação Terrarium DEM (Mapzen / AWS / NASA SRTM); Top-O-Map (OpenStreetMap, Copernicus/Sonny, OpenTopoMap CC-BY-SA); Fronteiras atuais Natural Earth / World Atlas; rios, lagos, estados e províncias Natural Earth; clima: University of Delaware Air Temperature &amp; Precipitation v5.01 (NOAA PSL), normais 1981–2010, com tipos de clima calculados pelos critérios de Köppen-Geiger de Peel et al. (2007).
-      </p>
+        <li><b>Desenhar:</b> o botão do lápis (ou a tecla <code>D</code>) abre a barra de desenho sobre o mapa, com caneta, seta, texto e borracha, em várias cores. Os traços ficam presos às coordenadas e acompanham o mapa. Aparecem em <i>No mapa agora</i> como <b>Desenhos</b> e saem na imagem exportada. No celular, use <b>Mover</b> ou dois dedos para deslocar o mapa sem desenhar.</li>
+        <li><b>Imagem:</b> o botão da câmera salva um PNG com o mapa, os desenhos, a legenda das camadas ligadas e a linha de fontes.</li>
+        <li><b>Apresentar:</b> o botão da tela abre o modo apresentação, com o texto da parada sobre o mapa e as setas trocando de parada. <code>Esc</code> sai.</li>
+      </ul></details>
+      <details class="help-sec"><summary>Capítulos</summary><ul>
+        <li><b>Capítulos Tim Marshall:</b> no painel <b>Capítulos</b>, navegue pelos 20 capítulos de <i>Prisioneiros da Geografia</i> e <i>O Poder da Geografia</i> com paradas guiadas em 3D, estreitos, barreiras e fronteiras históricas.</li>
+        <li><b>Durante um capítulo:</b> clicar no mapa abre um cartão pequeno junto ao ponto, sem trocar o painel. <b>Abrir ficha completa</b> leva à ficha do lugar. As paradas com fatos recentes trazem a linha <b>Fontes</b> com os links.</li>
+      </ul></details>
+      <details class="help-sec"><summary>Atalhos</summary><ul>
+        <li><b>Atalho de busca:</b> <code>/</code> abre a busca; <code>↑</code> <code>↓</code> escolhem o resultado e <code>Enter</code> vai até ele.</li>
+        <li><b>Atalho de desenho:</b> <code>D</code> liga e desliga o desenho; <code>Ctrl</code>+<code>Z</code> desfaz o último traço.</li>
+        <li><b>Capítulos:</b> <code>←</code> <code>→</code> mudam de parada.</li>
+        <li><b>Esc</b> fecha menus, cartões e a ajuda, sai da medição, do desenho e da apresentação.</li>
+      </ul></details>
+      <details class="help-sec"><summary>Glossário</summary><ul>
+        <li><dl class="glossario"><dt>Altitude (hipsometria)</dt><dd>Altura de um ponto acima do nível médio do mar. Hipsometria é a coloração do mapa por faixas de altitude.</dd><dt>Batimetria</dt><dd>Medida da profundidade do mar. É o equivalente submarino da altitude.</dd><dt>Bioma</dt><dd>Grande conjunto de ecossistemas com clima e vegetação parecidos, como a floresta tropical ou a tundra.</dd><dt>Chokepoint (gargalo)</dt><dd>Passagem estreita por onde passa boa parte do comércio ou das forças navais, como Ormuz, Malaca e Suez.</dd><dt>Climograma</dt><dd>Gráfico que mostra, mês a mês, a temperatura (linha) e a chuva (colunas) de um lugar.</dd><dt>Corrente oceânica</dt><dd>Fluxo contínuo de água do mar. As quentes levam calor para latitudes altas; as frias esfriam e ressecam as costas.</dd><dt>Divergência e convergência de placas</dt><dd>Placas que se afastam (dorsais, rifts) ou se aproximam (cadeias de montanhas, fossas, vulcões).</dd><dt>Köppen-Geiger</dt><dd>Sistema que classifica o clima pela temperatura e pela chuva de cada mês (A tropical, B seco, C temperado, D frio, E polar).</dd><dt>Monção</dt><dd>Vento sazonal que muda de sentido: no verão traz chuva do oceano, no inverno sopra seco do continente.</dd><dt>Mês seco</dt><dd>Mês em que a chuva (mm) é menor que o dobro da temperatura (°C), critério usado no climograma.</dd><dt>Perfil topográfico</dt><dd>Corte do relevo ao longo de uma linha, mostrando as subidas e descidas do terreno.</dd><dt>Placa tectônica</dt><dd>Bloco rígido da crosta terrestre que se move lentamente. Terremotos e vulcões se concentram nas bordas.</dd><dt>Subducção</dt><dd>Quando uma placa mergulha sob outra. Forma as fossas oceânicas e as cordilheiras vulcânicas, como os Andes.</dd><dt>Zona Econômica Exclusiva (ZEE)</dt><dd>Faixa de até 200 milhas náuticas (≈ 370 km) da costa onde o país tem direito sobre pesca, petróleo e outros recursos.</dd><dt>Nível do mar, cota</dt><dd>A cota é uma altitude de referência. O filtro de altitude do atlas realça o terreno acima ou abaixo dela.</dd><dt>Exagero vertical</dt><dd>Aumento da altura do relevo em relação à largura, para o 3D ficar legível. No atlas o padrão é 3 vezes.</dd></dl></li>
+      </ul></details>
+      <p class="help-fontes"><b>Fontes:</b> Elevação Terrarium DEM (Mapzen / AWS / NASA SRTM); Top-O-Map (OpenStreetMap, Copernicus/Sonny, OpenTopoMap CC-BY-SA); Fronteiras atuais Natural Earth / World Atlas; rios, lagos, estados e províncias Natural Earth; clima: University of Delaware Air Temperature &amp; Precipitation v5.01 (NOAA PSL), normais 1981–2010, com tipos de clima calculados pelos critérios de Köppen-Geiger de Peel et al. (2007).</p>
+      <div class="help-foot">
       <button type="button" class="tb" id="helpTour">Rever o tour</button>
       <button type="button" class="tb on" id="helpClose">Fechar</button>
+      </div>
     </div>
   </div>
 
@@ -2501,7 +2519,7 @@ const kindLabels = {
       const TOUR = [
         { alvo: "#rail", t: "Tudo começa por aqui", x: "Capítulos guiados, Explorar (regiões, vistas 3D, perfis e lugares), Camadas e Mapa-base. Um painel por vez; clique de novo para fechar e ver o mapa inteiro." },
         { alvo: "#nowBar", t: "No mapa agora", x: "Mostra o mapa-base e tudo o que está ligado. O × desliga, e ＋ camada abre o catálogo." },
-        { alvo: ".map-tools", t: "Ferramentas", x: "Plano, Globo ou 3D; medir distâncias e traçar perfis; salvar a imagem; e o modo apresentação." },
+        { alvo: ".map-tools", t: "Ferramentas", x: "Plano, Globo ou 3D; medir distâncias e traçar perfis; desenhar sobre o mapa (tecla D); salvar a imagem; e o modo apresentação." },
         { alvo: "#mapWrap", t: "Clique no mapa", x: "Qualquer ponto abre a ficha do Lugar: altitude, clima e climograma. Dali dá para guardar o ponto e Comparar." },
       ];
       let tourI = -1;
@@ -2659,6 +2677,7 @@ const kindLabels = {
         });
         $("#helpBtn").addEventListener("click", () => { $("#popHelp").hidden = false; });
         $("#helpClose").addEventListener("click", () => { $("#popHelp").hidden = true; });
+        $("#helpX").addEventListener("click", () => { $("#popHelp").hidden = true; });
         $("#popHelp").addEventListener("click", (e) => { if (e.target === $("#popHelp")) $("#popHelp").hidden = true; });
 
         // Controles do mapa

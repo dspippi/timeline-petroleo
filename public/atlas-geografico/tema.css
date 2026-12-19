@@ -1789,3 +1789,18 @@ strong.kp { font-weight: 700; color: var(--ink); }
 .leg-nota { margin: 3px 0 0; font-size: calc(10.5px * var(--fz)); color: var(--mute); }
 .nb-undo { background: var(--surf2); }
 .nb-undo button { width: auto; height: auto; padding: 2px 8px; border-radius: 99px; color: var(--accent); font-size: calc(11.5px * var(--fz)); font-weight: 700; }
+
+/* Fase 7: ajuda em seções recolhíveis, com cabeçalho fixo */
+.help-card { padding-top: 0; }
+.help-head { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 -20px 6px; padding: 14px 20px 8px; background: var(--surf); border-bottom: 1px solid var(--line); }
+.help-head h2 { margin: 0; }
+.help-x { width: 40px; height: 40px; border: 0; border-radius: 8px; background: none; color: var(--mute); font-size: 24px; line-height: 1; cursor: pointer; }
+.help-x:hover { background: var(--surf2); color: var(--ink); }
+.help-lead { margin: 0 0 8px; color: var(--mute); font-size: 12.5px; }
+.help-sec { border-bottom: 1px solid var(--line); }
+.help-sec > summary { cursor: pointer; padding: 10px 2px; font-weight: 700; font-size: 13.5px; }
+.help-sec[open] > summary { color: var(--accent); }
+.help-sec ul { margin: 0 0 10px; }
+.help-card code { padding: 0 5px; border: 1px solid var(--line); border-radius: 4px; background: var(--surf2); font-size: 12px; }
+.help-fontes { font-size: 11.5px; color: var(--mute); margin: 10px 0 12px; }
+.help-foot { display: flex; gap: 8px; }
