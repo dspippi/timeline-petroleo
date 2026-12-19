@@ -1748,3 +1748,6 @@ strong.kp { font-weight: 700; color: var(--ink); }
 .geo-grp small { font-weight: 500; margin-left: 4px; }
 .geo-more { margin: 4px 0 2px; padding: 5px 8px; width: 100%; border: 1px dashed var(--line); border-radius: 7px; background: none; color: var(--mute); font: inherit; cursor: pointer; }
 .geo-more:hover { color: var(--ink); border-color: var(--ink); }
+
+.ch2-fontes { margin: 8px 0 0; font-size: calc(11px * var(--fz)); color: var(--mute); line-height: 1.5; }
+.ch2-fontes a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }

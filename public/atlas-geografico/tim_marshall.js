@@ -15,7 +15,6 @@
       {
         id: "prisoners",
         title: "Prisioneiros da Geografia",
-        year: 2015,
         short: "Livro 1 · Prisioneiros",
         accent: "#0f766e",
         desc: "Resumos próprios inspirados no livro de Tim Marshall sobre como relevo, rios, mares e clima limitam as escolhas das grandes potências. Não reproduzem o texto da obra e incluem fatos até 2026.",
@@ -23,7 +22,6 @@
       {
         id: "power",
         title: "O Poder da Geografia",
-        year: 2021,
         short: "Livro 2 · O Poder",
         accent: "#b45309",
         desc: "Resumos próprios inspirados no livro de Tim Marshall sobre dez regiões que pesam na política do século XXI, da Austrália ao Sahel e ao Espaço. Não reproduzem o texto da obra e incluem fatos até 2026.",
@@ -49,7 +47,6 @@
         proj: "mercator",
         terrain3D: false,
         baseMode: "esri-physical",
-        year: 2026,
         summary: {
           barriers: ["Planície do Norte Europeu (sem barreira natural até Moscou)", "Montes Urais (limite entre a Rússia europeia e a asiática)", "Cáucaso ao sul"],
           lifelines: ["Rio Volga e bacia do Cáspio", "Ferrovia Transiberiana", "Rios siberianos (Obi, Ienissei)"],
@@ -62,7 +59,6 @@
             center: [28, 53],
             zoom: 3.6,
             pitch: 15,
-            year: 1945,
             text: [
               "**A Planície do Norte Europeu vai do oeste da França aos Montes Urais**. Na Polônia ela é relativamente estreita, limitada pelo Mar Báltico ao norte e pelos Montes Cárpatos ao sul. Daí para leste, alarga-se até ocupar quase toda a Rússia europeia.",
               "**Como não há cadeia de montanhas entre a Polônia e Moscou**, exércitos da Polônia (1605), da Suécia (1708), da França (1812) e da Alemanha (1914 e 1941) avançaram por ali. **A resposta russa foi buscar profundidade estratégica**, ou seja, distância entre a fronteira e a capital, controlando os países do caminho. Depois de 1945, esse papel coube aos Estados do bloco soviético no Leste Europeu."
@@ -79,10 +75,10 @@
           },
           {
             title: "Portos congelados e o Mar Negro",
+            fontes: [{"t":"Meduza, 10 ago 2026","u":"https://meduza.io/en/news/2026/08/10/russia-and-syria-agree-to-turn-russian-military-bases-into-joint-training-centers"},{"t":"The Moscow Times, 11 ago 2026","u":"https://themoscowtimes.com/2026/08/11/russia-says-syria-base-deal-will-boost-ties-source-says-some-russian-forces-will-stay-a93444"}],
             center: [34, 43.5],
             zoom: 4.5,
             pitch: 28,
-            year: 2026,
             text: [
               "A Rússia tem um dos litorais mais longos do mundo, mas **grande parte dele fica no Ártico e congela por meses**. Vladivostok, no Pacífico, precisa de quebra-gelos no inverno e dá para o Mar do Japão, cujas saídas passam junto ao Japão e à Coreia. Murmansk não congela porque recebe águas mornas vindas do Atlântico, porém seus navios precisam atravessar a passagem entre Groenlândia, Islândia e Reino Unido.",
               "No Mar Negro, a Rússia usa Sebastopol, na Crimeia (anexada em 2014 sem reconhecimento internacional), e Novorossiysk. Para chegar ao oceano, **os navios têm de passar pelo Bósforo e pelos Dardanelos, controlados pela Turquia**, e depois por Gibraltar ou Suez. Em 2022 a Turquia fechou os estreitos aos navios de guerra dos países em conflito, e os ataques da Ucrânia levaram a Rússia a retirar boa parte da frota de Sebastopol.",
@@ -104,12 +100,11 @@
             zoom: 2.8,
             pitch: 35,
             terrain3D: true,
-            year: 1991,
             text: [
               "A leste dos Montes Urais fica a Planície da Sibéria Ocidental, **de onde sai a maior parte do gás e do petróleo russos**. O clima é muito frio, o solo fica congelado em grandes áreas e os principais rios correm para o norte, rumo ao Ártico, o que dificulta usá-los para levar produtos aos mercados.",
               "Ao sul, a cordilheira do Cáucaso separa a Rússia da Geórgia, da Armênia e do Azerbaijão e abriga muitos povos diferentes, com guerras na Chechênia, na Geórgia e em Nagorno-Karabakh. Em 1991, **a dissolução da União Soviética criou 15 Estados** e afastou o território controlado por Moscou centenas de quilômetros para leste."
             ],
-            observe: "No ano de 1991, compare a planície siberiana, a linha dos Urais e o relevo do Cáucaso em 3D.",
+            observe: "Ligue o 3D e compare a planície baixa e plana da Sibéria Ocidental, a linha estreita dos Urais e o relevo alto do Cáucaso ao sul.",
             markers: [
               [59.8, 60.5, "Montes Urais", "barrier"],
               [42.44, 43.35, "Cáucaso (barreira ao sul)", "barrier"],
@@ -137,7 +132,6 @@
         proj: "mercator",
         terrain3D: false,
         baseMode: "esri-physical",
-        year: 2026,
         summary: {
           barriers: ["Planalto do Tibete e Himalaia (oeste e sul)", "Deserto de Gobi e estepes (norte)", "Selvas montanhosas do Sudeste Asiático"],
           lifelines: ["Planície do Norte da China (Rio Amarelo)", "Vale do Rio Yangtzé", "Corredor de Hexi, antiga Rota da Seda"],
@@ -151,7 +145,6 @@
             zoom: 3.8,
             pitch: 48,
             terrain3D: true,
-            year: 2026,
             text: [
               "**A civilização chinesa se formou nas terras baixas e férteis dos rios Amarelo e Yangtzé**, habitadas principalmente pelo povo han, maioria étnica do país. Essa região ainda concentra a maior parte dos 1,4 bilhão de habitantes e da agricultura.",
               "A oeste está o Planalto do Tibete, com altitude média de cerca de 4.500 metros, que separa a China da Índia. Nele nascem o Amarelo, o Yangtzé e o Mekong, razão pela qual **quem governa o planalto influi no abastecimento de água de boa parte da Ásia**. Para Pequim, perder o Tibete exporia as planícies e as nascentes a uma potência rival."
@@ -171,7 +164,6 @@
             center: [122, 26],
             zoom: 4.1,
             pitch: 15,
-            year: 2026,
             text: [
               "A costa chinesa é extensa, mas entre ela e o Pacífico aberto há uma sequência de ilhas que vai do Japão a Okinawa, Taiwan, Filipinas e Bornéu. Vários desses territórios são aliados dos Estados Unidos ou abrigam bases americanas. **Os estrategistas chamam essa linha de Primeira Cadeia de Ilhas**, e os navios de guerra chineses precisam cruzar suas passagens sob vigilância.",
               "**Taiwan fica no meio da linha**. O governo chinês considera a ilha parte de seu território, e Taiwan se governa separadamente desde 1949. Se Pequim a controlasse, teria portos voltados diretamente para o Pacífico profundo. A ilha também **produz a maior parte dos chips mais avançados do mundo**, o que aumenta o interesse internacional por seu futuro."
@@ -188,10 +180,10 @@
           },
           {
             title: "Malaca e as rotas alternativas",
+            fontes: [{"t":"RTÉ, 3 mar 2026 (fechamento declarado e alta do petróleo)","u":"https://www.rte.ie/news/business/2026/0303/1561366-world-oil-prices-jump"},{"t":"S&P Global, jul 2026 (petróleo, trégua e pico do Brent físico)","u":"https://www.spglobal.com/energy/en/news-research/latest-news/crude-oil/070826-factbox-oil-futures-pass-80b-as-us-iran-ceasefire-appears-to-collapse"}],
             center: [96, 12],
             zoom: 3.4,
             pitch: 10,
-            year: 2026,
             text: [
               "**A maior parte do petróleo importado pela China atravessa o Estreito de Malaca**, entre a Indonésia e a Malásia, que tem menos de 3 km em seu ponto mais apertado. Uma marinha rival poderia interromper ali o abastecimento do país. Esse risco é chamado de **dilema de Malaca**.",
               "Para reduzi-lo, Pequim construiu com Mianmar um gasoduto e um oleoduto que ligam o porto de Kyaukpyu à província de Yunnan. No Paquistão, financia o porto de Gwadar e o corredor China-Paquistão, parte da Iniciativa Cinturão e Rota (um programa de obras de transporte e energia em outros países). **Esses caminhos levam apenas uma pequena parcela do que a China importa**.",
@@ -226,7 +218,6 @@
         proj: "mercator",
         terrain3D: false,
         baseMode: "esri-physical",
-        year: 2026,
         summary: {
           barriers: ["Oceanos Atlântico e Pacífico", "Montanhas Rochosas (oeste) e Apalaches (leste)", "Desertos de Sonora e Chihuahua (sul)"],
           lifelines: ["Sistema Mississipi-Missouri-Ohio", "Canal Intracosteiro e Grandes Lagos", "Golfo do México"],
@@ -239,7 +230,6 @@
             center: [-91, 38],
             zoom: 4.1,
             pitch: 15,
-            year: 2026,
             text: [
               "As Grandes Planícies, principal área agrícola do país, são drenadas pelos rios Mississipi, Missouri e Ohio e por seus afluentes. Juntos, eles **formam milhares de quilômetros de vias navegáveis**.",
               "**Transportar grãos ou carvão em barcaças custa muito menos do que por caminhão ou trem**. Na Rússia, muitos rios correm para o Ártico congelado, e na África as cachoeiras interrompem a navegação. Aqui os rios atravessam terras planas e convergem para o Golfo do México, onde Nova Orleans funciona como porta de saída para o mercado mundial."
@@ -260,12 +250,11 @@
             zoom: 3.1,
             pitch: 32,
             terrain3D: true,
-            year: 1815,
             text: [
               "Em 1803, os Estados Unidos compraram da França o território da Louisiana, que abrangia grande parte da bacia do Mississipi. **A compra dobrou a área do país** e deu a ele o controle do rio e do porto de Nova Orleans.",
               "A expansão continuou com a anexação do Texas (1845), o acordo sobre o Oregon (1846) e as terras tomadas do México em 1848, o que levou o país até o Pacífico. O Canadá tornou-se um vizinho pacífico, e o México é separado dos principais centros americanos por desertos. **Sem ameaça terrestre séria, o país pôde investir em poder naval nos dois oceanos**."
             ],
-            observe: "Mude o ano entre 1783 e 1885 para acompanhar a expansão do território até o Pacífico.",
+            observe: "Siga o Mississipi e seus afluentes até o Golfo do México e veja como a bacia do rio liga o interior do país ao porto de Nova Orleans; depois acompanhe a planície até as Montanhas Rochosas e o Pacífico.",
             markers: [
               [-111.0, 44.0, "Montanhas Rochosas", "barrier"],
               [-77.04, 38.9, "Washington, D.C.", "capital"],
@@ -277,10 +266,10 @@
           },
           {
             title: "Caribe, Golfo e Canal do Panamá",
+            fontes: [{"t":"Malay Mail/Reuters, 30 jan 2026","u":"https://www.malaymail.com/news/money/2026/01/30/panama-cancels-hutchisons-canal-concession-fuelling-uschina-battle-for-control-of-strategic-trade-routes/207401"},{"t":"RTÉ, 30 jan 2026","u":"https://www.rte.ie/news/2026/0130/1555898-panama-hong-kong"}],
             center: [-82, 18],
             zoom: 3.8,
             pitch: 10,
-            year: 2026,
             text: [
               "As exportações que descem o Mississipi precisam sair do Golfo do México pelo Estreito da Flórida ou pelas passagens do Caribe. Por isso, desde a Doutrina Monroe (1823), que declarou o continente fechado a novas intervenções europeias, **os Estados Unidos tratam o Caribe como área de interesse direto de sua segurança**.",
               "O Canal do Panamá, aberto em 1914, **permitiu mover navios entre o Atlântico e o Pacífico sem contornar a América do Sul**. Construído e administrado pelos Estados Unidos, o canal passou ao Panamá no fim de 1999.",
@@ -314,7 +303,6 @@
         proj: "mercator",
         terrain3D: false,
         baseMode: "esri-physical",
-        year: 2026,
         summary: {
           barriers: ["Alpes, Pirenéus e Cárpatos", "Canal da Mancha", "Planície do Norte Europeu (aberta, palco de muitas guerras)"],
           lifelines: ["Rios Reno, Danúbio, Sena, Elba e Pó", "Mar do Norte e Mar Mediterrâneo", "Corrente do Golfo e sua extensão no Atlântico Norte (clima ameno em altas latitudes)"],
@@ -328,7 +316,6 @@
             zoom: 4.3,
             pitch: 42,
             terrain3D: true,
-            year: 1648,
             text: [
               "A Europa Ocidental é recortada em penínsulas, como a Ibérica, a Itálica, a Balcânica e a Escandinava, e dividida por cadeias como os Pirenéus e os Alpes. **Cada área isolada tendeu a desenvolver governo, língua e costumes próprios**.",
               "Os grandes rios servem regiões diferentes: o Reno corre para o Mar do Norte e o Danúbio para o Mar Negro (um canal só os uniu em 1992). Em 1648, **a Paz de Westfália encerrou a Guerra dos Trinta Anos e reconheceu a autonomia de muitos Estados**, um marco na formação do sistema europeu de países soberanos."
@@ -349,13 +336,12 @@
             center: [9, 50.5],
             zoom: 4.8,
             pitch: 15,
-            year: 1945,
             text: [
               "A França tem montanhas e mares na maior parte de suas bordas, mas o nordeste se abre para a Planície do Norte Europeu. **A Alemanha ocupa o meio dessa planície, entre a França e a Rússia**, com poucas barreiras nos dois lados. As guerras de 1870, 1914 e 1939 opuseram franceses e alemães nesse terreno.",
               "Para tornar uma nova guerra muito difícil, França, Alemanha Ocidental e outros quatro países **puseram o carvão e o aço, matérias-primas dos armamentos, sob administração comum em 1951**. Dessa comunidade saiu, décadas depois, a União Europeia.",
               "Na Guerra Fria, a Alemanha ficou dividida em duas. O Passo de Fulda, uma passagem baixa a nordeste de Frankfurt, era considerado o **caminho mais provável de um ataque de tanques soviéticos**."
             ],
-            observe: "No ano de 1945, observe a Alemanha derrotada no centro da planície europeia.",
+            observe: "Observe a posição da Alemanha no centro da planície europeia, com poucas barreiras naturais para a França a oeste e para a Rússia a leste.",
             markers: [
               [2.35, 48.85, "Paris (bacia do Sena)", "capital"],
               [13.4, 52.52, "Berlim", "capital"],
@@ -370,7 +356,6 @@
             center: [12, 43],
             zoom: 4.0,
             pitch: 20,
-            year: 2026,
             text: [
               "No norte, países como Alemanha, Países Baixos, França e Reino Unido têm extensas planícies férteis e rios navegáveis ligados aos portos do Atlântico e do Mar do Norte. **Isso facilitou a agricultura em grande escala e, mais tarde, a industrialização**.",
               "Espanha, Itália e Grécia têm mais montanhas, menos terras planas e obras de transporte mais caras. **A geografia é uma das causas das diferenças de renda dentro da União Europeia**, junto com a história política e as instituições de cada país."
@@ -401,7 +386,6 @@
         proj: "mercator",
         terrain3D: false,
         baseMode: "esri-physical",
-        year: 1885,
         summary: {
           barriers: ["Deserto do Saara", "Escarpas do planalto africano e Vale do Rift", "Floresta do Congo e áreas infestadas pela mosca tsé-tsé, que transmite a doença do sono"],
           lifelines: ["Rio Nilo", "Rios Congo e Níger (navegáveis em trechos separados)", "Grandes Lagos africanos"],
@@ -414,7 +398,6 @@
             center: [18, -3],
             zoom: 3.3,
             pitch: 22,
-            year: 2026,
             text: [
               "Grande parte da África ao sul do Saara é um planalto elevado que desce em degraus perto do litoral. Os rios que saem dele formam cachoeiras e corredeiras. O Congo é navegável por longos trechos no interior, mas **uma série de quedas entre Kinshasa e o mar impede que navios subam do Atlântico**. Cargas precisam ser transferidas para trens ou caminhões.",
               "O litoral também tem poucas baías profundas e abrigadas, o que **limitou o número de bons portos naturais**. Juntas, essas condições dificultaram o comércio entre o interior e o mar e entre as regiões do próprio continente."
@@ -434,12 +417,11 @@
             center: [18, 8],
             zoom: 3.0,
             pitch: 0,
-            year: 1885,
             text: [
               "A Conferência de Berlim (1884-1885) reuniu potências europeias para combinar as regras de ocupação da África. **A maioria das fronteiras foi fixada nos anos seguintes**, em acordos entre essas potências, muitas vezes com linhas retas desenhadas sobre mapas pouco precisos e **sem consulta aos africanos**.",
               "Por volta de 1960, **os novos países independentes herdaram essas divisas**, e em 1964 a Organização da Unidade Africana decidiu mantê-las para evitar uma sucessão de guerras de fronteira. Povos ficaram repartidos entre vários Estados, e grupos rivais passaram a disputar o governo de um mesmo país."
             ],
-            observe: "Compare o mapa de 1885 com o de 1960 e note quantas fronteiras atuais são linhas retas.",
+            observe: "Observe nas fronteiras atuais da África quantas são linhas retas, traçadas sem acompanhar rios, montanhas ou áreas de cada povo.",
             markers: [
               [21.75, -4.3, "República Democrática do Congo (grandes reservas minerais)", "point"],
               [3.4, 6.45, "Nigéria (divisão entre norte e sul)", "point"],
@@ -449,10 +431,10 @@
           },
           {
             title: "O Nilo e o Chifre da África",
+            fontes: [{"t":"NBC News, set 2025 (inauguração da Grande Represa do Renascimento)","u":"https://www.nbcnews.com/world/africa/ethiopia-launches-africas-largest-dam-neighbors-eye-power-imports-rcna230035"},{"t":"Al Jazeera, 12 set 2026 (ilha de Perim)","u":"https://www.aljazeera.com/news/2026/9/12/iran-backed-houthis-seize-strategic-mayun-island-can-they-hold-it"}],
             center: [35, 13],
             zoom: 3.9,
             pitch: 20,
-            year: 2026,
             text: [
               "O Nilo atravessa o deserto e sustenta a agricultura do Egito há milhares de anos. **Quase toda a água vem de fora do país**: cerca de 85% nasce no Planalto Etíope e o restante vem sobretudo da região dos Grandes Lagos. Por isso, o Egito viu com preocupação a Grande Represa do Renascimento, inaugurada pela Etiópia em 2025.",
               "Na saída sul do Mar Vermelho está o Estreito de Bab el-Mandeb, **caminho dos navios entre o Índico e o Canal de Suez**. Estados Unidos, China, França e Japão mantêm bases em Djibuti, na margem africana. Em setembro de 2026, os houthis, grupo armado do Iêmen apoiado pelo Irã, tomaram a ilha de Perim, que divide o estreito em dois canais."
@@ -485,7 +467,6 @@
         proj: "mercator",
         terrain3D: false,
         baseMode: "esri-physical",
-        year: 1920,
         summary: {
           barriers: ["Desertos da Arábia e da Síria", "Montes Zagros (entre o Irã e a planície do Iraque)", "Montes Tauro (Turquia)"],
           lifelines: ["Rios Tigre e Eufrates", "Rio Jordão", "Costa do Mediterrâneo Oriental (Levante)"],
@@ -498,12 +479,11 @@
             center: [41, 33],
             zoom: 4.5,
             pitch: 0,
-            year: 1920,
             text: [
               "Antes da Primeira Guerra Mundial, a região fazia parte do Império Otomano, dividido em províncias administrativas. Em 1916, Reino Unido e França combinaram em segredo, **no acordo Sykes-Picot, como repartir essas terras**. Depois da derrota otomana, a Conferência de San Remo (1920) entregou os territórios aos dois países na forma de mandatos, uma administração autorizada pela Liga das Nações.",
               "As fronteiras finais diferem do acordo de 1916, mas seguiram os interesses europeus. O Iraque juntou três antigas províncias, com curdos nas montanhas do norte, árabes sunitas no centro e árabes xiitas no sul. Sunitas e xiitas são os dois principais ramos do Islã. **Manter esses grupos sob um mesmo governo foi uma dificuldade desde o começo**."
             ],
-            observe: "Compare o mapa de 1914 com o de 1920 e veja o Império Otomano dar lugar aos mandatos europeus.",
+            observe: "Observe as fronteiras atuais do Iraque, da Síria, da Jordânia e do Líbano: muitas são linhas retas e cortam desertos e planícies de forma artificial, herança da divisão feita por Reino Unido e França.",
             markers: [
               [44.4, 33.3, "Bagdá (centro da Mesopotâmia)", "capital"],
               [36.3, 33.5, "Damasco (Levante)", "capital"],
@@ -519,7 +499,6 @@
             zoom: 4.4,
             pitch: 30,
             terrain3D: true,
-            year: 2026,
             text: [
               "O Deserto da Síria separa a costa do Mediterrâneo da bacia do Tigre e do Eufrates. Por isso, **população e lavouras se concentram nos vales dos rios e na faixa costeira**.",
               "Os dois rios nascem nas montanhas da Turquia. O Eufrates passa pela Síria antes de chegar ao Iraque, e o Tigre segue quase direto para o Iraque. **As barragens turcas, construídas rio acima, regulam quanta água chega aos vizinhos**, o que dá ao governo de Ancara grande influência sobre eles, sobretudo em anos de seca."
@@ -536,10 +515,10 @@
           },
           {
             title: "Ormuz e a crise de 2026",
+            fontes: [{"t":"RTÉ, 3 mar 2026 (fechamento declarado e alta do petróleo)","u":"https://www.rte.ie/news/business/2026/0303/1561366-world-oil-prices-jump"},{"t":"S&P Global, jul 2026 (petróleo, trégua e pico do Brent físico)","u":"https://www.spglobal.com/energy/en/news-research/latest-news/crude-oil/070826-factbox-oil-futures-pass-80b-as-us-iran-ceasefire-appears-to-collapse"},{"t":"Al Jazeera, 13 jul 2026 (ataques e petróleo)","u":"https://www.aljazeera.com/news/2026/7/13/oil-prices-jump-as-us-and-iran-trade-attacks-over-strait-of-hormuz"}],
             center: [53, 26.5],
             zoom: 4.8,
             pitch: 15,
-            year: 2026,
             text: [
               "**O Estreito de Ormuz é a única saída marítima do Golfo Pérsico**. Fica entre o Irã e Omã e tem menos de 40 km de largura no ponto mais apertado. Antes da guerra, passavam por ali cerca de 20 milhões de barris de petróleo por dia, **um quinto do consumo mundial**, e quase todo o gás natural liquefeito (GNL) exportado pelo Catar.",
               "Em 28 de fevereiro de 2026, **Estados Unidos e Israel atacaram o Irã, que praticamente fechou o estreito**. O barril do tipo Brent, referência internacional de preço, chegou a US$ 120 em março. Em abril, os Estados Unidos impuseram um bloqueio naval aos portos iranianos. Uma trégua assinada em junho reabriu a passagem, mas rompeu-se em 8 de julho.",
@@ -573,7 +552,6 @@
         proj: "mercator",
         terrain3D: false,
         baseMode: "esri-physical",
-        year: 2026,
         summary: {
           barriers: ["Himalaia e Caracórum", "Deserto de Thar", "Selvas da fronteira com Mianmar"],
           lifelines: ["Planície do Ganges e do Brahmaputra", "Sistema do Rio Indo (principal fonte de água do Paquistão)", "Oceano Índico (rotas entre Ormuz e Malaca)"],
@@ -587,7 +565,6 @@
             zoom: 4.3,
             pitch: 52,
             terrain3D: true,
-            year: 2026,
             text: [
               "A placa tectônica que carrega a Índia empurra a Ásia há dezenas de milhões de anos e ergueu o Himalaia e o Caracórum, com picos acima de 8.000 metros. **Essa altitude torna muito difícil mover grandes exércitos entre a Índia e a China**, embora os dois países disputem trechos da fronteira.",
               "Ao pé das montanhas estende-se a planície do Ganges, uma das áreas mais povoadas do planeta. No nordeste, o Corredor de Siliguri, com pouco mais de 20 km de largura, **é a única ligação por terra entre o grosso da Índia e seus estados do extremo leste**."
@@ -602,10 +579,10 @@
           },
           {
             title: "A Partilha de 1947 e o Rio Indo",
+            fontes: [{"t":"Al Jazeera, 24 abr 2025 (suspensão do Tratado das Águas do Indo)","u":"https://aljazeera.com/news/2025/4/24/kashmir-attack-does-indias-indus-waters-treaty-freeze-threaten-pakistan"}],
             center: [72, 31],
             zoom: 4.5,
             pitch: 20,
-            year: 1945,
             text: [
               "Ao deixar a colônia em 1947, o Reino Unido a dividiu em Índia, de maioria hindu, e Paquistão, de maioria muçulmana, que incluía o atual Bangladesh até 1971. **A divisão provocou a fuga de mais de 10 milhões de pessoas** e centenas de milhares de mortes. O governante da Caxemira aderiu à Índia, e os dois países já guerrearam por esse território.",
               "**O Paquistão depende do Indo e de seus afluentes para irrigar as lavouras**, mas vários deles passam antes pela Índia ou pela parte indiana da Caxemira. O Tratado das Águas do Indo (1960) repartiu os rios. Em 2025, depois de um atentado na Caxemira, a Índia suspendeu o tratado, e os dois países travaram um confronto de quatro dias em maio.",
@@ -623,10 +600,10 @@
           },
           {
             title: "Índia e China no Oceano Índico",
+            fontes: [{"t":"RTÉ, 3 mar 2026 (fechamento declarado e alta do petróleo)","u":"https://www.rte.ie/news/business/2026/0303/1561366-world-oil-prices-jump"},{"t":"S&P Global, jul 2026 (petróleo, trégua e pico do Brent físico)","u":"https://www.spglobal.com/energy/en/news-research/latest-news/crude-oil/070826-factbox-oil-futures-pass-80b-as-us-iran-ceasefire-appears-to-collapse"}],
             center: [80, 13],
             zoom: 3.4,
             pitch: 0,
-            year: 2026,
             text: [
               "A península indiana avança pelo oceano, **a meio caminho entre o Estreito de Ormuz e o de Malaca**, por onde passa boa parte do comércio de energia da Ásia. A própria Índia importa a maior parte do petróleo que consome e sofreu com o fechamento de Ormuz em 2026.",
               "**A China financiou portos ao redor**, como Gwadar, no Paquistão, e Hambantota, no Sri Lanka, arrendado a uma empresa chinesa por 99 anos. Nova Délhi teme que eles venham a ter uso militar e reforça sua presença nas ilhas Andaman e Nicobar, situadas na entrada ocidental de Malaca."
@@ -659,7 +636,6 @@
         proj: "mercator",
         terrain3D: false,
         baseMode: "esri-physical",
-        year: 2026,
         summary: {
           barriers: ["Rio Yalu (fronteira entre Coreia do Norte e China)", "Montanhas, que cobrem cerca de três quartos do Japão", "Mar do Japão e Estreito da Coreia"],
           lifelines: ["Planície do oeste da Coreia", "Baía de Tóquio e planície de Kanto", "Rotas marítimas para o Oriente Médio e a Austrália"],
@@ -672,7 +648,6 @@
             center: [127.5, 38],
             zoom: 5.5,
             pitch: 25,
-            year: 2026,
             text: [
               "Situada entre China, Rússia e Japão, **a península foi muitas vezes caminho de invasores**, tanto do continente para o arquipélago quanto no sentido contrário. O Japão a ocupou de 1910 a 1945.",
               "Ao fim da Segunda Guerra, **soviéticos e americanos a dividiram no Paralelo 38**. A Guerra da Coreia (1950-1953) terminou em armistício, sem tratado de paz, com uma Zona Desmilitarizada que segue aproximadamente esse paralelo. Seul fica a cerca de 50 km dela, ao alcance da artilharia do Norte.",
@@ -690,11 +665,11 @@
           },
           {
             title: "Japão: montanhas e falta de recursos",
+            fontes: [{"t":"Al Jazeera, 16 mar 2026 (Japão libera reservas)","u":"https://www.aljazeera.com/economy/2026/3/16/japan-begins-release-of-oil-reserves-as-iran-war-sparks-energy-crisis"},{"t":"CGTN, 20 mar 2026 (dependência do Golfo, dados do METI)","u":"https://news.cgtn.com/news/2026-03-20/Strait-of-Hormuz-crisis-tests-Japan-s-energy-strategy-US-alliance-1LFc28Bl4cw/p.html"}],
             center: [138, 36],
             zoom: 4.9,
             pitch: 42,
             terrain3D: true,
-            year: 1938,
             text: [
               "O Japão tem quatro ilhas principais, em grande parte cobertas por montanhas e vulcões. **A população e a indústria se apertam em poucas planícies junto ao litoral**.",
               "**O país tem quase nenhum petróleo e pouco carvão e minério de ferro** para uma economia industrial. Na primeira metade do século XX, a busca desses recursos alimentou a expansão militar pela Manchúria (1931), pela China e, depois, pelo Sudeste Asiático.",
@@ -728,7 +703,6 @@
         proj: "mercator",
         terrain3D: false,
         baseMode: "esri-physical",
-        year: 2026,
         summary: {
           barriers: ["Cordilheira dos Andes", "Floresta Amazônica", "Serras junto ao litoral do Brasil e montanhas da América Central"],
           lifelines: ["Bacia do Paraná-Prata", "Rio Amazonas (distante dos maiores mercados)", "Canal do Panamá"],
@@ -742,7 +716,6 @@
             zoom: 3.3,
             pitch: 42,
             terrain3D: true,
-            year: 2026,
             text: [
               "**Os Andes se estendem por cerca de 7.000 km ao longo do lado oeste da América do Sul**. No centro-norte, a bacia amazônica cobre uma área enorme de floresta, com rios que transbordam na época das chuvas e terrenos onde é caro abrir e manter estradas.",
               "**Por isso há poucas rodovias e ferrovias de costa a costa**. Os países andinos comerciam principalmente pelo Pacífico ou pelo Caribe, e o Brasil pelo Atlântico. O porto de Chancay, no Peru, construído com capital chinês e inaugurado em 2024, reacendeu os projetos de ligação com o interior brasileiro."
@@ -762,7 +735,6 @@
             center: [-58, -30],
             zoom: 4.1,
             pitch: 15,
-            year: 2026,
             text: [
               "Os rios Paraná, Paraguai e Uruguai drenam o sul e o centro-oeste do Brasil, o Paraguai, o Uruguai e o norte da Argentina e deságuam no Rio da Prata. A região combina planícies férteis, clima favorável e hidrovias, e **por isso concentra grande parte da produção agrícola e industrial do Cone Sul**.",
               "Brasil e Argentina disputaram influência sobre a bacia por muito tempo, inclusive em torno da construção de Itaipu. A partir da década de 1980 passaram a cooperar, e **em 1991 criaram o Mercosul** com Paraguai e Uruguai."
@@ -782,7 +754,6 @@
             center: [-88, 16],
             zoom: 3.7,
             pitch: 15,
-            year: 2026,
             text: [
               "Do México ao Panamá, **montanhas e vulcões dividem o território em vales separados, o que encarece o transporte**. A América Central chegou a formar uma federação depois da independência, mas ela se desfez por volta de 1840.",
               "No istmo do Panamá, **a pouca largura e o relevo baixo permitiram abrir o canal que liga os dois oceanos**. A Nicarágua foi cogitada várias vezes para uma segunda travessia, inclusive em um projeto com investidor chinês que não saiu do papel. Estados Unidos e China seguem disputando influência sobre os portos e as obras da região."
@@ -813,7 +784,6 @@
         proj: "globe",
         terrain3D: false,
         baseMode: "esri-physical",
-        year: 2026,
         summary: {
           barriers: ["Gelo marinho e longas noites polares", "Poucos portos e infraestrutura cara", "Clima extremo para operações navais"],
           lifelines: ["Rota do Mar do Norte (costa russa)", "Passagem do Noroeste (arquipélago canadense)", "Rota pelo meio do oceano polar, possível no futuro"],
@@ -823,11 +793,11 @@
         stops: [
           {
             title: "O Ártico visto do alto",
+            fontes: [{"t":"OPB/AP, 14 jan 2026 (pressão dos EUA sobre a Groenlândia)","u":"https://www.opb.org/article/2026/01/14/trump-says-anything-less-than-having-greenland-in-us-hands-is-unacceptable"}],
             center: [30, 82],
             zoom: 2.3,
             pitch: 10,
             proj: "globe",
-            year: 2026,
             text: [
               "Nos mapas planos mais comuns, na projeção de Mercator, o Ártico aparece deformado na borda superior. No globo, **vê-se um oceano cercado de terras, com cinco países costeiros**: Rússia, Canadá, Estados Unidos (Alasca), Noruega e Dinamarca (pela Groenlândia).",
               "Com o degelo, a Rota do Mar do Norte, junto à Sibéria, **pode encurtar de um quinto a um terço a viagem** entre o Leste Asiático e o norte da Europa em comparação com o Canal de Suez. A navegação ainda se concentra no verão e costuma exigir quebra-gelos.",
@@ -849,7 +819,6 @@
             zoom: 2.6,
             pitch: 15,
             proj: "globe",
-            year: 2026,
             text: [
               "O Serviço Geológico dos Estados Unidos estimou em 2008 que o Ártico guarda **cerca de 13% do petróleo e 30% do gás natural ainda não descobertos no mundo**. A maior parte fica perto das costas, em áreas cuja soberania é pouco contestada.",
               "Pela Convenção da ONU sobre o Direito do Mar, **um país pode ter direitos sobre o leito além de 200 milhas náuticas** se provar que ele é continuação de seu território submerso (a plataforma continental). Rússia, Dinamarca e Canadá apresentaram dados para mostrar que a Dorsal de Lomonossov, uma cadeia submarina que passa perto do Polo, se liga a suas margens.",
@@ -886,7 +855,6 @@
         proj: "mercator",
         terrain3D: false,
         baseMode: "esri-physical",
-        year: 2026,
         summary: {
           barriers: ["Desertos do interior (Outback)", "Grande Cordilheira Divisória (leste)", "Grandes distâncias oceânicas"],
           lifelines: ["Bacia Murray-Darling (agricultura no sudeste)", "Faixa costeira de Brisbane a Melbourne", "Rotas de exportação de minérios e gás para a Ásia"],
@@ -899,7 +867,6 @@
             center: [136, -27],
             zoom: 3.4,
             pitch: 18,
-            year: 2026,
             text: [
               "A Austrália tem área próxima à dos Estados Unidos sem o Alasca e cerca de 27 milhões de habitantes. **Cerca de 70% do território é árido ou semiárido**, e por isso a maioria das pessoas vive perto do mar, sobretudo no leste e no sudeste, onde chove mais.",
               "A região de Pilbara, no noroeste, pouco povoada, produz grandes volumes de minério de ferro, e a costa próxima exporta gás natural liquefeito. **Essas vendas, destinadas principalmente à Ásia, sustentam boa parte da economia do país**."
@@ -916,10 +883,10 @@
           },
           {
             title: "Os estreitos ao norte",
+            fontes: [{"t":"RTÉ, 3 mar 2026 (fechamento declarado e alta do petróleo)","u":"https://www.rte.ie/news/business/2026/0303/1561366-world-oil-prices-jump"},{"t":"S&P Global, jul 2026 (petróleo, trégua e pico do Brent físico)","u":"https://www.spglobal.com/energy/en/news-research/latest-news/crude-oil/070826-factbox-oil-futures-pass-80b-as-us-iran-ceasefire-appears-to-collapse"}],
             center: [125, -8],
             zoom: 3.3,
             pitch: 0,
-            year: 2026,
             text: [
               "China, Japão e Coreia do Sul estão entre os maiores compradores da Austrália. Os navios que seguem para lá, e os que trazem combustíveis das refinarias asiáticas, **cruzam estreitos entre as ilhas da Indonésia**, como Lombok, Sunda e Malaca. **O país importa a maior parte da gasolina e do diesel que usa**, uma fragilidade exposta quando o fechamento de Ormuz reduziu o petróleo que chegava à Ásia em 2026.",
               "**Uma potência hostil que dominasse as ilhas ao norte poderia cortar essas ligações**. Daí a aliança com os Estados Unidos, o pacto AUKUS (2021), pelo qual a Austrália terá submarinos de propulsão nuclear com ajuda americana e britânica, e a atenção aos acordos da China com países do Pacífico Sul."
@@ -952,7 +919,6 @@
         proj: "mercator",
         terrain3D: true,
         baseMode: "esri-physical",
-        year: 2026,
         summary: {
           barriers: ["Montes Zagros (oeste e sudoeste)", "Montes Elburz (norte, junto ao Cáspio)", "Desertos centrais (Dasht-e Kavir e Dasht-e Lut)"],
           lifelines: ["Cidades e oásis ao pé das montanhas", "Costas do Golfo Pérsico e do Mar de Omã", "Ligação com o Levante pelo Iraque (interrompida na Síria desde 2024)"],
@@ -966,7 +932,6 @@
             zoom: 4.6,
             pitch: 46,
             terrain3D: true,
-            year: 2026,
             text: [
               "O Irã fica num planalto elevado, com os Montes Zagros a oeste, os Elburz ao norte e desertos de sal no centro. **Um exército vindo do Iraque sairia de uma planície e teria de subir por vales estreitos, fáceis de defender**.",
               "O mesmo relevo torna caras as estradas e ferrovias. Cerca de 60% da população é persa, e minorias como azeris, curdos, árabes e balúchis vivem principalmente junto às fronteiras, muitas vezes ao lado de parentes no país vizinho. **O governo central teme que rivais estrangeiros apoiem movimentos separatistas** nessas áreas."
@@ -981,10 +946,10 @@
           },
           {
             title: "Ormuz e os aliados até o Mediterrâneo",
+            fontes: [{"t":"Al Jazeera, 8 mar 2026 (Mojtaba Khamenei, novo líder supremo)","u":"https://www.aljazeera.com/news/2026/3/8/iran-names-khameneis-son-as-new-supreme-leader-after-fathers-killing-2"}],
             center: [48, 30],
             zoom: 4.1,
             pitch: 15,
-            year: 2026,
             text: [
               "O Irã ocupa toda a margem norte do Golfo Pérsico e de Ormuz, por onde seus rivais árabes exportam petróleo e gás. Com mísseis, drones, minas e lanchas rápidas, **pode ameaçar a navegação mesmo sem uma grande marinha**.",
               "Por terra, **Teerã montou uma rede de aliados no Iraque, na Síria e no Líbano**, onde apoia o Hezbollah. Essa rede sofreu perdas graves em 2024, com os ataques de Israel ao Hezbollah e a queda de Assad na Síria, que cortou o caminho por terra até o Líbano.",
@@ -1018,7 +983,6 @@
         proj: "mercator",
         terrain3D: false,
         baseMode: "esri-physical",
-        year: 2026,
         summary: {
           barriers: ["Deserto Rub al-Khali (\"Quarto Vazio\") ao sul", "Deserto de Nefud ao norte", "Montes Hejaz e Asir ao longo do Mar Vermelho"],
           lifelines: ["Oleoduto Leste-Oeste até Yanbu", "Campos de petróleo da Província Oriental", "Usinas de dessalinização no litoral"],
@@ -1028,10 +992,10 @@
         stops: [
           {
             title: "Um país sem rios entre dois mares",
+            fontes: [{"t":"Al Jazeera, 11 set 2026 (oleoduto Leste-Oeste atingido por drones)","u":"https://aljazeera.com/news/2026/9/11/saudi-arabia-says-east-west-pipeline-hit-by-drones-launched-from-iraq"}],
             center: [45, 23],
             zoom: 4.4,
             pitch: 18,
-            year: 2026,
             text: [
               "**A Arábia Saudita é o maior país do mundo sem um rio permanente**. A população sempre se concentrou nas montanhas do oeste, onde estão as cidades sagradas de Meca e Medina, e em oásis como Riade. Hoje grande parte da água vem da dessalinização do mar.",
               "O petróleo fica no outro extremo, junto ao Golfo Pérsico. No começo dos anos 1980, o país construiu um oleoduto que atravessa a península até o porto de Yanbu, no Mar Vermelho, **para ter uma saída que não dependa de Ormuz**.",
@@ -1049,10 +1013,10 @@
           },
           {
             title: "Ormuz a leste, Bab el-Mandeb ao sul",
+            fontes: [{"t":"Al Jazeera, 20 jul 2026 (bloqueio houthi aos navios sauditas)","u":"https://www.aljazeera.com/amp/news/2026/7/20/yemens-houthis-declare-naval-blockade-of-saudi-arabia-what-to-know"},{"t":"Euronews, 10 set 2026 (tomada de Mocha)","u":"https://euronews.com/2026/09/10/houthis-seize-red-sea-port-city-in-push-to-seize-bab-el-mandeb"},{"t":"Al Jazeera, 12 set 2026 (ilha de Perim)","u":"https://www.aljazeera.com/news/2026/9/12/iran-backed-houthis-seize-strategic-mayun-island-can-they-hold-it"}],
             center: [46, 19],
             zoom: 4.0,
             pitch: 0,
-            year: 2026,
             text: [
               "**Os navios que carregam petróleo no Golfo precisam passar por Ormuz**. **Os que saem de Yanbu rumo à Ásia precisam passar por Bab el-Mandeb**, junto ao Iêmen, país montanhoso e dividido por uma guerra civil. Rumo à Europa, a saída é o Canal de Suez ou o duto egípcio SUMED.",
               "Os sauditas intervieram no Iêmen em 2015 contra os houthis e não conseguiram derrotá-los. Em julho de 2026, o grupo declarou um bloqueio aos navios sauditas no Mar Vermelho, e em setembro tomou o porto de Mocha e a ilha de Perim. **A rota alternativa a Ormuz passou, assim, a correr risco também**."
@@ -1083,7 +1047,6 @@
         proj: "mercator",
         terrain3D: false,
         baseMode: "esri-physical",
-        year: 2026,
         summary: {
           barriers: ["Canal da Mancha e Estreito de Dover", "Mar da Irlanda", "Terras Altas da Escócia"],
           lifelines: ["Rio Tâmisa e estuários navegáveis", "Mar do Norte (petróleo, gás e vento)", "Rotas para os Estados Unidos"],
@@ -1096,7 +1059,6 @@
             center: [-1.5, 52],
             zoom: 5.0,
             pitch: 15,
-            year: 2026,
             text: [
               "**Os 33 km de mar em Dover bastaram para deter os planos de invasão de Napoleão**, por volta de 1805, e de Hitler, em 1940. Protegido pela marinha, o país pôde manter um exército permanente menor do que os das potências do continente e investir no comércio e nas colônias ultramarinas.",
               "As melhores terras agrícolas e o centro financeiro, Londres, ficam nas planícies do sul e do leste da Inglaterra. **O relevo acidentado do País de Gales e da Escócia ajudou a preservar identidades próprias**, que aparecem hoje nas discussões sobre autonomia e independência."
@@ -1116,7 +1078,6 @@
             center: [-16, 61],
             zoom: 3.3,
             pitch: 10,
-            year: 2026,
             text: [
               "Para chegar ao Atlântico partindo da península de Kola, onde fica Murmansk, **navios e submarinos russos precisam passar entre a Groenlândia, a Islândia e o Reino Unido**. Essa área é conhecida pela sigla inglesa GIUK e é vigiada com aviões, navios e sensores submarinos.",
               "**A posição explica a importância das bases na Escócia**, como Faslane, onde ficam os submarinos nucleares britânicos, e a parceria com a OTAN e os Estados Unidos, que não dependia da União Europeia. Cabos submarinos de dados e dutos de energia que cruzam essas águas também passaram a ser protegidos."
@@ -1149,7 +1110,6 @@
         proj: "mercator",
         terrain3D: true,
         baseMode: "esri-physical",
-        year: 2026,
         summary: {
           barriers: ["Cordilheira do Pindo", "Mar Egeu, com muitas ilhas", "Distância dos grandes mercados da Europa Central"],
           lifelines: ["Mares Egeu e Jônico e a marinha mercante", "Planícies da Tessália e da Macedônia", "Portos do Pireu, Tessalônica e Alexandrópolis"],
@@ -1163,7 +1123,6 @@
             zoom: 5.5,
             pitch: 38,
             terrain3D: true,
-            year: 2026,
             text: [
               "A Cordilheira do Pindo divide a Grécia continental no sentido norte-sul e sobra pouca terra plana. **Durante a maior parte da história foi mais fácil ir de barco de um lugar a outro do que atravessar as montanhas**, e o país desenvolveu uma das maiores frotas mercantes do mundo.",
               "Lesbos, Quios, Samos e Rodes, gregas, ficam a poucos quilômetros da Turquia. **A Grécia sustenta que suas ilhas geram mar territorial e direitos sobre o fundo do mar ao redor, e a Turquia contesta**. O Parlamento turco declarou em 1995 que ampliar o mar territorial grego no Egeu de 6 para 12 milhas náuticas seria motivo de guerra."
@@ -1184,7 +1143,6 @@
             zoom: 5.0,
             pitch: 20,
             terrain3D: false,
-            year: 2026,
             text: [
               "O Pireu, ao lado de Atenas, é um dos primeiros portos europeus encontrados por navios que chegam da Ásia pelo Canal de Suez. A estatal chinesa COSCO assumiu seu controle em 2016 e hoje detém 67% da empresa que o administra, **o que dá à China um ponto de entrada no mercado europeu**.",
               "No nordeste, **Alexandrópolis ganhou importância porque permite levar tropas e combustível por terra até a Bulgária e a Romênia sem atravessar os estreitos turcos**. Um terminal flutuante ali recebe gás natural liquefeito desde 2024 e abastece países vizinhos, reduzindo a dependência do gás russo."
@@ -1218,7 +1176,6 @@
         proj: "mercator",
         terrain3D: false,
         baseMode: "esri-physical",
-        year: 2026,
         summary: {
           barriers: ["Planalto da Anatólia", "Montes Pônticos (norte) e Tauro (sul)", "Montanhas do leste"],
           lifelines: ["Estreitos turcos (Bósforo, Mármara e Dardanelos)", "Dutos de energia do Cáspio ao Mediterrâneo", "Nascentes do Tigre e do Eufrates (projeto de barragens GAP)"],
@@ -1232,7 +1189,6 @@
             zoom: 4.8,
             pitch: 32,
             terrain3D: true,
-            year: 2026,
             text: [
               "Istambul fica às margens do Bósforo, que separa a Europa da Ásia e tem cerca de 700 metros no trecho mais estreito. Com o Mar de Mármara e os Dardanelos, **ele forma a única saída marítima do Mar Negro**.",
               "A Convenção de Montreux (1936) garante a passagem de navios mercantes em tempo de paz e **dá à Turquia poder de restringir navios de guerra**. Atrás dos estreitos está o planalto da Anatólia, cercado de montanhas e difícil de invadir, onde fica a capital, Ancara."
@@ -1249,10 +1205,10 @@
           },
           {
             title: "Água, energia e várias fronteiras",
+            fontes: [{"t":"Al Jazeera, 12 mai 2025 (PKK anuncia dissolução)","u":"https://www.aljazeera.com/news/2025/5/12/kurdish-pkk-to-disband-potentially-ending-decades-of-conflict-turkey"}],
             center: [39, 38],
             zoom: 4.6,
             pitch: 20,
-            year: 2026,
             text: [
               "No leste da Anatólia nascem o Tigre e o Eufrates, e **as barragens turcas influenciam a água que chega à Síria e ao Iraque**. Nas mesmas montanhas vive grande parte dos curdos da Turquia. O PKK, grupo armado curdo que lutava contra o Estado desde 1984, anunciou em 2025 sua dissolução, num processo ainda delicado.",
               "Desde 2006, o oleoduto Baku-Tbilisi-Ceyhan **leva petróleo do Azerbaijão ao Mediterrâneo sem passar pela Rússia nem pelo Irã**. Dutos de gás também cruzam o país, e a Turquia cobra por esse trânsito e ganha peso nas negociações com compradores europeus."
@@ -1285,7 +1241,6 @@
         proj: "mercator",
         terrain3D: false,
         baseMode: "esri-physical",
-        year: 1960,
         summary: {
           barriers: ["Deserto do Saara ao norte", "Grandes distâncias com poucas estradas e ferrovias", "Fronteiras que dividem povos nômades e sedentários"],
           lifelines: ["Rio Níger", "Lago Chade", "Nilo, no Sudão (extremo leste)"],
@@ -1298,7 +1253,6 @@
             center: [4, 15],
             zoom: 3.5,
             pitch: 10,
-            year: 2026,
             text: [
               "A palavra Sahel vem do árabe e significa margem ou costa. **Designa a faixa semiárida entre o Saara, ao norte, e as savanas mais úmidas, ao sul**. As chuvas são curtas e irregulares, e secas prolongadas reduzem pastos e colheitas.",
               "As capitais de Mali e Níger, como a do Chade, ficam no sul, onde há mais água e gente. Ao norte, extensas áreas de fronteira têm pouca polícia, escola ou posto de saúde. **Traficantes e grupos armados usam esse vazio**, e alguns conquistam apoio ao arbitrar disputas entre pastores e agricultores."
@@ -1315,10 +1269,10 @@
           },
           {
             title: "Golpes militares e o cerco a Bamako",
+            fontes: [{"t":"PBS/AP, abr 2026 (ministro da Defesa morto, cidades tomadas)","u":"https://www.pbs.org/newshour/world/malian-defense-minister-killed-in-attack-as-jihadi-and-rebel-forces-seized-towns-and-military-bases"},{"t":"Africanews, 27 abr 2026","u":"https://www.africanews.com/2026/04/27/mali-confirms-death-of-defence-minister-in-attack-in-kati/"}],
             center: [-4, 14],
             zoom: 4.3,
             pitch: 0,
-            year: 2026,
             text: [
               "Entre 2020 e 2023, **militares tomaram o poder no Mali, em Burkina Faso e no Níger**, alegando que os governos não continham a insurgência. Os três romperam com a França, buscaram apoio militar russo e formaram a Aliança dos Estados do Sahel, deixando o bloco regional CEDEAO em 2025.",
               "O Mali não tem litoral e recebe combustível por caminhões vindos do Senegal e da Costa do Marfim. Em setembro de 2025, o JNIM, grupo ligado à Al-Qaeda, **passou a atacar esses comboios, e faltou combustível na capital**.",
@@ -1353,7 +1307,6 @@
         proj: "mercator",
         terrain3D: true,
         baseMode: "esri-physical",
-        year: 2026,
         summary: {
           barriers: ["Planalto Etíope (altitudes de 2.000 a mais de 4.000 m)", "Grande Vale do Rift, que divide o país", "Falta de litoral desde a independência da Eritreia"],
           lifelines: ["Nilo Azul, que sai do Lago Tana", "Ferrovia e porto de Djibuti", "Grande Represa do Renascimento (GERD)"],
@@ -1363,11 +1316,11 @@
         stops: [
           {
             title: "O planalto e o Nilo Azul",
+            fontes: [{"t":"NBC News, set 2025 (inauguração da Grande Represa do Renascimento)","u":"https://www.nbcnews.com/world/africa/ethiopia-launches-africas-largest-dam-neighbors-eye-power-imports-rcna230035"}],
             center: [38.5, 10.5],
             zoom: 5.0,
             pitch: 44,
             terrain3D: true,
-            year: 2026,
             text: [
               "O Planalto Etíope ergue-se bem acima das terras baixas do Sudão e da Somália. **Essa proteção ajudou o país a derrotar a Itália em 1896** e a manter a independência na época da partilha colonial, com exceção da ocupação italiana de 1936 a 1941.",
               "As chuvas de verão no planalto enchem o Lago Tana e o Nilo Azul. A Grande Represa do Renascimento, inaugurada em 2025 e capaz de gerar cerca de 5.000 megawatts, deve ampliar muito a oferta de eletricidade. **Egito e Sudão querem regras obrigatórias sobre a liberação de água em anos de seca, e não houve acordo**."
@@ -1385,10 +1338,10 @@
           },
           {
             title: "A disputa por uma saída para o mar",
+            fontes: [{"t":"Al Jazeera, 9 out 2026 (Etiópia e Eritreia se acusam)","u":"https://www.aljazeera.com/news/2026/10/9/ethiopia-and-eritrea-accuse-one-another-of-launching-war"},{"t":"Chatham House, nov 2025 (disputa por Assab)","u":"https://www.chathamhouse.org/2025/11/de-escalation-needed-prevent-ethiopia-and-eritrea-going-war"}],
             center: [42, 11.5],
             zoom: 5.0,
             pitch: 20,
-            year: 2026,
             text: [
               "Com mais de 120 milhões de habitantes, **a Etiópia é o país sem litoral mais populoso do mundo**. A maior parte de seu comércio exterior passa por Djibuti e paga taxas portuárias elevadas.",
               "O governo de Abiy Ahmed passou a afirmar que **o país precisa de acesso próprio ao mar**. Em 2024, assinou com a Somalilândia, região que se separou da Somália, um entendimento sobre um trecho de costa. A Somália protestou, e a Turquia mediou uma acomodação no fim do ano.",
@@ -1423,7 +1376,6 @@
         proj: "mercator",
         terrain3D: true,
         baseMode: "esri-physical",
-        year: 2026,
         summary: {
           barriers: ["Meseta Central", "Pirenéus (fronteira com a França)", "Cordilheiras Cantábrica, Ibérica e Bética"],
           lifelines: ["Vales do Ebro e do Guadalquivir", "Portos do Mediterrâneo e do Atlântico", "Ferrovias entre Madri e o litoral"],
@@ -1437,7 +1389,6 @@
             zoom: 5.1,
             pitch: 36,
             terrain3D: true,
-            year: 2026,
             text: [
               "O centro da Espanha é a Meseta, um planalto de 600 a 800 metros de altitude cercado e cortado por serras. Os rios são pouco navegáveis, e **durante séculos o transporte entre o interior e o litoral foi lento e caro**.",
               "**Esse isolamento ajudou a manter diferenças entre Castela, no centro, e regiões com língua própria**, como a Catalunha, o País Basco e a Galícia. Em 2017, o governo catalão declarou a independência depois de um referendo considerado ilegal pela Justiça espanhola, e Madri suspendeu temporariamente a autonomia da região."
@@ -1454,11 +1405,11 @@
           },
           {
             title: "Gibraltar, Ceuta, Melilla e Canárias",
+            fontes: [{"t":"OPB/AP, 15 jul 2026 (cerca de Gibraltar removida)","u":"https://www.opb.org/article/2026/07/15/gibraltar-ushers-in-a-new-era-as-border-fence-with-spain-is-removed/"},{"t":"Al Jazeera, 15 jul 2026","u":"https://www.aljazeera.com/news/2026/7/15/gibraltar-border-controls-lifted-is-it-part-of-schengen-the-uk-or-both"}],
             center: [-8, 33],
             zoom: 4.4,
             pitch: 0,
             terrain3D: false,
-            year: 2026,
             text: [
               "**O Estreito de Gibraltar é a ligação entre o Atlântico e o Mediterrâneo**, e os portos de Algeciras, na Espanha, e Tânger Med, no Marrocos, aproveitam esse fluxo. A rocha de Gibraltar é britânica desde o Tratado de Utrecht (1713), e a Espanha ainda reivindica sua soberania. Um acordo entre a União Europeia e o Reino Unido retirou a cerca da fronteira em julho de 2026, sem resolver a disputa.",
               "No lado africano, a Espanha mantém Ceuta e Melilla, reivindicadas pelo Marrocos. **Elas são a única fronteira terrestre da União Europeia com a África**, e por isso a cooperação marroquina pesa no controle da migração. No Atlântico, as Canárias recebem barcos vindos da África Ocidental numa travessia longa e perigosa."
@@ -1492,7 +1443,6 @@
         proj: "globe",
         terrain3D: false,
         baseMode: "esri-physical",
-        year: 2026,
         summary: {
           barriers: ["Gravidade da Terra, que encarece cada lançamento", "Cinturões de radiação de Van Allen", "Lixo espacial nas órbitas mais usadas"],
           lifelines: ["Órbita baixa (comunicações e observação)", "Órbita geoestacionária (35.786 km acima do Equador)", "Bases de lançamento de baixa latitude e junto ao mar"],
@@ -1506,7 +1456,6 @@
             zoom: 1.85,
             pitch: 10,
             proj: "globe",
-            year: 2026,
             text: [
               "A Terra gira para leste, e a velocidade da superfície é maior no Equador, cerca de 1.670 km/h. **Um foguete lançado para leste perto dessa linha já parte com esse impulso e gasta menos combustível**, sobretudo para chegar à órbita geoestacionária. Ali o satélite dá uma volta por dia e parece parado sobre o mesmo ponto.",
               "Também convém ter mar a leste, para que os estágios descartados caiam longe de cidades. **Kourou, na Guiana Francesa, e Alcântara, no Maranhão, reúnem as duas vantagens**. Cabo Canaveral e Wenchang ficam mais longe do Equador, mas estão nas posições mais favoráveis dos Estados Unidos e da China."
@@ -1524,11 +1473,11 @@
           },
           {
             title: "Satélites, armas e a Lua",
+            fontes: [{"t":"OPB/AP, 7 abr 2026 (Artemis II)","u":"https://www.opb.org/article/2026/04/07/artemis-ii-astronauts-swung-by-the-moon-broke-an-apollo-record-and-saw-an-eclipse/"}],
             center: [25, 25],
             zoom: 1.55,
             pitch: 0,
             proj: "globe",
-            year: 2026,
             text: [
               "Navegação por satélite, horário das transações bancárias, previsão do tempo, alerta de mísseis e internet em áreas remotas **dependem de equipamentos em órbita**. Destruir um satélite com míssil, como Estados Unidos, China, Rússia e Índia já fizeram em testes, espalha destroços que ameaçam todos os outros.",
               "O Tratado do Espaço (1967) proíbe armas nucleares em órbita e a apropriação nacional da Lua, mas é pouco claro sobre a extração de recursos. Os Estados Unidos promovem os Acordos Artemis, e China e Rússia planejam uma estação lunar própria. **O alvo principal é o polo sul, onde há gelo que pode virar água, oxigênio e combustível**. Em abril de 2026, a missão Artemis II levou astronautas ao redor da Lua pela primeira vez desde 1972."

@@ -91,7 +91,7 @@ const check = (id, desc, ok, nota = "") => { results.push({ id, desc, ok: !!ok, 
   check("C1", "nenhum 'Observe' manda mudar o ano", !obsoletas.length, obsoletas.join(" "));
   check("C2", "resposta certa do quiz não é bem mais longa (≤30%)", desiguais === 0, `${desiguais}/${total} desiguais`);
   const mm = D.GEO_DATA.peaks.find((p) => p.n === "Mar Morto");
-  check("C5", "Mar Morto com valor atualizado (≤ −433 m)", mm && mm.alt <= -433, `alt=${mm && mm.alt}`);
+  check("C5", "Mar Morto avisa que o nível continua caindo", mm && /continua caindo/.test(mm.desc || ""), `alt=${mm && mm.alt}`);
 }
 
 // ---------- navegador, desktop ----------

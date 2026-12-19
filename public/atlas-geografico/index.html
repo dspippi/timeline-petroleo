@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Atlas Geográfico Mundial — Relevo, Topologia e Fronteiras Atuais</title>
   <link rel="preload" href="fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="tema.css?v=4" />
+  <link rel="stylesheet" href="tema.css?v=5" />
 </head>
 <body>
   <header id="hdr">
@@ -245,10 +245,10 @@
     </div>
   </div>
 
-  <script src="geo_data.js"></script>
+  <script src="geo_data.js?v=2"></script>
   <script src="hidro_data.js"></script>
   <script src="rotas_data.js"></script>
-  <script src="tim_marshall.js"></script>
+  <script src="tim_marshall.js?v=2"></script>
   <script src="estudo_paradas.js"></script>
   <script src="clima.js"></script>
   <script src="lugar.js?v=2"></script>
@@ -257,7 +257,7 @@
   <script src="camadas.js?v=6"></script>
   <script src="ml.js?v=14"></script>
   <script src="textorico.js?v=2"></script>
-  <script src="didatica.js?v=1"></script>
+  <script src="didatica.js?v=2"></script>
   <script src="desenho.js?v=2"></script>
   <script src="janelas.js?v=2"></script>
   <script>
@@ -673,7 +673,7 @@
         card.innerHTML = head(`
           ${window.GeoLugar.perfilSVG(r)}
           <div class="pf-stats">
-            <span><b>${nf(r.total)} km</b> em linha reta sobre a Terra</span>
+            <span><b>${nf(r.total)} km</b> ${pts.length === 2 ? "em linha reta sobre a Terra (distância geodésica)" : `ao longo do traçado (${pts.length - 1} trechos retos)`}</span>
             <span>Máx. <b>${nf(r.max)} m</b></span>
             <span>Mín. <b>${nf(r.min).replace("-", "−")} m</b></span>
             <span>Subida <b>+${nf(r.subida)} m</b></span>
@@ -973,7 +973,7 @@ const kindLabels = {
         if (sel.len) metaParts.push(`Extensão: ${sel.len}`);
         if (sel.maxAlt) metaParts.push(`Ponto máx.: ${sel.maxAlt}`);
         if (sel.reg) metaParts.push(sel.reg);
-        if (sel.lngLat) metaParts.push(formatCoord(sel.lngLat[1], sel.lngLat[0]));
+        if (sel.lngLat && !state.place) metaParts.push(formatCoord(sel.lngLat[1], sel.lngLat[0])); // com ficha do lugar aberta, as coordenadas aparecem só nela
 
         let fallback = "";
         if (sel.chapter) {
@@ -981,7 +981,7 @@ const kindLabels = {
           const st = ch?.stops?.[state.activeStop];
           if (st) {
             const what = ["corridor", "route", "barrier"].includes(sel.type) && !String(sel.reg || "").startsWith("Barreira") ? "Traçado" : "Marcador";
-            fallback = `${what} da parada “${st.title}”, no capítulo “${ch.title}”.${st.observe ? ` Observe no mapa: ${st.observe}` : ""}`;
+            fallback = `${what} da parada “${st.title}”.`;
           }
         } else if (sel.type === "polity") {
           fallback = `Fronteiras registradas em ${sel.year} (Cliopatria).`;
@@ -1160,10 +1160,10 @@ const kindLabels = {
         scheduleHash();
       }
 
-      // Endereço compartilhável: #<capítulo>-<parada> ou #mapa-<região>-<ano>
+      // Endereço compartilhável: #<capítulo>-<parada> ou #mapa-<região> (o formato antigo #mapa-<região>-<ano> ainda é aceito)
       function currentHash() {
         if (state.activeChapter) return `#${state.activeChapter}-${state.activeStop + 1}`;
-        if (state.region !== "world" || state.year !== 2026) return `#mapa-${state.region}-${state.year}`;
+        if (state.region !== "world") return `#mapa-${state.region}`;
         return "";
       }
 
@@ -1198,7 +1198,7 @@ const kindLabels = {
       // Aplica um endereço (abertura do link, voltar/avançar do navegador)
       function applyHash(h) {
         lastHash = h;
-        const map = /^#mapa-([a-z]+)-(\d{4})$/.exec(h);
+        const map = /^#mapa-([a-z]+)(?:-\d{4})?$/.exec(h);
         const cap = !map && /^#([\w-]+)-(\d+)$/.exec(h);
         const ch = cap && window.TIM_MARSHALL_BOOKS?.chapters.find((c) => c.id === cap[1]);
         if (ch) {
@@ -1365,6 +1365,7 @@ const kindLabels = {
 
                 <div class="ch2-sec"><span>Observe no mapa</span><button type="button" class="ch2-ghost" id="chRefocus" title="Volta o mapa ao enquadramento desta parada">Recentrar</button></div>
                 ${st.observe ? `<p class="ch2-obs">${GeoTexto.rich(st.observe)}</p>` : ""}
+                ${st.fontes?.length ? `<p class="ch2-fontes">Fontes: ${st.fontes.map((f) => `<a href="${escapeHtml(f.u)}" target="_blank" rel="noopener noreferrer">${escapeHtml(f.t)}</a>`).join(" · ")}</p>` : ""}
                 ${marcadores.length ? `<ol class="ch2-places">${marcadores.map((m, i) => {
                   const nome = String(m[2]).replace(/\s*\(.*\)\s*$/, "");
                   const det = (String(m[2]).match(/\((.*)\)\s*$/) || [])[1] || "";
@@ -2758,7 +2759,7 @@ const kindLabels = {
             $("#btnProfile").hidden = points.length < 2;
             $("#measureTxt").textContent = points.length < 2
               ? `Pontos: ${points.length} (clique para traçar distância)`
-              : `Distância geodésica: ${Math.round(totalKm).toLocaleString("pt-BR")} km (${points.length} pts)`;
+              : `${points.length === 2 ? "Distância geodésica" : "Distância ao longo do traçado"}: ${Math.round(totalKm).toLocaleString("pt-BR")} km (${points.length} pts)`;
           },
         });
         } catch (err) {
@@ -2779,9 +2780,9 @@ const kindLabels = {
           renderTopCard();
         }
 
-        // Deep link: hash (#<capítulo>-<parada> ou #mapa-<região>-<ano>) ou ?cap=<capítulo>
+        // Deep link: hash (#<capítulo>-<parada> ou #mapa-<região>) ou ?cap=<capítulo>
         const capParam = new URLSearchParams(location.search).get("cap");
-        if (/^#[\w-]+-\d+$/.test(location.hash)) applyHash(location.hash);
+        if (/^#(mapa-[a-z]+(-\d{4})?|[\w-]+-\d+)$/.test(location.hash)) applyHash(location.hash);
         else if (capParam) {
           const ch = window.TIM_MARSHALL_BOOKS?.chapters.find((c) => c.id === capParam);
           if (ch) applyChapterStop(ch, 0);
