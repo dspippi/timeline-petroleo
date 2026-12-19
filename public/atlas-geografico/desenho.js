@@ -43,7 +43,7 @@
         g.closePath(); g.fill();
       } else if (t.t === "text") {
         const [x, y] = proj(t.pts[0]).map((v) => v * esc);
-        g.font = `700 ${Math.round(17 * esc)}px Inter, "Segoe UI", sans-serif`;
+        g.font = `700 ${Math.round(17 * esc)}px ${getComputedStyle(document.body).fontFamily}`;
         g.textBaseline = "middle";
         g.lineWidth = 4 * esc; g.strokeStyle = "rgba(255,255,255,.92)";
         g.strokeText(t.txt, x, y);

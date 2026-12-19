@@ -619,15 +619,8 @@
   // ---------- dicas ao passar o mouse ----------
   const CAMADAS_HOVER = ["cam-pru", "cam-pet", "cam-min", "cam-bar", "cam-rnorte-l", "cam-transf-l", "cam-quake", "cam-volc", "cam-porto", "cam-cid", "cam-placas-l", "cam-zee-l", "cam-corr-l", "cam-corr-p", "cam-rota-l", "cam-monv-l", "cam-monv-p", "cam-moni-l", "cam-moni-p"];
   let hoverLista = []; // camadas de hover visíveis; refeita em aplicarVis, não a cada movimento do mouse
-  function dica(e) {
-    if (!tip) {
-      tip = document.createElement("div");
-      tip.id = "camTip";
-      tip.hidden = true;
-      (document.getElementById("mapWrap") || document.body).appendChild(tip);
-    }
-    const f = e.features && (e.features.find((x) => x.layer.id === "cam-pru") || e.features[0]);
-    if (!f) { tip.hidden = true; map.getCanvas().style.cursor = ""; return; }
+  // texto (HTML) de uma feição das camadas de dados, usado na dica e no cartão de seleção; null se a camada não tem texto
+  function textoDe(f) {
     const p = f.properties;
     const nf = (v) => Number(v).toLocaleString("pt-BR");
     const id = f.layer.id;
@@ -658,8 +651,29 @@
     else if (id === "cam-transf-l") h = `<b>${p.n}</b><br>${p.d}`;
     else if (id === "cam-corr-l" || id === "cam-corr-p") h = `<b>${p.n}</b> · corrente ${p.t === "q" ? "quente" : "fria"}<br>${p.d}`;
     else if (id === "cam-rota-l" || /^cam-mon/.test(id)) h = `<b>${p.n}</b><br>${p.d}`;
-    else { tip.hidden = true; return; }
-    tip.innerHTML = h + (/(corr|cam-rota|mon)/.test(id) ? `<br><i>${window.GEO_ESQUEMAS.aviso}</i>` : "");
+    else return null;
+    return h + (/(corr|cam-rota|mon)/.test(id) ? `<br><i>${window.GEO_ESQUEMAS.aviso}</i>` : "");
+  }
+  const MAIS_PRIORIDADE = (e) => e.features && (e.features.find((x) => x.layer.id === "cam-pru") || e.features[0]);
+  const TIPO_CAM = [
+    [/^cam-quake/, "Terremoto"], [/^cam-volc/, "Vulcão"], [/^cam-pru/, "Porto russo e gelo marinho"], [/^cam-porto/, "Porto"],
+    [/^cam-cid/, "Cidade"], [/^cam-placas/, "Limite de placas tectônicas"], [/^cam-zee/, "Zona econômica exclusiva"],
+    [/^cam-pet/, "Petróleo e gás"], [/^cam-min/, "Mineral crítico"], [/^cam-bar/, "Grande barragem"],
+    [/^cam-rnorte/, "Rota Marítima do Norte"], [/^cam-transf/, "Rio que cruza fronteiras"], [/^cam-corr/, "Corrente oceânica"],
+    [/^cam-rota/, "Rota marítima"], [/^cam-mon/, "Monção"],
+  ];
+  function dica(e) {
+    if (!tip) {
+      tip = document.createElement("div");
+      tip.id = "camTip";
+      tip.hidden = true;
+      (document.getElementById("mapWrap") || document.body).appendChild(tip);
+    }
+    const f = MAIS_PRIORIDADE(e);
+    if (!f) { tip.hidden = true; map.getCanvas().style.cursor = ""; return; }
+    const h = textoDe(f);
+    if (h == null) { tip.hidden = true; return; }
+    tip.innerHTML = h;
     tip.hidden = false;
     map.getCanvas().style.cursor = "pointer";
     const r = map.getCanvas().getBoundingClientRect();
@@ -743,6 +757,19 @@
       e.features = map.queryRenderedFeatures(box, { layers: hoverLista });
       dica(e);
       return Boolean(tip) && !tip.hidden;
+    },
+    // seleção por clique: mesma consulta da dica; devolve o cartão (tipo "dado") ou null
+    selecionarEm(e) {
+      if (!map || !hoverLista.length) return null;
+      const box = [[e.point.x - 6, e.point.y - 6], [e.point.x + 6, e.point.y + 6]];
+      const f = MAIS_PRIORIDADE({ features: map.queryRenderedFeatures(box, { layers: hoverLista }) });
+      if (!f) return null;
+      const html = textoDe(f);
+      if (html == null) return null;
+      const p = f.properties, id = f.layer.id;
+      const nome = id === "cam-quake" ? `Terremoto M ${String(p.m).replace(".", ",")}` : (p.n || p.l || "Elemento do mapa");
+      const tipo = TIPO_CAM.find(([re]) => re.test(id));
+      return { type: "dado", kicker: tipo ? tipo[1] : "Camada de dados", name: nome, html };
     },
     esconderDica() { if (tip && !tip.hidden) tip.hidden = true; },
   };

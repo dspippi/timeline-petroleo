@@ -160,16 +160,17 @@
     const C = window.GeoClima;
     const linhas = [];
     const alt = info.alt;
-    if (alt === undefined) linhas.push(["Altitude", "…"]);
-    else if (alt === null) linhas.push(["Altitude", "indisponível"]);
-    else if (info.mar && alt < 0) linhas.push(["Profundidade do mar", `${nf0.format(-alt)} m`]);
-    else linhas.push(["Altitude", `${alt < 0 ? "−" : ""}${nf0.format(Math.abs(alt))} m${alt < 0 ? " (abaixo do nível do mar)" : ""}`]);
+    if (alt === undefined) linhas.push(["Altitude", "…", "hl-alt"]);
+    else if (alt === null) linhas.push(["Altitude", "indisponível", "hl-alt"]);
+    else if (info.mar && alt < 0) linhas.push(["Profundidade do mar", `${nf0.format(-alt)} m`, "hl-alt"]);
+    else linhas.push(["Altitude", `${alt < 0 ? "−" : ""}${nf0.format(Math.abs(alt))} m${alt < 0 ? " (abaixo do nível do mar)" : ""}`, "hl-alt"]);
     if (info.territorio?.nome) {
       linhas.push([info.territorio.hist ? `Território em ${info.territorio.ano}` : "País / território", info.territorio.nome]);
     }
+    if (info.regiao) linhas.push(["Região", info.regiao.nome + (info.regiao.tipo ? ` (${info.regiao.tipo})` : "")]);
     linhas.push(["Luz do dia", `jun ${fmtH(horasDeLuz(lat, 23.44))} · dez ${fmtH(horasDeLuz(lat, -23.44))}`]);
 
-    if (info.bioma) linhas.push(["Bioma", info.bioma]);
+    if (info.bioma) linhas.push(["Bioma", info.bioma, "hl-bio"]);
 
     let clima = "";
     if (info.clima === undefined) {
@@ -190,7 +191,7 @@
           <div><strong>${esc(k.nome)}</strong><span>${esc(k.grupo)}</span></div>
         </div>
         <div class="pl-stats">
-          <div><span>Média do ano</span><strong>${C.fmtC(r.mediaAnual)}</strong></div>
+          <div class="hl-temp"><span>Média do ano</span><strong>${C.fmtC(r.mediaAnual)}</strong></div>
           <div><span>Chuva do ano</span><strong>${C.fmtMm(r.chuvaAnual)}</strong></div>
           <div><span>Mês mais quente</span><strong>${M[r.quente[0]]} · ${C.fmtC(r.quente[1])}</strong></div>
           <div><span>Mês mais frio</span><strong>${M[r.frio[0]]} · ${C.fmtC(r.frio[1])}</strong></div>
@@ -213,12 +214,25 @@
         </div>
         <button type="button" class="pl-x" data-acao="fechar" title="Fechar ficha (Esc)" aria-label="Fechar ficha">×</button>
       </div>
-      <dl class="pl-rows">${linhas.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>
+      <dl class="pl-rows">${linhas.map(([a, b, c]) => `<div${c ? ` class="${c}"` : ""}><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>
       ${clima}
       ${info.clima ? `<div class="pl-acoes"><button type="button" class="tb" data-acao="comparar" ${info.nComp >= 4 ? "disabled" : ""}>＋ Comparar${info.nComp ? ` (${info.nComp}/4)` : ""}</button>${info.nComp ? '<button type="button" class="tb on" data-acao="ver-comparacao">Ver comparação</button>' : ""}</div>` : ""}
       <p class="pl-src">Clima: ${esc(C.FONTE)}; tipo de clima calculado pelos critérios de Köppen-Geiger (Peel et al., 2007). Altitude: Terrarium (SRTM, GMTED, ETOPO1), resolução de ≈ 75 m no equador.</p>
     `;
   }
 
-  window.GeoLugar = { altitude, horasDeLuz, fichaHTML, coord, perfil, perfilSVG, exageroVertical, kmEntre };
+  // Balão do alfinete: altitude (ou profundidade) e temperatura média do ano
+  function dicaPonto(info) {
+    const C = window.GeoClima;
+    const alt = info.alt;
+    const l = [];
+    if (typeof alt === "number") {
+      const mar = info.mar && alt < 0;
+      l.push(`<span>${mar ? "Profundidade" : "Altitude"}</span><b>${alt < 0 && !mar ? "−" : ""}${nf0.format(Math.abs(alt))} m</b>`);
+    }
+    if (info.clima) l.push(`<span>Temperatura média</span><b>${C.fmtC(C.resumo(info.clima, info.lngLat[1]).mediaAnual)}</b>`);
+    return l.length ? l.map((x) => `<i>${x}</i>`).join("") : "";
+  }
+
+  window.GeoLugar = { dicaPonto, altitude, horasDeLuz, fichaHTML, coord, perfil, perfilSVG, exageroVertical, kmEntre };
 })();

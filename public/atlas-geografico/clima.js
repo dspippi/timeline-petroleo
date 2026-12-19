@@ -417,8 +417,10 @@
   const fmtMm = (v) => `${nf0.format(v)} mm`;
 
   // ---------- climograma (diagrama de Walter-Lieth simplificado) ----------
-  // Escala: 10 °C ↔ 20 mm; acima de 100 mm a chuva é comprimida 10× (faixa escura).
+  // Escala flutuante: se ajusta aos dados do lugar (ou de todos os lugares, na comparação). 10 °C ↔ 20 mm;
+  // acima de 100 mm a chuva é comprimida 10× (faixa escura). A curva de temperatura usa as cores do mapa de temperatura.
   // Mês seco: chuva menor que o dobro da temperatura (critério de Gaussen).
+  let cgSeq = 0;
   function climograma(t, p, opts = {}) {
     const Wd = 320, Ht = 206, ml = 30, mr = 36, mt = 22, mb = 24;
     const w = Wd - ml - mr, h = Ht - mt - mb;
@@ -428,16 +430,22 @@
     const Y = (c) => mt + ((topo - c) / (topo - tMin)) * h;
     const bw = w / 12;
     const X = (m) => ml + bw * m + bw / 2;
+    const gid = "cgT" + (++cgSeq);
+    const hex = (v) => "#" + corNa(RAMPAS.temp, v).map((q) => q.toString(16).padStart(2, "0")).join("");
     const out = [];
     out.push(`<svg class="climograma" viewBox="0 0 ${Wd} ${Ht}" role="img" aria-label="${opts.rotulo || "Climograma"}">`);
+    // gradiente vertical: cada altura da curva tem a cor que o mapa dá àquela temperatura
+    const ptsG = [tMin, ...RAMPAS.temp.map(([v]) => v).filter((v) => v > tMin && v < topo && v !== -0.05), topo];
+    out.push(`<defs><linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${mt}" y2="${mt + h}">${ptsG.map((v) => `<stop offset="${((topo - v) / (topo - tMin)).toFixed(4)}" stop-color="${hex(v)}"/>`).reverse().join("")}</linearGradient></defs>`);
     if (typeof opts.mes === "number" && opts.mes < 12) {
       out.push(`<rect class="cg-hl" x="${(ml + bw * opts.mes).toFixed(1)}" y="${mt}" width="${bw.toFixed(1)}" height="${h}"/>`);
     }
-    // grade e eixos
+    // grade e eixos (o eixo de °C só é numerado até a maior temperatura dos dados)
+    const tNum = esc.tTopo ?? topo;
     for (let c = tMin; c <= topo; c += 10) {
       const y = Y(c).toFixed(1);
       out.push(`<line class="${c === 0 ? "cg-zero" : "cg-grid"}" x1="${ml}" x2="${ml + w}" y1="${y}" y2="${y}"/>`);
-      out.push(`<text class="cg-txt cg-t" x="${ml - 4}" y="${y}" dy="3" text-anchor="end">${menos(String(c))}</text>`);
+      if (c <= tNum) out.push(`<text class="cg-txt cg-t" x="${ml - 4}" y="${y}" dy="3" text-anchor="end">${menos(String(c))}</text>`);
       if (c >= 0) {
         const mm = c <= 50 ? c * 2 : 100 + (c - 50) * 20;
         out.push(`<text class="cg-txt cg-p" x="${ml + w + 4}" y="${y}" dy="3">${mm}</text>`);
@@ -456,9 +464,9 @@
         out.push(`<rect class="cg-bar cg-muito" x="${x}" y="${y2.toFixed(1)}" width="${bwid}" height="${(y1 - y2).toFixed(1)}"><title>${MESES[m]}: ${fmtMm(p[m])}</title></rect>`);
       }
     }
-    // linha de temperatura
-    out.push(`<polyline class="cg-line" points="${t.map((v, m) => `${X(m).toFixed(1)},${Y(v).toFixed(1)}`).join(" ")}"/>`);
-    t.forEach((v, m) => out.push(`<circle class="cg-pt" cx="${X(m).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="2.3"><title>${MESES[m]}: ${fmtC(v)}</title></circle>`));
+    // linha de temperatura, colorida pela temperatura
+    out.push(`<polyline class="cg-line" style="stroke:url(#${gid})" points="${t.map((v, m) => `${X(m).toFixed(1)},${Y(v).toFixed(1)}`).join(" ")}"/>`);
+    t.forEach((v, m) => out.push(`<circle class="cg-pt" style="fill:${hex(v)}" cx="${X(m).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="2.6"><title>${MESES[m]}: ${fmtC(v)}</title></circle>`));
     // meses
     "JFMAMJJASOND".split("").forEach((l, m) => out.push(`<text class="cg-txt cg-mes" x="${X(m).toFixed(1)}" y="${Ht - 8}" text-anchor="middle">${l}</text>`));
     out.push("</svg>");
@@ -469,9 +477,11 @@
   function escalaComum(lista) {
     const pC = (x) => (x <= 100 ? x / 2 : 50 + (x - 100) / 20);
     const ts = lista.flatMap((a) => a.t), ps = lista.flatMap((a) => a.p);
+    const tTopo = Math.max(20, Math.ceil(Math.max(...ts) / 10) * 10);
     return {
       tMin: Math.min(0, Math.floor(Math.min(...ts) / 10) * 10),
-      topo: Math.max(20, Math.ceil(Math.max(...ts) / 10) * 10, Math.ceil(pC(Math.max(...ps)) / 10) * 10),
+      topo: Math.max(tTopo, Math.ceil(pC(Math.max(...ps)) / 10) * 10),
+      tTopo,
     };
   }
 

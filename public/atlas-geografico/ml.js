@@ -45,6 +45,7 @@
   let climaUrl = null; // URL de mosaicos em uso na fonte "clima"
   let placeMarker = null;
   let hoverKey = null;
+  const nomeGeoms = new Map(); // "lago:|rio2:|grat:" + nome -> geometria completa (lagos, afluentes e linhas de referência não têm id)
   const hoverGeoms = new Map(); // "camada:id" -> geometria completa (o mapa só devolve o pedaço visível)
   const WORLD_BOUNDS = [[-180, -58], [180, 80]];
   const GLOBE_ZOOM = 2.3;
@@ -180,7 +181,7 @@
       return u.buffer;
     };
     // Altitude em níveis pré-calculada: mosaicos PNG num só arquivo (alt_niveis.pack), lidos por faixa de bytes (Range)
-    const PNG_VAZIO = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==";
+    const PNG_VAZIO = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR4nGNgAAIAAAUAAXpeqz8AAAAASUVORK5CYII="; // 1×1 totalmente transparente (o anterior era azul a 50%)
     const altnGuard = new Map();
     maplibregl.addProtocol("altn", async (p) => {
       const m = /^altn:\/\/(\d+)\/(\d+)\/(\d+)/.exec(p.url);
@@ -1140,7 +1141,7 @@
           type: "fill",
           source: "lakes",
           paint: {
-            "fill-color": dark ? "#123254" : "#b4d5ea",
+            "fill-color": dark ? sea : "#b4d5ea", // no tema escuro, a mesma cor do oceano
             "fill-outline-color": dark ? "#38bdf8" : "#0369a1",
           },
         },
@@ -1313,18 +1314,21 @@
         },
 
         // Cordilheiras (traçado topológico estilizado)
-        {
-          id: "ranges-l",
+        // as cadeias maiores aparecem sempre; as menores (mn = 1) só a partir do zoom 3
+        ...[["ranges-l", 0, 1.2], ["ranges-l-min", 1, 3]].map(([id, menor, minzoom]) => ({
+          id,
           type: "line",
           source: "ranges",
+          minzoom,
+          filter: menor ? ["==", ["get", "mn"], 1] : ["!=", ["get", "mn"], 1],
           layout: { "line-cap": "round", "line-join": "round" },
           paint: {
             "line-color": dark ? "#f59e0b" : "#7c2d12",
             "line-width": ["interpolate", ["linear"], ["zoom"], 1.2, 1.8, 5, 3.0],
             "line-dasharray": [2.2, 1.6],
-            "line-opacity": 0.75,
+            "line-opacity": menor ? 0.6 : 0.75,
           },
-        },
+        })),
 
         // Destaque de capítulos geopolíticos (rotas, corredores e barreiras)
         {
@@ -1462,15 +1466,16 @@
         },
 
         // Rótulos de cordilheiras
-        {
-          id: "ranges-t",
+        ...[["ranges-t", 0, 1.8], ["ranges-t-min", 1, 3.4]].map(([id, menor, minzoom]) => ({
+          id,
           type: "symbol",
           source: "ranges-lab",
-          minzoom: 1.8,
+          minzoom,
+          filter: menor ? ["==", ["get", "mn"], 1] : ["!=", ["get", "mn"], 1],
           layout: {
             "text-field": ["get", "n"],
             "text-font": FBOLD,
-            "text-size": 10,
+            "text-size": menor ? 9.4 : 10,
             "text-max-width": 10,
           },
           paint: {
@@ -1478,7 +1483,7 @@
             "text-halo-color": halo,
             "text-halo-width": 1.5,
           },
-        },
+        })),
 
         // Rótulos de rios
         {
@@ -1558,13 +1563,20 @@
 
         // Destaque do elemento sob o mouse (rio, cordilheira, pico, estreito, região, traçado de capítulo)
         {
+          id: "hover-fill",
+          type: "fill",
+          source: "hover-hl",
+          filter: ["in", ["geometry-type"], ["literal", ["Polygon", "MultiPolygon"]]],
+          paint: { "fill-color": ["case", ["==", ["get", "w"], 1], "rgba(56,189,248,0.38)", "rgba(255,196,48,0.35)"], "fill-outline-color": ["case", ["==", ["get", "w"], 1], "#0ea5e9", "#ff7a00"] },
+        },
+        {
           id: "hover-line-halo",
           type: "line",
           source: "hover-hl",
           filter: ["in", ["geometry-type"], ["literal", ["LineString", "MultiLineString"]]],
           layout: { "line-cap": "round", "line-join": "round" },
           paint: {
-            "line-color": "rgba(255,196,48,0.55)",
+            "line-color": ["case", ["==", ["get", "w"], 1], "rgba(56,189,248,0.6)", "rgba(255,196,48,0.55)"], // azul na água (rios, lagos, mares), laranja no resto
             "line-width": ["interpolate", ["linear"], ["zoom"], 1, 8, 5, 13, 9, 18],
             "line-blur": 3,
           },
@@ -1576,7 +1588,7 @@
           filter: ["in", ["geometry-type"], ["literal", ["LineString", "MultiLineString"]]],
           layout: { "line-cap": "round", "line-join": "round" },
           paint: {
-            "line-color": "#ff7a00",
+            "line-color": ["case", ["==", ["get", "w"], 1], "#0ea5e9", "#ff7a00"],
             "line-width": ["interpolate", ["linear"], ["zoom"], 1, 3, 5, 4.6, 9, 6],
           },
         },
@@ -1587,8 +1599,8 @@
           filter: ["==", ["geometry-type"], "Point"],
           paint: {
             "circle-radius": 15,
-            "circle-color": "rgba(255,196,48,0.28)",
-            "circle-stroke-color": "#ff7a00",
+            "circle-color": ["case", ["==", ["get", "w"], 1], "rgba(56,189,248,0.28)", "rgba(255,196,48,0.28)"],
+            "circle-stroke-color": ["case", ["==", ["get", "w"], 1], "#0ea5e9", "#ff7a00"],
             "circle-stroke-width": 2.6,
           },
         },
@@ -1602,16 +1614,23 @@
           layout: {
             "text-field": ["get", "n"],
             "text-font": FBOLD,
-            "text-size": ["interpolate", ["linear"], ["zoom"], 1.5, 10.5, 4, 13.5, 7, 17],
-            "text-max-width": 8,
+            // adaptativo: pequeno com o mapa afastado, cresce com o zoom; países grandes ficam um pouco maiores
+            "text-size": ctryLabelSize(),
+            "text-max-width": 7,
             "text-transform": "uppercase",
-            "text-letter-spacing": 0.07,
+            "text-letter-spacing": ["interpolate", ["linear"], ["zoom"], 1.5, 0.03, 5, 0.07],
+            "text-padding": 3,
             "symbol-sort-key": ["-", 0, ["get", "area"]],
             "text-variable-anchor": ["center", "top", "bottom"],
             "text-radial-offset": 0.4,
             "text-justify": "auto",
           },
-          paint: { "text-color": dark ? "#f8fafc" : "#101826", "text-halo-color": dark ? "rgba(8,12,20,0.95)" : "rgba(255,255,255,0.96)", "text-halo-width": 2.4, "text-halo-blur": 0.4 },
+          paint: {
+            "text-color": dark ? "#f8fafc" : "#101826",
+            "text-halo-color": dark ? "rgba(8,12,20,0.95)" : "rgba(255,255,255,0.96)",
+            "text-halo-width": ["interpolate", ["linear"], ["zoom"], 1.5, 1.4, 5, 2.2],
+            "text-halo-blur": 0.4,
+          },
         },
         {
           id: "hist-label",
@@ -1622,7 +1641,7 @@
             visibility: "none",
             "text-field": ["get", "n"],
             "text-font": FBOLD,
-            "text-size": ["interpolate", ["linear"], ["zoom"], 1.5, 11, 4, 13.5, 7, 17],
+            "text-size": ["interpolate", ["linear"], ["zoom"], 1.5, 8, 3, 10, 5, 13, 8, 17],
             "text-max-width": 9,
             "text-letter-spacing": 0.04,
             "symbol-sort-key": ["-", 0, ["get", "s"]],
@@ -1641,18 +1660,31 @@
           type: "circle",
           source: "chapter-pts",
           paint: {
-            "circle-radius": ["match", ["get", "kind"], "choke", 7, "capital", 6.5, 6],
+            "circle-radius": 9,
             "circle-color": [
               "match",
               ["get", "kind"],
-              "choke", "#0f766e",
-              "barrier", "#dc2626",
-              "capital", "#b45309",
-              "#2563eb",
+              "choke", dark ? "#38d9a9" : "#0f766e",
+              "barrier", dark ? "#ff6b6b" : "#dc2626",
+              "capital", dark ? "#ffa94d" : "#b45309",
+              dark ? "#74c0fc" : "#2563eb",
             ],
             "circle-stroke-color": "#ffffff",
             "circle-stroke-width": 2,
           },
+        },
+        {
+          id: "chapter-n",
+          type: "symbol",
+          source: "chapter-pts",
+          layout: {
+            "text-field": ["to-string", ["get", "i"]],
+            "text-font": FBOLD,
+            "text-size": 11,
+            "text-allow-overlap": true,
+            "text-ignore-placement": true,
+          },
+          paint: { "text-color": dark ? "#0b1220" : "#ffffff" },
         },
         {
           id: "chapter-t",
@@ -1703,10 +1735,16 @@
     riosSecPromise ||= fetch("hidro_detalhe.json").then((r) => {
       if (!r.ok) throw new Error("hidro_detalhe.json: " + r.status);
       return r.json();
-    }).then((trechos) => fc(trechos.map(([z, n, c]) => feat({ type: "LineString", coordinates: c }, { z, n }))));
+    }).then((trechos) => fc(trechos.map(([z, n, c]) => feat({ type: "LineString", coordinates: c }, { z, n, kind: "river", sec: 1 }))));
     riosSecPromise.then((data) => {
       if (map.getSource("rivers-sec") !== source) return;
       source.setData(data);
+      // geometria inteira de cada afluente, para o realce ao passar o mouse (o mapa devolve só o pedaço do mosaico)
+      for (const k of [...nomeGeoms.keys()]) if (k.startsWith("rio2:")) nomeGeoms.delete(k);
+      for (const f of data.features) {
+        const k = "rio2:" + f.properties.n, a = nomeGeoms.get(k);
+        if (a) a.coordinates.push(f.geometry.coordinates); else nomeGeoms.set(k, { type: "MultiLineString", coordinates: [f.geometry.coordinates] });
+      }
       map.getSource("rivers-sec-lab")?.setData(rotulosDosMaiores(data));
     }).catch((e) => {
       console.warn(e);
@@ -1724,16 +1762,16 @@
     map.getSource("grat-lab")?.setData(grat.labels);
 
     map.getSource("seas")?.setData(fc(
-      G.seas.map(([n, lon, lat, lvl]) => feat({ type: "Point", coordinates: [lon, lat] }, { n, lvl }))
+      G.seas.map(([n, lon, lat, lvl]) => feat({ type: "Point", coordinates: [lon, lat] }, { kind: "sea", n, lvl }))
     ));
 
     map.getSource("ranges")?.setData(fc(
       G.ranges.map((r) => feat({ type: "LineString", coordinates: r.coords }, {
-        kind: "range", id: r.id, n: r.n, reg: r.reg, len: r.len, maxAlt: r.maxAlt, desc: r.desc,
+        kind: "range", id: r.id, n: r.n, reg: r.reg, len: r.len, maxAlt: r.maxAlt, desc: r.desc, mn: r.mn ? 1 : 0,
       }))
     ));
     map.getSource("ranges-lab")?.setData(fc(
-      G.ranges.map((r) => feat({ type: "Point", coordinates: r.l }, { kind: "range", id: r.id, n: r.n }))
+      G.ranges.map((r) => feat({ type: "Point", coordinates: r.l }, { kind: "range", id: r.id, n: r.n, desc: r.desc, reg: r.reg, len: r.len, maxAlt: r.maxAlt, mn: r.mn ? 1 : 0 }))
     ));
 
     const hidro = window.GEO_HIDRO || { rivers: {}, lakes: [] };
@@ -1753,12 +1791,12 @@
       })
     ));
     map.getSource("lakes")?.setData(fc(
-      hidro.lakes.map((l) => feat({ type: "MultiPolygon", coordinates: l.g }, { n: l.n }))
+      hidro.lakes.map((l) => feat({ type: "MultiPolygon", coordinates: l.g }, { kind: "lake", n: l.n }))
     ));
     map.getSource("lakes-lab")?.setData(fc(
       hidro.lakes.map((l) => {
         const info = labelPoint({ type: "MultiPolygon", coordinates: l.g });
-        return info && feat({ type: "Point", coordinates: info.center }, { n: l.n });
+        return info && feat({ type: "Point", coordinates: info.center }, { kind: "lake", n: l.n });
       }).filter(Boolean)
     ));
 
@@ -1787,10 +1825,26 @@
     ));
 
     hoverGeoms.clear();
+    for (const k of [...nomeGeoms.keys()]) if (!k.startsWith("rio2:")) nomeGeoms.delete(k);
+    for (const l of hidro.lakes) {
+      const k = "lago:" + l.n, a = nomeGeoms.get(k);
+      if (a) a.coordinates.push(...l.g); else nomeGeoms.set(k, { type: "MultiPolygon", coordinates: [...l.g] });
+    }
+    for (const f of grat.special.features) nomeGeoms.set("grat:" + f.properties.n, f.geometry);
     G.ranges.forEach((r) => hoverGeoms.set("ranges-l:" + r.id, { type: "LineString", coordinates: r.coords }));
-    G.rivers.forEach((r) => hoverGeoms.set("rivers-l:" + r.id, hidro.rivers[r.id]
-      ? { type: "MultiLineString", coordinates: hidro.rivers[r.id].l }
-      : { type: "LineString", coordinates: r.coords }));
+    G.ranges.forEach((r) => {
+      const g = { type: "LineString", coordinates: r.coords };
+      hoverGeoms.set("ranges-l-min:" + r.id, g);
+      hoverGeoms.set("ranges-t:" + r.id, g);
+      hoverGeoms.set("ranges-t-min:" + r.id, g);
+    });
+    G.rivers.forEach((r) => {
+      const g = hidro.rivers[r.id]
+        ? { type: "MultiLineString", coordinates: hidro.rivers[r.id].l }
+        : { type: "LineString", coordinates: r.coords };
+      hoverGeoms.set("rivers-l:" + r.id, g);
+      hoverGeoms.set("rivers-t:" + r.id, g);
+    });
     G.peaks.forEach((p) => hoverGeoms.set("peaks-i:" + p.id, { type: "Point", coordinates: p.c }));
     G.straits.forEach((s) => hoverGeoms.set("straits-i:" + s.id, { type: "Point", coordinates: s.c }));
     G.regionsPhys.forEach((p) => hoverGeoms.set("phys-reg-t:" + p.id, { type: "Point", coordinates: p.c }));
@@ -1821,8 +1875,59 @@
     const src = map.getSource("hover-hl");
     if (!src) return;
     if (!hit) { src.setData(EMPTY); return; }
-    const geom = hoverGeoms.get(hit.layer.id + ":" + hit.properties.id) || hit.geometry;
-    src.setData(fc([feat(geom, {})]));
+    const lid = hit.layer.id;
+    let geom = hoverGeoms.get(lid + ":" + hit.properties.id);
+    if (!geom) {
+      const g = lid.startsWith("rivers-sec") ? "rio2" : lid.startsWith("lakes-") ? "lago" : lid === "grat-spec-l" ? "grat" : null;
+      if (g) geom = nomeGeoms.get(g + ":" + hit.properties.n);
+    }
+    geom ||= hit.geometry;
+    src.setData(fc([feat(geom, { w: ["river", "lake", "sea"].includes(hit.properties.kind) ? 1 : 0 })]));
+  }
+
+  // Rótulos de mares, rios e lagos adaptados ao mapa-base (opção D): sobre satélite/escuro, texto branco
+  // com halo marinho espesso; sobre mapa claro, azul-profundo com halo branco. O tamanho cresce com o zoom.
+  // Tamanho do nome de país: curva por zoom × fator pela área (graus², escala log: ~0,1 minúsculo, ~1000 gigante)
+  function ctryLabelSize() {
+    const k = ["interpolate", ["linear"], ["ln", ["max", ["coalesce", ["get", "area"], 1], 0.1]], -2, 0.78, 2, 0.92, 4, 1, 6, 1.15];
+    const base = [[1.5, 7.5], [3, 9.5], [5, 12.5], [8, 17]];
+    const out = ["interpolate", ["linear"], ["zoom"]];
+    for (const [z, s] of base) out.push(z, ["*", s, k]);
+    return out;
+  }
+
+  function applyLabelContrast(photo) {
+    const txt = photo ? "#ffffff" : "#0c3d66";
+    const txtRio = photo ? "#bfe6ff" : "#0b4a7a";
+    const hal = photo ? "rgba(5,30,52,0.92)" : "rgba(255,255,255,0.95)";
+    const paint = (id, cor, w, blur) => {
+      if (!map.getLayer(id)) return;
+      map.setPaintProperty(id, "text-color", cor);
+      map.setPaintProperty(id, "text-halo-color", hal);
+      map.setPaintProperty(id, "text-halo-width", w);
+      map.setPaintProperty(id, "text-halo-blur", blur);
+    };
+    const size = (id, expr, ls) => {
+      if (!map.getLayer(id)) return;
+      map.setLayoutProperty(id, "text-size", expr);
+      if (ls !== undefined) map.setLayoutProperty(id, "text-letter-spacing", ls);
+    };
+    paint("seas-t", txt, 2.8, 0.3);
+    size(
+      "seas-t",
+      ["interpolate", ["linear"], ["zoom"],
+        2, ["match", ["get", "lvl"], 0, 13, 1, 11, 10],
+        6, ["match", ["get", "lvl"], 0, 18, 1, 15, 13]],
+      ["match", ["get", "lvl"], 0, 0.18, 0.14],
+    );
+    for (const id of ["rivers-t", "lakes-t"]) {
+      paint(id, txtRio, 2.4, 0.3);
+      size(id, ["interpolate", ["linear"], ["zoom"], 2, 10.5, 6, 13]);
+    }
+    for (const id of ["rivers-sec-t", "rivers-sec-t-maj"]) {
+      paint(id, txtRio, 2.2, 0.3);
+      size(id, ["interpolate", ["linear"], ["zoom"], 3, 10, 7, 12]);
+    }
   }
 
   function applyBaseMode(state) {
@@ -1856,7 +1961,9 @@
     setVis("natural-sea", flatWanted && !maskOk);
     setVis("sea-flat", flatWanted && maskOk);
     if (map.getLayer("sea-flat")) {
-      map.setPaintProperty("sea-flat", "fill-color", isNat ? (isDark() ? "#26303b" : "#c3cdd5") : cssVar("--sea"));
+      const corMar = isNat ? (isDark() ? "#26303b" : "#c3cdd5") : cssVar("--sea");
+      map.setPaintProperty("sea-flat", "fill-color", corMar);
+      if (isDark() && map.getLayer("lakes-f")) map.setPaintProperty("lakes-f", "fill-color", corMar); // lagos acompanham o oceano
     }
     if (map.getLayer("natural-sea")) {
       map.setPaintProperty("natural-sea", "color-relief-color", seaFlat(isNat ? (isDark() ? "#26303b" : "#c3cdd5") : cssVar("--sea")));
@@ -1903,6 +2010,7 @@
     applyClima(state, isHypso || natAlt, relOp);
     applyAltFiltro(state);
     applyAltOv(state);
+    applyLabelContrast(isEsri || isDark());
 
     // No Top-O-Map completo, ocultamos rótulos modernos redundantes para não poluir
     return { isTopoFull, isTopoAny: isTopoRel || isTopoFull };
@@ -2093,8 +2201,7 @@
     setVis("grat-spec-l", Boolean(L.graticule));
     setVis("grat-lab-t", Boolean(L.graticule));
     setVis("seas-t", Boolean(L.seas) && !isTopoFull);
-    setVis("ranges-l", Boolean(L.ranges));
-    setVis("ranges-t", Boolean(L.ranges));
+    for (const id of ["ranges-l", "ranges-l-min", "ranges-t", "ranges-t-min"]) setVis(id, Boolean(L.ranges));
     setVis("rivers-l", Boolean(L.rivers));
     setVis("rivers-t", Boolean(L.rivers));
     for (const id of ["rivers-sec-2_5", "rivers-sec-3_8", "rivers-sec-5", "rivers-sec-t", "rivers-sec-t-maj"]) setVis(id, Boolean(L.rivers));
@@ -2126,7 +2233,23 @@
   }
 
   function wireInteractions() {
-    const pickLayers = ["chapter-p", "chapter-l", "chapter-l-barrier", "peaks-i", "straits-i", "phys-reg-t", "ranges-l", "rivers-l"];
+    // Tudo o que o atlas desenha como acidente físico é selecionável: traços, símbolos e também os rótulos.
+    // A ordem é a prioridade (capítulos e pontos antes de linhas; áreas e linhas de referência por último).
+    const pickLayers = [
+      "chapter-p", "chapter-l", "chapter-l-barrier",
+      "peaks-i", "straits-i", "phys-reg-t",
+      "ranges-l", "ranges-l-min", "ranges-t", "ranges-t-min", "rivers-l", "rivers-t",
+      "rivers-sec-2_5", "rivers-sec-3_8", "rivers-sec-5", "rivers-sec-t", "rivers-sec-t-maj",
+      "lakes-t", "seas-t", "lakes-f", "grat-spec-l",
+    ];
+    // Margem de 5 px em volta do ponteiro: os rios têm 1 a 2 px de largura e seriam quase impossíveis de acertar
+    const geoAt = (pt) => {
+      const ls = pickLayers.filter((id) => map.getLayer(id));
+      const box = [[pt.x - 5, pt.y - 5], [pt.x + 5, pt.y + 5]];
+      const hits = map.queryRenderedFeatures(box, { layers: ls });
+      // o MapLibre devolve na ordem do desenho; reordena pela prioridade acima
+      return hits.sort((a, b) => ls.indexOf(a.layer.id) - ls.indexOf(b.layer.id));
+    };
 
     // Uma passada por quadro: o mouse dispara 60–200 eventos por segundo, mas só a posição mais recente importa.
     // Ordem das consultas (para na primeira que achar): capítulos e acidentes → camadas de dados → países.
@@ -2143,7 +2266,7 @@
         map.getCanvas().style.cursor = "crosshair";
         return;
       }
-      const geoHits = map.queryRenderedFeatures(e.point, { layers: pickLayers.filter((id) => map.getLayer(id)) });
+      const geoHits = geoAt(e.point);
       setHover(geoHits[0] || null);
       if (geoHits.length) {
         camadasDados()?.esconderDica();
@@ -2176,7 +2299,10 @@
             x: e.point.x,
             y: e.point.y,
             title: p.n || p.name,
-            sub: useHist ? `Fronteiras históricas (${lastHistY})` : "Fronteiras contemporâneas",
+            // no mapa atual o balão é completado pela interface (altitude, temperatura, região); no histórico, só o ano
+            sub: useHist ? `Fronteiras históricas (${lastHistY})` : "",
+            pais: !useHist,
+            lngLat: [e.lngLat.wrap().lng, e.lngLat.lat],
           });
         }
         return;
@@ -2219,7 +2345,7 @@
         });
       }
 
-      const geoHits = map.queryRenderedFeatures(e.point, { layers: pickLayers.filter((id) => map.getLayer(id)) });
+      const geoHits = geoAt(e.point);
       if (geoHits.length) {
         const p = geoHits[0].properties;
         selectedEntityName = null;
@@ -2227,6 +2353,7 @@
         if (callbacks.onSelect) {
           callbacks.onSelect({
             type: p.kind,
+            sec: p.sec ? true : undefined,
             chapter: String(geoHits[0].layer.id).startsWith("chapter-"),
             id: p.id,
             name: p.n,
@@ -2238,6 +2365,15 @@
             lngLat: [e.lngLat.wrap().lng, e.lngLat.lat],
           });
         }
+        return;
+      }
+
+      // camada de dados (vulcão, cidade, porto, campo de petróleo, rota…): vira a seleção, com o mesmo texto da dica
+      const dado = camadasDados()?.selecionarEm(e);
+      if (dado) {
+        selectedEntityName = null;
+        map.getSource("sel-entity")?.setData(EMPTY);
+        if (callbacks.onSelect) callbacks.onSelect({ ...dado, lngLat: [e.lngLat.wrap().lng, e.lngLat.lat] });
         return;
       }
 
@@ -2479,6 +2615,20 @@
       placeMarker.setLngLat(lngLat).addTo(map);
     },
 
+    // Balão que aparece ao passar o mouse no alfinete (HTML curto; null = sem balão)
+    setPlaceTip(html) {
+      const el = placeMarker?.getElement();
+      if (!el) return;
+      let tip = el.querySelector(".pp-tip");
+      if (!html) { tip?.remove(); return; }
+      if (!tip) {
+        tip = document.createElement("span");
+        tip.className = "pp-tip";
+        el.appendChild(tip);
+      }
+      tip.innerHTML = html;
+    },
+
     selectEntityByName(name) {
       selectedEntityName = name || null;
       if (lastState && styleReady) {
@@ -2548,10 +2698,11 @@
           { kind: ln.kind || "corridor", n: ln.label || "", reg: "Tim Marshall · Foco do capítulo" }
         );
       });
-      const ptFeats = (overlay.markers || []).map(([lon, lat, label, kind]) =>
+      const ptFeats = (overlay.markers || []).map(([lon, lat, label, kind], idx) =>
         feat({ type: "Point", coordinates: [lon, lat] }, {
           kind: kind || "point",
           n: label,
+          i: idx + 1,
           reg: kind === "choke" ? "Gargalo estratégico" : kind === "barrier" ? "Barreira geográfica" : kind === "capital" ? "Núcleo político" : "Ponto-chave do capítulo",
         })
       );

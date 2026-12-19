@@ -1,0 +1,5 @@
+Inter (inter-latin-wght.woff2) e IBM Plex Sans (plex-sans-latin-*.woff2)
+Ambas sob a SIL Open Font License 1.1 (https://openfontlicense.org).
+Inter: Copyright The Inter Project Authors (https://github.com/rsms/inter).
+IBM Plex Sans: Copyright IBM Corp. (https://github.com/IBM/plex).
+Arquivos obtidos dos pacotes @fontsource-variable/inter e @fontsource/ibm-plex-sans.

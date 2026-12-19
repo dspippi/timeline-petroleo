@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Atlas Geográfico Mundial — Relevo, Topologia e Fronteiras Atuais</title>
+  <link rel="preload" href="fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="tema.css" />
 </head>
 <body>
@@ -235,7 +236,7 @@
         <li><b>Atalhos:</b> <code>/</code> abre a busca · <code>←</code> <code>→</code> mudam de parada dentro de um capítulo · <code>Esc</code> limpa seleção/medição.</li>
       </ul>
       <p style="font-size:11.5px;color:var(--mute);margin:0 0 12px">
-        <b>Fontes:</b> Elevação Terrarium DEM (Mapzen / AWS / NASA SRTM); Top-O-Map (OpenStreetMap, Copernicus/Sonny, OpenTopoMap CC-BY-SA); Fronteiras atuais Natural Earth / World Atlas; rios e lagos Natural Earth; clima: University of Delaware Air Temperature &amp; Precipitation v5.01 (NOAA PSL), normais 1981–2010, com tipos de clima calculados pelos critérios de Köppen-Geiger de Peel et al. (2007).
+        <b>Fontes:</b> Elevação Terrarium DEM (Mapzen / AWS / NASA SRTM); Top-O-Map (OpenStreetMap, Copernicus/Sonny, OpenTopoMap CC-BY-SA); Fronteiras atuais Natural Earth / World Atlas; rios, lagos, estados e províncias Natural Earth; clima: University of Delaware Air Temperature &amp; Precipitation v5.01 (NOAA PSL), normais 1981–2010, com tipos de clima calculados pelos critérios de Köppen-Geiger de Peel et al. (2007).
       </p>
       <button type="button" class="tb" id="helpTour">Rever o tour</button>
       <button type="button" class="tb on" id="helpClose">Fechar</button>
@@ -249,10 +250,12 @@
   <script src="estudo_paradas.js"></script>
   <script src="clima.js"></script>
   <script src="lugar.js"></script>
+  <script src="regioes.js"></script>
   <script src="energia_data.js"></script>
   <script src="camadas.js?v=4"></script>
-  <script src="ml.js?v=11"></script>
+  <script src="ml.js?v=13"></script>
   <script src="textorico.js?v=2"></script>
+  <script src="didatica.js?v=1"></script>
   <script src="desenho.js?v=2"></script>
   <script src="janelas.js?v=2"></script>
   <script>
@@ -288,7 +291,7 @@
         reliefOpacity: lsGet("reliefOpacity", 0.92),
         tintOpacity: lsGet("tintOpacity", 0.24),
         proj: "mercator",
-        terrain3D: false,
+        terrain3D: lsGet("terrain3D", false), // abre em 2D; a escolha do usuário fica guardada
         measure: false,
         tab: "chapters",
         bookFilter: "all",
@@ -544,10 +547,10 @@
           const c0 = m.getCenter();
           const fonte = $("#attrHud").innerText.replace(/\s+/g, " ").trim();
           g.fillStyle = "#1a1f36";
-          g.font = `700 ${Math.round(14 * esc)}px sans-serif`;
+          g.font = `700 ${Math.round(14 * esc)}px ${getComputedStyle(document.body).fontFamily}`;
           g.fillText(titulo, 10 * esc, c.height + 19 * esc);
           g.fillStyle = "#555";
-          g.font = `${Math.round(10 * esc)}px sans-serif`;
+          g.font = `${Math.round(10 * esc)}px ${getComputedStyle(document.body).fontFamily}`;
           let txt = `${fonte} · Atlas Geográfico, ${new Date().toLocaleDateString("pt-BR")}`;
           const max = out.width - 20 * esc;
           while (g.measureText(txt).width > max && txt.length > 20) txt = txt.slice(0, -4) + "…";
@@ -656,7 +659,7 @@
         const esc2 = C.escalaComum(L.map((x) => x.clima));
         $("#cmpBody").innerHTML = `
           <h2>Comparar lugares</h2>
-          <p style="margin:0 0 10px;color:var(--mute);font-size:12px">Mesma escala nos ${L.length} climogramas: 10 °C equivalem a 20 mm de chuva. Meses em laranja são secos.</p>
+          <p style="margin:0 0 10px;color:var(--mute);font-size:12px">Mesma escala nos ${L.length} climogramas: 10 °C equivalem a 20 mm de chuva. A curva é colorida como o mapa de temperatura. Meses em laranja são secos.</p>
           <div class="cmp-grid">${L.map((x, i) => {
             const r = C.resumo(x.clima, x.lngLat[1]);
             return `<div class="cmp-item">
@@ -712,12 +715,13 @@
         revealPanel();
         switchTab("sel");
         const [lon, lat] = p.lngLat;
-        const [alt, ok, bioma] = await Promise.all([window.GeoLugar.altitude(lon, lat, 11), window.GeoClima.carregar(), window.GeoCamadas.biomaEm(lon, lat).catch(() => null)]);
+        const [alt, ok, bioma] = await Promise.all([window.GeoLugar.altitude(lon, lat, 11), window.GeoClima.carregar(), window.GeoCamadas.biomaEm(lon, lat).catch(() => null), window.GeoRegioes.carregar()]);
         if (seq !== placeSeq || !state.place) return;
         const amostra = ok ? window.GeoClima.amostra(lon, lat) : null;
         // mar: fora de qualquer território e abaixo de zero (depressões em terra, como o Mar Morto, têm território)
         const mar = !p.territorio && (alt === null ? !(amostra && !amostra.aprox) : alt < 0);
-        Object.assign(state.place, { alt, mar, clima: mar ? null : amostra, bioma: mar ? null : bioma });
+        Object.assign(state.place, { alt, mar, clima: mar ? null : amostra, bioma: mar ? null : bioma, regiao: mar ? null : window.GeoRegioes.em(lon, lat) });
+        window.geoMap.setPlaceTip(window.GeoLugar.dicaPonto(state.place));
         renderPlace();
       }
 
@@ -736,6 +740,28 @@
       let hoverPos = null;
       let hoverTimer = null;
       let hoverSeq = 0;
+      let hoverDados = null; // altitude e bioma do último ponto lido
+      let tipInfo = null;    // último pedido de balão (país sob o mouse)
+      // Balão ao lado do mouse: nome do país e, embaixo, altitude, temperatura média do ano e região (bioma)
+      function mostrarTip(info) {
+        const tip = $("#mapTip");
+        const G = window.GeoClima;
+        let sub = info.sub ? `<span>${escapeHtml(info.sub)}</span>` : "";
+        if (info.pais) {
+          const l = [];
+          const d = hoverDados;
+          if (d && typeof d.alt === "number") l.push(`≈ ${nf0.format(d.alt).replace("-", "−")} m`);
+          const t = G.pronto() && info.lngLat ? G.valorEm("temp", G.ANO, info.lngLat[0], info.lngLat[1]) : null;
+          if (t) l.push(`${t} em média no ano`);
+          // região (estado, província…) embaixo do país; onde a fonte não tem região, mostra o bioma
+          const reg = d?.regiao ? d.regiao.nome + (d.regiao.tipo ? ` (${d.regiao.tipo})` : "") : d?.bioma || "";
+          sub = (reg ? `<span class="tip-reg">${escapeHtml(reg)}</span>` : "") + (l.length ? `<span>${escapeHtml(l.join(" · "))}</span>` : "");
+        }
+        tip.innerHTML = `<strong>${escapeHtml(info.title)}</strong>${sub}`;
+        tip.hidden = false;
+        tip.style.left = `${Math.min(info.x + 14, $("#mapWrap").clientWidth - 250)}px`;
+        tip.style.top = `${Math.max(10, info.y - 38)}px`;
+      }
       const nf0 = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 0 });
       function hoverInfo(lat, lon) {
         hoverPos = [lat, lon];
@@ -745,15 +771,24 @@
           const [la, lo] = hoverPos;
           const seq = ++hoverSeq;
           const z = Math.min(11, Math.max(2, Math.floor(window.__geoMap?.getZoom?.() ?? 2) + 1));
-          const alt = await window.GeoLugar.altitude(lo, la, z);
+          const [alt, bioma] = await Promise.all([window.GeoLugar.altitude(lo, la, z), window.GeoCamadas.biomaEm(lo, la).catch(() => null), window.GeoRegioes.carregar()]);
           if (seq !== hoverSeq) return;
+          hoverDados = { alt, bioma, regiao: window.GeoRegioes.em(lo, la) };
+          if (tipInfo?.pais) mostrarTip(tipInfo);
           const parts = [formatCoord(la, lo)];
           if (alt !== null) parts.push(alt < 0 ? `≈ ${nf0.format(alt).replace("-", "−")} m` : `≈ ${nf0.format(alt)} m`);
-          const v = state.clima.v && window.GeoClima.valorEm(state.clima.v, state.clima.m, lo, la);
+          const G = window.GeoClima;
+          const v = state.clima.v && G.valorEm(state.clima.v, state.clima.m, lo, la);
           if (v) {
-            const quando = state.clima.v === "koppen" ? "" : state.clima.m === window.GeoClima.ANO ? "ano: " : `${window.GeoClima.MES_CURTO[state.clima.m]}: `;
+            const quando = state.clima.v === "koppen" ? "" : state.clima.m === G.ANO ? "ano: " : `${G.MES_CURTO[state.clima.m]}: `;
             parts.push(quando + v);
           }
+          // temperatura média do ano em qualquer ponto de terra (leitura em memória, sem custo de rede após a 1ª carga)
+          if (G.pronto()) {
+            const jaMostra = v && state.clima.v === "temp" && state.clima.m === G.ANO;
+            const tA = !jaMostra && G.valorEm("temp", G.ANO, lo, la);
+            if (tA) parts.push("média do ano: " + tA);
+          } else G.carregar();
           $("#coordHud").textContent = parts.join(" · ");
         }, 90);
       }
@@ -819,7 +854,13 @@ const kindLabels = {
           point: "Ponto-Chave do Capítulo",
           corridor: "Corredor / Eixo Estratégico",
           route: "Rota / Fluxo Geográfico",
+          lake: "Lago",
+          sea: "Mar / Oceano",
+          equator: "Linha de referência",
+          prime: "Linha de referência",
+          tropic: "Linha de referência",
         };
+        const kicker = sel.kicker || (sel.type === "river" && sel.sec ? "Rio / Afluente" : kindLabels[sel.type]);
         const metaParts = [];
         if (typeof sel.alt === "number") metaParts.push(`Altitude: ${sel.alt.toLocaleString("pt-BR")} m`);
         if (sel.len) metaParts.push(`Extensão: ${sel.len}`);
@@ -839,14 +880,22 @@ const kindLabels = {
           fallback = `Fronteiras registradas em ${sel.year} (Cliopatria).`;
         } else if (sel.type === "country") {
           fallback = "Território com fronteiras contemporâneas. Clique em um capítulo, no trilho à esquerda, para ver como a geografia moldou a história desta região.";
+        } else if (sel.type === "equator") {
+          fallback = "Linha imaginária a 0° de latitude, que divide a Terra nos hemisférios Norte e Sul.";
+        } else if (sel.type === "prime") {
+          fallback = "Meridiano de origem (0° de longitude), que passa por Greenwich e separa os hemisférios Leste e Oeste.";
+        } else if (sel.type === "tropic") {
+          fallback = /Polar/.test(sel.name || "")
+            ? "Paralelo que marca o limite do dia ou da noite de 24 horas: além dele o Sol não se põe (ou não nasce) em pelo menos um dia do ano."
+            : "Paralelo que marca até onde o Sol chega a pino ao meio-dia, uma vez por ano, no solstício.";
         }
 
         const can3D = sel.type === "peak" || sel.type === "range" || sel.type === "phys";
         box.innerHTML = `
-          <div class="card-kicker">${escapeHtml(kindLabels[sel.type] || "Elemento Geográfico")}</div>
+          <div class="card-kicker">${escapeHtml(kicker || "Elemento Geográfico")}</div>
           <h2 class="card-title">${escapeHtml(sel.name || kindLabels[sel.type] || "Elemento do mapa")}</h2>
           <div class="card-meta">${escapeHtml(metaParts.join(" · "))}</div>
-          ${sel.desc || fallback ? `<p class="card-desc">${escapeHtml(sel.desc || fallback)}</p>` : ""}
+          ${sel.html ? `<p class="card-desc">${sel.html}</p>` : sel.desc || fallback ? `<p class="card-desc">${escapeHtml(sel.desc || fallback)}</p>` : ""}
           <div class="card-actions">
             ${sel.lngLat ? '<button type="button" class="tb" id="btnFocusSel">Centralizar</button>' : ""}
             ${can3D && sel.lngLat ? '<button type="button" class="tb" id="btnFocusSel3D">Ver relevo 3D</button>' : ""}
@@ -880,7 +929,7 @@ const kindLabels = {
         });
         $("#drTitle").textContent = TAB_TITULO[state.tab] || "";
         // o cartão do capítulo só aparece na gaveta Capítulos, com um capítulo aberto
-        $("#rTop").hidden = !(state.tab === "chapters" && state.activeChapter);
+        $("#rTop").hidden = true; // o painel do capítulo (renderTabPane) traz cabeçalho, texto e navegação
         $("#rTabPane").hidden = state.tab === "base";
         $("#paneBase").hidden = state.tab !== "base";
       }
@@ -1093,8 +1142,41 @@ const kindLabels = {
         scheduleHash();
       }
 
+      // ---------- "Confira": mini-quiz por parada (opções embaralhadas de forma estável) ----------
+      const quizEstado = {}; // chave da parada -> { ok, erradas: [índices] }
+      const PERMS = [[0, 1, 2], [1, 2, 0], [2, 0, 1], [0, 2, 1], [1, 0, 2], [2, 1, 0]];
+      function ordemQuiz(chave) {
+        let h = 0;
+        for (const c of chave) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+        return PERMS[h % PERMS.length];
+      }
+      function quizHTML(chave, dd) {
+        if (!dd) return "";
+        const est = quizEstado[chave] || { ok: false, erradas: [] };
+        const opts = ordemQuiz(chave).map((orig) => {
+          const certa = est.ok && orig === 0, errada = est.erradas.includes(orig);
+          return `<button type="button" class="ch2-opt ${certa ? "ok" : ""} ${errada ? "no" : ""}" data-o="${orig}" ${est.ok ? "disabled" : ""}>${certa ? "✓ " : ""}${escapeHtml(dd.o[orig])}</button>`;
+        }).join("");
+        const fb = est.ok ? `<div class="ch2-fb ok" role="status"><b>Isso!</b> ${escapeHtml(dd.e)}</div>`
+          : est.erradas.length ? `<div class="ch2-fb no" role="status">Quase. Releia o texto acima e tente outra opção.</div>` : "";
+        return `<div class="ch2-quiz"><div class="ch2-sec"><span>Confira</span></div><p class="ch2-q">${escapeHtml(dd.q)}</p>${opts}${fb}</div>`;
+      }
+      function bindQuiz(pane, chave, dd) {
+        const box = $(".ch2-quiz", pane);
+        if (!box || !dd) return;
+        $$(".ch2-opt", box).forEach((b) => b.addEventListener("click", () => {
+          const orig = Number(b.dataset.o);
+          const est = (quizEstado[chave] = quizEstado[chave] || { ok: false, erradas: [] });
+          if (orig === 0) est.ok = true;
+          else if (!est.erradas.includes(orig)) est.erradas.push(orig);
+          box.outerHTML = quizHTML(chave, dd);
+          bindQuiz(pane, chave, dd);
+        }));
+      }
+
       function renderTabPane() {
         const pane = $("#rTabPane");
+        pane.classList.remove("is-ch");
         if (state.tab === "chapters") {
           const TM = window.TIM_MARSHALL_BOOKS;
           if (!TM) {
@@ -1111,54 +1193,75 @@ const kindLabels = {
             const nextCh = chPos >= 0 && chPos < allChs.length - 1 ? allChs[chPos + 1] : null;
             const f = activeCh.summary || {};
 
+            const chave = activeCh.id + ":" + state.activeStop;
+            const dd = window.GEO_DIDATICA?.[chave] || null;
+            const bk = TM.books.find((x) => x.id === activeCh.bookId);
+            const doLivro = allChs.filter((c) => c.bookId === activeCh.bookId).length;
+            const palavras = stops.reduce((n, x) => n + (x.text || []).join(" ").split(/\s+/).length, 0);
+            const minutos = Math.max(1, Math.round(palavras / 150));
+            const ultima = state.activeStop >= stops.length - 1;
+            const COR_MK = { choke: "var(--mk-choke)", barrier: "var(--mk-barrier)", capital: "var(--mk-capital)" };
+            const marcadores = (st?.markers || []).slice(0, 6);
+            const curto = (t) => (t.length > 24 ? t.slice(0, 23) + "…" : t);
+
             pane.innerHTML = `
-              <div class="ch-nav-row">
-                <button type="button" class="tb" id="chListBtn">← Todos (${allChs.length})</button>
-                <div style="display:flex;gap:5px">
-                  <button type="button" class="tb" id="chPrevBookBtn" ${prevCh ? "" : "disabled"} title="${prevCh ? escapeHtml(prevCh.title) : ""}">‹ Cap.</button>
-                  <button type="button" class="tb" id="chNextBookBtn" ${nextCh ? "" : "disabled"} title="${nextCh ? escapeHtml(nextCh.title) : ""}">Cap. ›</button>
-                </div>
+              <div class="ch2-top">
+                <button type="button" class="ch2-back" id="chListBtn">← Todos os capítulos</button>
+                <span class="ch2-meta">Livro ${bk?.id === "prisoners" ? 1 : 2} · Cap. ${activeCh.num} de ${doLivro} · ⏱ ${minutos} min</span>
               </div>
+              <h2 class="ch2-title">${escapeHtml(activeCh.title)}</h2>
+              <div class="ch2-sub">${escapeHtml(activeCh.subtitle)}</div>
 
-              ${activeCh.ref ? `<p class="ch-ref"><strong>${escapeHtml(activeCh.title)}</strong><br>${escapeHtml(activeCh.ref)}. Resumo próprio inspirado no livro.</p>` : ""}
-
-              <div class="sec-h">Paradas Guiadas no Mapa (${state.activeStop + 1}/${stops.length})</div>
-              <div class="ch-step-pills">
-                ${stops.map((s, i) => `
-                  <button type="button" class="ch-step-pill ${i === state.activeStop ? "on" : ""}" data-stop="${i}" title="${escapeHtml(s.title)}">
-                    ${i + 1}. ${escapeHtml(s.title.length > 26 ? s.title.slice(0, 25) + "…" : s.title)}
-                  </button>
-                `).join("")}
+              <div class="ch2-prog" role="group" aria-label="Paradas do capítulo">
+                ${stops.map((x, i) => `
+                  <button type="button" class="ch2-seg ${i <= state.activeStop ? "on" : ""} ${i === state.activeStop ? "cur" : ""}" data-stop="${i}" title="${escapeHtml(x.title)}" aria-current="${i === state.activeStop ? "step" : "false"}">
+                    <i></i><span>${i + 1} · ${escapeHtml(curto(x.title))}</span>
+                  </button>`).join("")}
               </div>
 
               ${st ? `
-                <div class="ch-stop-box">
-                  <h3 class="ch-stop-title">${state.activeStop + 1}. ${escapeHtml(st.title)}</h3>
-                  ${(st.text || []).map((p) => `<p class="ch-stop-p">${GeoTexto.rich(p)}</p>`).join("")}
-                  ${st.observe ? `<div class="ch-observe"><strong>Observe no mapa:</strong> ${GeoTexto.rich(st.observe)}</div>` : ""}
-                  <div class="ch-stop-actions">
-                    <button type="button" class="tb" id="chPrevStop" ${state.activeStop > 0 ? "" : "disabled"}>‹ Parada</button>
-                    <button type="button" class="tb on" id="chNextStop" ${state.activeStop < stops.length - 1 ? "" : "disabled"}>Próxima parada ›</button>
-                    <button type="button" class="tb" id="chRefocus">Recentrar</button>
-                  </div>
-                </div>
+                <h3 class="ch2-stop">${state.activeStop + 1}. ${escapeHtml(st.title)}</h3>
+                ${dd ? `<div class="ch2-key"><div class="ch2-k">Pergunta-chave</div><div class="ch2-kq">${escapeHtml(dd.p)}</div></div>` : ""}
+                <div class="ch2-body">${(st.text || []).map((x) => `<p class="ch-stop-p">${GeoTexto.rich(x)}</p>`).join("")}</div>
+
+                <div class="ch2-sec"><span>Observe no mapa</span><button type="button" class="ch2-ghost" id="chRefocus" title="Volta o mapa ao enquadramento desta parada">Recentrar</button></div>
+                ${st.observe ? `<p class="ch2-obs">${GeoTexto.rich(st.observe)}</p>` : ""}
+                ${marcadores.length ? `<ol class="ch2-places">${marcadores.map((m, i) => {
+                  const nome = String(m[2]).replace(/\s*\(.*\)\s*$/, "");
+                  const det = (String(m[2]).match(/\((.*)\)\s*$/) || [])[1] || "";
+                  return `<li><button type="button" class="ch2-pl" data-mk="${i}"><span class="ch2-n" style="background:${COR_MK[m[3]] || "var(--mk-point)"}">${i + 1}</span><span class="ch2-pn">${escapeHtml(nome)}</span>${det ? `<span class="ch2-pd">${escapeHtml(det)}</span>` : ""}</button></li>`;
+                }).join("")}</ol>` : ""}
+                ${dd ? quizHTML(chave, dd) : ""}
               ` : ""}
 
-              <div class="ch-legend">
-                <span class="ch-leg-item"><i class="ch-dot" style="background:#b45309"></i>Núcleo</span>
-                <span class="ch-leg-item"><i class="ch-dot" style="background:#0f766e"></i>Gargalo / Rota</span>
-                <span class="ch-leg-item"><i class="ch-dot" style="background:#dc2626"></i>Barreira</span>
-                <span class="ch-leg-item"><i class="ch-dot" style="background:#2563eb"></i>Ponto-chave</span>
-              </div>
+              <details class="ch2-more">
+                <summary>Sobre o capítulo</summary>
+                <p class="card-desc">${GeoTexto.rich(activeCh.thesis)}</p>
+                <div class="ch-legend">
+                  <span class="ch-leg-item"><i class="ch-dot" style="background:var(--mk-capital)"></i>Núcleo</span>
+                  <span class="ch-leg-item"><i class="ch-dot" style="background:var(--mk-choke)"></i>Gargalo / Rota</span>
+                  <span class="ch-leg-item"><i class="ch-dot" style="background:var(--mk-barrier)"></i>Barreira</span>
+                  <span class="ch-leg-item"><i class="ch-dot" style="background:var(--mk-point)"></i>Ponto-chave</span>
+                </div>
+                <div class="ch-ficha">
+                  ${f.barriers?.length ? `<div class="ch-ficha-grp"><div class="ch-ficha-lbl">Barreiras Físicas</div><ul class="ch-ficha-ul">${f.barriers.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul></div>` : ""}
+                  ${f.lifelines?.length ? `<div class="ch-ficha-grp"><div class="ch-ficha-lbl">Artérias &amp; Corredores</div><ul class="ch-ficha-ul">${f.lifelines.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul></div>` : ""}
+                  ${f.chokepoints?.length ? `<div class="ch-ficha-grp"><div class="ch-ficha-lbl">Gargalos Estratégicos (Chokepoints)</div><ul class="ch-ficha-ul">${f.chokepoints.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul></div>` : ""}
+                  ${f.imperatives?.length ? `<div class="ch-ficha-grp"><div class="ch-ficha-lbl">Imperativos Geográficos</div><ul class="ch-ficha-ul">${f.imperatives.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul></div>` : ""}
+                </div>
+                ${activeCh.ref ? `<p class="ch-ref">${escapeHtml(activeCh.ref)}. Resumo próprio inspirado no livro.</p>` : ""}
+              </details>
 
-              <div class="sec-h">Ficha Geopolítica do Capítulo</div>
-              <div class="ch-ficha">
-                ${f.barriers?.length ? `<div class="ch-ficha-grp"><div class="ch-ficha-lbl">Barreiras Físicas</div><ul class="ch-ficha-ul">${f.barriers.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul></div>` : ""}
-                ${f.lifelines?.length ? `<div class="ch-ficha-grp"><div class="ch-ficha-lbl">Artérias &amp; Corredores</div><ul class="ch-ficha-ul">${f.lifelines.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul></div>` : ""}
-                ${f.chokepoints?.length ? `<div class="ch-ficha-grp"><div class="ch-ficha-lbl">Gargalos Estratégicos (Chokepoints)</div><ul class="ch-ficha-ul">${f.chokepoints.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul></div>` : ""}
-                ${f.imperatives?.length ? `<div class="ch-ficha-grp"><div class="ch-ficha-lbl">Imperativos Geográficos</div><ul class="ch-ficha-ul">${f.imperatives.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul></div>` : ""}
+              <div class="ch2-foot">
+                <button type="button" class="ch2-prev" id="chPrevBookBtn" ${prevCh ? "" : "disabled"} title="${prevCh ? escapeHtml(prevCh.title) : ""}">← Cap. ${prevCh ? prevCh.num : ""}</button>
+                <span class="ch2-hint">← → paradas</span>
+                <button type="button" class="ch2-next" id="chNextStop" ${ultima && !nextCh ? "disabled" : ""}>${ultima ? (nextCh ? "Próximo capítulo →" : "Fim do capítulo") : "Próxima parada →"}</button>
               </div>
             `;
+
+            pane.classList.add("is-ch");
+            $("#rightPanel .dr-body").scrollTop = 0;
+            bindQuiz(pane, chave, dd);
 
             $("#chListBtn", pane)?.addEventListener("click", () => {
               closeChapter();
@@ -1166,18 +1269,23 @@ const kindLabels = {
               renderTabPane();
             });
             $("#chPrevBookBtn", pane)?.addEventListener("click", () => { if (prevCh) applyChapterStop(prevCh, 0); });
-            $("#chNextBookBtn", pane)?.addEventListener("click", () => { if (nextCh) applyChapterStop(nextCh, 0); });
-            $$(".ch-step-pill", pane).forEach((b) => {
+            $$(".ch2-seg", pane).forEach((b) => {
               b.addEventListener("click", () => applyChapterStop(activeCh, Number(b.dataset.stop)));
             });
-            $("#chPrevStop", pane)?.addEventListener("click", () => {
-              if (state.activeStop > 0) applyChapterStop(activeCh, state.activeStop - 1);
-            });
             $("#chNextStop", pane)?.addEventListener("click", () => {
-              if (state.activeStop < stops.length - 1) applyChapterStop(activeCh, state.activeStop + 1);
+              if (!ultima) applyChapterStop(activeCh, state.activeStop + 1);
+              else if (nextCh) applyChapterStop(nextCh, 0);
             });
             $("#chRefocus", pane)?.addEventListener("click", () => {
               if (st?.center) window.geoMap.flyTo(st.center, st.zoom ?? activeCh.zoom, st.pitch ?? activeCh.pitch ?? 0);
+            });
+            $$(".ch2-pl", pane).forEach((b) => {
+              b.addEventListener("click", () => {
+                const m = marcadores[Number(b.dataset.mk)];
+                if (!m) return;
+                if (matchMedia("(max-width: 900px) and (min-width: 701px)").matches) setPanel(false);
+                window.geoMap.flyTo([m[0], m[1]], Math.max(st.zoom ?? 4, 4.6));
+              });
             });
             return;
           }
@@ -2203,6 +2311,7 @@ const kindLabels = {
         }));
         $("#btn3D").addEventListener("click", () => {
           state.terrain3D = !state.terrain3D;
+          lsSet("terrain3D", state.terrain3D);
           window.geoMap.setTerrain3D(state.terrain3D);
           syncSwitch3D();
         });
@@ -2350,15 +2459,12 @@ const kindLabels = {
             showPlace(p);
           },
           onHover(info) {
-            const tip = $("#mapTip");
+            tipInfo = info;
             if (!info) {
-              tip.hidden = true;
+              $("#mapTip").hidden = true;
               return;
             }
-            tip.innerHTML = `<strong>${escapeHtml(info.title)}</strong>${info.sub ? `<span>${escapeHtml(info.sub)}</span>` : ""}`;
-            tip.hidden = false;
-            tip.style.left = `${Math.min(info.x + 14, $("#mapWrap").clientWidth - 250)}px`;
-            tip.style.top = `${Math.max(10, info.y - 38)}px`;
+            mostrarTip(info);
           },
           onSelect(sel) {
             state.selected = sel;
@@ -2378,6 +2484,9 @@ const kindLabels = {
         });
 
         window.GeoCamadas.init(window.__geoMap, lsGet("camadas", null)).then(() => { syncAttribution(); if (state.tab === "layers") renderTabPane(); });
+
+        // abre em 3D só se a pessoa tiver ligado antes (o padrão é 2D)
+        if (state.terrain3D) { window.geoMap.setTerrain3D(true); syncSwitch3D(); }
 
         if (initInfo) {
           mapInfo = initInfo;
