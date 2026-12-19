@@ -84,13 +84,26 @@
       d.push(i * passo);
     }
     const alts = await Promise.all(p.map(([lo, la]) => altitude(lo, la, z)));
-    const h = alts.map((v) => (v === null ? 0 : v));
-    // média móvel de 3 pontos só para somar subida e descida sem ruído
-    const sm = h.map((_, i) => (h[Math.max(0, i - 1)] + h[i] + h[Math.min(n - 1, i + 1)]) / 3);
+    // pontos cujo mosaico de relevo não carregou ficam null: nunca viram 0 m inventado
+    const h = alts.map((v) => (typeof v === "number" ? v : null));
+    const validos = h.reduce((a, v, i) => (v === null ? a : (a.push(i), a)), []);
+    const faltam = 1 - validos.length / n;
+    if (!validos.length) return { vazio: true, total, faltam };
+    // média móvel de até 3 pontos (só os que têm dado) para somar subida e descida sem ruído
+    const sm = h.map((v, i) => {
+      if (v === null) return null;
+      const w = [h[i - 1], v, h[i + 1]].filter((x) => typeof x === "number");
+      return w.reduce((a, x) => a + x, 0) / w.length;
+    });
     let subida = 0, descida = 0;
-    for (let i = 1; i < n; i++) { const dh = sm[i] - sm[i - 1]; if (dh > 0) subida += dh; else descida -= dh; }
-    const iMax = h.indexOf(Math.max(...h)), iMin = h.indexOf(Math.min(...h));
-    return { d, h, p, total, z, subida, descida, max: h[iMax], iMax, min: h[iMin], iMin };
+    for (let i = 1; i < n; i++) {
+      if (sm[i] === null || sm[i - 1] === null) continue; // trecho sem dado não conta
+      const dh = sm[i] - sm[i - 1];
+      if (dh > 0) subida += dh; else descida -= dh;
+    }
+    const vals = validos.map((i) => h[i]);
+    const iMax = validos[vals.indexOf(Math.max(...vals))], iMin = validos[vals.indexOf(Math.min(...vals))];
+    return { d, h, p, total, z, subida, descida, max: h[iMax], iMax, min: h[iMin], iMin, faltam };
   }
 
   function perfilSVG(r) {
@@ -100,8 +113,18 @@
     const X = (km) => ml + (km / r.total) * w;
     const Y = (m) => mt + ((hi - m) / (hi - lo)) * h;
     const y0 = Y(0);
-    const linha = r.h.map((m, i) => `${X(r.d[i]).toFixed(1)},${Y(m).toFixed(1)}`);
-    const area = `${ml},${y0.toFixed(1)} ${linha.join(" ")} ${(ml + w).toFixed(1)},${y0.toFixed(1)}`;
+    // trechos contínuos (a linha é interrompida onde falta dado)
+    const trechos = [];
+    r.h.forEach((m, i) => {
+      if (m === null) { trechos.push(null); return; }
+      if (!trechos.length || trechos[trechos.length - 1] === null) trechos.push([]);
+      trechos[trechos.length - 1].push([X(r.d[i]), Y(m)]);
+    });
+    const partes = trechos.filter((t) => t && t.length > 0);
+    const pts = (t) => t.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`);
+    const areas = partes.map((t) => `${t[0][0].toFixed(1)},${y0.toFixed(1)} ${pts(t).join(" ")} ${t[t.length - 1][0].toFixed(1)},${y0.toFixed(1)}`);
+    // trechos de 1 ponto só aparecem como ponto
+    const solos = partes.filter((t) => t.length === 1).map((t) => `<circle class="pf-pico" cx="${t[0][0].toFixed(1)}" cy="${t[0][1].toFixed(1)}" r="1.6"/>`);
     const passoH = hi - lo > 4000 ? 2000 : hi - lo > 1500 ? 1000 : 500;
     const grade = [];
     for (let m = Math.ceil(lo / passoH) * passoH; m <= hi; m += passoH) {
@@ -117,10 +140,9 @@
       <clipPath id="pfAcima"><rect x="${ml}" y="${mt}" width="${w}" height="${(y0 - mt).toFixed(1)}"/></clipPath>
       <clipPath id="pfAbaixo"><rect x="${ml}" y="${y0.toFixed(1)}" width="${w}" height="${(Ht - y0).toFixed(1)}"/></clipPath>
       ${grade.join("")}${kms.join("")}
-      <polygon class="pf-terra" clip-path="url(#pfAcima)" points="${area}"/>
-      <polygon class="pf-mar" clip-path="url(#pfAbaixo)" points="${area}"/>
+      ${areas.map((a) => `<polygon class="pf-terra" clip-path="url(#pfAcima)" points="${a}"/><polygon class="pf-mar" clip-path="url(#pfAbaixo)" points="${a}"/>`).join("")}
       <line class="pf-zero" x1="${ml}" x2="${ml + w}" y1="${y0.toFixed(1)}" y2="${y0.toFixed(1)}"/>
-      <polyline class="pf-linha" points="${linha.join(" ")}"/>
+      ${partes.filter((t) => t.length > 1).map((t) => `<polyline class="pf-linha" points="${pts(t).join(" ")}"/>`).join("")}${solos.join("")}
       <circle class="pf-pico" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3"/>
       <text class="pf-pico-t" x="${(px + (anc === "end" ? -6 : 6)).toFixed(1)}" y="${Math.max(mt + 8, py - 4).toFixed(1)}" text-anchor="${anc}">${nf0.format(r.max)} m</text>
       <line class="pf-cursor" x1="0" x2="0" y1="${mt}" y2="${mt + h}" hidden/>

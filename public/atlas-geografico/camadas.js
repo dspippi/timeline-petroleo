@@ -714,9 +714,16 @@
     init(m, salvo) {
       map = m;
       if (salvo && typeof salvo === "object") {
-        Object.assign(ESTADO.on, salvo.on || {});
-        if (salvo.magMin) ESTADO.magMin = salvo.magMin;
-        if (salvo.op && typeof salvo.op === "object") Object.assign(ESTADO.op, salvo.op);
+        // só ids que ainda existem no catálogo (guardados de versões antigas podem ter sobrado)
+        for (const c of CATALOGO) if (salvo.on && salvo.on[c.id] === true) ESTADO.on[c.id] = true;
+        const mm = Number(salvo.magMin);
+        if (Number.isFinite(mm) && mm >= 6.5 && mm <= 9) ESTADO.magMin = mm;
+        if (salvo.op && typeof salvo.op === "object") {
+          for (const id of Object.keys(OPAC)) {
+            const v = Number(salvo.op[id]);
+            if (Number.isFinite(v)) ESTADO.op[id] = Math.max(0.05, Math.min(1, v));
+          }
+        }
       }
       registrarProtocolo();
       map.on("style.load", refazer);

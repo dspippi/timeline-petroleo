@@ -249,10 +249,10 @@
   <script src="tim_marshall.js"></script>
   <script src="estudo_paradas.js"></script>
   <script src="clima.js"></script>
-  <script src="lugar.js"></script>
+  <script src="lugar.js?v=2"></script>
   <script src="regioes.js"></script>
   <script src="energia_data.js"></script>
-  <script src="camadas.js?v=4"></script>
+  <script src="camadas.js?v=5"></script>
   <script src="ml.js?v=13"></script>
   <script src="textorico.js?v=2"></script>
   <script src="didatica.js?v=1"></script>
@@ -277,21 +277,32 @@
         try { localStorage.setItem(LS_PFX + k, JSON.stringify(v)); } catch {}
       }
 
+      // valores guardados de versões antigas ou editados à mão não podem quebrar a interface
+      function lsEnum(k, valid, def) {
+        const v = lsGet(k, def);
+        return valid.includes(v) ? v : def;
+      }
+      function lsNum(k, min, max, def) {
+        const v = Number(lsGet(k, def));
+        return Number.isFinite(v) ? Math.max(min, Math.min(max, v)) : def;
+      }
+      const BASES_VALIDAS = ["esri-physical", "natural", "esri-imagery", "hillshade", "topo-relief", "topo", "political"];
+
       const state = {
         year: 2026,
-        baseMode: lsGet("baseMode5", "esri-physical") === "hypsometric" ? "esri-physical" : lsGet("baseMode5", "esri-physical"),
-        altOv: lsGet("altOv", "niveis"),
-        reliefColor: lsGet("reliefColor2", "altitude"),
-        reliefExag: lsGet("reliefExag", 0.6),
-        hideSeabed: lsGet("hideSeabed", true),
-        terrainExag: Math.max(1, Math.min(50, lsGet("terrainExag", 3))),
+        baseMode: lsEnum("baseMode5", BASES_VALIDAS, "esri-physical"), // "hypsometric" (retirado) cai no padrão
+        altOv: lsEnum("altOv", ["off", "cores", "niveis"], "niveis"),
+        reliefColor: lsEnum("reliefColor2", ["altitude", "vegetacao"], "altitude"),
+        reliefExag: lsNum("reliefExag", 0.1, 1, 0.6),
+        hideSeabed: lsGet("hideSeabed", true) !== false,
+        terrainExag: lsNum("terrainExag", 1, 50, 3),
         openGroups: [],
         snap: null,
         cmpRota: { id: "suez", vel: 14 },
-        reliefOpacity: lsGet("reliefOpacity", 0.92),
-        tintOpacity: lsGet("tintOpacity", 0.24),
+        reliefOpacity: lsNum("reliefOpacity", 0.2, 1, 0.92),
+        tintOpacity: lsNum("tintOpacity", 0, 0.8, 0.24),
         proj: "mercator",
-        terrain3D: lsGet("terrain3D", false), // abre em 2D; a escolha do usuário fica guardada
+        terrain3D: lsGet("terrain3D", false) === true, // abre em 2D; a escolha do usuário fica guardada
         measure: false,
         tab: "chapters",
         bookFilter: "all",
@@ -303,7 +314,7 @@
         polFilter: "",
         selected: null,
         // clima: v = null | "temp" | "chuva" | "koppen"; m = mês 0–11 ou 12 (ano)
-        clima: { v: null, m: new Date().getMonth(), op: lsGet("climaOp", 0.82) },
+        clima: { v: null, m: new Date().getMonth(), op: lsNum("climaOp", 0.3, 1, 0.82) },
         place: null,
         altFiltro: { modo: "off", m: 4000 },
         compare: [],
@@ -324,7 +335,7 @@
 
       let searchPin = null;
       let mapInfo = { useHist: false, snapYear: 2026, polities: [], totalSnapshots: 0 };
-      let fz = lsGet("fz", 1);
+      let fz = lsNum("fz", 0.85, 1.25, 1);
       // 2026-12: texto padrão maior; quem ainda tinha o tamanho antigo salvo passa ao novo padrão uma vez
       if (lsGet("fzv", 0) < 2) { fz = 1.1; lsSet("fzv", 2); }
       let playBusy = false;
@@ -432,6 +443,29 @@
         }
       }
 
+      // Barra de gradiente com rótulos que nunca se tocam: sempre o primeiro e o último valor,
+      // e só os intermediários que cabem entre eles (paradas igualmente espaçadas).
+      function gradienteHTML(paradas, opt) {
+        const o = opt || {};
+        const st = paradas;
+        const last = st.length - 1;
+        const fmt = (v) => (typeof v === "number" ? v.toLocaleString("pt-BR") : String(v)).replace("-", "−");
+        const lab = st.map(([v], i) => fmt(v) + (i === last && o.unidade ? " " + o.unidade : ""));
+        const larg = o.largura || 230; // largura estimada da barra, em px
+        const pct = (i) => (i / last) * 100;
+        // espaço (em % da barra) que um rótulo ocupa: ~6,4 px por caractere + folga
+        const need = (i) => ((lab[i].length * 6.4 + 10) / larg) * 100;
+        const mostrar = [0];
+        for (let i = 1; i < last; i++) {
+          const prev = mostrar[mostrar.length - 1];
+          if (pct(i) - pct(prev) >= (need(i) + need(prev)) / 2 && pct(last) - pct(i) >= (need(i) + need(last)) / 2) mostrar.push(i);
+        }
+        if (last > 0) mostrar.push(last);
+        const grad = `linear-gradient(90deg, ${st.map(([, c], i) => `${c} ${pct(i).toFixed(1)}%`).join(", ")})`;
+        const ticks = mostrar.map((i) => `<span style="left:${pct(i).toFixed(1)}%;transform:translateX(-${pct(i).toFixed(1)}%)">${escapeHtml(lab[i])}</span>`).join("");
+        return { grad, ticks, html: `<div class="hl-bar" style="background:${grad}"></div><div class="hl-ticks">${ticks}</div>` };
+      }
+
       // Legenda gerada da mesma escala de cores do mapa (paradas igualmente espaçadas)
       function renderLegend() {
         const temp = state.baseMode === "natural" && state.reliefColor === "temperatura";
@@ -456,6 +490,7 @@
 
       // ---------- Clima ao longo do ano ----------
       let climaTimer = null;
+      let climaCarga = null;
       const MES_BTN = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
 
       function stopClimaPlay() {
@@ -509,6 +544,10 @@
           b.classList.toggle("on", on2);
           b.setAttribute("aria-pressed", String(on2));
         });
+        // qualquer caminho que ligue o clima (camadas, capítulo, predefinição) passa por aqui: garante a carga e o redesenho
+        if (!C.pronto() && !climaCarga) {
+          climaCarga = C.carregar().catch(() => {}).then(() => { climaCarga = null; renderClimaBar(); renderLegendStack(); });
+        }
         const leg = C.legenda(state.clima.v, state.clima.m);
         $("#climaTitle").textContent = leg.titulo + (C.pronto() ? "" : " · carregando…");
         const box = $("#climaLeg");
@@ -516,13 +555,7 @@
           box.innerHTML = `<div class="cb-kgrid">${leg.categorias.map((k) => `<span title="${escapeHtml(k.code + " · " + k.nome)}"><i style="background:${k.cor}"></i>${escapeHtml(k.code)}</span>`).join("")}</div>`;
           return;
         }
-        const st = leg.paradas;
-        const last = st.length - 1;
-        const pct = (i) => ((i / last) * 100).toFixed(1);
-        const marcas = st.map((_, i) => i).filter((i) => i % 2 === 0 || i === last);
-        box.innerHTML = `
-          <div class="hl-bar" style="background:linear-gradient(90deg, ${st.map(([, c], i) => `${c} ${pct(i)}%`).join(", ")})"></div>
-          <div class="hl-ticks">${marcas.map((i) => `<span style="left:${pct(i)}%;transform:translateX(-${pct(i)}%)">${String(st[i][0]).replace("-", "−")}${i === last ? " " + leg.unidade : ""}</span>`).join("")}</div>`;
+        box.innerHTML = gradienteHTML(leg.paradas, { unidade: leg.unidade, largura: Math.max(200, box.clientWidth || 360) }).html;
       }
 
       // ---------- Exportar imagem e modo apresentação ----------
@@ -613,6 +646,11 @@
         const r = await window.GeoLugar.perfil(pts);
         if (seq !== perfilSeq) return;
         if (!r) { closePerfil(); return; }
+        if (r.vazio) {
+          card.innerHTML = head('<p class="pl-nota">Relevo indisponível para este trajeto: os mosaicos de altitude não carregaram. Verifique a conexão e tente de novo.</p>');
+          $('[data-acao="fechar-perfil"]', card).addEventListener("click", closePerfil);
+          return;
+        }
         perfilR = r;
         const nf = (v) => Math.round(v).toLocaleString("pt-BR");
         const ve = window.GeoLugar.exageroVertical(r);
@@ -625,6 +663,7 @@
             <span>Subida <b>+${nf(r.subida)} m</b></span>
             <span>Descida <b>−${nf(r.descida)} m</b></span>
           </div>
+          ${r.faltam > 0.02 ? `<p class="pl-nota">${Math.round(r.faltam * 100)}% do trajeto sem dado de relevo (trechos em branco); máximo, mínimo, subida e descida usam só o que foi lido.</p>` : ""}
           <div class="pf-foot"><span id="pfRead">Passe o mouse sobre o gráfico</span><span>Gráfico exagerado ≈ ${ve >= 10 ? nf(ve) : ve.toFixed(1).replace(".", ",")}× na vertical · relevo Terrarium</span></div>`);
         $('[data-acao="fechar-perfil"]', card).addEventListener("click", closePerfil);
         const svg = $(".perfil-svg", card);
@@ -638,7 +677,8 @@
           cur.removeAttribute("hidden");
           cur.setAttribute("x1", String(40 + f * 510));
           cur.setAttribute("x2", String(40 + f * 510));
-          $("#pfRead").textContent = `km ${nf(r.d[i])} · ${nf(r.h[i]).replace("-", "−")} m · ${formatCoord(r.p[i][1], r.p[i][0])}`;
+          const alt = r.h[i] === null ? "sem dado" : `${nf(r.h[i]).replace("-", "−")} m`;
+          $("#pfRead").textContent = `km ${nf(r.d[i])} · ${alt} · ${formatCoord(r.p[i][1], r.p[i][0])}`;
         });
         svg.addEventListener("mouseleave", () => { cur.setAttribute("hidden", ""); $("#pfRead").textContent = "Passe o mouse sobre o gráfico"; });
       }
@@ -1008,9 +1048,38 @@ const kindLabels = {
         setCamadasTo(s.cam);
       }
 
+      // O que o leitor mudou à mão durante o capítulo (camadas, clima, filtro, base, altitude…) passa a valer como
+      // "estado de antes": cada parada desliga só o que ela mesma ligou, e "Limpar foco" devolve as escolhas do leitor.
+      // `state.aplicado` guarda o que a última parada deixou no mapa; a diferença para o estado atual é obra do leitor.
+      function absorverEscolhas() {
+        const s = state.snap, a = state.aplicado;
+        if (!s || !a) return;
+        const on = window.GeoCamadas.estado().on;
+        for (const c of window.GeoCamadas.CATALOGO) {
+          const agora = Boolean(on[c.id]);
+          if (agora !== Boolean(a.cam[c.id])) s.cam[c.id] = agora;
+        }
+        // clima: só a troca de variável conta (mudar de mês numa parada não vira escolha permanente)
+        if (state.clima.v !== a.clima.v) {
+          s.clima = { v: state.clima.v, m: state.clima.m };
+          if (state.estudoPrev) state.estudoPrev.clima = { ...s.clima };
+        }
+        if (state.altFiltro.modo !== a.alt.modo) {
+          s.alt = { ...state.altFiltro };
+          if (state.estudoPrev) state.estudoPrev.altFiltro = { ...s.alt };
+        }
+        if (state.baseMode !== a.baseMode) s.baseMode = state.baseMode;
+        // as paradas não mexem nestes: o que está agora é escolha do leitor
+        s.altOv = state.altOv;
+        s.layers = { ...state.layers };
+        s.tintOpacity = state.tintOpacity;
+      }
+
       // Sai do capítulo e devolve o mapa ao estado que o leitor tinha ao entrar
       function closeChapter() {
         if (!state.activeChapter) return;
+        absorverEscolhas();
+        state.aplicado = null;
         state.activeChapter = null;
         state.activeStop = 0;
         window.geoMap.setChapterOverlay(null);
@@ -1097,6 +1166,7 @@ const kindLabels = {
         window.geoMap.selectEntityByName(null);
         revealPanel();
 
+        absorverEscolhas();
         if (!state.snap) takeSnap();
         const st = stops[idx] || {};
         const targetProj = st.proj || ch.proj || "mercator";
@@ -1122,7 +1192,7 @@ const kindLabels = {
         const wantCam = { ...state.snap.cam };
         for (const cid of exEstudo?.camadas || []) wantCam[cid] = true;
         setCamadasTo(wantCam);
-
+        state.aplicado = { cam: wantCam, clima: { v: state.clima.v, m: state.clima.m }, alt: { ...state.altFiltro }, baseMode: state.baseMode };
 
         refreshMap();
 
@@ -1611,9 +1681,14 @@ const kindLabels = {
         renderTabPane();
       }
 
-      async function limparTudo() {
+      async function limparTudo(opt) {
         const C = window.GeoCamadas;
         await C.limpar();
+        // "Limpar tudo" tira também a altitude; as predefinições a mantêm (fazem parte da base de leitura)
+        if (!opt?.manterAltitude) {
+          state.altOv = "off";
+          lsSet("altOv", "off");
+        }
         lsSet("camadas", C.exportar());
         state.altFiltro = { modo: "off", m: 4000 };
         state.hideSeabed = true;
@@ -1629,7 +1704,7 @@ const kindLabels = {
         const P = PRESETS[nome];
         if (!P) return;
         const C = window.GeoCamadas;
-        await limparTudo();
+        await limparTudo({ manterAltitude: true });
         for (const id of P.cam || []) await C.set(id, true);
         lsSet("camadas", C.exportar());
         if (P.clima) setClima(P.clima);
@@ -1754,7 +1829,7 @@ const kindLabels = {
           if (d.open && i < 0) state.openGroups.push(g);
           if (!d.open && i >= 0) state.openGroups.splice(i, 1);
         }));
-        $("#btnLimparTudo", pane)?.addEventListener("click", limparTudo);
+        $("#btnLimparTudo", pane)?.addEventListener("click", () => limparTudo());
         $$("[data-off]", pane).forEach((b) => b.addEventListener("click", () => desligar(b.dataset.off)));
         $$("[data-preset]", pane).forEach((b) => b.addEventListener("click", () => aplicarPreset(b.dataset.preset)));
 
@@ -2063,12 +2138,7 @@ const kindLabels = {
           if (state.altOv === "niveis") {
             parts.push(`<div class="leg-it"><div class="hl-title"><span>Altitude em níveis</span><span>metros</span></div>${sw(L.niveis.map(([lo, hi, c]) => [c, hi >= 9000 ? "> " + fm(lo) : fm(lo) + "–" + fm(hi) + " m"]), "leg-col")}</div>`);
           } else {
-            const st = L.cores;
-            const last = st.length - 1;
-            const p = (i) => ((i / last) * 100).toFixed(1);
-            parts.push(`<div class="leg-it"><div class="hl-title"><span>Altitude em cores</span><span>metros</span></div>
-              <div class="hl-bar" style="background:linear-gradient(90deg, ${st.map(([, c], i) => `${c} ${p(i)}%`).join(", ")})"></div>
-              <div class="hl-ticks">${st.map(([v], i) => i % 2 === 0 ? `<span style="left:${p(i)}%;transform:translateX(-${p(i)}%)">${fm(v)}</span>` : "").join("")}</div></div>`);
+            parts.push(`<div class="leg-it"><div class="hl-title"><span>Altitude em cores</span><span>metros</span></div>${gradienteHTML(L.cores).html}</div>`);
           }
         }
         if (state.clima.v && window.GeoClima) {
@@ -2076,13 +2146,7 @@ const kindLabels = {
           if (leg.categorias) {
             parts.push(`<div class="leg-it"><div class="hl-title"><span>${escapeHtml(leg.titulo)}</span></div>${sw(leg.categorias.map((k) => [k.cor, k.code]), "leg-2col")}</div>`);
           } else {
-            const st = leg.paradas;
-            const last = st.length - 1;
-            const p = (i) => ((i / last) * 100).toFixed(1);
-            const marcas = st.map((_, i) => i).filter((i) => i % 2 === 0 || i === last);
-            parts.push(`<div class="leg-it"><div class="hl-title"><span>${escapeHtml(leg.titulo)}</span><span>${escapeHtml(leg.unidade || "")}</span></div>
-              <div class="hl-bar" style="background:linear-gradient(90deg, ${st.map(([, c], i) => `${c} ${p(i)}%`).join(", ")})"></div>
-              <div class="hl-ticks">${marcas.map((i) => `<span style="left:${p(i)}%;transform:translateX(-${p(i)}%)">${String(st[i][0]).replace("-", "−")}</span>`).join("")}</div></div>`);
+            parts.push(`<div class="leg-it"><div class="hl-title"><span>${escapeHtml(leg.titulo)}</span><span>${escapeHtml(leg.unidade || "")}</span></div>${gradienteHTML(leg.paradas).html}</div>`);
           }
         }
         for (const id of C.ativas()) {
@@ -2391,7 +2455,7 @@ const kindLabels = {
             $("#popHelp").hidden = true;
             $("#popCompare").hidden = true;
             if (document.body.classList.contains("presenting")) setPresent(false);
-            if (!$("#perfilCard").hidden && !state.measure) closePerfil();
+            if (!$("#perfilCard").hidden) { closePerfil(); if (!state.measure) window.geoMap.clearMeasure(); }
             if (state.measure) {
               state.measure = false;
               $("#btnMeasure").classList.remove("on");
@@ -2472,7 +2536,7 @@ const kindLabels = {
             if (sel) {
               revealPanel();
               switchTab("sel");
-              $("#rightPanel").scrollTop = 0;
+              $("#rightPanel .dr-body").scrollTop = 0;
             } else renderTopCard();
           },
           onMeasureChange({ points, totalKm }) {
